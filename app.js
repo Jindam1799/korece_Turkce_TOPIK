@@ -247,14 +247,98 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  const lw=curLevel().words,ln=lw.filter(w=>status(w)==='ok').length;
  $('progSmall').textContent=`${S.lang==='ko'&&curLevel().nameKo?curLevel().nameKo:curLevel().name} · ${ln} / ${lw.length}`;
  $('progBar').style.width=(ln/lw.length*100)+'%';
- $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (개발 중)':'A0 · Hangul (yakında)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
+ $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (자음·모음)':'A0 · Hangul (alfabe)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('');
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');
  $('bReview').textContent=t('review',S.retry.length);$('bReview').disabled=!S.retry.length;
 }
-$('selLv').onchange=e=>{if(e.target.value==='__A0'){e.target.value=S.lv;openSoon();return}S.lv=e.target.value;S.unit='all';save();renderHome()};
-// A0 (Hangul) — geliştiriliyor: şimdilik bilgi penceresi
+$('selLv').onchange=e=>{if(e.target.value==='__A0'){e.target.value=S.lv;openHangul();return}S.lv=e.target.value;S.unit='all';save();renderHome()};
+// ---------- A0 · Hangul: harfler, sesler ve örnek kelimeler ----------
+const A0G=window.A0||[],A0L=[];A0G.forEach(G=>G.letters.forEach(L=>{L.g=G;A0L.push(L)}));
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',
+ JONG=['','ㄱ','ㄲ','ㄱㅅ','ㄴ','ㄴㅈ','ㄴㅎ','ㄷ','ㄹ','ㄹㄱ','ㄹㅁ','ㄹㅂ','ㄹㅅ','ㄹㅌ','ㄹㅍ','ㄹㅎ','ㅁ','ㅂ','ㅂㅅ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function jamo(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return[];return[CHO[Math.floor(c/588)],JUNG[Math.floor(c%588/28)],...JONG[c%28]]}
+const hasL=(w,l)=>[...w].some(ch=>jamo(ch).includes(l));
+const hiW=(w,l)=>[...w].map(ch=>jamo(ch).includes(l)?`<em>${esc(ch)}</em>`:esc(ch)).join('');
+const isV=l=>JUNG.includes(l);
+const shufA=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pickN=(arr,n,ex)=>shufA(arr.filter(x=>!ex.includes(x))).slice(0,n);
+const sameKind=L=>A0L.filter(x=>isV(x.l)===isV(L.l));
+const sayA=t=>{try{speak(t,true)}catch(e){}};
+let HL=null;
+function a0Stars(n){return '<span class="hst">'+[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</span>'}
+function openHangul(){S.a0=S.a0||{};renderHangul();show('hangul');$('hList').scrollTop=0}
+function renderHangul(){const ko=S.lang==='ko';S.a0=S.a0||{};
+ $('hTitle').textContent=ko?'A0 · 한글':'A0 · Hangul';
+ $('hSub').textContent=ko?'글자를 눌러 소리와 단어를 배우고, 미니 퀴즈로 확인해요.':'Bir harfe dokun: sesini ve kelimelerini öğren, sonra mini testle pekiştir.';
+ const tot=A0L.reduce((a,L)=>a+(S.a0[L.l]||0),0);$('hStars').innerHTML=`<i class="on"></i><b>${tot}</b><small>/ ${A0L.length*3}</small>`;
+ $('hList').innerHTML=A0G.map(G=>`<section class="hsec"><div class="hsh"><h3>${esc(ko?G.ko:G.tr)}</h3><button class="hsecq" type="button" data-gt="${G.id}">${ko?'단원 테스트':'Bölüm testi'}</button></div>
+  <div class="hgrid">${G.letters.map(L=>`<button class="htile${S.a0[L.l]?' done':''}" type="button" data-l="${L.l}"><b lang="ko">${L.l}</b><small lang="ko">${esc(L.n)}</small>${a0Stars(S.a0[L.l]||0)}</button>`).join('')}</div></section>`).join('')}
+function openLetter(l){const L=A0L.find(x=>x.l===l);if(!L)return;HL={L,G:L.g};show('hlesson');renderLearn();setTimeout(()=>sayA(L.n),350)}
+function renderLearn(){const L=HL.L,ko=S.lang==='ko',v=isV(L.l);
+ $('hlProg').style.width='0%';$('hlCount').textContent='';
+ $('hlBody').innerHTML=`<div class="hcard"><span class="qkind">${ko?(v?'모음':'자음'):(v?'Ünlü':'Ünsüz')} · ${esc(ko?L.g.ko:L.g.tr)}</span>
+  <div class="hbig" lang="ko">${L.l}</div>
+  <button class="hname" type="button" data-say="${esc(L.n)}">${SPK}<span lang="ko">${esc(L.n)}</span></button>
+  <p class="htip">${esc(ko?L.ko:L.tr)}</p></div>
+  <h3 class="hwt">${ko?'이 글자가 들어간 단어 (눌러서 듣기)':'Bu harfin geçtiği kelimeler (dinlemek için dokun)'}</h3>
+  <div class="hwords">${L.w.map(([w,t])=>`<button class="hword" type="button" data-say="${esc(w)}"><b lang="ko">${hiW(w,L.l)}</b><small>${esc(t)}</small>${SPK}</button>`).join('')}</div>
+  <button class="primary hgo" type="button" data-act="quiz">${ko?'미니 퀴즈 시작':'Mini teste başla'} →</button>`;
+ $('hlBody').scrollTop=0}
+// soru türleri: sesi dinle → harf, harfi gör → ses, kelimedeki harf, sesi dinle → kelime
+function qHearL(L){const pool=L.g.letters.length>=4?L.g.letters:sameKind(L);return{t:'hearL',L,say:L.n,opts:shufA([L,...pickN(pool,3,[L])]).map(x=>({lab:x.l,ok:x===L}))}}
+function qSeeL(L){const pool=L.g.letters.length>=3?L.g.letters:sameKind(L);return{t:'seeL',L,opts:shufA([L,...pickN(pool,2,[L])]).map(x=>({say:x.n,ok:x===L}))}}
+function qFind(L,w){const pool=sameKind(L).filter(x=>!hasL(w[0],x.l));return{t:'find',L,w,say:w[0],opts:shufA([L,...pickN(pool,3,[L])]).map(x=>({lab:x.l,ok:x===L}))}}
+function qHearW(L,w){const all=L.g.letters.flatMap(x=>x.w).filter(y=>y[0]!==w[0]);
+ const near=all.map(y=>[Math.abs(y[0].length-w[0].length)+Math.random()*1.5,y]).sort((a,b)=>a[0]-b[0]).slice(0,6).map(x=>x[1]);
+ return{t:'hearW',L,w,say:w[0],opts:shufA([w,...pickN(near,3,[])]).map(y=>({lab:y[0],ok:y===w}))}}
+function startLetterQuiz(){const L=HL.L,W=shufA(L.w),w=i=>W[i%W.length];
+ HL.qs=[qHearL(L),qSeeL(L),qFind(L,w(0)),qHearW(L,w(1)),qFind(L,w(2)),qHearW(L,w(3)),qHearL(L)];HL.i=0;HL.score=0;renderQ()}
+function startGroupTest(id){const G=A0G.find(g=>g.id===id);if(!G)return;HL={G,L:null};const mk=[qHearL,qSeeL,qFind,qHearW];
+ HL.qs=Array.from({length:10},(_,i)=>{const L=G.letters[Math.floor(Math.random()*G.letters.length)],w=L.w[Math.floor(Math.random()*L.w.length)];return mk[i%4](L,w)});
+ HL.qs=shufA(HL.qs);HL.i=0;HL.score=0;show('hlesson');renderQ()}
+function renderQ(){const q=HL.qs[HL.i],ko=S.lang==='ko',n=HL.qs.length;
+ $('hlProg').style.width=(HL.i/n*100)+'%';$('hlCount').textContent=`${HL.i+1} / ${n}`;
+ const ins={hearL:ko?'소리를 듣고 글자를 고르세요':'Dinle ve harfi seç',seeL:ko?'이 글자는 어떻게 읽을까요? 들어 보고 고르세요':'Bu harf nasıl okunur? Dinleyip seç',
+  find:ko?'이 단어에 들어 있는 글자는?':'Bu kelimede hangi harf var?',hearW:ko?'소리를 듣고 단어를 고르세요':'Dinle ve kelimeyi seç'}[q.t];
+ let top='';
+ if(q.t==='hearL'||q.t==='hearW')top=`<button class="hbigsay" type="button" data-say="${esc(q.say)}" aria-label="${ko?'다시 듣기':'Tekrar dinle'}">${SPK}</button>`;
+ else if(q.t==='seeL')top=`<div class="hbig" lang="ko">${q.L.l}</div>`;
+ else top=`<div class="hqword" lang="ko">${esc(q.w[0])}</div><span class="hmean">${esc(q.w[1])}</span><button class="say sm" type="button" data-say="${esc(q.w[0])}" aria-label="${ko?'듣기':'Dinle'}">${SPK}</button>`;
+ const opts=q.opts.map((o,i)=>q.t==='seeL'?`<button class="answer haud" type="button" data-i="${i}">${SPK}<span>${i+1}</span></button>`
+  :`<button class="answer hopt${q.t==='hearW'?' wd':''}" type="button" data-i="${i}" lang="ko">${esc(o.lab)}</button>`).join('');
+ $('hlBody').innerHTML=`<div class="hcard q"><p class="qins">${ins}</p>${top}<p class="hfb" id="hFb"></p></div>
+  <div class="answers h${q.opts.length}">${opts}</div>${q.t==='seeL'?`<button class="primary hgo" type="button" data-act="pick" disabled>${ko?'이 소리예요':'Bu ses'}</button>`:''}`;
+ HL.lock=false;HL.sel=null;if(q.say)setTimeout(()=>sayA(q.say),300)}
+function hAnswer(i){if(HL.lock||i==null)return;const q=HL.qs[HL.i],o=q.opts[i],L=q.L;HL.lock=true;
+ [...$('hlBody').querySelectorAll('.answer')].forEach((b,k)=>{if(q.opts[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('no');b.disabled=true});
+ const pk=$('hlBody').querySelector('[data-act="pick"]');if(pk)pk.disabled=true;
+ if(o.ok){HL.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
+ $('hFb').innerHTML=`<b lang="ko">${L.l}</b> = <span lang="ko">${esc(L.n)}</span>`+(q.w?` · <span lang="ko">${hiW(q.w[0],L.l)}</span> <small>${esc(q.w[1])}</small>`:'');
+ setTimeout(()=>sayA(q.w?q.w[0]:L.n),400);
+ setTimeout(()=>{if(!HL||HL.qs[HL.i]!==q)return;HL.i++;HL.i<HL.qs.length?renderQ():hFinish()},o.ok?1500:2400)}
+function hFinish(){const n=HL.qs.length,sc=HL.score,st=sc>=n?3:sc>=Math.ceil(n*.7)?2:sc>0?1:0,ko=S.lang==='ko';S.a0=S.a0||{};
+ if(HL.L)S.a0[HL.L.l]=Math.max(S.a0[HL.L.l]||0,st);
+ if(sc)gain(sc);save();played=true;try{gcEv('tr/a0/'+(HL.L?HL.L.l:'test-'+HL.G.id))}catch(e){}
+ const next=HL.L?A0L[A0L.indexOf(HL.L)+1]:null;
+ $('hlProg').style.width='100%';$('hlCount').textContent='';
+ const title=st===3?(ko?'완벽해요!':'Mükemmel!'):st===2?(ko?'잘했어요!':'Çok iyi!'):(ko?'조금만 더 연습해요':'Biraz daha pratik yapalım');
+ $('hlBody').innerHTML=`<div class="hcard done"><div class="rmini">${art()}</div><h2>${title}</h2>${a0Stars(st)}
+  <p>${ko?`${n}문제 중 ${sc}개 정답 · 양분 +${sc}`:`${n} sorudan ${sc} doğru · +${sc} besin`}</p></div>
+  <div class="hbtns"><button class="secondary" type="button" data-act="again">${ko?'다시 하기':'Tekrar'}</button>${next?`<button class="primary" type="button" data-act="next">${ko?'다음 글자':'Sonraki harf'} <b lang="ko">${next.l}</b> →</button>`:`<button class="primary" type="button" data-act="hub">${ko?'목록으로':'Listeye dön'}</button>`}</div>`;
+ try{$('hlBody').querySelector('.rmini').classList.add('happy')}catch(e){}}
+$('hList').addEventListener('click',e=>{const t=e.target.closest('[data-l]');if(t){openLetter(t.dataset.l);return}const g=e.target.closest('[data-gt]');if(g)startGroupTest(g.dataset.gt)});
+$('hlBody').addEventListener('click',e=>{
+ const a=e.target.closest('.answer');
+ if(a){const i=+a.dataset.i,q=HL.qs[HL.i];if(a.classList.contains('haud')){if(HL.lock)return;sayA(q.opts[i].say);HL.sel=i;$('hlBody').querySelectorAll('.haud').forEach(b=>b.classList.toggle('sel',b===a));const pk=$('hlBody').querySelector('[data-act="pick"]');if(pk)pk.disabled=false}else hAnswer(i);return}
+ const s=e.target.closest('[data-say]');if(s){sayA(s.dataset.say);s.classList.remove('play');void s.offsetWidth;s.classList.add('play');return}
+ const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+ if(act==='quiz')startLetterQuiz();else if(act==='pick')hAnswer(HL.sel);
+ else if(act==='again'){if(HL.L){HL={L:HL.L,G:HL.L.g};startLetterQuiz()}else startGroupTest(HL.G.id)}
+ else if(act==='next'){openLetter(A0L[A0L.indexOf(HL.L)+1].l)}else if(act==='hub'){HL=null;openHangul()}});
+$('hBack').onclick=()=>{show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
+$('hlBack').onclick=()=>{HL=null;openHangul()};
 function openSoon(){const ko=S.lang==='ko';$('soonArt').innerHTML=art();$('soonBadge').textContent=ko?'개발 중':'Geliştiriliyor';$('soonTitle').textContent=ko?'A0 · 한글':'A0 · Hangul';
  $('soonTxt').textContent=ko?'자음·모음과 글자마다 대표 단어 5개로 소리와 발음을 익히는 새 게임을 만들고 있어요. 곧 만나요!':'Ünsüzleri, ünlüleri ve her harf için 5 örnek kelimeyle Hangul\'un seslerini ve telaffuzunu öğreten yeni bir oyun hazırlıyoruz. Çok yakında!';
  $('soonOk').textContent=ko?'확인':'Tamam';$('mSoon').hidden=false}
@@ -282,7 +366,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result'].forEach(s=>$(s).hidden=s!==id);try{BGM.study(['game','cards','review'].includes(id))}catch(e){}}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson'].forEach(s=>$(s).hidden=s!==id);try{BGM.study(['game','cards','review','hlesson'].includes(id))}catch(e){}}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -659,6 +743,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['5.5','2026-11-29',{tr:['YENİ: A0 · Hangul! 40 harf (ünlüler ve ünsüzler), her harfin okunuşu, Türkçe telaffuz ipuçları ve 192 örnek kelime','Her harf için mini test: dinle → harfi seç, harfi gör → sesi seç, kelimedeki harfi bul, dinle → kelimeyi seç; bölüm testleri ve yıldızlar'],ko:['새 기능: A0 · 한글! 자음·모음 40자, 글자 이름 읽기, 튀르키예어 발음 팁, 예시 단어 192개','글자마다 미니 퀴즈(듣고 글자 고르기, 글자 보고 소리 고르기, 단어 속 글자 찾기, 듣고 단어 고르기), 단원 테스트와 별']}],
  ['5.4','2026-11-29',{tr:['Seviye listesine A0 · Hangul eklendi (geliştiriliyor): Korece alfabe ve telaffuz oyunu çok yakında'],ko:['레벨 목록에 A0 · 한글 추가 (개발 중): 자음·모음과 발음 게임 준비 중']}],
  ['5.3','2026-11-29',{tr:['Lobideki türkü çubuğuna dokun: türkünün hikâyesi ve çal / duraklat / sonraki türkü düğmeleri'],ko:['로비의 음악 표시를 누르면 곡 설명과 재생/일시정지/다음 곡 버튼']}],
  ['5.2','2026-11-29',{tr:['Bitki arkadaşının adı artık lobide: Deongi\'ye ya da kartındaki adına dokun, istediğin zaman ismini değiştir'],ko:['식물 친구 이름을 로비에서 바로 변경: 덩이나 카드의 이름을 누르면 이름 바꾸기 창 (환영 창의 이름 칸은 삭제)']}],

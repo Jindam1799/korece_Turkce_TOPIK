@@ -101,6 +101,36 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .sgbox #sgClose{width:100%}
 .soonbox{text-align:center;max-width:340px}.soonbox h2{margin:8px 0 6px;font-size:22px}.soonbox p{font-size:14px;line-height:1.5;margin:0 0 14px}.soonbox .primary{width:100%}
 .soonbadge{display:inline-block;margin-top:6px;background:#e0703a;color:#fff;font:800 12px/1 Nunito,"Noto Sans KR",sans-serif;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
+.htitle{flex:1;margin:0;font-size:20px}.hstars{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--green)}.hstars small{color:var(--muted);font-weight:700}
+.hsub{margin:0}.hlist{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:12px}
+.hsh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}.hsh h3{margin:0;font-size:15px}
+.hsecq{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:6px 12px;font:800 12px/1 Nunito,"Noto Sans KR",sans-serif;cursor:pointer}
+.hgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.htile{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px 7px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;min-height:84px}
+.htile b{font:800 30px/1.15 "Noto Sans KR",sans-serif;color:var(--ink)}.htile small{font-size:11px;color:var(--muted);font-family:"Noto Sans KR",sans-serif}.htile.done{border-color:#9cc59a;background:#f3f8ef}.htile:active{transform:scale(.95)}
+.hst{display:inline-flex;gap:2px;margin-top:3px}.hst i,.hstars i{width:11px;height:11px;background:#ddd6c6;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}.hst i.on,.hstars i.on{background:#f2b134}
+.hstars i{width:16px;height:16px}.hcard.done .hst i{width:30px;height:30px}
+.hbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.hcard .qkind{position:static;margin:0 0 2px}.hcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 14px 16px;gap:6px}
+.hcard.q{flex:1;justify-content:center;min-height:200px}
+.hbig{font:800 clamp(84px,24vw,120px)/1 "Noto Sans KR",sans-serif;color:var(--ink);margin:4px 0}
+.hname{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--light);color:var(--green);border-radius:999px;padding:8px 18px 8px 14px;font:800 22px/1 "Noto Sans KR",sans-serif;cursor:pointer}.hname svg{width:22px;height:22px}
+.htip{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink);background:#fbf6e3;border-radius:12px;padding:8px 12px}
+.hwt{margin:4px 2px 0;font-size:13px;color:var(--muted)}
+.hwords{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hword{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:0 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;cursor:pointer;color:var(--ink)}
+.hword b{font:800 20px/1.2 "Noto Sans KR",sans-serif}.hword em,.hfb em{font-style:normal;color:#e0703a}.hword small{grid-column:1;font-size:12px;color:var(--muted)}.hword svg{grid-row:1/3;grid-column:2;width:18px;height:18px;color:var(--green)}
+.hword.play,.hname.play,.hbigsay.play{animation:sbp .35s}
+.hgo{width:100%;flex:none}.hgo:disabled{opacity:.45}
+.hbigsay{width:96px;height:96px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 0 rgba(47,107,79,.25)}.hbigsay svg{width:44px;height:44px}
+.hqword{font:800 46px/1.15 "Noto Sans KR",sans-serif;color:var(--ink)}.hmean{font-size:14px;color:var(--muted)}
+.hfb{min-height:22px;margin:6px 0 0;font-size:15px;font-family:"Noto Sans KR",sans-serif}.hfb small{color:var(--muted)}
+.answers.h3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.answer.hopt{justify-content:center;text-align:center;font:800 34px/1 "Noto Sans KR",sans-serif}.answer.hopt.wd{font-size:22px}
+.answer.haud{justify-content:center;gap:6px;font-weight:800;color:var(--green)}.answer.haud svg{width:24px;height:24px}.answer.haud.sel{border-color:var(--green);border-width:3px;background:#eef5ea}
+#hlesson.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+.hcard.done{flex:1;justify-content:center}.hcard.done h2{margin:6px 0 2px}.hcard.done p{margin:6px 0 0}
+.hbtns{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;flex:none}
 .cheer{position:absolute;left:50%;bottom:60%;transform:translate(-50%,8px) scale(.85);opacity:0;pointer-events:none;max-width:min(78%,300px);background:#fffdf7;border:2px solid #2f6b4f;border-radius:18px;padding:8px 14px 9px;text-align:center;box-shadow:0 4px 0 rgba(47,107,79,.18);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1);z-index:3;font:inherit;color:var(--ink);cursor:pointer}
 .cheer.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
 .cheer::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fffdf7;border-right:2px solid #2f6b4f;border-bottom:2px solid #2f6b4f;transform:translateX(-50%) rotate(45deg)}
@@ -519,6 +549,15 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <button class="hfoot" id="hFoot" type="button"></button>
  </section>
 
+ <section class="screen" id="hangul" hidden>
+  <div class="gtop"><button class="icon" id="hBack" type="button" aria-label="Geri"><svg><use href="#i-x"/></svg></button><h2 class="htitle" id="hTitle"></h2><span class="hstars" id="hStars"></span></div>
+  <p class="tiny hsub" id="hSub"></p>
+  <div class="hlist" id="hList"></div>
+ </section>
+ <section class="screen" id="hlesson" hidden>
+  <div class="gtop"><button class="icon" id="hlBack" type="button" aria-label="Geri"><svg><use href="#i-x"/></svg></button><div class="line gp"><i id="hlProg"></i></div><span class="count" id="hlCount"></span></div>
+  <div class="hbody" id="hlBody"></div>
+ </section>
  <section class="screen" id="game" hidden>
   <div class="gtop"><button class="icon" id="bQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><div class="line gp"><i id="gProg"></i></div><span class="count" id="gCount"></span><span class="xp" id="gXp"></span></div>
   <div class="lines">
@@ -691,18 +730,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  </div></div>
 </div>
 
-<script src="config.js?v=117"></script>
-<script src="char.js?v=117"></script>
-<script src="data/a12.js?v=117"></script>
-<script src="data/b11.js?v=117"></script>
-<script src="data/b12.js?v=117"></script>
-<script src="data/b21.js?v=117"></script>
-<script src="data/b22.js?v=117"></script>
-<script src="data/topik1.js?v=117"></script>
-<script src="data/topik2.js?v=117"></script>
-<script src="data/hanja.js?v=117"></script>
-<script src="data/new_words.js?v=117"></script>
-<script src="app.js?v=117"></script>
+<script src="config.js?v=118"></script>
+<script src="char.js?v=118"></script>
+<script src="data/a12.js?v=118"></script>
+<script src="data/b11.js?v=118"></script>
+<script src="data/b12.js?v=118"></script>
+<script src="data/b21.js?v=118"></script>
+<script src="data/b22.js?v=118"></script>
+<script src="data/topik1.js?v=118"></script>
+<script src="data/topik2.js?v=118"></script>
+<script src="data/hanja.js?v=118"></script>
+<script src="data/new_words.js?v=118"></script>
+<script src="data/a0.js?v=118"></script>
+<script src="app.js?v=118"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
