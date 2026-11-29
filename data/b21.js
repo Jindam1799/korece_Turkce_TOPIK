@@ -225,7 +225,7 @@
 동화책|masal kitabı|동화책을 읽어 주다=masal kitabı okumak;동화책 속 주인공=masal kahramanı
 교훈을 주다|ders vermek (ibret)|아이들에게 교훈을 주다=çocuklara ders vermek;교훈을 얻다=ders çıkarmak
 사회를 반영하다|toplumu yansıtmak|드라마가 사회를 반영하다=dizinin toplumu yansıtması;현실을 반영하다=gerçeği yansıtmak
-식상하다|sıkıcı, klişe olmak|이야기가 식상하다=hikâyenin klişe olması;식상한 내용=klişe içerik
+식상하다|sıkıcı, klişe, bayat, bıkkınlık veren olmak (argo: bayık)|이야기가 식상하다=hikâyenin klişe olması;식상한 내용=klişe içerik
 자극적이다|kışkırtıcı olmak|자극적인 내용=kışkırtıcı içerik;자극적인 음식=baharatlı yemek
 중독적이다|bağımlılık yapıcı olmak|멜로디가 중독적이다=melodisi bağımlılık yapmak;중독성이 강하다=bağımlılık etkisi güçlü olmak
 작품성|sanatsal değer|작품성이 뛰어나다=sanatsal değeri yüksek olmak;작품성을 인정받다=sanatsal değeri kabul görmek
