@@ -407,7 +407,9 @@ function cardAnswer(knew){
 }
 $('kNo').onclick=()=>cardAnswer(false);$('kYes').onclick=()=>cardAnswer(true);
 $('cQuit').onclick=()=>{if(deck.i)finishCards();else{deck=null;show('home');renderHome()}};
-function finishCards(){played=true;save();show('result');renderResult()}
+// GoatCounter: bitirilen oyunları say (çerez yok, kişisel veri yok)
+function gcEv(p){try{const g=window.goatcounter;if(g&&g.count)g.count({path:p,title:p,event:true})}catch(e){}}
+function finishCards(){played=true;save();gcEv('tr/kart/'+S.lv);show('result');renderResult()}
 {let sx=null;$('flip').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
  $('flip').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70){e.preventDefault();cardAnswer(dx>0)}})}
 
@@ -434,7 +436,7 @@ $('pList').addEventListener('click',e=>{
 });
 
 // ---------- sonuç ----------
-function finish(){played=true;clearInterval(timer);state.phase='done';save();show('result');renderResult()}
+function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();show('result');renderResult()}
 let lastList=[];
 function renderResult(){
  $('rMini').innerHTML=art();
