@@ -270,14 +270,14 @@ let HL=null;
 const tipOf=L=>{try{const r=RV.items['tip:'+L.l];if(r&&r.st==='edit'&&r.tr)return r.tr}catch(e){}return L.tr};
 function a0Stars(n){return '<span class="hst">'+[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</span>'}
 function openHangul(){S.a0=S.a0||{};renderHangul();show('hangul');$('hList').scrollTop=0}
-function renderHangul(){const ko=S.lang==='ko';S.a0=S.a0||{};
+function renderHangul(){gtPre(A0L.map(x=>x.n),40);const ko=S.lang==='ko';S.a0=S.a0||{};
  $('hTitle').textContent=ko?'A0 · 한글':'A0 · Hangıl';
  $('hSub').textContent=ko?'글자를 눌러 소리와 단어를 배우고, 미니 퀴즈로 확인해요.':'Bir harfe dokun: sesini ve kelimelerini öğren, sonra mini testle pekiştir.';
  const tot=A0L.reduce((a,L)=>a+(S.a0[L.l]||0),0);$('hStars').innerHTML=`<i class="on"></i><b>${tot}</b><small>/ ${A0L.length*3}</small>`;
  $('hList').innerHTML=A0G.map(G=>`<section class="hsec"><div class="hsh"><h3>${esc(ko?G.ko:G.tr)}</h3><button class="hsecq" type="button" data-gt="${G.id}">${ko?'단원 테스트':'Bölüm testi'}</button></div>
   <div class="hgrid">${G.letters.map(L=>`<button class="htile${S.a0[L.l]?' done':''}" type="button" data-l="${L.l}"><b lang="ko">${L.l}</b><small lang="ko">${esc(L.n)}</small>${a0Stars(S.a0[L.l]||0)}</button>`).join('')}</div></section>`).join('')}
-function openLetter(l){$('hlesson').classList.remove('shake');const L=A0L.find(x=>x.l===l);if(!L)return;HL={L,G:L.g};show('hlesson');renderLearn();setTimeout(()=>sayA(L.n),350)}
-function renderLearn(){const L=HL.L,ko=S.lang==='ko',v=isV(L.l);
+function openLetter(l){$('hlesson').classList.remove('shake');const L=A0L.find(x=>x.l===l);if(!L)return;HL={L,G:L.g};show('hlesson');renderLearn();setTimeout(()=>sayA(L.n),120)}
+function renderLearn(){const L=HL.L,ko=S.lang==='ko',v=isV(L.l);gtPre([L.n,...L.w.map(w=>w[0])]);
  $('hlProg').style.width='0%';$('hlCount').textContent='';
  $('hlBody').innerHTML=`<div class="hcard"><span class="qkind">${ko?(v?'모음':'자음'):(v?'Ünlü':'Ünsüz')} · ${esc(ko?L.g.ko:L.g.tr)}</span>
   <div class="hbig" lang="ko">${L.l}</div>
@@ -335,6 +335,7 @@ function qReadW(L,w){const r=varOf(L,w);if(!r||!r.others.length)return qHearW(L,
  return{t:'readW',L,w,opts:shufA([w[0],...alts]).map(x=>({say:x,ok:x===w[0]}))}}
 function qMatch(L){const lets=[L,...pickN(poolOf(L,3),3,[L])];return{t:'match',L,lets:shufA(lets),auds:shufA(lets)}}
 function qDict(L){const{c,v}=sylFor(L),ans=syl(c,v);return{t:'dict',L,parts:[c,v],ans,say:ans}}
+const qSays=q=>q?[q.say,q.ans,q.w&&q.w[0],q.L&&q.L.n,...(q.opts||[]).map(o=>o.say),...(q.auds||[]).map(x=>x.n)]:[];
 function startLetterQuiz(){const L=HL.L,W=shufA(L.w),w=i=>W[i%W.length];
  HL.qs=[qHearL(L),qSeeL(L),qMatch(L),qHearS(L),qReadW(L,w(0)),qMiss(L,w(1)),qHearW(L,w(2)),qDict(L)];HL.i=0;HL.score=0;renderQ()}
 function startGroupTest(id){const G=A0G.find(g=>g.id===id);if(!G)return;HL={G,L:null};const mk=[qHearL,qHearS,qReadW,qMiss,qHearW,qSeeL,qMatch,qDict];
@@ -408,7 +409,7 @@ function mkWriter(host,strokes,opt={}){const NS='http://www.w3.org/2000/svg',sc=
   demo(){api.reset();locked=true;gh.innerHTML='';strokes.forEach((s,i)=>dT.push(setTimeout(()=>drawPath(gdm,s,'wdm',.45),i*600)));dT.push(setTimeout(()=>{gdm.innerHTML='';locked=false;hint()},strokes.length*600+700))},
   reveal(){gg.classList.remove('off')},get misses(){return tot},get count(){return strokes.length}};
  hint();return api}
-function renderQ(){$('hlesson').classList.remove('shake');const q=HL.qs[HL.i],ko=S.lang==='ko',n=HL.qs.length;
+function renderQ(){$('hlesson').classList.remove('shake');const q=HL.qs[HL.i],ko=S.lang==='ko',n=HL.qs.length;gtPre([...qSays(q),...qSays(HL.qs[HL.i+1])]);
  $('hlProg').style.width=(HL.i/n*100)+'%';$('hlCount').textContent=`${HL.i+1} / ${n}`;
  const ins={hearL:ko?'소리를 듣고 글자를 고르세요':'Dinle ve harfi seç',seeL:ko?'이 글자는 어떻게 읽을까요? 들어 보고 고르세요':'Bu harf nasıl okunur? Dinleyip seç',
   find:ko?'이 단어에 들어 있는 글자는?':'Bu kelimede hangi harf var?',hearW:ko?'소리를 듣고 단어를 고르세요':'Dinle ve kelimeyi seç',
@@ -426,7 +427,7 @@ function renderQ(){$('hlesson').classList.remove('shake');const q=HL.qs[HL.i],ko
    <div class="hbtns"><button class="secondary" type="button" data-act="wreset">${ko?'다시 쓰기':'Baştan yaz'}</button><button class="secondary" type="button" data-act="wgive">${ko?'모르겠어요':'Bilmiyorum'}</button></div>`;
   const ss=sylStrokes(q.parts[0],q.parts[1]);$('hFb').textContent=ko?'획 순서대로 써요. 틀리면 힌트가 나와요':'Çizgi sırasıyla yaz; yanlışta ipucu çıkar';
   HL.w=mkWriter($('wBox'),ss.st,{sc:ss.sc,outline:false,loose:true,onDone:m=>{if(HL.lock)return;HL.lock=true;hResult(q,m<=3,`<span lang="ko">${q.parts[0]} + ${q.parts[1]} = <em>${q.ans}</em></span> · ${m<=3?(ko?'잘 썼어요!':'Güzel yazdın!'):(ko?'완성했어요! 다음엔 더 정확하게':'Tamamladın! Bir dahakine daha az hata')}`,q.ans)}});
-  setTimeout(()=>sayA(q.say),300);return}
+  setTimeout(()=>sayA(q.say),120);return}
  let top='';
  if(q.t==='hearL'||q.t==='hearW'||q.t==='hearS')top=`<button class="hbigsay" type="button" data-say="${esc(q.say)}" aria-label="${ko?'다시 듣기':'Tekrar dinle'}">${SPK}</button>`;
  else if(q.t==='seeL')top=`<div class="hbig" lang="ko">${q.L.l}</div>`;
@@ -438,9 +439,9 @@ function renderQ(){$('hlesson').classList.remove('shake');const q=HL.qs[HL.i],ko
   :`<button class="answer hopt${q.t==='hearW'?' wd':''}" type="button" data-i="${i}" lang="ko">${esc(o.lab)}</button>`).join('');
  $('hlBody').innerHTML=`<div class="hcard q"><p class="qins">${ins}</p>${top}<p class="hfb" id="hFb"></p></div>
   <div class="answers h${q.opts.length}">${opts}</div>${aud?`<button class="primary hgo" type="button" data-act="pick" disabled>${ko?'이 소리예요':'Bu ses'}</button>`:''}`;
- if(q.say)setTimeout(()=>sayA(q.say),300)}
+ if(q.say)setTimeout(()=>sayA(q.say),120)}
 function hResult(q,ok,fb,say){if(ok){HL.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');s.addEventListener('animationend',()=>s.classList.remove('shake'),{once:true})}
- $('hFb').innerHTML=fb;if(say)setTimeout(()=>sayA(say),400);
+ $('hFb').innerHTML=fb;if(say)setTimeout(()=>sayA(say),250);
  setTimeout(()=>{if(!HL||HL.qs[HL.i]!==q)return;HL.i++;HL.i<HL.qs.length?renderQ():hFinish()},ok?1600:2600)}
 function hAnswer(i){if(HL.lock||i==null)return;const q=HL.qs[HL.i],o=q.opts[i],L=q.L;HL.lock=true;
  [...$('hlBody').querySelectorAll('.answer')].forEach((b,k)=>{if(q.opts[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('no');b.disabled=true});
@@ -521,7 +522,7 @@ function start(kind,items){
  const queue=items||(kind==='review'?shuffle(S.retry.map(id=>BYID.get(id)).filter(Boolean)).slice(0,20):buildQueue());
  if(!queue.length)return;
  state={kind,queue,index:0,phase:'q',bonus:false,entry:null,options:[],correct:0,answered:0,xp:0,streak:0,bestStreak:0,mistakes:new Map(),offerBonus:false,chosen:null};
- deck=null;show('game');ask(false);
+ deck=null;gtPre(queue.slice(0,3).map(sayText));show('game');ask(false);
 }
 const sayText=e=>e.hanja?(e.ko.match(/\((.+?)\)/)||[,e.ko])[1]:e.ko;
 function ask(bonus){
@@ -538,6 +539,7 @@ function ask(bonus){
  $('tLine').hidden=!S.timer;state.secs=secs;
  if(S.timer){state.deadline=performance.now()+secs*1000;tick();timer=setInterval(tick,100)}else $('gTime').textContent='';
  if(S.auto)speak(sayText(state.entry));
+ gtPre(state.queue.slice(state.index+1,state.index+3).map(sayText));
  $('answers').querySelector('button').focus({preventScroll:true});
 }
 function renderQuestionText(){
@@ -629,6 +631,7 @@ function renderCard(){
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
  $('kNo').textContent=t('kNoBtn');$('kYes').textContent=t('kYesBtn');
  if(S.auto)speak(sayText(w));
+ gtPre([...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
 }
 $('flip').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();speak(sayText(BYID.get(s.dataset.say)),true);return}$('flip').classList.toggle('on')});
 function cardAnswer(knew){
@@ -893,7 +896,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['6.1','2026-11-29',{tr:['Ses çalarken hoparlör düğmesi yanıp söner, böylece sesin çaldığını görürsün','Hangıl mini testi iyileştirildi: eşleştirmede önce sesi dinle sonra harfi seç; yeni sorular "dinle → heceyi seç" ve "kelimeyi oku → doğru okunuşu seç"; dikte artık daha esnek (birebir aynı yazmak gerekmiyor)'],ko:['소리가 재생되는 동안 스피커 버튼이 반짝이며 재생 중임을 표시','한글 미니 퀴즈 개선: 짝 맞추기는 소리를 먼저 듣고 글자 고르기, 새 문제 "듣고 글자 고르기"·"단어 읽고 맞는 발음 고르기", 받아쓰기 판정 완화']}],
+ ['6.1','2026-11-29',{tr:['Ses çalarken hoparlör düğmesi yanıp söner, böylece sesin çaldığını görürsün','Sıradaki soruların sesleri önceden indirilir, ses daha hızlı çıkar','Hangıl mini testi iyileştirildi: eşleştirmede önce sesi dinle sonra harfi seç; yeni sorular "dinle → heceyi seç" ve "kelimeyi oku → doğru okunuşu seç"; dikte artık daha esnek (birebir aynı yazmak gerekmiyor)'],ko:['소리가 재생되는 동안 스피커 버튼이 반짝이며 재생 중임을 표시','다음 문제 음성을 미리 받아 두어 소리가 더 빨리 나옴','한글 미니 퀴즈 개선: 짝 맞추기는 소리를 먼저 듣고 글자 고르기, 새 문제 "듣고 글자 고르기"·"단어 읽고 맞는 발음 고르기", 받아쓰기 판정 완화']}],
  ['6.0','2026-11-29',{tr:['Hangıl yazma yenilendi: kelimelerden sonra ayrı bir yazma ekranı; harfi çizgi çizgi doğru sırayla yazınca harf tamamlanıyor (Hanzi Writer gibi), "Sırayı göster" ile çizim sırası','Dikte sorusu da çizgi sırasıyla: duyduğun heceyi (가, 마…) yaz'],ko:['한글 쓰기 개편: 단어 다음 별도 쓰기 화면, 획 순서대로 맞게 쓰면 글자가 완성(Hanzi Writer 방식), "순서 보기"로 필순 애니메이션','받아쓰기도 획 단위로: 들리는 글자(가, 마…)를 순서대로 써서 완성']}],
  ['5.9','2026-11-29',{tr:['Aslı\'nın kontrolü: 식상하다 = sıkıcı, klişe, bayat, bıkkınlık veren olmak (argo: bayık)'],ko:['아슬르 검수: 식상하다 뜻 보완 (bayat, bıkkınlık veren, 속어 bayık 추가)']}],
  ['5.8','2026-11-29',{tr:['Aslı\'nın kontrolü uygulandı: Hangıl telaffuz ipuçları (ㅢ = ıy) ve 4 kelime düzeltmesi (가까이, 자기소개서를 쓰다, 담다, 돌탑)'],ko:['아슬르 검수 반영: 한글 발음 팁(ㅢ = ıy), 단어 4개 수정(가까이, 자기소개서를 쓰다, 담다, 돌탑)']}],
@@ -1220,7 +1223,7 @@ const BGM=(()=>{
 $('bMusic').onclick=()=>{S.music=!S.music;save();renderSettings();if(S.music)BGM.start();else{BGM.stop();npShow(null)}};
 $('vol').addEventListener('input',e=>{S.vol=+e.target.value;save();BGM.setVol()});
 document.addEventListener('visibilitychange',()=>{document.hidden?BGM.pause():BGM.resume()});
-function voiceBusy(){try{return speechSynthesis.speaking||(!GTA.paused&&!GTA.ended)||(typeof GDA!=='undefined'&&!GDA.paused&&!GDA.ended)}catch(err){return false}}
+function voiceBusy(){try{return speechSynthesis.speaking||(!GTcur.paused&&!GTcur.ended)||(typeof GDA!=='undefined'&&!GDA.paused&&!GDA.ended)}catch(err){return false}}
 document.addEventListener('pointerdown',()=>setTimeout(()=>BGM.wake(),1500),{capture:true});
 setInterval(()=>BGM.wake(),2500);
 
@@ -1351,6 +1354,13 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;setTimeout(pickVoice,8
 // Google Çeviri sesi (internet gerekir; olmazsa cihaz sesine döner)
 const GTA=new Audio();GTA.preload='auto';try{GTA.referrerPolicy='no-referrer';GTA.crossOrigin=null}catch(e){}
 let gtUnlocked=false;
+// Google ses önbelleği: sıradaki sesleri önceden indir, dokununca hemen çal
+const GTC=new Map();let GTcur=GTA;
+const gtSrc=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(String(t).slice(0,190));
+function gtPre(list,max){try{if(S.voice!=='gt'||navigator.onLine===false)return;
+ [...new Set((list||[]).filter(Boolean).map(String))].slice(0,max||14).forEach((t,i)=>{const src=gtSrc(t);if(GTC.has(src)){const a=GTC.get(src);GTC.delete(src);GTC.set(src,a);return}
+  const a=new Audio();a.preload='auto';try{a.referrerPolicy='no-referrer'}catch(e){}GTC.set(src,a);setTimeout(()=>{if(GTC.get(src)!==a)return;a.src=src;try{a.load()}catch(e){}},i*60);
+  while(GTC.size>90){const k=GTC.keys().next().value,o=GTC.get(k);if(o===GTcur)break;GTC.delete(k);try{o.removeAttribute('src');o.load()}catch(e){}}})}catch(e){}}
 const SILENT=(()=>{const n=800,b=new ArrayBuffer(44+n),d=new DataView(b),w=(o,t)=>{for(let k=0;k<t.length;k++)d.setUint8(o+k,t.charCodeAt(k))};
  w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);for(let k=0;k<n;k++)d.setUint8(44+k,128);
  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
@@ -1367,22 +1377,25 @@ function sayOn(btn){if(sayBtn)sayBtn.classList.remove('on');sayBtn=btn;btn.class
 document.addEventListener('click',e=>{const b=e.target.closest('.say,.hbigsay,.haud,.hmR');if(b&&!b.disabled)sayOn(b)},true);
 let ttsT=null;function ttsWait(on){clearTimeout(ttsT);document.body.classList.toggle('tts-wait',on);if(on)ttsT=setTimeout(()=>document.body.classList.remove('tts-wait'),2500)}
 function speakDevice(text,male){
- if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';
+ if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';
  const v=male?(maleReal||voice):voice;if(v)u.voice=v;
  const r=+S.rate||1;u.rate=r;
  u.pitch=male?(maleReal?1:.65):S.voice==='low1'?.8:S.voice==='low2'?.62:(v&&FEMALE.test(v.name)||S.voice)?1:1.15;
  window.__utt=u;BGM.duck(true);ttsWait(true);u.onstart=()=>ttsWait(false);u.onend=u.onerror=()=>{if(window.__utt===u)window.__utt=null;ttsWait(false);BGM.duck(false)};speechSynthesis.speak(u)}
 function speakGT(text){
  try{if(speechSynthesis.speaking)speechSynthesis.cancel()}catch(e){}
- let done=false;const fail=()=>{if(done)return;done=true;BGM.duck(false);try{speakDevice(text,false)}catch(e){}};
- GTA.onended=()=>{done=true;BGM.duck(false)};GTA.onerror=fail;
- const src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(text.slice(0,190));
- if(GTA.src===src&&GTA.readyState>=2){try{GTA.currentTime=0}catch(e){}}else GTA.src=src;
- const r=+S.rate||1;try{GTA.preservesPitch=true;GTA.playbackRate=Math.max(.35,r)}catch(e){}
- BGM.duck(true);const p=GTA.play();if(p&&p.catch)p.catch(fail)}
+ const src=gtSrc(text),r=+S.rate||1;let done=false;
+ const fail=()=>{if(done)return;done=true;BGM.duck(false);try{speakDevice(text,false)}catch(e){}};
+ const playOn=(a,onFail)=>{GTcur=a;a.onended=()=>{done=true;BGM.duck(false)};a.onerror=onFail;
+  try{a.preservesPitch=true;a.playbackRate=Math.max(.35,r)}catch(e){}try{a.currentTime=0}catch(e){}
+  BGM.duck(true);const p=a.play();if(p&&p.catch)p.catch(onFail)};
+ const pre=GTC.get(src);
+ // önceden indirilmiş ses varsa onu çal (iOS engellerse normal yola dön)
+ if(pre&&pre.readyState>=2&&!pre.error){playOn(pre,()=>{if(done)return;pre.onerror=null;GTA.src=src;playOn(GTA,fail)});return}
+ if(GTA.src!==src||GTA.readyState<2)GTA.src=src;playOn(GTA,fail)}
 function speak(text,force){
  if(!S.auto&&!force)return;lastSpeak=performance.now();
- try{try{GTA.pause()}catch(e){}
+ try{try{GTA.pause();if(GTcur!==GTA)GTcur.pause()}catch(e){}
   if(S.voice==='gt'&&navigator.onLine!==false)speakGT(text);else speakDevice(text,S.voice==='male')}catch(e){}
 }
 
