@@ -916,6 +916,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['6.4','2026-11-29',{tr:["Cihazda Korece ses yoksa (ör. bazı Windows tarayıcıları) uygulama artık garip ses çıkarmaz, otomatik olarak Google'ın Korece sesini kullanır"],ko:['기기에 한국어 음성이 없으면(일부 윈도우 브라우저 등) 이상한 소리 대신 자동으로 Google 한국어 음성 사용']}],
  ['6.3','2026-11-29',{tr:["iPhone'da Hangıl dersinde okuma artık temiz ve hızlı: ders sırasında fon müziği ve efekt sesleri susar, listeye dönünce müzik geri gelir"],ko:['아이폰에서 한글 레슨 음성 끊김·지연 개선: 레슨 중에는 배경음악과 효과음을 멈추고, 목록으로 나오면 음악이 다시 나옴']}],
  ['6.2','2026-11-29',{tr:['Hangıl: bugün aynı okunan ünlüler (ㅐ/ㅔ, ㅒ/ㅖ, ㅙ/ㅞ/ㅚ) ses sorularında artık birlikte çıkmaz','ㅐ/ㅔ ve ㅙ/ㅞ/ㅚ için yeni soru: anlamına bak, doğru yazılışı seç (개 köpek / 게 yengeç); ㅒ/ㅖ ayırt etme sorusu yok; öğrenme kartında karşılaştırma kelimeleri, dikte sorusunda ünlü ipucu'],ko:['한글: 소리가 같은 모음(ㅐ/ㅔ, ㅒ/ㅖ, ㅙ/ㅞ/ㅚ)은 소리 문제에서 함께 나오지 않음','ㅐ/ㅔ, ㅙ/ㅞ/ㅚ는 뜻을 보고 철자 고르기 문제(개/게)로 연습(ㅒ/ㅖ 구별 문제는 없음), 배우기 카드에 비교 단어, 받아쓰기에 모음 힌트']}],
  ['6.1','2026-11-29',{tr:['Ses çalarken hoparlör düğmesi yanıp söner, böylece sesin çaldığını görürsün','Sıradaki soruların sesleri önceden indirilir, ses daha hızlı çıkar','Hangıl mini testi iyileştirildi: eşleştirmede önce sesi dinle sonra harfi seç; yeni sorular "dinle → heceyi seç" ve "kelimeyi oku → doğru okunuşu seç"; dikte artık daha esnek (birebir aynı yazmak gerekmiyor)'],ko:['소리가 재생되는 동안 스피커 버튼이 반짝이며 재생 중임을 표시','다음 문제 음성을 미리 받아 두어 소리가 더 빨리 나옴','한글 미니 퀴즈 개선: 짝 맞추기는 소리를 먼저 듣고 글자 고르기, 새 문제 "듣고 글자 고르기"·"단어 읽고 맞는 발음 고르기", 받아쓰기 판정 완화']}],
@@ -1385,7 +1386,8 @@ let gtUnlocked=false;
 // Google ses önbelleği: sıradaki sesleri önceden indir, dokununca hemen çal
 const GTC=new Map();let GTcur=GTA;
 const gtSrc=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(String(t).slice(0,190));
-function gtPre(list,max){try{if(S.voice!=='gt'||navigator.onLine===false)return;
+function noKoVoice(){try{return speechSynthesis.getVoices().length>0&&!KOV.length||!('speechSynthesis' in window)}catch(e){return true}}
+function gtPre(list,max){try{if((S.voice!=='gt'&&!noKoVoice())||navigator.onLine===false)return;
  [...new Set((list||[]).filter(Boolean).map(String))].slice(0,max||14).forEach((t,i)=>{const src=gtSrc(t);if(GTC.has(src)){const a=GTC.get(src);GTC.delete(src);GTC.set(src,a);return}
   const a=new Audio();a.preload='auto';try{a.referrerPolicy='no-referrer'}catch(e){}GTC.set(src,a);setTimeout(()=>{if(GTC.get(src)!==a)return;a.src=src;try{a.load()}catch(e){}},i*60);
   while(GTC.size>90){const k=GTC.keys().next().value,o=GTC.get(k);if(o===GTcur)break;GTC.delete(k);try{o.removeAttribute('src');o.load()}catch(e){}}})}catch(e){}}
@@ -1414,7 +1416,7 @@ function speakDevice(text,male){
 function speakGT(text){
  try{if(speechSynthesis.speaking)speechSynthesis.cancel()}catch(e){}
  const src=gtSrc(text),r=+S.rate||1;let done=false;
- const fail=()=>{if(done)return;done=true;BGM.duck(false);try{speakDevice(text,false)}catch(e){}};
+ const fail=()=>{if(done)return;done=true;BGM.duck(false);if(noKoVoice())return;try{speakDevice(text,false)}catch(e){}};
  const playOn=(a,onFail)=>{GTcur=a;a.onended=()=>{done=true;BGM.duck(false)};a.onerror=onFail;
   try{a.preservesPitch=true;a.playbackRate=Math.max(.35,r)}catch(e){}try{a.currentTime=0}catch(e){}
   BGM.duck(true);const p=a.play();if(p&&p.catch)p.catch(onFail)};
@@ -1425,7 +1427,8 @@ function speakGT(text){
 function speak(text,force){
  if(!S.auto&&!force)return;lastSpeak=performance.now();
  try{try{GTA.pause();if(GTcur!==GTA)GTcur.pause()}catch(e){}
-  if(S.voice==='gt'&&navigator.onLine!==false)speakGT(text);else speakDevice(text,S.voice==='male')}catch(e){}
+  // cihazda Korece ses yoksa (ör. Windows'ta Firefox) yabancı ses Hangıl'ı garip okur → Google sesine geç
+  if((S.voice==='gt'||noKoVoice())&&navigator.onLine!==false)speakGT(text);else speakDevice(text,S.voice==='male')}catch(e){}
 }
 
 // ---------- uygulama içi tarayıcı → Chrome ----------
