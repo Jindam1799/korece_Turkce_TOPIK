@@ -265,7 +265,7 @@ const isV=l=>JUNG.includes(l);
 const shufA=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const pickN=(arr,n,ex)=>shufA(arr.filter(x=>!ex.includes(x))).slice(0,n);
 const sameKind=L=>A0L.filter(x=>isV(x.l)===isV(L.l));
-const sayA=t=>{try{speak(t,true)}catch(e){}};
+const sayA=t=>{try{speak(t,true)}catch(e){}try{const bd=$('hlBody'),b=bd&&([...bd.querySelectorAll('[data-say]')].find(x=>x.dataset.say===t)||bd.querySelector('.hbigsay')||$('hlesson').querySelector('.hbigsay'));if(b&&b.offsetParent)sayOn(b)}catch(e){}};
 let HL=null;
 const tipOf=L=>{try{const r=RV.items['tip:'+L.l];if(r&&r.st==='edit'&&r.tr)return r.tr}catch(e){}return L.tr};
 function a0Stars(n){return '<span class="hst">'+[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</span>'}
@@ -893,7 +893,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['6.1','2026-11-29',{tr:['Hangıl mini testi iyileştirildi: eşleştirmede önce sesi dinle sonra harfi seç; yeni sorular "dinle → heceyi seç" ve "kelimeyi oku → doğru okunuşu seç"; dikte artık daha esnek (birebir aynı yazmak gerekmiyor)'],ko:['한글 미니 퀴즈 개선: 짝 맞추기는 소리를 먼저 듣고 글자 고르기, 새 문제 "듣고 글자 고르기"·"단어 읽고 맞는 발음 고르기", 받아쓰기 판정 완화']}],
+ ['6.1','2026-11-29',{tr:['Ses çalarken hoparlör düğmesi yanıp söner, böylece sesin çaldığını görürsün','Hangıl mini testi iyileştirildi: eşleştirmede önce sesi dinle sonra harfi seç; yeni sorular "dinle → heceyi seç" ve "kelimeyi oku → doğru okunuşu seç"; dikte artık daha esnek (birebir aynı yazmak gerekmiyor)'],ko:['소리가 재생되는 동안 스피커 버튼이 반짝이며 재생 중임을 표시','한글 미니 퀴즈 개선: 짝 맞추기는 소리를 먼저 듣고 글자 고르기, 새 문제 "듣고 글자 고르기"·"단어 읽고 맞는 발음 고르기", 받아쓰기 판정 완화']}],
  ['6.0','2026-11-29',{tr:['Hangıl yazma yenilendi: kelimelerden sonra ayrı bir yazma ekranı; harfi çizgi çizgi doğru sırayla yazınca harf tamamlanıyor (Hanzi Writer gibi), "Sırayı göster" ile çizim sırası','Dikte sorusu da çizgi sırasıyla: duyduğun heceyi (가, 마…) yaz'],ko:['한글 쓰기 개편: 단어 다음 별도 쓰기 화면, 획 순서대로 맞게 쓰면 글자가 완성(Hanzi Writer 방식), "순서 보기"로 필순 애니메이션','받아쓰기도 획 단위로: 들리는 글자(가, 마…)를 순서대로 써서 완성']}],
  ['5.9','2026-11-29',{tr:['Aslı\'nın kontrolü: 식상하다 = sıkıcı, klişe, bayat, bıkkınlık veren olmak (argo: bayık)'],ko:['아슬르 검수: 식상하다 뜻 보완 (bayat, bıkkınlık veren, 속어 bayık 추가)']}],
  ['5.8','2026-11-29',{tr:['Aslı\'nın kontrolü uygulandı: Hangıl telaffuz ipuçları (ㅢ = ıy) ve 4 kelime düzeltmesi (가까이, 자기소개서를 쓰다, 담다, 돌탑)'],ko:['아슬르 검수 반영: 한글 발음 팁(ㅢ = ıy), 단어 4개 수정(가까이, 자기소개서를 쓰다, 담다, 돌탑)']}],
@@ -1364,7 +1364,7 @@ document.addEventListener('pointerdown',()=>ttsWarmUp(),{capture:true,once:true}
 let sayBtn=null,sayPoll=null;
 function sayOn(btn){if(sayBtn)sayBtn.classList.remove('on');sayBtn=btn;btn.classList.add('on');clearInterval(sayPoll);const t0=performance.now();
  sayPoll=setInterval(()=>{const el=performance.now()-t0;if(el>8000||(el>700&&!voiceBusy())){clearInterval(sayPoll);btn.classList.remove('on');if(sayBtn===btn)sayBtn=null}},150)}
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b)sayOn(b)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.say,.hbigsay,.haud,.hmR');if(b&&!b.disabled)sayOn(b)},true);
 let ttsT=null;function ttsWait(on){clearTimeout(ttsT);document.body.classList.toggle('tts-wait',on);if(on)ttsT=setTimeout(()=>document.body.classList.remove('tts-wait'),2500)}
 function speakDevice(text,male){
  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';
