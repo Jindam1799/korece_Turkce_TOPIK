@@ -266,7 +266,7 @@
 한류|Kore dalgası (Hallyu)|한류 열풍=Kore dalgası çılgınlığı;한류 스타=Hallyu yıldızı
 열풍|çılgınlık, furya|열풍이 불다=furya başlamak;케이팝 열풍=K-pop çılgınlığı
 기도|dua|기도를 하다=dua etmek;간절한 기도=içten dua
-돌탑|taş yığını (dilek taşları)|돌탑을 쌓다=taş yığını yapmak;돌탑에 소원을 빌다=taş yığınına dilek dilemek
+돌탑|taş yığını (dilek taşları)|돌탑을 쌓다=taş kule dikmek;돌탑에 소원을 빌다=taş kuleye dilek dilemek
 공모전|yarışma (eser başvurulu)|공모전에 응모하다=yarışmaya başvurmak;사진 공모전=fotoğraf yarışması
 예술가|sanatçı|유명한 예술가=ünlü sanatçı;예술가의 작품=sanatçının eseri
 마술|sihirbazlık|마술을 보여 주다=sihirbazlık göstermek;마술사=sihirbaz

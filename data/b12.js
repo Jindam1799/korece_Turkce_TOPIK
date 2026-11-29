@@ -278,7 +278,7 @@
 직장 동료|iş arkadaşı|직장 동료와 친하다=iş arkadaşıyla yakın olmak;직장 동료들과 회식하다=iş arkadaşlarıyla yemeğe çıkmak
 적성에 맞다|yeteneğine uygun olmak|일이 적성에 맞다=işin yeteneğe uygun olması;적성 검사=yetenek testi
 이력서를 쓰다|özgeçmiş yazmak|이력서를 꼼꼼히 쓰다=özgeçmişi dikkatle yazmak;이력서 사진=özgeçmiş fotoğrafı
-자기소개서를 쓰다|kendini tanıtma yazısı yazmak|자기소개서를 제출하다=kendini tanıtma yazısını teslim etmek;자기소개서 내용=kendini tanıtma yazısının içeriği
+자기소개서를 쓰다|özgeçmiş/tanıtma yazısı yazmak|자기소개서를 제출하다=özgeçmişi teslim etmek;자기소개서 내용=özgeçmiş içeriği
 입사 지원서를 내다|iş başvurusu yapmak|여러 회사에 지원서를 내다=birçok şirkete başvuru yapmak;지원 마감=başvuru son tarihi
 면접을 보다|mülakata girmek|회사에서 면접을 보다=şirkette mülakata girmek;면접 준비=mülakat hazırlığı
 입사하다|şirkete girmek|대기업에 입사하다=büyük şirkete girmek;입사 첫날=işe giriş ilk günü
@@ -540,7 +540,7 @@
 즐기다|tadını çıkarmak|음악을 즐기다=müzikten keyif almak;여행을 즐기다=seyahatin tadını çıkarmak
 통하다|anlaşmak, geçmek|말이 통하다=anlaşabilmek;바람이 잘 통하다=havanın iyi dolaşması (havadar olmak)
 붙이다|yapıştırmak|우표를 붙이다=pul yapıştırmak;포스터를 붙이다=afiş asmak
-담다|(içine) koymak (kap/kase/çanak)|그릇에 담다=kaseye/çanağa koymak;봉투에 담다=poşete koymak
+담다|koymak (kase)|그릇에 담다=kaseye koymak;봉투에 담다=poşete koymak
 비비다|karıştırmak, ovmak|밥을 비비다=pilavı karıştırmak;눈을 비비다=gözlerini ovmak
 일어나다|meydana gelmek|사고가 일어나다=kaza meydana gelmek;문제가 일어나다=sorun çıkmak
 둘러보다|etrafı gezmek|가게를 둘러보다=dükkânı gezmek;주위를 둘러보다=etrafa bakınmak

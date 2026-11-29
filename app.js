@@ -824,6 +824,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['5.8','2026-11-29',{tr:['Aslı\'nın kontrolü uygulandı: Hangıl telaffuz ipuçları (ㅢ = ıy) ve 4 kelime düzeltmesi (가까이, 자기소개서를 쓰다, 담다, 돌탑)'],ko:['아슬르 검수 반영: 한글 발음 팁(ㅢ = ıy), 단어 4개 수정(가까이, 자기소개서를 쓰다, 담다, 돌탑)']}],
  ['5.7','2026-11-29',{tr:['Hangıl\'a yeni oyunlar: ünsüz + ünlü birleştirme, eksik heceyi bulma, harf-ses eşleştirme','Yazma: harfin üzerinden parmakla geç; dikte: duyduğun heceyi (가, 마…) kendin yaz, uygulama şekli kontrol etsin'],ko:['한글에 새 게임: 자음+모음 합치기, 빈칸 글자 채우기, 글자-소리 짝 맞추기','쓰기: 글자 따라 쓰기, 받아쓰기(가·마 등 들리는 글자를 직접 쓰면 모양을 확인)']}],
  ['5.6','2026-11-29',{tr:['A0 adı Türkçeye uygun olarak Hangıl oldu','Kontrol modunda yeni bölüm: A0 · Telaffuz ipuçları (40 harfin Türkçe ipuçları kontrol edilip düzeltilebilir)'],ko:['A0 이름을 튀르키예어 표기 Hangıl로 변경','검수 모드에 A0 · 발음 팁 추가: 40글자의 튀르키예어 발음 팁을 검수·수정할 수 있어요']}],
  ['5.5','2026-11-29',{tr:['YENİ: A0 · Hangıl! 40 harf (ünlüler ve ünsüzler), her harfin okunuşu, Türkçe telaffuz ipuçları ve 192 örnek kelime','Her harf için mini test: dinle → harfi seç, harfi gör → sesi seç, kelimedeki harfi bul, dinle → kelimeyi seç; bölüm testleri ve yıldızlar'],ko:['새 기능: A0 · 한글! 자음·모음 40자, 글자 이름 읽기, 튀르키예어 발음 팁, 예시 단어 192개','글자마다 미니 퀴즈(듣고 글자 고르기, 글자 보고 소리 고르기, 단어 속 글자 찾기, 듣고 단어 고르기), 단원 테스트와 별']}],

@@ -424,7 +424,7 @@
 하나씩|birer birer|하나씩 해결하다=birer birer çözmek;하나씩 설명하다=tek tek açıklamak
 앞으로|bundan sonra|앞으로 잘 부탁해요=bundan sonra da iyi anlaşalım;앞으로의 계획=gelecek planları
 순서대로|sırayla|순서대로 줄을 서다=sırayla kuyruğa girmek;순서대로 말하다=sırayla anlatmak
-가까이|yakında olmak, yakınında olmak|가까이 오다=yakına gelmek;가까이 살다=yakında oturmak
+가까이|yakın, yakında|가까이 오다=yakına gelmek;가까이 살다=yakında oturmak
 그냥|sadece, öylesine|그냥 집에 있다=sadece evde kalmak;그냥 물어봤어요=öylesine sordum
 가장|en|가장 좋아하다=en çok sevmek;가장 중요한 것=en önemli şey
 곧|yakında, birazdan|곧 도착하다=birazdan varmak;곧 시작하다=yakında başlamak
