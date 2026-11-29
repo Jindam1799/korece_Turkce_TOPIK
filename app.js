@@ -247,7 +247,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  const lw=curLevel().words,ln=lw.filter(w=>status(w)==='ok').length;
  $('progSmall').textContent=`${S.lang==='ko'&&curLevel().nameKo?curLevel().nameKo:curLevel().name} · ${ln} / ${lw.length}`;
  $('progBar').style.width=(ln/lw.length*100)+'%';
- $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (자음·모음)':'A0 · Hangul (alfabe)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
+ $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (자음·모음)':'A0 · Hangıl (alfabe)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('');
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');
@@ -267,10 +267,11 @@ const pickN=(arr,n,ex)=>shufA(arr.filter(x=>!ex.includes(x))).slice(0,n);
 const sameKind=L=>A0L.filter(x=>isV(x.l)===isV(L.l));
 const sayA=t=>{try{speak(t,true)}catch(e){}};
 let HL=null;
+const tipOf=L=>{try{const r=RV.items['tip:'+L.l];if(r&&r.st==='edit'&&r.tr)return r.tr}catch(e){}return L.tr};
 function a0Stars(n){return '<span class="hst">'+[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</span>'}
 function openHangul(){S.a0=S.a0||{};renderHangul();show('hangul');$('hList').scrollTop=0}
 function renderHangul(){const ko=S.lang==='ko';S.a0=S.a0||{};
- $('hTitle').textContent=ko?'A0 · 한글':'A0 · Hangul';
+ $('hTitle').textContent=ko?'A0 · 한글':'A0 · Hangıl';
  $('hSub').textContent=ko?'글자를 눌러 소리와 단어를 배우고, 미니 퀴즈로 확인해요.':'Bir harfe dokun: sesini ve kelimelerini öğren, sonra mini testle pekiştir.';
  const tot=A0L.reduce((a,L)=>a+(S.a0[L.l]||0),0);$('hStars').innerHTML=`<i class="on"></i><b>${tot}</b><small>/ ${A0L.length*3}</small>`;
  $('hList').innerHTML=A0G.map(G=>`<section class="hsec"><div class="hsh"><h3>${esc(ko?G.ko:G.tr)}</h3><button class="hsecq" type="button" data-gt="${G.id}">${ko?'단원 테스트':'Bölüm testi'}</button></div>
@@ -281,7 +282,7 @@ function renderLearn(){const L=HL.L,ko=S.lang==='ko',v=isV(L.l);
  $('hlBody').innerHTML=`<div class="hcard"><span class="qkind">${ko?(v?'모음':'자음'):(v?'Ünlü':'Ünsüz')} · ${esc(ko?L.g.ko:L.g.tr)}</span>
   <div class="hbig" lang="ko">${L.l}</div>
   <button class="hname" type="button" data-say="${esc(L.n)}">${SPK}<span lang="ko">${esc(L.n)}</span></button>
-  <p class="htip">${esc(ko?L.ko:L.tr)}</p></div>
+  <p class="htip">${esc(ko?L.ko:tipOf(L))}</p></div>
   <h3 class="hwt">${ko?'이 글자가 들어간 단어 (눌러서 듣기)':'Bu harfin geçtiği kelimeler (dinlemek için dokun)'}</h3>
   <div class="hwords">${L.w.map(([w,t])=>`<button class="hword" type="button" data-say="${esc(w)}"><b lang="ko">${hiW(w,L.l)}</b><small>${esc(t)}</small>${SPK}</button>`).join('')}</div>
   <button class="primary hgo" type="button" data-act="quiz">${ko?'미니 퀴즈 시작':'Mini teste başla'} →</button>`;
@@ -339,8 +340,8 @@ $('hlBody').addEventListener('click',e=>{
  else if(act==='next'){openLetter(A0L[A0L.indexOf(HL.L)+1].l)}else if(act==='hub'){HL=null;openHangul()}});
 $('hBack').onclick=()=>{show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
 $('hlBack').onclick=()=>{HL=null;openHangul()};
-function openSoon(){const ko=S.lang==='ko';$('soonArt').innerHTML=art();$('soonBadge').textContent=ko?'개발 중':'Geliştiriliyor';$('soonTitle').textContent=ko?'A0 · 한글':'A0 · Hangul';
- $('soonTxt').textContent=ko?'자음·모음과 글자마다 대표 단어 5개로 소리와 발음을 익히는 새 게임을 만들고 있어요. 곧 만나요!':'Ünsüzleri, ünlüleri ve her harf için 5 örnek kelimeyle Hangul\'un seslerini ve telaffuzunu öğreten yeni bir oyun hazırlıyoruz. Çok yakında!';
+function openSoon(){const ko=S.lang==='ko';$('soonArt').innerHTML=art();$('soonBadge').textContent=ko?'개발 중':'Geliştiriliyor';$('soonTitle').textContent=ko?'A0 · 한글':'A0 · Hangıl';
+ $('soonTxt').textContent=ko?'자음·모음과 글자마다 대표 단어 5개로 소리와 발음을 익히는 새 게임을 만들고 있어요. 곧 만나요!':'Ünsüzleri, ünlüleri ve her harf için 5 örnek kelimeyle Hangıl\'ın seslerini ve telaffuzunu öğreten yeni bir oyun hazırlıyoruz. Çok yakında!';
  $('soonOk').textContent=ko?'확인':'Tamam';$('mSoon').hidden=false}
 $('soonOk').onclick=()=>{$('mSoon').hidden=true};$('mSoon').addEventListener('click',e=>{if(e.target.id==='mSoon')$('mSoon').hidden=true});
 $('selUnit').onchange=e=>{S.unit=e.target.value;save();renderHome()};
@@ -663,6 +664,9 @@ let RV={items:{}};try{RV=JSON.parse(localStorage.getItem('deongeoriReview')||'{"
 RV.drafts=RV.drafts||{};
 const rvSave=()=>{try{localStorage.setItem('deongeoriReview',JSON.stringify(RV))}catch(e){}};
 let rvLv=null,rvUnit='all',rvFilter='all',rvList=[],rvI=0;
+// A0 telaffuz ipuçları da kontrol edilebilir (yalnızca Türkçe ipucu metni)
+const TIPLV=(()=>{const units=(window.A0||[]).map(G=>({key:G.tr,words:G.letters.map(L=>({id:'tip:'+L.l,lv:'A0-tip',ko:L.l,n:L.n,tr:L.tr,pairs:[],unit:G.tr}))}));return{id:'__TIP',name:'A0 · Telaffuz ipuçları',units,words:units.flatMap(u=>u.words)}})();
+const rvL=id=>id==='__TIP'?TIPLV:lvById(id);const rvTip=()=>rvLv==='__TIP';
 const NEWSET=new Set(window.NEW_WORDS||[]);const isNew=w=>NEWSET.has(w.id);
 // nerede kaldığını hatırla
 function rvSavePos(){const w=rvList[rvI];RV.pos={lv:rvLv,unit:rvUnit,filter:rvFilter,id:w?w.id:null};rvSave()}
@@ -672,13 +676,13 @@ function rvDraft(){const w=rvList[rvI];if(!w)return;const v=rvRead(),r=RV.items[
 const rvOrig=w=>({tr:w.tr,pairs:w.pairs.map(p=>[p.ko,p.tr])});
 function rvCur(w){const r=RV.items[w.id];return r&&r.st!=='del'&&r.tr!=null?{tr:r.tr,pairs:r.pairs}:rvOrig(w)}
 function rvBuild(){
- const L=lvById(rvLv);let ws=rvUnit==='all'?L.words:(L.units.find(u=>u.key===rvUnit)||L).words;
+ const L=rvL(rvLv);let ws=rvUnit==='all'?L.words:(L.units.find(u=>u.key===rvUnit)||L).words;
  if(rvFilter==='new')ws=ws.filter(isNew);else if(rvFilter!=='all')ws=ws.filter(w=>{const st=(RV.items[w.id]||{}).st;return rvFilter==='todo'?!st:st===rvFilter});
  rvList=ws;if(rvI>=rvList.length)rvI=Math.max(0,rvList.length-1);
 }
 function rvRender(){
- const L=lvById(rvLv);
- $('rvLv').innerHTML=LEVELS.map(x=>`<option value="${esc(x.id)}"${x.id===rvLv?' selected':''}>${esc(x.name)}</option>`).join('');
+ const L=rvL(rvLv);
+ $('rvLv').innerHTML=LEVELS.concat([TIPLV]).map(x=>`<option value="${esc(x.id)}"${x.id===rvLv?' selected':''}>${esc(x.name)}</option>`).join('');
  $('rvUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+L.units.map(u=>`<option value="${esc(u.key)}"${u.key===rvUnit?' selected':''}>${esc(t('unitN',u.key))}</option>`).join('');
  $('rvFil').innerHTML=(L.words.some(isNew)?[['new','rvNewF']]:[]).concat([['all','rvAll'],['todo','rvTodo'],['ok','rvOkF'],['edit','rvEditF'],['del','rvDelF']]).map(([k,l])=>`<button data-rf="${k}" aria-pressed="${k===rvFilter}"${k==='new'?' class="rvnew"':''}>${esc(t(l))}${k==='new'?' · '+L.words.filter(isNew).length:''}</button>`).join('');
  const all=rvFilter==='new'?L.words.filter(isNew):L.words,st=all.map(w=>(RV.items[w.id]||{}).st),d=st.filter(Boolean).length;
@@ -696,6 +700,8 @@ function rvRender(){
  $('rvSt').hidden=false;if(dr){$('rvSt').className='rvst edit';$('rvSt').textContent=t('rvDraft')}
  $('rvPairs').innerHTML=c.pairs.map(([k,v],i)=>`<div class="rvpair" data-i="${i}"><input value="${esc(k)}" lang="ko"><input value="${esc(v)}"><button aria-label="sil">✕</button></div>`).join('');
  $('rvDel').textContent=r.st==='del'?t('rvUndel'):t('rvDelBtn');
+ const tip=rvTip();$('rvPairs').hidden=$('rvAdd').hidden=tip;const lb=document.querySelectorAll('#rvCard .rvl');if(lb[1])lb[1].hidden=tip;if(lb[0])lb[0].textContent=tip?(S.lang==='ko'?'튀르키예어 발음 팁':'Telaffuz ipucu (Türkçe)'):t('rvMean');$('rvDel').hidden=tip;
+ if(tip)$('rvWhere').textContent=`${w.n} · ${w.unit} · ${rvI+1}/${rvList.length}`;
  rvRefreshOk();rvSavePos();
 }
 function rvRead(){return {tr:$('rvTr').value.trim(),pairs:[...document.querySelectorAll('#rvPairs .rvpair')].map(r=>{const [a,b]=r.querySelectorAll('input');return [a.value.trim(),b.value.trim()]}).filter(p=>p[0]&&p[1]),note:$('rvNote').value.trim()}}
@@ -709,12 +715,12 @@ function rvStore(st){const w=rvList[rvI];if(!w)return;const v=rvRead();
 function rvGo(d){rvBuild();rvI=Math.max(0,Math.min(rvList.length-1,rvI+d));rvRender();$('rvCard').scrollTop=0}
 function openReview(){if(!RV.unlocked){RV.unlocked=true;rvSave()}$('rvSet').hidden=false;
  if(!RV.newStart&&NEWSET.size){RV.newStart=1;rvSave();rvLv='A1-A2';rvUnit='all';rvFilter='new';rvI=0}
- if(!rvLv&&RV.pos&&LEVELS.some(L=>L.id===RV.pos.lv)){const P=RV.pos;rvLv=P.lv;rvUnit=P.unit||'all';rvFilter=P.filter||'all';rvBuild();const i=rvList.findIndex(w=>w.id===P.id);rvI=i>=0?i:0}
+ if(!rvLv&&RV.pos&&(RV.pos.lv==='__TIP'||LEVELS.some(L=>L.id===RV.pos.lv))){const P=RV.pos;rvLv=P.lv;rvUnit=P.unit||'all';rvFilter=P.filter||'all';rvBuild();const i=rvList.findIndex(w=>w.id===P.id);rvI=i>=0?i:0}
  rvLv=rvLv||S.lv;rvBuild();show('review');rvRender()}
 $('bReview2').onclick=()=>{$('mSet').hidden=true;openReview()};
 window.addEventListener('hashchange',()=>{if(location.hash==='#kontrol'&&introDone)openReview()});
 $('rvQuit').onclick=()=>{show('home');renderHome()};
-$('rvLv').onchange=e=>{rvLv=e.target.value;rvUnit='all';rvI=0;if(rvFilter==='new'&&!lvById(rvLv).words.some(isNew))rvFilter='all';rvBuild();rvRender()};
+$('rvLv').onchange=e=>{rvLv=e.target.value;rvUnit='all';rvI=0;if(rvFilter==='new'&&!rvL(rvLv).words.some(isNew))rvFilter='all';rvBuild();rvRender()};
 $('rvUnit').onchange=e=>{rvUnit=e.target.value;rvI=0;rvBuild();rvRender()};
 $('rvFil').addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(b){rvFilter=b.dataset.rf;rvI=0;rvBuild();rvRender()}});
 $('rvPrev').onclick=()=>rvGo(-1);$('rvNext').onclick=()=>rvGo(1);
@@ -725,7 +731,7 @@ $('rvPairs').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('rvCard').addEventListener('input',()=>{rvRefreshOk();rvDraft()});
 addEventListener('pagehide',()=>{if(!$('review').hidden)rvDraft()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('review').hidden)rvDraft()});
-$('rvSay').onclick=()=>{const w=rvList[rvI];if(w)speak(sayText(w),true)};
+$('rvSay').onclick=()=>{const w=rvList[rvI];if(w)speak(w.lv==='A0-tip'?w.n:sayText(w),true)};
 // gönderme
 function rvPayload(){const items=RV.items;return {app:'덩어리숲',kind:'review',reviewer:S.name||'',updated:RV.updated||new Date().toISOString(),count:Object.keys(items).length,items}}
 function rvFileName(ext){const d=new Date();return `deongeori-kontrol-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.${ext}`}
@@ -743,8 +749,9 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['5.5','2026-11-29',{tr:['YENİ: A0 · Hangul! 40 harf (ünlüler ve ünsüzler), her harfin okunuşu, Türkçe telaffuz ipuçları ve 192 örnek kelime','Her harf için mini test: dinle → harfi seç, harfi gör → sesi seç, kelimedeki harfi bul, dinle → kelimeyi seç; bölüm testleri ve yıldızlar'],ko:['새 기능: A0 · 한글! 자음·모음 40자, 글자 이름 읽기, 튀르키예어 발음 팁, 예시 단어 192개','글자마다 미니 퀴즈(듣고 글자 고르기, 글자 보고 소리 고르기, 단어 속 글자 찾기, 듣고 단어 고르기), 단원 테스트와 별']}],
- ['5.4','2026-11-29',{tr:['Seviye listesine A0 · Hangul eklendi (geliştiriliyor): Korece alfabe ve telaffuz oyunu çok yakında'],ko:['레벨 목록에 A0 · 한글 추가 (개발 중): 자음·모음과 발음 게임 준비 중']}],
+ ['5.6','2026-11-29',{tr:['A0 adı Türkçeye uygun olarak Hangıl oldu','Kontrol modunda yeni bölüm: A0 · Telaffuz ipuçları (40 harfin Türkçe ipuçları kontrol edilip düzeltilebilir)'],ko:['A0 이름을 튀르키예어 표기 Hangıl로 변경','검수 모드에 A0 · 발음 팁 추가: 40글자의 튀르키예어 발음 팁을 검수·수정할 수 있어요']}],
+ ['5.5','2026-11-29',{tr:['YENİ: A0 · Hangıl! 40 harf (ünlüler ve ünsüzler), her harfin okunuşu, Türkçe telaffuz ipuçları ve 192 örnek kelime','Her harf için mini test: dinle → harfi seç, harfi gör → sesi seç, kelimedeki harfi bul, dinle → kelimeyi seç; bölüm testleri ve yıldızlar'],ko:['새 기능: A0 · 한글! 자음·모음 40자, 글자 이름 읽기, 튀르키예어 발음 팁, 예시 단어 192개','글자마다 미니 퀴즈(듣고 글자 고르기, 글자 보고 소리 고르기, 단어 속 글자 찾기, 듣고 단어 고르기), 단원 테스트와 별']}],
+ ['5.4','2026-11-29',{tr:['Seviye listesine A0 · Hangıl eklendi (geliştiriliyor): Korece alfabe ve telaffuz oyunu çok yakında'],ko:['레벨 목록에 A0 · 한글 추가 (개발 중): 자음·모음과 발음 게임 준비 중']}],
  ['5.3','2026-11-29',{tr:['Lobideki türkü çubuğuna dokun: türkünün hikâyesi ve çal / duraklat / sonraki türkü düğmeleri'],ko:['로비의 음악 표시를 누르면 곡 설명과 재생/일시정지/다음 곡 버튼']}],
  ['5.2','2026-11-29',{tr:['Bitki arkadaşının adı artık lobide: Deongi\'ye ya da kartındaki adına dokun, istediğin zaman ismini değiştir'],ko:['식물 친구 이름을 로비에서 바로 변경: 덩이나 카드의 이름을 누르면 이름 바꾸기 창 (환영 창의 이름 칸은 삭제)']}],
  ['5.1','2026-11-29',{tr:["Yeni fon müzikleri: türküler 'Dere Geliyor Dere', 'Hey Onbeşli', 'Entarisi Ala Benziyor' ve Kore halk şarkıları 'Arirang', 'Miryang Arirang' ve 'Doraji Taryeong' (daegeum, gayageum, janggu). Şarkılar rastgele sırayla çalar; lobide şu an çalan türkünün adı görünür"],ko:['새 배경 음악: 튀르키예 민요 「Dere Geliyor Dere」·「Hey Onbeşli」·「Entarisi Ala Benziyor」, 한국 민요 「아리랑」·「밀양아리랑」·「도라지타령」(대금·가야금·장구). 곡이 랜덤 순서로 재생, 로비에 지금 나오는 곡 이름 표시']}],
