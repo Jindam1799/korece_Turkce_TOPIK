@@ -807,7 +807,8 @@ function yzFinish(){const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg
   <div class="ywords">${YZ.list.map(w=>`<span lang="ko">${esc(sayText(w))}</span>`).join('')}</div></div>
   <div class="hbtns"><button class="secondary" type="button" id="yAgain">${ko?'다시 하기':'Yeniden'}</button><button class="secondary" type="button" id="yTopics">${ko?'주제':'Konular'}</button><button class="primary" type="button" id="yHome">${ko?'로비로':'Lobiye dön'}</button></div>`;
  $('yAgain').onclick=()=>startYazTopic(YZ.topic.id);$('yHome').onclick=()=>{YZ=null;show('home');renderHome()};$('yTopics').onclick=startYaz}
-$('yQuit').onclick=()=>{if(YZ&&(YZ.score||YZ.i))yzFinish();else if(YZ){startYaz()}else{show('home');renderHome()}};
+// X: her zaman doğrudan lobiye (yazılan kelimelerin besini korunur)
+$('yQuit').onclick=()=>{if(YZ&&YZ.score&&$('yEnd').hidden){gain(YZ.score);played=true;save()}YZ=null;show('home');renderHome()};
 $('yClear').onclick=()=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map(()=>false);yzDrawGuide();$('yFb').className='hfb'};
 $('ySkip').onclick=()=>{if(YZ)yzNext()};
 window.addEventListener('resize',()=>{clearTimeout(window.__yzR);window.__yzR=setTimeout(()=>{if(YZ&&YZ.cur&&!$('yaz').hidden&&!YZ.cur.complete){const c=YZ.cur,r=$('yPad').getBoundingClientRect();if(Math.abs(r.width-c.W)>20||Math.abs(r.height-c.H)>20)yzSetup(c.word)}},250)});
@@ -1046,6 +1047,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['7.4','2026-11-30',{tr:["Yazma: X düğmesi artık her zaman doğrudan lobiye döner (yazdığın kelimelerin besini korunur)"],ko:['쓰기: X 버튼을 누르면 항상 바로 로비로 (쓴 단어의 양분은 유지)']}],
  ['7.3','2026-11-30',{tr:["Yazma: her hece kendi karesinde (Kore yazı defteri gibi, ortada yardımcı çizgiler); yan çevirince kareler tek sırada büyür, dikeyde 2'şerli; biten karenin köşesinde ✓"],ko:['쓰기: 한 글자씩 네모 칸(십자 보조선)에 쓰기, 가로 화면이면 한 줄로 크게, 세로면 2칸씩 줄바꿈, 다 쓴 칸에 ✓']}],
  ['7.2','2026-11-30',{tr:["Yazma: kalem çizgisi daha ince ve gerçekçi; harfin her parçası yazılmadan kelime tamamlanmaz (ör. 끝'teki ㅌ)"],ko:['쓰기: 펜 선을 얇게, 글자의 모든 부분을 써야 완성 (끝의 ㅌ을 다 쓰기 전에 완성되던 문제 수정)']}],
  ['7.1','2026-11-30',{tr:["Yazma artık konulara göre: ilk konu 🐾 Hayvanlar (10 kelime), her kelimenin yanında resmi; telefonu yan çevirince yazma alanı tüm ekranı kullanır"],ko:['쓰기 모드 주제별 구성: 첫 주제 동물 10단어, 단어 옆에 직접 그린 그림, 가로 화면에서 쓰기 칸을 화면 전체로 넓힘']}],
