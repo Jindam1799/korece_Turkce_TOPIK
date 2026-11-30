@@ -532,7 +532,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz'].forEach(s=>$(s).hidden=s!==id);try{BGM.study(['game','cards','review','hlesson','yaz'].includes(id));BGM.hush(id==='hlesson'||id==='hangul'||(IOSA&&id==='yaz'),IOSA)}catch(e){}}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz'].forEach(s=>$(s).hidden=s!==id);try{BGM.study(['game','cards','review','hlesson','yaz'].includes(id));BGM.hush(id==='hlesson'||id==='hangul'||(IOSA&&id==='yaz'),IOSA)}catch(e){}document.body.classList.toggle('ywide',id==='yaz')}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -696,15 +696,60 @@ $('pList').addEventListener('click',e=>{
 // ---------- Yazma: kelimeyi gri harflerin üzerinden yaz (sıra serbest, kapsama ile kontrol) ----------
 let YZ=null;
 const YZ_OK=w=>/^[가-힣]{1,5}$/.test(sayText(w));
-function startYaz(){const ko=S.lang==='ko';let ws=pool().filter(YZ_OK);if(!ws.length)ws=curLevel().words.filter(YZ_OK);
- if(!ws.length){alert(ko?'이 단원에는 쓰기 연습할 단어가 없어요 (한글로 된 짧은 단어만).':'Bu bölümde yazılacak kelime yok (yalnızca Hangıl ile yazılan kısa kelimeler).');return}
- const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
- const list=shuffle(ws.slice().sort((x,y)=>score(x)-score(y)).slice(0,8));
- YZ={list,i:0,stage:0,score:0};show('yaz');const go=()=>{if(YZ&&YZ.list===list)renderYaz()};try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
+// Yazma: hayvan resimleri (kendi çizimimiz, SVG)
+const YZPIC=(()=>{const O='#5b3d22',E=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="5.6" fill="#2b2420"/><circle cx="${x+1.6}" cy="${y-2}" r="1.6" fill="#fff"/>`,
+ B=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" fill="#f2a097" opacity=".75"/>`,S=b=>`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
+return{
+'강아지':S(`<path d="M30 40 Q14 46 18 78 Q22 90 32 84 Q38 64 40 46Z" fill="#9a6a3e" stroke="${O}" stroke-width="3"/><path d="M90 40 Q106 46 102 78 Q98 90 88 84 Q82 64 80 46Z" fill="#9a6a3e" stroke="${O}" stroke-width="3"/>
+ <ellipse cx="60" cy="64" rx="34" ry="32" fill="#f1d6a8" stroke="${O}" stroke-width="3"/><ellipse cx="74" cy="50" rx="11" ry="9" fill="#e3b77e"/>
+ ${E(48,60)}${E(72,60)}<ellipse cx="60" cy="76" rx="14" ry="10" fill="#fbecd2"/><ellipse cx="60" cy="71" rx="6" ry="4.5" fill="#2b2420"/>
+ <path d="M60 75 V80 M53 80 Q60 85 67 80" stroke="#2b2420" stroke-width="2.4" fill="none"/><path d="M56 83 Q60 93 64 83Z" fill="#ef6f6c"/>${B(40,72)}${B(80,72)}`),
+'고양이':S(`<path d="M28 52 L30 18 L54 36Z" fill="#f0a24a" stroke="${O}" stroke-width="3"/><path d="M92 52 L90 18 L66 36Z" fill="#f0a24a" stroke="${O}" stroke-width="3"/><path d="M33 42 L34 27 L45 36Z M87 42 L86 27 L75 36Z" fill="#f6b7b0"/>
+ <ellipse cx="60" cy="66" rx="36" ry="32" fill="#f6b25e" stroke="${O}" stroke-width="3"/><path d="M50 36 Q52 44 50 48 M60 34 V46 M70 36 Q68 44 70 48" stroke="#d9822f" stroke-width="3.4" fill="none"/>
+ ${E(47,64)}${E(73,64)}<path d="M56 74 L64 74 L60 79Z" fill="#e07070"/><path d="M60 79 Q55 85 50 82 M60 79 Q65 85 70 82" stroke="#2b2420" stroke-width="2.2" fill="none"/>
+ <path d="M24 72 L42 74 M24 80 L42 78 M96 72 L78 74 M96 80 L78 78" stroke="${O}" stroke-width="2" opacity=".7"/>${B(38,76)}${B(82,76)}`),
+'토끼':S(`<path d="M44 52 Q30 10 42 8 Q54 8 54 50Z" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M76 52 Q90 10 78 8 Q66 8 66 50Z" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M45 46 Q38 18 43 15 Q49 16 50 46Z M75 46 Q82 18 77 15 Q71 16 70 46Z" fill="#f6b7b0"/>
+ <ellipse cx="60" cy="74" rx="34" ry="30" fill="#fff" stroke="${O}" stroke-width="3"/>${E(48,70)}${E(72,70)}<ellipse cx="60" cy="80" rx="4.5" ry="3.5" fill="#ef8f8a"/>
+ <path d="M60 83 Q55 89 50 86 M60 83 Q65 89 70 86" stroke="#2b2420" stroke-width="2.2" fill="none"/><rect x="56" y="86" width="8" height="8" rx="2" fill="#fff" stroke="${O}" stroke-width="2"/><path d="M60 86 V94" stroke="${O}" stroke-width="1.5"/>${B(38,82)}${B(82,82)}`),
+'호랑이':S(`<circle cx="30" cy="38" r="13" fill="#f39233" stroke="${O}" stroke-width="3"/><circle cx="90" cy="38" r="13" fill="#f39233" stroke="${O}" stroke-width="3"/><circle cx="30" cy="38" r="6" fill="#2b2420"/><circle cx="90" cy="38" r="6" fill="#2b2420"/>
+ <ellipse cx="60" cy="66" rx="38" ry="34" fill="#f39233" stroke="${O}" stroke-width="3"/>
+ <path d="M60 33 V44 M50 34 Q52 40 49 45 M70 34 Q68 40 71 45 M23 60 L35 63 M23 70 L34 70 M97 60 L85 63 M97 70 L86 70" stroke="#2b2420" stroke-width="3.4" fill="none"/>
+ <ellipse cx="60" cy="80" rx="20" ry="15" fill="#fff6e6"/>${E(46,62)}${E(74,62)}<path d="M54 74 L66 74 L60 80Z" fill="#2b2420"/><path d="M60 80 Q55 87 49 84 M60 80 Q65 87 71 84" stroke="#2b2420" stroke-width="2.2" fill="none"/>${B(36,76)}${B(84,76)}`),
+'사자':S(`<g fill="#b8732e" stroke="${O}" stroke-width="3">${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2,x=60+Math.cos(a)*38,y=62+Math.sin(a)*38;return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/>`}).join('')}</g>
+ <circle cx="60" cy="62" r="40" fill="#b8732e"/><circle cx="38" cy="36" r="8" fill="#f5c75c" stroke="${O}" stroke-width="3"/><circle cx="82" cy="36" r="8" fill="#f5c75c" stroke="${O}" stroke-width="3"/>
+ <ellipse cx="60" cy="64" rx="29" ry="28" fill="#f5c75c" stroke="${O}" stroke-width="3"/>${E(49,60)}${E(71,60)}<ellipse cx="60" cy="76" rx="13" ry="9" fill="#fbe3a4"/><path d="M54 70 L66 70 L60 76Z" fill="#7a4a22"/>
+ <path d="M60 76 Q55 82 50 79 M60 76 Q65 82 70 79" stroke="#2b2420" stroke-width="2.2" fill="none"/>${B(40,72)}${B(80,72)}`),
+'코끼리':S(`<ellipse cx="24" cy="60" rx="20" ry="26" fill="#a9b4c2" stroke="${O}" stroke-width="3"/><ellipse cx="96" cy="60" rx="20" ry="26" fill="#a9b4c2" stroke="${O}" stroke-width="3"/><ellipse cx="25" cy="60" rx="12" ry="17" fill="#f2b6b0" opacity=".8"/><ellipse cx="95" cy="60" rx="12" ry="17" fill="#f2b6b0" opacity=".8"/>
+ <ellipse cx="60" cy="56" rx="30" ry="30" fill="#bcc6d2" stroke="${O}" stroke-width="3"/><path d="M52 74 Q50 98 64 106 Q74 110 74 102 Q66 98 68 74Z" fill="#bcc6d2" stroke="${O}" stroke-width="3"/>
+ <path d="M58 86 H66 M58 94 H68" stroke="${O}" stroke-width="1.8" opacity=".6"/>${E(48,54)}${E(72,54)}${B(40,68)}${B(80,68)}<path d="M44 76 Q40 84 46 86" stroke="#fff" stroke-width="5" fill="none"/><path d="M76 76 Q80 84 74 86" stroke="#fff" stroke-width="5" fill="none"/>`),
+'원숭이':S(`<circle cx="22" cy="60" r="14" fill="#8a5a33" stroke="${O}" stroke-width="3"/><circle cx="98" cy="60" r="14" fill="#8a5a33" stroke="${O}" stroke-width="3"/><circle cx="22" cy="60" r="7" fill="#f0c9a0"/><circle cx="98" cy="60" r="7" fill="#f0c9a0"/>
+ <ellipse cx="60" cy="60" rx="36" ry="36" fill="#8a5a33" stroke="${O}" stroke-width="3"/><path d="M60 50 Q50 34 38 46 Q28 58 36 74 Q44 92 60 92 Q76 92 84 74 Q92 58 82 46 Q70 34 60 50Z" fill="#f0c9a0"/>
+ ${E(48,58)}${E(72,58)}<ellipse cx="57" cy="70" rx="1.8" ry="2.4" fill="#2b2420"/><ellipse cx="63" cy="70" rx="1.8" ry="2.4" fill="#2b2420"/><path d="M48 78 Q60 88 72 78" stroke="#2b2420" stroke-width="2.6" fill="none"/>${B(40,72)}${B(80,72)}`),
+'곰':S(`<circle cx="30" cy="34" r="14" fill="#8b5a2b" stroke="${O}" stroke-width="3"/><circle cx="90" cy="34" r="14" fill="#8b5a2b" stroke="${O}" stroke-width="3"/><circle cx="30" cy="34" r="7" fill="#d9a46a"/><circle cx="90" cy="34" r="7" fill="#d9a46a"/>
+ <ellipse cx="60" cy="64" rx="38" ry="35" fill="#8b5a2b" stroke="${O}" stroke-width="3"/><ellipse cx="60" cy="78" rx="18" ry="14" fill="#e2b47d"/>${E(46,60)}${E(74,60)}
+ <ellipse cx="60" cy="73" rx="6.5" ry="5" fill="#2b2420"/><path d="M60 77 V82 M53 82 Q60 88 67 82" stroke="#2b2420" stroke-width="2.4" fill="none"/>${B(36,74)}${B(84,74)}`),
+'여우':S(`<path d="M24 54 L26 14 L52 36Z" fill="#ec7a2c" stroke="${O}" stroke-width="3"/><path d="M96 54 L94 14 L68 36Z" fill="#ec7a2c" stroke="${O}" stroke-width="3"/><path d="M26 20 L27 30 L35 27Z M94 20 L93 30 L85 27Z" fill="#3b2a20"/>
+ <path d="M18 50 Q24 30 60 30 Q96 30 102 50 Q96 78 60 98 Q24 78 18 50Z" fill="#ec7a2c" stroke="${O}" stroke-width="3"/><path d="M20 54 Q40 58 52 72 Q56 86 60 98 Q24 78 20 54Z M100 54 Q80 58 68 72 Q64 86 60 98 Q96 78 100 54Z" fill="#fff6ea"/>
+ ${E(45,58)}${E(75,58)}<ellipse cx="60" cy="88" rx="5.5" ry="4.2" fill="#2b2420"/>${B(38,70)}${B(82,70)}`),
+'거북이':S(`<ellipse cx="96" cy="64" rx="14" ry="12" fill="#9bd36f" stroke="${O}" stroke-width="3"/>${E(99,61)}<path d="M93 69 Q98 72 104 69" stroke="#2b2420" stroke-width="2" fill="none"/>
+ <ellipse cx="34" cy="90" rx="10" ry="7" fill="#9bd36f" stroke="${O}" stroke-width="3"/><ellipse cx="74" cy="90" rx="10" ry="7" fill="#9bd36f" stroke="${O}" stroke-width="3"/><path d="M14 78 L6 82 L14 84Z" fill="#9bd36f" stroke="${O}" stroke-width="2.4"/>
+ <path d="M12 80 Q14 34 54 32 Q92 34 90 80Z" fill="#4f9a55" stroke="${O}" stroke-width="3"/><path d="M12 80 H90" stroke="${O}" stroke-width="3"/>
+ <path d="M51 42 L63 49 L63 62 L51 69 L39 62 L39 49Z" fill="#6cb86a" stroke="#2f6b3a" stroke-width="2.4"/><path d="M39 49 L26 46 M63 49 L76 46 M39 62 L26 70 M63 62 L76 70 M51 69 V80 M51 42 V34" stroke="#2f6b3a" stroke-width="2.4"/>${B(102,68)}`)
+}})();
+// konulara göre yazma kelimeleri
+const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아지','köpek yavrusu'],['고양이','kedi'],['토끼','tavşan'],['호랑이','kaplan'],['사자','aslan'],['코끼리','fil'],['원숭이','maymun'],['곰','ayı'],['여우','tilki'],['거북이','kaplumbağa']]}];
+function startYaz(){const ko=S.lang==='ko';YZ=null;show('yaz');$('yBody').hidden=true;$('yEnd').hidden=false;$('yCount').textContent='';$('yProg').style.width='0%';
+ $('yEnd').innerHTML=`<div class="hcard ytopics"><h3>${ko?'주제 고르기':'Konu seç'}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써요. 순서는 상관없어요 ✍️':'Kelimeyi gri harflerin üzerinden yaz. Sıra önemli değil ✍️'}</p>
+  <p class="ytip">${standalone?(ko?'✍️ 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'✍️ Tablet ve kalemle daha rahat yazarsın'):(ko?'📱↔️ 폰을 가로로 돌리거나 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'📱↔️ Telefonu yan çevirirsen ya da tablet ve kalem kullanırsan daha rahat yazarsın')}</p>
+  <div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div></div>`;
+ $('yEnd').querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt))}
+function startYazTopic(id){const tp=YZT.find(x=>x.id===id);if(!tp)return;
+ const list=shuffle(tp.w.map(([k,m])=>({id:'yz_'+k,ko:k,tr:m})));
+ YZ={list,i:0,stage:0,score:0,topic:tp};const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
 function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(140,Math.round(r.height))}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
- $('yMean').textContent=w.tr;$('yStep').textContent=YZ.stage?(ko?'2단계 · 흐린 글씨 위에 써요':'2. adım · Soluk harflerle yaz'):(ko?'1단계 · 회색 글씨를 따라 써요':'1. adım · Gri harflerin üzerinden yaz');
+ $('yMean').textContent=w.tr;$('yPic').innerHTML=YZPIC[word]||'';$('yPic').hidden=!YZPIC[word];$('yStep').textContent=YZ.stage?(ko?'2단계 · 흐린 글씨 위에 써요':'2. adım · Soluk harflerle yaz'):(ko?'1단계 · 회색 글씨를 따라 써요':'1. adım · Gri harflerin üzerinden yaz');
  $('yFb').textContent=ko?'순서는 상관없어요. 글자 위를 채워요 ✍️':'Sıra önemli değil, harflerin üzerini doldur ✍️';$('yFb').className='hfb';
  $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'건너뛰기':'Geç';
  $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
@@ -741,17 +786,18 @@ function yzDone(){const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 �
  setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
 function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else renderYaz()}
 function yzFinish(){const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg').style.width='100%';
- if(sc)gain(sc);played=true;save();try{gcEv('tr/yaz/'+S.lv)}catch(e){}
+ if(sc)gain(sc);played=true;save();try{gcEv('tr/yaz/'+(YZ.topic?YZ.topic.id:'x'))}catch(e){}
  const st=sc>=n?3:sc>=Math.ceil(n*.6)?2:sc>0?1:0;
  $('yBody').hidden=true;$('yEnd').hidden=false;
  $('yEnd').innerHTML=`<div class="hcard yend done"><div class="rmini">${art()}</div><h3>${st>=3?(ko?'완벽해요!':'Mükemmel!'):st>=2?(ko?'아주 잘했어요!':'Çok iyi!'):(ko?'조금 더 연습해요':'Biraz daha pratik yapalım')}</h3>${a0Stars(st)}
   <p>${ko?`${n}개 중 ${sc}개를 썼어요 · +${sc} 양분`:`${n} kelimeden ${sc} tanesini yazdın · +${sc} besin`}</p>
   <div class="ywords">${YZ.list.map(w=>`<span lang="ko">${esc(sayText(w))}</span>`).join('')}</div></div>
-  <div class="hbtns"><button class="secondary" type="button" id="yAgain">${ko?'다시 하기':'Yeniden'}</button><button class="primary" type="button" id="yHome">${ko?'로비로':'Lobiye dön'}</button></div>`;
- $('yAgain').onclick=startYaz;$('yHome').onclick=()=>{YZ=null;show('home');renderHome()}}
-$('yQuit').onclick=()=>{if(YZ&&(YZ.score||YZ.i))yzFinish();else{YZ=null;show('home');renderHome()}};
+  <div class="hbtns"><button class="secondary" type="button" id="yAgain">${ko?'다시 하기':'Yeniden'}</button><button class="secondary" type="button" id="yTopics">${ko?'주제':'Konular'}</button><button class="primary" type="button" id="yHome">${ko?'로비로':'Lobiye dön'}</button></div>`;
+ $('yAgain').onclick=()=>startYazTopic(YZ.topic.id);$('yHome').onclick=()=>{YZ=null;show('home');renderHome()};$('yTopics').onclick=startYaz}
+$('yQuit').onclick=()=>{if(YZ&&(YZ.score||YZ.i))yzFinish();else if(YZ){startYaz()}else{show('home');renderHome()}};
 $('yClear').onclick=()=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map(()=>false);yzDrawGuide();$('yFb').className='hfb'};
 $('ySkip').onclick=()=>{if(YZ)yzNext()};
+window.addEventListener('resize',()=>{clearTimeout(window.__yzR);window.__yzR=setTimeout(()=>{if(YZ&&YZ.cur&&!$('yaz').hidden&&!YZ.cur.complete){const c=YZ.cur,r=$('yPad').getBoundingClientRect();if(Math.abs(r.width-c.W)>20||Math.abs(r.height-c.H)>20)yzSetup(c.word)}},250)});
 $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
 // kalem / parmak: basınca kalınlaşan çizgi, kalem kullanılırken avuç içi dokunuşları yok sayılır
 {let pid=null,last=null,penAt=0,chkT=0;const ink=$('yInk');
@@ -987,6 +1033,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['7.1','2026-11-30',{tr:["Yazma artık konulara göre: ilk konu 🐾 Hayvanlar (10 kelime), her kelimenin yanında resmi; telefonu yan çevirince yazma alanı tüm ekranı kullanır"],ko:['쓰기 모드 주제별 구성: 첫 주제 동물 10단어, 단어 옆에 직접 그린 그림, 가로 화면에서 쓰기 칸을 화면 전체로 넓힘']}],
  ['7.0','2026-11-30',{tr:["YENİ OYUN: Yazma ✍️ Kelimeyi gri harflerin üzerinden parmağınla ya da kalemle yaz (sıra serbest). 1. adım gri harfler, 2. adım soluk harfler; her turda 8 kelime. Kalem basıncı ve avuç içi koruması desteklenir"],ko:['새 게임 쓰기 ✍️: 회색 글씨 위에 손가락이나 터치펜으로 단어 따라 쓰기(획순 자유), 1단계 회색 글씨 → 2단계 흐린 글씨, 한 판 8단어, 펜 필압·손바닥 무시 지원']}],
  ['6.9','2026-11-30',{tr:["Deongi'ye dokununca yine konuşma balonu ve hareket çıkar; isim değiştirmek için kartındaki ada dokun"],ko:['덩이를 누르면 다시 말풍선과 동작이 나옴, 이름 변경은 카드의 이름을 눌러서']}],
  ['6.8','2026-11-29',{tr:["Windows bilgisayarda ses düzeldi: otomatik modda doğrudan Google'ın Korece sesi çalar (garip ya da robotik ses yok); başka bir ses istersen Ayarlar'dan seçebilirsin"],ko:['윈도우 PC 음성 개선: 자동 모드에서 Google 한국어 음성 파일을 바로 재생 (이상한 소리·로봇 음성 방지), 다른 음성은 설정에서 선택 가능']}],
