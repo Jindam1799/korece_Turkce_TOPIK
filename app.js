@@ -725,7 +725,7 @@ function yzDil(a,gw,gh,r){const o=new Uint8Array(gw*gh);for(let y=0;y<gh;y++)for
 function yzDrawGuide(){const c=YZ.cur,g=$('yGuide').getContext('2d');g.clearRect(0,0,c.W,c.H);
  g.strokeStyle='rgba(120,100,60,.18)';g.setLineDash([6,6]);g.lineWidth=1.5;g.beginPath();g.moveTo(0,c.H/2);g.lineTo(c.W,c.H/2);g.stroke();g.setLineDash([]);
  g.font=c.font;g.textBaseline='alphabetic';
- c.chars.forEach((ch,k)=>{g.fillStyle=c.done[k]?'rgba(47,107,79,.92)':(YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)');g.fillText(ch,c.xs[k][0],c.gy)})}
+ c.chars.forEach((ch,k)=>{g.fillStyle=YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)';g.fillText(ch,c.xs[k][0],c.gy)})}
 function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;
  const sx=sc.getContext('2d');sx.drawImage(ink,0,0,gw,gh);const id=sx.getImageData(0,0,gw,gh).data,inkG=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)inkG[i]=id[i*4+3]>25?1:0;
  const inkD=yzDil(inkG,gw,gh,1);let changed=false,inkN=0,outN=0;for(let i=0;i<gw*gh;i++)if(inkG[i]){inkN++;if(!near[i])outN++}
@@ -733,7 +733,7 @@ function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),
  if(!out)c.chars.forEach((ch,k)=>{if(c.done[k])return;const x0=Math.floor(c.xs[k][0]/C),x1=Math.ceil(c.xs[k][1]/C);let tot=0,cov=0;
   for(let y=0;y<gh;y++)for(let x=x0;x<x1&&x<gw;x++){const i=y*gw+x;if(mask[i]){tot++;if(inkD[i])cov++}}
   if(tot&&cov/tot>=.82){c.done[k]=true;changed=true}});
- if(changed){yzDrawGuide();try{BGM.sfx('ok')}catch(e){}}
+ if(changed){try{BGM.sfx('ok')}catch(e){}}
  if(out&&final){$('yFb').textContent=S.lang==='ko'?'글자 밖으로 너무 많이 나갔어요. 지우고 다시 써 봐요':'Harflerin dışına çok taştı. Sil ve tekrar dene';$('yFb').className='hfb no'}
  if(!c.complete&&c.done.every(Boolean)&&!out){c.complete=true;yzDone()}}
 function yzDone(){const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
