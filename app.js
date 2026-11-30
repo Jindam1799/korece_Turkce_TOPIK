@@ -1047,6 +1047,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['7.6','2026-11-30',{tr:["Düzeltme: 배탈 = mide rahatsızlığı, mide bozukluğu (ishal değil; ishal = 설사)"],ko:['수정: 배탈 뜻에서 ishal(설사) 삭제 → 배가 아픔·소화불량']}],
  ['7.5','2026-11-30',{tr:["Yazma sadeleşti: otomatik kontrol yok; kelimeyi rahatça yaz, sonra 'Sonraki →' ile devam et"],ko:['쓰기 단순화: 자동 판정 없이 자유롭게 써 보고 「다음 →」으로 넘기기']}],
  ['7.4','2026-11-30',{tr:["Yazma: X düğmesi artık her zaman doğrudan lobiye döner (yazdığın kelimelerin besini korunur)"],ko:['쓰기: X 버튼을 누르면 항상 바로 로비로 (쓴 단어의 양분은 유지)']}],
  ['7.3','2026-11-30',{tr:["Yazma: her hece kendi karesinde (Kore yazı defteri gibi, ortada yardımcı çizgiler); yan çevirince kareler tek sırada büyür, dikeyde 2'şerli; biten karenin köşesinde ✓"],ko:['쓰기: 한 글자씩 네모 칸(십자 보조선)에 쓰기, 가로 화면이면 한 줄로 크게, 세로면 2칸씩 줄바꿈, 다 쓴 칸에 ✓']}],

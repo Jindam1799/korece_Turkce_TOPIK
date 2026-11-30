@@ -1266,7 +1266,7 @@
 무릎|diz|무릎을 꿇다=diz çökmek;무릎이 아프다=dizi ağrımak
 발|ayak|발이 아프다=ayağı ağrımak;발을 씻다=ayaklarını yıkamak
 발가락|ayak parmağı|발가락을 다치다=ayak parmağını incitmek;발가락을 움직이다=ayak parmaklarını oynatmak
-배탈|mide rahatsızlığı, ishal|배탈이 나다=midesi bozulmak;배탈약=mide ilacı
+배탈|mide rahatsızlığı, mide bozukluğu|배탈이 나다=midesi bozulmak;배탈약=mide ilacı
 상처|yara|상처가 나다=yara açılmak;상처를 치료하다=yarayı tedavi etmek
 소화제|hazım ilacı|소화제를 먹다=hazım ilacı içmek;소화제를 사다=hazım ilacı almak
 손|el|손을 씻다=ellerini yıkamak;손을 잡다=el ele tutuşmak

@@ -499,7 +499,7 @@
 복용법|ilaç alma, içme yöntemi|약의 복용법=ilacın kullanım şekli;복용법을 지키다=kullanım talimatına uymak
 용량|doz, miktar|용량을 지키다=dozaja uymak;저장 용량=depolama kapasitesi
 어질어질하다|baş dönmek, sersemlemek|머리가 어질어질하다=başı dönmek;어질어질한 느낌=sersemlik hissi
-배탈|mide rahatsızlığı, ishal|배탈이 나다=midesi bozulmak;배탈약=mide ilacı|mide rahatsızlığı, ishal, sindirim bozukluğu
+배탈|mide rahatsızlığı, mide bozukluğu|배탈이 나다=midesi bozulmak;배탈약=mide ilacı|mide rahatsızlığı, mide bozukluğu, sindirim bozukluğu
 진단하다|teşhis etmek, tanı koymak|병을 진단하다=hastalığı teşhis etmek;문제를 진단하다=sorunu tespit etmek
 붕대|bandaj, sargı|붕대를 감다=sargı sarmak;붕대를 풀다=bandajı çözmek
 독|zehir|독이 있다=zehirli olmak;독버섯=zehirli mantar|= 독성
