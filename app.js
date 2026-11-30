@@ -250,7 +250,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (자음·모음)':'A0 · Hangıl (alfabe)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('');
- $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');
+ $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
  $('bReview').textContent=t('review',S.retry.length);$('bReview').disabled=!S.retry.length;
 }
 $('selLv').onchange=e=>{if(e.target.value==='__A0'){e.target.value=S.lv;openHangul();return}S.lv=e.target.value;S.unit='all';save();renderHome()};
@@ -532,7 +532,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result','hangul','hlesson'].forEach(s=>$(s).hidden=s!==id);try{BGM.study(['game','cards','review','hlesson'].includes(id));BGM.hush(id==='hlesson'||id==='hangul',IOSA)}catch(e){}}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz'].forEach(s=>$(s).hidden=s!==id);try{BGM.study(['game','cards','review','hlesson','yaz'].includes(id));BGM.hush(id==='hlesson'||id==='hangul'||(IOSA&&id==='yaz'),IOSA)}catch(e){}}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -692,6 +692,77 @@ $('pList').addEventListener('click',e=>{
  const u=e.target.closest('.unit>button');if(u){const k=u.parentElement.dataset.u;openUnits.has(k)?openUnits.delete(k):openUnits.add(k);const y=$('pList').scrollTop;renderProg();$('pList').scrollTop=y}
 });
 
+
+// ---------- Yazma: kelimeyi gri harflerin üzerinden yaz (sıra serbest, kapsama ile kontrol) ----------
+let YZ=null;
+const YZ_OK=w=>/^[가-힣]{1,5}$/.test(sayText(w));
+function startYaz(){const ko=S.lang==='ko';let ws=pool().filter(YZ_OK);if(!ws.length)ws=curLevel().words.filter(YZ_OK);
+ if(!ws.length){alert(ko?'이 단원에는 쓰기 연습할 단어가 없어요 (한글로 된 짧은 단어만).':'Bu bölümde yazılacak kelime yok (yalnızca Hangıl ile yazılan kısa kelimeler).');return}
+ const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
+ const list=shuffle(ws.slice().sort((x,y)=>score(x)-score(y)).slice(0,8));
+ YZ={list,i:0,stage:0,score:0};show('yaz');const go=()=>{if(YZ&&YZ.list===list)renderYaz()};try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
+function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(140,Math.round(r.height))}}
+function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
+ $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
+ $('yMean').textContent=w.tr;$('yStep').textContent=YZ.stage?(ko?'2단계 · 흐린 글씨 위에 써요':'2. adım · Soluk harflerle yaz'):(ko?'1단계 · 회색 글씨를 따라 써요':'1. adım · Gri harflerin üzerinden yaz');
+ $('yFb').textContent=ko?'순서는 상관없어요. 글자 위를 채워요 ✍️':'Sıra önemli değil, harflerin üzerini doldur ✍️';$('yFb').className='hfb';
+ $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'건너뛰기':'Geç';
+ $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
+ requestAnimationFrame(()=>{yzSetup(word);if(!YZ.stage)setTimeout(()=>{try{speak(word,true);sayOn($('ySay'))}catch(e){}},200)})}
+function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRatio||1),g=$('yGuide'),ink=$('yInk');
+ [g,ink].forEach(c=>{c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
+ const chars=[...word],n=chars.length,fs=Math.min(H*0.74,(W-16)/(n*1.04)),font=`800 ${fs}px "Noto Sans KR","Noto Sans CJK KR",sans-serif`;
+ const m=document.createElement('canvas').getContext('2d');m.font=font;const ws=chars.map(c=>m.measureText(c).width),tot=ws.reduce((a,b)=>a+b,0);
+ let x=(W-tot)/2;const xs=ws.map(v=>{const a=x;x+=v;return[a,a+v]});const mt=m.measureText(word),gy=H/2+((mt.actualBoundingBoxAscent||fs*.8)-(mt.actualBoundingBoxDescent||0))/2;
+ YZ.cur={word,chars,fs,font,xs,gy,W,H,dpr,done:chars.map(()=>false),complete:false,lw:Math.max(7,fs*.12)};
+ // maske: harf pikselleri (4 px hücre)
+ const C=4,gw=Math.ceil(W/C),gh=Math.ceil(H/C),mc=document.createElement('canvas');mc.width=gw;mc.height=gh;const mx=mc.getContext('2d');
+ mx.scale(1/C,1/C);mx.font=font;mx.textBaseline='alphabetic';mx.fillStyle='#000';chars.forEach((c,k)=>mx.fillText(c,xs[k][0],gy));
+ const md=mx.getImageData(0,0,gw,gh).data,mask=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)mask[i]=md[i*4+3]>90?1:0;
+ YZ.cur.grid={C,gw,gh,mask,near:yzDil(mask,gw,gh,3)};
+ yzDrawGuide();ink.getContext('2d').clearRect(0,0,W,H)}
+function yzDil(a,gw,gh,r){const o=new Uint8Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)if(a[y*gw+x])for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<gw&&Y<gh)o[Y*gw+X]=1}return o}
+function yzDrawGuide(){const c=YZ.cur,g=$('yGuide').getContext('2d');g.clearRect(0,0,c.W,c.H);
+ g.strokeStyle='rgba(120,100,60,.18)';g.setLineDash([6,6]);g.lineWidth=1.5;g.beginPath();g.moveTo(0,c.H/2);g.lineTo(c.W,c.H/2);g.stroke();g.setLineDash([]);
+ g.font=c.font;g.textBaseline='alphabetic';
+ c.chars.forEach((ch,k)=>{g.fillStyle=c.done[k]?'rgba(47,107,79,.92)':(YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)');g.fillText(ch,c.xs[k][0],c.gy)})}
+function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;
+ const sx=sc.getContext('2d');sx.drawImage(ink,0,0,gw,gh);const id=sx.getImageData(0,0,gw,gh).data,inkG=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)inkG[i]=id[i*4+3]>25?1:0;
+ const inkD=yzDil(inkG,gw,gh,1);let changed=false,inkN=0,outN=0;for(let i=0;i<gw*gh;i++)if(inkG[i]){inkN++;if(!near[i])outN++}
+ const out=inkN>30&&outN/inkN>.4;
+ if(!out)c.chars.forEach((ch,k)=>{if(c.done[k])return;const x0=Math.floor(c.xs[k][0]/C),x1=Math.ceil(c.xs[k][1]/C);let tot=0,cov=0;
+  for(let y=0;y<gh;y++)for(let x=x0;x<x1&&x<gw;x++){const i=y*gw+x;if(mask[i]){tot++;if(inkD[i])cov++}}
+  if(tot&&cov/tot>=.82){c.done[k]=true;changed=true}});
+ if(changed){yzDrawGuide();try{BGM.sfx('ok')}catch(e){}}
+ if(out&&final){$('yFb').textContent=S.lang==='ko'?'글자 밖으로 너무 많이 나갔어요. 지우고 다시 써 봐요':'Harflerin dışına çok taştı. Sil ve tekrar dene';$('yFb').className='hfb no'}
+ if(!c.complete&&c.done.every(Boolean)&&!out){c.complete=true;yzDone()}}
+function yzDone(){const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
+ try{speak(c.word,true);sayOn($('ySay'))}catch(e){}
+ setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
+function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else renderYaz()}
+function yzFinish(){const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg').style.width='100%';
+ if(sc)gain(sc);played=true;save();try{gcEv('tr/yaz/'+S.lv)}catch(e){}
+ const st=sc>=n?3:sc>=Math.ceil(n*.6)?2:sc>0?1:0;
+ $('yBody').hidden=true;$('yEnd').hidden=false;
+ $('yEnd').innerHTML=`<div class="hcard yend done"><div class="rmini">${art()}</div><h3>${st>=3?(ko?'완벽해요!':'Mükemmel!'):st>=2?(ko?'아주 잘했어요!':'Çok iyi!'):(ko?'조금 더 연습해요':'Biraz daha pratik yapalım')}</h3>${a0Stars(st)}
+  <p>${ko?`${n}개 중 ${sc}개를 썼어요 · +${sc} 양분`:`${n} kelimeden ${sc} tanesini yazdın · +${sc} besin`}</p>
+  <div class="ywords">${YZ.list.map(w=>`<span lang="ko">${esc(sayText(w))}</span>`).join('')}</div></div>
+  <div class="hbtns"><button class="secondary" type="button" id="yAgain">${ko?'다시 하기':'Yeniden'}</button><button class="primary" type="button" id="yHome">${ko?'로비로':'Lobiye dön'}</button></div>`;
+ $('yAgain').onclick=startYaz;$('yHome').onclick=()=>{YZ=null;show('home');renderHome()}}
+$('yQuit').onclick=()=>{if(YZ&&(YZ.score||YZ.i))yzFinish();else{YZ=null;show('home');renderHome()}};
+$('yClear').onclick=()=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map(()=>false);yzDrawGuide();$('yFb').className='hfb'};
+$('ySkip').onclick=()=>{if(YZ)yzNext()};
+$('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
+// kalem / parmak: basınca kalınlaşan çizgi, kalem kullanılırken avuç içi dokunuşları yok sayılır
+{let pid=null,last=null,penAt=0,chkT=0;const ink=$('yInk');
+ const pos=e=>{const r=ink.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const wid=e=>{const c=YZ.cur;return e.pointerType==='pen'?c.lw*(.5+(e.pressure||.5)*1.0):c.lw};
+ ink.addEventListener('pointerdown',e=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;if(e.pointerType==='pen')penAt=Date.now();else if(e.pointerType==='touch'&&Date.now()-penAt<4000)return;
+  if(pid!==null)return;pid=e.pointerId;try{ink.setPointerCapture(pid)}catch(_){}last=pos(e);const x=ink.getContext('2d');x.fillStyle='#2b2b2b';x.beginPath();x.arc(last[0],last[1],wid(e)/2,0,7);x.fill();e.preventDefault()});
+ ink.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!last)return;const p=pos(e),x=ink.getContext('2d');x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';x.lineWidth=wid(e);
+  x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;const now=performance.now();if(now-chkT>250){chkT=now;yzCheck(false)}e.preventDefault()});
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;last=null;yzCheck(true)};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
+
 // ---------- sonuç ----------
 function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();show('result');renderResult()}
 let lastList=[];
@@ -708,7 +779,7 @@ $('rList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(
 $('rHome').onclick=()=>{state=null;deck=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
 $('rRetry').onclick=()=>{const list=shuffle(lastList.slice());if(deck)startCards(list);else start('review',list)};
 $('bStart').onclick=()=>start('normal');
-$('bCards').onclick=()=>startCards();
+$('bCards').onclick=()=>startCards();$('bYaz').onclick=()=>startYaz();
 $('bReview').onclick=()=>start('review');
 
 document.addEventListener('keydown',e=>{
@@ -916,6 +987,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['7.0','2026-11-30',{tr:["YENİ OYUN: Yazma ✍️ Kelimeyi gri harflerin üzerinden parmağınla ya da kalemle yaz (sıra serbest). 1. adım gri harfler, 2. adım soluk harfler; her turda 8 kelime. Kalem basıncı ve avuç içi koruması desteklenir"],ko:['새 게임 쓰기 ✍️: 회색 글씨 위에 손가락이나 터치펜으로 단어 따라 쓰기(획순 자유), 1단계 회색 글씨 → 2단계 흐린 글씨, 한 판 8단어, 펜 필압·손바닥 무시 지원']}],
  ['6.9','2026-11-30',{tr:["Deongi'ye dokununca yine konuşma balonu ve hareket çıkar; isim değiştirmek için kartındaki ada dokun"],ko:['덩이를 누르면 다시 말풍선과 동작이 나옴, 이름 변경은 카드의 이름을 눌러서']}],
  ['6.8','2026-11-29',{tr:["Windows bilgisayarda ses düzeldi: otomatik modda doğrudan Google'ın Korece sesi çalar (garip ya da robotik ses yok); başka bir ses istersen Ayarlar'dan seçebilirsin"],ko:['윈도우 PC 음성 개선: 자동 모드에서 Google 한국어 음성 파일을 바로 재생 (이상한 소리·로봇 음성 방지), 다른 음성은 설정에서 선택 가능']}],
  ['6.7','2026-11-29',{tr:["ㅙ/ㅞ/ㅚ için de ayırt etme (yazılış) sorusu kaldırıldı; aynı okunan ünlüler ses sorularında birlikte çıkmaz"],ko:['ㅙ/ㅞ/ㅚ 구별(철자 고르기) 문제도 제외 — 소리가 같은 모음은 이제 구별 문제 없음']}],

@@ -162,6 +162,16 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .hcmp{border:1px solid var(--line,#e5dccb);background:#fff;border-radius:10px;padding:5px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font:inherit;color:inherit}
 .hcmp b{font:800 22px/1.2 "Noto Sans KR",sans-serif}.hcmp small{font-size:12px;opacity:.75}
 .hhint{margin:2px 0 0;font-size:14px;color:var(--ink)}.hhint b{font:800 20px "Noto Sans KR",sans-serif;color:#e0703a}
+#yaz{display:flex;flex-direction:column;gap:10px}#yaz[hidden]{display:none}
+.ybody{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}.ybody[hidden]{display:none}
+.ycard{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ymean{display:flex;align-items:center;gap:10px;justify-content:center}.ymean b{font-size:24px;font-weight:900;color:var(--ink);text-align:center}
+.ystep{margin:0;font-size:13px;font-weight:800;color:#e0703a}
+.ypad{position:relative;width:100%;flex:1;min-height:160px;max-height:300px;background:#fffdf6;border:2px dashed #e3d7b8;border-radius:18px;touch-action:none;overflow:hidden}
+.ypad canvas{position:absolute;left:0;top:0;touch-action:none}
+.hfb.ok{color:#2f6b4f;font-weight:800}.hfb.no{color:#c0392b;font-weight:700}
+.yend{align-items:center;text-align:center;gap:8px;display:flex;flex-direction:column}.yend h3{margin:0;font-size:24px}.yend p{margin:0}
+.ywords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.ywords span{background:#f3ecd8;border-radius:10px;padding:4px 10px;font:800 18px "Noto Sans KR",sans-serif}
 .cheer{position:absolute;left:50%;bottom:60%;transform:translate(-50%,8px) scale(.85);opacity:0;pointer-events:none;max-width:min(78%,300px);background:#fffdf7;border:2px solid #2f6b4f;border-radius:18px;padding:8px 14px 9px;text-align:center;box-shadow:0 4px 0 rgba(47,107,79,.18);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1);z-index:3;font:inherit;color:var(--ink);cursor:pointer}
 .cheer.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
 .cheer::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fffdf7;border-right:2px solid #2f6b4f;border-bottom:2px solid #2f6b4f;transform:translateX(-50%) rotate(45deg)}
@@ -378,7 +388,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 .sel2{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 .sel2 select{min-height:42px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;font-size:14px;font-weight:700;width:100%}
-.btn3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;flex:none}
+.btn3{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:7px;flex:none}.btn3 button{padding-left:4px;padding-right:4px;white-space:nowrap}
 .btn3 .primary,.btn3 .secondary{font-size:15px;padding:8px 6px;line-height:1.15}
 .cardzone{flex:1;min-height:0;perspective:1200px;display:flex}
 .flip{position:relative;flex:1;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1);cursor:pointer;border:0;background:none;padding:0;text-align:center}
@@ -576,7 +586,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
   <button class="progbtn" id="bProg"><span class="pt"><b data-t="myProg"></b><small id="progSmall"></small></span><span class="pbar"><i id="progBar"></i></span><span class="arr">›</span></button>
   <div class="sel2"><select id="selLv" data-al="level"></select><select id="selUnit" data-al="unit"></select></div>
-  <div class="btn3"><button class="primary" id="bStart"></button><button class="secondary" id="bCards"></button><button class="secondary" id="bReview"></button></div>
+  <div class="btn3"><button class="primary" id="bStart"></button><button class="secondary" id="bCards"></button><button class="secondary" id="bYaz"></button><button class="secondary" id="bReview"></button></div>
   <button class="hfoot" id="hFoot" type="button"></button>
  </section>
 
@@ -613,6 +623,15 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div></div>
  </section>
 
+
+ <section class="screen" id="yaz" hidden>
+  <div class="gtop"><button class="icon" id="yQuit" aria-label="Çık"><svg><use href="#i-x"/></svg></button><span class="count" id="yCount"></span></div>
+  <div class="lines"><div class="line"><i id="yProg"></i></div></div>
+  <div class="ybody" id="yBody"><div class="hcard ycard"><div class="ymean"><b id="yMean"></b><button class="say sm" type="button" id="ySay" aria-label="Dinle"></button></div>
+   <p class="ystep" id="yStep"></p><div class="ypad" id="yPad"><canvas id="yGuide"></canvas><canvas id="yInk"></canvas></div><p class="hfb" id="yFb"></p></div>
+   <div class="kbtns"><button class="no" id="yClear"></button><button class="yes" id="ySkip"></button></div></div>
+  <div class="ybody" id="yEnd" hidden></div>
+ </section>
  <section class="screen" id="cards" hidden>
   <div class="gtop"><button class="icon" id="cQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><span class="count" id="cCount"></span><span class="xp" id="cKnown"></span></div>
   <div class="lines"><div class="line"><i id="cProg"></i></div></div>
@@ -761,19 +780,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  </div></div>
 </div>
 
-<script src="config.js?v=140"></script>
-<script src="char.js?v=140"></script>
-<script src="data/a12.js?v=140"></script>
-<script src="data/b11.js?v=140"></script>
-<script src="data/b12.js?v=140"></script>
-<script src="data/b21.js?v=140"></script>
-<script src="data/b22.js?v=140"></script>
-<script src="data/topik1.js?v=140"></script>
-<script src="data/topik2.js?v=140"></script>
-<script src="data/hanja.js?v=140"></script>
-<script src="data/new_words.js?v=140"></script>
-<script src="data/a0.js?v=140"></script>
-<script src="app.js?v=140"></script>
+<script src="config.js?v=141"></script>
+<script src="char.js?v=141"></script>
+<script src="data/a12.js?v=141"></script>
+<script src="data/b11.js?v=141"></script>
+<script src="data/b12.js?v=141"></script>
+<script src="data/b21.js?v=141"></script>
+<script src="data/b22.js?v=141"></script>
+<script src="data/topik1.js?v=141"></script>
+<script src="data/topik2.js?v=141"></script>
+<script src="data/hanja.js?v=141"></script>
+<script src="data/new_words.js?v=141"></script>
+<script src="data/a0.js?v=141"></script>
+<script src="app.js?v=141"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
