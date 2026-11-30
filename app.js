@@ -749,9 +749,9 @@ function startYazTopic(id){const tp=YZT.find(x=>x.id===id);if(!tp)return;
 function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(140,Math.round(r.height))}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
- $('yMean').textContent=w.tr;$('yPic').innerHTML=YZPIC[word]||'';$('yPic').hidden=!YZPIC[word];$('yStep').textContent=YZ.stage?(ko?'2단계 · 흐린 글씨 위에 써요':'2. adım · Soluk harflerle yaz'):(ko?'1단계 · 회색 글씨를 따라 써요':'1. adım · Gri harflerin üzerinden yaz');
- $('yFb').textContent=ko?'순서는 상관없어요. 글자 위를 채워요 ✍️':'Sıra önemli değil, harflerin üzerini doldur ✍️';$('yFb').className='hfb';
- $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'건너뛰기':'Geç';
+ $('yMean').textContent=w.tr;$('yPic').innerHTML=YZPIC[word]||'';$('yPic').hidden=!YZPIC[word];$('yStep').textContent=ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas';
+ $('yFb').textContent=ko?'순서는 상관없어요. 편하게 써 봐요 ✍️':'Sıra önemli değil, rahatça yaz ✍️';$('yFb').className='hfb';
+ $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'다음 →':'Sonraki →';
  $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
  requestAnimationFrame(()=>{yzSetup(word);if(!YZ.stage)setTimeout(()=>{try{speak(word,true);sayOn($('ySay'))}catch(e){}},200)})}
 function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRatio||1),g=$('yGuide'),ink=$('yInk');
@@ -809,8 +809,8 @@ function yzFinish(){const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg
  $('yAgain').onclick=()=>startYazTopic(YZ.topic.id);$('yHome').onclick=()=>{YZ=null;show('home');renderHome()};$('yTopics').onclick=startYaz}
 // X: her zaman doğrudan lobiye (yazılan kelimelerin besini korunur)
 $('yQuit').onclick=()=>{if(YZ&&YZ.score&&$('yEnd').hidden){gain(YZ.score);played=true;save()}YZ=null;show('home');renderHome()};
-$('yClear').onclick=()=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map(()=>false);yzDrawGuide();$('yFb').className='hfb'};
-$('ySkip').onclick=()=>{if(YZ)yzNext()};
+$('yClear').onclick=()=>{if(!YZ||!YZ.cur)return;YZ.cur.inked=false;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map(()=>false);yzDrawGuide();$('yFb').className='hfb'};
+$('ySkip').onclick=()=>{if(!YZ)return;if(YZ.cur&&YZ.cur.inked)YZ.score++;yzNext()};
 window.addEventListener('resize',()=>{clearTimeout(window.__yzR);window.__yzR=setTimeout(()=>{if(YZ&&YZ.cur&&!$('yaz').hidden&&!YZ.cur.complete){const c=YZ.cur,r=$('yPad').getBoundingClientRect();if(Math.abs(r.width-c.W)>20||Math.abs(r.height-c.H)>20)yzSetup(c.word)}},250)});
 $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
 // kalem / parmak: basınca kalınlaşan çizgi, kalem kullanılırken avuç içi dokunuşları yok sayılır
@@ -820,8 +820,8 @@ $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
  ink.addEventListener('pointerdown',e=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;if(e.pointerType==='pen')penAt=Date.now();else if(e.pointerType==='touch'&&Date.now()-penAt<4000)return;
   if(pid!==null)return;pid=e.pointerId;try{ink.setPointerCapture(pid)}catch(_){}last=pos(e);const x=ink.getContext('2d');x.fillStyle='#2b2b2b';x.beginPath();x.arc(last[0],last[1],wid(e)/2,0,7);x.fill();e.preventDefault()});
  ink.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!last)return;const p=pos(e),x=ink.getContext('2d');x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';x.lineWidth=wid(e);
-  x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;const now=performance.now();if(now-chkT>250){chkT=now;yzCheck(false)}e.preventDefault()});
- const up=e=>{if(e.pointerId!==pid)return;pid=null;last=null;yzCheck(true)};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
+  x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;e.preventDefault()});
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;last=null;if(YZ&&YZ.cur)YZ.cur.inked=true};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
 
 // ---------- sonuç ----------
 function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();show('result');renderResult()}
@@ -1047,6 +1047,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['7.5','2026-11-30',{tr:["Yazma sadeleşti: otomatik kontrol yok; kelimeyi rahatça yaz, sonra 'Sonraki →' ile devam et"],ko:['쓰기 단순화: 자동 판정 없이 자유롭게 써 보고 「다음 →」으로 넘기기']}],
  ['7.4','2026-11-30',{tr:["Yazma: X düğmesi artık her zaman doğrudan lobiye döner (yazdığın kelimelerin besini korunur)"],ko:['쓰기: X 버튼을 누르면 항상 바로 로비로 (쓴 단어의 양분은 유지)']}],
  ['7.3','2026-11-30',{tr:["Yazma: her hece kendi karesinde (Kore yazı defteri gibi, ortada yardımcı çizgiler); yan çevirince kareler tek sırada büyür, dikeyde 2'şerli; biten karenin köşesinde ✓"],ko:['쓰기: 한 글자씩 네모 칸(십자 보조선)에 쓰기, 가로 화면이면 한 줄로 크게, 세로면 2칸씩 줄바꿈, 다 쓴 칸에 ✓']}],
  ['7.2','2026-11-30',{tr:["Yazma: kalem çizgisi daha ince ve gerçekçi; harfin her parçası yazılmadan kelime tamamlanmaz (ör. 끝'teki ㅌ)"],ko:['쓰기: 펜 선을 얇게, 글자의 모든 부분을 써야 완성 (끝의 ㅌ을 다 쓰기 전에 완성되던 문제 수정)']}],
