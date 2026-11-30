@@ -756,34 +756,42 @@ function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  requestAnimationFrame(()=>{yzSetup(word);if(!YZ.stage)setTimeout(()=>{try{speak(word,true);sayOn($('ySay'))}catch(e){}},200)})}
 function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRatio||1),g=$('yGuide'),ink=$('yInk');
  [g,ink].forEach(c=>{c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
- const chars=[...word],n=chars.length,fs=Math.min(H*0.74,(W-16)/(n*1.04)),font=`800 ${fs}px "Noto Sans KR","Noto Sans CJK KR",sans-serif`;
- const m=document.createElement('canvas').getContext('2d');m.font=font;const ws=chars.map(c=>m.measureText(c).width),tot=ws.reduce((a,b)=>a+b,0);
- let x=(W-tot)/2;const xs=ws.map(v=>{const a=x;x+=v;return[a,a+v]});const mt=m.measureText(word),gy=H/2+((mt.actualBoundingBoxAscent||fs*.8)-(mt.actualBoundingBoxDescent||0))/2;
- YZ.cur={word,chars,fs,font,xs,gy,W,H,dpr,done:chars.map(()=>false),complete:false,lw:Math.max(3.5,fs*.055)};
+ // her hece kendi karesinde (Kore yazı defteri gibi): yatayda tek sıra, dikeyde 3+ hecede 2'şerli satırlar
+ const chars=[...word],n=chars.length,cols=(W/H>1.25||n<=2)?n:Math.min(n,2),rows=Math.ceil(n/cols),gap=Math.max(8,Math.min(W,H)*.03);
+ const S=Math.min((W-gap*(cols+1))/cols,(H-gap*(rows+1))/rows),ox=(W-(cols*S+(cols-1)*gap))/2,oy=(H-(rows*S+(rows-1)*gap))/2;
+ const boxes=chars.map((ch,k)=>{const r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols),rx=(W-(inRow*S+(inRow-1)*gap))/2;return{x:rx+(k-r*cols)*(S+gap),y:oy+r*(S+gap),s:S}});
+ const fs=S*.8,font=`800 ${fs}px "Noto Sans KR","Noto Sans CJK KR",sans-serif`,m=document.createElement('canvas').getContext('2d');m.font=font;
+ const pos=chars.map((ch,k)=>{const mt=m.measureText(ch),b=boxes[k],asc=mt.actualBoundingBoxAscent||fs*.8,desc=mt.actualBoundingBoxDescent||0;
+  return[b.x+(b.s-mt.width)/2,b.y+b.s/2+(asc-desc)/2]});
+ YZ.cur={word,chars,fs,font,boxes,pos,W,H,dpr,done:chars.map(()=>false),complete:false,lw:Math.max(3.5,fs*.055)};
  // maske: harf pikselleri (4 px hücre)
  const C=4,gw=Math.ceil(W/C),gh=Math.ceil(H/C),mc=document.createElement('canvas');mc.width=gw;mc.height=gh;const mx=mc.getContext('2d');
- mx.scale(1/C,1/C);mx.font=font;mx.textBaseline='alphabetic';mx.fillStyle='#000';chars.forEach((c,k)=>mx.fillText(c,xs[k][0],gy));
+ mx.scale(1/C,1/C);mx.font=font;mx.textBaseline='alphabetic';mx.fillStyle='#000';chars.forEach((c,k)=>mx.fillText(c,pos[k][0],pos[k][1]));
  const md=mx.getImageData(0,0,gw,gh).data,mask=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)mask[i]=md[i*4+3]>90?1:0;
  YZ.cur.grid={C,gw,gh,mask,near:yzDil(mask,gw,gh,3)};
- yzDrawGuide();ink.getContext('2d').clearRect(0,0,W,H)}
+ yzDrawGuide();ink.getContext('2d').clearRect(0,0,W,H);
+ if(cols<n&&!standalone)$('yFb').textContent=S.lang==='ko'?'📱↔️ 가로로 돌리면 칸이 더 커져요':'📱↔️ Telefonu yan çevirirsen kutular büyür'}
 function yzDil(a,gw,gh,r){const o=new Uint8Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)if(a[y*gw+x])for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<gw&&Y<gh)o[Y*gw+X]=1}return o}
 function yzDrawGuide(){const c=YZ.cur,g=$('yGuide').getContext('2d');g.clearRect(0,0,c.W,c.H);
- g.strokeStyle='rgba(120,100,60,.18)';g.setLineDash([6,6]);g.lineWidth=1.5;g.beginPath();g.moveTo(0,c.H/2);g.lineTo(c.W,c.H/2);g.stroke();g.setLineDash([]);
+ c.boxes.forEach((b,k)=>{const r=Math.min(14,b.s*.08);g.fillStyle='#fff';g.strokeStyle=c.done[k]?'rgba(120,100,60,.55)':'rgba(160,130,80,.45)';g.lineWidth=2;
+  g.beginPath();g.roundRect?g.roundRect(b.x,b.y,b.s,b.s,r):g.rect(b.x,b.y,b.s,b.s);g.fill();g.stroke();
+  g.strokeStyle='rgba(160,130,80,.25)';g.lineWidth=1.2;g.setLineDash([5,5]);g.beginPath();g.moveTo(b.x+b.s/2,b.y+6);g.lineTo(b.x+b.s/2,b.y+b.s-6);g.moveTo(b.x+6,b.y+b.s/2);g.lineTo(b.x+b.s-6,b.y+b.s/2);g.stroke();g.setLineDash([]);
+  if(c.done[k]){g.fillStyle='#3f8a5a';g.font=`900 ${Math.max(14,b.s*.14)}px sans-serif`;g.textBaseline='top';g.fillText('✓',b.x+b.s-b.s*.16,b.y+b.s*.03)}});
  g.font=c.font;g.textBaseline='alphabetic';
- c.chars.forEach((ch,k)=>{g.fillStyle=YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)';g.fillText(ch,c.xs[k][0],c.gy)})}
+ c.chars.forEach((ch,k)=>{g.fillStyle=YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)';g.fillText(ch,c.pos[k][0],c.pos[k][1])})}
 function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;
  const sx=sc.getContext('2d');sx.drawImage(ink,0,0,gw,gh);const id=sx.getImageData(0,0,gw,gh).data,inkG=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)inkG[i]=id[i*4+3]>25?1:0;
  const inkD=yzDil(inkG,gw,gh,Math.max(1,Math.round(c.fs*.075/C)));let changed=false,inkN=0,outN=0;for(let i=0;i<gw*gh;i++)if(inkG[i]){inkN++;if(!near[i])outN++}
  const out=inkN>30&&outN/inkN>.4;
- if(!out)c.chars.forEach((ch,k)=>{if(c.done[k])return;const x0=Math.floor(c.xs[k][0]/C),x1=Math.ceil(c.xs[k][1]/C);let tot=0,cov=0;
-  let y0=gh,y1=0;for(let y=0;y<gh;y++)for(let x=x0;x<x1&&x<gw;x++){const i=y*gw+x;if(mask[i]){tot++;if(inkD[i])cov++;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(!out)c.chars.forEach((ch,k)=>{if(c.done[k])return;const b=c.boxes[k],x0=Math.floor(b.x/C),x1=Math.ceil((b.x+b.s)/C),by0=Math.floor(b.y/C),by1=Math.ceil((b.y+b.s)/C);let tot=0,cov=0;
+  let y0=gh,y1=0;for(let y=by0;y<by1&&y<gh;y++)for(let x=x0;x<x1&&x<gw;x++){const i=y*gw+x;if(mask[i]){tot++;if(inkD[i])cov++;if(y<y0)y0=y;if(y>y1)y1=y}}
   if(!tot||cov/tot<.88)return;
   // harfi 3×3 parçaya böl: içinde harf olan her parça da yazılmış olmalı (ör. 끝'teki ㅌ bitmeden tamamlanmasın)
   const bw=(x1-x0)/3,bh=(y1-y0+1)/3;for(let by=0;by<3;by++)for(let bx=0;bx<3;bx++){let t=0,v=0;
    for(let y=Math.floor(y0+by*bh);y<Math.floor(y0+(by+1)*bh)&&y<gh;y++)for(let x=Math.floor(x0+bx*bw);x<Math.floor(x0+(bx+1)*bw)&&x<gw;x++){const i=y*gw+x;if(mask[i]){t++;if(inkD[i])v++}}
    if(t>=6&&v/t<.75)return}
   c.done[k]=true;changed=true});
- if(changed){try{BGM.sfx('ok')}catch(e){}}
+ if(changed){yzDrawGuide();try{BGM.sfx('ok')}catch(e){}}
  if(out&&final){$('yFb').textContent=S.lang==='ko'?'글자 밖으로 너무 많이 나갔어요. 지우고 다시 써 봐요':'Harflerin dışına çok taştı. Sil ve tekrar dene';$('yFb').className='hfb no'}
  if(!c.complete&&c.done.every(Boolean)&&!out){c.complete=true;yzDone()}}
 function yzDone(){const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
@@ -1038,6 +1046,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['7.3','2026-11-30',{tr:["Yazma: her hece kendi karesinde (Kore yazı defteri gibi, ortada yardımcı çizgiler); yan çevirince kareler tek sırada büyür, dikeyde 2'şerli; biten karenin köşesinde ✓"],ko:['쓰기: 한 글자씩 네모 칸(십자 보조선)에 쓰기, 가로 화면이면 한 줄로 크게, 세로면 2칸씩 줄바꿈, 다 쓴 칸에 ✓']}],
  ['7.2','2026-11-30',{tr:["Yazma: kalem çizgisi daha ince ve gerçekçi; harfin her parçası yazılmadan kelime tamamlanmaz (ör. 끝'teki ㅌ)"],ko:['쓰기: 펜 선을 얇게, 글자의 모든 부분을 써야 완성 (끝의 ㅌ을 다 쓰기 전에 완성되던 문제 수정)']}],
  ['7.1','2026-11-30',{tr:["Yazma artık konulara göre: ilk konu 🐾 Hayvanlar (10 kelime), her kelimenin yanında resmi; telefonu yan çevirince yazma alanı tüm ekranı kullanır"],ko:['쓰기 모드 주제별 구성: 첫 주제 동물 10단어, 단어 옆에 직접 그린 그림, 가로 화면에서 쓰기 칸을 화면 전체로 넓힘']}],
  ['7.0','2026-11-30',{tr:["YENİ OYUN: Yazma ✍️ Kelimeyi gri harflerin üzerinden parmağınla ya da kalemle yaz (sıra serbest). 1. adım gri harfler, 2. adım soluk harfler; her turda 8 kelime. Kalem basıncı ve avuç içi koruması desteklenir"],ko:['새 게임 쓰기 ✍️: 회색 글씨 위에 손가락이나 터치펜으로 단어 따라 쓰기(획순 자유), 1단계 회색 글씨 → 2단계 흐린 글씨, 한 판 8단어, 펜 필압·손바닥 무시 지원']}],
