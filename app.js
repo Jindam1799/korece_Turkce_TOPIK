@@ -759,7 +759,7 @@ function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRati
  const chars=[...word],n=chars.length,fs=Math.min(H*0.74,(W-16)/(n*1.04)),font=`800 ${fs}px "Noto Sans KR","Noto Sans CJK KR",sans-serif`;
  const m=document.createElement('canvas').getContext('2d');m.font=font;const ws=chars.map(c=>m.measureText(c).width),tot=ws.reduce((a,b)=>a+b,0);
  let x=(W-tot)/2;const xs=ws.map(v=>{const a=x;x+=v;return[a,a+v]});const mt=m.measureText(word),gy=H/2+((mt.actualBoundingBoxAscent||fs*.8)-(mt.actualBoundingBoxDescent||0))/2;
- YZ.cur={word,chars,fs,font,xs,gy,W,H,dpr,done:chars.map(()=>false),complete:false,lw:Math.max(7,fs*.12)};
+ YZ.cur={word,chars,fs,font,xs,gy,W,H,dpr,done:chars.map(()=>false),complete:false,lw:Math.max(3.5,fs*.055)};
  // maske: harf pikselleri (4 px hücre)
  const C=4,gw=Math.ceil(W/C),gh=Math.ceil(H/C),mc=document.createElement('canvas');mc.width=gw;mc.height=gh;const mx=mc.getContext('2d');
  mx.scale(1/C,1/C);mx.font=font;mx.textBaseline='alphabetic';mx.fillStyle='#000';chars.forEach((c,k)=>mx.fillText(c,xs[k][0],gy));
@@ -773,11 +773,16 @@ function yzDrawGuide(){const c=YZ.cur,g=$('yGuide').getContext('2d');g.clearRect
  c.chars.forEach((ch,k)=>{g.fillStyle=YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)';g.fillText(ch,c.xs[k][0],c.gy)})}
 function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;
  const sx=sc.getContext('2d');sx.drawImage(ink,0,0,gw,gh);const id=sx.getImageData(0,0,gw,gh).data,inkG=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)inkG[i]=id[i*4+3]>25?1:0;
- const inkD=yzDil(inkG,gw,gh,1);let changed=false,inkN=0,outN=0;for(let i=0;i<gw*gh;i++)if(inkG[i]){inkN++;if(!near[i])outN++}
+ const inkD=yzDil(inkG,gw,gh,Math.max(1,Math.round(c.fs*.075/C)));let changed=false,inkN=0,outN=0;for(let i=0;i<gw*gh;i++)if(inkG[i]){inkN++;if(!near[i])outN++}
  const out=inkN>30&&outN/inkN>.4;
  if(!out)c.chars.forEach((ch,k)=>{if(c.done[k])return;const x0=Math.floor(c.xs[k][0]/C),x1=Math.ceil(c.xs[k][1]/C);let tot=0,cov=0;
-  for(let y=0;y<gh;y++)for(let x=x0;x<x1&&x<gw;x++){const i=y*gw+x;if(mask[i]){tot++;if(inkD[i])cov++}}
-  if(tot&&cov/tot>=.82){c.done[k]=true;changed=true}});
+  let y0=gh,y1=0;for(let y=0;y<gh;y++)for(let x=x0;x<x1&&x<gw;x++){const i=y*gw+x;if(mask[i]){tot++;if(inkD[i])cov++;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(!tot||cov/tot<.88)return;
+  // harfi 3×3 parçaya böl: içinde harf olan her parça da yazılmış olmalı (ör. 끝'teki ㅌ bitmeden tamamlanmasın)
+  const bw=(x1-x0)/3,bh=(y1-y0+1)/3;for(let by=0;by<3;by++)for(let bx=0;bx<3;bx++){let t=0,v=0;
+   for(let y=Math.floor(y0+by*bh);y<Math.floor(y0+(by+1)*bh)&&y<gh;y++)for(let x=Math.floor(x0+bx*bw);x<Math.floor(x0+(bx+1)*bw)&&x<gw;x++){const i=y*gw+x;if(mask[i]){t++;if(inkD[i])v++}}
+   if(t>=6&&v/t<.75)return}
+  c.done[k]=true;changed=true});
  if(changed){try{BGM.sfx('ok')}catch(e){}}
  if(out&&final){$('yFb').textContent=S.lang==='ko'?'글자 밖으로 너무 많이 나갔어요. 지우고 다시 써 봐요':'Harflerin dışına çok taştı. Sil ve tekrar dene';$('yFb').className='hfb no'}
  if(!c.complete&&c.done.every(Boolean)&&!out){c.complete=true;yzDone()}}
@@ -802,7 +807,7 @@ $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
 // kalem / parmak: basınca kalınlaşan çizgi, kalem kullanılırken avuç içi dokunuşları yok sayılır
 {let pid=null,last=null,penAt=0,chkT=0;const ink=$('yInk');
  const pos=e=>{const r=ink.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- const wid=e=>{const c=YZ.cur;return e.pointerType==='pen'?c.lw*(.5+(e.pressure||.5)*1.0):c.lw};
+ const wid=e=>{const c=YZ.cur;return e.pointerType==='pen'?Math.max(2.5,c.lw*(.55+(e.pressure||.5)*.9)):c.lw*1.15};
  ink.addEventListener('pointerdown',e=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;if(e.pointerType==='pen')penAt=Date.now();else if(e.pointerType==='touch'&&Date.now()-penAt<4000)return;
   if(pid!==null)return;pid=e.pointerId;try{ink.setPointerCapture(pid)}catch(_){}last=pos(e);const x=ink.getContext('2d');x.fillStyle='#2b2b2b';x.beginPath();x.arc(last[0],last[1],wid(e)/2,0,7);x.fill();e.preventDefault()});
  ink.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!last)return;const p=pos(e),x=ink.getContext('2d');x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';x.lineWidth=wid(e);
@@ -1033,6 +1038,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['7.2','2026-11-30',{tr:["Yazma: kalem çizgisi daha ince ve gerçekçi; harfin her parçası yazılmadan kelime tamamlanmaz (ör. 끝'teki ㅌ)"],ko:['쓰기: 펜 선을 얇게, 글자의 모든 부분을 써야 완성 (끝의 ㅌ을 다 쓰기 전에 완성되던 문제 수정)']}],
  ['7.1','2026-11-30',{tr:["Yazma artık konulara göre: ilk konu 🐾 Hayvanlar (10 kelime), her kelimenin yanında resmi; telefonu yan çevirince yazma alanı tüm ekranı kullanır"],ko:['쓰기 모드 주제별 구성: 첫 주제 동물 10단어, 단어 옆에 직접 그린 그림, 가로 화면에서 쓰기 칸을 화면 전체로 넓힘']}],
  ['7.0','2026-11-30',{tr:["YENİ OYUN: Yazma ✍️ Kelimeyi gri harflerin üzerinden parmağınla ya da kalemle yaz (sıra serbest). 1. adım gri harfler, 2. adım soluk harfler; her turda 8 kelime. Kalem basıncı ve avuç içi koruması desteklenir"],ko:['새 게임 쓰기 ✍️: 회색 글씨 위에 손가락이나 터치펜으로 단어 따라 쓰기(획순 자유), 1단계 회색 글씨 → 2단계 흐린 글씨, 한 판 8단어, 펜 필압·손바닥 무시 지원']}],
  ['6.9','2026-11-30',{tr:["Deongi'ye dokununca yine konuşma balonu ve hareket çıkar; isim değiştirmek için kartındaki ada dokun"],ko:['덩이를 누르면 다시 말풍선과 동작이 나옴, 이름 변경은 카드의 이름을 눌러서']}],
