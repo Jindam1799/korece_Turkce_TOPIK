@@ -181,6 +181,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 /* yazma: yatay ekranda tüm genişliği kullan */
 body.ywide .app{max-width:none}
 @media (orientation:landscape) and (max-height:560px){#yaz{gap:6px}#yaz .ycard{gap:4px;padding:8px 12px}#yaz .ymean b{font-size:20px}#yaz .ypic{width:56px;height:56px}#yaz .ystep{display:none}#yaz .ypad{max-height:none;min-height:110px;flex:1}#yaz .hfb{margin:0;font-size:13px}#yaz .kbtns button{padding-top:8px;padding-bottom:8px}}
+.htabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;margin:2px 0 6px}
+.htab{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:9px 12px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.htab b{grid-row:1/3;font:800 30px "Noto Sans KR",sans-serif;color:#9a8a6a}.htab span{font-weight:900;font-size:16px}.htab small{font-size:12px;opacity:.7}
+.htab.on{border-color:var(--green);background:#eef6f0;box-shadow:0 3px 0 rgba(47,107,79,.25)}.htab.on b{color:var(--green)}
 .cheer{position:absolute;left:50%;bottom:60%;transform:translate(-50%,8px) scale(.85);opacity:0;pointer-events:none;max-width:min(78%,300px);background:#fffdf7;border:2px solid #2f6b4f;border-radius:18px;padding:8px 14px 9px;text-align:center;box-shadow:0 4px 0 rgba(47,107,79,.18);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1);z-index:3;font:inherit;color:var(--ink);cursor:pointer}
 .cheer.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
 .cheer::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fffdf7;border-right:2px solid #2f6b4f;border-bottom:2px solid #2f6b4f;transform:translateX(-50%) rotate(45deg)}
@@ -602,6 +606,7 @@ body.ywide .app{max-width:none}
  <section class="screen" id="hangul" hidden>
   <div class="gtop"><button class="icon" id="hBack" type="button" aria-label="Geri"><svg><use href="#i-x"/></svg></button><h2 class="htitle" id="hTitle"></h2><span class="hstars" id="hStars"></span></div>
   <p class="tiny hsub" id="hSub"></p>
+  <div class="htabs" id="hTabs" role="tablist"></div>
   <div class="hlist" id="hList"></div>
  </section>
  <section class="screen" id="hlesson" hidden>
@@ -789,19 +794,19 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=148"></script>
-<script src="char.js?v=148"></script>
-<script src="data/a12.js?v=148"></script>
-<script src="data/b11.js?v=148"></script>
-<script src="data/b12.js?v=148"></script>
-<script src="data/b21.js?v=148"></script>
-<script src="data/b22.js?v=148"></script>
-<script src="data/topik1.js?v=148"></script>
-<script src="data/topik2.js?v=148"></script>
-<script src="data/hanja.js?v=148"></script>
-<script src="data/new_words.js?v=148"></script>
-<script src="data/a0.js?v=148"></script>
-<script src="app.js?v=148"></script>
+<script src="config.js?v=149"></script>
+<script src="char.js?v=149"></script>
+<script src="data/a12.js?v=149"></script>
+<script src="data/b11.js?v=149"></script>
+<script src="data/b12.js?v=149"></script>
+<script src="data/b21.js?v=149"></script>
+<script src="data/b22.js?v=149"></script>
+<script src="data/topik1.js?v=149"></script>
+<script src="data/topik2.js?v=149"></script>
+<script src="data/hanja.js?v=149"></script>
+<script src="data/new_words.js?v=149"></script>
+<script src="data/a0.js?v=149"></script>
+<script src="app.js?v=149"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
