@@ -5,7 +5,7 @@
  * kakao: 카카오톡 ID · instagram: 인스타그램 아이디 (@ 없이)
  */
 window.SITE_CONFIG = {
-  owner: 'Wonju Kim (원주)',
+  owner: 'JINDAM LANGUAGE LAB (WONJU)',
   contact: 'wkim5298@gmail.com',
   kakao: 'wj5298',
   kakaoOpen: 'https://open.kakao.com/o/szRGcEYi',

@@ -1,4 +1,4 @@
-/* 덩어리숲 · Korece Kelime Ormanı — © 2026 Wonju (원주). Tüm hakları saklıdır. */
+/* Deongi (덩이) · Korece Öğren & TOPIK — © 2026 JINDAM LANGUAGE LAB (WONJU). Tüm hakları saklıdır. */
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6,7 +6,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path class="sb" d="M3.4 9.3c0-.8.6-1.4 1.4-1.4h2.6l4.5-3.5c.9-.7 2.1-.1 2.1 1v13.2c0 1.1-1.2 1.7-2.1 1l-4.5-3.5H4.8c-.8 0-1.4-.6-1.4-1.4z" fill="currentColor"/><path d="M6.2 10.3h1.6" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/><path class="w1" d="M16.7 9.3c1.5 1.5 1.5 3.9 0 5.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="w2" d="M19.3 6.7c2.9 2.9 2.9 7.7 0 10.6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
 const CH=window.FOREST_CHAR;
 const CFG=window.SITE_CONFIG||{};
-const OWNER=CFG.owner||'Wonju Kim (원주)';
+const OWNER=CFG.owner||'JINDAM LANGUAGE LAB (WONJU)';
 const CONTACT=(CFG.contact||'').trim(),KAKAO=(CFG.kakao||'').trim(),KAKAO_OPEN=(CFG.kakaoOpen||'').trim(),ASLI_YT=(CFG.asliYoutube||'').trim(),INSTA=(CFG.instagram||'').trim().replace(/^@/,'');
 
 // ---------- kelimeler ----------
@@ -49,17 +49,17 @@ const clash=(a,b)=>{const x=norm(a),y=norm(b);return !x||!y||x===y||x.includes(y
 
 // ---------- dil ----------
 const TX={
-tr:{sub:'Korece kelime ormanı · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekle (uygulama gibi kullan)',igSub:'İletişim ve iş birliği',installBtn:'Ana ekrana ekle',
+tr:{sub:'Korece öğren · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekle (uygulama gibi kullan)',igSub:'İletişim ve iş birliği',installBtn:'Ana ekrana ekle',
  and1:'Bu sayfayı Chrome\'da aç.',and2:'Sağ üstteki ⋮ menüsüne dokun.',and3:'“Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.',
- ios1:'Bu sayfayı Safari\'de aç.',ios2:'Alttaki Paylaş düğmesine (□↑) dokun.',ios3:'“Ana Ekrana Ekle”yi seç ve “Ekle”ye dokun.',feedback:'💬 덩어리숲 düzenli olarak güncellenmeye devam edecek. Çalışırken zorlandığınız bir şey ya da ihtiyacınız olan bir özellik olursa lütfen bize yazın!',rvH:'Kelime kontrolü (editör)',rvOpen:'Kontrol modunu aç',rvTitle:'Kelime kontrolü',rvSend:'Gönder',rvMean:'Türkçe anlam',rvPairs:'Eş kelimeler (Korece = Türkçe)',rvAdd:'+ Eş kelime ekle',rvNote:'Not (isteğe bağlı)',rvNotePh:'Örn. bu kelime eski, yerine … daha doğal',rvEmpty:'Bu filtrede kelime yok.',
+ ios1:'Bu sayfayı Safari\'de aç.',ios2:'Alttaki Paylaş düğmesine (□↑) dokun.',ios3:'“Ana Ekrana Ekle”yi seç ve “Ekle”ye dokun.',feedback:'💬 덩이 düzenli olarak güncellenmeye devam edecek. Çalışırken zorlandığınız bir şey ya da ihtiyacınız olan bir özellik olursa lütfen bize yazın!',rvH:'Kelime kontrolü (editör)',rvOpen:'Kontrol modunu aç',rvTitle:'Kelime kontrolü',rvSend:'Gönder',rvMean:'Türkçe anlam',rvPairs:'Eş kelimeler (Korece = Türkçe)',rvAdd:'+ Eş kelime ekle',rvNote:'Not (isteğe bağlı)',rvNotePh:'Örn. bu kelime eski, yerine … daha doğal',rvEmpty:'Bu filtrede kelime yok.',
  rvAll:'Tümü',rvTodo:'Bakılmadı',rvOkF:'Doğru',rvEditF:'Düzeltildi',rvDelF:'Kaldırılacak',rvNewF:'Yeni eklenen',rvOkBtn:'✓ Doğru',rvSaveBtn:'✓ Kaydet',rvDelBtn:'🗑 Kaldır',rvUndel:'↺ Geri al',
  rvStOk:'Doğru',rvDraft:'✎ Kaydedilmedi (taslak)',rvStEdit:'Düzeltildi',rvStDel:'Kaldırılacak',rvStat:(d,n,e,x)=>`Kontrol: ${d} / ${n} · düzeltilen ${e} · kaldırılacak ${x}`,
  rvxTitle:'Kontrolü gönder',rvxStat:(d,e,x)=>`Toplam ${d} kelimeye bakıldı · ${e} düzeltme · ${x} kaldırma`,rvxHow:'Dosyayı Wonju\'ya KakaoTalk ya da e-postayla gönder. Çalışmaların telefonda kayıtlı kalır, istediğin zaman devam edebilirsin.',rvxShare:'Paylaş (KakaoTalk, e-posta…)',rvxDown:'Dosyayı indir (.json)',rvxCsv:'Excel için indir (.csv)',rvxNoShare:'Bu tarayıcı paylaşmayı desteklemiyor; dosyayı indirip gönder.',codex:'Bitki rehberi',storyTitle:'Deongi\'nin hikâyesi',
- story1:'Deongi (덩이), Kore\'deki 덩어리숲 ormanından gelen küçük bir gönül tohumu. Bir bahar rüzgârı onu uçurup İstanbul\'a, Boğaz kıyısındaki lale bahçesine getirdi.',
- story2:'Deongi Korece kelimelerle beslenir: her doğru cevap bir damla besin. Kelime öğrendikçe filizlenir, çiçek açar ve sonunda efsanevi bir bitkiye dönüşür. Bıyığını İstanbul\'daki ilk arkadaşı Berk kardeş hediye etti!',
+ story1:'Deongi (덩이), Kore\'den gelen iyi kalpli küçük bir tohum. Bir gün çok güçlü bir rüzgâr onu uçurup İstanbul\'a düşürdü. Onu bulan İstanbullular, Deongi\'ye su verebilmek için Korece öğrenmeleri gerektiğini anladı.',
+ story2:'Deongi\'nin özel bir gücü var: Türk dostları Korece öğrendikçe o da büyür. Her doğru cevap bir damla su! Onların nezaketiyle, istedikleri şekle doğru büyür ve sonunda efsanevi bir bitkiye dönüşür. Bıyığını İstanbul\'daki ilk arkadaşı Berk kardeş hediye etti!',
  pathH:'Büyüme yolu',famH:'Bitki aileleri',
  path:[['Lv.1','Gönül Tohumu','Yolculuk başlıyor. Deongi toprağa düştü.'],['Lv.2','Gönül Filizi','İlk iki yaprak çıktı!'],['Lv.3','Aile seçimi','6 bitki ailesinden birini seçersin.'],['Lv.4–9','Büyüme','Her seviyede biraz daha büyür.'],['Lv.10','Evrim','Ailenin 3 yolundan birini seçersin.'],['Lv.15','Gizemli dönüşüm','İki gizemli formdan birini seçersin.'],['Lv.20','Efsanevi form','Antik ve efsanevi bitkiye dönüşür.']],
- privacyBtn:'Gizlilik politikası', kakaoOpen:'Açık sohbet · 덩어리숲',famTxt:(f,mine)=>mine?`Senin ailen: ${f}`:'Başka bir aile — gölge olarak görünür.',locked:'Kilitli',lvReq:n=>`Lv.${n}\'da`,cur:'Şu an',music:'Müzik',musicOn:'Arka plan müziği: Açık',musicOff:'Arka plan müziği: Kapalı',notesH:'Güncelleme notları',notesBtn:'Neler yeni?',kakaoCopied:'Kopyalandı ✓',bizTitle:'İş birliği ve iletişim',bizText:'Kurumsal iş birliği, eğitim ve içerik ortaklığı için ulaşabilirsiniz.',myProg:'İlerleme tablom',stLearned:'Öğrenildi',stReview:'Tekrar edilecek',stNew:'Henüz çalışılmadı',learned:'Öğrenilen',toReview:'Tekrar',bestStreak:'En iyi seri',
+ privacyBtn:'Gizlilik politikası', kakaoOpen:'Açık sohbet · 덩이',famTxt:(f,mine)=>mine?`Senin ailen: ${f}`:'Başka bir aile — gölge olarak görünür.',locked:'Kilitli',lvReq:n=>`Lv.${n}\'da`,cur:'Şu an',music:'Müzik',musicOn:'Arka plan müziği: Açık',musicOff:'Arka plan müziği: Kapalı',notesH:'Güncelleme notları',notesBtn:'Neler yeni?',kakaoCopied:'Kopyalandı ✓',bizTitle:'İş birliği ve iletişim',bizText:'Kurumsal iş birliği, eğitim ve içerik ortaklığı için ulaşabilirsiniz.',myProg:'İlerleme tablom',stLearned:'Öğrenildi',stReview:'Tekrar edilecek',stNew:'Henüz çalışılmadı',learned:'Öğrenilen',toReview:'Tekrar',bestStreak:'En iyi seri',
  start:'Başla',quiz:'Test',cards:'Kartlar',review:n=>`Tekrar ${n}`,allUnits:'Tüm bölümler',unitN:k=>{const m=k.match(/^(.+) · (\d+)$/);return m?`${m[1]} · Bölüm ${m[2]}`:/^\d+$/.test(k)?`Bölüm ${k}`:k},
  level:'Seviye',unit:'Bölüm',timerOn:'12 saniye',timerOff:'Süre yok',timeLimit:'Süre sınırı (test)',
  hint:'Doğru anlama dokun · klavye 1–4',qWord:'Bu kelimenin anlamı nedir?',qPair:'Bu eş kelimenin anlamı nedir?',qHanja:'Bu Çince karakterin anlamı nedir?',
@@ -75,14 +75,14 @@ tr:{sub:'Korece kelime ormanı · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekr
  mistakes:'Tekrar edilecekler',noMistake:'Hepsi doğru! Harika iş çıkardın.',home:'Ana sayfa',retryWrong:'Yanlışları çalış',
  tapFlip:'Çevirmek için dokun',tapBack:'Ön yüze dönmek için dokun',cardHint:'Kartı çevir · sola kaydır: bilmiyorum · sağa: biliyorum',
  kNoBtn:'↺ Bilmiyorum',kYesBtn:'✓ Biliyorum',knownN:n=>`✓ ${n}`,
- welTitle:'덩어리숲\'a hoş geldin!',
+ welTitle:'Deongi\'nin dünyasına hoş geldin!',storyBtn:'Deongi\'nin hikâyesini izle',
  letter:'Sevgili Türk arkadaşlarım, Koreceyi çok çalışıp TOPIK\'i mutlaka geçmenizi ve istediğiniz her şeyi başarmanızı dilerim!',
  sig:'— Koreli arkadaşınız Wonju (원주)',
  thanksPre:'Hazırlayanlar',roleMake:'Oyun yapımı ve tasarımı',roleCheck:'Kelime listeleri, kontrol ve düzeltme',thanksPost:'Aslı\'ya emeği için çok teşekkürler! 💚',
  how1:'Korece kelimeyi gör, dört seçenekten Türkçe anlamını seç.',how2:'Doğru cevaptan sonra eş kelime bonusuna katıl. Çevirmeli kartlarla da çalışabilirsin.',how3:'Her doğru cevap besin verir; bitki arkadaşın büyür.',
  namePh:'Bitki arkadaşının adı (isteğe bağlı)',nmTitle:'Bitki arkadaşına isim ver',nmSub:'İstediğin zaman değiştirebilirsin. Boş bırakırsan adı 덩이 olur.',nmSave:'Kaydet',nmCancel:'Vazgeç',nmHint:'Dokun, isim ver!',nmEdit:'İsmi değiştir',chromeTxt:'Bir uygulamanın içindeki tarayıcıdasın. Sesli okuma için Chrome\'da açman daha iyi olur.',openChrome:'Chrome\'da aç',copy:'Kopyala',copied:'Kopyalandı ✓',
  rights:'Tüm hakları saklıdır.',biz:'İş birliği',
- credit:'Oyun yapımı ve tasarımı: Wonju Kim · Kontrol ve düzeltme: Aslıhan Erdoğan',
+ credit:'Oyun yapımı ve tasarımı: JINDAM LANGUAGE LAB (WONJU) · Kontrol ve düzeltme: Aslıhan Erdoğan',
  settings:'Ayarlar',lang:'Dil',roundSize:'Bir turdaki kelime',sizeAll:'Tümü',sound:'Ses',sfxOn:'Efekt sesleri: Açık',sfxOff:'Efekt sesleri: Kapalı',autoOn:'Kelimeyi otomatik oku: Açık',autoOff:'Kelimeyi otomatik oku: Kapalı',test:'Sesi dene',voiceH:'Ses seçimi',vAuto:'Otomatik (kadın sesi)',vGT:'Google Çeviri sesi (kadın · internet)',vMale:'Erkek sesi',vLow1:'Biraz kalın ses',vLow2:'Kalın ses',vHQ:'gelişmiş',vHQ2:'premium',vOnline:'çevrimiçi',noVoice:'Bu tarayıcıda Korece ses bulunamadı. Chrome\'da Google 한국의 sesini kullanabilirsin.',speedH:'Okuma hızı',rSlow2:'Çok yavaş',rSlow:'Yavaş',rNorm:'Normal',name:'Bitki arkadaşının adı',
  look:'Görünüm',guideH:'Tanıtım',guideBtn:'Tanıtımı tekrar izle',stacheOn:'Bıyık: Var',stacheOff:'Bıyık: Yok',
  reset:'İlerlemeyi sıfırla',resetSure:'Emin misin? Tekrar dokun',msg:'Mesaj',settingsA:'Ayarlar',quit:'Çık',listen:'Dinle',
@@ -95,17 +95,17 @@ tr:{sub:'Korece kelime ormanı · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekr
  fam:{petal:'Gönül Çiçeği',mushroom:'Gönül Mantarı',succulent:'Gönül Sukulenti',clover:'Gönül Yaprağı',berry:'Gönül Meyvesi',tree:'Gönül Ağacı'},
  route:{sunflower:'Altın Ayçiçeği',rose:'Kraliçe Gül',hibiscus:'Cesur Hibiskus',matsutake:'Kral Matsutake',horn:'Şık Boynuzlu Mantar',reishi:'Parlak Reishi',undulata:'Dev Undulata',euphorbia:'Nazlı Sütleğen',cactus:'Azimli Kaktüs',lucky:'Şanslı Dört Yapraklı Yonca',silver:'Ay Işığı Yoncası',crimson:'Sevecen Kırmızı Yonca',strawberry:'Tatlı Dev Çilek',blueberry:'Yıldızlı Yaban Mersini',raspberry:'Canlı Ahududu',oak:'Sağlam Meşe',willow:'Rüzgârlı Söğüt',ginkgo:'Altın Ginkgo'},
  way:'Yol'},
-ko:{sub:'한국어 단어의 숲 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면에 추가하기 (앱처럼 쓰기)',igSub:'문의 및 협업',installBtn:'홈 화면에 추가',
+ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면에 추가하기 (앱처럼 쓰기)',igSub:'문의 및 협업',installBtn:'홈 화면에 추가',
  and1:'이 페이지를 Chrome에서 열어요.',and2:'오른쪽 위 ⋮ 메뉴를 눌러요.',and3:'“홈 화면에 추가” 또는 “앱 설치”를 골라요.',
- ios1:'이 페이지를 Safari에서 열어요.',ios2:'아래쪽 공유 버튼(□↑)을 눌러요.',ios3:'“홈 화면에 추가”를 고르고 “추가”를 눌러요.',feedback:'💬 덩어리숲은 앞으로도 꾸준히 업데이트돼요. 공부하면서 어려운 점이나 필요한 게 있으면 언제든 건의해 주세요!',rvH:'단어 검수 (편집자)',rvOpen:'검수 모드 열기',rvTitle:'단어 검수',rvSend:'보내기',rvMean:'튀르키예어 뜻',rvPairs:'짝꿍어휘 (한국어 = 튀르키예어)',rvAdd:'+ 짝꿍어휘 추가',rvNote:'메모 (선택)',rvNotePh:'예: 이 단어는 오래된 말, … 가 더 자연스러움',rvEmpty:'이 필터에 해당하는 단어가 없어요.',
+ ios1:'이 페이지를 Safari에서 열어요.',ios2:'아래쪽 공유 버튼(□↑)을 눌러요.',ios3:'“홈 화면에 추가”를 고르고 “추가”를 눌러요.',feedback:'💬 덩이은 앞으로도 꾸준히 업데이트돼요. 공부하면서 어려운 점이나 필요한 게 있으면 언제든 건의해 주세요!',rvH:'단어 검수 (편집자)',rvOpen:'검수 모드 열기',rvTitle:'단어 검수',rvSend:'보내기',rvMean:'튀르키예어 뜻',rvPairs:'짝꿍어휘 (한국어 = 튀르키예어)',rvAdd:'+ 짝꿍어휘 추가',rvNote:'메모 (선택)',rvNotePh:'예: 이 단어는 오래된 말, … 가 더 자연스러움',rvEmpty:'이 필터에 해당하는 단어가 없어요.',
  rvAll:'전체',rvTodo:'안 본 것',rvOkF:'맞음',rvEditF:'고침',rvDelF:'뺄 것',rvNewF:'새로 추가',rvOkBtn:'✓ 맞아요',rvSaveBtn:'✓ 저장',rvDelBtn:'🗑 빼기',rvUndel:'↺ 되돌리기',
  rvStOk:'맞음',rvDraft:'✎ 아직 저장 안 됨 (임시)',rvStEdit:'고침',rvStDel:'뺄 것',rvStat:(d,n,e,x)=>`검수 ${d} / ${n} · 고침 ${e} · 뺄 것 ${x}`,
  rvxTitle:'검수 결과 보내기',rvxStat:(d,e,x)=>`모두 ${d}개 확인 · 고침 ${e} · 뺄 것 ${x}`,rvxHow:'파일을 원주에게 카카오톡이나 이메일로 보내 주세요. 작업 내용은 휴대폰에 저장돼서 언제든 이어서 할 수 있어요.',rvxShare:'공유하기 (카카오톡, 이메일…)',rvxDown:'파일 내려받기 (.json)',rvxCsv:'엑셀용 내려받기 (.csv)',rvxNoShare:'이 브라우저는 공유를 지원하지 않아요. 파일을 내려받아 보내 주세요.',codex:'식물 도감',storyTitle:'덩이의 이야기',
- story1:'덩이는 한국의 덩어리숲에서 온 작은 마음씨예요. 어느 봄바람이 덩이를 이스탄불 보스포루스 해협 옆 튤립 정원까지 데려왔어요.',
- story2:'덩이는 한국어 단어를 먹고 자라요. 정답 하나가 양분 한 방울! 단어를 익힐수록 싹이 트고 꽃이 피고, 마침내 전설의 식물이 돼요. 콧수염은 이스탄불에서 처음 사귄 친구, Berk 동생의 선물이에요!',
+ story1:'덩이는 한국에서 온 착한 씨앗이에요. 어느 날 아주 강한 바람이 불어 이스탄불에 불시착했어요. 덩이를 발견한 이스탄불 사람들은 한국어를 공부해야 덩이에게 물을 줄 수 있다는 걸 깨달았어요.',
+ story2:'덩이에게는 특별한 능력이 있어요. 튀르키예 친구들이 한국어를 잘하게 될수록 덩이도 함께 자라요. 정답 하나가 물 한 방울! 친구들의 친절과 공부 덕분에 그들이 바라는 모습으로 자라 마침내 전설의 식물이 돼요. 콧수염은 이스탄불에서 처음 사귄 친구, Berk 동생의 선물이에요!',
  pathH:'성장 단계',famH:'식물 계열',
  path:[['Lv.1','마음씨','여행이 시작돼요. 덩이가 땅에 떨어졌어요.'],['Lv.2','마음싹','첫 떡잎 두 장이 나왔어요!'],['Lv.3','계열 선택','6가지 식물 계열 중 하나를 골라요.'],['Lv.4–9','쑥쑥 성장','레벨마다 조금씩 커져요.'],['Lv.10','진화','계열마다 3가지 길 중 하나를 골라요.'],['Lv.15','신기한 변신','두 갈래 중 하나를 골라요.'],['Lv.20','전설의 모습','고대·전설의 식물로 변신해요.']],
- privacyBtn:'개인정보처리방침', kakaoOpen:'오픈채팅 · 덩어리숲',famTxt:(f,mine)=>mine?`나의 계열: ${f}`:'다른 계열이에요 — 그림자로 보여요.',locked:'잠김',lvReq:n=>`Lv.${n}`,cur:'지금',music:'음악',musicOn:'배경 음악: 켜짐',musicOff:'배경 음악: 꺼짐',notesH:'업데이트 노트',notesBtn:'새로운 내용 보기',kakaoCopied:'복사됨 ✓',bizTitle:'비즈니스 협업 · 문의',bizText:'기관·기업 협업, 교육·콘텐츠 제휴는 아래로 연락 주세요.',myProg:'나의 진도표',stLearned:'익힘',stReview:'다시 볼 단어',stNew:'아직 안 함',learned:'익힌 단어',toReview:'복습',bestStreak:'최고 연속',
+ privacyBtn:'개인정보처리방침', kakaoOpen:'오픈채팅 · 덩이',famTxt:(f,mine)=>mine?`나의 계열: ${f}`:'다른 계열이에요 — 그림자로 보여요.',locked:'잠김',lvReq:n=>`Lv.${n}`,cur:'지금',music:'음악',musicOn:'배경 음악: 켜짐',musicOff:'배경 음악: 꺼짐',notesH:'업데이트 노트',notesBtn:'새로운 내용 보기',kakaoCopied:'복사됨 ✓',bizTitle:'비즈니스 협업 · 문의',bizText:'기관·기업 협업, 교육·콘텐츠 제휴는 아래로 연락 주세요.',myProg:'나의 진도표',stLearned:'익힘',stReview:'다시 볼 단어',stNew:'아직 안 함',learned:'익힌 단어',toReview:'복습',bestStreak:'최고 연속',
  start:'시작하기',quiz:'퀴즈',cards:'카드',review:n=>`복습 ${n}`,allUnits:'전체 단원',unitN:k=>{const m=k.match(/^(.+) · (\d+)$/);return m?`${m[1]} · ${m[2]}단원`:/^\d+$/.test(k)?`${k}단원`:k},
  level:'단계',unit:'단원',timerOn:'12초',timerOff:'시간제한 없음',timeLimit:'제한 시간 (퀴즈)',
  hint:'알맞은 뜻을 누르세요 · 키보드 1–4',qWord:'이 단어의 뜻은 무엇일까요?',qPair:'이 짝꿍어휘의 뜻은 무엇일까요?',qHanja:'이 한자의 뜻은 무엇일까요?',
@@ -121,14 +121,14 @@ ko:{sub:'한국어 단어의 숲 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 �
  mistakes:'다시 익힐 단어',noMistake:'모두 맞혔어요! 정말 잘했어요.',home:'처음으로',retryWrong:'틀린 것 다시',
  tapFlip:'눌러서 뒤집기',tapBack:'다시 누르면 앞면',cardHint:'카드를 뒤집어요 · 왼쪽으로 밀면 몰라요 · 오른쪽은 알아요',
  kNoBtn:'↺ 몰라요',kYesBtn:'✓ 알아요',knownN:n=>`✓ ${n}`,
- welTitle:'덩어리숲에 어서 오세요!',
+ welTitle:'덩이의 세계에 어서 오세요!',storyBtn:'덩이 이야기 다시 보기',
  letter:'튀르키예 친구들, 한국어 열심히 공부해서 꼭 토픽을 합격하고 원하는 일 모두 이루기 바랍니다!',
  sig:'— 한국 친구 원주',
  thanksPre:'만든 사람들',roleMake:'게임 제작 및 기획',roleCheck:'단어 자료 · 검수 및 교정',thanksPost:'도와준 아슬르에게 정말 고마워요! 💚',
  how1:'한국어 단어를 보고 네 개의 보기에서 튀르키예어 뜻을 골라요.',how2:'맞히면 짝꿍어휘 보너스에 도전해요. 카드 뒤집기로도 공부할 수 있어요.',how3:'맞힐 때마다 양분이 쌓여 식물 친구가 자라요.',
  namePh:'식물 친구 이름 (선택)',nmTitle:'식물 친구 이름 짓기',nmSub:'언제든지 다시 바꿀 수 있어요. 비워 두면 「덩이」가 돼요.',nmSave:'저장',nmCancel:'취소',nmHint:'눌러서 이름 짓기!',nmEdit:'이름 바꾸기',chromeTxt:'앱 안의 브라우저에서는 음성이 안 나올 수 있어요. Chrome에서 여는 게 좋아요.',openChrome:'Chrome에서 열기',copy:'복사',copied:'복사됨 ✓',
  rights:'All rights reserved.',biz:'비즈니스 협업',
- credit:'게임 제작 및 기획: Wonju Kim · 검수 및 교정: Aslıhan Erdoğan',
+ credit:'게임 제작 및 기획: JINDAM LANGUAGE LAB (WONJU) · 검수 및 교정: Aslıhan Erdoğan',
  settings:'설정',lang:'언어',roundSize:'한 판 단어 수',sizeAll:'전체',sound:'소리',sfxOn:'효과음: 켜짐',sfxOff:'효과음: 꺼짐',autoOn:'단어 자동 읽기: 켜짐',autoOff:'단어 자동 읽기: 꺼짐',test:'소리 들어 보기',voiceH:'목소리 선택',vAuto:'자동 (여성 목소리)',vGT:'구글 번역 목소리 (여성 · 인터넷)',vMale:'남자 목소리',vLow1:'조금 낮은 목소리',vLow2:'낮은 목소리',vHQ:'고음질',vHQ2:'프리미엄',vOnline:'온라인',noVoice:'이 브라우저에는 한국어 음성이 없어요. Chrome의 Google 한국의 음성을 쓸 수 있어요.',speedH:'읽기 속도',rSlow2:'아주 느리게',rSlow:'느리게',rNorm:'보통',name:'식물 친구 이름',
  look:'꾸미기',guideH:'소개',guideBtn:'소개 다시 보기',stacheOn:'콧수염: 있음',stacheOff:'콧수염: 없음',
  reset:'기록 초기화',resetSure:'정말요? 한 번 더 누르세요',msg:'메시지',quit:'그만하기',listen:'듣기',
@@ -760,7 +760,7 @@ return{
 // konulara göre yazma kelimeleri
 const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아지','köpek yavrusu'],['고양이','kedi'],['토끼','tavşan'],['호랑이','kaplan'],['사자','aslan'],['코끼리','fil'],['원숭이','maymun'],['곰','ayı'],['여우','tilki'],['거북이','kaplumbağa']]}];
 function startYaz(){const ko=S.lang==='ko';YZ=null;show('yaz');$('yBody').hidden=true;$('yEnd').hidden=false;$('yCount').textContent='';$('yProg').style.width='0%';
- $('yEnd').innerHTML=`<div class="hcard ytopics"><h3>${ko?'주제 고르기':'Konu seç'}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써요. 순서는 상관없어요 ✍️':'Kelimeyi gri harflerin üzerinden yaz. Sıra önemli değil ✍️'}</p>
+ $('yEnd').innerHTML=`<div class="hcard ytopics"><h3>${ko?'주제 고르기':'Konu seç'}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써요 ✍️':'Kelimeyi gri harflerin üzerinden yaz ✍️'}</p>
   <p class="ytip">${standalone?(ko?'✍️ 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'✍️ Tablet ve kalemle daha rahat yazarsın'):(ko?'📱↔️ 폰을 가로로 돌리거나 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'📱↔️ Telefonu yan çevirirsen ya da tablet ve kalem kullanırsan daha rahat yazarsın')}</p>
   <div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div></div>`;
  $('yEnd').querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt))}
@@ -771,7 +771,7 @@ function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Mat
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
  $('yMean').textContent=w.tr;$('yPic').innerHTML=YZPIC[word]||'';$('yPic').hidden=!YZPIC[word];$('yStep').textContent=ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas';
- $('yFb').textContent=ko?'순서는 상관없어요. 편하게 써 봐요 ✍️':'Sıra önemli değil, rahatça yaz ✍️';$('yFb').className='hfb';
+ $('yFb').textContent='';$('yFb').className='hfb';
  $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'다음 →':'Sonraki →';
  $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
  requestAnimationFrame(()=>{yzSetup(word);if(!YZ.stage)setTimeout(()=>{try{speak(word,true);sayOn($('ySay'))}catch(e){}},200)})}
@@ -933,7 +933,7 @@ function renderLinks(){
  if(INSTA)h.push(`<a class="lk ig" href="${esc(chromeURL('https://www.instagram.com/'+encodeURIComponent(INSTA)+'/'))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><span class="tx"><b>Instagram<span class="igs"> · ${t('igSub')}</span></b><small>@${esc(INSTA)}</small></span></a>`);
  if(KAKAO_OPEN)h.push(`<a class="lk kk" href="${esc(KAKAO_OPEN)}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-kk"/></svg></span><span class="tx"><b>KakaoTalk</b><small>${esc(t('kakaoOpen'))}</small></span></a>`);
  else if(KAKAO)h.push(`<button class="lk kk" data-copy="${esc(KAKAO)}"><span class="ic"><svg><use href="#i-kk"/></svg></span><span class="tx"><b>KakaoTalk</b><small>ID · ${esc(KAKAO)}</small></span></button>`);
- if(CONTACT)h.push(`<a class="lk ml" href="${esc(chromeURL('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CONTACT)+'&su='+encodeURIComponent('덩어리숲')))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="tx"><b>E-mail</b><small>${esc(CONTACT)}</small></span></a>`);
+ if(CONTACT)h.push(`<a class="lk ml" href="${esc(chromeURL('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CONTACT)+'&su='+encodeURIComponent('덩이')))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="tx"><b>E-mail</b><small>${esc(CONTACT)}</small></span></a>`);
  ['links','linksW','linksN'].forEach(id=>{$(id).innerHTML=h.join('')});
  if(ASLI_YT&&$('asliYt')){const a=$('asliYt');a.href=chromeURL(ASLI_YT);a.hidden=false;const m=ASLI_YT.match(/@[\w.-]+/);if(m)a.querySelector('span').innerHTML='<i class="ytp">YouTube · </i>'+esc(m[0])}
 }
@@ -1063,11 +1063,12 @@ $('rvxClose').onclick=()=>{$('mRvx').hidden=true};
 $('rvxDown').onclick=()=>rvDownload(JSON.stringify(rvPayload(),null,1),rvFileName('json'),'application/json');
 $('rvxCsv').onclick=()=>rvDownload(rvCSV(),rvFileName('csv'),'text/csv');
 $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),null,1)],rvFileName('json'),{type:'application/json'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'덩어리숲 kontrol'})}catch(e){}}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'덩이 kontrol'})}catch(e){}}
  else{alert(t('rvxNoShare'));rvDownload(JSON.stringify(rvPayload(),null,1),rvFileName('json'),'application/json')}};
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.0','2026-12-02',{tr:["Yeni ad: Deongi (덩이) · Korece Öğren & TOPIK — yeni simge","YENİ: Deongi'nin hikâyesi animasyonu (ilk açılışta oynar, Ayarlar'dan tekrar izlenir); açılış rehberi artık yalnızca Ayarlar'da","Yazma ekranındaki 'Sıra önemli değil' yazısı kaldırıldı","© 2026 JINDAM LANGUAGE LAB (WONJU)"],ko:['새 이름: 덩이 (Deongi) · Korece Öğren & TOPIK, 새 아이콘','새 기능: 덩이 이야기 애니메이션(첫 실행 때 자동 재생, 설정에서 다시 보기), 오프닝 안내는 설정에서만','쓰기 화면의 순서 안내 문구 삭제','© 2026 JINDAM LANGUAGE LAB (WONJU)']}],
  ['8.1','2026-12-02',{tr:['YENİ SEVİYE: C1–C2 · 775 ileri seviye kelime (16 bölüm); diğer seviyelerde de geçen 410 kelimede birlikte kullanılan ifadeler'],ko:['새 레벨 C1–C2 추가: 고급 어휘 775개(16단원), 다른 레벨에 있는 410개 단어는 짝꿍어휘 포함']}],
  ['8.0','2026-12-02',{tr:["Aslı'nın kontrolü uygulandı (402 kelime): 자아도취적이다 = kendine hayran, kendini beğenmiş olmak; 들르다, 야식, 게임기, 쿠션, 손톱, 피부 örnek ifadeleri düzeltildi"],ko:['아슬르 검수 반영(402단어): 자아도취적이다 뜻 수정, 들르다·야식·게임기·쿠션·손톱·피부 예문 표현 수정']}],
  ['7.9','2026-12-01',{tr:["Hece sekmesi büyüdü: '가나다' modunda bir ünlü seç (가나다… 고노도… 갸냐댜…), '아야어여' modunda bir ünsüz seç (아야어여… 가갸거겨…); her birini dinle ya da ▶ ile sırayla dinle"],ko:['음절 탭 확장: 가나다 모드(모음 골라 가나다/고노도/갸냐댜…), 아야어여 모드(자음 골라 아야어여/가갸거겨…), 눌러 듣기·전체 듣기']}],
@@ -1632,7 +1633,7 @@ applyLang();
 
 $('iScene').innerHTML=sceneSVG(1);$('iMascot').innerHTML=art();
 /* ── 오프닝 안내 (덩이의 소개) ── */
-const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla! 🌱", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩어리숲</b>'a hoş geldiniz!", "jump"], ["wonju", "<b>덩어리숲</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık. (C1-C2 çok yakında!)", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩어리숲</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작! 🌱", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "여러분 안녕하세요. <b>덩어리숲</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩어리숲</b>은 튀르키예에 살면서 한국어 공부에 마음을 쏟는 모든 분들을 위해 제가 만든 한국어 학습 앱입니다.", "wave"], ["roof", "<b>한국어 공부 여정에 필요한 모든 것을 한곳에 넣었습니다.</b> 이 모토로 출발해서 앱의 내용을 학습 목적에 따라 나눴어요.", "squish"], ["levels", "한국어를 처음 시작하거나 취미로 배우는 분들을 위해 <b>A1, A2, B1, B2, C1, C2</b> 단어를 준비했습니다. (C1, C2는 곧 업데이트돼요!)", "bounce"], ["topik", "TOPIK을 준비하거나 한국에서 공부하고 일하고 싶은 분들을 위해 <b>TOPIK Ⅰ</b>과 <b>TOPIK Ⅱ</b> 단어를 만들었어요.", "jump"], ["hanja", "고급 한국어를 배우고 TOPIK Ⅱ 5, 6급을 목표로 하는 분들을 위해 <b>한자</b> 공부도 넣었습니다.", "wiggle"], ["grow", "게다가 내용은 계속 업데이트될 거고요. 날마다 저희가 개선하고 수정하고 있습니다.", "spin"], ["all", "한국어 공부에 필요한 이렇게 풍부한 내용을 한곳에서 보기가 쉽지 않거든요. 특히 튀르키예어로 된 자료는 많이 없을 거예요.", "wave"], ["end", "자, 이제 여러분이 한국어 탐험을 할 차례입니다. 한국어 여정의 친구가 되어 드리겠습니다. <b>덩어리숲!</b>", "spin"]]}};
+const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla! 🌱", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩이</b>'a hoş geldiniz!", "jump"], ["wonju", "<b>덩이</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık. (C1-C2 çok yakında!)", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩이</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작! 🌱", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "여러분 안녕하세요. <b>덩이</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩이</b>은 튀르키예에 살면서 한국어 공부에 마음을 쏟는 모든 분들을 위해 제가 만든 한국어 학습 앱입니다.", "wave"], ["roof", "<b>한국어 공부 여정에 필요한 모든 것을 한곳에 넣었습니다.</b> 이 모토로 출발해서 앱의 내용을 학습 목적에 따라 나눴어요.", "squish"], ["levels", "한국어를 처음 시작하거나 취미로 배우는 분들을 위해 <b>A1, A2, B1, B2, C1, C2</b> 단어를 준비했습니다. (C1, C2는 곧 업데이트돼요!)", "bounce"], ["topik", "TOPIK을 준비하거나 한국에서 공부하고 일하고 싶은 분들을 위해 <b>TOPIK Ⅰ</b>과 <b>TOPIK Ⅱ</b> 단어를 만들었어요.", "jump"], ["hanja", "고급 한국어를 배우고 TOPIK Ⅱ 5, 6급을 목표로 하는 분들을 위해 <b>한자</b> 공부도 넣었습니다.", "wiggle"], ["grow", "게다가 내용은 계속 업데이트될 거고요. 날마다 저희가 개선하고 수정하고 있습니다.", "spin"], ["all", "한국어 공부에 필요한 이렇게 풍부한 내용을 한곳에서 보기가 쉽지 않거든요. 특히 튀르키예어로 된 자료는 많이 없을 거예요.", "wave"], ["end", "자, 이제 여러분이 한국어 탐험을 할 차례입니다. 한국어 여정의 친구가 되어 드리겠습니다. <b>덩이!</b>", "spin"]]}};
 let gdLang=null;
 const gdT=()=>GD[gdLang]||GD[S.lang]||GD[Object.keys(GD)[0]];
 /* 음성 나레이션: audio/guide/<언어>/01.mp3 … 09.mp3 를 올린 뒤 해당 언어를 true 로 바꾸세요. */
@@ -1665,7 +1666,7 @@ function gdVis(v){
  const g=gdT(),st=$('gdStage');st.innerHTML='<div class="gvis"></div>';const box=st.firstChild;
  const add=(h,d=0)=>{const e=document.createElement('div');e.className='gpop';e.style.animationDelay=d+'s';e.innerHTML=h;box.appendChild(e);return e};
  if(v==='hello')gdSparks(10);
- if(v==='wonju')add(`<div class="gcard gwj"><span class="gheart">💚</span><b>덩어리숲</b><small>by Wonju</small></div>`);
+ if(v==='wonju')add(`<div class="gcard gwj"><span class="gheart">💚</span><b>덩이</b><small>JINDAM LANGUAGE LAB</small></div>`);
  if(v==='roof')add(`<div class="groof"><svg viewBox="0 0 250 170"><path d="M15 80L125 12L235 80" fill="none" stroke="#a5523a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="74" width="190" height="92" rx="12" fill="#fffaf1" stroke="#e2c3a4" stroke-width="3"/><circle cx="125" cy="52" r="9" fill="#f2b134"/></svg><div class="gin"><span>A1–C2</span><span>TOPIK Ⅰ</span><span>TOPIK Ⅱ</span><span>漢字</span></div></div>`);
  if(v==='levels'){add(`<div class="gcard glv">A1–A2<small>${g.ui.l1}</small></div>`,.1);add(`<div class="gcard glv">B1–B2<small>${g.ui.l2}</small></div>`,.4);add(`<div class="gcard glv gsoon">C1–C2<small>${g.ui.l3}</small><i>${g.ui.soon}</i></div>`,.7)}
  if(v==='topik'){add('<div class="gcard gtk"><b>TOPIK Ⅰ</b><span>1–2급</span></div>',.1);add('<div class="gcard gtk"><b>TOPIK Ⅱ</b><span>3–6급</span></div>',.45)}
@@ -1711,12 +1712,65 @@ document.addEventListener('keydown',e=>{if($('guide').hidden)return;if(e.key==='
 $('bGuide').onclick=()=>{$('mSet').hidden=true;openGuide(()=>{})};
 
 let introDone=false;
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else openGuide(()=>{$('mWel').hidden=false})},550)}
+
+// ---------- Deongi'nin hikâyesi (ilk açılışta otomatik, Ayarlar'dan tekrar izlenir) ----------
+const STX={tr:{skip:'Geç ›',start:'Başla! 🌱',s:[
+ "Kore'de iyi kalpli küçük bir tohum yaşıyordu: Deongi.",
+ "Bir gün çok güçlü bir rüzgâr esti ve Deongi'yi gökyüzüne savurdu!",
+ "Deongi denizleri, dağları aştı…",
+ "…ve İstanbul'a düştü! Bum!",
+ "İstanbullular onu buldu. Ama Deongi yalnızca Korece konuşuyordu: “물… 물 주세요!” (Su… su lütfen!)",
+ "Deongi'ye su verebilmek için Korece öğrenmeleri gerektiğini anladılar!",
+ "Deongi'nin özel bir gücü var: Türk dostları Korece öğrendikçe o da büyüyor!",
+ "Onların nezaketiyle, istedikleri şekle doğru büyüyecek ve sonunda efsanevi bir bitkiye dönüşecek!",
+ "Şimdi sıra sende! Deongi'nin adını lobide istediğin gibi değiştirebilirsin. Hadi Korece öğrenmeye başla!"],kr:'Kore',ist:'İstanbul'},
+ ko:{skip:'건너뛰기 ›',start:'시작! 🌱',s:[
+ "한국에 마음씨 착한 작은 씨앗, 덩이가 살고 있었어요.",
+ "어느 날 아주 강한 바람이 불어 덩이를 하늘 높이 날려 버렸어요!",
+ "덩이는 바다와 산을 넘어…",
+ "…이스탄불에 불시착했어요! 쿵!",
+ "이스탄불 사람들이 덩이를 발견했어요. 그런데 덩이는 한국어만 할 수 있었어요. “물… 물 주세요!”",
+ "덩이에게 물을 주려면 한국어를 공부해야 한다는 걸 깨달았어요!",
+ "덩이에겐 특별한 능력이 있어요. 친구들이 한국어를 잘할수록 덩이도 함께 자라요!",
+ "친구들의 친절과 한국어 공부 덕분에, 그들이 바라는 모습으로 자라 마침내 전설의 식물이 될 거예요!",
+ "이제 당신 차례예요! 덩이의 이름은 로비에서 마음대로 바꿀 수 있어요. 한국어 공부를 시작해요!"],kr:'한국',ist:'이스탄불'}};
+let STR=null;
+function stPerson(x,c,hat,flip){return `<g class="stp" transform="translate(${x} 0)${flip?' scale(-1 1)':''}"><rect x="-17" y="168" width="34" height="46" rx="14" fill="${c}"/><circle cx="0" cy="152" r="17" fill="#f1c9a5"/>${hat?`<path d="M-17 146 Q0 124 17 146Z" fill="#7a4a2a"/>`:`<path d="M-17 150 Q-16 130 0 132 Q16 130 17 150 Q8 140 0 141 Q-8 140 -17 150Z" fill="#3a2a1f"/>`}<circle cx="-6" cy="153" r="2" fill="#2b2420"/><circle cx="6" cy="153" r="2" fill="#2b2420"/><path d="M-5 161 Q0 164 5 161" stroke="#2b2420" stroke-width="1.6" fill="none"/></g>`}
+function stKorea(){return `<svg class="stbg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="stk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#f3f7e8"/></linearGradient></defs><rect width="400" height="260" fill="url(#stk)"/>
+ <path d="M0 190 Q80 120 170 170 Q250 110 400 160 V260 H0Z" fill="#8cc58a"/><path d="M0 215 Q120 175 230 205 Q320 180 400 200 V260 H0Z" fill="#6fae6c"/>
+ <g transform="translate(232 158) scale(.8)"><path d="M-62 18 Q0 -14 62 18 L54 22 Q0 0 -54 22Z" fill="#3b3b44"/><rect x="-44" y="22" width="88" height="28" fill="#f4ead2"/><rect x="-36" y="27" width="16" height="18" fill="#a8693a"/><rect x="-8" y="27" width="16" height="18" fill="#a8693a"/><rect x="20" y="27" width="16" height="18" fill="#a8693a"/></g>
+ <g transform="translate(150 158)"><rect x="-3" y="0" width="6" height="40" fill="#6b4a2a"/><path d="M-26 8 Q0 -18 26 8Z M-22 -6 Q0 -30 22 -6Z" fill="#2f6b4f"/></g></svg>`}
+function stIst(){try{return `<div class="stbg">${sceneSVG(1)}</div>`}catch(e){return ''}}
+function stDeo(cls,L,pet,route,branch){try{return `<div class="stdeo ${cls}">${art(L||1,pet||'',route||'',branch||'')}</div>`}catch(e){return ''}}
+const STSC=[
+ ()=>stKorea()+stDeo('st-bob'),
+ ()=>stKorea()+`<svg class="stwind" viewBox="0 0 400 260"><path d="M-20 120 Q80 60 160 110 T360 90" /><path d="M-20 160 Q100 110 200 150 T420 130"/><path d="M-20 80 Q60 40 140 70 T340 50"/></svg>`+stDeo('st-blow'),
+ ()=>`<div class="stsky"><span class="stlab k">${STX[S.lang==='ko'?'ko':'tr'].kr}</span><span class="stlab i">${STX[S.lang==='ko'?'ko':'tr'].ist}</span><svg viewBox="0 0 400 260"><path d="M330 190 Q200 20 60 170" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" fill="none" class="stpath"/></svg></div>`+stDeo('st-fly'),
+ ()=>stIst()+stDeo('st-land')+`<div class="stbum">BUM!</div>`,
+ ()=>stIst()+`<svg class="stppl" viewBox="0 0 400 260">${stPerson(110,'#3f7fbf',0)}${stPerson(300,'#e0703a',1,1)}</svg>`+stDeo('st-sit')+`<div class="stbub b1" lang="ko">물… 물 주세요!</div><div class="stbub b2">?</div><div class="stbub b3">?</div>`,
+ ()=>stIst()+`<svg class="stppl" viewBox="0 0 400 260">${stPerson(110,'#3f7fbf',0)}${stPerson(300,'#e0703a',1,1)}<rect x="86" y="176" width="48" height="30" rx="3" fill="#fff" stroke="#c94f3a" stroke-width="3"/><rect x="276" y="176" width="48" height="30" rx="3" fill="#fff" stroke="#3a7fc9" stroke-width="3"/></svg>`+stDeo('st-sit')+`<div class="stfloat" lang="ko"><i>가</i><i>나</i><i>다</i><i>라</i><i>마</i><i>바</i></div>`,
+ ()=>stIst()+`<div class="stgrow"><div class="g g1">${art(1,'','','')}</div><div class="g g2">${art(3,'petal','','')}</div><div class="g g3">${art(7,'petal','','')}</div></div><div class="stdrops" lang="ko"><i>물</i><i>가</i><i>사랑</i><i>하늘</i><i>안녕</i></div>`,
+ ()=>stIst()+`<div class="stglow"></div><div class="stgrow big"><div class="g g4">${art(12,'petal','sunflower','')}</div><div class="g g5">${art(20,'petal','sunflower','twinsun')}</div></div><div class="stspark"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div>`,
+ ()=>stIst()+stDeo('st-hello')
+];
+function openStory(done){const ko=S.lang==='ko',X=STX[ko?'ko':'tr'],o=$('story');STR={i:0,done,t:null};o.hidden=false;
+ $('stSkip').textContent=X.skip;$('stDots').innerHTML=STSC.map(()=>'<i></i>').join('');stShow()}
+function stShow(){const ko=S.lang==='ko',X=STX[ko?'ko':'tr'],i=STR.i,last=i===STSC.length-1;clearTimeout(STR.t);
+ const st=$('stStage');st.innerHTML=`<div class="stsc s${i+1}">${STSC[i]()}</div>`;
+ $('stCap').innerHTML=`<p>${esc(X.s[i])}</p>`+(last?`<button class="primary" type="button" id="stGo">${X.start}</button>`:'');
+ $('stCap').classList.remove('in');void $('stCap').offsetWidth;$('stCap').classList.add('in');
+ [...$('stDots').children].forEach((d,k)=>d.classList.toggle('on',k<=i));
+ if(last){$('stGo').onclick=e=>{e.stopPropagation();stEnd()}}else STR.t=setTimeout(stNext,i===4||i===7?6200:5000)}
+function stNext(){if(!STR)return;if(STR.i<STSC.length-1){STR.i++;stShow()}else stEnd()}
+function stEnd(){if(!STR)return;clearTimeout(STR.t);const d=STR.done;STR=null;$('story').hidden=true;S.storySeen=true;save();try{renderHome()}catch(e){}if(d)d()}
+$('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}if(e.target.closest('#stGo'))return;stNext()});
+$('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(!S.storySeen)openStory(null)},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
 // lobi alt bilgisi: telif · sürüm · güncelleme tarihi (dokununca yenilikler)
-function renderFoot(){const f=$('hFoot');if(!f||!NOTES.length)return;f.textContent=`© 2026 Wonju Kim (원주) · v${NOTES[0][0]} · ${NOTES[0][1].replace(/-/g,'.')}`}
+function renderFoot(){const f=$('hFoot');if(!f||!NOTES.length)return;f.textContent=`© 2026 JINDAM LANGUAGE LAB (WONJU) · v${NOTES[0][0]} · ${NOTES[0][1].replace(/-/g,'.')}`}
 renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // kaydırma, yakınlaştırma ve kopyalama engeli (yazı alanları hariç)
 {const ed=el=>el&&el.closest&&el.closest('input,textarea,select,[contenteditable]');

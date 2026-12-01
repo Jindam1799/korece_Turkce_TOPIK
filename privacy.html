@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gizlilik Politikası · 덩어리숲 Korece Kelime Ormanı</title>
-<meta name="description" content="덩어리숲 (Korece Kelime Ormanı) gizlilik politikası · Privacy Policy">
+<title>Gizlilik Politikası · Deongi: Korece Öğren & TOPIK</title>
+<meta name="description" content="Deongi: Korece Öğren & TOPIK gizlilik politikası · Privacy Policy">
 <link rel="icon" href="icons/icon-192.png">
 <style>
 :root{--ink:#24352c;--green:#2f6b4f;--muted:#5d6b62;--bg:#fbf6e3;--card:#fffdf7;--line:#e2dccb}
@@ -33,7 +33,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 <main>
 <header>
  <img src="icons/icon-192.png" alt="">
- <div><h1>덩어리숲 · Korece Kelime Ormanı</h1><small id="sub">Gizlilik Politikası</small></div>
+ <div><h1>Deongi · Korece Öğren &amp; TOPIK</h1><small id="sub">Gizlilik Politikası</small></div>
 </header>
 <div class="langs" role="group" aria-label="Dil / Language / 언어">
  <button type="button" data-l="tr" aria-pressed="true">Türkçe</button>
@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
 <section class="lang on" id="tr" lang="tr">
 <p class="date">Yürürlük tarihi: 29 Kasım 2026</p>
-<p>Bu politika, Wonju Kim tarafından hazırlanan <b>덩어리숲 (Korece Kelime Ormanı)</b> uygulamasının ve web sitesinin hangi bilgileri nasıl kullandığını açıklar.</p>
+<p>Bu politika, JINDAM LANGUAGE LAB (WONJU) tarafından hazırlanan <b>Deongi: Korece Öğren &amp; TOPIK</b> uygulamasının ve web sitesinin hangi bilgileri nasıl kullandığını açıklar.</p>
 
 <h2>Kısaca</h2>
 <ul>
@@ -91,7 +91,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
 <section class="lang" id="en" lang="en">
 <p class="date">Effective date: November 29, 2026</p>
-<p>This policy explains what information the <b>덩어리숲 (Deongeori Forest · Korean Word Forest)</b> app and website, made by Wonju Kim, uses and how.</p>
+<p>This policy explains what information the <b>Deongi: Korece Öğren &amp; TOPIK</b> app and website, made by JINDAM LANGUAGE LAB (WONJU), uses and how.</p>
 
 <h2>In short</h2>
 <ul>
@@ -139,7 +139,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
 <section class="lang" id="ko" lang="ko">
 <p class="date">시행일: 2026년 11월 29일</p>
-<p>이 방침은 원주(Wonju Kim)가 만든 <b>덩어리숲 (Korece Kelime Ormanı)</b> 앱과 웹사이트가 어떤 정보를 어떻게 쓰는지 설명합니다.</p>
+<p>이 방침은 JINDAM LANGUAGE LAB (WONJU)가 만든 <b>Deongi: Korece Öğren &amp; TOPIK</b> 앱과 웹사이트가 어떤 정보를 어떻게 쓰는지 설명합니다.</p>
 
 <h2>요약</h2>
 <ul>
@@ -185,13 +185,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 <p>인스타그램 <a href="https://www.instagram.com/turkce_gunlugum52/" target="_blank" rel="noopener">@turkce_gunlugum52</a> 또는 앱 안의 <b>이메일</b> 버튼.</p>
 </section>
 
-<footer>© 2026 Wonju Kim (원주) · <a href="./">덩어리숲</a></footer>
+<footer>© 2026 JINDAM LANGUAGE LAB (WONJU) · <a href="./">Deongi</a></footer>
 </main>
 <script>
 const SUB={tr:'Gizlilik Politikası',en:'Privacy Policy',ko:'개인정보처리방침'};
 function setL(l){if(!SUB[l])l='tr';document.querySelectorAll('section.lang').forEach(s=>s.classList.toggle('on',s.id===l));
  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
- document.getElementById('sub').textContent=SUB[l];document.documentElement.lang=l;document.title=SUB[l]+' · 덩어리숲 Korece Kelime Ormanı'}
+ document.getElementById('sub').textContent=SUB[l];document.documentElement.lang=l;document.title=SUB[l]+' · Deongi: Korece Öğren & TOPIK'}
 document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setL(b.dataset.l);history.replaceState(null,'','#'+b.dataset.l)}});
 setL((location.hash||'').slice(1)||new URLSearchParams(location.search).get('lang')||'tr');
 addEventListener('hashchange',()=>setL(location.hash.slice(1)));
