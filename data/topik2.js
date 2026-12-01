@@ -43,7 +43,7 @@
 소극적|pasif, çekingen|소극적인 성격=çekingen kişilik;소극적으로 대처하다=pasif karşılık vermek
 참을성|sabır, tahammül gücü|참을성이 많다=çok sabırlı olmak;참을성이 없다=sabırsız olmak
 #사람·관계·성격 2 (insanlar, ilişkiler, kişilik)
-자아도취적이다|kendine hayran olma eğiliminde|자아도취적인 태도=kendini beğenmiş tavır;자아도취적인 사람=kendine hayran kişi|kendine hayran olma eğiliminde, narsistik
+자아도취적이다|kendine hayran/kendini beğenmiş olmak|자아도취적인 태도=kendini beğenmiş tavır;자아도취적인 사람=kendine hayran kişi|kendine hayran, kendini beğenmiş olmak, narsistik
 몸짓|beden hareketi, jest|몸짓으로 표현하다=beden diliyle ifade etmek;작은 몸짓=küçük bir jest
 언행|söz ve davranış|언행이 일치하다=sözü ve davranışı tutarlı olmak;언행을 조심하다=söz ve davranışlarına dikkat etmek
 표정|yüz ifadesi|표정이 밝다=yüzü gülmek;표정을 짓다=yüz ifadesi takınmak

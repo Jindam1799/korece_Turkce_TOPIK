@@ -1068,6 +1068,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['8.0','2026-12-02',{tr:["Aslı'nın kontrolü uygulandı (402 kelime): 자아도취적이다 = kendine hayran, kendini beğenmiş olmak; 들르다, 야식, 게임기, 쿠션, 손톱, 피부 örnek ifadeleri düzeltildi"],ko:['아슬르 검수 반영(402단어): 자아도취적이다 뜻 수정, 들르다·야식·게임기·쿠션·손톱·피부 예문 표현 수정']}],
  ['7.9','2026-12-01',{tr:["Hece sekmesi büyüdü: '가나다' modunda bir ünlü seç (가나다… 고노도… 갸냐댜…), '아야어여' modunda bir ünsüz seç (아야어여… 가갸거겨…); her birini dinle ya da ▶ ile sırayla dinle"],ko:['음절 탭 확장: 가나다 모드(모음 골라 가나다/고노도/갸냐댜…), 아야어여 모드(자음 골라 아야어여/가갸거겨…), 눌러 듣기·전체 듣기']}],
  ['7.8','2026-12-01',{tr:["Hangıl'a yeni sekme: Hece · 가나다라마바사아자차카타파하 — her heceye dokun ve dinle, ▶ ile hepsini sırayla dinle; ünsüz + ünlü renkli gösterilir"],ko:['한글에 음절 탭 추가: 가나다라마바사아자차카타파하, 눌러서 듣기·전체 듣기, 자음+모음 색깔 표시']}],
  ['7.7','2026-12-01',{tr:["Hangıl ekranı düzenlendi: Ünlüler ve Ünsüzler ayrı sekmelerde (uzun kaydırma yok)"],ko:['한글 화면 정리: 모음 탭 / 자음 탭으로 나눔 (긴 스크롤 없음)']}],

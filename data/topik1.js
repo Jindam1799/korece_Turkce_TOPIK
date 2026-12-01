@@ -796,7 +796,7 @@
 앞으로 쭉 가다|dümdüz ileri gitmek|이 길로 앞으로 쭉 가세요=bu yoldan dümdüz gidiniz;사거리까지 앞으로 쭉 가다=kavşağa kadar düz gitmek
 우회전하다|sağa dönmek|사거리에서 우회전하다=kavşakta sağa dönmek;다음 골목에서 우회전하다=sonraki sokaktan sağa dönmek
 좌회전하다|sola dönmek|신호등에서 좌회전하다=trafik ışığından sola dönmek;좌회전 금지=sola dönmek yasak
-들르다|uğramak|편의점에 들르다=markete uğramak;잠깐 들르다=kısa bir uğramak
+들르다|uğramak|편의점에 들르다=markete uğramak;잠깐 들르다=kısa süreliğine uğramak
 #여행과 나라 (seyahat ve ülkeler)
 강|nehir|강을 건너다=nehri geçmek;강가=nehir kıyısı
 경주|Gyeongju (şehir)|경주로 여행 가다=Gyeongju'ya seyahate gitmek;경주 불국사=Gyeongju'daki Bulguksa Tapınağı
@@ -1024,7 +1024,7 @@
 젓다|karıştırmak|커피를 젓다=kahveyi karıştırmak;숟가락으로 젓다=kaşıkla karıştırmak
 생강차|zencefil çayı|생강차를 마시다=zencefil çayı içmek;따뜻한 생강차=sıcak zencefil çayı
 골고루|dengeli, her şeyden|골고루 먹다=dengeli beslenmek;골고루 나누다=eşit paylaştırmak
-야식|gece atıştırması|야식을 먹다=gece atıştırması yapmak;야식으로 라면을 먹다=gece ramen yemek
+야식|gece atıştırması|야식을 먹다=gece atıştırması yemek;야식으로 라면을 먹다=gece ramen yemek
 입에 맞다|damak tadına uymak|음식이 입에 맞다=yemek damak tadına uygun;입에 맞는 음식=damak tadına uyan yemek
 비타민|vitamin|비타민을 먹다=vitamin almak;비타민 C=C vitamini
 #쇼핑과 물건 (alışveriş ve eşyalar)
@@ -1125,11 +1125,11 @@
 휴지|tuvalet kâğıdı, peçete|휴지로 닦다=peçeteyle silmek;휴지통=çöp kutusu
 휴지통|çöp kutusu (küçük)|휴지통에 버리다=çöp kutusuna atmak;휴지통을 비우다=çöp kutusunu boşaltmak
 돈을 찾다|para çekmek|은행에서 돈을 찾다=bankadan para çekmek;현금 인출기에서 돈을 찾다=ATM'den para çekmek
-게임기|oyun konsolu|게임기를 사다=oyun konsolu almak;새 게임기=yeni oyun konsolu
+게임기|oyun konsolu|게임기를 사다=oyun konsolu satın almak;새 게임기=yeni oyun konsolu
 포스터|afiş, poster|포스터를 붙이다=afiş yapıştırmak;영화 포스터=film afişi
 화분|saksı|화분에 물을 주다=saksıya su vermek;화분을 키우다=saksı çiçeği yetiştirmek
 꽃병|vazo|꽃병에 꽂다=vazoya koymak (çiçek);유리 꽃병=cam vazo
-쿠션|minder, yastık|소파 위 쿠션=kanepedeki minder;쿠션을 놓다=minder koymak
+쿠션|minder, yastık|소파 위 쿠션=kanepe üzerindeki minder;쿠션을 놓다=minder koymak
 길이|uzunluk|길이를 재다=uzunluğunu ölçmek;바지 길이=pantolon boyu
 포장하다|paketlemek|선물을 포장하다=hediye paketlemek;음식을 포장하다=yemeği paket yaptırmak
 포장을 풀다|paketi açmak|선물 포장을 풀다=hediye paketini açmak;조심스럽게 포장을 풀다=paketi dikkatle açmak
@@ -1318,9 +1318,9 @@
 손목|el bileği|손목이 아프다=el bileği ağrımak;손목 시계=kol saati
 엄지손가락|baş parmak|엄지손가락을 들다=baş parmağını kaldırmak (beğeni);엄지손가락을 다치다=baş parmağını incitmek
 발목|ayak bileği|발목을 삐다=ayak bileğini burkmak;발목이 붓다=ayak bileği şişmek
-손톱|tırnak|손톱을 깎다=tırnak kesmek;손톱이 길다=tırnakları uzun
+손톱|tırnak|손톱을 깎다=tırnak kesmek;손톱이 길다=tırnakları uzun olmak
 종아리|baldır|종아리가 아프다=baldırı ağrımak;종아리를 주무르다=baldıra masaj yapmak
-피부|cilt|피부가 좋다=cildi güzel;피부가 건조하다=cildi kuru
+피부|cilt|피부가 좋다=cildi güzel olmak;피부가 건조하다=cildi kuru olmak
 뇌|beyin|뇌를 쓰다=beynini kullanmak;뇌 건강=beyin sağlığı
 폐|akciğer|폐가 건강하다=akciğeri sağlıklı;폐에 나쁘다=akciğere zararlı
 속눈썹|kirpik|긴 속눈썹=uzun kirpikler;속눈썹이 빠지다=kirpiği düşmek

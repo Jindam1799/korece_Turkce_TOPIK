@@ -379,7 +379,7 @@
 좌회전하다|sola dönmek|신호등에서 좌회전하다=trafik ışığından sola dönmek;좌회전 금지=sola dönmek yasak
 걸어오다|yürüyerek gelmek|집까지 걸어오다=eve kadar yürüyerek gelmek;여기까지 걸어오다=buraya kadar yürüyerek gelmek
 나오다|çıkmak, gelmek|밖으로 나오다=dışarı çıkmak;결과가 나오다=sonuç çıkmak
-들르다|uğramak|편의점에 들르다=markete uğramak;잠깐 들르다=kısa bir uğramak
+들르다|uğramak|편의점에 들르다=markete uğramak;잠깐 들르다=kısa süreliğine uğramak
 주차하다|park etmek|차를 주차하다=arabayı park etmek;주차 금지=park yasak
 찾아가다|ziyarete gitmek|선생님을 찾아가다=öğretmeni ziyarete gitmek;직접 찾아가다=bizzat gitmek
 산악자전거|dağ bisikleti|산악자전거를 타다=dağ bisikletine binmek;산악자전거 동호회=dağ bisikleti kulübü
@@ -447,7 +447,7 @@
 젓다|karıştırmak|커피를 젓다=kahveyi karıştırmak;숟가락으로 젓다=kaşıkla karıştırmak
 생강차|zencefil çayı|생강차를 마시다=zencefil çayı içmek;따뜻한 생강차=sıcak zencefil çayı
 골고루|dengeli, her şeyden|골고루 먹다=dengeli beslenmek;골고루 나누다=eşit paylaştırmak
-야식|gece atıştırması|야식을 먹다=gece atıştırması yapmak;야식으로 라면을 먹다=gece ramen yemek
+야식|gece atıştırması|야식을 먹다=gece atıştırması yemek;야식으로 라면을 먹다=gece ramen yemek
 국|çorba|국을 끓이다=çorba pişirmek;미역국=yosun çorbası
 국수|erişte, noodle|국수를 먹다=erişte yemek;잔치국수=sebzeli erişte çorbası
 시키다|sipariş etmek, yaptırmak|음식을 시키다=yemek sipariş etmek;일을 시키다=iş yaptırmak
@@ -478,7 +478,7 @@
 옷장|elbise dolabı|옷장에 걸다=dolaba asmak;옷장을 정리하다=dolabı toplamak (düzenlemek)
 가격|fiyat|가격이 비싸다=fiyatı pahalı;가격을 묻다=fiyat sormak
 지갑|cüzdan|지갑을 잃어버리다=cüzdanını kaybetmek;지갑에 넣다=cüzdana koymak
-게임기|oyun konsolu|게임기를 사다=oyun konsolu almak;새 게임기=yeni oyun konsolu
+게임기|oyun konsolu|게임기를 사다=oyun konsolu satın almak;새 게임기=yeni oyun konsolu
 인형|oyuncak bebek|인형을 안다=oyuncak bebeğe sarılmak;곰 인형=oyuncak ayı
 표|bilet|표를 사다=bilet almak;기차 표=tren bileti
 가구|mobilya|가구를 사다=mobilya almak;가구를 옮기다=mobilyaları taşımak
@@ -488,7 +488,7 @@
 포스터|afiş, poster|포스터를 붙이다=afiş yapıştırmak;영화 포스터=film afişi
 화분|saksı|화분에 물을 주다=saksıya su vermek;화분을 키우다=saksı çiçeği yetiştirmek
 꽃병|vazo|꽃병에 꽂다=vazoya koymak (çiçek);유리 꽃병=cam vazo
-쿠션|minder, yastık|소파 위 쿠션=kanepedeki minder;쿠션을 놓다=minder koymak
+쿠션|minder, yastık|소파 위 쿠션=kanepe üzerindeki minder;쿠션을 놓다=minder koymak
 소파|kanepe|소파에 앉다=kanepeye oturmak;편한 소파=rahat kanepe
 모양|şekil|모양이 예쁘다=şekli güzel;하트 모양=kalp şekli
 크기|boyut|크기가 크다=boyutu büyük;크기를 재다=boyutunu ölçmek
@@ -594,11 +594,11 @@
 손목|el bileği|손목이 아프다=el bileği ağrımak;손목 시계=kol saati
 엄지손가락|baş parmak|엄지손가락을 들다=baş parmağını kaldırmak (beğeni);엄지손가락을 다치다=baş parmağını incitmek
 발목|ayak bileği|발목을 삐다=ayak bileğini burkmak;발목이 붓다=ayak bileği şişmek
-손톱|tırnak|손톱을 깎다=tırnak kesmek;손톱이 길다=tırnakları uzun
+손톱|tırnak|손톱을 깎다=tırnak kesmek;손톱이 길다=tırnakları uzun olmak
 종아리|baldır|종아리가 아프다=baldırı ağrımak;종아리를 주무르다=baldıra masaj yapmak
 발꿈치|topuk|발꿈치를 들다=topuklarını kaldırmak;발꿈치가 아프다=topuğu ağrımak
 피|kan|피가 나다=kanamak;피를 흘리다=kan kaybetmek
-피부|cilt|피부가 좋다=cildi güzel;피부가 건조하다=cildi kuru
+피부|cilt|피부가 좋다=cildi güzel olmak;피부가 건조하다=cildi kuru olmak
 뇌|beyin|뇌를 쓰다=beynini kullanmak;뇌 건강=beyin sağlığı
 폐|akciğer|폐가 건강하다=akciğeri sağlıklı;폐에 나쁘다=akciğere zararlı
 간|karaciğer|간이 나쁘다=karaciğeri kötü;간 건강=karaciğer sağlığı
