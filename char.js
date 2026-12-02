@@ -108,6 +108,24 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
    * 표정 종류: sparkle 별빛눈 · star 별눈 · wink 윙크 · cool 여유 · sleepy 졸림
    *           fierce 씩씩 · heart 하트눈 · laugh 활짝 · surprise 놀람 · owl 부엉이 · panda 판다
    * ================================================================= */
+  /* ── yeni çizim stili (sahnelerle aynı): kontur yok, katmanlı gölge + ışık + yaprak dokusu ── */
+  const _n=v=>Number(Number(v).toFixed(1));
+  function mixHex(a,b,t){const h=x=>{x=x.replace('#','');if(x.length===3)x=x.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(x.slice(i,i+2),16))};const A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+  function shadeBlobs(arr,c,d){
+    c=c||'#6f9e57';d=d&&d.startsWith('#')?d:mixHex(c,'#1d3320',.45);const L=mixHex(c,'#fffbe0',.38),L2=mixHex(c,'#fffbe0',.62);
+    let dk='',md='',hl='',fl='';
+    arr.forEach(([x,y,r],i)=>{dk+=`<circle cx="${_n(x+r*.05)}" cy="${_n(y+r*.16)}" r="${_n(r*1.03)}" fill="${d}"/>`;md+=`<circle cx="${_n(x)}" cy="${_n(y)}" r="${_n(r*.95)}" fill="${c}"/>`;
+      hl+=`<circle cx="${_n(x-r*.24)}" cy="${_n(y-r*.3)}" r="${_n(r*.56)}" fill="${L}"/>`;
+      for(let k=0;k<Math.max(2,Math.round(r/7));k++){const a=k*2.4+i,rr=r*(.25+.5*((k*37+i*11)%10)/10),fx=x+Math.cos(a)*rr,fy=y+Math.sin(a)*rr*.85;
+        fl+=`<ellipse cx="${_n(fx)}" cy="${_n(fy)}" rx="${_n(r*.13)}" ry="${_n(r*.06)}" fill="${k%2?L2:d}" opacity="${k%2?.85:.45}" transform="rotate(${_n(a*57%180-90)} ${_n(fx)} ${_n(fy)})"/>`}});
+    return `<g class="cnp">${dk}${md}${hl}${fl}</g>`}
+  function shadeTrunk(x,top,bot,wt,wb,c,d){
+    c=c||'#9a7a5a';d=d&&d.startsWith('#')?d:mixHex(c,'#2a1a10',.4);const hl=mixHex(c,'#fff3dc',.3);
+    const l=x-wb/2,r=x+wb/2,mid=(top+bot)/2;
+    const body=`M${_n(l-9)} ${bot}Q${_n(l+2)} ${_n(bot-5)} ${_n(l+3)} ${_n(bot-16)}Q${_n(x-wt/2-4)} ${_n(mid)} ${_n(x-wt/2)} ${top}H${_n(x+wt/2)}Q${_n(x+wt/2+4)} ${_n(mid)} ${_n(r-3)} ${_n(bot-16)}Q${_n(r-2)} ${_n(bot-5)} ${_n(r+9)} ${bot}Z`;
+    const shade=`M${_n(x+wt*.12)} ${top}H${_n(x+wt/2)}Q${_n(x+wt/2+4)} ${_n(mid)} ${_n(r-3)} ${_n(bot-16)}Q${_n(r-2)} ${_n(bot-5)} ${_n(r+9)} ${bot}H${_n(x+wb*.18)}Q${_n(x+wb*.1)} ${_n(mid)} ${_n(x+wt*.12)} ${top}Z`;
+    let bark='';for(let i=0;i<4;i++){const bx=x-wb*.32+i*wb*.2,by=top+(bot-top)*(.25+((i*29)%40)/100);bark+=`<path d="M${_n(bx)} ${_n(by)}q${_n(-2)} ${_n(8)} ${_n(1)} ${_n(16)}" stroke="${d}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>`}
+    return `<path d="${body}" fill="${c}"/><path d="${shade}" fill="${d}" opacity=".35"/><path d="M${_n(x-wt*.28)} ${_n(top+6)}Q${_n(x-wb*.3)} ${_n(mid)} ${_n(x-wb*.28)} ${_n(bot-14)}" stroke="${hl}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>${bark}`}
   const LEGEND=(()=>{
     const n=v=>Number(Number(v).toFixed(1));
     const at=(s,w)=>s&&s.includes('=')?s:s&&s!=='none'?` stroke="${s}" stroke-width="${w}" stroke-linejoin="round"`:'';
@@ -153,10 +171,10 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
     }
 
     /* ---------- 식물 변신 (Lv.15 신기한 식물 → Lv.20 고대·전설의 식물) ---------- */
-    const trunk=(x,top,bot,wt,wb,c,d)=>P(`M${n(x-wb/2)} ${bot}Q${n(x-wt/2-3)} ${n((top+bot)/2)} ${n(x-wt/2)} ${top}H${n(x+wt/2)}Q${n(x+wt/2+3)} ${n((top+bot)/2)} ${n(x+wb/2)} ${bot}Z`,c,d,2);
+    const trunk=(x,top,bot,wt,wb,c,d)=>shadeTrunk(x,top,bot,wt,wb,c,d);
     const petal=(cx,cy,r0,len,w,ang,f,s,sw=1.2)=>E(cx,cy-r0-len/2,w,len/2,f,s,sw,rot(ang,cx,cy));
     const patch=()=>'';
-    const blobs=(arr,c,d,w=2)=>arr.map(([x,y,r])=>C(x,y,r,c,d,w)).join('');
+    const blobs=(arr,c,d)=>shadeBlobs(arr,c,d);
     const soil=(c='#6b5238')=>E(90,193,58,6,c,'',0,op(.22));
     const stem=(d,c='#4f7d3a',w=5)=>L(d,c,w);
     const F={};
@@ -631,18 +649,21 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
     /* ===== 마음나무 ===== */
     def('elderoak',
       {name:'팔 벌린 반얀나무',face:[90,150],head:[90,20],neck:[90,172],st:'laugh',draw(){let a=soil();
-        a+=blobs([[36,78,28],[66,50,34],[114,50,34],[144,78,28],[90,82,36]],'#4f8a4a','#2f6a3a');
-        for(const x of [30,46,62,118,134,150])a+=L(`M${x} 90V${190-(x%3)*6}`,'#8a6a4a',x%2?3:5);
-        a+=trunk(90,96,194,28,44,'#9a7a5a','#6a4a2a')+L('M80 110Q84 150 76 190M100 110Q96 150 104 190','#7a5a3a',2);
-        a+=patch(90,152,15,11,'#f0e0c8');return a;}},
+        a+=L('M84 118Q60 104 34 100','#7a5034',7)+L('M96 118Q120 104 146 100','#7a5034',7);
+        for(const [x,l] of [[30,96],[44,88],[58,80],[122,80],[136,88],[150,96]])a+=L(`M${x} 96Q${x+(x<90?-3:3)} ${96+l/2} ${x+(x<90?2:-2)} ${190-(x%3)*3}`,'#8a6446',x%2?2.6:3.6)+E(x+(x<90?2:-2),191-(x%3)*3,4,1.6,'#6b4a30');
+        a+=trunk(90,104,194,28,48,'#946b47');
+        a+=blobs([[30,82,24],[52,58,28],[90,44,32],[128,58,28],[150,82,24],[90,84,34],[60,90,22],[120,90,22]],'#5f9a52','#3a6a3a');
+        return a;}},
       {name:'세상을 떠받친 세계수',face:[90,160],head:[90,6],neck:[90,178],st:'star',draw(){let a='';
-        a+=C(90,90,86,'#e0f8d0','',0,op(.4));
-        a+=P('M20 194Q60 176 76 150L74 70Q56 58 40 40M76 104Q50 96 24 76M104 104Q130 96 156 76M106 70Q124 58 140 40M104 150Q120 176 160 194','none','#9a7a5a',10);
-        a+=trunk(90,60,194,26,50,'#9a7a5a','#6a4a2a');
-        a+=blobs([[30,60,24],[60,34,28],[90,20,30],[120,34,28],[150,60,24],[46,86,20],[134,86,20]],'#5fae6a','#3f7d4a');
-        for(let i=0;i<14;i++)a+=C(24+(i*31)%132,20+((i*23)%74),2.5,'#fff3a8');
-        a+=E(90,196,70,5,'#9fd3ea',op(.6));
-        a+=patch(90,162,15,11,'#f2e2cc');return a;}});
+        a+=`<defs><radialGradient id="wtg"><stop offset="0" stop-color="#f6ffd8" stop-opacity=".95"/><stop offset="1" stop-color="#e0f8d0" stop-opacity="0"/></radialGradient></defs>`+C(90,86,92,'url(#wtg)');
+        a+=E(90,197,78,7,'#4f7a3a',op(.35))+E(90,195,64,5,'#9fd3ea',op(.55));
+        for(const d of ['M70 186Q46 190 18 196','M110 186Q134 190 162 196','M78 190Q66 198 46 200','M102 190Q114 198 134 200'])a+=L(d,'#7a5034',6);
+        for(const d of ['M76 110Q52 92 26 80','M104 110Q128 92 154 80','M80 90Q62 70 44 46','M100 90Q118 70 136 46','M90 80Q90 50 90 26'])a+=L(d,'#7a5034',8);
+        a+=trunk(90,74,192,30,56,'#946b47');
+        a+=L('M84 100Q78 130 88 160Q96 176 86 188','#6f9e57',2.4)+[[82,112],[90,150],[86,176]].map(([x,y])=>E(x,y,4,2,'#86b86a','',0,rot(-30,x,y))).join('');
+        a+=blobs([[22,74,22],[44,48,26],[70,28,28],[110,28,28],[136,48,26],[158,74,22],[90,16,24],[56,80,22],[124,80,22],[90,56,30]],'#5fae6a','#3a7a48');
+        for(let i=0;i<16;i++){const x=24+(i*37)%132,y=14+((i*23)%74);a+=C(x,y,3.4,'#fff3a8')+C(x,y,1.6,'#fffef0')}
+        return a;}});
     def('maple',
       {name:'붉게 물든 단풍나무',face:[90,158],head:[90,16],neck:[90,176],st:'wink',draw(){let a=soil();
         const ml=(x,y,s,c)=>G(`translate(${n(x)} ${n(y)}) scale(${s})`,P('M0 -14L4 -6L10 -9L8 -2L14 0L8 3L10 9L3 6L0 14L-3 6L-10 9L-8 3L-14 0L-8 -2L-10 -9L-4 -6Z',c,'#9a2f18',.8));
@@ -826,16 +847,27 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
       }
       for(let i=0;i<5;i++)art+=leaf(90,83,-85+i*42,.38,'#789854');
     }else if(kind==='tree'){
-      art='<path d="M76 189L80 94H102L112 189L95 183Z" fill="#aa8963" stroke="#806848" stroke-width="2"/><path d="M90 183V114M88 135L65 113M99 142L121 118" fill="none" stroke="#806848" stroke-width="2"/>';
+      const br=(d,w)=>`<path d="${d}" stroke="#7a5034" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+      art=`<ellipse cx="90" cy="190" rx="44" ry="5" fill="#35503a" opacity=".16"/>`;
       if(adult&&route==='willow'){
-        art+='<path d="M30 83Q90 5 150 83Z" fill="#97b180"/>';
-        for(let i=0;i<9;i++){const x=30+i*15;art+=`<path d="M90 58Q${x} 44 ${x} 145" stroke="#5f8657" stroke-width="3" fill="none"/>`;for(let y=80;y<144;y+=15)art+=leaf(x,y,-25,.28,'#8dab70');}
+        art+=br('M90 120Q70 96 48 88',6)+br('M92 118Q112 94 134 86',6)+br('M90 110Q90 84 92 60',7);
+        art+=shadeBlobs([[54,78,24],[90,58,30],[126,78,24],[72,64,22],[108,64,22]],'#8fb36e','#5a8448');
+        art+=shadeTrunk(90,100,189,20,40,'#8a6a48');
+        for(let i=0;i<11;i++){const x=34+i*11.2,len=58+((i*17)%5)*9,sw=(i%2?-1:1)*4;let st=`<path d="M${x} ${72+(i%3)*4}Q${x+sw} ${110} ${x+sw*1.6} ${72+len}" stroke="#5f8a4c" stroke-width="1.8" fill="none"/>`;
+          for(let y=86+(i%2)*6;y<70+len;y+=9){const xx=x+sw*((y-72)/len)*1.4;st+=`<ellipse cx="${(xx-3).toFixed(1)}" cy="${y}" rx="4.2" ry="1.9" fill="${(y+i)%3?'#9cc27a':'#7aa65e'}" transform="rotate(-55 ${(xx-3).toFixed(1)} ${y})"/><ellipse cx="${(xx+3).toFixed(1)}" cy="${y+3}" rx="4.2" ry="1.9" fill="${(y+i)%3?'#88b56b':'#b2d08f'}" transform="rotate(55 ${(xx+3).toFixed(1)} ${y+3})"/>`}
+          art+=`<g class="wl">${st}</g>`}
       }else if(adult&&route==='ginkgo'){
-        for(let i=0;i<13;i++){const x=90+Math.sin(i*2.4)*49,y=77+Math.cos(i*2.4)*34;art+=`<path d="M${x} ${y+29}L${x-25} ${y-6}Q${x} ${y-33} ${x+25} ${y-6}Z" fill="${i%2?'#d2b559':'#e9cd77'}" stroke="#b29949" stroke-width="1"/>`;}
+        art+=br('M88 124Q66 104 46 98',6)+br('M94 122Q116 102 136 96',6);
+        art+=shadeTrunk(90,96,189,20,42,'#8a6a48');
+        art+=shadeBlobs([[50,94,26],[72,66,30],[108,64,30],[132,92,26],[90,94,32],[90,44,24]],'#e8c14a','#b98a24');
+        const fan=(x,y,r,c)=>`<path d="M${x} ${y}L${x-7*r} ${y-9*r}Q${x} ${y-14*r} ${x+7*r} ${y-9*r}Z" fill="${c}"/><path d="M${x} ${y}L${x} ${y-11*r}" stroke="#b98a24" stroke-width=".7"/>`;
+        for(const [x,y,ro] of [[30,150,-20],[150,160,25],[70,186,10],[118,182,-30]])art+=`<g transform="rotate(${ro} ${x} ${y})">${fan(x,y,.7,'#f2cf5c')}</g>`;
       }else{
-        for(const [x,y,r] of [[49,92,29],[72,63,32],[111,63,33],[132,94,29],[90,103,38]])art+=C(x,y,r,'#86a575');
-        for(let i=0;i<(adult?20:8);i++)art+=leaf(90+Math.sin(i*2.4)*49,89+Math.cos(i*2.4)*29,i*33,.4,i%2?'#6b915d':'#abc18e');
-        if(adult)for(const x of [48,130])art+=`<ellipse cx="${x}" cy="115" rx="7" ry="10" fill="#b39362"/><path d="M${x-8} 109Q${x} 98 ${x+8} 109Z" fill="#7d704a"/>`;
+        art+=br('M88 128Q68 110 50 104',6)+br('M94 126Q114 108 132 102',6)+br('M90 116Q86 92 80 70',5);
+        art+=shadeTrunk(90,100,189,22,42,'#946b47');
+        const big=adult?[[44,96,26],[64,64,30],[90,48,30],[116,64,30],[136,96,26],[90,92,36],[66,100,24],[114,100,24]]:[[54,98,24],[72,68,28],[108,68,28],[126,98,24],[90,96,30],[90,56,22]];
+        art+=shadeBlobs(big,'#78a85f','#4a7a43');
+        if(adult)for(const [x,y] of [[52,118],[128,116],[100,124]])art+=`<path d="M${x} ${y-12}v6" stroke="#5a4a2a" stroke-width="1.4"/><ellipse cx="${x}" cy="${y}" rx="6" ry="8" fill="#b98a4e"/><ellipse cx="${x-2}" cy="${y-2}" rx="2" ry="3" fill="#dcb47a"/><path d="M${x-7} ${y-5}Q${x} ${y-15} ${x+7} ${y-5}Z" fill="#7a5a32"/><path d="M${x-6} ${y-7}h12" stroke="#5e4424" stroke-width="1" stroke-dasharray="1.5 1.5"/>`;
       }
     }else{
       if(!adult){
