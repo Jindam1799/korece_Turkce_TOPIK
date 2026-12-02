@@ -654,7 +654,19 @@ body.ywide .app{max-width:none}
 #mWel .thanks .yt{grid-column:1/-1;margin-top:3px;padding:3px 10px 3px 6px;font-size:12px}#mWel .thanks .yt svg{width:17px;height:17px}
 #mWel .thanks>:last-child:not(.crole):not(.yt):not(small){grid-column:1/-1;font-size:12.5px;margin:2px 0 0}
 #mWel .field input{min-height:40px;padding:8px 12px;font-size:15px}
-#mWel .a2hs{padding:6px 12px;margin:6px 0;font-size:13px}
+.ntc{margin:6px 0;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:7px 10px;text-align:left}
+.ntc>h3{margin:0 0 4px;font-size:13px;font-weight:900;color:var(--green);display:flex;align-items:center;gap:6px}
+.ntc .nl{max-height:min(34vh,260px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:5px}
+.ntc details{border:1px solid #e8dfc8;border-radius:11px;background:#fffaf0;padding:5px 9px}
+.ntc details[open]{background:#fff6e4}
+.ntc summary{cursor:pointer;font-weight:800;font-size:13px;line-height:1.3;display:flex;align-items:center;gap:6px;list-style:none;min-height:28px}
+.ntc summary::-webkit-details-marker{display:none}.ntc summary::after{content:'›';margin-left:auto;font-size:18px;color:#a08a5a;transition:transform .2s}.ntc details[open] summary::after{transform:rotate(90deg)}
+.ntc .tg{flex:none;font-size:10px;font-weight:900;padding:1px 7px;border-radius:999px;background:#e8eef8;color:var(--green)}.ntc .tg.fix{background:#fde5dc;color:#b33a2e}
+.ntc .nd{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin:2px 0 3px}
+.ntc .nb{font-size:12.5px;line-height:1.45}.ntc .nb p{margin:3px 0}.ntc .nb ol{margin:3px 0;padding-left:18px}.ntc .nb li{margin:2px 0}.ntc .nb b{color:#1e2d48}
+.ntc .new{flex:none;width:7px;height:7px;border-radius:50%;background:#e0503a}
+.icon.dot{position:relative}.icon.dot::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#e0503a;border:2px solid #fff}
+#mWel .ntc{margin:6px 0}
 #mWel .fb-note{font-size:12.5px;line-height:1.4;padding:7px 11px;margin:6px 0 0}
 #mWel .links{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 8px}
 #mWel .links .lk{grid-column:auto;flex-direction:column;justify-content:center;gap:3px;min-height:0;padding:7px 4px;text-align:center}
@@ -663,7 +675,7 @@ body.ywide .app{max-width:none}
 #mWel #bWel{min-height:46px}
 #mWel .ytp{display:none}#mWel .thanks .yt{white-space:nowrap;font-size:11.5px}#mWel .thanks>small{display:none}#mWel .thanks .crole{align-content:start}
 #mWel .thanks .yt i,.ytp{font-style:normal}
-@media(max-height:640px){#mWel .letter{font-size:12.5px;padding:7px 10px}#mWel .fb-note{font-size:11.5px;padding:5px 9px}#mWel .thanks>:last-child:not(.crole):not(.yt):not(small){display:none}#mWel .a2hs{margin:4px 0}#mWel #bWel{min-height:42px}#mWel .foot{display:none}}
+@media(max-height:640px){#mWel .letter{font-size:12.5px;padding:7px 10px}#mWel .fb-note{font-size:11.5px;padding:5px 9px}#mWel .thanks>:last-child:not(.crole):not(.yt):not(small){display:none}#mWel .ntc .nl{max-height:26vh}#mWel #bWel{min-height:42px}#mWel .foot{display:none}}
 #mWel .foot{margin-top:6px;font-size:10.5px;line-height:1.4}
 .hfoot{flex:none;display:block;width:100%;margin:-4px 0 0;padding:2px 0 0;border:0;background:none;font:600 10.5px/1.3 Nunito,"Noto Sans KR",system-ui,sans-serif;color:var(--muted);opacity:.8;text-align:center;letter-spacing:.01em;cursor:pointer}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
@@ -827,11 +839,7 @@ body.ywide .app{max-width:none}
   <div class="whead"><h2 data-t="welTitle"></h2><div class="lang"><button data-lang="tr">TR</button><button data-lang="ko">한</button></div></div>
   <div class="letter"><p data-t="letter"></p><p class="sig" data-t="sig"></p></div>
   <div class="thanks"><small data-t="thanksPre"></small><div class="crole"><em data-t="roleMake"></em><b>JINDAM LANGUAGE LAB (WONJU)</b></div><div class="crole"><em data-t="roleCheck"></em><b>Aslıhan Erdoğan</b><a class="yt" id="asliYt" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span>YouTube · @gumguri_korean</span></a></div><span data-t="thanksPost"></span></div>
-  <details class="a2hs" id="a2hs"><summary data-t="a2hsT"></summary>
-   <button class="primary" id="bInstall" hidden data-t="installBtn"></button>
-   <p class="osT">Android · Chrome</p><ol><li data-t="and1"></li><li data-t="and2"></li><li data-t="and3"></li></ol>
-   <p class="osT">iPhone · Safari</p><ol><li data-t="ios1"></li><li data-t="ios2"></li><li data-t="ios3"></li></ol>
-  </details>
+  <div class="ntc" id="ntc"></div>
   <a id="openChrome" href="#" hidden></a>
   <p class="fb-note" data-t="feedback"></p>
   <div class="links" id="linksW"></div>
@@ -919,21 +927,21 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=186"></script>
-<script src="char.js?v=186"></script>
-<script src="data/a12.js?v=186"></script>
-<script src="data/b11.js?v=186"></script>
-<script src="data/b12.js?v=186"></script>
-<script src="data/b21.js?v=186"></script>
-<script src="data/b22.js?v=186"></script>
-<script src="data/c12.js?v=186"></script>
-<script src="data/topik1.js?v=186"></script>
-<script src="data/topik2.js?v=186"></script>
-<script src="data/hanja.js?v=186"></script>
-<script src="data/new_words.js?v=186"></script>
-<script src="data/a0.js?v=186"></script>
-<script src="scenes.js?v=186"></script>
-<script src="app.js?v=186"></script>
+<script src="config.js?v=187"></script>
+<script src="char.js?v=187"></script>
+<script src="data/a12.js?v=187"></script>
+<script src="data/b11.js?v=187"></script>
+<script src="data/b12.js?v=187"></script>
+<script src="data/b21.js?v=187"></script>
+<script src="data/b22.js?v=187"></script>
+<script src="data/c12.js?v=187"></script>
+<script src="data/topik1.js?v=187"></script>
+<script src="data/topik2.js?v=187"></script>
+<script src="data/hanja.js?v=187"></script>
+<script src="data/new_words.js?v=187"></script>
+<script src="data/a0.js?v=187"></script>
+<script src="scenes.js?v=187"></script>
+<script src="app.js?v=187"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

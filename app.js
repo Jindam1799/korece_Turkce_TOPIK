@@ -166,7 +166,7 @@ function applyLang(){
  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
  document.querySelectorAll('.copy').forEach(el=>el.textContent=`© 2026 ${OWNER} · ${t('rights')}`);
- renderLinks();
+ renderLinks();try{renderNotices()}catch(e){}
  renderHome();renderSettings();
  if(state&&!$('game').hidden){renderQuestionText();if(!$('fb').hidden)renderFeedback()}
  if(deck&&!$('cards').hidden)renderCard();
@@ -1144,6 +1144,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.12','2026-12-02',{tr:["Mektup penceresinde yeni 📢 Duyurular bölümü: hata çözümleri ve haberler burada paylaşılacak (yeni duyuru olunca ✉ düğmesinde kırmızı nokta)","İlk duyuru: Samsung telefonlarda koyu renk sorunu nasıl çözülür","'Ana ekrana ekle' rehberi kaldırıldı (uygulama artık Google Play'de)"],ko:['편지 창에 📢 공지 코너 추가: 문제 해결법과 소식을 여기에 올려요 (새 공지가 있으면 ✉ 버튼에 빨간 점)','첫 공지: 삼성폰에서 색이 어둡게 보일 때 해결법','「홈 화면에 추가」 안내 삭제 (이제 Google Play 앱)']}],
  ['9.11','2026-12-02',{tr:["Ses düzeltmesi: telefonun Korece sesi çalışmazsa uygulama otomatik olarak Google sesine geçer"],ko:['음성 수정: 휴대폰 한국어 음성이 재생되지 않으면 자동으로 Google 음성으로 전환']}],
  ['9.10','2026-12-02',{tr:["Hangıl (A0): sesler daha hızlı başlar (önceden indirme sadeleşti, aynı ses iki kez indirilmez)"],ko:['한글(A0): 음성 재생이 더 빨라짐 (미리 받기 정리, 같은 음성 중복 다운로드 방지)']}],
  ['9.9','2026-12-02',{tr:["Düzeltme: \"덩이'ye hoş geldiniz\"","Telefonun karanlık modu uygulamanın renklerini artık bozmaz"],ko:["수정: 「덩이'ye hoş geldiniz」 (튀르키예어 어미)",'휴대폰 다크 모드가 앱 색을 강제로 바꾸지 않도록 수정']}],
@@ -1612,7 +1613,7 @@ $('nmOk').onclick=saveName;$('nmNo').onclick=()=>{$('mName').hidden=true};
 $('nmIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveName()}});
 $('mName').addEventListener('click',e=>{if(e.target.id==='mName')$('mName').hidden=true});
 // ---------- hoş geldin ----------
-$('bMsg').onclick=()=>{$('mWel').hidden=false};
+$('bMsg').onclick=()=>{renderNotices();$('mWel').hidden=false;markNotices()};
 $('bWel').onclick=()=>{$('mWel').hidden=true;renderHome();setTimeout(()=>cheer(),400)};
 
 // ---------- ses (kadın sesi öncelikli) ----------
@@ -1695,6 +1696,23 @@ function speak(text,force){
   if((S.voice==='gt'||noKoVoice()||weakAuto())&&navigator.onLine!==false)speakGT(text);else speakDevice(text,S.voice==='male')}catch(e){}
 }
 
+
+// ---------- Duyurular / 공지: hata çözümleri ve haberler (yenisini EN ÜSTE ekle) ----------
+// tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
+const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
+const NOTICES=[
+ {id:'samsung-dark',date:'2026-12-02',tag:'fix',hot:()=>IS_SAMSUNG,
+  tr:{t:'Samsung telefonda renkler koyu mu görünüyor?',b:`<p>Telefon <b>karanlık moddayken</b> Samsung Internet, Deongi'nin renklerini kendi kendine koyulaştırır. Sorun uygulamada değil; aşağıdakilerden <b>birini</b> yapman yeterli:</p><ol><li>Samsung Internet → <b>☰ menü</b> → <b>Karanlık mod</b>'u kapat</li><li>ya da ☰ → <b>Ayarlar</b> → <b>Labs</b> → <b>"Web sitesi koyu temasını kullan"</b> (<i>Use website dark theme</i>) seçeneğini aç</li><li>ya da telefon <b>Ayarlar</b> → <b>Uygulamalar</b> → <b>Varsayılan uygulamalar</b> → <b>Tarayıcı</b> → <b>Chrome</b></li></ol><p>Sonra Deongi'yi tamamen kapatıp yeniden aç ☀️ iPhone ve diğer Android telefonlarda bu sorun yok.</p>`},
+  ko:{t:'삼성폰에서 색이 어둡게 보이나요?',b:`<p>휴대폰이 <b>다크 모드</b>일 때 삼성 인터넷이 덩이의 색을 강제로 어둡게 바꿔요. 앱 문제가 아니라서 아래 중 <b>하나</b>만 하면 돼요:</p><ol><li>삼성 인터넷 → <b>☰ 메뉴</b> → <b>다크 모드</b> 끄기</li><li>또는 ☰ → <b>설정</b> → <b>Labs</b> → <b>"웹사이트 다크 테마 사용"</b> 켜기</li><li>또는 휴대폰 <b>설정</b> → <b>애플리케이션</b> → <b>기본 앱 선택</b> → <b>브라우저</b> → <b>Chrome</b></li></ol><p>그다음 덩이를 완전히 껐다가 다시 열어요 ☀️ 아이폰과 다른 Android 폰은 괜찮아요.</p>`}}
+];
+function ntcSeen(){return S.ntcSeen||(S.ntcSeen=[])}
+function renderNotices(){try{const ko=S.lang==='ko',seen=ntcSeen(),list=NOTICES.filter(n=>!n.only||n.only());
+ const unread=list.some(n=>!seen.includes(n.id));$('bMsg').classList.toggle('dot',unread);
+ $('ntc').hidden=!list.length;if(!list.length)return;
+ $('ntc').innerHTML=`<h3>📢 ${ko?'공지 · 문제 해결':'Duyurular · Sorun çözümleri'}</h3><div class="nl">${list.map((n,i)=>{const L=n[ko?'ko':'tr']||n.tr,open=(n.hot&&n.hot())||(!seen.includes(n.id)&&i===0);
+  return `<details${open?' open':''}><summary>${seen.includes(n.id)?'':'<i class="new"></i>'}<span class="tg${n.tag==='fix'?' fix':''}">${n.tag==='fix'?(ko?'해결법':'Çözüm'):(ko?'소식':'Haber')}</span><span>${esc(L.t)}</span></summary><span class="nd">${n.date}</span><div class="nb">${L.b}</div></details>`}).join('')}</div>`}catch(e){}}
+function markNotices(){const seen=ntcSeen();let ch=false;NOTICES.forEach(n=>{if(!seen.includes(n.id)){seen.push(n.id);ch=true}});if(ch)save();$('bMsg').classList.remove('dot')}
+
 // ---------- uygulama içi tarayıcı → Chrome ----------
 const URL0='https://jindam1799.github.io/korece_Turkce_TOPIK/';
 const ua=navigator.userAgent||'';
@@ -1712,9 +1730,8 @@ if(inApp&&!standalone&&(isAndroid||/KAKAOTALK/i.test(ua))){
 }
 // Ana ekrana ekleme
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('bInstall').hidden=false});
-$('bInstall').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$('bInstall').hidden=true};
-if(standalone)$('a2hs').hidden=true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+renderNotices();
 
 // ---------- başlat ----------
 S.level=Math.max(S.level,levelOf(S.xp));
