@@ -162,7 +162,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .hcmp{border:1px solid var(--line,#e5dccb);background:#fff;border-radius:10px;padding:5px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font:inherit;color:inherit}
 .hcmp b{font:800 22px/1.2 "Noto Sans KR",sans-serif}.hcmp small{font-size:12px;opacity:.75}
 .hhint{margin:2px 0 0;font-size:14px;color:var(--ink)}.hhint b{font:800 20px "Noto Sans KR",sans-serif;color:#e0703a}
-#yaz{display:flex;flex-direction:column;gap:10px}#yaz[hidden]{display:none}
+#yaz{display:flex;flex-direction:column;gap:10px}#yaz[hidden]{display:none}#yEnd{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .ybody{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}.ybody[hidden]{display:none}
 .ycard{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .ymean{display:flex;align-items:center;gap:10px;justify-content:center}.ymean b{font-size:24px;font-weight:900;color:var(--ink);text-align:center}
@@ -174,9 +174,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ywords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.ywords span{background:#f3ecd8;border-radius:10px;padding:4px 10px;font:800 18px "Noto Sans KR",sans-serif}
 .ytopics{align-items:center;text-align:center;gap:8px;display:flex;flex-direction:column}.ytopics h3{margin:0;font-size:24px}
 .ysub{margin:0;font-size:14px;color:var(--ink)}.ytip{margin:2px 0 6px;font-size:13px;background:#fff1e6;border-radius:12px;padding:8px 12px;color:#8a4a1f}
-.ytgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-.ytbtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #e3d7b8;border-radius:18px;padding:14px 8px;cursor:pointer;font:inherit;color:var(--ink)}
-.ytbtn .yti{width:64px;height:64px;display:block}.ytbtn .yti svg,.ypic svg{width:100%;height:100%;display:block}.ypic{width:78px;height:78px;flex:none}.ypic[hidden]{display:none}.ytbtn b{font-size:18px}.ytbtn small{opacity:.7}
+.ytgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.ytbtn{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:7px;align-items:center;text-align:left;background:#fff;border:2px solid #e3d7b8;border-radius:16px;padding:9px 8px;cursor:pointer;font:inherit;color:var(--ink);min-width:0}.ytbtn .yti{grid-row:1/3}.ytbtn b{align-self:end;line-height:1.15;hyphens:none}.ytbtn small{align-self:start}
+.ytbtn .yti{width:40px;height:40px;display:block}.ytbtn .yti svg,.ypic svg{width:100%;height:100%;display:block}.ypic{width:78px;height:78px;flex:none}.ypic[hidden]{display:none}.ytbtn b{font-size:15px}.ytbtn small{opacity:.7}
 .hbtns:has(#yTopics){grid-template-columns:1fr 1fr 1.3fr}
 /* yazma: yatay ekranda tüm genişliği kullan */
 body.ywide .app{max-width:none}
@@ -916,21 +916,21 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=179"></script>
-<script src="char.js?v=179"></script>
-<script src="data/a12.js?v=179"></script>
-<script src="data/b11.js?v=179"></script>
-<script src="data/b12.js?v=179"></script>
-<script src="data/b21.js?v=179"></script>
-<script src="data/b22.js?v=179"></script>
-<script src="data/c12.js?v=179"></script>
-<script src="data/topik1.js?v=179"></script>
-<script src="data/topik2.js?v=179"></script>
-<script src="data/hanja.js?v=179"></script>
-<script src="data/new_words.js?v=179"></script>
-<script src="data/a0.js?v=179"></script>
-<script src="scenes.js?v=179"></script>
-<script src="app.js?v=179"></script>
+<script src="config.js?v=180"></script>
+<script src="char.js?v=180"></script>
+<script src="data/a12.js?v=180"></script>
+<script src="data/b11.js?v=180"></script>
+<script src="data/b12.js?v=180"></script>
+<script src="data/b21.js?v=180"></script>
+<script src="data/b22.js?v=180"></script>
+<script src="data/c12.js?v=180"></script>
+<script src="data/topik1.js?v=180"></script>
+<script src="data/topik2.js?v=180"></script>
+<script src="data/hanja.js?v=180"></script>
+<script src="data/new_words.js?v=180"></script>
+<script src="data/a0.js?v=180"></script>
+<script src="scenes.js?v=180"></script>
+<script src="app.js?v=180"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

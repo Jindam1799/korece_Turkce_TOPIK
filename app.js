@@ -1145,6 +1145,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.6','2026-12-02',{tr:["Yazma konu seçimi: kartlar küçüldü, 8 konu tek ekrana sığar; ekran kaydırılabilir"],ko:['쓰기 주제 선택: 카드를 작게 바꿔 8개 주제가 한 화면에, 스크롤도 가능']}],
  ['9.5','2026-12-02',{tr:["Dar ekranlarda da Galata Kulesi ve Türk bayrağı tam görünür (manzara ekrana göre ayarlanır)"],ko:['좁은 화면에서도 갈라타 탑과 튀르키예 국기가 잘리지 않게 풍경을 화면 비율에 맞춰 조정']}],
  ['9.4','2026-12-02',{tr:["İstanbul manzarası artık İstanbul saatine göre değişir: gündüz, gün doğumu/batımı ve gece (gerçek gün doğumu ve batımı saatleriyle). Gece Galata Kulesi ve köprü ışıl ışıl"],ko:['이스탄불 풍경이 튀르키예 시간에 따라 바뀜: 낮, 일출·일몰 노을, 밤 (실제 이스탄불 일출·일몰 시각 반영), 밤에는 갈라타 탑과 대교에 조명']}],
  ['9.3','2026-12-02',{tr:["İstanbul manzarası zenginleşti: Galata Kulesi, Türk bayrakları, Boğaz Köprüsü, rengârenk tepe evleri ve sahilde bir sokak kedisi"],ko:['이스탄불 풍경 강화: 갈라타 탑, 튀르키예 국기, 보스포루스 대교, 알록달록한 언덕 집들, 바닷가 길고양이']}],
