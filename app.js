@@ -241,42 +241,63 @@ function sceneSVG(intro){
 }
 
 
-// ---------- İstanbul sokak kedileri: sahilde rastgele gezer, oturur, zıplar (dokununca 야옹!) ----------
+// ---------- İstanbul sokak kedileri: sahilde gezer, oturur, zıplar, bazen Deongi'nin başına çıkar (dokununca 야옹!) ----------
 const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f','#fbe1bf'],['#8f96a3','#6f7683','#dfe3ea'],['#3b3433','#2a2423','#f4f1ec'],['#f4f1ec','#d9d2c6','#fff'],['#c98a4a','#3b3433','#f4f1ec']];
  const body=(c)=>`<g class="ckb"><path class="ctail" d="M-13 -9Q-24 -14 -22 -26" stroke="${c[1]}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-  <g class="clegs" stroke="${c[1]}" stroke-width="3" stroke-linecap="round"><path class="l1" d="M-8 -4V3"/><path class="l2" d="M-4 -4V3"/><path class="l3" d="M6 -4V3"/><path class="l4" d="M10 -4V3"/></g>
+  <g class="clegs" stroke="${c[1]}" stroke-width="3" stroke-linecap="round"><path d="M-8 -4V3"/><path d="M-4 -4V3"/><path d="M6 -4V3"/><path d="M10 -4V3"/></g>
   <ellipse cx="0" cy="-8" rx="14" ry="7.5" fill="${c[0]}"/><path d="M-6 -14q2 3 0 6M0 -15q2 3 0 6" stroke="${c[1]}" stroke-width="1.6" fill="none" opacity=".7"/>
   <circle cx="13" cy="-16" r="7.2" fill="${c[0]}"/><path d="M8 -20L8.5 -28L13 -22ZM14 -22L19 -28L19 -19Z" fill="${c[0]}"/><path d="M9.5 -21.5L9.8 -25.5L12 -22.5Z" fill="#f4a7b4"/>
   <ellipse cx="16" cy="-13.5" rx="3.6" ry="2.6" fill="${c[2]}"/><circle cx="15.6" cy="-17.5" r="1.2" fill="#2b2420"/><path d="M19 -14.5l1 .6" stroke="#e07070" stroke-width="1.4"/></g>
   <g class="cmeow" opacity="0"><rect x="-4" y="-52" width="40" height="17" rx="8" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.4"/><text x="16" y="-40" text-anchor="middle" font-size="10" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>`;
- let list=[],raf=0,last=0,host=null;
- function mount(el,n){host=el;list=[];const sv=el&&el.querySelector('svg');if(!sv)return;const vb=sv.viewBox.baseVal,g=document.createElementNS(NS,'g');g.setAttribute('class','catlayer');sv.appendChild(g);
-  const cnt=n||2;for(let i=0;i<cnt;i++){const c=COL[(Math.random()*COL.length)|0],e=document.createElementNS(NS,'g');e.innerHTML=body(c);e.style.cursor='pointer';e.style.pointerEvents='auto';g.appendChild(e);
-   const k={e,x:vb.x+40+Math.random()*(vb.width-80),y:688,base:688,dir:Math.random()<.5?-1:1,v:0,st:'sit',t:1+Math.random()*2,vy:0,ph:Math.random()*6,s:1.1+Math.random()*.3,meow:0};
-   e.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(k.st!=='jump'){k.st='jump';k.vy=-260;k.v=k.dir*40}k.meow=1.4;try{BGM.sfx('pop')}catch(_){}try{speak('야옹',true)}catch(_){}});list.push(k)}
+ let list=[],raf=0,last=0,host=null,ov=null,masc=null;
+ // Deongi'nin tepesi (kedi katmanı koordinatında)
+ function deoTop(){try{const sv=masc&&masc.querySelector('svg');if(!sv||!ov)return null;const bb=sv.getBBox(),m=sv.getScreenCTM(),inv=ov.getScreenCTM().inverse();
+  const p=new DOMPoint(bb.x+bb.width/2,bb.y+bb.height*.04).matrixTransform(m).matrixTransform(inv);return{x:p.x,y:p.y}}catch(e){return null}}
+ function jumpTo(k,x,y,dur,next){k.st='arc';k.a={x0:k.x,y0:k.y,x1:x,y1:y,t:0,d:dur||.7,h:Math.max(30,(k.y-y)*.35+30),next}}
+ function knock(){for(const k of list)if(k.st==='top'||(k.st==='arc'&&k.a&&k.a.next==='top')){k.meow=1.2;k.dir=Math.random()<.5?-1:1;jumpTo(k,k.x+k.dir*(60+Math.random()*60),688,.75,'sit')}}
+ function mount(el,n,mascot){host=el;masc=mascot||null;list=[];const sv=el&&el.querySelector('svg');if(!sv)return;
+  if(ov)ov.remove();ov=document.createElementNS(NS,'svg');ov.setAttribute('class','catov');ov.setAttribute('preserveAspectRatio',sv.getAttribute('preserveAspectRatio')||'xMidYMax slice');ov.setAttribute('viewBox',sv.getAttribute('viewBox'));
+  (masc&&masc.parentElement===el.parentElement?masc:el).after(ov);const vb=sv.viewBox.baseVal;
+  clearTimeout(spawnT);maxN=1+(Math.random()<.6?1:0);const cnt=Math.random()<.25?1:maxN;for(let i=0;i<cnt;i++)add(vb.x+vb.width*(.2+.6*Math.random()),'sit');if(list.length<maxN)schedule();
   if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
- function pick(k,vb){const r=Math.random();if(r<.45){k.st='walk';k.v=18+Math.random()*16;if(Math.random()<.4)k.dir*=-1;k.t=2+Math.random()*4}
-  else if(r<.75){k.st='sit';k.v=0;k.t=1.5+Math.random()*3}else{k.st='jump';k.vy=-200-Math.random()*90;k.v=k.dir*(20+Math.random()*25);k.base=Math.random()<.5?688:628}}
+ let spawnT=0,maxN=2;
+ function add(x,st,dir){const c=COL[(Math.random()*COL.length)|0],e=document.createElementNS(NS,'g');e.innerHTML=body(c);e.style.cursor='pointer';e.style.pointerEvents='auto';ov.appendChild(e);
+  const k={e,x,y:688,base:688,dir:dir||(Math.random()<.5?-1:1),v:st==='walk'?20+Math.random()*14:0,st,t:st==='walk'?3+Math.random()*4:1+Math.random()*2,vy:0,ph:Math.random()*6,s:1.1+Math.random()*.3,meow:0};
+  e.addEventListener('pointerdown',ev=>{ev.stopPropagation();k.meow=1.4;try{speak('야옹',true)}catch(_){}if(k.st==='top'){knock();return}if(k.st!=='jump'&&k.st!=='arc'){k.st='jump';k.vy=-260;k.v=k.dir*40;k.base=688}});list.push(k);return k}
+ // ekrandan çıkan kedi gider; bir süre sonra yeni renkte bir kedi kenardan gelir (1–2 kedi)
+ function schedule(){clearTimeout(spawnT);spawnT=setTimeout(()=>{if(!ov||!host||!document.body.contains(host))return;const sv=host.querySelector('svg');if(!sv)return;const vb=sv.viewBox.baseVal;
+  if(Math.random()<.35)maxN=1+(Math.random()<.6?1:0);if(list.length<maxN){const side=Math.random()<.5?-1:1;add(side<0?vb.x-35:vb.x+vb.width+35,'walk',-side)}
+  if(list.length<maxN)schedule()},3000+Math.random()*7000)}
+ function pick(k){const r=Math.random(),busy=list.some(o=>o!==k&&(o.st==='top'||(o.st==='arc'&&o.a.next==='top')));
+  if(r<.16&&!busy&&masc&&!document.querySelector('.modal:not([hidden])')){const p=deoTop();if(p){k.dir=p.x>k.x?1:-1;jumpTo(k,p.x,p.y,.8,'top');return}}
+  if(r<.55){k.st='walk';k.v=18+Math.random()*16;if(Math.random()<.4)k.dir*=-1;k.t=2+Math.random()*(Math.random()<.3?12:4)}
+  else if(r<.8){k.st='sit';k.v=0;k.t=1.5+Math.random()*3}else{k.st='jump';k.vy=-200-Math.random()*90;k.v=k.dir*(20+Math.random()*25);k.base=Math.random()<.5?688:628}}
  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;raf=0;
-  if(!host||!document.body.contains(host)||document.hidden){if(host&&document.body.contains(host))raf=requestAnimationFrame(loop);return}
-  const vis=host.offsetParent!==null;const sv=host.querySelector('svg');if(!sv){return}const vb=sv.viewBox.baseVal;
-  if(vis)for(const k of list){k.t-=dt;k.ph+=dt*(k.st==='walk'?11:2);
-   if(k.st==='walk'){k.x+=k.dir*k.v*dt;if(k.x<vb.x+20){k.x=vb.x+20;k.dir=1}if(k.x>vb.x+vb.width-20){k.x=vb.x+vb.width-20;k.dir=-1}if(k.t<=0)pick(k,vb)}
-   else if(k.st==='sit'){if(k.t<=0)pick(k,vb)}
-   else if(k.st==='jump'){k.vy+=620*dt;k.y+=k.vy*dt;k.x+=k.v*dt;k.x=Math.max(vb.x+20,Math.min(vb.x+vb.width-20,k.x));if(k.vy>0&&k.y>=k.base){k.y=k.base;k.st='sit';k.t=.6+Math.random()*1.5}}
-   k.x=Math.max(vb.x+20,Math.min(vb.x+vb.width-20,k.x));
-   if(k.st!=='jump'&&k.y!==k.base){k.y+=(k.base-k.y)*Math.min(1,dt*8)}
-   const sw=k.st==='walk'?Math.sin(k.ph)*3:0,sq=k.st==='sit'?1:1,leg=k.st==='jump'?-.5:0;
+  if(!host||!document.body.contains(host))return;if(document.hidden||host.offsetParent===null){raf=requestAnimationFrame(loop);return}
+  const sv=host.querySelector('svg');if(!sv)return;const vbA=sv.getAttribute('viewBox');if(ov.getAttribute('viewBox')!==vbA)ov.setAttribute('viewBox',vbA);const vb=sv.viewBox.baseVal;
+  for(const k of list){k.t-=dt;k.ph+=dt*(k.st==='walk'?11:2);
+   if(k.st==='walk'){k.x+=k.dir*k.v*dt;const out=k.x<vb.x-40||k.x>vb.x+vb.width+40,edge=k.x<vb.x+10||k.x>vb.x+vb.width-10;if(out){k.gone=true}else if(k.t<=0&&!edge)pick(k)}
+   else if(k.st==='sit'){if(k.t<=0)pick(k)}
+   else if(k.st==='jump'){k.vy+=620*dt;k.y+=k.vy*dt;k.x+=k.v*dt;if(k.vy>0&&k.y>=k.base){k.y=k.base;k.st='sit';k.t=.6+Math.random()*1.5}}
+   else if(k.st==='arc'){const a=k.a;a.t+=dt/a.d;const u=Math.min(1,a.t),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    if(a.next==='top'){const p=deoTop();if(p){a.x1=p.x;a.y1=p.y}}
+    k.x=a.x0+(a.x1-a.x0)*e;k.y=a.y0+(a.y1-a.y0)*e-Math.sin(Math.PI*u)*a.h;
+    if(u>=1){if(a.next==='top'){k.st='top';k.t=4+Math.random()*5}else{k.st='sit';k.base=a.y1;k.y=a.y1;k.t=.8+Math.random()*1.5}}}
+   else if(k.st==='top'){const p=deoTop();if(!p||masc.className.includes('m-')){knock()}else{k.x=p.x;k.y=p.y}if(k.t<=0){k.dir=Math.random()<.5?-1:1;jumpTo(k,k.x+k.dir*(70+Math.random()*60),688,.75,'sit')}}
+   if(k.st==='sit')k.x=Math.max(vb.x+20,Math.min(vb.x+vb.width-20,k.x));
+   if((k.st==='walk'||k.st==='sit')&&k.y!==k.base)k.y+=(k.base-k.y)*Math.min(1,dt*8);
+   const sw=k.st==='walk'?Math.sin(k.ph)*3:0,air=k.st==='jump'||k.st==='arc',sit=k.st==='sit'||k.st==='top';
    k.e.setAttribute('transform',`translate(${k.x.toFixed(1)} ${k.y.toFixed(1)}) scale(${(k.dir*k.s).toFixed(2)} ${k.s.toFixed(2)})`);
-   const ls=k.e.querySelectorAll('.clegs path');ls.forEach((p,i)=>{const a=k.st==='walk'?((i%2?1:-1)*sw):k.st==='jump'?(i<2?-4:4):0;p.setAttribute('transform',`rotate(${a*6} ${p.getAttribute('d').split(' ')[0].slice(1)} -4)`)});
-   const tl=k.e.querySelector('.ctail');tl.setAttribute('transform',`rotate(${(Math.sin(k.ph*.6)*12).toFixed(1)} -13 -9)`);
-   const ckb=k.e.querySelector('.ckb');ckb.setAttribute('transform',k.st==='sit'?'translate(0 1.5) scale(1 .94)':'');
-   if(k.meow>0){k.meow-=dt}const m=k.e.querySelector('.cmeow');m.setAttribute('opacity',Math.max(0,Math.min(1,k.meow*2)).toFixed(2));m.setAttribute('transform',k.dir<0?'scale(-1 1) translate(-32 0)':'')}
+   k.e.querySelectorAll('.clegs path').forEach((p,i)=>{const a=k.st==='walk'?((i%2?1:-1)*sw):air?(i<2?-4:4):0;p.setAttribute('transform',`rotate(${a*6} ${p.getAttribute('d').split(' ')[0].slice(1)} -4)`)});
+   k.e.querySelector('.ctail').setAttribute('transform',`rotate(${(Math.sin(k.ph*(k.st==='top'?1.4:.6))*12).toFixed(1)} -13 -9)`);
+   k.e.querySelector('.ckb').setAttribute('transform',sit?'translate(0 1.5) scale(1 .94)':'');
+   if(k.meow>0)k.meow-=dt;const m=k.e.querySelector('.cmeow');m.setAttribute('opacity',Math.max(0,Math.min(1,k.meow*2)).toFixed(2));m.setAttribute('transform',k.dir<0?'scale(-1 1) translate(-32 0)':'')}
+  if(list.some(k=>k.gone)){list=list.filter(k=>{if(k.gone){k.e.remove();return false}return true});schedule()}
   raf=requestAnimationFrame(loop)}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&host&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}});
- return{mount}})();
-let sceneMode=DSC.istMode();$('scene').innerHTML=DSC.istSVG(sceneMode);DSC.istFit($('scene'));CATS.mount($('scene'),2);
-setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').innerHTML=DSC.istSVG(m);DSC.istFit($('scene'));CATS.mount($('scene'),2)}},120000);
+ return{mount,knock}})();
+let sceneMode=DSC.istMode();$('scene').innerHTML=DSC.istSVG(sceneMode);DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'));
+setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').innerHTML=DSC.istSVG(m);DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'))}},120000);
 
 // ---------- ana sayfa ----------
 const curLevel=()=>lvById(S.lv);
@@ -1253,7 +1274,7 @@ function renderBook(){
  $('bkGrid').innerHTML=h;
 }
 function openBook(){bookFam=S.pet||null;$('mBook').querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));renderBook();$('mBook').hidden=false;$('mBook').querySelector('.box').scrollTop=0}
-$('bBook').onclick=openBook;$('mascot').addEventListener('click',()=>cheer(true));$('nameTag').addEventListener('click',openName);
+$('bBook').onclick=openBook;$('mascot').addEventListener('click',()=>{CATS.knock();cheer(true)});$('nameTag').addEventListener('click',openName);
 $('bBookX').onclick=()=>{$('mBook').hidden=true};
 $('bkFam').addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(b){bookFam=b.dataset.bf;renderBook()}});
 
@@ -1347,6 +1368,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.22','2026-12-03',{tr:["Kediler artık bazen Deongi'nin başına çıkıp oturuyor 🐈 (Deongi'ye dokununca atlar); sahildeki kedinin yeri her seferinde değişir","Kediler ekranın kenarından çıkıp gidiyor, sonra başka renkte yeni kediler geliyor (bazen 1, bazen 2)"],ko:['고양이가 가끔 덩이 머리 위에 올라가 앉아요 🐈 (덩이를 누르면 뛰어내려요), 바닷가에 앉은 고양이 위치도 매번 바뀌어요','고양이가 화면 밖으로 걸어 나가고, 잠시 뒤 다른 색 고양이가 들어와요 (한 마리 또는 두 마리)']}],
  ['9.21','2026-12-03',{tr:["Ana ekranda İstanbul'un sokak kedileri sahilde geziyor, oturuyor, zıplıyor — dokun, 야옹! desin 🐈"],ko:['로비에 이스탄불 길고양이들: 바닷가를 돌아다니고 앉고 점프해요 — 누르면 야옹! 🐈']}],
  ['9.20','2026-12-02',{tr:["C1–C2 900 kelimeye çıktı (+83 ileri kelime: 육아, 가성비, 번아웃, 기후 위기, 자율 주행…), hepsinde 짝꿍어휘"],ko:['C1–C2 900개로 확장 (+83개: 가성비, 번아웃, 기후 위기, 자율 주행 등), 모두 짝꿍어휘 포함']}],
  ['9.19','2026-12-02',{tr:["Hangıl ünsüzleri: sesi çok yakın kardeşler (ㄷ/ㅌ/ㄸ, ㄱ/ㅋ/ㄲ…) artık dinleme sorularında birlikte çıkmaz","Yeni soru türü: kardeşleri şekilden ayırt et (ㄷ + çizgi = ㅌ, ㄷ çift = ㄸ); ders kartında kardeşler karşılaştırması"],ko:['한글 자음: 소리가 아주 비슷한 삼형제(ㄷ/ㅌ/ㄸ, ㄱ/ㅋ/ㄲ…)는 듣기 문제 보기에 함께 나오지 않아요','새 문제 유형: 소리 말고 모양으로 구분 (ㄷ + 획 = ㅌ, ㄷ 두 번 = ㄸ), 글자 카드에 삼형제 비교 추가']}],
