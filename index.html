@@ -589,16 +589,19 @@ body.ywide .app{max-width:none}
 .iscene .tw{animation:itw 2.6s ease-in-out infinite}.iscene .tw:nth-child(3n){animation-delay:-1.3s}
 @keyframes itw{50%{opacity:.15}}
 .ihead,.imascot,.ifoot{position:relative;text-align:center}
-.ihead{padding:30px 26px 38px;min-width:min(86vw,330px);animation:iIn 1s cubic-bezier(.3,1.3,.5,1) both}
 @keyframes iIn{from{opacity:0;transform:translateY(-16px) scale(.96)}}
-.iarch{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 6px 14px rgba(30,60,110,.28))}
-.iorn svg{width:120px;height:26px;display:block;margin:0 auto}
-.intro h1{margin:2px 0 -4px;padding:0 .06em .12em;font:900 clamp(62px,19vw,88px)/1.18 "Deongi Title","Noto Serif KR","Nanum Myeongjo",serif;letter-spacing:-1px;background:linear-gradient(#2f72c4 10%,#1f4f8f 60%,#153a6e 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #e9c46a)}
-.isub{margin:6px 0 0;font:italic 700 clamp(19px,5.6vw,24px)/1.2 Lora,Georgia,"Times New Roman",serif;color:#a2352a;letter-spacing:.2px}
-.isub span{color:#c8962c}
-.idiv{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 8px;color:#c8962c;font-size:11px}.idiv i{width:52px;height:1.5px;background:linear-gradient(90deg,transparent,#c8962c)}.idiv i:last-child{transform:scaleX(-1)}
-.itag{margin:0;font-size:12.5px;font-weight:800;letter-spacing:1.6px;color:#6b4a2f}
-.itopik{display:flex;justify-content:center;gap:10px;margin:12px 0 0;letter-spacing:.8px}.itopik span{padding:5px 16px;border-radius:999px;background:#fff;border:1.5px solid #1f4f8f;font-size:12.5px;font-weight:900;color:#1f4f8f;box-shadow:0 2px 0 #d4a23a}
+.ihead{padding:26px 10px 10px;min-width:min(92vw,360px);animation:iIn 1s cubic-bezier(.3,1.3,.5,1) both}
+.ihead:before{content:"";position:absolute;left:50%;top:50%;width:130%;height:120%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,252,240,.85),rgba(255,252,240,.45) 55%,rgba(255,252,240,0));z-index:-1;pointer-events:none}
+.intro h1{margin:0;padding:0 .08em .1em;font:900 clamp(78px,24vw,108px)/1.15 "Deongi Title","Noto Serif KR","Nanum Myeongjo",serif;letter-spacing:-1px;color:#1f4f8f;text-shadow:0 -3px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 7px 0 #e9c46a,0 10px 14px rgba(20,40,80,.28);animation:iBob 3.6s ease-in-out 1s infinite}
+@keyframes iBob{50%{transform:translateY(-5px)}}
+.isub{margin:6px 0 0}
+.irib{position:relative;display:inline-block;padding:7px 26px 8px;background:linear-gradient(#b8432f,#9a3022);color:#fffaf0;font:italic 700 clamp(18px,5.3vw,22px)/1.15 Lora,Georgia,"Times New Roman",serif;letter-spacing:.2px;box-shadow:0 4px 0 #6e2016,0 8px 14px rgba(0,0,0,.18);border-radius:4px}
+.irib i{font-style:italic;color:#f6d36a}
+.irib:before,.irib:after{content:"";position:absolute;top:9px;width:22px;height:100%;background:#86281b;z-index:-1}
+.irib:before{left:-16px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.irib:after{right:-16px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.itag{display:inline-block;margin:14px 0 0;padding:5px 14px;border-radius:999px;background:rgba(255,250,240,.92);box-shadow:0 2px 0 rgba(31,79,143,.25);font-size:12.5px;font-weight:800;letter-spacing:1.4px;color:#1f4f8f}
+.itopik{display:flex;justify-content:center;gap:10px;margin:10px 0 0;letter-spacing:.8px}.itopik span{padding:5px 16px;border-radius:999px;background:#1f4f8f;border:1.5px solid #fff;font-size:12.5px;font-weight:900;color:#fff;box-shadow:0 2px 0 #e9c46a}
 .imascot{width:min(50vw,220px);aspect-ratio:180/210;margin-top:auto;margin-bottom:-30px;animation:breathe 3.5s ease-in-out infinite}
 .imascot svg{width:100%;height:100%;overflow:visible}
 .ifoot{margin-top:10px}
@@ -684,11 +687,8 @@ body.ywide .app{max-width:none}
  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Başla">
   <div class="iscene" id="iScene" aria-hidden="true"></div>
   <div class="ihead">
-   <svg class="iarch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="iaF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".96"/><stop offset="1" stop-color="#fbf1dc" stop-opacity=".94"/></linearGradient></defs><path d="M3 40Q3 16 50 3Q97 16 97 40V93Q97 97 93 97H7Q3 97 3 93Z" fill="url(#iaF)" stroke="#1f4f8f" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M7.5 41Q7.5 20 50 8.5Q92.5 20 92.5 41V90Q92.5 92.5 90 92.5H10Q7.5 92.5 7.5 90Z" fill="none" stroke="#d4a23a" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
-   <div class="iorn" aria-hidden="true"><svg viewBox="0 0 120 26"><path d="M4 16h34M82 16h34" stroke="#e9c46a" stroke-width="1.6"/><circle cx="41" cy="16" r="2" fill="#e9c46a"/><circle cx="79" cy="16" r="2" fill="#e9c46a"/><path d="M60 24V12" stroke="#7fd1b9" stroke-width="2"/><path d="M60 20q-9-1-12-9q8 1 12 7zM60 20q9-1 12-9q-8 1-12 7z" fill="#5fbf9f"/><path d="M53 9q-1-8 3-9l4 3.5 4-3.5q4 1 3 9q-3 4-7 4t-7-4z" fill="#e0524a"/></svg></div>
    <h1 lang="ko">덩이</h1>
-   <p class="isub">Korece Öğren <span>&amp;</span> TOPIK</p>
-   <div class="idiv" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+   <p class="isub"><span class="irib">Korece Öğren <i>&amp;</i> TOPIK</span></p>
    <p class="itag"><span lang="ko">한글</span> · A1 · A2 · B1 · B2 · C1 · C2 · <span lang="ko">漢字</span></p>
    <p class="itopik"><span>TOPIK Ⅰ</span><span>TOPIK Ⅱ</span></p>
   </div>
@@ -915,21 +915,21 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=173"></script>
-<script src="char.js?v=173"></script>
-<script src="data/a12.js?v=173"></script>
-<script src="data/b11.js?v=173"></script>
-<script src="data/b12.js?v=173"></script>
-<script src="data/b21.js?v=173"></script>
-<script src="data/b22.js?v=173"></script>
-<script src="data/c12.js?v=173"></script>
-<script src="data/topik1.js?v=173"></script>
-<script src="data/topik2.js?v=173"></script>
-<script src="data/hanja.js?v=173"></script>
-<script src="data/new_words.js?v=173"></script>
-<script src="data/a0.js?v=173"></script>
-<script src="scenes.js?v=173"></script>
-<script src="app.js?v=173"></script>
+<script src="config.js?v=174"></script>
+<script src="char.js?v=174"></script>
+<script src="data/a12.js?v=174"></script>
+<script src="data/b11.js?v=174"></script>
+<script src="data/b12.js?v=174"></script>
+<script src="data/b21.js?v=174"></script>
+<script src="data/b22.js?v=174"></script>
+<script src="data/c12.js?v=174"></script>
+<script src="data/topik1.js?v=174"></script>
+<script src="data/topik2.js?v=174"></script>
+<script src="data/hanja.js?v=174"></script>
+<script src="data/new_words.js?v=174"></script>
+<script src="data/a0.js?v=174"></script>
+<script src="scenes.js?v=174"></script>
+<script src="app.js?v=174"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
