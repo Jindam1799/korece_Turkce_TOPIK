@@ -73,7 +73,7 @@ tr:{sub:'Korece öğren · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekl
  resTitle:'Tur bitti!',resSub:(a,b)=>`${b} sorudan ${a} doğru`,correct:'Doğru',nutrient:'Besin',streak:'En uzun seri',
  cardRes:'Kartlar bitti!',cardSub:(a,b)=>`${b} karttan ${a} tanesini biliyorsun`,known:'Biliyorum',unknown:'Bilmiyorum',
  mistakes:'Tekrar edilecekler',noMistake:'Hepsi doğru! Harika iş çıkardın.',home:'Ana sayfa',retryWrong:'Yanlışları çalış',
- tapFlip:'Çevirmek için dokun',tapBack:'Ön yüze dönmek için dokun',cardHint:'Kartı çevir · sola kaydır: bilmiyorum · sağa: biliyorum',
+ tapFlip:'Çevirmek için dokun',tapBack:'Ön yüze dönmek için dokun',cardHint:'Kartı basılı tutup kaydır',
  kNoBtn:'↺ Bilmiyorum',kYesBtn:'✓ Biliyorum',knownN:n=>`✓ ${n}`,
  welTitle:'Deongi\'nin dünyasına hoş geldin!',storyBtn:'Deongi\'nin hikâyesini izle',
  letter:'Sevgili Türk arkadaşlarım, Koreceyi çok çalışıp TOPIK\'i mutlaka geçmenizi ve istediğiniz her şeyi başarmanızı dilerim!',
@@ -119,7 +119,7 @@ ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면�
  resTitle:'한 판 끝!',resSub:(a,b)=>`${b}문제 중 ${a}개 정답`,correct:'정답',nutrient:'양분',streak:'최고 연속',
  cardRes:'카드 끝!',cardSub:(a,b)=>`${b}장 중 ${a}장 알아요`,known:'알아요',unknown:'몰라요',
  mistakes:'다시 익힐 단어',noMistake:'모두 맞혔어요! 정말 잘했어요.',home:'처음으로',retryWrong:'틀린 것 다시',
- tapFlip:'눌러서 뒤집기',tapBack:'다시 누르면 앞면',cardHint:'카드를 뒤집어요 · 왼쪽으로 밀면 몰라요 · 오른쪽은 알아요',
+ tapFlip:'눌러서 뒤집기',tapBack:'다시 누르면 앞면',cardHint:'카드를 누른 채로 밀어요',
  kNoBtn:'↺ 몰라요',kYesBtn:'✓ 알아요',knownN:n=>`✓ ${n}`,
  welTitle:'덩이의 세계에 어서 오세요!',storyBtn:'덩이 이야기 다시 보기',
  letter:'튀르키예 친구들, 한국어 열심히 공부해서 꼭 토픽을 합격하고 원하는 일 모두 이루기 바랍니다!',
@@ -795,7 +795,7 @@ function renderCard(){
  $('cBackKo').innerHTML=`<span>${esc(w.ko)}</span><button class="say sm" data-say="${esc(w.id)}" aria-label="${esc(t('listen'))}">${SPK}</button>`;
  $('cBackTr').textContent=w.tr;
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
- $('kNo').textContent=t('kNoBtn');$('kYes').textContent=t('kYesBtn');
+ $('cSwNo').textContent='← '+t('kNoBtn').replace('↺ ','');$('cSwYes').textContent=t('kYesBtn').replace('✓ ','')+' →';$('cStNo').textContent=t('kNoBtn').replace('↺ ','')+' ✗';$('cStYes').textContent=t('kYesBtn');const dg=$('cDrag');dg.className='cdrag';dg.style.transform='';dg.style.opacity='';$('cStNo').style.opacity=0;$('cStYes').style.opacity=0;
  gtPre([sayText(w),...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
 }
 // kart çevirme sesi: her çevirmede 스르륵 (hışırtı), anlam yüzü açılınca 뾰로롱 (ayrı <audio>, web sesi kapalı olsa da çalar)
@@ -810,13 +810,24 @@ function cardAnswer(knew){
  if(deck.i>=deck.list.length-1){finishCards();return}
  deck.i++;renderCard();
 }
-$('kNo').onclick=()=>cardAnswer(false);$('kYes').onclick=()=>cardAnswer(true);
+
 $('cQuit').onclick=()=>{if(deck.i)finishCards();else{deck=null;show('home');renderHome()}};
 // GoatCounter: bitirilen oyunları say (çerez yok, kişisel veri yok)
 function gcEv(p){try{const g=window.goatcounter;if(g&&g.count)g.count({path:p,title:p,event:true})}catch(e){}}
 function finishCards(){played=true;save();gcEv('tr/kart/'+S.lv);show('result');renderResult()}
-{let sx=null;$('flip').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
- $('flip').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70){e.preventDefault();cardAnswer(dx>0)}})}
+// kartı basılı tutup kaydır: sağa = biliyorum, sola = bilmiyorum
+{const dg=$('cDrag');let st=null,moved=false;
+ const setX=dx=>{dg.style.transform=`translateX(${dx}px) rotate(${(dx/18).toFixed(2)}deg)`;const k=Math.min(1,Math.abs(dx)/90);$('cStYes').style.opacity=dx>0?k:0;$('cStNo').style.opacity=dx<0?k:0};
+ dg.addEventListener('pointerdown',e=>{if(e.button>0||!deck||dg.classList.contains('fly'))return;st={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,dx:0,drag:false};moved=false;dg.classList.remove('back')});
+ dg.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+  if(!st.drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){st.drag=true;moved=true;try{dg.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>14){st=null;return}else return}
+  st.dx=dx;setX(dx)});
+ const end=e=>{if(!st||e.pointerId!==st.id)return;const s=st;st=null;if(!s.drag)return;const v=s.dx/Math.max(1,Date.now()-s.t);
+  if(Math.abs(s.dx)>Math.min(110,dg.clientWidth*.28)||(Math.abs(s.dx)>40&&Math.abs(v)>.6)){const dir=s.dx>0?1:-1;dg.classList.add('fly');dg.style.transform=`translateX(${dir*(innerWidth+80)}px) rotate(${dir*24}deg)`;dg.style.opacity='0';
+   try{BGM.sfx(dir>0?'ok':'pop')}catch(_){}setTimeout(()=>{cardAnswer(dir>0)},260)}
+  else{dg.classList.add('back');setX(0)}};
+ dg.addEventListener('pointerup',end);dg.addEventListener('pointercancel',end);
+ dg.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
 
 // ---------- ilerleme tablosu ----------
 function status(w){if(S.retry.includes(w.id))return 'rv';const m=S.mem[w.id];return m&&m.c>0?'ok':m?'rv':'no'}
@@ -1258,6 +1269,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.15','2026-12-02',{tr:["Kartlar: kartı basılı tutup sağa kaydır = Biliyorum, sola = Bilmiyorum (düğmeler kaldırıldı)"],ko:['카드: 누른 채로 오른쪽으로 밀면 알아요, 왼쪽은 몰라요 (버튼 삭제)']}],
  ['9.14','2026-12-02',{tr:["Hece kur: birleşik ünlüler artık iki parçayla kurulur (ㅗ + ㅏ = ㅘ)"],ko:['블록 글자 만들기: 겹모음을 두 블록으로 (ㅗ + ㅏ = ㅘ)']}],
  ['9.13','2026-12-02',{tr:["A0'a yeni 'Yapı' sekmesi: Hangıl hecesinin 9 kalıbı (B·O·S) ve 3 oyun: Ünlü nereye?, Deongi ile hece kur, Hangi kalıp?"],ko:['A0에 「구조」 탭 추가: 한글 음절의 9가지 틀(초·중·종)과 게임 3개 — 모음 방향 찾기, 블록 글자 만들기, 어느 틀일까?']}],
  ['9.12','2026-12-02',{tr:["Mektup penceresinde yeni 📢 Duyurular bölümü: hata çözümleri ve haberler burada paylaşılacak (yeni duyuru olunca ✉ düğmesinde kırmızı nokta)","İlk duyuru: Samsung telefonlarda koyu renk sorunu nasıl çözülür","'Ana ekrana ekle' rehberi kaldırıldı (uygulama artık Google Play'de)"],ko:['편지 창에 📢 공지 코너 추가: 문제 해결법과 소식을 여기에 올려요 (새 공지가 있으면 ✉ 버튼에 빨간 점)','첫 공지: 삼성폰에서 색이 어둡게 보일 때 해결법','「홈 화면에 추가」 안내 삭제 (이제 Google Play 앱)']}],

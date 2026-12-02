@@ -498,7 +498,13 @@ body.ywide .app{max-width:none}
 .sel2 select{min-height:42px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;font-size:14px;font-weight:700;width:100%}
 .btn3{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:7px;flex:none}.btn3 button{padding-left:4px;padding-right:4px;white-space:nowrap}
 .btn3 .primary,.btn3 .secondary{font-size:15px;padding:8px 6px;line-height:1.15}
-.cardzone{flex:1;min-height:0;perspective:1200px;display:flex}
+.cardzone{flex:1;min-height:0;display:flex;position:relative}
+.cdrag{flex:1;min-height:0;display:flex;perspective:1200px;position:relative;touch-action:pan-y;will-change:transform}
+.cdrag.fly{transition:transform .28s ease-in,opacity .28s ease-in}.cdrag.back{transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.cstamp{position:absolute;top:18px;z-index:5;padding:6px 14px;border:3px solid;border-radius:12px;font-weight:900;font-size:20px;background:#fffd;opacity:0;pointer-events:none;letter-spacing:.3px}
+.cstamp.yes{left:16px;color:#2f8a4f;border-color:#2f8a4f;transform:rotate(-12deg)}.cstamp.no{right:16px;color:#c8402e;border-color:#c8402e;transform:rotate(12deg)}
+.cswipe{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:2px 2px 0}
+.cswipe span{font-weight:900;font-size:14px;white-space:nowrap}.cswipe .no{color:#c8402e}.cswipe .yes{color:#2f8a4f}.cswipe .mid{font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;white-space:normal;line-height:1.3}
 .flip{position:relative;flex:1;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1);cursor:pointer;border:0;background:none;padding:0;text-align:center}
 .flip.on{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:8px;overflow:hidden}
@@ -816,13 +822,13 @@ body.ywide .app{max-width:none}
   <div class="gtop"><button class="icon" id="cQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><span class="count" id="cCount"></span><span class="xp" id="cKnown"></span></div>
   <div class="lines"><div class="line"><i id="cProg"></i></div></div>
   <div class="cardzone">
+   <div class="cdrag" id="cDrag"><span class="cstamp no" id="cStNo"></span><span class="cstamp yes" id="cStYes"></span>
    <button class="flip" id="flip" aria-live="polite">
     <div class="face front"><span class="lbl" id="cUnit"></span><p class="big ko" id="cFront" lang="ko"></p><span class="tap" data-t="tapFlip"></span></div>
     <div class="face back"><div class="bko ko" id="cBackKo"></div><div class="mean" id="cBackTr"></div><ul class="plist" id="cPairs"></ul><span class="tap" data-t="tapBack"></span></div>
-   </button>
+   </button></div>
   </div>
-  <div class="kbtns"><button class="no" id="kNo"></button><button class="yes" id="kYes"></button></div>
-  <p class="tiny hint" data-t="cardHint"></p>
+  <div class="cswipe" aria-hidden="true"><span class="no" id="cSwNo"></span><span class="mid" data-t="cardHint"></span><span class="yes" id="cSwYes"></span></div>
  </section>
 
  <section class="screen" id="prog" hidden>
@@ -963,21 +969,21 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=189"></script>
-<script src="char.js?v=189"></script>
-<script src="data/a12.js?v=189"></script>
-<script src="data/b11.js?v=189"></script>
-<script src="data/b12.js?v=189"></script>
-<script src="data/b21.js?v=189"></script>
-<script src="data/b22.js?v=189"></script>
-<script src="data/c12.js?v=189"></script>
-<script src="data/topik1.js?v=189"></script>
-<script src="data/topik2.js?v=189"></script>
-<script src="data/hanja.js?v=189"></script>
-<script src="data/new_words.js?v=189"></script>
-<script src="data/a0.js?v=189"></script>
-<script src="scenes.js?v=189"></script>
-<script src="app.js?v=189"></script>
+<script src="config.js?v=190"></script>
+<script src="char.js?v=190"></script>
+<script src="data/a12.js?v=190"></script>
+<script src="data/b11.js?v=190"></script>
+<script src="data/b12.js?v=190"></script>
+<script src="data/b21.js?v=190"></script>
+<script src="data/b22.js?v=190"></script>
+<script src="data/c12.js?v=190"></script>
+<script src="data/topik1.js?v=190"></script>
+<script src="data/topik2.js?v=190"></script>
+<script src="data/hanja.js?v=190"></script>
+<script src="data/new_words.js?v=190"></script>
+<script src="data/a0.js?v=190"></script>
+<script src="scenes.js?v=190"></script>
+<script src="app.js?v=190"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
