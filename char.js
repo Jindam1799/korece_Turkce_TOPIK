@@ -669,14 +669,14 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
     const leaf=(x,y,angle,size=1,fill='#648e52')=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})"><path d="M0 0Q-24 -24 0 -58Q26 -26 0 0Z" fill="${fill}" stroke="#416e42" stroke-width="1.3"/><path d="M0 -3V-50M0 -20L-10 -30M0 -30L9 -40" stroke="#b5c695" stroke-width="1" fill="none"/></g>`;
     let art='';
     if(kind==='seed'){
-      art='<ellipse cx="91" cy="190" rx="30" ry="4" fill="#35503a" opacity=".16"/><path d="M91 96C52 107 48 152 67 177C87 201 121 178 126 148C128 124 110 103 91 96Z" fill="#8a6a40"/><path d="M91 100C56 110 53 151 70 174C88 196 117 176 121 148C123 126 107 106 91 100Z" fill="#b89360"/><path d="M84 106C66 118 60 140 66 158Q72 130 92 108Z" fill="#d4b383" opacity=".8"/><path d="M92 108Q71 147 85 174" stroke="#ead3a8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M108 126l10 6M104 166l9 -8" stroke="#8a6a40" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>';
+      art='<path d="M91 96C52 107 48 152 67 177C87 201 121 178 126 148C128 124 110 103 91 96Z" fill="#8a6a40"/><path d="M91 100C56 110 53 151 70 174C88 196 117 176 121 148C123 126 107 106 91 100Z" fill="#b89360"/><path d="M84 106C66 118 60 140 66 158Q72 130 92 108Z" fill="#d4b383" opacity=".8"/><path d="M92 108Q71 147 85 174" stroke="#ead3a8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M108 126l10 6M104 166l9 -8" stroke="#8a6a40" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>';
     }else if(kind==='sprout'){
       const nl=(x,y,an,sc,c)=>`<g transform="translate(${x} ${y}) rotate(${an}) scale(${sc})"><path d="M0 0Q-24 -26 0 -60Q26 -28 0 0Z" fill="${mixHex(c,'#1d3320',.25)}"/><path d="M0 0Q-24 -26 0 -60Z" fill="${c}"/><path d="M0 -4Q-2 -30 0 -54" stroke="${mixHex(c,'#fffbe0',.5)}" stroke-width="1.6" fill="none"/></g>`;
-      art='<ellipse cx="90" cy="192" rx="32" ry="4" fill="#35503a" opacity=".16"/><path d="M90 160Q94 136 91 104" stroke="#4f7a3e" stroke-width="7" fill="none" stroke-linecap="round"/>'+nl(91,112,-57,.9,'#6fae54')+nl(92,103,52,.8,'#8cc66a');
+      art='<path d="M90 160Q94 136 91 104" stroke="#4f7a3e" stroke-width="7" fill="none" stroke-linecap="round"/>'+nl(91,112,-57,.9,'#6fae54')+nl(92,103,52,.8,'#8cc66a');
       art+='<ellipse cx="90" cy="158" rx="32" ry="38" fill="#9c7f55"/><ellipse cx="89" cy="155" rx="29" ry="35" fill="#c9ad80"/><path d="M72 136Q66 156 72 176Q70 150 86 128Z" fill="#e0c79c" opacity=".8"/><path d="M90 126Q80 156 88 186" stroke="#e8d3ac" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>';
     }else if(kind==='petal'){
       const nl=(x,y,an,sc,c='#6f9e57')=>`<g transform="translate(${x} ${y}) rotate(${an}) scale(${sc})"><path d="M0 0Q-24 -26 0 -60Q26 -28 0 0Z" fill="${mixHex(c,'#1d3320',.25)}"/><path d="M0 0Q-24 -26 0 -60Z" fill="${c}"/><path d="M0 -4Q-2 -30 0 -54" stroke="${mixHex(c,'#fffbe0',.5)}" stroke-width="1.6" fill="none"/></g>`;
-      art='<ellipse cx="90" cy="192" rx="34" ry="4.5" fill="#35503a" opacity=".16"/><path d="M90 191Q100 150 90 112" stroke="#4f7a3e" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 190Q97 150 88 114" stroke="#6f9a52" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>'+nl(95,166,-62,.85)+nl(93,150,60,.72,'#7cab5f');
+      art='<path d="M90 191Q100 150 90 112" stroke="#4f7a3e" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 190Q97 150 88 114" stroke="#6f9a52" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>'+nl(95,166,-62,.85)+nl(93,150,60,.72,'#7cab5f');
       const petalRing=(n,len,wid,c1,c2,rotOff=0,cy=91)=>{let o='';for(let i=0;i<n;i++){const an=i*360/n+rotOff;o+=`<g transform="rotate(${an} 90 ${cy})"><path d="M90 ${cy}C${90-wid} ${cy-len*.35} ${90-wid*.8} ${cy-len*.95} 90 ${cy-len}C${90+wid*.8} ${cy-len*.95} ${90+wid} ${cy-len*.35} 90 ${cy}Z" fill="${c1}"/><path d="M90 ${cy-len*.18}C${90-wid*.55} ${cy-len*.45} ${90-wid*.5} ${cy-len*.88} 90 ${cy-len*.93}C${90+wid*.2} ${cy-len*.8} ${90+wid*.15} ${cy-len*.45} 90 ${cy-len*.18}Z" fill="${c2}"/></g>`}return o};
       if(!adult){
         const pn=level>=5?8:6;
@@ -698,7 +698,7 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
         for(const [x,y] of [[105,54],[110,51],[109,59],[102,59],[113,56],[107,48]])art+=C(x,y,2.8,'#f0c84e');
       }
     }else if(kind==='mushroom'){
-      art='<ellipse cx="91" cy="192" rx="40" ry="5" fill="#35503a" opacity=".16"/>';
+      art='';
       if(adult&&route==='reishi'){
         art+='<path d="M98 110Q86 150 102 190" stroke="#6b3a22" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M93 116Q84 150 96 186" stroke="#9a5a36" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>';
         const sh='M101 118C38 144 8 112 18 70C27 38 62 20 88 42C113 12 162 38 167 78C171 110 144 132 101 118Z';
@@ -715,7 +715,7 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
       }
     }else if(kind==='clover'){
       const silv=adult&&route==='silver',c1=silv?'#9cc2b0':'#6fae5c',c2=silv?'#c4e0d2':'#93c977',c3=silv?'#e9f6ef':'#c4e6a2';
-      art='<ellipse cx="90" cy="192" rx="34" ry="4.5" fill="#35503a" opacity=".16"/><path d="M90 190Q102 156 90 118" fill="none" stroke="#4f7a3e" stroke-width="6.5" stroke-linecap="round"/><path d="M88 188Q99 156 88 122" fill="none" stroke="#7aa65e" stroke-width="2" stroke-linecap="round" opacity=".7"/>';
+      art='<path d="M90 190Q102 156 90 118" fill="none" stroke="#4f7a3e" stroke-width="6.5" stroke-linecap="round"/><path d="M88 188Q99 156 88 122" fill="none" stroke="#7aa65e" stroke-width="2" stroke-linecap="round" opacity=".7"/>';
       art+=`<g transform="translate(97 172) rotate(62) scale(.6)"><path d="M0 0Q-24 -26 0 -60Q26 -28 0 0Z" fill="#4f8a44"/><path d="M0 0Q-24 -26 0 -60Z" fill="#6fa857"/></g>`;
       const n=adult&&route!=='silver'||silv?4:3;
       for(let i=0;i<n;i++)art+=`<g transform="rotate(${i*360/n+(n===3?0:45)} 90 116)"><path d="M90 116C62 108 42 82 54 62C66 46 84 52 90 68C96 52 114 46 126 62C138 82 118 108 90 116Z" fill="${mixHex(c1,'#1d3320',.25)}"/><path d="M90 112C66 104 50 82 60 66C70 54 84 58 90 72C96 58 110 54 120 66C130 82 114 104 90 112Z" fill="${c1}"/><path d="M60 70C68 58 80 60 86 70C78 66 68 66 60 70Z" fill="${c3}" opacity=".8"/><path d="M76 84Q90 96 104 84" stroke="${c2}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M90 112V74" stroke="${c2}" stroke-width="1.6" opacity=".8"/></g>`;
@@ -723,7 +723,7 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
       if(adult&&route==='crimson'){art+='<path d="M92 140Q110 100 116 58" stroke="#4f7a3e" stroke-width="4" fill="none" stroke-linecap="round"/>';for(let i=0;i<26;i++){const an=i*2.4,r=3+i*.55;art+=`<ellipse cx="${(116+Math.cos(an)*r*.8).toFixed(1)}" cy="${(42+Math.sin(an)*r).toFixed(1)}" rx="3.4" ry="6" fill="${i%3?'#d0567a':'#e98aa8'}" transform="rotate(${(an*57)%360} ${(116+Math.cos(an)*r*.8).toFixed(1)} ${(42+Math.sin(an)*r).toFixed(1)})"/>`}}
     }else if(kind==='berry'){
       const nl=(x,y,an,sc,c='#6f9e57')=>`<g transform="translate(${x} ${y}) rotate(${an}) scale(${sc})"><path d="M0 0Q-24 -26 0 -60Q26 -28 0 0Z" fill="${mixHex(c,'#1d3320',.25)}"/><path d="M0 0Q-24 -26 0 -60Z" fill="${c}"/><path d="M0 -4Q-2 -30 0 -54" stroke="${mixHex(c,'#fffbe0',.5)}" stroke-width="1.6" fill="none"/></g>`;
-      art='<ellipse cx="90" cy="192" rx="34" ry="4.5" fill="#35503a" opacity=".16"/><path d="M90 190Q70 140 90 70" fill="none" stroke="#5a7f45" stroke-width="5.5" stroke-linecap="round"/>'+nl(86,172,-62,.75)+nl(87,160,62,.7,'#7cab5f');
+      art='<path d="M90 190Q70 140 90 70" fill="none" stroke="#5a7f45" stroke-width="5.5" stroke-linecap="round"/>'+nl(86,172,-62,.75)+nl(87,160,62,.7,'#7cab5f');
       if(adult&&route==='blueberry'){
         for(const [x,y,r] of [[68,100,22],[108,96,22],[90,126,23],[64,138,20],[114,136,20]])art+=`<circle cx="${x}" cy="${y+2}" r="${r}" fill="#3f4c7e"/><circle cx="${x}" cy="${y}" r="${r*.95}" fill="#6273a8"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.42}" fill="#8f9fca" opacity=".8"/><path d="M${x-5} ${y-r*.75}l5 4 5-4-5 -3z" fill="#2f3a66"/><circle cx="${x+r*.35}" cy="${y-r*.5}" r="2" fill="#fff" opacity=".7"/>`;
       }else if(adult&&route==='raspberry'){
@@ -735,7 +735,7 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
       for(let i=0;i<6;i++)art+=nl(90,82,-100+i*40,.36,i%2?'#5f9a4e':'#7fb862');
     }else if(kind==='tree'){
       const br=(d,w)=>`<path d="${d}" stroke="#7a5034" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
-      art=`<ellipse cx="90" cy="190" rx="44" ry="5" fill="#35503a" opacity=".16"/>`;
+      art=``;
       if(adult&&route==='willow'){
         art+=br('M90 120Q70 96 48 88',6)+br('M92 118Q112 94 134 86',6)+br('M90 110Q90 84 92 60',7);
         art+=shadeBlobs([[54,78,24],[90,58,30],[126,78,24],[72,64,22],[108,64,22]],'#8fb36e','#5a8448');
@@ -757,7 +757,7 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
         if(adult)for(const [x,y] of [[52,118],[128,116],[100,124]])art+=`<path d="M${x} ${y-12}v6" stroke="#5a4a2a" stroke-width="1.4"/><ellipse cx="${x}" cy="${y}" rx="6" ry="8" fill="#b98a4e"/><ellipse cx="${x-2}" cy="${y-2}" rx="2" ry="3" fill="#dcb47a"/><path d="M${x-7} ${y-5}Q${x} ${y-15} ${x+7} ${y-5}Z" fill="#7a5a32"/><path d="M${x-6} ${y-7}h12" stroke="#5e4424" stroke-width="1" stroke-dasharray="1.5 1.5"/>`;
       }
     }else{
-      art='<ellipse cx="91" cy="192" rx="40" ry="5" fill="#35503a" opacity=".16"/>';
+      art='';
       const lf=(an,len,w,c,cx=90,cy=140,tip)=>`<g transform="rotate(${an} ${cx} ${cy})"><path d="M${cx} ${cy}C${cx-w} ${cy-len*.3} ${cx-w*.8} ${cy-len*.85} ${cx} ${cy-len}C${cx+w*.8} ${cy-len*.85} ${cx+w} ${cy-len*.3} ${cx} ${cy}Z" fill="${mixHex(c,'#1d3320',.22)}"/><path d="M${cx} ${cy-4}C${cx-w*.75} ${cy-len*.3} ${cx-w*.6} ${cy-len*.8} ${cx} ${cy-len*.95}Z" fill="${c}"/>${tip?`<path d="M${cx-3} ${cy-len*.9}L${cx} ${cy-len}L${cx+3} ${cy-len*.9}Z" fill="${tip}"/>`:''}</g>`;
       if(!adult){
         art+='<path d="M76 140L74 188Q90 196 108 188L104 140Z" fill="#a2865e"/><path d="M92 140L96 192Q104 190 108 188L104 140Z" fill="#86694a"/>';
