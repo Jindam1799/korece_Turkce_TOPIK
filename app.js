@@ -667,7 +667,7 @@ function startCards(items){
  const list=items||buildQueue();if(!list.length)return;
  state=null;deck={list:list.slice(),i:0,known:0,unknown:new Map(),xp:0,again:new Set()};
  show('cards');renderCard();
- try{['flip','flip-chime'].forEach(k=>{if(!FLIPS[k]){FLIPS[k]=new Audio('sfx/'+k+'.wav');FLIPS[k].preload='auto'}})}catch(e){}
+ try{['flip'].forEach(k=>{if(!FLIPS[k]){FLIPS[k]=new Audio('sfx/'+k+'.wav');FLIPS[k].preload='auto'}})}catch(e){}
 }
 function renderCard(){
  const w=deck.list[deck.i];$('flip').classList.remove('on');
@@ -684,7 +684,7 @@ function renderCard(){
  gtPre([...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
 }
 // kart çevirme sesi: her çevirmede 스르륵 (hışırtı), anlam yüzü açılınca 뾰로롱 (ayrı <audio>, web sesi kapalı olsa da çalar)
-const FLIPS={};function flipSfx(back){if(S.sfx===false)return;try{const k=back?'flip-chime':'flip';const base=FLIPS[k]||(FLIPS[k]=new Audio('sfx/'+k+'.wav'));const a=base.paused?base:base.cloneNode();a.volume=.75;a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
+const FLIPS={};function flipSfx(back){if(S.sfx===false)return;try{const k='flip';const base=FLIPS[k]||(FLIPS[k]=new Audio('sfx/'+k+'.wav'));const a=base.paused?base:base.cloneNode();a.volume=.75;a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
 function cardFlip(){const on=$('flip').classList.toggle('on');flipSfx(on)}
 $('flip').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();speak(sayText(BYID.get(s.dataset.say)),true);return}cardFlip()});
 function cardAnswer(knew){
@@ -1080,7 +1080,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.1','2026-12-02',{tr:["Yeni açılış ekranı: İstanbul manzarası, çini süslemeleri ve yeni yazı tipleri","Deongi'nin hikâyesi baştan çizildi: Kore köyü, harita yolculuğu, Ayşe ve Mehmet; konuşma balonları ve TR/한 dil seçimi","Ana ekran ve tanıtım rehberi de yeni İstanbul manzarasında","Bıyığın altında ağız: karakterlerin ağzı artık bıyığın altında","Kartları çevirince her seferinde 스르륵 sesi, anlam yüzünde 뾰로롱","Lv.10'dan sonra seviye atlamak daha zor"],ko:['새 인트로 화면: 이스탄불 풍경, 튀르키예 타일 장식, 새 폰트','덩이 이야기 전면 새로 그림: 한국 마을, 지도 여행, 아이셰·메흐메트 등장, 말풍선과 TR/한 언어 전환','로비와 소개 영상도 새 이스탄불 풍경으로','캐릭터 입을 콧수염 아래로','카드 뒤집을 때마다 스르륵 소리, 뜻이 보이면 뾰로롱','Lv.10부터 레벨업이 더 어려워짐']}],
+ ['9.1','2026-12-02',{tr:["Yeni açılış ekranı: İstanbul manzarası, çini süslemeleri ve yeni yazı tipleri","Deongi'nin hikâyesi baştan çizildi: Kore köyü, harita yolculuğu, Ayşe ve Mehmet; konuşma balonları ve TR/한 dil seçimi","Ana ekran ve tanıtım rehberi de yeni İstanbul manzarasında","Bıyığın altında ağız: karakterlerin ağzı artık bıyığın altında","Kartları çevirince her seferinde 스르륵 sesi","Lv.10'dan sonra seviye atlamak daha zor","C1–C2 genişledi: 817 kelime, diğer seviyeler gibi konulara göre 19 bölüm; artık her kelimede birlikte kullanılan ifadeler var"],ko:['새 인트로 화면: 이스탄불 풍경, 튀르키예 타일 장식, 새 폰트','덩이 이야기 전면 새로 그림: 한국 마을, 지도 여행, 아이셰·메흐메트 등장, 말풍선과 TR/한 언어 전환','로비와 소개 영상도 새 이스탄불 풍경으로','캐릭터 입을 콧수염 아래로','카드 뒤집을 때마다 스르륵 소리','Lv.10부터 레벨업이 더 어려워짐','C1–C2 확장: 817단어, 다른 레벨처럼 주제별 19단원, 모든 단어에 짝꿍어휘']}],
  ['9.0','2026-12-02',{tr:["Yeni ad: Deongi (덩이) · Korece Öğren & TOPIK — yeni simge","YENİ: Deongi'nin hikâyesi animasyonu (ilk açılışta oynar, Ayarlar'dan tekrar izlenir); açılış rehberi artık yalnızca Ayarlar'da","Yazma ekranındaki 'Sıra önemli değil' yazısı kaldırıldı","© 2026 JINDAM LANGUAGE LAB (WONJU)"],ko:['새 이름: 덩이 (Deongi) · Korece Öğren & TOPIK, 새 아이콘','새 기능: 덩이 이야기 애니메이션(첫 실행 때 자동 재생, 설정에서 다시 보기), 오프닝 안내는 설정에서만','쓰기 화면의 순서 안내 문구 삭제','© 2026 JINDAM LANGUAGE LAB (WONJU)']}],
  ['8.1','2026-12-02',{tr:['YENİ SEVİYE: C1–C2 · 775 ileri seviye kelime (16 bölüm); diğer seviyelerde de geçen 410 kelimede birlikte kullanılan ifadeler'],ko:['새 레벨 C1–C2 추가: 고급 어휘 775개(16단원), 다른 레벨에 있는 410개 단어는 짝꿍어휘 포함']}],
  ['8.0','2026-12-02',{tr:["Aslı'nın kontrolü uygulandı (402 kelime): 자아도취적이다 = kendine hayran, kendini beğenmiş olmak; 들르다, 야식, 게임기, 쿠션, 손톱, 피부 örnek ifadeleri düzeltildi"],ko:['아슬르 검수 반영(402단어): 자아도취적이다 뜻 수정, 들르다·야식·게임기·쿠션·손톱·피부 예문 표현 수정']}],
