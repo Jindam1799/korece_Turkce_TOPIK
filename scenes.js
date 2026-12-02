@@ -178,7 +178,7 @@ ${dune(580,305,1)}${dune(612,312,.8)}${dune(700,262,1.1)}${dune(735,268,.9)}${du
 ${extra||''}
 </svg>`}
 
-/* Hikâye karakterleri: Ayşe ve Mehmet (ayakları y=0'da) · pose: stand|wave|book|can|cheer */
+/* Hikâye karakterleri: Aslı ve Berk (ayakları y=0'da) · pose: stand|wave|book|can|cheer */
 function person(who,x,y,s,pose,flip){
  const A=who==='a',skin='#f2c9a6',skinD='#e4b08c';
  const hairC=A?'#5a3424':'#2b2220',shirt=A?'#2a9d8f':'#f4f1ea',vest=A?null:'#1f4f8f',pants=A?'#2a9d8f':'#3b4a6b',shoe='#3a2a22';
