@@ -682,8 +682,7 @@ function renderCard(){
  $('cBackTr').textContent=w.tr;
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
  $('kNo').textContent=t('kNoBtn');$('kYes').textContent=t('kYesBtn');
- if(S.auto)speak(sayText(w));
- gtPre([...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
+ gtPre([sayText(w),...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
 }
 // kart çevirme sesi: her çevirmede 스르륵 (hışırtı), anlam yüzü açılınca 뾰로롱 (ayrı <audio>, web sesi kapalı olsa da çalar)
 const FLIPS={};function flipSfx(back){if(S.sfx===false)return;try{const k='flip';const base=FLIPS[k]||(FLIPS[k]=new Audio('sfx/'+k+'.wav'));const a=base.paused?base:base.cloneNode();a.volume=.75;a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
@@ -1145,6 +1144,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.8','2026-12-02',{tr:["Kartlar: kelime artık kendiliğinden okunmaz; kartı çevirip 🔊 düğmesine basınca okunur"],ko:['카드: 자동 음성 없음, 카드를 뒤집고 🔊 버튼을 눌렀을 때만 재생']}],
  ['9.7','2026-12-02',{tr:["Arka plan müziği artık yalnızca ana ekranda çalar; test, kartlar, yazma ve tüm çalışma ekranlarında müzik durur, derse odaklan (doğru/yanlış sesleri devam eder)"],ko:['배경음악은 이제 로비에서만: 퀴즈, 카드, 쓰기 등 공부 화면에서는 음악이 멈춰 공부에 집중 (정답·오답 효과음은 그대로)']}],
  ['9.6','2026-12-02',{tr:["Yazma konu seçimi: kartlar küçüldü, 8 konu tek ekrana sığar; ekran kaydırılabilir"],ko:['쓰기 주제 선택: 카드를 작게 바꿔 8개 주제가 한 화면에, 스크롤도 가능']}],
  ['9.5','2026-12-02',{tr:["Dar ekranlarda da Galata Kulesi ve Türk bayrağı tam görünür (manzara ekrana göre ayarlanır)"],ko:['좁은 화면에서도 갈라타 탑과 튀르키예 국기가 잘리지 않게 풍경을 화면 비율에 맞춰 조정']}],
