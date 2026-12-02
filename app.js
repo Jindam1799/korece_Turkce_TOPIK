@@ -1064,6 +1064,14 @@ $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
 // ---------- sonuç ----------
 function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();show('result');renderResult()}
 let lastList=[];
+// Deongi'nin övgüsü: Korelilerin sık kullandığı ifadeler
+const PRAISE=[['잘했어!','Aferin!'],['최고야!','Sen bir numarasın!'],['대박!','Vay be, harika!'],['짱이야!','Süpersin!'],['멋지다!','Çok havalısın!'],['쓰담쓰담~','(başını okşar) Aferin sana~'],['수고했어!','Emeğine sağlık!'],['역시 너야!','Tabii ki sensin, başka kim!'],['천재 아니야?','Yoksa dâhi misin?'],['오늘도 해냈어!','Bugün de başardın!']],
+ CHEERUP=[['괜찮아, 할 수 있어!','Sorun yok, yapabilirsin!'],['조금만 더 힘내!','Biraz daha gayret!'],['천천히 해도 돼.','Yavaş yavaş da olur.'],['다시 해 보자!','Hadi bir daha deneyelim!'],['포기하지 마!','Pes etme!']];
+let praiseLast='';
+function praiseSay(good){const L=good?PRAISE:CHEERUP;let p;do{p=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&p[0]===praiseLast);praiseLast=p[0];
+ $('rPraise').innerHTML=`<button type="button" class="rpb" data-pk="${esc(p[0])}"><b lang="ko">${esc(p[0])}</b>${S.lang==='ko'?'':`<small>${esc(p[1])}</small>`}<span class="rps">${SPK}</span></button>`;
+ $('rPraise').classList.remove('pop');void $('rPraise').offsetWidth;$('rPraise').classList.add('pop');setTimeout(()=>{if(!$('result').hidden)speak(p[0],true)},650)}
+$('rPraise').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b)speak(b.dataset.pk,true)});
 function renderResult(){
  $('rMini').innerHTML=art();
  if(deck){$('rTitle').textContent=t('cardRes');$('rSub').textContent=t('cardSub',deck.known,deck.list.length);
@@ -1072,6 +1080,7 @@ function renderResult(){
   $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.bestStreak;$('rL3').textContent=t('streak');lastList=[...state.mistakes.values()]}
  $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}</strong><small>${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
  $('rHome').textContent=t('home');$('rRetry').textContent=t('retryWrong');$('rRetry').disabled=!lastList.length;
+ {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6)}
 }
 $('rList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(sayText(BYID.get(b.dataset.s)),true)});
 $('rHome').onclick=()=>{state=null;deck=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
@@ -1285,6 +1294,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.17','2026-12-02',{tr:["Sonuç ekranında Deongi seni Korelilerin sık kullandığı ifadelerle övüyor: 잘했어!, 최고야!, 쓰담쓰담~ … (sesli, dokununca tekrar)"],ko:['결과 화면에서 덩이가 칭찬해요: 잘했어!, 최고야!, 쓰담쓰담~ 등 한국인이 자주 쓰는 표현 10가지 (음성, 누르면 다시 듣기)']}],
  ['9.16','2026-12-02',{tr:["Yapı oyunu 2 artık 'Deongi'nin evini kur': her doğru hecede eve bir parça eklenir, 9 hecede ev tamamlanır ve Deongi içeri taşınır 🏠"],ko:['구조 게임 2가 「덩이의 블록 집 짓기」로: 글자를 맞힐 때마다 집이 한 칸씩 올라가고, 9개를 다 맞히면 집 완성 & 덩이 입주 🏠']}],
  ['9.15','2026-12-02',{tr:["Kartlar: kartı basılı tutup sağa kaydır = Biliyorum, sola = Bilmiyorum (düğmeler kaldırıldı)"],ko:['카드: 누른 채로 오른쪽으로 밀면 알아요, 왼쪽은 몰라요 (버튼 삭제)']}],
  ['9.14','2026-12-02',{tr:["Hece kur: birleşik ünlüler artık iki parçayla kurulur (ㅗ + ㅏ = ㅘ)"],ko:['블록 글자 만들기: 겹모음을 두 블록으로 (ㅗ + ㅏ = ㅘ)']}],
