@@ -198,50 +198,77 @@ body.ywide .app{max-width:none}
 .gnchip{min-width:40px;height:40px;border-radius:12px;border:2px solid transparent;font:800 20px "Noto Sans KR",sans-serif;cursor:pointer}
 .gnchip.v{background:#e3f0f4;color:#245f73}.gnchip.c{background:#f7e3e1;color:#8b3a33}.gnchip.on{border-color:currentColor;box-shadow:0 3px 0 rgba(0,0,0,.12);transform:translateY(-1px)}
 .gnh h3{font:800 17px "Noto Sans KR",sans-serif}.gngrid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.gngrid.g5 .gnt b{font-size:30px}
-.dstory{position:fixed;inset:0;z-index:60;background:#1d2b24;display:flex;flex-direction:column;overflow:hidden}.dstory[hidden]{display:none}
-.ststage{position:relative;flex:1;overflow:hidden}.stsc{position:absolute;inset:0;animation:stIn .6s ease both}
-@keyframes stIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
-.stbg{position:absolute;inset:0;width:100%;height:100%}.stbg svg{width:100%;height:100%;display:block}div.stbg>svg{position:absolute;inset:0;width:100%;height:100%}
-.stdeo{position:absolute;left:50%;bottom:12%;width:62%;max-width:300px;transform:translateX(-50%)}.stdeo svg{width:100%;height:auto;display:block}
-.st-bob{animation:stBob 1.6s ease-in-out infinite}@keyframes stBob{50%{transform:translate(-50%,-10px)}}
-.st-blow{animation:stBlow 4.6s ease-in both}@keyframes stBlow{0%{transform:translateX(-50%)}25%{transform:translate(-45%,-10px) rotate(-12deg)}55%{transform:translate(-10%,-38vh) rotate(260deg) scale(.8)}100%{transform:translate(90%,-80vh) rotate(720deg) scale(.5)}}
-.stwind{position:absolute;inset:0;width:100%;height:100%}.stwind path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.85;stroke-dasharray:60 400;animation:stWind 1.4s linear infinite}
-.stwind path:nth-child(2){animation-delay:.4s}.stwind path:nth-child(3){animation-delay:.8s}@keyframes stWind{from{stroke-dashoffset:460}to{stroke-dashoffset:0}}
-.stsky{position:absolute;inset:0;background:linear-gradient(#5aa7d6,#9fd3ec 60%,#3d84b8 61%,#2e6e9e)}.stsky svg{position:absolute;inset:0;width:100%;height:100%}
-.stlab{position:absolute;bottom:22%;font:900 20px Nunito,"Noto Sans KR",sans-serif;color:#fff;background:rgba(0,0,0,.25);padding:4px 12px;border-radius:12px}.stlab.k{right:8%}.stlab.i{left:8%}
-.stpath{stroke-dashoffset:400;animation:stDash 4.5s linear both}@keyframes stDash{to{stroke-dashoffset:0}}
-.st-fly{width:30%;bottom:auto;top:0;left:0;animation:stFly 4.6s ease-in-out both}@keyframes stFly{0%{transform:translate(330%,330%) rotate(0)}50%{transform:translate(180%,40%) rotate(-200deg)}100%{transform:translate(40%,300%) rotate(-400deg)}}
-.st-land{animation:stLand 1.6s cubic-bezier(.5,0,.6,1) both}@keyframes stLand{0%{transform:translate(-50%,-90vh) rotate(-300deg)}60%{transform:translate(-50%,0) rotate(0)}72%{transform:translate(-50%,0) scale(1.15,.82)}84%{transform:translate(-50%,-26px)}100%{transform:translate(-50%,0)}}
-.stbum{position:absolute;left:50%;bottom:44%;transform:translateX(-50%);font:900 40px Nunito,sans-serif;color:#fff;-webkit-text-stroke:2px #c94f3a;animation:stBum 1.6s both}@keyframes stBum{0%,55%{opacity:0;transform:translateX(-50%) scale(.3)}70%{opacity:1;transform:translateX(-50%) scale(1.25)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
-.stppl{position:absolute;inset:0;width:100%;height:100%}.stppl .stp{animation:stWalk 1s both}@keyframes stWalk{from{opacity:0}to{opacity:1}}
-.st-sit{width:52%}.stbub{position:absolute;background:#fff;border-radius:16px;padding:6px 12px;font:900 18px "Noto Sans KR",Nunito,sans-serif;color:#2b2420;box-shadow:0 4px 0 rgba(0,0,0,.15);animation:stPop .5s both}
-.stbub.b1{left:50%;bottom:44%;transform:translateX(-50%);animation-delay:.6s}.stbub.b2{left:18%;bottom:50%;animation-delay:1.6s}.stbub.b3{right:18%;bottom:50%;animation-delay:1.9s}
-@keyframes stPop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
-.stfloat{position:absolute;inset:0}.stfloat i{position:absolute;font:900 30px "Noto Sans KR",sans-serif;font-style:normal;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25);animation:stUp 3s ease-in-out infinite}
-.stfloat i:nth-child(1){left:22%;top:30%}.stfloat i:nth-child(2){left:38%;top:22%;animation-delay:.4s}.stfloat i:nth-child(3){left:54%;top:28%;animation-delay:.8s}.stfloat i:nth-child(4){left:68%;top:20%;animation-delay:1.2s}.stfloat i:nth-child(5){left:30%;top:42%;animation-delay:1.6s}.stfloat i:nth-child(6){left:62%;top:40%;font-size:34px;animation-delay:2s}
-@keyframes stUp{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-14px);opacity:1}}
-.stgrow{position:absolute;left:50%;bottom:10%;width:66%;max-width:320px;aspect-ratio:1;transform:translateX(-50%)}.stgrow .g{position:absolute;inset:0;opacity:0}.stgrow .g svg{width:100%;height:100%}
-.g1{animation:stG 5s both}.g2{animation:stG 5s 1.6s both}.g3{animation:stGL 5s 3.2s both}
-@keyframes stG{0%{opacity:0;transform:scale(.6)}10%{opacity:1;transform:scale(1)}30%{opacity:1}36%,100%{opacity:0}}@keyframes stGL{0%{opacity:0;transform:scale(.6)}10%,100%{opacity:1;transform:scale(1)}}
-.stdrops{position:absolute;inset:0}.stdrops i{position:absolute;top:-10%;font:900 18px "Noto Sans KR",sans-serif;font-style:normal;color:#fff;background:#3f9bd6;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;padding:6px 8px;animation:stDrop 2.2s ease-in infinite}
-.stdrops i:nth-child(1){left:38%}.stdrops i:nth-child(2){left:52%;animation-delay:.45s}.stdrops i:nth-child(3){left:44%;animation-delay:.9s}.stdrops i:nth-child(4){left:58%;animation-delay:1.35s}.stdrops i:nth-child(5){left:47%;animation-delay:1.8s}
-@keyframes stDrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(55vh);opacity:0}}
-.stgrow.big{width:80%;max-width:380px}.g4{animation:stG2 6s both}.g5{animation:stGL 6s 2.6s both}@keyframes stG2{0%{opacity:0;transform:scale(.6)}8%{opacity:1;transform:scale(1)}40%{opacity:1}46%,100%{opacity:0}}
-.stglow{position:absolute;left:50%;bottom:8%;width:120%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,236,150,.85) 0%,rgba(255,236,150,0) 55%);animation:stGlow 2s ease-in-out infinite}@keyframes stGlow{50%{opacity:.55}}
-.stspark{position:absolute;inset:0}.stspark i{position:absolute;font-style:normal;color:#ffe066;font-size:26px;animation:stTw 1.6s ease-in-out infinite}.stspark i:nth-child(1){left:22%;top:30%}.stspark i:nth-child(2){left:74%;top:26%;animation-delay:.3s}.stspark i:nth-child(3){left:30%;top:52%;animation-delay:.6s}.stspark i:nth-child(4){left:70%;top:50%;animation-delay:.9s}.stspark i:nth-child(5){left:50%;top:18%;animation-delay:1.2s}
-@keyframes stTw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
-.st-hello{animation:stHi 1.2s ease-in-out infinite}@keyframes stHi{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-6deg)}75%{transform:translateX(-50%) rotate(6deg)}}
-.stskip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:3;background:rgba(0,0,0,.35);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:800 14px Nunito,sans-serif;cursor:pointer}
-.stdots{position:absolute;top:calc(20px + env(safe-area-inset-top));left:14px;z-index:3;display:flex;gap:5px}.stdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.stdots i.on{background:#fff}
-.stcap{flex:none;background:#fffaf0;color:#2b2420;padding:16px 18px calc(18px + env(safe-area-inset-bottom));min-height:120px;display:flex;flex-direction:column;gap:10px;justify-content:center;border-radius:22px 22px 0 0}
-.stcap p{margin:0;font-size:17px;font-weight:800;line-height:1.45;text-align:center}.stcap.in p{animation:stCap .5s both}@keyframes stCap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.stcap .primary{align-self:center;padding-left:30px;padding-right:30px}
+.dstory{position:fixed;inset:0;z-index:60;background:#9fd3ee;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;font-family:Nunito,"Noto Sans KR",system-ui,sans-serif;opacity:0;transition:opacity .35s;--sb:calc(150px + env(safe-area-inset-bottom))}.dstory.in{opacity:1}.dstory[hidden]{display:none}
+.stbgw{position:absolute;left:0;right:0;top:0;bottom:var(--sb)}.stbgw>svg{width:100%;height:100%;display:block}.stbgw.in{animation:stIn .7s ease both}@keyframes stIn{from{opacity:0;transform:scale(1.03)}}
+.stfloor{position:absolute;left:0;right:0;bottom:0;height:var(--sb)}
+.stbub{bottom:calc(16px + env(safe-area-inset-bottom))!important;min-height:96px}
+.stbub[data-who="n"]{background:#fff6e6;border-color:#9a6b4c;box-shadow:0 6px 0 rgba(154,107,76,.18)}.stbub[data-who="n"] .gname{background:#9a6b4c}.stbub[data-who="n"]:after{display:none}
+.stbub:after{top:-14px;bottom:auto!important;transform:translateX(-50%) rotate(225deg)!important}
+.stbub[data-who="a"]:after{left:30%}.stbub[data-who="a"] .gname{background:#2a9d8f}.stbub[data-who="a"]{border-color:#2a9d8f}.stbub[data-who="a"]:after{border-color:#2a9d8f}
+.stbub[data-who="m"]:after{left:70%}.stbub[data-who="m"] .gname{background:#1f4f8f}.stbub[data-who="m"]{border-color:#1f4f8f}.stbub[data-who="m"]:after{border-color:#1f4f8f}
+.stbub[data-who="a"] b{color:#2a9d8f}.stbub[data-who="m"] b{color:#1f4f8f}.stbub[data-who="n"] b{color:#a2352a}
+.stgo{top:calc(70px + env(safe-area-inset-top))}
+.dstory .deo{transform-box:fill-box;transform-origin:50% 100%}
+.dstory .deo.bob .deoin,.dstory .deo.hello .deoin,.dstory .deo.sad .deoin{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.dstory .deo.hello .deoin{animation:stHi 1.3s ease-in-out infinite}@keyframes stHi{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.fx-hop .deo.bob .deoin,.fx-thanks .deo .deoin{animation:stHop .8s cubic-bezier(.3,.7,.4,1) 2}
+@keyframes stHop{0%,100%{transform:none}20%{transform:scale(1.08,.9)}55%{transform:translateY(-60px) scale(.95,1.06)}85%{transform:scale(1.08,.92)}}
+.fx-hop .deo,.fx-thanks .deo,.fx-end .deo,.fx-dizzy .deo{}.fx-hop .deo .expression-normal,.fx-thanks .deo .expression-normal,.fx-end .deo .expression-normal{display:none}.fx-hop .deo .expression-happy,.fx-thanks .deo .expression-happy,.fx-end .deo .expression-happy{display:inline}
+.deo.blow .deoin{transform-box:fill-box;transform-origin:50% 100%;animation:stShake .18s linear infinite}
+@keyframes stShake{25%{transform:rotate(-5deg) translateX(-3px)}75%{transform:rotate(5deg) translateX(3px)}}
+.fx-fly .deo.blow{animation:stFlyOff 2.6s cubic-bezier(.5,0,.7,1) forwards}.fx-fly .deo.blow .deoin{animation:stSpin .7s linear infinite;transform-origin:50% 60%}
+@keyframes stFlyOff{0%{transform:none}20%{transform:translate(-20px,-40px)}100%{transform:translate(620px,-760px) scale(.5)}}
+@keyframes stSpin{to{transform:rotate(360deg)}}
+.fx-fly .deo .expression-normal{display:none}.fx-fly .deo .expression-lift{display:inline}
+.stbgw .wind path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;stroke-dasharray:120 900;animation:stWind 1.5s linear infinite}
+@keyframes stWind{0%{stroke-dashoffset:1000;opacity:0}20%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+.stbgw .sway{animation:stSway 4s ease-in-out infinite}.stbgw .sway.s2{animation-duration:5s}@keyframes stSway{50%{transform:rotate(1.2deg)}}
+.stbgw svg:has(.wind) .sway{animation:stSway2 .9s ease-in-out infinite}@keyframes stSway2{50%{transform:rotate(4deg)}}
+.stbgw .cloudrun{animation:stRun 6s linear infinite}@keyframes stRun{to{transform:translateX(160px)}}
+.stfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.stfx i{position:absolute;top:-4%;width:10px;height:8px;border-radius:70% 0 70% 0;background:#f8b9cb;animation:stPetal 7s linear infinite}
+@keyframes stPetal{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-80px,110vh) rotate(540deg)}}
+.stfx.gust i{top:auto;left:-5%!important;bottom:40%;animation-name:stGust}.stfx.gust i:nth-child(3n){bottom:60%}.stfx.gust i:nth-child(3n+1){bottom:30%}
+@keyframes stGust{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(110vw,-30vh) rotate(720deg)}}
+.stbgw .mspin{animation:stSpin 1.6s linear infinite;transform-box:fill-box;transform-origin:center}
+.stbgw .mdash{stroke-dashoffset:300;animation:stDash 6s linear .3s both}@keyframes stDash{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+.stbgw .mcloud{animation:iCloud 12s ease-in-out infinite alternate}
+.deo.fall{animation:stFall 1.3s cubic-bezier(.55,0,.7,.4) both}@keyframes stFall{0%{transform:translate(160px,-760px) rotate(-540deg)}78%{transform:translate(0,0) rotate(0)}86%{transform:scale(1.18,.78)}100%{transform:none}}
+.stbgw .bum{opacity:0;transform-box:fill-box;transform-origin:center}.fx-land .bum{animation:stBum 1.6s 1s both}@keyframes stBum{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.15)}40%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.stbgw .dust circle{fill:#f3e5c8;opacity:0}.fx-land .dust circle{animation:stDust 1s 1s both}@keyframes stDust{0%{opacity:.9}100%{opacity:0;transform:translateY(-20px) scale(1.6)}}
+.stbgw .dizzy text{font-size:22px;fill:#f2b134;opacity:0}.fx-dizzy .dizzy text{opacity:1;animation:stTw 1s ease-in-out infinite}.fx-dizzy .dizzy text:nth-child(2){animation-delay:.3s}.fx-dizzy .dizzy text:nth-child(3){animation-delay:.6s}
+.fx-dizzy .deo.fall{animation:none}.fx-dizzy .deo .deoin{animation:stHi 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes stTw{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+.stbgw .stpop{opacity:0}.stbgw .stpopi{transform-box:fill-box;transform-origin:50% 100%}.fx-thirst .stpop.thirst,.fx-q .stpop.qm{opacity:1}.fx-thirst .stpop.thirst .stpopi,.fx-q .stpop.qm .stpopi{animation:stPopIn .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stPopIn{from{transform:scale(.2)}}
+.fx-thirst .deo.sad .deoin{animation:stDroop 2s ease-in-out infinite}@keyframes stDroop{50%{transform:rotate(-6deg) scale(.97,1.02)}}
+.dstory .pp-a,.dstory .pp-m{animation:stWalkIn .9s ease-out both}.dstory .pp-m{animation-name:stWalkInR}
+@keyframes stWalkIn{from{opacity:0;translate:-120px 0}}@keyframes stWalkInR{from{opacity:0;translate:120px 0}}
+.stbgw .pwave{animation:stWave .7s ease-in-out infinite alternate;transform-box:view-box}@keyframes stWave{to{transform:rotate(-14deg)}}
+.stbgw .pcheer{animation:stCheer .6s ease-in-out infinite alternate}@keyframes stCheer{to{transform:translateY(-6px)}}
+.stbgw .pcan{animation:stPour 2.4s ease-in-out infinite;transform-box:view-box}@keyframes stPour{0%,100%{transform:rotate(0)}40%,70%{transform:rotate(18deg)}}
+.stbgw .water circle{fill:#5fb0e8;opacity:0;animation:stWater 1.2s ease-in infinite}@keyframes stWater{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(26px,60px)}}
+.stbgw .hfloat text{font:900 30px "Noto Sans KR",sans-serif;fill:#1f4f8f;stroke:#fff;stroke-width:5px;paint-order:stroke;opacity:0;animation:stFloat 3.2s ease-in-out infinite}.stbgw .hfloat text:nth-child(even){fill:#c0392b}
+@keyframes stFloat{0%{opacity:0;transform:translateY(20px)}30%,70%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+.stbgw .bulb{opacity:0;transform-box:fill-box;transform-origin:center}.fx-idea .bulb{opacity:1;animation:stPopIn .5s cubic-bezier(.3,1.6,.5,1) both,stTw 1.2s .5s ease-in-out infinite}
+.stbgw .grow3 .deo{opacity:0}.stbgw .grow3 .g1{animation:stG 6s both}.stbgw .grow3 .g2{animation:stG 6s 2s both}.stbgw .grow3 .g3{animation:stG3 6s 4s both}
+@keyframes stG{0%{opacity:0;transform:scale(.6)}10%,30%{opacity:1;transform:none}40%,100%{opacity:0;transform:scale(1.1)}}
+@keyframes stG3{0%{opacity:0;transform:scale(.6)}15%,100%{opacity:1;transform:none}}
+.fx-thanks .stbgw .grow3 .g1,.fx-thanks .stbgw .grow3 .g2{animation:none;opacity:0}.fx-thanks .stbgw .grow3 .g3{animation:none;opacity:1}
+.stbgw .wdrop text{font:900 22px "Noto Sans KR",sans-serif;fill:#fff;stroke:#3f9bd6;stroke-width:6px;paint-order:stroke;opacity:0;animation:stWd 2.5s ease-in infinite}
+@keyframes stWd{0%{opacity:0;transform:translateY(-40px)}20%{opacity:1}100%{opacity:0;transform:translateY(200px)}}
+.stbgw .rays{fill:#fff6c4;opacity:.22;animation:stRot 30s linear infinite}@keyframes stRot{to{transform:rotate(360deg)}}
+.stbgw .leg1{animation:stL1 5s both}.stbgw .leg2{opacity:0;animation:stL2 5s 2.2s both}
+@keyframes stL1{0%{opacity:0;transform:translateY(20px)}15%,40%{opacity:1;transform:none}55%,100%{opacity:0}}
+@keyframes stL2{0%{opacity:0;transform:scale(.85)}35%,100%{opacity:1;transform:none}}
+.stbgw .leg1 .deo,.stbgw .leg2 .deo{transform-box:fill-box}
+.stbgw .spark text{font-size:26px;fill:#f2b134;stroke:#fff;stroke-width:3px;paint-order:stroke;animation:stTw 1.4s ease-in-out infinite}
+@media(max-height:700px){.dstory{--sb:calc(132px + env(safe-area-inset-bottom))}.stbub{font-size:15px}}
 .cheer{position:absolute;left:50%;bottom:60%;transform:translate(-50%,8px) scale(.85);opacity:0;pointer-events:none;max-width:min(78%,300px);background:#fffdf7;border:2px solid #2f6b4f;border-radius:18px;padding:8px 14px 9px;text-align:center;box-shadow:0 4px 0 rgba(47,107,79,.18);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1);z-index:3;font:inherit;color:var(--ink);cursor:pointer}
 .cheer.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
 .cheer::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fffdf7;border-right:2px solid #2f6b4f;border-bottom:2px solid #2f6b4f;transform:translateX(-50%) rotate(45deg)}
 .cheer b{display:block;font:800 15px/1.35 Nunito,"Noto Sans KR",sans-serif;color:#2f6b4f;word-break:keep-all}
 .cheer small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
-.habitat{flex:1;min-height:0;position:relative;display:grid;place-items:end center;background:#f8dfc0;overflow:hidden}
+.habitat{flex:1;min-height:0;position:relative;display:grid;place-items:end center;background:#bfe2f2;overflow:hidden}
 .scene{position:absolute;inset:0}.scene svg{width:100%;height:100%;display:block}
 .scene .bal{animation:float 7s ease-in-out infinite}.scene .bal:nth-of-type(2){animation-duration:9s;animation-delay:-3s}.scene .bal:nth-of-type(3){animation-duration:8s;animation-delay:-5s}
 .scene .ferry{animation:sail 40s linear infinite}
@@ -325,6 +352,15 @@ body.ywide .app{max-width:none}
 .gsp{position:absolute;font-size:22px;animation:gspk 1.6s ease-out forwards;pointer-events:none;z-index:6}
 @keyframes gspk{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2) rotate(40deg)}}
 @media(max-height:700px){.gbub{font-size:15px;padding:13px 15px 24px;bottom:calc(-4% + 190px)}.gmw{width:215px;height:250px;bottom:-4%}.gstage{height:32%}}
+.gbub{background:#fffaf0;border:2.5px solid #1f4f8f;border-radius:18px;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4.5px #e2b75a,0 6px 0 rgba(31,79,143,.16);font-size:16.5px;color:#2b2a35}
+.gbub:after{background:#fffaf0;border-color:#1f4f8f}
+.gname{top:-14px;background:#1f4f8f;border:1.5px solid #e2b75a;font:italic 700 14px/1.2 Lora,Georgia,"Noto Serif KR",serif;padding:3px 12px 4px;border-radius:9px;letter-spacing:.2px}
+.gbub b{color:#a2352a}.gnext{color:#1f4f8f}
+.stbub[data-who="n"]{background:#fff6e6;border-color:#a2352a;box-shadow:inset 0 0 0 3px #fff6e6,inset 0 0 0 4.5px #e2b75a,0 6px 0 rgba(162,53,42,.14)}.stbub[data-who="n"] .gname{background:#a2352a}
+.stbub[data-who="a"]{border-color:#2a8c80}.stbub[data-who="a"]:after{border-color:#2a8c80}.stbub[data-who="a"] .gname{background:#2a8c80}
+.glang,.gchip{background:rgba(255,250,240,.94);box-shadow:0 0 0 1.5px #1f4f8f inset}.glang button{color:#1f4f8f}.glang button.on{background:#1f4f8f}.gchip{color:#1f4f8f}
+.gdots i{background:rgba(31,79,143,.22)}.gdots i.on{background:#1f4f8f}
+.ggo button{background:linear-gradient(#2558a3,#1b427f);border:2px solid #e9c46a;border-radius:16px;box-shadow:0 5px 0 #122d58;font-family:Lora,Georgia,serif;font-style:italic}
 .cinfo{padding:10px 16px 14px;background:#fff;border-top:1px solid var(--line)}
 .crow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .cname{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -540,21 +576,35 @@ body.ywide .app{max-width:none}
 .a2hs .osT{margin:8px 0 0;font-weight:800;color:var(--green);font-size:13px}
 .a2hs .primary{margin-top:6px;min-height:44px;font-size:15px}
 .fb-note{background:#fbf3df;border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0 0;line-height:1.5}
-.intro{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;overflow:hidden;background:#f8dfc0;padding:calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));transition:opacity .6s,transform .6s}
+@font-face{font-family:"Deongi Title";src:url(fonts/deongi-title.woff) format("woff");font-weight:900;font-display:block}
+@font-face{font-family:"Lora";src:url(fonts/lora-italic.woff) format("woff");font-style:italic;font-weight:400 700;font-display:swap}
+.intro{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;overflow:hidden;background:#6fb4e0;padding:calc(30px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));transition:opacity .6s,transform .6s}
 .intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
 .iscene{position:absolute;inset:0}.iscene svg{width:100%;height:100%;display:block}
+.iscene .tw{animation:itw 2.6s ease-in-out infinite}.iscene .tw:nth-child(3n){animation-delay:-1.3s}
+@keyframes itw{50%{opacity:.15}}
 .ihead,.imascot,.ifoot{position:relative;text-align:center}
-.ilogo{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:20px 20px 20px 6px;background:var(--green);color:#fff;font:800 24px Nunito,"Noto Sans KR",sans-serif;box-shadow:0 6px 0 #244a38}
-.intro h1{margin:12px 0 2px;font:800 clamp(44px,14vw,64px)/1.05 Nunito,"Noto Sans KR",sans-serif;color:#263f36;letter-spacing:-2px;text-shadow:0 3px 0 #fff6e6}
-.isub{margin:0;font-weight:800;font-size:18px;color:var(--green)}
-.itag{margin:6px 0 0;font-size:13px;font-weight:800;letter-spacing:2px;color:#9a6b4c}
-.itopik{display:flex;justify-content:center;gap:8px;margin-top:8px;letter-spacing:1px}.itopik span{padding:3px 11px;border-radius:999px;background:rgba(255,248,236,.8);border:1.5px solid #e2c3a4;font-size:12px;color:#8a5a3c;box-shadow:0 1px 0 #fff}
-.imascot{width:min(52vw,230px);aspect-ratio:180/210;margin-top:auto;margin-bottom:-6px;animation:breathe 3.5s ease-in-out infinite}
+.ihead{padding:30px 26px 38px;min-width:min(86vw,330px);animation:iIn 1s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes iIn{from{opacity:0;transform:translateY(-16px) scale(.96)}}
+.iarch{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 6px 14px rgba(30,60,110,.28))}
+.iorn svg{width:120px;height:26px;display:block;margin:0 auto}
+.intro h1{margin:2px 0 -4px;padding:0 .06em .12em;font:900 clamp(62px,19vw,88px)/1.18 "Deongi Title","Noto Serif KR","Nanum Myeongjo",serif;letter-spacing:-1px;background:linear-gradient(#2f72c4 10%,#1f4f8f 60%,#153a6e 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #e9c46a)}
+.isub{margin:6px 0 0;font:italic 700 clamp(19px,5.6vw,24px)/1.2 Lora,Georgia,"Times New Roman",serif;color:#a2352a;letter-spacing:.2px}
+.isub span{color:#c8962c}
+.idiv{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 8px;color:#c8962c;font-size:11px}.idiv i{width:52px;height:1.5px;background:linear-gradient(90deg,transparent,#c8962c)}.idiv i:last-child{transform:scaleX(-1)}
+.itag{margin:0;font-size:12.5px;font-weight:800;letter-spacing:1.6px;color:#6b4a2f}
+.itopik{display:flex;justify-content:center;gap:10px;margin:12px 0 0;letter-spacing:.8px}.itopik span{padding:5px 16px;border-radius:999px;background:#fff;border:1.5px solid #1f4f8f;font-size:12.5px;font-weight:900;color:#1f4f8f;box-shadow:0 2px 0 #d4a23a}
+.imascot{width:min(50vw,220px);aspect-ratio:180/210;margin-top:auto;margin-bottom:-30px;animation:breathe 3.5s ease-in-out infinite}
 .imascot svg{width:100%;height:100%;overflow:visible}
-.ifoot{margin-top:8px}
-.ipress{margin:0;font-weight:800;font-size:18px;color:#fff;background:#315e48cc;border-radius:30px;padding:10px 22px;animation:blink 1.6s ease-in-out infinite}
-.ipress2{margin:8px 0 0;font-size:13px;font-weight:700;color:#263f36}
-.icopy{margin:6px 0 0;font-size:11px;color:#4d5c52}
+.ifoot{margin-top:10px}
+.ipress{margin:0;font:800 17px Nunito,sans-serif;color:#fff;background:linear-gradient(#2558a3,#1b427f);border:2px solid #e9c46a;border-radius:14px;padding:10px 24px;box-shadow:0 4px 0 #122d58,0 8px 18px rgba(0,0,0,.25);animation:iPulse 1.8s ease-in-out infinite}
+@keyframes iPulse{50%{transform:scale(1.04);box-shadow:0 4px 0 #122d58,0 8px 26px rgba(233,196,106,.45)}}
+.icopy{margin:8px 0 0;font-size:11px;font-weight:700;color:#3b2a1f;letter-spacing:.3px}
+.iscene .gull{animation:iGull 11s ease-in-out infinite}.iscene .gw,.stbg .gw{animation:iFlap .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes iGull{0%,100%{transform:translate(-20px,6px)}50%{transform:translate(26px,-10px)}}
+@keyframes iFlap{to{transform:scaleY(.55)}}
+.iscene .ferry2,.stbg .ferry2{animation:iFerry 70s linear infinite}@keyframes iFerry{from{transform:translateX(-90px)}to{transform:translateX(1060px)}}
+.iscene .cloud,.stbg .cloud{animation:iCloud 30s ease-in-out infinite alternate}.cloud.c2{animation-duration:38s}@keyframes iCloud{to{transform:translateX(60px)}}
 @keyframes blink{50%{opacity:.45}}
 .links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0 14px}
 .links:empty{display:none}
@@ -628,7 +678,15 @@ body.ywide .app{max-width:none}
 <div class="app" id="app">
  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Başla">
   <div class="iscene" id="iScene" aria-hidden="true"></div>
-  <div class="ihead"><h1>덩이</h1><p class="isub">Korece Öğren &amp; TOPIK</p><p class="itag">한글 · A1 · A2 · B1 · B2 · C1 · C2 · 漢字</p><p class="itag itopik"><span>TOPIK Ⅰ</span><span>TOPIK Ⅱ</span></p></div>
+  <div class="ihead">
+   <svg class="iarch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="iaF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".96"/><stop offset="1" stop-color="#fbf1dc" stop-opacity=".94"/></linearGradient></defs><path d="M3 40Q3 16 50 3Q97 16 97 40V93Q97 97 93 97H7Q3 97 3 93Z" fill="url(#iaF)" stroke="#1f4f8f" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M7.5 41Q7.5 20 50 8.5Q92.5 20 92.5 41V90Q92.5 92.5 90 92.5H10Q7.5 92.5 7.5 90Z" fill="none" stroke="#d4a23a" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+   <div class="iorn" aria-hidden="true"><svg viewBox="0 0 120 26"><path d="M4 16h34M82 16h34" stroke="#e9c46a" stroke-width="1.6"/><circle cx="41" cy="16" r="2" fill="#e9c46a"/><circle cx="79" cy="16" r="2" fill="#e9c46a"/><path d="M60 24V12" stroke="#7fd1b9" stroke-width="2"/><path d="M60 20q-9-1-12-9q8 1 12 7zM60 20q9-1 12-9q-8 1-12 7z" fill="#5fbf9f"/><path d="M53 9q-1-8 3-9l4 3.5 4-3.5q4 1 3 9q-3 4-7 4t-7-4z" fill="#e0524a"/></svg></div>
+   <h1 lang="ko">덩이</h1>
+   <p class="isub">Korece Öğren <span>&amp;</span> TOPIK</p>
+   <div class="idiv" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+   <p class="itag"><span lang="ko">한글</span> · A1 · A2 · B1 · B2 · C1 · C2 · <span lang="ko">漢字</span></p>
+   <p class="itopik"><span>TOPIK Ⅰ</span><span>TOPIK Ⅱ</span></p>
+  </div>
   <div class="imascot" id="iMascot" aria-hidden="true"></div>
   <div class="ifoot"><p class="ipress" id="iPress">Başlamak için ekrana dokun</p><p class="icopy">© 2026 JINDAM LANGUAGE LAB (WONJU)</p></div>
  </div>
@@ -824,7 +882,12 @@ body.ywide .app{max-width:none}
   <button class="primary" id="bNotesOk" style="margin-top:12px" data-t="ok"></button>
  </div></div>
 
- <div class="dstory" id="story" hidden><div class="ststage" id="stStage"></div><button class="stskip" id="stSkip" type="button"></button><div class="stdots" id="stDots"></div><div class="stcap" id="stCap"></div></div>
+ <div class="dstory" id="story" hidden>
+  <div class="stbgw" id="stBg" aria-hidden="true"></div><div class="stfloor" id="stFloor"></div><div class="stfx" id="stFx" aria-hidden="true"></div>
+  <div class="gdtop"><div class="gdots" id="stDots"></div><div class="gbtns"><div class="glang" id="stLang"></div><button class="gchip" id="stSkip" type="button"></button></div></div>
+  <div class="ggo stgo" id="stGo" hidden><button type="button" id="stGoB"></button></div>
+  <div class="gbub stbub" id="stBub"><span class="gname" id="stName"></span><span id="stTxt"></span><span class="gnext" id="stNx"></span></div>
+ </div>
 <div class="modal" id="mSet" hidden><div class="box set">
   <h2 data-t="settings"></h2>
   <button class="greplay" id="bStory"><span class="gplay">▶</span><span data-t="storyBtn"></span></button>
@@ -847,20 +910,21 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=154"></script>
-<script src="char.js?v=154"></script>
-<script src="data/a12.js?v=154"></script>
-<script src="data/b11.js?v=154"></script>
-<script src="data/b12.js?v=154"></script>
-<script src="data/b21.js?v=154"></script>
-<script src="data/b22.js?v=154"></script>
-<script src="data/c12.js?v=154"></script>
-<script src="data/topik1.js?v=154"></script>
-<script src="data/topik2.js?v=154"></script>
-<script src="data/hanja.js?v=154"></script>
-<script src="data/new_words.js?v=154"></script>
-<script src="data/a0.js?v=154"></script>
-<script src="app.js?v=154"></script>
+<script src="config.js?v=155"></script>
+<script src="char.js?v=155"></script>
+<script src="data/a12.js?v=155"></script>
+<script src="data/b11.js?v=155"></script>
+<script src="data/b12.js?v=155"></script>
+<script src="data/b21.js?v=155"></script>
+<script src="data/b22.js?v=155"></script>
+<script src="data/c12.js?v=155"></script>
+<script src="data/topik1.js?v=155"></script>
+<script src="data/topik2.js?v=155"></script>
+<script src="data/hanja.js?v=155"></script>
+<script src="data/new_words.js?v=155"></script>
+<script src="data/a0.js?v=155"></script>
+<script src="scenes.js?v=155"></script>
+<script src="app.js?v=155"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

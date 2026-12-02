@@ -176,7 +176,9 @@ function applyLang(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){S.lang=b.dataset.lang;save();applyLang()}});
 
 // ---------- seviye ----------
-const xpStart=L=>{const n=L-1;return Math.round(.4*(100*n+25*n*(n-1)+10*n*(n-1)*(2*n-1)/6))};
+const xp0=L=>{const n=L-1;return Math.round(.4*(100*n+25*n*(n-1)+10*n*(n-1)*(2*n-1)/6))};
+// Lv.10'dan sonra her seviye 2 kat ve giderek daha zor (2×, 2.25×, 2.5× …)
+const XPC={};const xpStart=L=>{if(L<=10)return xp0(L);if(XPC[L])return XPC[L];let s=xp0(10);for(let j=10;j<L;j++)s+=Math.round((xp0(j+1)-xp0(j))*(2+.25*(j-10)));return XPC[L]=s};
 const levelOf=xp=>{let L=1;while(xp>=xpStart(L+1))L++;return L};
 function growthName(L=S.level){
  if(L===1)return t('seed');if(L===2||!S.pet)return t('sprout');
@@ -191,13 +193,19 @@ function art(L=S.level,pet=S.pet,route=S.route,branch=S.branch){
  const svg=CH.creatureSVG(p||'tree',r,lv,undefined,false,b||null);
  if(!S.stache)return svg;
  const g=CH.plantGeometry(p||'tree',r,lv,b||null),[fx,fy]=g.face,k=g.form?(g.form.fs||1):1;
- return svg.replace('<g class="expression-normal">',stache(fx,fy,k)+'<g class="expression-normal">');
+ return withStache(svg,fx,fy,k);
+}
+function withStache(svg,fx,fy,k){
+ const mouth=`<path class="smouth" d="M${fx-4*k} ${fy+14*k}Q${fx} ${fy+18*k} ${fx+4*k} ${fy+14*k}" stroke="#38442d" stroke-width="${2*k}" fill="none" stroke-linecap="round"/>`;
+ const out=svg.replace('<g class="expression-normal">','<g class="expression-normal">'+mouth);
+ const li=out.indexOf('class="expression-land"'),ci=li<0?-1:out.indexOf('</g>',li);
+ return ci<0?svg.replace('<g class="expression-normal">',stache(fx,fy,k)+'<g class="expression-normal">'):out.slice(0,ci+4)+stache(fx,fy,k)+out.slice(ci+4);
 }
 // büyük bıyık
 function stache(x,y,k){
- const m=(sx)=>{const X=d=>x+sx*d*1.15*k,Y=d=>y+(d+4)*k;
+ const m=(sx)=>{const X=d=>x+sx*d*1.15*k,Y=d=>y+(d+2)*k;
   return `M${X(0)} ${Y(5)}C${X(5)} ${Y(1)} ${X(13)} ${Y(1)} ${X(19)} ${Y(5)}C${X(23)} ${Y(8)} ${X(27)} ${Y(8)} ${X(29)} ${Y(3)}C${X(31)} ${Y(9)} ${X(27)} ${Y(15)} ${X(19)} ${Y(14)}C${X(12)} ${Y(13)} ${X(5)} ${Y(11)} ${X(0)} ${Y(10)}Z`};
- return `<g class="stache"><path d="${m(-1)}${m(1)}" fill="#3a2a1f" stroke="#2a1d14" stroke-width="${.8*k}" stroke-linejoin="round"/><path d="M${x-17*k} ${y+9.5*k}Q${x-9*k} ${y+7.5*k} ${x-2*k} ${y+10*k}M${x+17*k} ${y+9.5*k}Q${x+9*k} ${y+7.5*k} ${x+2*k} ${y+10*k}" fill="none" stroke="#6b5140" stroke-width="${1.2*k}" stroke-linecap="round" opacity=".8"/></g>`;
+ return `<g class="stache"><path d="${m(-1)}${m(1)}" fill="#3a2a1f" stroke="#2a1d14" stroke-width="${.8*k}" stroke-linejoin="round"/><path d="M${x-17*k} ${y+7.5*k}Q${x-9*k} ${y+5.5*k} ${x-2*k} ${y+8*k}M${x+17*k} ${y+7.5*k}Q${x+9*k} ${y+5.5*k} ${x+2*k} ${y+8*k}" fill="none" stroke="#6b5140" stroke-width="${1.2*k}" stroke-linecap="round" opacity=".8"/></g>`;
 }
 
 const displayName=()=>S.name||growthName();
@@ -231,19 +239,19 @@ function sceneSVG(intro){
  </svg>`;
 }
 
-$('scene').innerHTML=sceneSVG();
+$('scene').innerHTML=DSC.istSVG('day','','150 250 700 450');
 
 // ---------- ana sayfa ----------
 const curLevel=()=>lvById(S.lv);
 function pool(){const L=curLevel();return S.unit==='all'?L.words:(L.units.find(u=>u.key===S.unit)||{words:L.words}).words}
 function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
- const L=S.level,a=xpStart(L),b=xpStart(L+1);
+ const L=S.level,b=xpStart(L+1);let a=xpStart(L);if(S.xp<a)a=xpStart(levelOf(S.xp));
  $('mascot').innerHTML=art();
  $('cName').textContent=PN();
  $('cLv').textContent='Lv.'+L;
  $('cGrowth').textContent=growthName()+' · '+t('nextGoal',L);
- $('xpText').textContent=t('xpLeft',S.xp-a,b-a);
- $('xpBar').style.width=Math.min(100,(S.xp-a)/(b-a)*100)+'%';
+ $('xpText').textContent=t('xpLeft',Math.max(0,S.xp-a),b-a);
+ $('xpBar').style.width=Math.max(0,Math.min(100,(S.xp-a)/(b-a)*100))+'%';
  const lw=curLevel().words,ln=lw.filter(w=>status(w)==='ok').length;
  $('progSmall').textContent=`${S.lang==='ko'&&curLevel().nameKo?curLevel().nameKo:curLevel().name} · ${ln} / ${lw.length}`;
  $('progBar').style.width=(ln/lw.length*100)+'%';
@@ -659,6 +667,7 @@ function startCards(items){
  const list=items||buildQueue();if(!list.length)return;
  state=null;deck={list:list.slice(),i:0,known:0,unknown:new Map(),xp:0,again:new Set()};
  show('cards');renderCard();
+ try{['flip','flip-chime'].forEach(k=>{if(!FLIPS[k]){FLIPS[k]=new Audio('sfx/'+k+'.wav');FLIPS[k].preload='auto'}})}catch(e){}
 }
 function renderCard(){
  const w=deck.list[deck.i];$('flip').classList.remove('on');
@@ -674,7 +683,10 @@ function renderCard(){
  if(S.auto)speak(sayText(w));
  gtPre([...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
 }
-$('flip').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();speak(sayText(BYID.get(s.dataset.say)),true);return}$('flip').classList.toggle('on')});
+// kart çevirme sesi: her çevirmede 스르륵 (hışırtı), anlam yüzü açılınca 뾰로롱 (ayrı <audio>, web sesi kapalı olsa da çalar)
+const FLIPS={};function flipSfx(back){if(S.sfx===false)return;try{const k=back?'flip-chime':'flip';const base=FLIPS[k]||(FLIPS[k]=new Audio('sfx/'+k+'.wav'));const a=base.paused?base:base.cloneNode();a.volume=.75;a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
+function cardFlip(){const on=$('flip').classList.toggle('on');flipSfx(on)}
+$('flip').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();speak(sayText(BYID.get(s.dataset.say)),true);return}cardFlip()});
 function cardAnswer(knew){
  if(!deck||$('cards').hidden)return;const w=deck.list[deck.i];
  const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});
@@ -869,7 +881,7 @@ document.addEventListener('keydown',e=>{
   if(state.phase==='q'&&/^[1-4]$/.test(e.key))answer(state.options[+e.key-1].id);
   else if(state.phase==='fb'&&e.key==='Enter'&&document.activeElement.tagName!=='BUTTON')$('fNext').click();
  }else if(deck&&!$('cards').hidden){
-  if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();$('flip').classList.toggle('on')}
+  if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();cardFlip()}
   else if(e.key==='ArrowLeft')cardAnswer(false);else if(e.key==='ArrowRight')cardAnswer(true);
  }
 });
@@ -942,7 +954,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
  setTimeout(()=>{sm.textContent='ID · '+b.dataset.copy;sm.classList.remove('ok')},2200)});
 // logo: bıyıklı gönül tohumu
 function logoSVG(){CH.setProfile({routes:{},branches:{}});const g=CH.plantGeometry('tree',null,1,null),[fx,fy]=g.face;
- return CH.creatureSVG('tree',null,1).replace(/viewBox="[^"]*"/,'viewBox="57 119 66 74"').replace('<g class="expression-normal">',stache(fx,fy,1)+'<g class="expression-normal">')}
+ const s=CH.creatureSVG('tree',null,1).replace(/viewBox="[^"]*"/,'viewBox="57 119 66 74"');return withStache(s,fx,fy,1)}
 document.querySelectorAll('.logo-seed').forEach(el=>el.innerHTML=logoSVG());
 
 // ---------- bitki rehberi (도감) ----------
@@ -1068,6 +1080,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.1','2026-12-02',{tr:["Yeni açılış ekranı: İstanbul manzarası, çini süslemeleri ve yeni yazı tipleri","Deongi'nin hikâyesi baştan çizildi: Kore köyü, harita yolculuğu, Ayşe ve Mehmet; konuşma balonları ve TR/한 dil seçimi","Ana ekran ve tanıtım rehberi de yeni İstanbul manzarasında","Bıyığın altında ağız: karakterlerin ağzı artık bıyığın altında","Kartları çevirince her seferinde 스르륵 sesi, anlam yüzünde 뾰로롱","Lv.10'dan sonra seviye atlamak daha zor"],ko:['새 인트로 화면: 이스탄불 풍경, 튀르키예 타일 장식, 새 폰트','덩이 이야기 전면 새로 그림: 한국 마을, 지도 여행, 아이셰·메흐메트 등장, 말풍선과 TR/한 언어 전환','로비와 소개 영상도 새 이스탄불 풍경으로','캐릭터 입을 콧수염 아래로','카드 뒤집을 때마다 스르륵 소리, 뜻이 보이면 뾰로롱','Lv.10부터 레벨업이 더 어려워짐']}],
  ['9.0','2026-12-02',{tr:["Yeni ad: Deongi (덩이) · Korece Öğren & TOPIK — yeni simge","YENİ: Deongi'nin hikâyesi animasyonu (ilk açılışta oynar, Ayarlar'dan tekrar izlenir); açılış rehberi artık yalnızca Ayarlar'da","Yazma ekranındaki 'Sıra önemli değil' yazısı kaldırıldı","© 2026 JINDAM LANGUAGE LAB (WONJU)"],ko:['새 이름: 덩이 (Deongi) · Korece Öğren & TOPIK, 새 아이콘','새 기능: 덩이 이야기 애니메이션(첫 실행 때 자동 재생, 설정에서 다시 보기), 오프닝 안내는 설정에서만','쓰기 화면의 순서 안내 문구 삭제','© 2026 JINDAM LANGUAGE LAB (WONJU)']}],
  ['8.1','2026-12-02',{tr:['YENİ SEVİYE: C1–C2 · 775 ileri seviye kelime (16 bölüm); diğer seviyelerde de geçen 410 kelimede birlikte kullanılan ifadeler'],ko:['새 레벨 C1–C2 추가: 고급 어휘 775개(16단원), 다른 레벨에 있는 410개 단어는 짝꿍어휘 포함']}],
  ['8.0','2026-12-02',{tr:["Aslı'nın kontrolü uygulandı (402 kelime): 자아도취적이다 = kendine hayran, kendini beğenmiş olmak; 들르다, 야식, 게임기, 쿠션, 손톱, 피부 örnek ifadeleri düzeltildi"],ko:['아슬르 검수 반영(402단어): 자아도취적이다 뜻 수정, 들르다·야식·게임기·쿠션·손톱·피부 예문 표현 수정']}],
@@ -1631,9 +1644,9 @@ if(standalone)$('a2hs').hidden=true;
 S.level=Math.max(S.level,levelOf(S.xp));
 applyLang();
 
-$('iScene').innerHTML=sceneSVG(1);$('iMascot').innerHTML=art();
+$('iScene').innerHTML=DSC.istSVG('day');$('iMascot').innerHTML=art();
 /* ── 오프닝 안내 (덩이의 소개) ── */
-const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla! 🌱", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩이</b>'a hoş geldiniz!", "jump"], ["wonju", "<b>덩이</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık. (C1-C2 çok yakında!)", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩이</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작! 🌱", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "여러분 안녕하세요. <b>덩이</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩이</b>은 튀르키예에 살면서 한국어 공부에 마음을 쏟는 모든 분들을 위해 제가 만든 한국어 학습 앱입니다.", "wave"], ["roof", "<b>한국어 공부 여정에 필요한 모든 것을 한곳에 넣었습니다.</b> 이 모토로 출발해서 앱의 내용을 학습 목적에 따라 나눴어요.", "squish"], ["levels", "한국어를 처음 시작하거나 취미로 배우는 분들을 위해 <b>A1, A2, B1, B2, C1, C2</b> 단어를 준비했습니다. (C1, C2는 곧 업데이트돼요!)", "bounce"], ["topik", "TOPIK을 준비하거나 한국에서 공부하고 일하고 싶은 분들을 위해 <b>TOPIK Ⅰ</b>과 <b>TOPIK Ⅱ</b> 단어를 만들었어요.", "jump"], ["hanja", "고급 한국어를 배우고 TOPIK Ⅱ 5, 6급을 목표로 하는 분들을 위해 <b>한자</b> 공부도 넣었습니다.", "wiggle"], ["grow", "게다가 내용은 계속 업데이트될 거고요. 날마다 저희가 개선하고 수정하고 있습니다.", "spin"], ["all", "한국어 공부에 필요한 이렇게 풍부한 내용을 한곳에서 보기가 쉽지 않거든요. 특히 튀르키예어로 된 자료는 많이 없을 거예요.", "wave"], ["end", "자, 이제 여러분이 한국어 탐험을 할 차례입니다. 한국어 여정의 친구가 되어 드리겠습니다. <b>덩이!</b>", "spin"]]}};
+const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla! 🌱", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩이</b>'a hoş geldiniz!", "jump"], ["wonju", "<b>덩이</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık.", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩이</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작! 🌱", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "여러분 안녕하세요. <b>덩이</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩이</b>는 튀르키예에 살면서 한국어 공부에 마음을 쏟는 모든 분들을 위해 제가 만든 한국어 학습 앱입니다.", "wave"], ["roof", "<b>한국어 공부 여정에 필요한 모든 것을 한곳에 넣었습니다.</b> 이 모토로 출발해서 앱의 내용을 학습 목적에 따라 나눴어요.", "squish"], ["levels", "한국어를 처음 시작하거나 취미로 배우는 분들을 위해 <b>A1, A2, B1, B2, C1, C2</b> 단어를 준비했습니다.", "bounce"], ["topik", "TOPIK을 준비하거나 한국에서 공부하고 일하고 싶은 분들을 위해 <b>TOPIK Ⅰ</b>과 <b>TOPIK Ⅱ</b> 단어를 만들었어요.", "jump"], ["hanja", "고급 한국어를 배우고 TOPIK Ⅱ 5, 6급을 목표로 하는 분들을 위해 <b>한자</b> 공부도 넣었습니다.", "wiggle"], ["grow", "게다가 내용은 계속 업데이트될 거고요. 날마다 저희가 개선하고 수정하고 있습니다.", "spin"], ["all", "한국어 공부에 필요한 이렇게 풍부한 내용을 한곳에서 보기가 쉽지 않거든요. 특히 튀르키예어로 된 자료는 많이 없을 거예요.", "wave"], ["end", "자, 이제 여러분이 한국어 탐험을 할 차례입니다. 한국어 여정의 친구가 되어 드리겠습니다. <b>덩이!</b>", "spin"]]}};
 let gdLang=null;
 const gdT=()=>GD[gdLang]||GD[S.lang]||GD[Object.keys(GD)[0]];
 /* 음성 나레이션: audio/guide/<언어>/01.mp3 … 09.mp3 를 올린 뒤 해당 언어를 true 로 바꾸세요. */
@@ -1668,7 +1681,7 @@ function gdVis(v){
  if(v==='hello')gdSparks(10);
  if(v==='wonju')add(`<div class="gcard gwj"><span class="gheart">💚</span><b>덩이</b><small>JINDAM LANGUAGE LAB</small></div>`);
  if(v==='roof')add(`<div class="groof"><svg viewBox="0 0 250 170"><path d="M15 80L125 12L235 80" fill="none" stroke="#a5523a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="74" width="190" height="92" rx="12" fill="#fffaf1" stroke="#e2c3a4" stroke-width="3"/><circle cx="125" cy="52" r="9" fill="#f2b134"/></svg><div class="gin"><span>A1–C2</span><span>TOPIK Ⅰ</span><span>TOPIK Ⅱ</span><span>漢字</span></div></div>`);
- if(v==='levels'){add(`<div class="gcard glv">A1–A2<small>${g.ui.l1}</small></div>`,.1);add(`<div class="gcard glv">B1–B2<small>${g.ui.l2}</small></div>`,.4);add(`<div class="gcard glv gsoon">C1–C2<small>${g.ui.l3}</small><i>${g.ui.soon}</i></div>`,.7)}
+ if(v==='levels'){add(`<div class="gcard glv">A1–A2<small>${g.ui.l1}</small></div>`,.1);add(`<div class="gcard glv">B1–B2<small>${g.ui.l2}</small></div>`,.4);add(`<div class="gcard glv">C1–C2<small>${g.ui.l3}</small></div>`,.7)}
  if(v==='topik'){add('<div class="gcard gtk"><b>TOPIK Ⅰ</b><span>1–2급</span></div>',.1);add('<div class="gcard gtk"><b>TOPIK Ⅱ</b><span>3–6급</span></div>',.45)}
  if(v==='hanja')add(`<div class="gflip"><div class="gf"><div>日</div><div class="gb">${g.ui.sun}<small>일 (날, 해)</small></div></div></div>`);
  if(v==='grow'){const pet=S.pet||'petal';add(`<div class="ggrow"><div class="gp">${art(1,pet,'','')}</div><span class="gar">›</span><div class="gp">${art(3,pet,'','')}</div><span class="gar">›</span><div class="gp">${art(7,pet,'','')}</div><span class="gar">›</span><div class="gp gbig">${art(12,pet,S.route||(pet==='petal'?'sunflower':''),'')}</div></div>`);[...box.querySelectorAll('.ggrow>*')].forEach((e,k)=>{e.classList.add('gpop');e.style.animationDelay=(.15+k*.3)+'s'})}
@@ -1693,7 +1706,7 @@ function gdShow(n){
 }
 function gdApplyLang(){const g=gdT();$('gdLang').innerHTML=Object.keys(GD).map(k=>`<button data-gl="${k}" class="${k===gdLang?'on':''}">${k==='ko'?'한':k.toUpperCase()}</button>`).join('');$('gdMute').textContent=S.gdMute?'🔇':'🔊';$('gdMute').hidden=!GD_VOICE[gdLang];$('gdSkip').textContent=g.ui.skip;$('gdNext').textContent=g.ui.tap;$('gdGoB').textContent=g.ui.start;$('gdDots').innerHTML=g.s.map(()=>'<i></i>').join('')}
 function openGuide(done){try{document.querySelector('#gdBub .gname').textContent=PN()}catch(e){}
- gdDone=done||null;gdLang=GD[S.lang]?S.lang:Object.keys(GD)[0];$('gdScene').innerHTML=sceneSVG(1);$('gdM').innerHTML=art();gdApplyLang();$('guide').hidden=false;requestAnimationFrame(()=>$('guide').classList.add('in'));gdShow(0);
+ gdDone=done||null;gdLang=GD[S.lang]?S.lang:Object.keys(GD)[0];$('gdScene').innerHTML=DSC.istSVG('day');$('gdM').innerHTML=art();gdApplyLang();$('guide').hidden=false;requestAnimationFrame(()=>$('guide').classList.add('in'));gdShow(0);
 }
 function closeGuide(){
  if($('guide').hidden)return;clearInterval(gdTy);gdTy=null;gdStopVoice();S.guideSeen=true;save();
@@ -1714,56 +1727,64 @@ $('bGuide').onclick=()=>{$('mSet').hidden=true;openGuide(()=>{})};
 let introDone=false;
 
 // ---------- Deongi'nin hikâyesi (ilk açılışta otomatik, Ayarlar'dan tekrar izlenir) ----------
-const STX={tr:{skip:'Geç ›',start:'Başla! 🌱',s:[
- "Kore'de iyi kalpli küçük bir tohum yaşıyordu: Deongi.",
- "Bir gün çok güçlü bir rüzgâr esti ve Deongi'yi gökyüzüne savurdu!",
- "Deongi denizleri, dağları aştı…",
- "…ve İstanbul'a düştü! Bum!",
- "İstanbullular onu buldu. Ama Deongi yalnızca Korece konuşuyordu: “물… 물 주세요!” (Su… su lütfen!)",
- "Deongi'ye su verebilmek için Korece öğrenmeleri gerektiğini anladılar!",
- "Deongi'nin özel bir gücü var: Türk dostları Korece öğrendikçe o da büyüyor!",
- "Onların nezaketiyle, istedikleri şekle doğru büyüyecek ve sonunda efsanevi bir bitkiye dönüşecek!",
- "Şimdi sıra sende! Deongi'nin adını lobide istediğin gibi değiştirebilirsin. Hadi Korece öğrenmeye başla!"],kr:'Kore',ist:'İstanbul'},
- ko:{skip:'건너뛰기 ›',start:'시작! 🌱',s:[
- "한국에 마음씨 착한 작은 씨앗, 덩이가 살고 있었어요.",
- "어느 날 아주 강한 바람이 불어 덩이를 하늘 높이 날려 버렸어요!",
- "덩이는 바다와 산을 넘어…",
- "…이스탄불에 불시착했어요! 쿵!",
- "이스탄불 사람들이 덩이를 발견했어요. 그런데 덩이는 한국어만 할 수 있었어요. “물… 물 주세요!”",
- "덩이에게 물을 주려면 한국어를 공부해야 한다는 걸 깨달았어요!",
- "덩이에겐 특별한 능력이 있어요. 친구들이 한국어를 잘할수록 덩이도 함께 자라요!",
- "친구들의 친절과 한국어 공부 덕분에, 그들이 바라는 모습으로 자라 마침내 전설의 식물이 될 거예요!",
- "이제 당신 차례예요! 덩이의 이름은 로비에서 마음대로 바꿀 수 있어요. 한국어 공부를 시작해요!"],kr:'한국',ist:'이스탄불'}};
-let STR=null;
-function stPerson(x,c,hat,flip){return `<g class="stp" transform="translate(${x} 0)${flip?' scale(-1 1)':''}"><rect x="-17" y="168" width="34" height="46" rx="14" fill="${c}"/><circle cx="0" cy="152" r="17" fill="#f1c9a5"/>${hat?`<path d="M-17 146 Q0 124 17 146Z" fill="#7a4a2a"/>`:`<path d="M-17 150 Q-16 130 0 132 Q16 130 17 150 Q8 140 0 141 Q-8 140 -17 150Z" fill="#3a2a1f"/>`}<circle cx="-6" cy="153" r="2" fill="#2b2420"/><circle cx="6" cy="153" r="2" fill="#2b2420"/><path d="M-5 161 Q0 164 5 161" stroke="#2b2420" stroke-width="1.6" fill="none"/></g>`}
-function stKorea(){return `<svg class="stbg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="stk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#f3f7e8"/></linearGradient></defs><rect width="400" height="260" fill="url(#stk)"/>
- <path d="M0 190 Q80 120 170 170 Q250 110 400 160 V260 H0Z" fill="#8cc58a"/><path d="M0 215 Q120 175 230 205 Q320 180 400 200 V260 H0Z" fill="#6fae6c"/>
- <g transform="translate(232 158) scale(.8)"><path d="M-62 18 Q0 -14 62 18 L54 22 Q0 0 -54 22Z" fill="#3b3b44"/><rect x="-44" y="22" width="88" height="28" fill="#f4ead2"/><rect x="-36" y="27" width="16" height="18" fill="#a8693a"/><rect x="-8" y="27" width="16" height="18" fill="#a8693a"/><rect x="20" y="27" width="16" height="18" fill="#a8693a"/></g>
- <g transform="translate(150 158)"><rect x="-3" y="0" width="6" height="40" fill="#6b4a2a"/><path d="M-26 8 Q0 -18 26 8Z M-22 -6 Q0 -30 22 -6Z" fill="#2f6b4f"/></g></svg>`}
-function stIst(){try{return `<div class="stbg">${sceneSVG(1)}</div>`}catch(e){return ''}}
-function stDeo(cls,L,pet,route,branch){try{return `<div class="stdeo ${cls}">${art(L||1,pet||'',route||'',branch||'')}</div>`}catch(e){return ''}}
-const STSC=[
- ()=>stKorea()+stDeo('st-bob'),
- ()=>stKorea()+`<svg class="stwind" viewBox="0 0 400 260"><path d="M-20 120 Q80 60 160 110 T360 90" /><path d="M-20 160 Q100 110 200 150 T420 130"/><path d="M-20 80 Q60 40 140 70 T340 50"/></svg>`+stDeo('st-blow'),
- ()=>`<div class="stsky"><span class="stlab k">${STX[S.lang==='ko'?'ko':'tr'].kr}</span><span class="stlab i">${STX[S.lang==='ko'?'ko':'tr'].ist}</span><svg viewBox="0 0 400 260"><path d="M330 190 Q200 20 60 170" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" fill="none" class="stpath"/></svg></div>`+stDeo('st-fly'),
- ()=>stIst()+stDeo('st-land')+`<div class="stbum">BUM!</div>`,
- ()=>stIst()+`<svg class="stppl" viewBox="0 0 400 260">${stPerson(110,'#3f7fbf',0)}${stPerson(300,'#e0703a',1,1)}</svg>`+stDeo('st-sit')+`<div class="stbub b1" lang="ko">물… 물 주세요!</div><div class="stbub b2">?</div><div class="stbub b3">?</div>`,
- ()=>stIst()+`<svg class="stppl" viewBox="0 0 400 260">${stPerson(110,'#3f7fbf',0)}${stPerson(300,'#e0703a',1,1)}<rect x="86" y="176" width="48" height="30" rx="3" fill="#fff" stroke="#c94f3a" stroke-width="3"/><rect x="276" y="176" width="48" height="30" rx="3" fill="#fff" stroke="#3a7fc9" stroke-width="3"/></svg>`+stDeo('st-sit')+`<div class="stfloat" lang="ko"><i>가</i><i>나</i><i>다</i><i>라</i><i>마</i><i>바</i></div>`,
- ()=>stIst()+`<div class="stgrow"><div class="g g1">${art(1,'','','')}</div><div class="g g2">${art(3,'petal','','')}</div><div class="g g3">${art(7,'petal','','')}</div></div><div class="stdrops" lang="ko"><i>물</i><i>가</i><i>사랑</i><i>하늘</i><i>안녕</i></div>`,
- ()=>stIst()+`<div class="stglow"></div><div class="stgrow big"><div class="g g4">${art(12,'petal','sunflower','')}</div><div class="g g5">${art(20,'petal','sunflower','twinsun')}</div></div><div class="stspark"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div>`,
- ()=>stIst()+stDeo('st-hello')
+/* ── 덩이 이야기 (hikâye) · tanıtım rehberiyle aynı stil: sahne + konuşma balonu + TR/KO ── */
+const STUI={tr:{skip:'Geç ›',tap:'dokun ›',start:'Başla! 🌱',n:'📖 Hikâye',a:'Ayşe',m:'Mehmet',kr:'Kore',ist:'İstanbul'},
+ ko:{skip:'건너뛰기 ›',tap:'터치 ›',start:'시작! 🌱',n:'📖 이야기',a:'아이셰',m:'메흐메트',kr:'한국',ist:'이스탄불'}};
+const STB=[
+ [0,'n',"Uzak doğuda, dağların ve çam ağaçlarının arasında <b>Kore</b> diye bir ülke vardı.","먼 동쪽, 산과 소나무 사이에 <b>한국</b>이라는 나라가 있었어요."],
+ [0,'n',"Orada iyi kalpli, küçük bir tohum yaşıyordu: <b>Deongi</b>!","그곳에 마음씨 착한 작은 씨앗, <b>덩이</b>가 살고 있었어요!"],
+ [0,'d',"<b>안녕하세요!</b> Ben Deongi. Güneşi, yağmuru ve Korece kelimeleri çok severim!","<b>안녕하세요!</b> 저는 덩이예요. 햇살이랑 비, 그리고 한국어 단어를 정말 좋아해요!",'hop'],
+ [1,'n',"Ama bir gün… çok güçlü bir rüzgâr esmeye başladı!","그런데 어느 날… 아주 강한 바람이 불기 시작했어요!",'shake'],
+ [1,'d',"Aaaa! Uçuyorum! Yardım edin!","으아아! 날아간다~! 살려 주세요!",'fly'],
+ [2,'n',"Deongi dağları, çölleri ve denizleri aşıp çok uzaklara uçtu…","덩이는 산과 사막, 바다를 넘어 멀리멀리 날아갔어요…"],
+ [3,'n',"…ve İstanbul'a düştü! <b>BUM!</b>","…그리고 이스탄불에 <b>쿵!</b> 떨어졌어요!",'land'],
+ [3,'d',"아야야… Burası neresi? Ne kadar güzel bir şehir!","아야야… 여기가 어디지? 정말 아름다운 도시다!",'dizzy'],
+ [4,'a',"Aaa, ne tatlı bir tohum! Merhaba küçük!","어머, 귀여운 씨앗이다! 안녕, 꼬마야!",'meet'],
+ [4,'d',"<b>물… 물 주세요…</b>","<b>물… 물 주세요…</b>",'thirst'],
+ [4,'m',"Ne dedi? Hiçbir şey anlamadım!","뭐라는 거지? 하나도 모르겠어!",'q'],
+ [5,'n',"Deongi yalnızca Korece konuşabiliyordu.","덩이는 한국어만 할 줄 알았거든요."],
+ [5,'a',"O zaman Korece öğrenelim! Bak, <b>물</b> “su” demekmiş!","그럼 우리가 한국어를 배우자! 봐, <b>물</b>은 튀르키예어로 “su”래!",'idea'],
+ [6,'n',"Deongi'nin özel bir gücü vardı: dostları Korece öğrendikçe o da büyüyordu!","덩이에겐 특별한 힘이 있었어요. 친구들이 한국어를 배울수록 덩이도 쑥쑥 자랐죠!",'grow'],
+ [6,'d',"<b>고마워요!</b> Çok teşekkür ederim!","<b>고마워요!</b> 정말 고마워요!",'thanks'],
+ [7,'n',"Dostlarının sevgisiyle, istedikleri şekle doğru büyüyecek ve sonunda <b>efsanevi bir ağaca</b> dönüşecekti!","친구들의 사랑으로 바라는 모습으로 자라서, 마침내 <b>전설의 나무</b>가 될 거예요!",'legend'],
+ [8,'d',"Şimdi sıra sende! İsmimi lobide istediğin gibi değiştirebilirsin. Hadi birlikte Korece öğrenelim!","이제 당신 차례예요! 제 이름은 로비에서 마음대로 바꿀 수 있어요. 함께 한국어 공부해요!",'end']
 ];
-function openStory(done){const ko=S.lang==='ko',X=STX[ko?'ko':'tr'],o=$('story');STR={i:0,done,t:null};o.hidden=false;
- $('stSkip').textContent=X.skip;$('stDots').innerHTML=STSC.map(()=>'<i></i>').join('');stShow()}
-function stShow(){const ko=S.lang==='ko',X=STX[ko?'ko':'tr'],i=STR.i,last=i===STSC.length-1;clearTimeout(STR.t);
- const st=$('stStage');st.innerHTML=`<div class="stsc s${i+1}">${STSC[i]()}</div>`;
- $('stCap').innerHTML=`<p>${esc(X.s[i])}</p>`+(last?`<button class="primary" type="button" id="stGo">${X.start}</button>`:'');
- $('stCap').classList.remove('in');void $('stCap').offsetWidth;$('stCap').classList.add('in');
- [...$('stDots').children].forEach((d,k)=>d.classList.toggle('on',k<=i));
- if(last){$('stGo').onclick=e=>{e.stopPropagation();stEnd()}}else STR.t=setTimeout(stNext,i===4||i===7?6200:5000)}
-function stNext(){if(!STR)return;if(STR.i<STSC.length-1){STR.i++;stShow()}else stEnd()}
-function stEnd(){if(!STR)return;clearTimeout(STR.t);const d=STR.done;STR=null;$('story').hidden=true;S.storySeen=true;save();try{renderHome()}catch(e){}if(d)d()}
-$('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}if(e.target.closest('#stGo'))return;stNext()});
+let STR=null,stLang='tr';
+function stDeo(L,pet,route,branch,cx,base,w,cls){try{const h=w*210/180,a=art(L,pet,route,branch);
+ return `<g class="deo ${cls||''}"><g class="deoin">${a.replace('<svg ',`<svg x="${cx-w/2}" y="${base-h}" width="${w}" height="${h}" overflow="visible" `)}</g></g>`}catch(e){return ''}}
+const stP=(w,x,pose,flip,s)=>s?DSC.person(w,x,644,s,pose,flip):DSC.person(w,x<500?Math.max(x,385):Math.min(x,615),644,1.18,pose,flip);
+const stPop=(x,y,txt,cls,col)=>`<g class="stpop ${cls}" transform="translate(${x} ${y})"><g class="stpopi"><path d="M-26 -22h52a10 10 0 0 1 10 10v16a10 10 0 0 1 -10 10h-18l-8 10 -8 -10h-18a10 10 0 0 1 -10 -10v-16a10 10 0 0 1 10 -10z" fill="#fff" stroke="${col||'#2f6b4f'}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="22" font-weight="900" font-family="Nunito,'Noto Sans KR',sans-serif" fill="${col||'#2f6b4f'}">${txt}</text></g></g>`;
+const STSC=[
+ ()=>({floor:'#8fbe6f',bg:DSC.koreaSVG(false,stDeo(1,'','','',500,652,170,'bob')),petals:1}),
+ ()=>({floor:'#8fbe6f',bg:DSC.koreaSVG(true,`<g class="wind">${[160,250,330,420].map((y,i)=>`<path d="M-60 ${y}Q200 ${y-50} 420 ${y}T1060 ${y-20}" style="animation-delay:${i*.35}s"/>`).join('')}</g>`+stDeo(1,'','','',500,652,170,'blow')),petals:2}),
+ ()=>({floor:'#7ec0dc',stage:'#7ec0dc',bg:DSC.mapSVG([STUI[stLang].kr,STUI[stLang].ist],`<g><animateMotion dur="6s" begin="0.3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .5 1"><mpath href="#mroute"/></animateMotion><g class="mspin">${(()=>{try{return art(1,'','','').replace('<svg ','<svg x="-24" y="-30" width="48" height="56" overflow="visible" ')}catch(e){return ''}})()}</g></g>`)}),
+ ()=>({floor:'#ead2a4',bg:DSC.istSVG('day',`<g class="bum"><path d="M500 560l14 -40 10 34 36 -26 -12 38 42 2 -36 22 30 30 -42 -8 2 42 -26 -32 -22 34 -6 -40 -40 16 26 -34 -38 -14 40 -10 -28 -34 z" fill="#ffd84a" stroke="#e0703a" stroke-width="4"/><text x="512" y="582" text-anchor="middle" font-size="30" font-weight="900" font-family="Nunito,sans-serif" fill="#c0392b">${stLang==='ko'?'쿵!':'BUM!'}</text></g><g class="dust"><circle cx="440" cy="634" r="14"/><circle cx="560" cy="634" r="16"/><circle cx="470" cy="640" r="10"/><circle cx="535" cy="642" r="11"/></g>`+stDeo(1,'','','',500,652,170,'fall')+`<g class="dizzy"><text x="470" y="520">✦</text><text x="530" y="512">★</text><text x="500" y="500">✦</text></g>`)}),
+ ()=>({floor:'#ead2a4',bg:DSC.istSVG('day',stP('a',350,'wave')+stP('m',650,'stand',1)+stDeo(1,'','','',500,652,170,'sad')+stPop(560,500,'💧 물…','thirst','#1f6fb4')+stPop(650,450,'?  ?','qm','#c0392b'))}),
+ ()=>({floor:'#ead2a4',bg:DSC.istSVG('day',stP('a',350,'book')+stP('m',650,'book',1)+stDeo(1,'','','',500,652,170,'bob')+`<g class="hfloat">${['가','나','다','ㄱ','ㅏ','물','ㅎ','라'].map((c,i)=>`<text x="${330+i*48}" y="${470-(i%3)*34}" style="animation-delay:${(i*.35).toFixed(2)}s">${c}</text>`).join('')}</g><g transform="translate(350 440)"><g class="bulb"><circle r="18" fill="#ffe066"/><rect x="-7" y="16" width="14" height="10" rx="2" fill="#9aa3ad"/><path d="M-26 -22l-8 -8M26 -22l8 -8M0 -30v-12M-32 0h-10M32 0h10" stroke="#f2b134" stroke-width="4" stroke-linecap="round"/></g></g>`)}),
+ ()=>({floor:'#ead2a4',bg:DSC.istSVG('day',stP('a',340,'can')+stP('m',660,'cheer',1)+`<g class="water">${[0,1,2,3,4].map(i=>`<circle cx="${446+i*6}" cy="${560+i*4}" r="3.5" style="animation-delay:${i*.15}s"/>`).join('')}</g><g class="grow3">${stDeo(1,'','','',500,652,170,'g1')}${stDeo(3,'tree','','',500,650,160,'g2')}${stDeo(7,'tree','','',500,650,190,'g3')}</g><g class="wdrop">${['물','사랑','친구','하늘','안녕'].map((w,i)=>`<text x="${420+i*40}" y="380" style="animation-delay:${(i*.5).toFixed(1)}s">${w}</text>`).join('')}</g>`)}),
+ ()=>({floor:'#ead2a4',bg:DSC.istSVG('day',`<g class="rays" style="transform-origin:500px 520px">${Array.from({length:16},(_,i)=>`<path d="M500 520L${500+Math.cos(i/16*6.283)*700} ${520+Math.sin(i/16*6.283)*700}L${500+Math.cos((i+.45)/16*6.283)*700} ${520+Math.sin((i+.45)/16*6.283)*700}Z"/>`).join('')}</g><circle cx="500" cy="520" r="170" fill="#fff3b0" opacity=".55"/>`+stP('a',300,'cheer',0,.75)+stP('m',700,'cheer',1,.75)+`<g class="leg1">${stDeo(12,'tree','oak','',500,650,250,'')}</g><g class="leg2">${stDeo(20,'tree','oak','elderoak',500,654,330,'')}</g><g class="spark">${[[380,380],[620,360],[430,300],[580,280],[500,230],[350,470],[650,460]].map(([x,y],i)=>`<text x="${x}" y="${y}" style="animation-delay:${(i*.3).toFixed(1)}s">✦</text>`).join('')}</g>`)}),
+ ()=>({floor:'#ead2a4',bg:DSC.istSVG('day',stP('a',350,'wave')+stP('m',650,'wave',1)+stDeo(1,'','','',500,652,170,'hello'))})
+];
+function stPetals(n){const box=$('stFx');box.innerHTML='';if(!n)return;for(let k=0;k<18;k++){const i=document.createElement('i');i.style.left=(Math.random()*100)+'%';i.style.animationDelay=(-Math.random()*6)+'s';i.style.animationDuration=(n===2?1.6+Math.random():5+Math.random()*4)+'s';box.appendChild(i)}box.className='stfx'+(n===2?' gust':'')}
+function stApplyLang(){const U=STUI[stLang];$('stLang').innerHTML=['tr','ko'].map(k=>`<button type="button" data-sl="${k}" class="${k===stLang?'on':''}">${k==='ko'?'한':'TR'}</button>`).join('');$('stSkip').textContent=U.skip;$('stNx').textContent=U.tap;$('stGoB').textContent=U.start;$('stDots').innerHTML=STB.map(()=>'<i></i>').join('')}
+function stScene(n){const sc=STSC[n](),bg=$('stBg');STR.sc=n;bg.innerHTML=sc.bg;bg.style.background=sc.stage||'';$('stFloor').style.background=sc.floor;stPetals(sc.petals||0);bg.classList.remove('in');void bg.offsetWidth;bg.classList.add('in')}
+let stTy=null,stFull='';
+function stType(h){clearInterval(stTy);const b=$('stBub'),t=$('stTxt');b.classList.remove('done');stFull=h;const parts=h.split(/(<[^>]+>)/).filter(Boolean);let out='',pi=0,ci=0;
+ stTy=setInterval(()=>{while(pi<parts.length&&parts[pi].startsWith('<')){out+=parts[pi];pi++}
+  if(pi>=parts.length){clearInterval(stTy);stTy=null;t.innerHTML=stFull;b.classList.add('done');return}
+  out+=parts[pi][ci++];if(ci>=parts[pi].length){pi++;ci=0}t.innerHTML=out+'<span class="gcur">▍</span>'},30)}
+function stShow(i,force){STR.i=i;const [sc,who,tr,ko,fx]=STB[i],U=STUI[stLang];
+ if(force||STR.sc!==sc)stScene(sc);
+ const st=$('story');st.className='dstory in fx-'+(fx||'none')+' who-'+who;
+ $('stName').textContent=who==='d'?PN():U[who];const b=$('stBub');b.dataset.who=who;
+ stType(stLang==='ko'?ko:tr);[...$('stDots').children].forEach((d,k)=>d.classList.toggle('on',k===i));
+ $('stGo').hidden=i!==STB.length-1;
+ if(fx==='hop'||fx==='thanks'){try{BGM.sfx('ok')}catch(e){}}}
+function openStory(done){stLang=S.lang==='ko'?'ko':'tr';STR={i:0,done,sc:-1};stApplyLang();$('story').hidden=false;requestAnimationFrame(()=>$('story').classList.add('in'));stShow(0)}
+function stNext(){if(!STR)return;if(stTy){clearInterval(stTy);stTy=null;$('stTxt').innerHTML=stFull;$('stBub').classList.add('done');return}if(STR.i<STB.length-1)stShow(STR.i+1)}
+function stEnd(){if(!STR)return;clearInterval(stTy);stTy=null;const d=STR.done;STR=null;$('story').hidden=true;$('stBg').innerHTML='';$('stFx').innerHTML='';S.storySeen=true;save();try{renderHome()}catch(e){}if(d)d()}
+$('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}const l=e.target.closest('[data-sl]');if(l){stLang=l.dataset.sl;stApplyLang();stShow(STR.i,true);return}if(e.target.closest('#stGoB')){stEnd();return}stNext()});
+document.addEventListener('keydown',e=>{if(!STR||$('story').hidden)return;if(e.key==='Escape')stEnd();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();stNext()}});
 $('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
 function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(!S.storySeen)openStory(null)},550)}
 $('intro').addEventListener('click',closeIntro);
