@@ -291,6 +291,9 @@ function renderHangul(){gtPre(A0L.map(x=>x.n),12);const ko=S.lang==='ko';S.a0=S.
  $('hList').innerHTML=gs.map(G=>`<section class="hsec"><div class="hsh"><h3>${esc(ko?G.ko:G.tr)}</h3><button class="hsecq" type="button" data-gt="${G.id}">${ko?'단원 테스트':'Bölüm testi'}</button></div>
   <div class="hgrid">${G.letters.map(L=>`<button class="htile${S.a0[L.l]?' done':''}" type="button" data-l="${L.l}"><b lang="ko">${L.l}</b><small lang="ko">${esc(L.n)}</small>${a0Stars(S.a0[L.l]||0)}</button>`).join('')}</div></section>`).join('')}
 function openLetter(l){$('hlesson').classList.remove('shake');const L=A0L.find(x=>x.l===l);if(!L)return;HL={L,G:L.g};show('hlesson');renderLearn();setTimeout(()=>sayA(L.n),120)}
+function famNote(L,ko){const f=famOf(L.l);if(!f)return'';const R=FROLE[ko?'ko':'tr'],v='ㅏ';
+ const ex=f.map((x,i)=>x?`<button class="hcmp${x===L.l?' me':''}" type="button" data-say="${syl(x,v)}"><b lang="ko">${x} · ${syl(x,v)}</b><small>${R[i]}</small></button>`:'').join('');
+ return `<div class="hhom hfamn"><p>${ko?'소리가 아주 비슷한 삼형제예요! 모양으로 구분해요: 기본 → 획 하나 더(거센소리, 바람 세게) → 두 번(된소리, 힘주어)':'Sesleri çok yakın kardeşler! Şekilden ayırt et: temel → bir çizgi fazla (nefesli, güçlü hava) → iki kez (sert, gergin)'}</p><div>${ex}</div></div>`}
 function homNote(L,ko){const sib=homSib(L);if(!sib.length)return'';const o=sib.map(x=>x.l).join(', ');
  const ex=[L,...sib].map(x=>x.w[0]).map(w=>`<button class="hcmp" type="button" data-say="${esc(w[0])}"><b lang="ko">${esc(w[0])}</b><small>${esc(w[1])}</small></button>`).join('');
  return `<div class="hhom"><p>${ko?`${o}와(과) 거의 같은 소리예요! 단어로 구분해서 외워요:`:`${o} ile neredeyse aynı ses! Kelimelerle ayırt ederek ezberle:`}</p><div>${ex}</div></div>`}
@@ -299,7 +302,7 @@ function renderLearn(){const L=HL.L,ko=S.lang==='ko',v=isV(L.l);gtPre([L.n,...L.
  $('hlBody').innerHTML=`<div class="hcard"><span class="qkind">${ko?(v?'모음':'자음'):(v?'Ünlü':'Ünsüz')} · ${esc(ko?L.g.ko:L.g.tr)}</span>
   <div class="hbig" lang="ko">${L.l}</div>
   <button class="hname" type="button" data-say="${esc(L.n)}">${SPK}<span lang="ko">${esc(L.n)}</span></button>
-  <p class="htip">${esc(ko?L.ko:tipOf(L))}</p>${homNote(L,ko)}</div>
+  <p class="htip">${esc(ko?L.ko:tipOf(L))}</p>${homNote(L,ko)}${famNote(L,ko)}</div>
   <h3 class="hwt">${ko?'이 글자가 들어간 단어 (눌러서 듣기)':'Bu harfin geçtiği kelimeler (dinlemek için dokun)'}</h3>
   <div class="hwords">${L.w.map(([w,t])=>`<button class="hword" type="button" data-say="${esc(w)}"><b lang="ko">${hiW(w,L.l)}</b><small>${esc(t)}</small>${SPK}</button>`).join('')}</div>
   <div class="hbtns"><button class="secondary" type="button" data-act="quiz">${ko?'퀴즈로 바로':'Teste geç'}</button><button class="primary" type="button" data-act="write">${ko?'써 보기':'Yazmayı dene'} →</button></div>`;
@@ -326,10 +329,14 @@ const HOM=[['ㅐ','ㅔ'],['ㅒ','ㅖ'],['ㅙ','ㅞ','ㅚ']];
 const homOf=l=>HOM.find(g=>g.includes(l))||[l];
 const homSib=L=>homOf(L.l).filter(x=>x!==L.l).map(x=>A0L.find(y=>y.l===x)).filter(Boolean);
 const same=(a,b)=>homOf(a).includes(b);
+// ünsüz aileleri: yumuşak / nefesli / sert (ㄷ ㅌ ㄸ) — sesleri çok yakın → ses sorularında birlikte seçenek olmaz
+const FAM=[['ㄱ','ㅋ','ㄲ'],['ㄷ','ㅌ','ㄸ'],['ㅂ','ㅍ','ㅃ'],['ㅈ','ㅊ','ㅉ'],['ㅅ',null,'ㅆ']];
+const famOf=l=>FAM.find(f=>f.includes(l));
+const sameFam=(a,b)=>{const f=famOf(a);return!!f&&a!==b&&f.includes(b)};
 // ㅒ/ㅖ: kelime az ve ayırt etmek çok zor → yazılış sorusu yok (yalnızca ses sorularında birlikte çıkmazlar)
 const canSpell=L=>false;// sesteş ünlüler için ayırt etme sorusu yok (ㅐ/ㅔ, ㅒ/ㅖ, ㅙ/ㅞ/ㅚ)
 // ex: hariç; seçilenlerin hiçbiri birbirinin "sesteşi" değil
-function pickD(arr,n,ex){const out=[];for(const x of shufA(arr.filter(y=>!ex.includes(y)))){if(out.length>=n)break;if(ex.concat(out).some(y=>same(y.l,x.l)))continue;out.push(x)}return out}
+function pickD(arr,n,ex){const out=[];for(const x of shufA(arr.filter(y=>!ex.includes(y)))){if(out.length>=n)break;if(ex.concat(out).some(y=>same(y.l,x.l)||sameFam(y.l,x.l)))continue;out.push(x)}return out}
 // kelimenin sesi (sesteş ünlüleri tek biçime indir)
 const sndOf=w=>[...w].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return ch;const v=JUNG[Math.floor(c%588/28)],h=homOf(v)[0];return String.fromCharCode(0xAC00+(Math.floor(c/588)*21+JUNG.indexOf(h))*28+c%28)}).join('');
 function qHearL(L){return{t:'hearL',L,say:L.n,opts:shufA([L,...pickD(poolOf(L,3),3,[L])]).map(x=>({lab:x.l,ok:x===L}))}}
@@ -366,11 +373,20 @@ const SPBAD=['뒈지','왜국'];// kaba ya da hoş olmayan kelimeye denk gelen y
 function qSpell(L,w){const sib=homSib(L);if(!sib.length)return qHearS(L);const r=varOf(L,w);if(!r)return qHearS(L);
  const alts=sib.map(x=>r.ss.map((ch,i)=>i===r.idx?r.mk(x):ch).join('')).filter(x=>x!==w[0]&&!SPBAD.includes(x));
  return{t:'spell',L,w,say:w[0],opts:shufA([w[0],...alts]).map(x=>({lab:x,ok:x===w[0]}))}}
+// ünsüz ailesi: sesle değil şekille/kuralla ayırt et (ㄷ + çizgi = ㅌ, ㄷ çift = ㄸ)
+const FROLE={tr:['yumuşak','nefesli','sert'],ko:['예사소리','거센소리','된소리']};
+function qFam(L){const f=famOf(L.l);if(!f)return qHearS(L);const me=f.indexOf(L.l),ko=S.lang==='ko',R=FROLE[ko?'ko':'tr'],base=f[0];
+ let ask,ans,prompt;
+ if(me===0){ans=rndOf([f[1],f[2]].filter(Boolean));const r=f.indexOf(ans);prompt=ko?`<b lang="ko">${base}</b>의 ${R[r]}는? ${r===1?'(획 하나 더, 바람 세게)':'(두 번 겹쳐 쓰기)'}`:`<b lang="ko">${base}</b> harfinin ${R[r]} hâli hangisi? ${r===1?'(bir çizgi fazla, güçlü hava)':'(iki kez yazılır)'}`}
+ else{ans=base;prompt=ko?`<b lang="ko">${L.l}</b>의 ${R[0]}(기본 글자)는?`:`<b lang="ko">${L.l}</b> harfinin ${R[0]} (temel) hâli hangisi?`}
+ const others=shufA(f.filter(x=>x&&x!==ans&&x!==(me===0?base:L.l))).concat(shufA('ㄴㄹㅁㅇㅎ'.split('')).slice(0,3)).slice(0,3);
+ const rowW=f.map((x,i)=>x?`<span><b lang="ko">${x}</b><small>${R[i]}</small></span>`:'').join('');
+ return{t:'fam',L,prompt,say:null,ans,row:rowW,fb:`<span class="hfam">${rowW}</span>`,fsay:syl(ans,'ㅏ'),opts:shufA([ans,...others]).map(x=>({lab:x,ok:x===ans}))}}
 function qMatch(L){const lets=[L,...pickD(poolOf(L,3),3,[L])];return{t:'match',L,lets:shufA(lets),auds:shufA(lets)}}
 function qDict(L){const{c,v}=sylFor(L),ans=syl(c,v);return{t:'dict',L,parts:[c,v],ans,say:ans}}
 const qSays=q=>q?[q.say,q.ans,q.w&&q.w[0],q.L&&q.L.n,...(q.opts||[]).map(o=>o.say),...(q.auds||[]).map(x=>x.n)]:[];
 function startLetterQuiz(){const L=HL.L,W=shufA(L.w),w=i=>W[i%W.length];
- HL.qs=canSpell(L)?[qHearL(L),qSeeL(L),qMatch(L),qSpell(L,w(0)),qReadW(L,w(1)),qSpell(L,w(2)),qHearW(L,w(3)),qDict(L)]:[qHearL(L),qSeeL(L),qMatch(L),qHearS(L),qReadW(L,w(0)),qMiss(L,w(1)),qHearW(L,w(2)),qDict(L)];HL.i=0;HL.score=0;renderQ()}
+ HL.qs=famOf(L.l)?[qHearL(L),qSeeL(L),qMatch(L),qHearS(L),qFam(L),qReadW(L,w(0)),qMiss(L,w(1)),qDict(L)]:canSpell(L)?[qHearL(L),qSeeL(L),qMatch(L),qSpell(L,w(0)),qReadW(L,w(1)),qSpell(L,w(2)),qHearW(L,w(3)),qDict(L)]:[qHearL(L),qSeeL(L),qMatch(L),qHearS(L),qReadW(L,w(0)),qMiss(L,w(1)),qHearW(L,w(2)),qDict(L)];HL.i=0;HL.score=0;renderQ()}
 function startGroupTest(id){const G=A0G.find(g=>g.id===id);if(!G)return;HL={G,L:null};const mk=[qHearL,qHearS,qReadW,qMiss,qHearW,qSeeL,qMatch,qDict];
  HL.qs=Array.from({length:10},(_,i)=>{const L=G.letters[Math.floor(Math.random()*G.letters.length)],w=L.w[Math.floor(Math.random()*L.w.length)];const f=mk[i%mk.length];return(canSpell(L)&&(f===qHearS||f===qMiss)?qSpell:f)(L,w)});
  HL.qs=shufA(HL.qs);HL.i=0;HL.score=0;show('hlesson');renderQ()}
@@ -449,7 +465,7 @@ function renderQ(){$('hlesson').classList.remove('shake');const q=HL.qs[HL.i],ko
   comb:ko?'합치면 어떤 글자가 될까요?':'Birleştir: hangi hece olur?',miss:ko?'들어 보고 빈칸에 들어갈 글자를 고르세요':'Dinle ve boş heceyi bul',
   match:ko?'소리를 먼저 눌러 듣고, 그 소리의 글자를 고르세요':'Önce bir sese dokun ve dinle, sonra o sesin harfini seç',
   spell:ko?'뜻을 보고 맞는 철자를 고르세요 (소리는 같아요!)':'Anlamına bak, doğru yazılışı seç (sesleri aynı!)',hearS:ko?'소리를 듣고 글자를 고르세요':'Dinle ve heceyi seç',readW:ko?'이 단어는 어떻게 읽을까요? 들어 보고 고르세요':'Bu kelime nasıl okunur? Dinleyip seç',
-  dict:ko?'들리는 글자를 손가락으로 써 보세요':'Duyduğun heceyi parmağınla yaz'}[q.t];
+  dict:ko?'들리는 글자를 손가락으로 써 보세요':'Duyduğun heceyi parmağınla yaz',fam:ko?'소리 말고 모양으로! 자음 삼형제':'Sesle değil şekille! Ünsüz kardeşler'}[q.t];
  HL.lock=false;HL.sel=null;HL.m=null;
  if(q.t==='match'){HL.m={l:null,r:null,done:0,miss:0};
   $('hlBody').innerHTML=`<div class="hcard q"><p class="qins">${ins}</p><div class="hmatch"><div>${q.auds.map((x,i)=>`<button class="hmbtn hmR" type="button" data-mr="${i}" aria-label="${ko?'소리':'ses'} ${i+1}">${SPK}<span>${i+1}</span></button>`).join('')}</div>
@@ -464,6 +480,7 @@ function renderQ(){$('hlesson').classList.remove('shake');const q=HL.qs[HL.i],ko
  let top='';
  if(q.t==='hearL'||q.t==='hearW'||q.t==='hearS')top=`<button class="hbigsay" type="button" data-say="${esc(q.say)}" aria-label="${ko?'다시 듣기':'Tekrar dinle'}">${SPK}</button>`;
  else if(q.t==='seeL')top=`<div class="hbig" lang="ko">${q.L.l}</div>`;
+ else if(q.t==='fam')top=`<p class="hfamq">${q.prompt}</p>`;
  else if(q.t==='spell')top=`<div class="hqword hspm">${esc(q.w[1])}</div><button class="say sm" type="button" data-say="${esc(q.w[0])}" aria-label="${ko?'듣기':'Dinle'}">${SPK}</button>`;
  else if(q.t==='readW')top=`<div class="hqword" lang="ko">${esc(q.w[0])}</div><span class="hmean">${esc(q.w[1])}</span>`;
  else if(q.t==='comb')top=`<div class="hcomb" lang="ko"><b class="${q.hi===0?'hl':''}">${q.parts[0]}</b><i>+</i><b class="${q.hi===1?'hl':''}">${q.parts[1]}</b><i>=</i><b class="qm">?</b></div>`;
@@ -481,7 +498,8 @@ function hAnswer(i){if(HL.lock||i==null)return;const q=HL.qs[HL.i],o=q.opts[i],L
  [...$('hlBody').querySelectorAll('.answer')].forEach((b,k)=>{if(q.opts[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('no');b.disabled=true});
  const pk=$('hlBody').querySelector('[data-act="pick"]');if(pk)pk.disabled=true;
  let fb=`<b lang="ko">${L.l}</b> = <span lang="ko">${esc(L.n)}</span>`+(q.w?` · <span lang="ko">${hiW(q.w[0],L.l)}</span> <small>${esc(q.w[1])}</small>`:''),say=q.w?q.w[0]:L.n;
- if(q.t==='comb'||q.t==='hearS'){fb=`<span lang="ko">${q.parts[0]} + ${q.parts[1]} = <em>${q.ans}</em></span>`;say=q.ans}
+ if(q.t==='fam'){fb=q.fb;say=q.fsay}
+ else if(q.t==='comb'||q.t==='hearS'){fb=`<span lang="ko">${q.parts[0]} + ${q.parts[1]} = <em>${q.ans}</em></span>`;say=q.ans}
  if(q.t==='miss'){const b=$('hlBody').querySelector('.hblank');if(b){b.textContent=[...q.w[0]][q.idx];b.classList.add('in')}}
  hResult(q,o.ok,fb,say)}
 function hMatchTap(side,i){const q=HL.qs[HL.i],m=HL.m;if(!m||HL.lock)return;const ko=S.lang==='ko';
@@ -1294,6 +1312,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.19','2026-12-02',{tr:["Hangıl ünsüzleri: sesi çok yakın kardeşler (ㄷ/ㅌ/ㄸ, ㄱ/ㅋ/ㄲ…) artık dinleme sorularında birlikte çıkmaz","Yeni soru türü: kardeşleri şekilden ayırt et (ㄷ + çizgi = ㅌ, ㄷ çift = ㄸ); ders kartında kardeşler karşılaştırması"],ko:['한글 자음: 소리가 아주 비슷한 삼형제(ㄷ/ㅌ/ㄸ, ㄱ/ㅋ/ㄲ…)는 듣기 문제 보기에 함께 나오지 않아요','새 문제 유형: 소리 말고 모양으로 구분 (ㄷ + 획 = ㅌ, ㄷ 두 번 = ㄸ), 글자 카드에 삼형제 비교 추가']}],
  ['9.18','2026-12-02',{tr:["Kartlar: kaydırırken kartın üzerinde Biliyorum/Bilmiyorum yazar ve köşedeki sayaç yanar"],ko:['카드: 밀 때 카드 위에 알아요/몰라요가 크게 뜨고 위쪽 모서리 카운터가 켜져요']}],
  ['9.17','2026-12-02',{tr:["Sonuç ekranında Deongi seni Korelilerin sık kullandığı ifadelerle övüyor: 잘했어!, 최고야!, 쓰담쓰담~ … (sesli, dokununca tekrar)"],ko:['결과 화면에서 덩이가 칭찬해요: 잘했어!, 최고야!, 쓰담쓰담~ 등 한국인이 자주 쓰는 표현 10가지 (음성, 누르면 다시 듣기)']}],
  ['9.16','2026-12-02',{tr:["Yapı oyunu 2 artık 'Deongi'nin evini kur': her doğru hecede eve bir parça eklenir, 9 hecede ev tamamlanır ve Deongi içeri taşınır 🏠"],ko:['구조 게임 2가 「덩이의 블록 집 짓기」로: 글자를 맞힐 때마다 집이 한 칸씩 올라가고, 9개를 다 맞히면 집 완성 & 덩이 입주 🏠']}],
