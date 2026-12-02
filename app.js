@@ -280,7 +280,7 @@ let HL=null;
 const tipOf=L=>{try{const r=RV.items['tip:'+L.l];if(r&&r.st==='edit'&&r.tr)return r.tr}catch(e){}return L.tr};
 function a0Stars(n){return '<span class="hst">'+[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</span>'}
 function openHangul(){S.a0=S.a0||{};renderHangul();show('hangul');$('hList').scrollTop=0}
-function renderHangul(){gtPre(A0L.map(x=>x.n),40);const ko=S.lang==='ko';S.a0=S.a0||{};
+function renderHangul(){gtPre(A0L.map(x=>x.n),12);const ko=S.lang==='ko';S.a0=S.a0||{};
  $('hTitle').textContent=ko?'A0 · 한글':'A0 · Hangıl';
  $('hSub').textContent=ko?'글자를 눌러 소리와 단어를 배우고, 미니 퀴즈로 확인해요.':'Bir harfe dokun: sesini ve kelimelerini öğren, sonra mini testle pekiştir.';
  const tot=A0L.reduce((a,L)=>a+(S.a0[L.l]||0),0);$('hStars').innerHTML=`<i class="on"></i><b>${tot}</b><small>/ ${A0L.length*3}</small>`;
@@ -1144,6 +1144,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.10','2026-12-02',{tr:["Hangıl (A0): sesler daha hızlı başlar (önceden indirme sadeleşti, aynı ses iki kez indirilmez)"],ko:['한글(A0): 음성 재생이 더 빨라짐 (미리 받기 정리, 같은 음성 중복 다운로드 방지)']}],
  ['9.9','2026-12-02',{tr:["Düzeltme: \"덩이'ye hoş geldiniz\"","Telefonun karanlık modu uygulamanın renklerini artık bozmaz"],ko:["수정: 「덩이'ye hoş geldiniz」 (튀르키예어 어미)",'휴대폰 다크 모드가 앱 색을 강제로 바꾸지 않도록 수정']}],
  ['9.8','2026-12-02',{tr:["Kartlar: kelime artık kendiliğinden okunmaz; kartı çevirip 🔊 düğmesine basınca okunur"],ko:['카드: 자동 음성 없음, 카드를 뒤집고 🔊 버튼을 눌렀을 때만 재생']}],
  ['9.7','2026-12-02',{tr:["Arka plan müziği artık yalnızca ana ekranda çalar; test, kartlar, yazma ve tüm çalışma ekranlarında müzik durur, derse odaklan (doğru/yanlış sesleri devam eder)"],ko:['배경음악은 이제 로비에서만: 퀴즈, 카드, 쓰기 등 공부 화면에서는 음악이 멈춰 공부에 집중 (정답·오답 효과음은 그대로)']}],
@@ -1649,7 +1650,7 @@ function weakAuto(){try{return !S.voice&&/Windows/i.test(navigator.userAgent)}ca
 function noKoVoice(){try{return speechSynthesis.getVoices().length>0&&!KOV.length||!('speechSynthesis' in window)}catch(e){return true}}
 function gtPre(list,max){try{if((S.voice!=='gt'&&!noKoVoice()&&!weakAuto())||navigator.onLine===false)return;
  [...new Set((list||[]).filter(Boolean).map(String))].slice(0,max||14).forEach((t,i)=>{const src=gtSrc(t);if(GTC.has(src)){const a=GTC.get(src);GTC.delete(src);GTC.set(src,a);return}
-  const a=new Audio();a.preload='auto';try{a.referrerPolicy='no-referrer'}catch(e){}GTC.set(src,a);setTimeout(()=>{if(GTC.get(src)!==a)return;a.src=src;try{a.load()}catch(e){}},i*60);
+  const a=new Audio();a.preload='auto';try{a.referrerPolicy='no-referrer'}catch(e){}GTC.set(src,a);setTimeout(()=>{if(GTC.get(src)!==a||a.src)return;a.src=src;try{a.load()}catch(e){}},i*140);
   while(GTC.size>90){const k=GTC.keys().next().value,o=GTC.get(k);if(o===GTcur)break;GTC.delete(k);try{o.removeAttribute('src');o.load()}catch(e){}}})}catch(e){}}
 const SILENT=(()=>{const n=800,b=new ArrayBuffer(44+n),d=new DataView(b),w=(o,t)=>{for(let k=0;k<t.length;k++)d.setUint8(o+k,t.charCodeAt(k))};
  w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);for(let k=0;k<n;k++)d.setUint8(44+k,128);
@@ -1682,7 +1683,7 @@ function speakGT(text){
   BGM.duck(true);const p=a.play();if(p&&p.catch)p.catch(onFail)};
  const pre=GTC.get(src);
  // önceden indirilmiş ses varsa onu çal (iOS engellerse normal yola dön)
- if(pre&&pre.readyState>=2&&!pre.error){playOn(pre,()=>{if(done)return;pre.onerror=null;GTA.src=src;playOn(GTA,fail)});return}
+ if(pre&&!pre.error&&(pre.readyState>=2||pre.networkState===2||pre.src===src)){if(!pre.src)pre.src=src;playOn(pre,()=>{if(done)return;pre.onerror=null;GTA.src=src;playOn(GTA,fail)});return}
  if(GTA.src!==src||GTA.readyState<2)GTA.src=src;playOn(GTA,fail)}
 function speak(text,force){
  if(!S.auto&&!force)return;lastSpeak=performance.now();
