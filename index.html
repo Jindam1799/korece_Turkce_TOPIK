@@ -501,8 +501,15 @@ body.ywide .app{max-width:none}
 .cardzone{flex:1;min-height:0;display:flex;position:relative}
 .cdrag{flex:1;min-height:0;display:flex;perspective:1200px;position:relative;touch-action:pan-y;will-change:transform}
 .cdrag.fly{transition:transform .28s ease-in,opacity .28s ease-in}.cdrag.back{transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-.cstamp{position:absolute;top:18px;z-index:5;padding:6px 14px;border:3px solid;border-radius:12px;font-weight:900;font-size:20px;background:#fffd;opacity:0;pointer-events:none;letter-spacing:.3px}
-.cstamp.yes{left:16px;color:#2f8a4f;border-color:#2f8a4f;transform:rotate(-12deg)}.cstamp.no{right:16px;color:#c8402e;border-color:#c8402e;transform:rotate(12deg)}
+.covl{position:absolute;inset:0;z-index:5;border-radius:24px;border:3px solid transparent;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;background:#fff;padding:20px;text-align:center}
+.covl b{font-size:clamp(26px,8vw,36px);font-weight:900;line-height:1.15}
+.covl.no{border-color:#e07a3c;color:#d0662a}.covl.yes{border-color:#2f9a6a;color:#23885a}
+.ccnt{display:flex;justify-content:space-between;align-items:center;flex:none;margin:0 0 6px;height:32px}
+.ccnt span{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;border:2px solid;font-weight:900;font-size:15px;transition:background .15s,color .15s,transform .15s;white-space:nowrap}
+.ccnt i{font-style:normal;font-size:14px;max-width:0;overflow:hidden;opacity:0;transition:max-width .2s,opacity .2s}
+.ccnt .no{border-color:#e07a3c;color:#d0662a;background:#fff}.ccnt .yes{border-color:#2f9a6a;color:#23885a;background:#fff}
+.ccnt .no.on{background:#e07a3c;color:#fff;transform:scale(1.06)}.ccnt .yes.on{background:#2f9a6a;color:#fff;transform:scale(1.06)}
+.ccnt span.on i{max-width:160px;opacity:1}
 .cswipe{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:2px 2px 0}
 .cswipe span{font-weight:900;font-size:14px;white-space:nowrap}.cswipe .no{color:#c8402e}.cswipe .yes{color:#2f8a4f}.cswipe .mid{font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;white-space:normal;line-height:1.3}
 .flip{position:relative;flex:1;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1);cursor:pointer;border:0;background:none;padding:0;text-align:center}
@@ -739,6 +746,7 @@ body.ywide .app{max-width:none}
 .rpraise b{font-size:20px;font-weight:900;color:#b33a2e}.rpraise small{font-size:13px;font-weight:700;color:#5b6b85}.rpraise .rps svg{width:16px;height:16px;color:#1f4f8f}
 .rpraise.pop{animation:rpop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes rpop{0%{transform:scale(.5);opacity:0}100%{transform:none;opacity:1}}
 #result .rhead .rmini{width:110px;height:120px}
+#cKnown{display:none}
 </style>
 </head>
 <body>
@@ -834,8 +842,9 @@ body.ywide .app{max-width:none}
  <section class="screen" id="cards" hidden>
   <div class="gtop"><button class="icon" id="cQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><span class="count" id="cCount"></span><span class="xp" id="cKnown"></span></div>
   <div class="lines"><div class="line"><i id="cProg"></i></div></div>
+  <div class="ccnt"><span class="no" id="cPNo"><b id="cNoN">0</b><i id="cNoL"></i></span><span class="yes" id="cPYes"><i id="cYesL"></i><b id="cYesN">0</b></span></div>
   <div class="cardzone">
-   <div class="cdrag" id="cDrag"><span class="cstamp no" id="cStNo"></span><span class="cstamp yes" id="cStYes"></span>
+   <div class="cdrag" id="cDrag"><div class="covl" id="cOvl"><b id="cOvlT"></b></div>
    <button class="flip" id="flip" aria-live="polite">
     <div class="face front"><span class="lbl" id="cUnit"></span><p class="big ko" id="cFront" lang="ko"></p><span class="tap" data-t="tapFlip"></span></div>
     <div class="face back"><div class="bko ko" id="cBackKo"></div><div class="mean" id="cBackTr"></div><ul class="plist" id="cPairs"></ul><span class="tap" data-t="tapBack"></span></div>
@@ -982,21 +991,21 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=192"></script>
-<script src="char.js?v=192"></script>
-<script src="data/a12.js?v=192"></script>
-<script src="data/b11.js?v=192"></script>
-<script src="data/b12.js?v=192"></script>
-<script src="data/b21.js?v=192"></script>
-<script src="data/b22.js?v=192"></script>
-<script src="data/c12.js?v=192"></script>
-<script src="data/topik1.js?v=192"></script>
-<script src="data/topik2.js?v=192"></script>
-<script src="data/hanja.js?v=192"></script>
-<script src="data/new_words.js?v=192"></script>
-<script src="data/a0.js?v=192"></script>
-<script src="scenes.js?v=192"></script>
-<script src="app.js?v=192"></script>
+<script src="config.js?v=193"></script>
+<script src="char.js?v=193"></script>
+<script src="data/a12.js?v=193"></script>
+<script src="data/b11.js?v=193"></script>
+<script src="data/b12.js?v=193"></script>
+<script src="data/b21.js?v=193"></script>
+<script src="data/b22.js?v=193"></script>
+<script src="data/c12.js?v=193"></script>
+<script src="data/topik1.js?v=193"></script>
+<script src="data/topik2.js?v=193"></script>
+<script src="data/hanja.js?v=193"></script>
+<script src="data/new_words.js?v=193"></script>
+<script src="data/a0.js?v=193"></script>
+<script src="scenes.js?v=193"></script>
+<script src="app.js?v=193"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

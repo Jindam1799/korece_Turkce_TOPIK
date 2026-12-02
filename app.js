@@ -811,7 +811,7 @@ function renderCard(){
  $('cBackKo').innerHTML=`<span>${esc(w.ko)}</span><button class="say sm" data-say="${esc(w.id)}" aria-label="${esc(t('listen'))}">${SPK}</button>`;
  $('cBackTr').textContent=w.tr;
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
- $('cSwNo').textContent='← '+t('kNoBtn').replace('↺ ','');$('cSwYes').textContent=t('kYesBtn').replace('✓ ','')+' →';$('cStNo').textContent=t('kNoBtn').replace('↺ ','')+' ✗';$('cStYes').textContent=t('kYesBtn');const dg=$('cDrag');dg.className='cdrag';dg.style.transform='';dg.style.opacity='';$('cStNo').style.opacity=0;$('cStYes').style.opacity=0;
+ $('cSwNo').textContent='← '+t('kNoBtn').replace('↺ ','');$('cSwYes').textContent=t('kYesBtn').replace('✓ ','')+' →';$('cNoL').textContent=t('kNoBtn').replace('↺ ','');$('cYesL').textContent=t('kYesBtn').replace('✓ ','');$('cNoN').textContent=deck.unknown.size;$('cYesN').textContent=deck.known;$('cOvl').className='covl';$('cOvl').style.opacity=0;$('cPNo').classList.remove('on');$('cPYes').classList.remove('on');const dg=$('cDrag');dg.className='cdrag';dg.style.transform='';dg.style.opacity='';
  gtPre([sayText(w),...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
 }
 // kart çevirme sesi: her çevirmede 스르륵 (hışırtı), anlam yüzü açılınca 뾰로롱 (ayrı <audio>, web sesi kapalı olsa da çalar)
@@ -833,7 +833,7 @@ function gcEv(p){try{const g=window.goatcounter;if(g&&g.count)g.count({path:p,ti
 function finishCards(){played=true;save();gcEv('tr/kart/'+S.lv);show('result');renderResult()}
 // kartı basılı tutup kaydır: sağa = biliyorum, sola = bilmiyorum
 {const dg=$('cDrag');let st=null,moved=false;
- const setX=dx=>{dg.style.transform=`translateX(${dx}px) rotate(${(dx/18).toFixed(2)}deg)`;const k=Math.min(1,Math.abs(dx)/90);$('cStYes').style.opacity=dx>0?k:0;$('cStNo').style.opacity=dx<0?k:0};
+ const setX=dx=>{dg.style.transform=`translateX(${dx}px) rotate(${(dx/18).toFixed(2)}deg)`;const k=Math.min(1,Math.abs(dx)/90),o=$('cOvl');o.className='covl'+(dx>0?' yes':dx<0?' no':'');$('cOvlT').textContent=dx>0?t('kYesBtn').replace('✓ ',''):t('kNoBtn').replace('↺ ','');o.style.opacity=Math.max(0,(Math.abs(dx)-12)/70).toFixed(2)>1?1:Math.max(0,(Math.abs(dx)-12)/70).toFixed(2);$('cPYes').classList.toggle('on',dx>30);$('cPNo').classList.toggle('on',dx<-30)};
  dg.addEventListener('pointerdown',e=>{if(e.button>0||!deck||dg.classList.contains('fly'))return;st={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,dx:0,drag:false};moved=false;dg.classList.remove('back')});
  dg.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
   if(!st.drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){st.drag=true;moved=true;try{dg.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>14){st=null;return}else return}
@@ -1294,6 +1294,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.18','2026-12-02',{tr:["Kartlar: kaydırırken kartın üzerinde Biliyorum/Bilmiyorum yazar ve köşedeki sayaç yanar"],ko:['카드: 밀 때 카드 위에 알아요/몰라요가 크게 뜨고 위쪽 모서리 카운터가 켜져요']}],
  ['9.17','2026-12-02',{tr:["Sonuç ekranında Deongi seni Korelilerin sık kullandığı ifadelerle övüyor: 잘했어!, 최고야!, 쓰담쓰담~ … (sesli, dokununca tekrar)"],ko:['결과 화면에서 덩이가 칭찬해요: 잘했어!, 최고야!, 쓰담쓰담~ 등 한국인이 자주 쓰는 표현 10가지 (음성, 누르면 다시 듣기)']}],
  ['9.16','2026-12-02',{tr:["Yapı oyunu 2 artık 'Deongi'nin evini kur': her doğru hecede eve bir parça eklenir, 9 hecede ev tamamlanır ve Deongi içeri taşınır 🏠"],ko:['구조 게임 2가 「덩이의 블록 집 짓기」로: 글자를 맞힐 때마다 집이 한 칸씩 올라가고, 9개를 다 맞히면 집 완성 & 덩이 입주 🏠']}],
  ['9.15','2026-12-02',{tr:["Kartlar: kartı basılı tutup sağa kaydır = Biliyorum, sola = Bilmiyorum (düğmeler kaldırıldı)"],ko:['카드: 누른 채로 오른쪽으로 밀면 알아요, 왼쪽은 몰라요 (버튼 삭제)']}],
