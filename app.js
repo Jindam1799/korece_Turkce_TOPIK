@@ -1379,6 +1379,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.25','2026-12-03',{tr:["Aslı'nın kontrolü uygulandı: 488 kelime incelendi, C1–C2'de 29 kelimenin anlamı ve eş kelimeleri düzeltildi"],ko:['아슬르 검수 반영: 488개 확인, C1–C2 29개 뜻·짝꿍어휘 수정']}],
  ['9.24','2026-12-03',{tr:["Deongi büyüdüğünde (Seviye 10+) kediler başına çıkmak yerine dibinde kıvrılıp uyuyor 💤"],ko:['덩이가 커지면(레벨 10 이상) 고양이가 머리 위 대신 덩이 옆에 웅크리고 낮잠을 자요 💤']}],
  ['9.23','2026-12-03',{tr:["Deongi'ye dokununca ya da Deongi takla atınca başındaki kedi irkilip yana doğru zıplayarak iner"],ko:['덩이를 누르거나 덩이가 구르면 머리 위 고양이가 깜짝 놀라 옆으로 폴짝 뛰어내려요']}],
  ['9.22','2026-12-03',{tr:["Kediler artık bazen Deongi'nin başına çıkıp oturuyor 🐈 (Deongi'ye dokununca atlar); sahildeki kedinin yeri her seferinde değişir","Kediler ekranın kenarından çıkıp gidiyor, sonra başka renkte yeni kediler geliyor (bazen 1, bazen 2)"],ko:['고양이가 가끔 덩이 머리 위에 올라가 앉아요 🐈 (덩이를 누르면 뛰어내려요), 바닷가에 앉은 고양이 위치도 매번 바뀌어요','고양이가 화면 밖으로 걸어 나가고, 잠시 뒤 다른 색 고양이가 들어와요 (한 마리 또는 두 마리)']}],

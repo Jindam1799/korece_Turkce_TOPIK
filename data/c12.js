@@ -83,13 +83,13 @@
 우려|endişe, kaygı|우려를 표하다=endişesini dile getirmek;우려가 커지다=endişe artmak
 위축되다|sinmek, daralmak|경기가 위축되다=ekonomi daralmak;마음이 위축되다=içine kapanmak
 정서|duygu dünyası, ruh hâli|정서가 안정되다=duygusal olarak dengeli olmak;한국인의 정서=Korelilerin duyarlılığı
-허탈감|boşluk hissi, hayal kırıklığı|허탈감에 빠지다=boşluğa düşmek;허탈감을 느끼다=bomboş hissetmek
-자괴감|kendinden utanma|자괴감이 들다=kendinden utanmak;자괴감에 빠지다=kendini yerden yere vurmak
+허탈감|boşluk hissi, hayal kırıklığı|허탈감에 빠지다=boşluğa düşmek;허탈감을 느끼다=boşluk/anlamsız hissetmek
+자괴감|kendinden utanma|자괴감이 들다=kendinden utanmak;자괴감에 빠지다=kendini yerden yere vurmak (kendini küçümsemek)
 열등감|aşağılık duygusu|열등감을 느끼다=kendini aşağı görmek;열등감에 시달리다=aşağılık duygusuyla boğuşmak
 상실감|kayıp duygusu|상실감이 크다=büyük bir kayıp hissetmek;상실감을 극복하다=kayıp duygusunu atlatmak
 뿌듯함|gurur, içi dolu hissetme|뿌듯함을 느끼다=içi gururla dolmak;뿌듯한 마음=gururlu bir his
-서운함|kırgınlık|서운함을 느끼다=kırılmak;서운함을 털어놓다=kırgınlığını dile getirmek
-조바심|sabırsızlık, huzursuz bekleyiş|조바심이 나다=sabırsızlanmak;조바심을 내다=içi içine sığmamak
+서운함|kırgınlık|서운함을 느끼다=kırılmak, gücenmek;서운함을 털어놓다=kırgınlığını dile getirmek
+조바심|sabırsızlık, huzursuz bekleyiş|조바심이 나다=sabırsızlanmak;조바심을 내다=telaşlanmak (endişeyle acele etmek)
 현타|gerçekle yüzleşme anı (argo)|현타가 오다=birden gerçeği fark edip boşluğa düşmek;현타를 느끼다=gerçeklik çarpması yaşamak
 #가정·일상생활 (ev ve günlük yaşam)
 한가하다|boş olmak, müsait olmak|오늘은 한가하다=bugün boş olmak;한가한 시간=boş vakit
@@ -106,12 +106,12 @@
 전세|dayanak|전세를 얻다=kira depozitolu ev tutmak;전셋집=depozitolu kiralık ev
 정착|yerleşme, çözüm|정착하다=yerleşmek;정착 생활=yerleşik yaşam
 가계부|ev bütçe defteri|가계부를 쓰다=bütçe defteri tutmak;가계부를 정리하다=ev bütçesini düzenlemek
-이웃사촌|yakın komşu|이웃사촌처럼 지내다=akraba gibi komşuluk etmek;먼 친척보다 이웃사촌=uzak akrabadan iyidir yakın komşu
-층간 소음|kat arası gürültü|층간 소음 문제=üst kat gürültüsü sorunu;층간 소음에 시달리다=üst kat gürültüsünden bıkmak
-살림살이|ev eşyası, ev geçimi|살림살이가 넉넉하다=geçimi rahat olmak;살림살이를 장만하다=ev eşyası edinmek
+이웃사촌|yakın komşu|이웃사촌처럼 지내다=akraba gibi komşuluk etmek;먼 친척보다 이웃사촌=yakın komşu uzak akrabadan iyidir (deyim)
+층간 소음|kat arası gürültü|층간 소음 문제=katlar arası gürültü sorunu;층간 소음에 시달리다=üst kat gürültüsünden bıkmak
+살림살이|ev eşyası, ev geçimi|살림살이가 넉넉하다=ev geçimi rahat olmak (maddi);살림살이를 장만하다=ev eşyası edinmek
 독립|bağımsızlık, evden ayrılma|부모로부터 독립하다=aileden ayrılıp bağımsız yaşamak;경제적 독립=ekonomik bağımsızlık
 집안일|ev işi|집안일을 돕다=ev işine yardım etmek;집안일을 나누다=ev işlerini paylaşmak
-끼니|öğün|끼니를 거르다=öğün atlamak;끼니를 때우다=bir şeyle karın doyurmak
+끼니|öğün|끼니를 거르다=öğün atlamak;끼니를 때우다=öğün geçiştirmek (atıştırma vb)
 #건강·의료 (sağlık ve tıp)
 목숨|yaşam, hayat|목숨을 걸다=canını ortaya koymak;목숨을 구하다=hayat kurtarmak
 뱃속|zihin, akıl|뱃속이 편하다=midesi rahat olmak;뱃속의 아기=karnındaki bebek
@@ -134,13 +134,13 @@
 치료법|muayene, tedavi|새로운 치료법=yeni tedavi yöntemi;치료법을 개발하다=tedavi yöntemi geliştirmek
 해|zarar|해가 뜨다=güneşin doğması;해가 지다=güneşin batması
 확산|yayılma|감염 확산=enfeksiyonun yayılması;확산되다=yayılmak
-후유증|sekel, yan etki (sonradan)|후유증이 남다=kalıcı etki bırakmak;후유증에 시달리다=hastalığın sonrasıyla uğraşmak
+후유증|sekel, yan etki (sonradan)|후유증이 남다=kalıcı etki bırakmak;후유증에 시달리다=sonradan çıkan olumsuz etkilerden muzdarip olmak
 처방|reçete|처방을 받다=reçete almak;처방전=reçete kâğıdı
 재활|rehabilitasyon|재활 치료=fizik tedavi;재활에 성공하다=rehabilitasyonu başarmak
 과로|aşırı çalışma, yorgunluk|과로로 쓰러지다=aşırı yorgunluktan yığılmak;과로를 피하다=kendini fazla yormamak
 완치|tam iyileşme|완치되다=tamamen iyileşmek;완치 판정을 받다=tamamen iyileştiği onaylanmak
 합병증|komplikasyon|합병증이 생기다=komplikasyon gelişmek;합병증을 예방하다=komplikasyonu önlemek
-예후|prognoz, hastalığın seyri|예후가 좋다=iyileşme beklentisi iyi olmak;예후를 지켜보다=seyrini izlemek
+예후|prognoz, hastalığın seyri|예후가 좋다=iyileşme beklentisi iyi olmak;예후를 지켜보다=hastalığın seyrini izlemek
 #음식·요리 (yemek ve mutfak)
 젓다|karıştırmak, çırpmak|커피를 젓다=kahveyi karıştırmak;숟가락으로 젓다=kaşıkla karıştırmak
 가루|toz, toz hâlindeki madde|밀가루=un;가루약=toz ilaç
@@ -154,10 +154,10 @@
 조리법|tarif, pişirme yöntemi|조리법을 따르다=tarife uymak;간단한 조리법=basit tarif
 발효|fermantasyon|발효 식품=fermente gıda;발효시키다=mayalandırmak
 식감|ağızdaki doku, kıvam|식감이 쫄깃하다=sakız gibi esnek olmak;식감이 부드럽다=yumuşak dokulu olmak
-제철|mevsimi (meyve/sebze)|제철 과일=mevsim meyvesi;제철 음식을 먹다=mevsiminde yemek
-감칠맛|umami, iştah açıcı lezzet|감칠맛이 나다=lezzetli bir tat vermek;감칠맛을 더하다=lezzet katmak
+제철|mevsimi (meyve/sebze)|제철 과일=mevsim meyvesi;제철 음식을 먹다=mevsiminde yetişen ürün tüketmek
+감칠맛|kendine özgü tat, iştah açıcı lezzet|감칠맛이 나다=yoğun bir lezzet vermek;감칠맛을 더하다=lezzet katmak
 군침|ağız sulanması|군침이 돌다=ağzı sulanmak;군침을 삼키다=yutkunmak (iştahla)
-손맛|el lezzeti (yemekte)|어머니의 손맛=annenin el lezzeti;손맛이 좋다=eli lezzetli olmak
+손맛|el lezzeti (yemek)|어머니의 손맛=annenin el lezzeti;손맛이 좋다=eli lezzetli olmak
 #쇼핑·소비 (alışveriş ve tüketim)
 품질|kalite, nitelik|품질이 좋다=kalitesi iyi olmak;품질 관리=kalite kontrol
 가입|üyelik, kayıt, katılım, katılmak|회원 가입=üye kaydı;보험에 가입하다=sigorta yaptırmak
@@ -174,14 +174,14 @@
 싼값|düşük|싼값에 사다=ucuza almak;싼값으로 팔다=ucuza satmak
 잔돈|değişim|잔돈으로 바꾸다=bozuk paraya çevirmek;잔돈이 없다=bozuk para olmamak
 -짜리|değer|만 원짜리=on bin wonluk;두 살짜리=iki yaşındaki
-충동구매|dürtüsel alışveriş|충동구매를 하다=düşünmeden almak;충동구매를 줄이다=dürtüsel alışverişi azaltmak
+충동구매|ani, dürtüsel alışveriş|충동구매를 하다=düşünmeden almak;충동구매를 줄이다=plansız alışverişi azaltmak
 과소비|aşırı tüketim|과소비를 줄이다=aşırı tüketimi azaltmak;과소비 풍조=aşırı tüketim eğilimi
-가성비|fiyat/performans|가성비가 좋다=fiyat/performansı iyi olmak;가성비를 따지다=fiyat/performansa bakmak
+가성비|fiyat/performans|가성비가 좋다=fiyat/performansı iyi olmak;가성비를 따지다=fiyat/performans değerlendirmesi yapmak
 반품|iade|반품하다=iade etmek;반품 기간=iade süresi
 정가|liste fiyatı|정가대로 팔다=liste fiyatına satmak;정가보다 싸다=etiket fiyatından ucuz olmak
 소비 심리|tüketici eğilimi|소비 심리가 위축되다=tüketici güveni düşmek;소비 심리를 자극하다=tüketimi teşvik etmek
 할부|taksit|할부로 사다=taksitle almak;무이자 할부=faizsiz taksit
-품절|stokta kalmama|품절되다=tükenmek;품절 대란=tükenme çılgınlığı
+품절|stokta tükenme|품절되다=tükenmek;품절 대란=yok satma çılgınlığı (hızlı tükenme)
 #교육·학교 (eğitim ve okul)
 고등|yüksek|고등학교=lise;고등 교육=yükseköğretim
 교양|kültür|교양 프로그램=kültür programı;교양을 쌓다=kültür edinmek
@@ -217,12 +217,12 @@
 표준어|standart|표준어를 쓰다=standart dil kullanmak;표준어와 사투리=standart dil ve şive
 -학|çalışma|경제학=iktisat;언어학=dilbilim
 깨우치다|kavratmak, idrak ettirmek|잘못을 깨우치다=yanlışını kavratmak;진리를 깨우치다=gerçeği idrak ettirmek
-진로|kariyer yolu, gelecek yönü|진로를 정하다=gelecek yolunu belirlemek;진로 상담=kariyer danışmanlığı
+진로|kariyer yolu, mesleki yönelim|진로를 정하다=kariyer yolunu belirlemek;진로 상담=kariyer danışmanlığı
 사교육|özel ders (okul dışı)|사교육비=özel ders masrafı;사교육에 의존하다=özel derse bağımlı olmak
-학점|kredi, not (üniversite)|학점을 따다=kredi almak;학점이 높다=notları yüksek olmak
+학점|ders kredisi, not (üniversite)|학점을 따다=ders kredisi almak;학점이 높다=notları yüksek olmak
 논문|tez, makale|논문을 쓰다=tez yazmak;논문을 발표하다=makale sunmak
 수강|ders alma|수강 신청=ders kaydı;수강하다=derse kayıt olmak
-학구열|öğrenme tutkusu|학구열이 높다=öğrenme isteği yüksek olmak;학구열을 불태우다=hırsla çalışmak
+학구열|öğrenme tutkusu|학구열이 높다=öğrenme isteği yüksek olmak;학구열을 불태우다=öğrenme tutkusunu ortaya koymak
 #직장·직업 (iş hayatı ve meslekler)
 경영|yönetim|경영 위기=yönetim krizi;경영을 맡다=yönetimi üstlenmek
 관리|yönetim|건강 관리=sağlık bakımı;관리를 잘하다=iyi yönetmek
@@ -389,7 +389,7 @@
 소외|dışlanma, yabancılaşma|소외 계층=dezavantajlı kesim;소외감을 느끼다=dışlanmış hissetmek
 양극화|kutuplaşma|소득 양극화=gelir kutuplaşması;양극화가 심해지다=kutuplaşma derinleşmek
 허용하다|izin vermek|변경을 허용하다=değişikliğe izin vermek;허용 범위=izin verilen sınır
-고령화|yaşlanma (toplum)|고령화 사회=yaşlanan toplum;고령화가 진행되다=nüfus yaşlanmak
+고령화|yaşlanma (toplum)|고령화 사회=yaşlanan toplum;고령화가 진행되다=nüfus yaşlanması
 초고령 사회|süper yaşlı toplum|초고령 사회에 진입하다=süper yaşlı topluma girmek;초고령 사회 대비=yaşlı topluma hazırlık
 인구 절벽|nüfus uçurumu|인구 절벽에 직면하다=nüfus uçurumuyla karşılaşmak;인구 절벽 위기=nüfus düşüşü krizi
 기본 소득|temel gelir|기본 소득을 도입하다=temel gelir uygulamak;기본 소득 제도=temel gelir sistemi
@@ -435,7 +435,7 @@
 시인|şair|유명한 시인=ünlü şair;시인의 작품=şairin eseri
 흥행|gişe başarısı|흥행에 성공하다=gişede başarılı olmak;흥행 기록=gişe rekoru
 걸작|başyapıt|불후의 걸작=ölümsüz başyapıt;걸작을 남기다=başyapıt bırakmak
-덕질|hayranlık uğraşı (fandom)|덕질을 하다=bir şeyin hayranı olarak uğraşmak;덕질에 빠지다=fanlığa dalmak
+덕질|hayranlık tutkusu (fandom)|덕질을 하다=hayranlık yapmak (fanlık);덕질에 빠지다=hayranlığa kapılmak (fan)
 #언론·미디어 (basın ve medya)
 등장|görünüş, ortaya çıkma|등장인물=karakter (hikâyede);등장하다=ortaya çıkmak, sahneye çıkmak
 응답|cevap|설문 응답=anket cevabı;응답하다=yanıt vermek
@@ -482,10 +482,10 @@
 연구소|araştırma|연구소에서 일하다=araştırma enstitüsünde çalışmak;국립 연구소=ulusal enstitü
 혁신|inovasyon, yenilik|기술 혁신=teknolojik yenilik;혁신을 이루다=yenilik gerçekleştirmek
 보안|güvenlik (bilişim)|보안을 강화하다=güvenliği sıkılaştırmak;보안 프로그램=güvenlik yazılımı
-발명|icat|발명하다=icat etmek;위대한 발명=büyük icat
+발명|icat|발명하다=icat etmek;위대한 발명=büyük icat, buluş
 데이터|veri|데이터를 분석하다=veri analiz etmek;데이터를 수집하다=veri toplamak
 알고리즘|algoritma|추천 알고리즘=öneri algoritması;알고리즘을 설계하다=algoritma tasarlamak
-검증|doğrulama|검증을 거치다=doğrulamadan geçmek;사실 검증=gerçek kontrolü
+검증|doğrulama, denetleme, teyit|검증을 거치다=doğrulamadan geçmek (denetim);사실 검증=olgu/gerçeklik doğrulama
 자율 주행|otonom sürüş|자율 주행 자동차=sürücüsüz araba;자율 주행 기술=otonom sürüş teknolojisi
 #환경·자연·날씨 (çevre, doğa, hava)
 공기|hava|신선한 공기=temiz hava;공기가 맑다=hava temiz olmak
@@ -511,11 +511,11 @@
 재활용|geri dönüşüm|재활용 쓰레기=geri dönüşüm atığı;재활용하다=geri dönüştürmek
 파괴|yıkım|환경 파괴=çevre tahribatı;파괴하다=yıkmak
 지속 가능하다|sürdürülebilir olmak|지속 가능한 발전=sürdürülebilir kalkınma;지속 가능한 사회=sürdürülebilir toplum
-탄소|karbon|탄소 배출=karbon salımı;탄소 중립=karbon nötr
+탄소|karbon|탄소 배출=karbon salımı;탄소 중립=karbon nötrlüğü (karbon salınım sıfırlanması)
 멸종|nesli tükenme|멸종 위기=nesli tükenme tehlikesi;멸종되다=nesli tükenmek
-폭염|sıcak hava dalgası|폭염 경보=aşırı sıcak uyarısı;폭염이 계속되다=sıcak dalgası sürmek
+폭염|sıcak hava dalgası|폭염 경보=aşırı sıcak uyarısı;폭염이 계속되다=sıcak hava dalgası sürmek
 미세 먼지|ince toz (hava kirliliği)|미세 먼지 농도=ince toz yoğunluğu;미세 먼지가 심하다=hava kirliliği yoğun olmak
-생물 다양성|biyolojik çeşitlilik|생물 다양성을 보전하다=biyoçeşitliliği korumak;생물 다양성 감소=biyoçeşitlilik kaybı
+생물 다양성|biyolojik çeşitlilik|생물 다양성을 보전하다=biyoçeşitliliği korumak;생물 다양성 감소=biyoçeşitliliğin azalması
 기후 위기|iklim krizi|기후 위기에 대응하다=iklim krizine karşı önlem almak;기후 위기 극복=iklim krizini aşma
 #교통·여행·장소 (ulaşım, seyahat, yerler)
 건설|inşaat, yapı|건설 현장=inşaat alanı;도로를 건설하다=yol inşa etmek
@@ -551,9 +551,9 @@
 우회전|hak|우회전하다=sağa dönmek;우회전 금지=sağa dönüş yasak
 운반|ulaşım|짐을 운반하다=yük taşımak;운반 비용=taşıma ücreti
 운행|kamusal|버스 운행=otobüs seferi;운행을 중단하다=seferi durdurmak
-정체|trafik sıkışıklığı|교통 정체=trafik tıkanıklığı;정체가 풀리다=trafik açılmak
-우회|dolambaçlı yol, sapma|우회하다=yolu dolanmak;우회 도로=alternatif yol
-경유|aktarma, üzerinden geçme|경유하다=üzerinden geçmek;경유 항공편=aktarmalı uçuş
+정체|trafik sıkışıklığı|교통 정체=trafik sıkışıklığı;정체가 풀리다=trafik açılmak
+우회|dolambaçlı yol, güzergah değişikliği|우회하다=güzergah değiştirmek;우회 도로=alternatif yol
+경유|aktarma, üzerinden geçme|경유하다=aktarma yapmak, bir yer üzerinden geçmek;경유 항공편=aktarmalı uçuş
 명소|ünlü yer, turistik yer|관광 명소=turistik yer;명소를 둘러보다=ünlü yerleri gezmek
 숙박|konaklama|숙박 시설=konaklama tesisi;숙박비=konaklama ücreti
 #생각·개념 (düşünce ve kavramlar)
