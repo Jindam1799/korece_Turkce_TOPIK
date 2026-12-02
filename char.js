@@ -794,58 +794,70 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
     const leaf=(x,y,angle,size=1,fill='#648e52')=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})"><path d="M0 0Q-24 -24 0 -58Q26 -26 0 0Z" fill="${fill}" stroke="#416e42" stroke-width="1.3"/><path d="M0 -3V-50M0 -20L-10 -30M0 -30L9 -40" stroke="#b5c695" stroke-width="1" fill="none"/></g>`;
     let art='';
     if(kind==='seed'){
-      art='<path d="M91 97C53 108 50 152 68 176C87 199 119 177 124 148C126 125 109 104 91 97Z" fill="#b89360" stroke="#745432" stroke-width="3"/><path d="M91 108Q70 147 84 174" stroke="#e4c99c" stroke-width="4" fill="none"/><path d="M100 122L112 130M99 173L112 163" stroke="#957040" fill="none"/>';
+      art='<ellipse cx="91" cy="190" rx="30" ry="4" fill="#35503a" opacity=".16"/><path d="M91 96C52 107 48 152 67 177C87 201 121 178 126 148C128 124 110 103 91 96Z" fill="#8a6a40"/><path d="M91 100C56 110 53 151 70 174C88 196 117 176 121 148C123 126 107 106 91 100Z" fill="#b89360"/><path d="M84 106C66 118 60 140 66 158Q72 130 92 108Z" fill="#d4b383" opacity=".8"/><path d="M92 108Q71 147 85 174" stroke="#ead3a8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M108 126l10 6M104 166l9 -8" stroke="#8a6a40" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>';
     }else if(kind==='sprout'){
-      art='<path d="M89 178Q94 147 91 105" stroke="#668954" stroke-width="9" fill="none"/>'+leaf(91,112,-57,.9)+leaf(92,103,52,.8)+'<ellipse cx="90" cy="156" rx="31" ry="37" fill="#c5ab7f" stroke="#9c8058" stroke-width="2"/><path d="M76 185Q82 164 78 136" stroke="#e3d1ad" stroke-width="2" fill="none"/>';
+      const nl=(x,y,an,sc,c)=>`<g transform="translate(${x} ${y}) rotate(${an}) scale(${sc})"><path d="M0 0Q-24 -26 0 -60Q26 -28 0 0Z" fill="${mixHex(c,'#1d3320',.25)}"/><path d="M0 0Q-24 -26 0 -60Z" fill="${c}"/><path d="M0 -4Q-2 -30 0 -54" stroke="${mixHex(c,'#fffbe0',.5)}" stroke-width="1.6" fill="none"/></g>`;
+      art='<ellipse cx="90" cy="192" rx="32" ry="4" fill="#35503a" opacity=".16"/><path d="M90 160Q94 136 91 104" stroke="#4f7a3e" stroke-width="7" fill="none" stroke-linecap="round"/>'+nl(91,112,-57,.9,'#6fae54')+nl(92,103,52,.8,'#8cc66a');
+      art+='<ellipse cx="90" cy="158" rx="32" ry="38" fill="#9c7f55"/><ellipse cx="89" cy="155" rx="29" ry="35" fill="#c9ad80"/><path d="M72 136Q66 156 72 176Q70 150 86 128Z" fill="#e0c79c" opacity=".8"/><path d="M90 126Q80 156 88 186" stroke="#e8d3ac" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>';
     }else if(kind==='petal'){
-      art='<path d="M90 191Q103 145 90 111" stroke="#547443" stroke-width="8" fill="none"/>'+leaf(95,162,-59,.9)+leaf(94,148,62,.78);
+      const nl=(x,y,an,sc,c='#6f9e57')=>`<g transform="translate(${x} ${y}) rotate(${an}) scale(${sc})"><path d="M0 0Q-24 -26 0 -60Q26 -28 0 0Z" fill="${mixHex(c,'#1d3320',.25)}"/><path d="M0 0Q-24 -26 0 -60Z" fill="${c}"/><path d="M0 -4Q-2 -30 0 -54" stroke="${mixHex(c,'#fffbe0',.5)}" stroke-width="1.6" fill="none"/></g>`;
+      art='<ellipse cx="90" cy="192" rx="34" ry="4.5" fill="#35503a" opacity=".16"/><path d="M90 191Q100 150 90 112" stroke="#4f7a3e" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 190Q97 150 88 114" stroke="#6f9a52" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>'+nl(95,166,-62,.85)+nl(93,150,60,.72,'#7cab5f');
+      const petalRing=(n,len,wid,c1,c2,rotOff=0,cy=91)=>{let o='';for(let i=0;i<n;i++){const an=i*360/n+rotOff;o+=`<g transform="rotate(${an} 90 ${cy})"><path d="M90 ${cy}C${90-wid} ${cy-len*.35} ${90-wid*.8} ${cy-len*.95} 90 ${cy-len}C${90+wid*.8} ${cy-len*.95} ${90+wid} ${cy-len*.35} 90 ${cy}Z" fill="${c1}"/><path d="M90 ${cy-len*.18}C${90-wid*.55} ${cy-len*.45} ${90-wid*.5} ${cy-len*.88} 90 ${cy-len*.93}C${90+wid*.2} ${cy-len*.8} ${90+wid*.15} ${cy-len*.45} 90 ${cy-len*.18}Z" fill="${c2}"/></g>`}return o};
       if(!adult){
-        const petals=level>=5?8:5;
-        for(let i=0;i<petals;i++)art+=`<ellipse cx="90" cy="61" rx="19" ry="30" fill="${i%2?'#eab4b3':'#f4d2c0'}" stroke="#c99191" stroke-width="1" transform="rotate(${i*360/petals} 90 91)"/>`;
-        art+=C(90,91,24,'#efce83');
+        const pn=level>=5?8:6;
+        art+=petalRing(pn,58,20,'#e59aa6','#f8cfd2',0)+petalRing(pn,44,15,'#f0b2bb','#fde4e4',180/pn);
+        art+=`<circle cx="90" cy="93" r="25" fill="#d9a441"/><circle cx="90" cy="91" r="23" fill="#f1c95c"/><circle cx="84" cy="85" r="10" fill="#f8de8e"/>`;
+        for(let i=0;i<10;i++)art+=C(90+Math.cos(i*.63)*17,91+Math.sin(i*.63)*17,1.6,'#c98f2e');
       }else if(route==='sunflower'){
-        for(let layer=0;layer<2;layer++)for(let i=0;i<17;i++)art+=`<path d="M90 77Q67 30 89 8Q109 35 92 77" fill="${layer?'#efc843':'#dba331'}" stroke="#c29125" stroke-width=".7" transform="rotate(${i*360/17+layer*11} 90 85) ${layer?'translate(9 8) scale(.9)':''}"/>`;
-        art+=C(90,85,35,'#694c2e');
-        for(let r=9;r<=30;r+=7)for(let i=0;i<20;i++)art+=C(90+Math.cos(i*.314+r)*r,85+Math.sin(i*.314+r)*r,1.25,'#c99e56');
+        art+=petalRing(22,72,11,'#e0a52c','#f6d257',0,86)+petalRing(18,60,10,'#eab83a','#fbe27a',8,86);
+        art+=`<circle cx="90" cy="88" r="38" fill="#5a3b22"/><circle cx="90" cy="86" r="35" fill="#7a5130"/><circle cx="82" cy="78" r="16" fill="#8f6238" opacity=".8"/>`;
+        for(let k=1;k<120;k++){const r=2.9*Math.sqrt(k),an=k*2.39996;if(r>32)break;art+=C(90+Math.cos(an)*r,86+Math.sin(an)*r,1.3,k%3?'#c99e56':'#3e2716')}
       }else if(route==='rose'){
-        for(let i=0;i<10;i++)art+=`<path d="M90 91Q31 83 41 42Q80 5 119 42Q150 83 90 91Z" fill="${i%2?'#bb6578':'#d48694'}" stroke="#a8566d" stroke-width="1.4" transform="rotate(${i*36} 90 86) translate(${i*1.7} ${i*1.6}) scale(${1-i*.036})"/>`;
-        art+='<path d="M67 79Q86 52 112 75Q126 102 98 112Q76 120 66 96Q63 72 86 72Q109 71 105 91Q99 105 84 94" fill="#c27488" stroke="#e7acb6" stroke-width="5"/>';
+        art+=nl(76,128,-80,.55,'#5f8f4c')+nl(104,128,80,.55,'#5f8f4c');
+        art+=`<circle cx="90" cy="88" r="44" fill="#a8455e"/>`;
+        for(let i=0;i<6;i++)art+=`<g transform="rotate(${i*60} 90 88)"><path d="M90 88C60 84 46 60 58 46C70 34 86 40 90 50C94 40 110 34 122 46C134 60 120 84 90 88Z" fill="${i%2?'#c8607a':'#d4768c'}"/><path d="M90 84C70 78 62 62 70 54C78 48 86 52 90 60Z" fill="#e39aaa" opacity=".8"/></g>`;
+        art+=`<circle cx="90" cy="88" r="26" fill="#b84d68"/><path d="M90 66C108 66 116 80 110 94C104 106 86 108 78 98C70 88 76 76 88 76C98 76 102 86 96 92" fill="none" stroke="#e8a4b2" stroke-width="5" stroke-linecap="round"/><path d="M90 66C74 66 64 78 66 90" fill="none" stroke="#9c3a54" stroke-width="3" stroke-linecap="round"/>`;
       }else{
-        for(let i=0;i<5;i++)art+=`<path d="M90 91Q51 71 51 40Q57 22 75 29Q93 7 115 31Q134 61 90 91Z" fill="${i%2?'#d4b2ce':'#e7c5db'}" stroke="#ba8fb4" stroke-width="1.5" transform="rotate(${i*72} 90 91)"/>`;
-        for(let i=0;i<5;i++)art+=`<path d="M90 92L81 57L97 64Z" fill="#a34e79" transform="rotate(${i*72} 90 91)"/>`;
-        art+='<path d="M91 89L103 56" stroke="#f0d9bc" stroke-width="7"/>';
-        for(const [x,y] of [[101,55],[106,52],[105,60],[99,61],[109,58]])art+=C(x,y,3,'#e7c25c');
+        for(let i=0;i<5;i++)art+=`<g transform="rotate(${i*72} 90 91)"><path d="M90 91C54 78 44 44 58 30C70 20 84 26 90 36C98 24 114 20 124 32C136 50 124 78 90 91Z" fill="#cf8fbf"/><path d="M90 86C64 74 58 50 66 40C74 32 84 36 90 46C96 36 108 32 116 40C124 52 116 74 90 86Z" fill="#ecc6e0"/><path d="M90 91L80 62M90 91L90 58M90 91L100 62" stroke="#b0447e" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></g>`;
+        art+=`<circle cx="90" cy="91" r="15" fill="#b0447e"/><circle cx="90" cy="91" r="9" fill="#8f2f62"/><path d="M92 88L106 56" stroke="#f4e3c4" stroke-width="5" stroke-linecap="round"/>`;
+        for(const [x,y] of [[105,54],[110,51],[109,59],[102,59],[113,56],[107,48]])art+=C(x,y,2.8,'#f0c84e');
       }
     }else if(kind==='mushroom'){
+      art='<ellipse cx="91" cy="192" rx="40" ry="5" fill="#35503a" opacity=".16"/>';
       if(adult&&route==='reishi'){
-        art='<path d="M101 99Q89 148 104 189" stroke="#854c30" stroke-width="23" fill="none" stroke-linecap="round"/>';
-        art+='<path d="M101 115C40 142 11 111 20 71C28 41 62 23 88 43C112 15 159 40 165 78C169 109 143 129 101 115Z" fill="#b06b38" stroke="#e8cfa4" stroke-width="9"/>';
-        art+='<path d="M98 107C51 125 27 104 31 78C39 53 64 42 87 57C111 33 147 50 151 80C155 104 128 116 98 107Z" fill="#9c482d" stroke="#cc995c" stroke-width="7"/><path d="M96 98C56 111 43 94 51 75C61 61 76 62 89 74C111 55 134 64 135 86C135 104 112 106 96 98Z" fill="#743e2b" stroke="#b97340" stroke-width="5"/>';
+        art+='<path d="M98 110Q86 150 102 190" stroke="#6b3a22" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M93 116Q84 150 96 186" stroke="#9a5a36" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>';
+        const sh='M101 118C38 144 8 112 18 70C27 38 62 20 88 42C113 12 162 38 167 78C171 110 144 132 101 118Z';
+        art+=`<path d="${sh}" fill="#e6c48a"/><path d="M100 112C44 134 20 106 28 74C36 48 64 34 88 52C112 28 152 46 156 80C160 106 136 124 100 112Z" fill="#c8793a"/><path d="M99 104C54 120 36 98 42 76C49 58 70 50 88 64C110 44 140 58 143 82C146 102 128 114 99 104Z" fill="#9c4a28"/><path d="M98 96C66 106 54 92 58 78C63 66 76 64 88 74C106 60 126 70 128 84C130 98 118 104 98 96Z" fill="#7a3418"/>`;
+        art+='<path d="M40 70C50 50 70 44 84 54M108 50C126 44 146 54 152 70" stroke="#f3d9a8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><ellipse cx="72" cy="66" rx="14" ry="5" fill="#fff" opacity=".18" transform="rotate(-20 72 66)"/>';
       }else{
-        art='<path d="M76 97Q68 145 63 182Q91 198 117 182Q108 137 105 97Z" fill="#dfcfac" stroke="#b59b77" stroke-width="2"/>';
-        for(let x=74;x<=106;x+=8)art+=`<path d="M${x} 132L${x-5} 180" stroke="#b3a080" stroke-width="1.5"/>`;
-        art+=`<path d="M21 111Q28 44 89 42Q151 44 160 111Q94 131 21 111Z" fill="${adult&&route==='horn'?'#847264':'#a98458'}" stroke="#69533a" stroke-width="2"/><path d="M23 111Q87 96 157 111Q96 137 23 111Z" fill="#e0cfab"/>`;
-        for(let i=0;i<17;i++){const x=29+i*7.5;art+=`<path d="M90 116L${x} ${108+Math.abs(x-90)*.12}" stroke="#b6a080" stroke-width="1"/>`;}
-        for(const [x,y] of [[55,77],[89,60],[118,81],[69,94],[126,98],[41,99],[104,93]])art+=`<path d="M${x-5} ${y+3}l4 -9 7 6" fill="#725039" opacity=".6"/>`;
-        if(adult&&route==='matsutake')art+='<path d="M71 126Q88 144 110 127L108 139Q89 151 70 139Z" fill="#c3b18e"/>';
-        if(adult&&route==='horn')art+='<path d="M48 73Q26 50 40 16Q44 46 68 54Z" fill="#c3b496" stroke="#7e7262" stroke-width="2"/><path d="M115 55Q144 41 143 14Q161 49 137 75Z" fill="#c3b496" stroke="#7e7262" stroke-width="2"/>';
+        const capC=adult&&route==='horn'?'#8a7462':adult&&route==='matsutake'?'#9a6a42':'#b0824f',capD=mixHex(capC,'#2a1a10',.35),capL=mixHex(capC,'#fff3dc',.35);
+        art+='<path d="M74 100Q66 146 62 184Q90 198 118 184Q110 140 106 100Z" fill="#e7d8b6"/><path d="M92 100Q100 146 104 190Q112 188 118 184Q110 140 106 100Z" fill="#cdb98f"/><path d="M76 120Q70 150 68 178" stroke="#fff6e2" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>';
+        if(adult&&route==='matsutake')art+='<path d="M68 128Q90 142 112 128L113 140Q90 154 67 140Z" fill="#cbb48c"/><path d="M68 140Q90 152 112 140" stroke="#a89068" stroke-width="1.5" fill="none"/>';
+        art+=`<path d="M20 112Q26 42 90 40Q154 42 160 112Q92 132 20 112Z" fill="${capD}"/><path d="M24 106Q30 46 90 44Q150 46 156 106Q92 124 24 106Z" fill="${capC}"/><path d="M40 80Q50 54 84 50Q60 62 52 90Z" fill="${capL}" opacity=".85"/>`;
+        art+=`<path d="M24 108Q90 96 156 108Q96 132 24 108Z" fill="#efe2c4"/>`;for(let i=0;i<15;i++){const x=32+i*8.4;art+=`<path d="M90 120L${x.toFixed(1)} ${(109+Math.abs(x-90)*.1).toFixed(1)}" stroke="#c9b48c" stroke-width="1"/>`}
+        for(const [x,y,r] of [[56,76,6],[88,58,7],[120,78,6],[72,96,4.5],[110,96,5],[42,98,3.5],[138,96,4]])art+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.75}" fill="${capL}" opacity=".75"/>`;
+        if(adult&&route==='horn')art+=`<path d="M46 74Q22 48 38 12Q44 44 66 54Z" fill="#d9c9a6"/><path d="M46 74Q30 50 38 12Q36 46 52 62Z" fill="#b8a580"/><path d="M116 54Q146 40 144 10Q162 48 136 76Z" fill="#d9c9a6"/><path d="M136 76Q156 48 144 10Q150 46 128 66Z" fill="#b8a580"/>`;
       }
     }else if(kind==='clover'){
-      const tint=adult&&route==='silver'?'#a7c4b2':'#70a363';
-      art='<path d="M90 189Q103 153 90 116" fill="none" stroke="#567f4e" stroke-width="7"/>'+leaf(95,171,65,.65);
-      for(let i=0;i<(adult?4:3);i++)art+=`<path d="M90 116C60 106 41 77 56 60Q75 47 90 69Q109 46 124 61C141 80 118 107 90 116Z" fill="${tint}" stroke="#4f7951" stroke-width="2" transform="rotate(${i*(adult?90:120)} 90 116)"/><path d="M90 113V77" stroke="#ccdbad" stroke-width="1.5" transform="rotate(${i*(adult?90:120)} 90 116)"/>`;
-      if(adult&&route==='crimson'){art+='<path d="M90 143L113 50" stroke="#567f4e" stroke-width="4"/>';for(let i=0;i<15;i++)art+=`<ellipse cx="${113+Math.sin(i*2.4)*13}" cy="${38+Math.cos(i*2.4)*17}" rx="5" ry="9" fill="${i%2?'#c57493':'#e3a5b7'}"/>`;}
+      const silv=adult&&route==='silver',c1=silv?'#9cc2b0':'#6fae5c',c2=silv?'#c4e0d2':'#93c977',c3=silv?'#e9f6ef':'#c4e6a2';
+      art='<ellipse cx="90" cy="192" rx="34" ry="4.5" fill="#35503a" opacity=".16"/><path d="M90 190Q102 156 90 118" fill="none" stroke="#4f7a3e" stroke-width="6.5" stroke-linecap="round"/><path d="M88 188Q99 156 88 122" fill="none" stroke="#7aa65e" stroke-width="2" stroke-linecap="round" opacity=".7"/>';
+      art+=`<g transform="translate(97 172) rotate(62) scale(.6)"><path d="M0 0Q-24 -26 0 -60Q26 -28 0 0Z" fill="#4f8a44"/><path d="M0 0Q-24 -26 0 -60Z" fill="#6fa857"/></g>`;
+      const n=adult&&route!=='silver'||silv?4:3;
+      for(let i=0;i<n;i++)art+=`<g transform="rotate(${i*360/n+(n===3?0:45)} 90 116)"><path d="M90 116C62 108 42 82 54 62C66 46 84 52 90 68C96 52 114 46 126 62C138 82 118 108 90 116Z" fill="${mixHex(c1,'#1d3320',.25)}"/><path d="M90 112C66 104 50 82 60 66C70 54 84 58 90 72C96 58 110 54 120 66C130 82 114 104 90 112Z" fill="${c1}"/><path d="M60 70C68 58 80 60 86 70C78 66 68 66 60 70Z" fill="${c3}" opacity=".8"/><path d="M76 84Q90 96 104 84" stroke="${c2}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M90 112V74" stroke="${c2}" stroke-width="1.6" opacity=".8"/></g>`;
+      if(silv)for(const [x,y] of [[40,50],[140,44],[150,120],[30,118]])art+=`<path d="M${x} ${y-7}L${x+2} ${y-2}L${x+7} ${y}L${x+2} ${y+2}L${x} ${y+7}L${x-2} ${y+2}L${x-7} ${y}L${x-2} ${y-2}Z" fill="#fff" opacity=".9"/>`;
+      if(adult&&route==='crimson'){art+='<path d="M92 140Q110 100 116 58" stroke="#4f7a3e" stroke-width="4" fill="none" stroke-linecap="round"/>';for(let i=0;i<26;i++){const an=i*2.4,r=3+i*.55;art+=`<ellipse cx="${(116+Math.cos(an)*r*.8).toFixed(1)}" cy="${(42+Math.sin(an)*r).toFixed(1)}" rx="3.4" ry="6" fill="${i%3?'#d0567a':'#e98aa8'}" transform="rotate(${(an*57)%360} ${(116+Math.cos(an)*r*.8).toFixed(1)} ${(42+Math.sin(an)*r).toFixed(1)})"/>`}}
     }else if(kind==='berry'){
-      art='<path d="M90 181Q67 126 90 61" fill="none" stroke="#64814e" stroke-width="6"/>'+leaf(85,168,-60,.8)+leaf(87,156,62,.75);
+      const nl=(x,y,an,sc,c='#6f9e57')=>`<g transform="translate(${x} ${y}) rotate(${an}) scale(${sc})"><path d="M0 0Q-24 -26 0 -60Q26 -28 0 0Z" fill="${mixHex(c,'#1d3320',.25)}"/><path d="M0 0Q-24 -26 0 -60Z" fill="${c}"/><path d="M0 -4Q-2 -30 0 -54" stroke="${mixHex(c,'#fffbe0',.5)}" stroke-width="1.6" fill="none"/></g>`;
+      art='<ellipse cx="90" cy="192" rx="34" ry="4.5" fill="#35503a" opacity=".16"/><path d="M90 190Q70 140 90 70" fill="none" stroke="#5a7f45" stroke-width="5.5" stroke-linecap="round"/>'+nl(86,172,-62,.75)+nl(87,160,62,.7,'#7cab5f');
       if(adult&&route==='blueberry'){
-        for(const [x,y] of [[68,99],[106,96],[90,125],[65,135],[111,133]])art+=C(x,y,22,'#7684ae')+C(x-5,y-8,5,'#aeb8ce')+`<path d="M${x-6} ${y}l5 -4 5 4-5 4Z" fill="#505d89"/>`;
+        for(const [x,y,r] of [[68,100,22],[108,96,22],[90,126,23],[64,138,20],[114,136,20]])art+=`<circle cx="${x}" cy="${y+2}" r="${r}" fill="#3f4c7e"/><circle cx="${x}" cy="${y}" r="${r*.95}" fill="#6273a8"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.42}" fill="#8f9fca" opacity=".8"/><path d="M${x-5} ${y-r*.75}l5 4 5-4-5 -3z" fill="#2f3a66"/><circle cx="${x+r*.35}" cy="${y-r*.5}" r="2" fill="#fff" opacity=".7"/>`;
       }else if(adult&&route==='raspberry'){
-        for(let row=0;row<5;row++)for(let col=0;col<5-row;col++)art+=C(57+col*17+row*8,88+row*15,12,row%2?'#c66c80':'#d38494');
+        for(let row=0;row<6;row++)for(let col=0;col<6-row;col++){const x=50+col*16+row*8,y=86+row*14;art+=`<circle cx="${x}" cy="${y+1.5}" r="10" fill="#a83c58"/><circle cx="${x}" cy="${y}" r="9" fill="${(row+col)%2?'#d45a78':'#e0728e'}"/><circle cx="${x-3}" cy="${y-3}" r="3" fill="#f6b3c4" opacity=".8"/>`}
       }else{
-        art+='<path d="M48 89Q48 69 90 82Q132 68 132 92Q128 140 90 166Q53 141 48 89Z" fill="#d78983" stroke="#aa625e" stroke-width="2"/>';
-        for(let y=97;y<148;y+=15)for(let x=65;x<122-(y-95)*.3;x+=18)art+=`<ellipse cx="${x}" cy="${y}" rx="1.6" ry="3" fill="#f2d5a1"/>`;
+        art+='<path d="M46 88Q46 66 90 80Q134 66 134 90Q130 142 90 168Q50 142 46 88Z" fill="#b8424a"/><path d="M50 88Q52 70 90 82Q128 70 128 92Q124 136 90 160Q56 136 50 88Z" fill="#df5f63"/><path d="M58 92Q60 78 82 84Q66 96 66 120Z" fill="#f29a92" opacity=".75"/>';
+        for(let y=96;y<150;y+=13)for(let x=62+((y/13)%2)*8;x<122-(y-95)*.35;x+=16)if(Math.abs(x-90)<44-(y-96)*.55)art+=`<ellipse cx="${x}" cy="${y}" rx="1.8" ry="3" fill="#f6dc8c"/>`;
       }
-      for(let i=0;i<5;i++)art+=leaf(90,83,-85+i*42,.38,'#789854');
+      for(let i=0;i<6;i++)art+=nl(90,82,-100+i*40,.36,i%2?'#5f9a4e':'#7fb862');
     }else if(kind==='tree'){
       const br=(d,w)=>`<path d="${d}" stroke="#7a5034" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
       art=`<ellipse cx="90" cy="190" rx="44" ry="5" fill="#35503a" opacity=".16"/>`;
@@ -870,21 +882,26 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
         if(adult)for(const [x,y] of [[52,118],[128,116],[100,124]])art+=`<path d="M${x} ${y-12}v6" stroke="#5a4a2a" stroke-width="1.4"/><ellipse cx="${x}" cy="${y}" rx="6" ry="8" fill="#b98a4e"/><ellipse cx="${x-2}" cy="${y-2}" rx="2" ry="3" fill="#dcb47a"/><path d="M${x-7} ${y-5}Q${x} ${y-15} ${x+7} ${y-5}Z" fill="#7a5a32"/><path d="M${x-6} ${y-7}h12" stroke="#5e4424" stroke-width="1" stroke-dasharray="1.5 1.5"/>`;
       }
     }else{
+      art='<ellipse cx="91" cy="192" rx="40" ry="5" fill="#35503a" opacity=".16"/>';
+      const lf=(an,len,w,c,cx=90,cy=140,tip)=>`<g transform="rotate(${an} ${cx} ${cy})"><path d="M${cx} ${cy}C${cx-w} ${cy-len*.3} ${cx-w*.8} ${cy-len*.85} ${cx} ${cy-len}C${cx+w*.8} ${cy-len*.85} ${cx+w} ${cy-len*.3} ${cx} ${cy}Z" fill="${mixHex(c,'#1d3320',.22)}"/><path d="M${cx} ${cy-4}C${cx-w*.75} ${cy-len*.3} ${cx-w*.6} ${cy-len*.8} ${cx} ${cy-len*.95}Z" fill="${c}"/>${tip?`<path d="M${cx-3} ${cy-len*.9}L${cx} ${cy-len}L${cx+3} ${cy-len*.9}Z" fill="${tip}"/>`:''}</g>`;
       if(!adult){
-        art='<path d="M76 128L75 186Q90 195 109 185L104 128Z" fill="#bdab80"/>';
-        const n=level>=5?9:6;
-        for(let i=0;i<n;i++)art+=leaf(90,138,i*360/n,.95,i%2?'#88a58b':'#a6bb9f');
+        art+='<path d="M76 140L74 188Q90 196 108 188L104 140Z" fill="#a2865e"/><path d="M92 140L96 192Q104 190 108 188L104 140Z" fill="#86694a"/>';
+        const n=level>=5?9:7;for(let i=0;i<n;i++)art+=lf(i*360/n,46,15,'#8fb38f',90,140,'#d98a8a');
+        for(let i=0;i<n;i++)art+=lf(i*360/n+180/n,30,11,'#b4d1a8',90,140,'#e3a0a0');
+        art+=`<circle cx="90" cy="140" r="8" fill="#d4e6c4"/>`;
       }else if(route==='undulata'){
-        art='<path d="M80 111L76 187Q91 196 111 185L102 111Z" fill="#ac9d80"/>';
-        for(let layer=0;layer<2;layer++)for(let i=0;i<5;i++)art+=`<path d="M90 145Q52 127 49 100Q31 91 47 79Q31 65 51 55Q43 39 64 41Q74 19 88 41Q107 26 115 48Q137 49 121 69Q140 82 121 96Q125 122 90 145Z" fill="${layer?'#b5c5ba':'#95ada3'}" stroke="#dce4d2" stroke-width="3" transform="rotate(${i*72+layer*30} 90 119) translate(${layer*17} ${layer*21}) scale(${layer?.8:1})"/>`;
+        art+='<path d="M80 120L76 188Q91 196 110 188L102 120Z" fill="#9a8a6c"/>';
+        const wav=(an,c)=>`<g transform="rotate(${an} 90 140)"><path d="M90 140C60 128 46 104 50 84C42 76 48 66 56 66C52 54 62 46 70 52C74 40 86 38 90 48C94 38 106 40 110 52C118 46 128 54 124 66C132 66 138 76 130 84C134 104 120 128 90 140Z" fill="${mixHex(c,'#1d3320',.2)}"/><path d="M90 134C64 122 54 102 58 86C52 78 58 72 64 72C62 62 70 58 76 62C80 52 88 52 90 58C92 52 100 52 104 62C110 58 118 62 116 72C122 72 128 78 122 86C126 102 116 122 90 134Z" fill="${c}"/><path d="M58 86C52 78 58 72 64 72C62 62 70 58 76 62C80 52 88 52 90 58C92 52 100 52 104 62C110 58 118 62 116 72C122 72 128 78 122 86" fill="none" stroke="#f2f6ee" stroke-width="2.6" stroke-linecap="round"/></g>`;
+        art+=`<g transform="translate(90 140) scale(.68) translate(-90 -140)">${[0,1,2,3,4].map(i=>wav(i*72-36,'#9fbfab')).join('')}</g><g transform="translate(90 140) scale(.46) translate(-90 -140)">${[0,1,2].map(i=>wav(i*120,'#c2dbc8')).join('')}</g>`;
       }else if(route==='euphorbia'){
-        art='<path d="M64 109Q58 73 89 70Q124 74 120 109L127 168Q117 193 89 193Q59 190 54 166Z" fill="#ae9470" stroke="#796c50" stroke-width="2"/>';
-        for(let y=98;y<184;y+=13)for(let x=65;x<123;x+=13)art+=`<path d="M${x} ${y}l5 -5 5 5 -5 6Z" fill="${(x+y)%2?'#c1aa85':'#927f5d'}" stroke="#806f52" stroke-width=".8"/>`;
-        for(let i=0;i<9;i++)art+=leaf(90,82,-95+i*24,.98,i%2?'#638d49':'#80a55c');
+        art+='<path d="M60 110Q54 72 89 68Q126 72 122 110L128 168Q118 194 89 194Q58 192 52 168Z" fill="#8f7452"/><path d="M64 110Q60 78 89 74Q120 78 116 110L120 166Q112 186 89 186Q64 186 60 166Z" fill="#b39468"/><path d="M68 108Q66 82 86 78Q72 92 72 120Z" fill="#d4b98a" opacity=".7"/>';
+        for(let y=96;y<182;y+=12)for(let x=66+((y/12)%2)*6;x<118;x+=12)art+=`<path d="M${x} ${y}l5 -5 5 5 -5 5Z" fill="${(x+y)%3?'#9c7f58':'#c7aa7c'}"/>`;
+        for(let i=0;i<9;i++)art+=lf(-96+i*24,52,10,i%2?'#5f9a46':'#7cb35a',90,80);
       }else{
-        art='<path d="M72 181V110H55Q31 110 31 86V65Q31 49 43 49Q55 49 55 65V85H72V42Q72 18 94 18Q116 18 116 42V112H132V83Q132 67 144 67Q156 67 156 83V112Q156 137 130 137H116V185Q94 197 72 181Z" fill="#789768" stroke="#4f7553" stroke-width="3"/>';
-        for(const x of [80,93,106])art+=`<path d="M${x} 42V182" stroke="#b0be83" stroke-width="2" fill="none"/>`;
-        for(let y=51;y<180;y+=22)for(const x of [83,105])art+=`<path d="M${x-3} ${y-3}l6 6m-6 0l6 -6" stroke="#ece2b4" stroke-width="1.5"/>`;
+        const body='M72 182V110H56Q30 110 30 86V64Q30 48 43 48Q56 48 56 64V84H72V42Q72 16 94 16Q116 16 116 42V112H132V82Q132 66 145 66Q158 66 158 82V112Q158 138 130 138H116V186Q94 198 72 182Z';
+        art+=`<path d="${body}" fill="#4f7e52"/><clipPath id="cc${level}"><path d="${body}"/></clipPath><g clip-path="url(#cc${level})"><rect x="0" y="0" width="180" height="210" fill="#6f9e5e" transform="translate(-6 0)"/><path d="M100 0V210M84 0V210" stroke="#86b46f" stroke-width="5"/><path d="M110 0V210M76 0V210M44 0V210M150 0V210" stroke="#4f7e52" stroke-width="3"/><rect x="104" y="0" width="80" height="210" fill="#3f6a44" opacity=".35"/></g>`;
+        for(let y=36;y<180;y+=16)for(const x of [76,92,108])art+=`<path d="M${x-3} ${y-3}l6 6m-6 0l6 -6" stroke="#f3ecc8" stroke-width="1.3"/>`;
+        art+=`<g transform="translate(94 16)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-8" rx="5" ry="9" fill="#ef7a9a" transform="rotate(${a})"/>`).join('')}<circle r="4.5" fill="#f6d36a"/></g>`;
       }
     }
     // Lv.15 갈래 · Lv.20 최종 진화
