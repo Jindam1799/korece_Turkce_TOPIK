@@ -25,7 +25,7 @@ function istSVG(mode,extra,vb){
  const dusk=mode==='dusk';
  const sil=dusk?'#3a2b4c':'#8f7d9e',far=dusk?'#5f4f7a':'#b7bdd0',farH=dusk?'#4d4066':'#a3aac2';
  let stars='';if(dusk)for(let i=0;i<46;i++)stars+=`<circle cx="${R(0,1000,i).toFixed(0)}" cy="${R(10,330,i+50).toFixed(0)}" r="${R(.6,1.7,i+90).toFixed(1)}" fill="#fff" opacity="${R(.35,.9,i+7).toFixed(2)}" class="${i%5?'':'tw'}"/>`;
- let houses='',win='';for(let i=0;i<44;i++){const x=i*23-6,h=12+R(0,22,i+20),w=20;houses+=`<rect x="${x}" y="${520-h}" width="${w}" height="${h}"/><path d="M${x-2} ${520-h}l${w/2+2} -7l${w/2+2} 7z"/>`;
+ const HC=['#e9b8a6','#f1d39c','#a8c6d9','#c5d8ad','#e7c3d2','#f4e3c3','#d9a98f','#b9c9e3'];let houses='',win='';for(let i=0;i<44;i++){const x=i*23-6,h=12+R(0,22,i+20),w=20;houses+=dusk?`<rect x="${x}" y="${520-h}" width="${w}" height="${h}"/><path d="M${x-2} ${520-h}l${w/2+2} -7l${w/2+2} 7z"/>`:`<rect x="${x}" y="${520-h}" width="${w}" height="${h}" fill="${HC[Math.floor(R(0,8,i+77))%8]}"/><path d="M${x-2} ${520-h}l${w/2+2} -7l${w/2+2} 7z" fill="#b9705c"/><g fill="#8d7f99" opacity=".55"><rect x="${x+4}" y="${520-h+5}" width="3" height="4"/><rect x="${x+13}" y="${520-h+5}" width="3" height="4"/></g>`;
   if(dusk&&R(0,1,i+30)>.35)win+=`<rect x="${x+5}" y="${520-h+6}" width="3" height="4" fill="#ffd27a" opacity=".85"/>`+(R(0,1,i+40)>.5?`<rect x="${x+12}" y="${520-h+6}" width="3" height="4" fill="#ffd27a" opacity=".7"/>`:'')}
  let farh='';for(let i=0;i<40;i++){const x=i*26,h=6+R(0,12,i+60);farh+=`<rect x="${x}" y="${478-h-R(0,14,i+3)}" width="18" height="${h+30}"/>`}
  const streaks=dusk?`<g stroke="#ffcf87" stroke-linecap="round" opacity=".75">${[0,1,2,3,4,5,6].map(i=>`<path d="M${500-60+i*7-i*i*2} ${532+i*11}h${120-i*9+i*i*2}" stroke-width="${3-i*.25}"/>`).join('')}</g>`:'';
@@ -42,15 +42,18 @@ ${stars}
 ${dusk?'<mask id="imoon"><rect width="1000" height="700" fill="#fff"/><circle cx="675" cy="325" r="13" fill="#000"/></mask><circle cx="668" cy="330" r="15" fill="#fff3cf" mask="url(#imoon)"/>':'<circle cx="640" cy="360" r="70" fill="url(#iglowday)"/><circle cx="640" cy="360" r="30" fill="#fff4d2"/><g fill="#fff" opacity=".85" class="cloud"><ellipse cx="360" cy="330" rx="46" ry="12"/><ellipse cx="385" cy="320" rx="26" ry="14"/></g><g fill="#fff" opacity=".7" class="cloud c2"><ellipse cx="760" cy="300" rx="50" ry="11"/><ellipse cx="780" cy="291" rx="24" ry="12"/></g>'}
 <ellipse cx="500" cy="500" rx="300" ry="110" fill="url(#iglow${mode})" opacity="${dusk?.9:.5}"/>
 <g fill="${far}">${farh}<path d="M0 480Q150 455 300 470T600 462T1000 470V520H0Z"/></g>
-<g fill="none" stroke="${farH}" stroke-width="3"><path d="M820 520V420M960 520V420"/><path d="M780 470Q820 420 890 470Q960 420 1010 470" stroke-width="1.6"/><path d="M760 478H1010" stroke-width="5"/></g>
-<g fill="${sil}" opacity=".78">${houses}</g>${win}
+<g fill="none" stroke="${farH}" stroke-width="3"><path d="M722 520V418M900 520V418"/><path d="M660 476Q722 418 811 470Q900 418 1010 474" stroke-width="1.8"/><path d="M640 480H1010" stroke-width="5"/>${dusk?'':'<g stroke-width="1" opacity=".7">'+[680,700,744,766,788,834,856,878,922,944].map(x=>`<path d="M${x} 479V${x<722?448+(722-x)*.4:x<811?440+Math.abs(x-766)*.6:x<900?440+Math.abs(x-856)*.6:448+(x-900)*.4}"/>`).join('')+'</g>'}</g>
+${dusk?'':`<path d="M672 500V436" stroke="#e9e9e9" stroke-width="2.4"/><circle cx="672" cy="435" r="2.2" fill="#e7b54a"/><g transform="translate(673 438) scale(0.9)"><path d="M0 0Q12 -5 24 0T48 0V30Q36 25 24 30T0 30Z" fill="#e30a17"/><circle cx="17" cy="15" r="8" fill="#fff"/><circle cx="19.5" cy="15" r="6.4" fill="#e30a17"/><path d="M28 15l-5.5 1.8 3.4-4.7v5.8l-3.4-4.7z" fill="#fff"/></g>`}<g fill="${sil}" opacity="${dusk?.78:.9}">${houses}</g>${win}
 <g fill="${sil}">
  <rect x="185" y="476" width="92" height="44"/>${dome(231,478,36,30,1)}${dome(196,486,12,9)}${dome(266,486,12,9)}
  ${minaret(176,412,520,6)}${minaret(286,412,520,6)}
  <rect x="408" y="468" width="184" height="52"/><rect x="434" y="450" width="132" height="24"/>
  ${dome(500,456,64,54,1)}${dome(446,472,32,24)}${dome(554,472,32,24)}${dome(420,488,17,13,1)}${dome(580,488,17,13,1)}${dome(400,500,11,8)}${dome(600,500,11,8)}
  ${minaret(378,330,520,9)}${minaret(622,330,520,9)}${minaret(404,362,520,8)}${minaret(596,362,520,8)}${minaret(350,392,520,7)}${minaret(650,392,520,7)}
- <g transform="translate(770 0)"><rect x="-17" y="414" width="34" height="106"/><rect x="-21" y="410" width="42" height="9"/><path d="M-19 411L0 368L19 411Z"/><rect x="-1" y="356" width="2" height="13"/>${dusk?'<g fill="#ffd27a" opacity=".85"><rect x="-10" y="426" width="4" height="7"/><rect x="-2" y="426" width="4" height="7"/><rect x="6" y="426" width="4" height="7"/></g>':''}</g>
+ <g transform="translate(318 0)">${dusk?`<rect x="-17" y="414" width="34" height="106"/><rect x="-21" y="410" width="42" height="9"/><path d="M-19 411L0 368L19 411Z"/><rect x="-1" y="356" width="2" height="13"/><g fill="#ffd27a" opacity=".85"><rect x="-10" y="426" width="4" height="7"/><rect x="-2" y="426" width="4" height="7"/><rect x="6" y="426" width="4" height="7"/></g>`:`<path d="M-20 520L-17 420H17L20 520Z" fill="#dcc9a7"/><path d="M4 520L5 420H17L20 520Z" fill="#c4ae8b"/>
+ <g fill="#8b7a8f">${[440,462,484].map(y=>`<path d="M-11 ${y+9}v-6a2.5 2.5 0 0 1 5 0v6zM-2 ${y+9}v-6a2.5 2.5 0 0 1 5 0v6zM7 ${y+9}v-6a2.5 2.5 0 0 1 5 0v6z"/>`).join('')}</g>
+ <rect x="-21" y="414" width="42" height="7" fill="#efe2c8"/><rect x="-23" y="410" width="46" height="5" fill="#c4ae8b"/><g fill="#7d6f86">${[-17,-11,-5,1,7,13].map(x=>`<rect x="${x}" y="402" width="3" height="8"/>`).join('')}</g><rect x="-21" y="398" width="42" height="5" fill="#efe2c8"/>
+ <path d="M-21 399L0 352L21 399Z" fill="#5d7396"/><path d="M0 352L21 399H6Z" fill="#4a5f82"/><rect x="-1" y="340" width="2" height="13" fill="#5d7396"/><circle cx="0" cy="339" r="2.2" fill="#e7b54a"/>`}</g></g>
 </g>
 <g fill="${dusk?'#ffffff':'#ffffff'}" opacity="${dusk?.06:.16}"><path d="M436 456A64 54 0 0 1 500 402V456Z"/><path d="M414 472A32 24 0 0 1 446 448V472Z"/><path d="M522 472A32 24 0 0 1 554 448V472Z"/></g>
 <g fill="${dusk?'#2a1f38':'#a796b3'}">${[450,466,482,498,514,530,546].map(x=>`<path d="M${x} 468v-6a3 3 0 0 1 6 0v6z"/>`).join('')}${[420,436,452,468,532,548,564,580].map(x=>`<path d="M${x} 512v-9a3.5 3.5 0 0 1 7 0v9z"/>`).join('')}<rect x="408" y="470" width="184" height="3"/></g>
@@ -64,7 +67,7 @@ ${gulls(dusk?400:390,5,dusk?'#f6efe3':'#ffffff')}
 <rect y="618" width="1000" height="22" fill="url(#itile${mode})"/>
 <path d="M0 641h1000" stroke="#1f4f8f" stroke-width="3"/>
 <g fill="${dusk?'#b89467':'#dcc08c'}" opacity=".6"><path d="M0 670h1000v2H0zM0 690h1000v2H0z"/></g>
-${lamp(338,dusk)}${lamp(662,dusk)}${tulipPot(260)}${tulipPot(740)}
+${lamp(338,dusk)}${lamp(662,dusk)}${dusk?'':`<g transform="translate(306 0)"><path d="M0 502V488" stroke="#7d7466" stroke-width="1.6"/><g transform="translate(0.8 488) scale(0.34)"><path d="M0 0Q12 -5 24 0T48 0V30Q36 25 24 30T0 30Z" fill="#e30a17"/><circle cx="17" cy="15" r="8" fill="#fff"/><circle cx="19.5" cy="15" r="6.4" fill="#e30a17"/><path d="M28 15l-5.5 1.8 3.4-4.7v5.8l-3.4-4.7z" fill="#fff"/></g></g><g transform="translate(418 618)"><path d="M10 -2Q22 -6 20 -18" stroke="#e0913f" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-10" rx="11" ry="10" fill="#f0a24a"/><circle cx="0" cy="-24" r="8.5" fill="#f0a24a"/><path d="M-8 -28L-7 -36L-2 -31ZM8 -28L7 -36L2 -31Z" fill="#f0a24a"/><path d="M-4 -14q4 3 8 0M-6 -8q6 3 12 0" stroke="#d9822f" stroke-width="2" fill="none"/><circle cx="-3" cy="-25" r="1.3" fill="#2b2420"/><circle cx="3" cy="-25" r="1.3" fill="#2b2420"/><path d="M-1 -22h2l-1 1.4z" fill="#e07070"/><ellipse cx="-4" cy="-1" rx="4" ry="2.4" fill="#fbe1bf"/><ellipse cx="4" cy="-1" rx="4" ry="2.4" fill="#fbe1bf"/></g>`}${tulipPot(260)}${tulipPot(740)}
 ${extra||''}
 </svg>`}
 
