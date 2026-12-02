@@ -1312,6 +1312,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.20','2026-12-02',{tr:["C1–C2 900 kelimeye çıktı (+83 ileri kelime: 육아, 가성비, 번아웃, 기후 위기, 자율 주행…), hepsinde 짝꿍어휘"],ko:['C1–C2 900개로 확장 (+83개: 가성비, 번아웃, 기후 위기, 자율 주행 등), 모두 짝꿍어휘 포함']}],
  ['9.19','2026-12-02',{tr:["Hangıl ünsüzleri: sesi çok yakın kardeşler (ㄷ/ㅌ/ㄸ, ㄱ/ㅋ/ㄲ…) artık dinleme sorularında birlikte çıkmaz","Yeni soru türü: kardeşleri şekilden ayırt et (ㄷ + çizgi = ㅌ, ㄷ çift = ㄸ); ders kartında kardeşler karşılaştırması"],ko:['한글 자음: 소리가 아주 비슷한 삼형제(ㄷ/ㅌ/ㄸ, ㄱ/ㅋ/ㄲ…)는 듣기 문제 보기에 함께 나오지 않아요','새 문제 유형: 소리 말고 모양으로 구분 (ㄷ + 획 = ㅌ, ㄷ 두 번 = ㄸ), 글자 카드에 삼형제 비교 추가']}],
  ['9.18','2026-12-02',{tr:["Kartlar: kaydırırken kartın üzerinde Biliyorum/Bilmiyorum yazar ve köşedeki sayaç yanar"],ko:['카드: 밀 때 카드 위에 알아요/몰라요가 크게 뜨고 위쪽 모서리 카운터가 켜져요']}],
  ['9.17','2026-12-02',{tr:["Sonuç ekranında Deongi seni Korelilerin sık kullandığı ifadelerle övüyor: 잘했어!, 최고야!, 쓰담쓰담~ … (sesli, dokununca tekrar)"],ko:['결과 화면에서 덩이가 칭찬해요: 잘했어!, 최고야!, 쓰담쓰담~ 등 한국인이 자주 쓰는 표현 10가지 (음성, 누르면 다시 듣기)']}],
