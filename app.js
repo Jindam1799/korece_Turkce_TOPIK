@@ -248,6 +248,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   <ellipse cx="0" cy="-8" rx="14" ry="7.5" fill="${c[0]}"/><path d="M-6 -14q2 3 0 6M0 -15q2 3 0 6" stroke="${c[1]}" stroke-width="1.6" fill="none" opacity=".7"/>
   <circle cx="13" cy="-16" r="7.2" fill="${c[0]}"/><path d="M8 -20L8.5 -28L13 -22ZM14 -22L19 -28L19 -19Z" fill="${c[0]}"/><path d="M9.5 -21.5L9.8 -25.5L12 -22.5Z" fill="#f4a7b4"/>
   <ellipse cx="16" cy="-13.5" rx="3.6" ry="2.6" fill="${c[2]}"/><circle cx="15.6" cy="-17.5" r="1.2" fill="#2b2420"/><path d="M19 -14.5l1 .6" stroke="#e07070" stroke-width="1.4"/></g>
+  <g class="czz" opacity="0" font-family="Nunito,sans-serif" font-weight="900" fill="#5b6b85"><text x="18" y="-28" font-size="9">z</text><text x="24" y="-36" font-size="11">Z</text></g>
   <g class="cmeow" opacity="0"><rect x="-4" y="-52" width="40" height="17" rx="8" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.4"/><text x="16" y="-40" text-anchor="middle" font-size="10" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>`;
  let list=[],raf=0,last=0,host=null,ov=null,masc=null;
  // Deongi'nin tepesi (kedi katmanı koordinatında)
@@ -271,15 +272,19 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   if(Math.random()<.35)maxN=1+(Math.random()<.6?1:0);if(list.length<maxN){const side=Math.random()<.5?-1:1;add(side<0?vb.x-35:vb.x+vb.width+35,'walk',-side)}
   if(list.length<maxN)schedule()},3000+Math.random()*7000)}
  function pick(k){const r=Math.random(),busy=list.some(o=>o!==k&&(o.st==='top'||(o.st==='arc'&&o.a.next==='top')));
-  if(r<.16&&!busy&&masc&&!document.querySelector('.modal:not([hidden])')){const p=deoTop();if(p){k.dir=p.x>k.x?1:-1;jumpTo(k,p.x,p.y,.8,'top');return}}
+  if(r<.16&&!busy&&masc&&!document.querySelector('.modal:not([hidden])')){
+   if(S.level<10){const p=deoTop();if(p){k.dir=p.x>k.x?1:-1;jumpTo(k,p.x,p.y,.8,'top');return}}
+   else{const p=deoTop();if(p){const side=k.x<p.x?-1:1;k.st='walk';k.v=24;k.dir=-side;k.goal=p.x+side*(48+Math.random()*12);k.t=99;return}}}
   if(r<.55){k.st='walk';k.v=18+Math.random()*16;if(Math.random()<.4)k.dir*=-1;k.t=2+Math.random()*(Math.random()<.3?12:4)}
   else if(r<.8){k.st='sit';k.v=0;k.t=1.5+Math.random()*3}else{k.st='jump';k.vy=-200-Math.random()*90;k.v=k.dir*(20+Math.random()*25);k.base=Math.random()<.5?688:628}}
  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;raf=0;
   if(!host||!document.body.contains(host))return;if(document.hidden||host.offsetParent===null){raf=requestAnimationFrame(loop);return}
   const sv=host.querySelector('svg');if(!sv)return;const vbA=sv.getAttribute('viewBox');if(ov.getAttribute('viewBox')!==vbA)ov.setAttribute('viewBox',vbA);const vb=sv.viewBox.baseVal;
   for(const k of list){k.t-=dt;k.ph+=dt*(k.st==='walk'?11:2);
-   if(k.st==='walk'){k.x+=k.dir*k.v*dt;const out=k.x<vb.x-40||k.x>vb.x+vb.width+40,edge=k.x<vb.x+10||k.x>vb.x+vb.width-10;if(out){k.gone=true}else if(k.t<=0&&!edge)pick(k)}
+   if(k.st==='walk'&&k.goal!=null){k.dir=k.goal>k.x?1:-1;k.x+=k.dir*k.v*dt;if(Math.abs(k.goal-k.x)<2){k.goal=null;k.st='nap';k.t=6+Math.random()*6;k.dir=-k.dir}}
+   else if(k.st==='walk'){k.x+=k.dir*k.v*dt;const out=k.x<vb.x-40||k.x>vb.x+vb.width+40,edge=k.x<vb.x+10||k.x>vb.x+vb.width-10;if(out){k.gone=true}else if(k.t<=0&&!edge)pick(k)}
    else if(k.st==='sit'){if(k.t<=0)pick(k)}
+   else if(k.st==='nap'){if(k.t<=0||(masc&&masc.className.includes('m-'))){k.st='sit';k.t=.5;k.meow=masc&&masc.className.includes('m-')?1.2:0}}
    else if(k.st==='jump'){k.vy+=620*dt;k.y+=k.vy*dt;k.x+=k.v*dt;if(k.vy>0&&k.y>=k.base){k.y=k.base;k.st='sit';k.t=.6+Math.random()*1.5}}
    else if(k.st==='arc'){const a=k.a;a.t+=dt/a.d;const u=Math.min(1,a.t),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
     if(a.next==='top'){const p=deoTop();if(p){a.x1=p.x;a.y1=p.y}}
@@ -290,12 +295,13 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
    else if(k.st==='top'){const p=deoTop();if(!p||masc.className.includes('m-')){knock()}else{k.x=p.x;k.y=p.y}if(k.t<=0){k.dir=Math.random()<.5?-1:1;jumpTo(k,k.x+k.dir*(70+Math.random()*60),688,.75,'sit')}}
    if(k.st==='sit')k.x=Math.max(vb.x+20,Math.min(vb.x+vb.width-20,k.x));
    if((k.st==='walk'||k.st==='sit')&&k.y!==k.base)k.y+=(k.base-k.y)*Math.min(1,dt*8);
+   k.e.querySelector('.czz').setAttribute('opacity',k.st==='nap'?(.5+.5*Math.sin(k.ph*1.5)).toFixed(2):0);k.e.querySelector('.clegs').setAttribute('opacity',k.st==='nap'?0:1);
    const sw=k.st==='walk'?Math.sin(k.ph)*3:0,air=k.st==='jump'||k.st==='arc'||k.st==='startle',sit=k.st==='sit'||k.st==='top';
    const tilt=k.st==='arc'&&k.a&&k.a.next!=='top'?(-25+50*Math.min(1,k.a.t)):k.st==='arc'?(-15+30*Math.min(1,k.a.t)):0,sqy=k.st==='land'?1-.25*(k.t/.18):1;
    k.e.setAttribute('transform',`translate(${k.x.toFixed(1)} ${k.y.toFixed(1)}) rotate(${(tilt*k.dir).toFixed(1)}) scale(${(k.dir*k.s*(2-sqy)).toFixed(2)} ${(k.s*sqy).toFixed(2)})`);
    k.e.querySelectorAll('.clegs path').forEach((p,i)=>{const a=k.st==='walk'?((i%2?1:-1)*sw):air?(i<2?-4:4):0;p.setAttribute('transform',`rotate(${a*6} ${p.getAttribute('d').split(' ')[0].slice(1)} -4)`)});
    k.e.querySelector('.ctail').setAttribute('transform',`rotate(${(Math.sin(k.ph*(k.st==='top'?1.4:.6))*12).toFixed(1)} -13 -9)`);
-   k.e.querySelector('.ckb').setAttribute('transform',sit?'translate(0 1.5) scale(1 .94)':'');
+   k.e.querySelector('.ckb').setAttribute('transform',k.st==='nap'?`translate(0 ${(4+Math.sin(k.ph*1.5)*.4).toFixed(2)}) scale(1.05 ${(.78+Math.sin(k.ph*1.5)*.02).toFixed(3)})`:sit?'translate(0 1.5) scale(1 .94)':'');
    if(k.meow>0)k.meow-=dt;const m=k.e.querySelector('.cmeow');m.setAttribute('opacity',Math.max(0,Math.min(1,k.meow*2)).toFixed(2));m.setAttribute('transform',k.dir<0?'scale(-1 1) translate(-32 0)':'')}
   if(list.some(k=>k.gone)){list=list.filter(k=>{if(k.gone){k.e.remove();return false}return true});schedule()}
   raf=requestAnimationFrame(loop)}
@@ -1373,6 +1379,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.24','2026-12-03',{tr:["Deongi büyüdüğünde (Seviye 10+) kediler başına çıkmak yerine dibinde kıvrılıp uyuyor 💤"],ko:['덩이가 커지면(레벨 10 이상) 고양이가 머리 위 대신 덩이 옆에 웅크리고 낮잠을 자요 💤']}],
  ['9.23','2026-12-03',{tr:["Deongi'ye dokununca ya da Deongi takla atınca başındaki kedi irkilip yana doğru zıplayarak iner"],ko:['덩이를 누르거나 덩이가 구르면 머리 위 고양이가 깜짝 놀라 옆으로 폴짝 뛰어내려요']}],
  ['9.22','2026-12-03',{tr:["Kediler artık bazen Deongi'nin başına çıkıp oturuyor 🐈 (Deongi'ye dokununca atlar); sahildeki kedinin yeri her seferinde değişir","Kediler ekranın kenarından çıkıp gidiyor, sonra başka renkte yeni kediler geliyor (bazen 1, bazen 2)"],ko:['고양이가 가끔 덩이 머리 위에 올라가 앉아요 🐈 (덩이를 누르면 뛰어내려요), 바닷가에 앉은 고양이 위치도 매번 바뀌어요','고양이가 화면 밖으로 걸어 나가고, 잠시 뒤 다른 색 고양이가 들어와요 (한 마리 또는 두 마리)']}],
  ['9.21','2026-12-03',{tr:["Ana ekranda İstanbul'un sokak kedileri sahilde geziyor, oturuyor, zıplıyor — dokun, 야옹! desin 🐈"],ko:['로비에 이스탄불 길고양이들: 바닷가를 돌아다니고 앉고 점프해요 — 누르면 야옹! 🐈']}],
