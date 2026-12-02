@@ -556,6 +556,7 @@ const SY_WORDS={
  C2:[['왔','geldi (왔다)','왔'],['됐','oldu (됐다)','됐'],['뒀','koydu (뒀다)','뒀']]
 };
 const SY_CONS='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+const SY_CV={'ㅘ':['ㅗ','ㅏ'],'ㅙ':['ㅗ','ㅐ'],'ㅚ':['ㅗ','ㅣ'],'ㅝ':['ㅜ','ㅓ'],'ㅞ':['ㅜ','ㅔ'],'ㅟ':['ㅜ','ㅣ'],'ㅢ':['ㅡ','ㅣ']};
 function syParts(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return null;const b=CHO[Math.floor(c/588)],o=JUNG[Math.floor(c%588/28)],f=JONG[c%28];
  const fs=f==='ㄲ'?['ㄱ','ㄱ']:f==='ㅆ'?['ㅅ','ㅅ']:[...f];return{b,o,f:fs}}
 function syType(ch){const p=syParts(ch);if(!p)return'V';const k=SY_V.includes(p.o)?'V':SY_H.includes(p.o)?'H':'C';return k+(p.f.length?String(p.f.length):'')}
@@ -564,8 +565,8 @@ function syCompose(b,o,s,t){const fin=s&&t?(s===t&&(s==='ㄱ'||s==='ㅅ')?(s==='
 const SY_LAB={tr:{b:'B',o:'O',s:'S'},ko:{b:'초',o:'중',s:'종'}};
 // kalıp çizimi: fill = {b,o,s,t} (harf ya da boş), mode: 'lab' (B/O/S) | 'jamo'
 function syFrame(type,fill,cls){const ko=S.lang==='ko',L=SY_LAB[ko?'ko':'tr'],has=a=>SY_AREAS[type].includes(a),f=fill||{};
- const cell=(a,k)=>{const v=f[a]!=null?f[a]:(fill?'':L[k]);return `<i class="sya sy-${k}${f[a]===''?' empty':''}" data-slot="${a}" style="grid-area:${a}">${v?`<span lang="ko">${esc(v)}</span>`:''}${a==='x'?'<em class="syarr">⤴</em>':''}</i>`};
- let h=cell('b','b');h+=cell('o','o');if(has('x'))h+=`<i class="sya sy-o syx" style="grid-area:x"><em class="syarr">⤴</em></i>`;
+ const cell=(a,k)=>{const v=f[a]!=null?f[a]:(fill||a==='x'?'':L[k]);return `<i class="sya sy-${k}${f[a]===''?' empty':''}" data-slot="${a}" style="grid-area:${a}">${v?`<span lang="ko">${esc(v)}</span>`:''}${a==='x'?'<em class="syarr">⤴</em>':''}</i>`};
+ let h=cell('b','b');h+=cell('o','o');if(has('x'))h+=cell('x','o').replace('class="sya sy-o','class="sya sy-o syx');
  if(has('s'))h+=cell('s','s');if(has('t'))h+=cell('t','s')+'<em class="sydbl">↔</em>';
  const rows={V:'1fr',H:'1fr 1fr',C:'1fr 1fr',V1:'1.3fr 1fr',V2:'1.3fr 1fr'}[type]||'1fr 1fr 1fr';
  return `<div class="syf ${cls||''}" style="grid-template-areas:${SY_AREAS[type]};grid-template-rows:${rows}">${h}</div>`}
@@ -595,11 +596,11 @@ function syRender(){if(!SY)return;const ko=S.lang==='ko',q=SY.qs[SY.i];SY.lock=f
   <p class="tiny">${ko?'이 모음은 자음(ㅇ)의 어디에 붙을까요?':'Bu ünlü, ünsüzün (ㅇ) neresine gelir?'}</p><p class="hfb" id="hFb"></p></div>
   <div class="syopts">${opts.map(([k,t])=>`<button class="syopt" type="button" data-sy-a="${k}">${syFrame(k,{b:'ㅇ',o:'?'})}<span>${t}</span></button>`).join('')}</div>`}
  else if(SY.g==='g2'){const w=q.w,p=syParts(w[0]),k=syType(w[0]);
-  const need=[p.b,p.o,...p.f],dc=shufA([...SY_CONS].filter(c=>!need.includes(c))).slice(0,2),dv=shufA([...'ㅏㅓㅗㅜㅡㅣ'].filter(v=>v!==p.o)).slice(0,1);
-  q.k=k;q.p=p;q.fill={b:'',o:'',s:'',t:''};q.tiles=shufA([...need,...dc,...dv]).map((l,id)=>({l,id,used:false}));q.miss=q.miss||0;
+  const ov=SY_CV[p.o]||[p.o],need=[p.b,...ov,...p.f],dc=shufA([...SY_CONS].filter(c=>!need.includes(c))).slice(0,2),dv=shufA([...'ㅏㅓㅗㅜㅡㅣ'].filter(v=>!ov.includes(v))).slice(0,1);
+  q.k=k;q.p=p;q.ov=ov;q.fill={b:'',o:'',s:'',t:'',x:''};q.tiles=shufA([...need,...dc,...dv]).map((l,id)=>({l,id,used:false}));q.miss=q.miss||0;
   $('hlBody').innerHTML=`<div class="hcard sybuild"><span class="qkind">${ko?'블록 글자 만들기':'Hece kur'} · ${esc(ko?'틀':'kalıp')} ${SY_TYPES.indexOf(k)+1}/9</span>
   <div class="sytarget"><button class="sysay" type="button" data-sy-say="${w[0]}">🔊</button><b class="syghost" lang="ko">${w[0]}</b><small>${esc(ko?w[2]===w[0]?'':w[2]:w[1])}</small></div>
-  <div class="sybox" id="syBox">${syFrame(k,q.fill,'big')}</div><p class="hfb" id="hFb">${ko?'블록을 눌러 틀에 넣어요':'Bloklara dokunup kalıba yerleştir'}</p>
+  <div class="sybox" id="syBox">${syFrame(k,q.fill,'big')}</div><p class="hfb" id="hFb">${ov.length>1?(ko?`겹모음! ${ov[0]} + ${ov[1]} = ${p.o}`:`Birleşik ünlü! ${ov[0]} + ${ov[1]} = ${p.o}`):(ko?'블록을 눌러 틀에 넣어요':'Bloklara dokunup kalıba yerleştir')}</p>
   <div class="sytiles" id="syTiles"></div></div>`;syTiles()}
  else{const w=q.w;
   $('hlBody').innerHTML=`<div class="hcard"><span class="qkind">${ko?'어느 틀일까?':'Hangi kalıp?'}</span><button class="hbig sybigsay" type="button" data-sy-say="${w[0]}" lang="ko">${w[0]}</button><small class="sym">${esc(ko?'':w[1])}</small><p class="hfb" id="hFb"></p></div>
@@ -608,19 +609,19 @@ function syRender(){if(!SY)return;const ko=S.lang==='ko',q=SY.qs[SY.i];SY.lock=f
 function syTiles(){const q=SY.qs[SY.i];$('syTiles').innerHTML=q.tiles.map(t=>`<button class="sytile ${isV(t.l)?'v':'c'}${t.used?' used':''}" type="button" data-sy-t="${t.id}" ${t.used?'disabled':''} lang="ko">${t.l}</button>`).join('');
  $('syBox').innerHTML=syFrame(q.k,q.fill,'big')}
 function syPlace(id){const q=SY.qs[SY.i],t=q.tiles.find(x=>x.id===id);if(!t||t.used||SY.lock)return;
- const has=a=>SY_AREAS[q.k].includes(a),slot=isV(t.l)?(q.fill.o===''?'o':null):(q.fill.b===''?'b':has('s')&&q.fill.s===''?'s':has('t')&&q.fill.t===''?'t':null);
+ const has=a=>SY_AREAS[q.k].includes(a),slot=isV(t.l)?(has('x')&&q.fill.x===''?'x':q.fill.o===''?'o':null):(q.fill.b===''?'b':has('s')&&q.fill.s===''?'s':has('t')&&q.fill.t===''?'t':null);
  if(!slot){const f=$('hFb');f.textContent=S.lang==='ko'?(isV(t.l)?'모음 칸이 이미 찼어요':'자음 칸이 이미 찼어요'):(isV(t.l)?'Ünlü yeri dolu':'Ünsüz yerleri dolu');return}
  q.fill[slot]=t.l;t.used=true;t.slot=slot;try{BGM.sfx('pop')}catch(e){}syTiles();
- const done=['b','o','s','t'].every(a=>!has(a)||q.fill[a]!=='');if(done)syCheckBuild()}
+ const done=['b','o','x','s','t'].every(a=>!has(a)||q.fill[a]!=='');if(done)syCheckBuild()}
 function syUnplace(slot){const q=SY.qs[SY.i];if(SY.lock||!q.fill||!q.fill[slot])return;const t=q.tiles.find(x=>x.used&&x.slot===slot);if(t){t.used=false;t.slot=null}q.fill[slot]='';syTiles()}
 function syCheckBuild(){const q=SY.qs[SY.i],p=q.p,ko=S.lang==='ko',w=q.w;SY.lock=true;
- const ok=q.fill.b===p.b&&q.fill.o===p.o&&(p.f[0]||'')===(q.fill.s||'')&&(p.f[1]||'')===(q.fill.t||'');
+ const want={b:p.b,x:q.ov.length>1?q.ov[0]:'',o:q.ov[q.ov.length-1],s:p.f[0]||'',t:p.f[1]||''},ok=q.fill.b===p.b&&q.fill.o===want.o&&(q.fill.x||'')===want.x&&(p.f[0]||'')===(q.fill.s||'')&&(p.f[1]||'')===(q.fill.t||'');
  if(ok){if(!q.miss)SY.score++;try{BGM.sfx('ok')}catch(e){}$('syBox').classList.add('good');
-  $('hFb').innerHTML=`<span lang="ko">${[p.b,p.o,...p.f].join(' + ')} = <em>${w[0]}</em></span> <small>${esc(ko?'':w[1])}</small>`;setTimeout(()=>sayA(w[0]),200);
+  $('hFb').innerHTML=`<span lang="ko">${[p.b,...q.ov,...p.f].join(' + ')} = <em>${w[0]}</em></span>${q.ov.length>1?` <small lang="ko">(${q.ov.join('+')}=${p.o})</small>`:''} <small>${esc(ko?'':w[1])}</small>`;setTimeout(()=>sayA(w[0]),200);
   setTimeout(()=>{if(SY&&SY.qs[SY.i]===q)syNext()},1900)}
  else{q.miss++;try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
   $('hFb').textContent=ko?'다시! 자리를 확인해요':'Tekrar dene! Yerlerini kontrol et';
-  setTimeout(()=>{if(!SY||SY.qs[SY.i]!==q)return;['b','o','s','t'].forEach(a=>{const want=a==='b'?p.b:a==='o'?p.o:a==='s'?(p.f[0]||''):(p.f[1]||'');if(q.fill[a]&&q.fill[a]!==want){const t=q.tiles.find(x=>x.used&&x.slot===a);if(t){t.used=false;t.slot=null}q.fill[a]=''}});SY.lock=false;syTiles()},900)}}
+  setTimeout(()=>{if(!SY||SY.qs[SY.i]!==q)return;['b','o','x','s','t'].forEach(a=>{if(q.fill[a]&&q.fill[a]!==want[a]){const t=q.tiles.find(x=>x.used&&x.slot===a);if(t){t.used=false;t.slot=null}q.fill[a]=''}});SY.lock=false;syTiles()},900)}}
 function syAnswer(k){if(SY.lock)return;SY.lock=true;const q=SY.qs[SY.i],ko=S.lang==='ko';
  const right=SY.g==='g1'?(SY_V.includes(q.o)?'V':SY_H.includes(q.o)?'H':'C'):q.k,ok=k===right;
  $('hlBody').querySelectorAll('.syopt').forEach(b=>{if(b.dataset.syA===right)b.classList.add('ok');else if(b.dataset.syA===k)b.classList.add('no');b.disabled=true});
@@ -1257,6 +1258,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.14','2026-12-02',{tr:["Hece kur: birleşik ünlüler artık iki parçayla kurulur (ㅗ + ㅏ = ㅘ)"],ko:['블록 글자 만들기: 겹모음을 두 블록으로 (ㅗ + ㅏ = ㅘ)']}],
  ['9.13','2026-12-02',{tr:["A0'a yeni 'Yapı' sekmesi: Hangıl hecesinin 9 kalıbı (B·O·S) ve 3 oyun: Ünlü nereye?, Deongi ile hece kur, Hangi kalıp?"],ko:['A0에 「구조」 탭 추가: 한글 음절의 9가지 틀(초·중·종)과 게임 3개 — 모음 방향 찾기, 블록 글자 만들기, 어느 틀일까?']}],
  ['9.12','2026-12-02',{tr:["Mektup penceresinde yeni 📢 Duyurular bölümü: hata çözümleri ve haberler burada paylaşılacak (yeni duyuru olunca ✉ düğmesinde kırmızı nokta)","İlk duyuru: Samsung telefonlarda koyu renk sorunu nasıl çözülür","'Ana ekrana ekle' rehberi kaldırıldı (uygulama artık Google Play'de)"],ko:['편지 창에 📢 공지 코너 추가: 문제 해결법과 소식을 여기에 올려요 (새 공지가 있으면 ✉ 버튼에 빨간 점)','첫 공지: 삼성폰에서 색이 어둡게 보일 때 해결법','「홈 화면에 추가」 안내 삭제 (이제 Google Play 앱)']}],
  ['9.11','2026-12-02',{tr:["Ses düzeltmesi: telefonun Korece sesi çalışmazsa uygulama otomatik olarak Google sesine geçer"],ko:['음성 수정: 휴대폰 한국어 음성이 재생되지 않으면 자동으로 Google 음성으로 전환']}],
