@@ -143,37 +143,40 @@ ${azalea(470,586,.9)}${azalea(770,590,1)}${azalea(212,600,.9)}
 <path d="M0 630Q300 618 500 624T1000 620V700H0Z" fill="#8fbe6f"/>
 ${stones}${grass}${flw}
 ${blossom(880,640,1.35)}${blossom(60,650,1.1)}
-<ellipse cx="500" cy="640" rx="54" ry="11" fill="#6b4a2f" opacity=".6"/><ellipse cx="500" cy="636" rx="44" ry="7" fill="#8a6440" opacity=".7"/>
+<ellipse cx="500" cy="648" rx="26" ry="4.5" fill="#3d5a2a" opacity=".25"/>
 ${extra||''}
 </svg>`}
 
-/* Yolculuk haritası (Kore → İstanbul), 600×600, ortalanır */
+/* Yolculuk haritası: Avrasya (Kore → İstanbul) */
+const MP={"eur": "M6 297 L6 261 L50 256 L53 234 L34 216 L56 202 L75 189 L88 180 L94 166 L112 162 L116 135 L128 130 L125 153 L138 158 L150 162 L175 155 L194 153 L194 135 L212 130 L212 113 L238 111 L250 108 L238 103 L203 108 L197 99 L197 81 L219 63 L200 57 L175 81 L169 99 L178 108 L166 135 L153 144 L142 148 L131 122 L125 117 L112 126 L94 117 L94 90 L125 72 L150 36 L188 18 L219 9 L250 18 L269 27 L312 45 L338 36 L406 27 L438 18 L500 0 L1000 0 L1000 108 L956 117 L925 153 L944 180 L938 216 L906 261 L881 261 L872 279 L872 306 L871 330 L856 338 L851 337 L853 315 L844 297 L825 288 L820 297 L806 294 L800 297 L806 313 L828 312 L812 333 L819 360 L825 378 L809 414 L788 441 L750 459 L738 454 L725 486 L744 540 L728 567 L712 567 L719 554 L703 540 L688 531 L684 567 L675 576 L675 504 L650 486 L638 450 L612 450 L600 468 L562 513 L562 558 L547 576 L538 558 L519 504 L516 459 L500 446 L481 428 L450 423 L419 418 L414 405 L400 410 L375 378 L362 382 L375 410 L384 430 L412 430 L431 446 L419 477 L406 495 L388 504 L344 533 L331 531 L328 504 L306 450 L294 418 L281 396 L277 396 L275 369 L281 351 L288 328 L288 318 L262 322 L250 321 L238 317 L231 310 L226 292 L228 286 L225 281 L212 281 L206 286 L212 304 L200 320 L194 306 L188 290 L184 272 L162 261 L148 238 L139 248 L150 270 L164 275 L178 286 L162 306 L160 288 L138 272 L125 252 L109 254 L94 259 L81 266 L82 272 L66 284 L60 302 L50 317 L28 324 L22 315 L6 315Z", "afr": "M-12 576 L-12 396 L3 378 L6 356 L25 326 L50 331 L81 317 L125 313 L131 333 L125 344 L134 351 L156 357 L181 375 L188 360 L206 354 L219 363 L244 370 L262 366 L275 369 L269 392 L272 405 L284 436 L297 482 L306 508 L331 536 L338 554 L381 542 L384 558 L375 576Z", "black": "M238 276 L236 266 L241 255 L248 241 L256 229 L272 234 L269 248 L284 243 L297 230 L308 223 L300 238 L303 248 L322 274 L306 279 L288 273 L269 270 L256 277Z", "casp": "M356 248 L355 234 L366 225 L384 225 L394 230 L397 243 L381 249 L391 270 L400 279 L399 299 L397 315 L381 317 L369 310 L372 288 L366 272 L359 261Z", "japan": "M875 367 L884 346 L881 342 L891 331 L906 328 L912 320 L919 313 L931 306 L938 288 L938 275 L947 277 L950 297 L944 315 L943 327 L936 333 L930 336 L919 337 L908 346 L894 351 L886 365Z", "hok": "M938 272 L939 259 L948 239 L956 250 L971 258 L957 270 L944 272Z", "uk": "M28 198 L71 187 L73 174 L62 166 L53 153 L50 142 L51 130 L42 121 L31 121 L24 132 L28 149 L32 155 L44 162 L34 168 L34 177 L30 184Z", "ire": "M0 184 L24 178 L25 163 L28 157 L16 150 L9 159 L0 166Z", "tw": "M819 421 L824 428 L818 450 L813 441Z", "sri": "M562 560 L574 580 L562 594 L561 576Z", "sic": "M140 305 L160 304 L157 318Z"};
 function mapSVG(lab,extra){
- const mt=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0L-4 -30L4 -18L12 -28L26 0Z" fill="#9b8f7d"/><path d="M-4 -30L-9 -22L-5 -20L-1 -24L4 -18L0 -26Z" fill="#fff"/><path d="M12 -28L8 -20L12 -18L15 -22Z" fill="#fff"/></g>`;
- const dune=(x,y)=>`<path d="M${x-30} ${y}Q${x-12} ${y-14} ${x} ${y-12}Q${x+16} ${y-12} ${x+30} ${y}Z" fill="#e9c784"/>`;
+ const mt=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-24 0L-6 -32L2 -20L12 -30L28 0Z" fill="#a39480"/><path d="M-6 -32L-12 -22L-7 -20L-2 -25L2 -20L-1 -28Z" fill="#fff"/><path d="M12 -30L8 -21L12 -19L16 -23Z" fill="#fff"/><path d="M2 -20L-4 0H-24Z" fill="#8c7e6b" opacity=".5"/></g>`;
+ const dune=(x,y,s)=>`<path d="M${x-30*s} ${y}Q${x-12*s} ${y-14*s} ${x} ${y-12*s}Q${x+16*s} ${y-12*s} ${x+30*s} ${y}Z" fill="#e5bd73"/>`;
  const camel=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a5a3a"><path d="M-12 0v-8q-2-10 6-12q4-8 8 0q4-6 8 0h3l3-6h4l-1 4-4 8v14h-2v-8h-10v8h-2v-8h-6v8z"/></g>`;
- const tree=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-1.5" y="-4" width="3" height="6" fill="#6b4a2a"/><circle cx="0" cy="-8" r="6" fill="#5e9a5a"/></g>`;
- return `<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-<defs><pattern id="mwave" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M4 12q6-5 12 0" stroke="#9cd0e6" stroke-width="1.6" fill="none"/></pattern></defs>
-<rect x="-400" y="-400" width="1400" height="1400" fill="#7ec0dc"/><rect x="-400" y="-400" width="1400" height="1400" fill="url(#mwave)" opacity=".7"/>
-<path d="M-60 120Q60 70 170 100T360 80T560 100L640 140V300Q600 320 560 300Q540 330 520 320L505 350Q480 360 470 330Q440 300 400 320Q330 360 270 330Q220 350 170 320Q120 340 90 320Q60 300 20 310Q-20 300 -60 310Z" fill="#e8dcb5"/>
-<path d="M500 300Q520 310 524 330Q532 350 520 380Q512 400 520 420L508 426Q498 400 496 380Q486 350 500 300Z" fill="#cfe3a6"/>
-<path d="M-60 330Q0 318 60 326Q100 330 120 350Q110 380 70 384Q20 392 -60 380Z" fill="#cfe3a6"/>
-<path d="M30 300Q60 290 100 296Q120 306 110 318Q80 324 50 318Z" fill="#7ec0dc"/>
-<path d="M-60 300Q-10 292 20 304" stroke="#7ec0dc" stroke-width="6" fill="none"/>
-<ellipse cx="150" cy="210" rx="26" ry="40" fill="#7ec0dc"/>
-<g opacity=".9">${dune(260,240)}${dune(300,250)}${dune(230,262)}${camel(270,262,.9)}${camel(292,264,.75)}</g>
-${mt(380,180,1.3)}${mt(420,190,1)}${mt(350,195,.9)}${mt(460,170,1.1)}${mt(210,160,.9)}${mt(90,200,.8)}
-${tree(470,280)}${tree(440,290)}${tree(120,250)}${tree(540,250)}${tree(70,265)}
-<g transform="translate(512 362)"><path d="M-14 0Q-12 -8 -8 -12L-4 -18H4L8 -12Q12 -8 14 0Q8 -2 6 -6H-6Q-8 -2 -14 0Z" fill="#3e4652"/><rect x="-6" y="-6" width="12" height="8" fill="#f6efe0"/></g>
-<g transform="translate(78 334)" fill="#5a4670"><rect x="-10" y="-6" width="20" height="8"/><path d="M-9 -6A9 8 0 0 1 9 -6Z"/><rect x="-15" y="-22" width="2.6" height="24"/><rect x="12.4" y="-22" width="2.6" height="24"/><path d="M-15.5 -22l1.8 -6 1.8 6zM12 -22l1.8 -6 1.8 6z"/></g>
-<path id="mroute" d="M512 352C470 230 360 140 270 150C170 160 110 240 82 318" fill="none"/>
-<path d="M512 352C470 230 360 140 270 150C170 160 110 240 82 318" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" class="mdash"/>
-<g font-family="Nunito,'Noto Sans KR',sans-serif" font-weight="900" font-size="17" text-anchor="middle"><g transform="translate(528 400)"><rect x="-38" y="-16" width="76" height="24" rx="12" fill="#c0392b"/><text y="2" fill="#fff">${lab[0]}</text></g><g transform="translate(78 362)"><rect x="-48" y="-16" width="96" height="24" rx="12" fill="#1f4f8f"/><text y="2" fill="#fff">${lab[1]}</text></g></g>
-<g class="mcloud" fill="#fff" opacity=".85"><ellipse cx="330" cy="110" rx="40" ry="11"/><ellipse cx="350" cy="100" rx="22" ry="11"/><ellipse cx="150" cy="140" rx="30" ry="8"/></g>
+ const tree=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 -16L-7 -2H7Z" fill="${c||'#4f8a5a'}"/><path d="M0 -22L-5 -10H5Z" fill="${c||'#4f8a5a'}"/><rect x="-1" y="-2" width="2" height="4" fill="#6b4a2a"/></g>`;
+ const wave=`<path d="M4 12q6-5 12 0" stroke="#a7d6ea" stroke-width="1.6" fill="none"/>`;
+ let forest='';[[560,100],[600,120],[640,96],[690,118],[740,104],[790,122],[840,100],[880,128],[520,128],[470,150],[620,150],[700,150],[910,150]].forEach(([x,y])=>forest+=tree(x,y,'#3f7d55'));
+ return `<svg viewBox="120 40 820 470" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="mwave" width="40" height="20" patternUnits="userSpaceOnUse">${wave}</pattern><filter id="msh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="4" stdDeviation="0" flood-color="#5a9cbd" flood-opacity=".7"/></filter></defs>
+<rect x="-600" y="-600" width="2200" height="1800" fill="#82c3de"/><rect x="-600" y="-600" width="2200" height="1800" fill="url(#mwave)" opacity=".8"/>
+<g filter="url(#msh)" fill="#ecdfba" stroke="#d2c194" stroke-width="2" stroke-linejoin="round"><path d="${MP.afr}"/><path d="${MP.eur}"/><path d="${MP.japan}"/><path d="${MP.hok}"/><path d="${MP.uk}"/><path d="${MP.ire}"/><path d="${MP.tw}"/><path d="${MP.sri}"/><path d="${MP.sic}"/></g>
+<g fill="#82c3de" stroke="#d2c194" stroke-width="2"><path d="${MP.black}"/><path d="${MP.casp}"/></g>
+<g fill="#cfe2a8" opacity=".9"><ellipse cx="330" cy="140" rx="110" ry="40"/><ellipse cx="830" cy="300" rx="50" ry="30"/><ellipse cx="760" cy="360" rx="60" ry="40"/><ellipse cx="600" cy="460" rx="50" ry="30"/><ellipse cx="250" cy="250" rx="60" ry="18"/></g>
+<g fill="#cfe2a8"><path d="${MP.japan}"/></g>
+${forest}
+<ellipse cx="737" cy="171" rx="5" ry="22" fill="#82c3de" transform="rotate(30 737 171)"/><ellipse cx="437" cy="243" rx="12" ry="10" fill="#82c3de"/>
+${mt(437,140,.8)}${mt(445,112,.7)}${mt(330,262,.9)}${mt(350,258,.7)}${mt(540,272,1)}${mt(568,262,1.2)}${mt(596,272,.9)}${mt(560,385,1.1)}${mt(590,392,1.4)}${mt(625,388,1.2)}${mt(655,395,1)}${mt(520,330,.8)}
+${dune(580,305,1)}${dune(612,312,.8)}${dune(700,262,1.1)}${dune(735,268,.9)}${dune(400,315,.9)}${dune(480,425,1)}${camel(700,268,1)}${camel(724,270,.85)}${camel(746,272,.7)}
+<path d="M745 288l8 -4 8 4 8 -4 8 4 8 -4 8 4 8 -4" fill="none" stroke="#b5694a" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#6b8f5a" opacity=".85">${[[260,200],[200,190],[300,210],[820,250],[870,270]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>
+<g transform="translate(858 312)"><path d="M-16 0Q-14 -9 -9 -13L-4 -20H4L9 -13Q14 -9 16 0Q9 -2 7 -6H-7Q-9 -2 -16 0Z" fill="#3e4652"/><rect x="-7" y="-6" width="14" height="8" fill="#f6efe0"/></g>
+<g transform="translate(246 278)" fill="#5a4670"><rect x="-11" y="-6" width="22" height="8"/><path d="M-10 -6A10 9 0 0 1 10 -6Z"/><rect x="-16" y="-24" width="2.8" height="26"/><rect x="13.2" y="-24" width="2.8" height="26"/><path d="M-16.5 -24l1.9 -7 1.9 7zM12.7 -24l1.9 -7 1.9 7z"/></g>
+<path id="mroute" d="M856 300C800 120 520 70 380 130C300 165 262 220 246 268" fill="none"/>
+<path d="M856 300C800 120 520 70 380 130C300 165 262 220 246 268" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" class="mdash"/>
+<g font-family="Nunito,'Noto Sans KR',sans-serif" font-weight="900" font-size="20" text-anchor="middle"><g transform="translate(880 350)"><rect x="-46" y="-18" width="92" height="28" rx="14" fill="#c0392b" stroke="#fff" stroke-width="2"/><text y="3" fill="#fff">${lab[0]}</text></g><g transform="translate(232 314)"><rect x="-56" y="-18" width="112" height="28" rx="14" fill="#1f4f8f" stroke="#fff" stroke-width="2"/><text y="3" fill="#fff">${lab[1]}</text></g></g>
+<g class="mcloud" fill="#fff" opacity=".9"><ellipse cx="500" cy="90" rx="50" ry="12"/><ellipse cx="524" cy="80" rx="26" ry="12"/><ellipse cx="320" cy="380" rx="40" ry="10"/><ellipse cx="780" cy="440" rx="44" ry="10"/></g>
 ${extra||''}
 </svg>`}
-
 
 /* Hikâye karakterleri: Ayşe ve Mehmet (ayakları y=0'da) · pose: stand|wave|book|can|cheer */
 function person(who,x,y,s,pose,flip){
