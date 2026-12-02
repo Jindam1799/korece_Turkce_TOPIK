@@ -563,7 +563,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz'].forEach(s=>$(s).hidden=s!==id);try{BGM.study(['game','cards','review','hlesson','yaz'].includes(id));BGM.hush(id==='hlesson'||id==='hangul'||(IOSA&&id==='yaz'),IOSA)}catch(e){}document.body.classList.toggle('ywide',id==='yaz')}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz')}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -1145,6 +1145,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.7','2026-12-02',{tr:["Arka plan müziği artık yalnızca ana ekranda çalar; test, kartlar, yazma ve tüm çalışma ekranlarında müzik durur, derse odaklan (doğru/yanlış sesleri devam eder)"],ko:['배경음악은 이제 로비에서만: 퀴즈, 카드, 쓰기 등 공부 화면에서는 음악이 멈춰 공부에 집중 (정답·오답 효과음은 그대로)']}],
  ['9.6','2026-12-02',{tr:["Yazma konu seçimi: kartlar küçüldü, 8 konu tek ekrana sığar; ekran kaydırılabilir"],ko:['쓰기 주제 선택: 카드를 작게 바꿔 8개 주제가 한 화면에, 스크롤도 가능']}],
  ['9.5','2026-12-02',{tr:["Dar ekranlarda da Galata Kulesi ve Türk bayrağı tam görünür (manzara ekrana göre ayarlanır)"],ko:['좁은 화면에서도 갈라타 탑과 튀르키예 국기가 잘리지 않게 풍경을 화면 비율에 맞춰 조정']}],
  ['9.4','2026-12-02',{tr:["İstanbul manzarası artık İstanbul saatine göre değişir: gündüz, gün doğumu/batımı ve gece (gerçek gün doğumu ve batımı saatleriyle). Gece Galata Kulesi ve köprü ışıl ışıl"],ko:['이스탄불 풍경이 튀르키예 시간에 따라 바뀜: 낮, 일출·일몰 노을, 밤 (실제 이스탄불 일출·일몰 시각 반영), 밤에는 갈라타 탑과 대교에 조명']}],
