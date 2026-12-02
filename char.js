@@ -328,92 +328,66 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
         for(const [x,y,r] of [[30,60,8],[150,50,9],[40,140,7],[146,130,8],[90,30,6]])a+=C(x,y,r+8,'#7ac8ff','',0,op(.25))+`<path d="M${x} ${y+r}Q${x-r} ${y} ${x} ${y-r*1.8}Q${x+r} ${y} ${x} ${y+r}Z" fill="#9ad8ff"/>`+C(x,y+r*.2,r*.4,'#ffffff');
         return a;}});
 
+    // ── yeni stil: sukulent yardımcıları ──
+    const sleaf=(cx,cy,an,len,w,c,tip)=>`<g transform="rotate(${n(an)} ${cx} ${cy})"><path d="M${cx} ${cy}C${n(cx-w)} ${n(cy-len*.3)} ${n(cx-w*.8)} ${n(cy-len*.85)} ${cx} ${n(cy-len)}C${n(cx+w*.8)} ${n(cy-len*.85)} ${n(cx+w)} ${n(cy-len*.3)} ${cx} ${cy}Z" fill="${dk(c,.2)}"/><path d="M${cx} ${n(cy-4)}C${n(cx-w*.75)} ${n(cy-len*.3)} ${n(cx-w*.6)} ${n(cy-len*.8)} ${cx} ${n(cy-len*.95)}Z" fill="${c}"/>${tip?`<path d="M${n(cx-3)} ${n(cy-len*.9)}L${cx} ${n(cy-len)}L${n(cx+3)} ${n(cy-len*.9)}Z" fill="${tip}"/>`:''}</g>`;
+    const pot=(y=168,c='#c86a4a')=>`<path d="M54 ${y}H126L118 ${y+28}H62Z" fill="${dk(c,.15)}"/><path d="M54 ${y}H100L96 ${y+28}H62Z" fill="${c}"/><rect x="50" y="${y-6}" width="80" height="10" rx="3" fill="${lt(c,.2)}"/><path d="M62 ${y+10}h20" stroke="${lt(c,.5)}" stroke-width="2" stroke-linecap="round"/>`;
     def('pinkwave',
-      {name:'통통한 에케베리아',face:[90,128],head:[90,70],neck:[90,160],st:'laugh',draw(){let a=soil();
-        for(let i=0;i<11;i++)a+=petal(90,140,4,50,16,i*32.7,'#9fc0b8','#6f9088',1.5);
-        for(let i=0;i<9;i++)a+=petal(90,138,2,38,13,i*40+18,'#b8d4cc','#7f9f97',1.5);
-        for(let i=0;i<7;i++)a+=petal(90,136,0,26,10,i*51+8,'#cfe4dd','#8faba3',1.2);
-        for(let i=0;i<11;i++){const ang=(i*32.7-90)*Math.PI/180;a+=C(90+Math.cos(ang)*54,140+Math.sin(ang)*54,3.5,'#f08aa8');}
-        a+=patch(90,132,15,10,'#effaf5');return a;}},
-      {ink:'#fff6e6',name:'천년을 사는 웰위치아',face:[90,160],head:[90,120],neck:[90,176],st:'star',draw(){let a='';
-        a+=E(90,194,68,8,'#e8c890');
-        a+=P('M76 170Q30 150 10 176Q4 190 30 186Q20 176 40 172Q56 176 70 180Z','#6f8a3a','#3f5a1a',2)+L('M70 174Q40 162 20 180','#9ab45a',1.5)+P('M12 184q-6 6 2 8M22 186q-2 8 6 6','none','#8a6a3a',2);
-        a+=P('M104 170Q150 150 170 176Q176 190 150 186Q160 176 140 172Q124 176 110 180Z','#6f8a3a','#3f5a1a',2)+L('M110 174Q140 162 160 180','#9ab45a',1.5)+P('M168 184q6 6 -2 8M158 186q2 8 -6 6','none','#8a6a3a',2);
-        a+=P('M60 190Q56 150 90 144Q124 150 120 190Z','#8a5a3a','#5a3a1a',2.5);
-        for(const [x,y] of [[76,140],[104,138],[90,132]])a+=L(`M${x} 146Q${x} ${y} ${x+(x<90?-10:10)} ${y-20}`,'#8a5a3a',2.5)+C(x+(x<90?-10:10),y-22,6,'#c2412f','#7a1f14',1.5)+C(x+(x<90?-10:10),y-22,3,'#e8703a');
-        a+=patch(90,164,14,10,'#f3e0c8');return a;}});
+      {name:'통통한 에케베리아',face:[90,128],head:[90,70],neck:[90,160],st:'laugh',draw(){let a=soil()+pot(166);
+        for(let i=0;i<10;i++)a+=sleaf(90,150,i*36,58,20,'#a8c4b4','#e88aa0');
+        for(let i=0;i<8;i++)a+=sleaf(90,148,i*45+22,42,16,'#c4dccd','#f2a0b4');
+        for(let i=0;i<6;i++)a+=sleaf(90,146,i*60,26,11,'#dcece0','#f6b8c6');return a;}},
+      {ink:'#fff6e6',name:'천년을 사는 웰위치아',face:[90,160],head:[90,96],neck:[90,180],st:'sleepy',draw(){let a=E(90,194,84,8,'#c8a878',op(.6));
+        a+=`<path d="M90 150Q40 150 10 176Q20 190 50 186Q70 172 90 170Z" fill="#5a7a3a"/><path d="M90 154Q46 156 18 178" stroke="#8aa85a" stroke-width="3" fill="none"/><path d="M90 150Q140 150 170 176Q160 190 130 186Q110 172 90 170Z" fill="#4f6e34"/><path d="M90 154Q134 156 162 178" stroke="#8aa85a" stroke-width="3" fill="none"/>`;
+        for(let i=0;i<6;i++)a+=L(`M${30+i*6} ${182-i*2}l-4 10M${150-i*6} ${182-i*2}l4 10`,'#a89060',2);
+        a+=`<path d="M60 194Q56 150 90 140Q124 150 120 194Z" fill="#6e5030"/><path d="M66 194Q64 154 90 146Q100 160 96 194Z" fill="#8a6a44"/>`+[[76,130],[104,128],[90,122]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="8" fill="#c8503a"/><ellipse cx="${x-1}" cy="${y-2}" rx="2" ry="3" fill="#f08a6a"/>`).join('');return a;}});
     def('silverwave',
-      {name:'동글동글 녹영',face:[90,74],head:[90,30],neck:[90,98],st:'sleepy',draw(){let a='';
-        for(let s=0;s<9;s++){const x=46+s*11,len=70+(s%3)*30;for(let k=0;k<len/10;k++)a+=C(x+Math.sin(k*.6+s)*4,86+k*10,4.8,k%2?'#8cc46a':'#9fd67a','#4f8a3a',1);}
-        a+=C(90,74,38,'#9fd67a','#4f8a3a',2);
-        for(let i=0;i<14;i++)a+=C(90+Math.cos(i*.45)*30,74+Math.sin(i*.45)*22,6,'#b4e38c','#4f8a3a',1);
-        a+=patch(90,76,16,11,'#f0fbe6');return a;}},
-      {name:'고생대의 칼라미테스',face:[90,140],head:[90,6],neck:[90,164],st:'star',fs:.95,draw(){let a='';
-        a+=E(90,194,68,8,'#5a7a4a');
-        const horse=(x,top,w,col)=>{let o=R(x-w/2,top,w,194-top,w/2.5,col,'#3f5a2a',1.8);for(let y=top+20;y<190;y+=22){o+=L(`M${x-w/2} ${y}h${w}`,'#3f5a2a',2);for(let k=-3;k<=3;k++)if(k)o+=L(`M${x} ${y}l${k*9} -10`,'#6f9a4a',1.6);}return o;};
-        a+=horse(30,70,10,'#8ab35a')+horse(150,50,10,'#8ab35a')+horse(56,40,12,'#7aa84a')+horse(126,30,12,'#7aa84a');
-        a+=horse(90,10,34,'#9ac45a');
-        a+=patch(90,142,14,10,'#eef8d8');return a;}});
+      {name:'동글동글 녹영',face:[90,74],head:[90,30],neck:[90,98],st:'sleepy',draw(){let a=soil()+pot(176,'#b8a890');
+        a+=`<path d="M90 100Q92 140 90 176" stroke="#5f8a4a" stroke-width="3" fill="none"/>`;
+        for(const [sx,len] of [[-1,1],[1,1],[-1,.8],[1,.85],[0,1.1]]){const x0=90+sx*22;for(let k=0;k<Math.round(7*len);k++){const y=104+k*11,x=x0+sx*k*2;a+=`<circle cx="${x}" cy="${y+1}" r="6" fill="#4f8a44"/><circle cx="${x}" cy="${y}" r="5.4" fill="#7ab85a"/><circle cx="${x-1.5}" cy="${y-1.6}" r="2" fill="#b8e08a"/>`}}
+        a+=`<circle cx="90" cy="74" r="30" fill="#4f8a44"/><circle cx="89" cy="72" r="28" fill="#7ab85a"/><circle cx="80" cy="62" r="11" fill="#b2dc86" opacity=".8"/>`;return a;}},
+      {name:'고생대의 칼라미테스',face:[90,140],head:[90,6],neck:[90,164],st:'star',fs:.95,draw(){let a=soil()+E(36,194,26,5,'#9fb4a0',op(.5));
+        a+=culm(90,14,30,'#7a9a5a','#4f6a3a','#c8dca8');
+        for(let y=40;y<180;y+=26)for(const d of [-1,1])for(let k=0;k<4;k++)a+=L(`M90 ${y}l${d*(16+k*6)} ${-8+k*4}`,k%2?'#6f9a4a':'#8ab85a',2);
+        a+=culm(46,80,14,'#8aa86a','#5a7a44','#d0e4b4')+culm(136,70,14,'#8aa86a','#5a7a44','#d0e4b4');return a;}});
     def('bloomeuphorbia',
-      {name:'뜨거운 사막의 장미',face:[90,150],head:[90,60],neck:[90,176],st:'wink',draw(){let a=soil();
-        a+=P('M58 192Q40 150 64 124Q90 110 116 124Q140 150 122 192Z','#c9a878','#8a6a3a',2.5);
-        a+=L('M78 124Q70 96 56 80M100 122Q110 92 130 76M90 118V88','#b8956a',7);
-        for(const [x,y] of [[56,76],[130,72],[90,84]])for(let k=0;k<4;k++)a+=leaf(x,y,-60+k*40,.4,'#5f9a45');
-        const tr=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,[0,72,144,216,288].map(ang=>E(0,-12,9,12,'#f26a9a','#b8386a',1.2,rot(ang,0,0))).join('')+C(0,0,6,'#fff0f6'));
-        a+=tr(50,62,1)+tr(134,58,1)+tr(92,64,.9)+tr(70,50,.7)+tr(114,44,.7);
-        a+=patch(90,152,15,11,'#f2e2c4');return a;}},
-      {name:'거꾸로 선 바오밥나무',face:[90,140],head:[90,20],neck:[90,168],st:'laugh',draw(){let a='';
-        a+=E(90,194,68,8,'#e0b870');
-        a+=P('M50 194Q34 120 58 70H122Q146 120 130 194Z','#c9a07a','#7a5a3a',3);
-        for(const x of [70,90,110])a+=L(`M${x} 80Q${x+4} 140 ${x} 190`,'#b08a64',1.5);
-        a+=L('M62 72L40 44M62 72L56 30M90 70V26M118 72L124 30M118 72L142 44','#b08a64',7);
-        for(const [x,y] of [[40,40],[56,26],[90,22],[124,26],[142,40]])a+=blobs([[x,y,14]],'#6f9a4a','#4f7348',1.5);
-        for(const [x,y] of [[48,54],[134,56]])a+=L(`M${x} ${y}v14`,'#8a6a3a',1.5)+E(x,y+22,6,8,'#ffffff','#c9c0ae',1.2);
-        a+=patch(90,142,17,12,'#f2dcc0');return a;}});
-    def('violeteuphorbia',
-      {name:'돌인 척하는 리톱스',face:[90,150],head:[90,84],neck:[90,170],st:'surprise',draw(){let a='';
-        a+=E(90,194,68,8,'#d8c090');for(const [x,y] of [[20,190],[160,188],[40,198]])a+=E(x,y,7,4,'#b8a070');
-        a+=P('M46 190Q40 120 88 116V190Z','#c9b0a8','#8a6a64',2.5)+P('M134 190Q140 120 92 116V190Z','#c2a8a0','#8a6a64',2.5);
-        a+=P('M50 132Q60 118 86 118V134Q66 138 50 132Z','#a8847c',op(.6))+P('M130 132Q120 118 94 118V134Q114 138 130 132Z','#a8847c',op(.6));
-        for(let i=0;i<10;i++)a+=petal(90,102,2,20,4.5,i*36,'#ffffff','#e0d8c8',.8);a+=C(90,102,6,'#f6d66b');
-        a+=L('M90 108V118','#8a6a64',2);
-        a+=patch(90,152,16,11,'#f4ece6');return a;}},
-      {name:'최초의 식물 쿡소니아',face:[90,164],head:[90,40],neck:[90,180],st:'star',draw(){let a='';
-        a+=E(90,194,68,8,'#6b5a4a')+E(40,186,20,5,'#9fd3ea',op(.7))+E(146,188,16,4,'#9fd3ea',op(.7));
-        const fork=(x,y,len,ang,depth)=>{if(!depth)return C(x,y,6,'#e0b84a','#8a6a1a',1.5);const x2=x+Math.sin(ang)*len,y2=y-Math.cos(ang)*len;return L(`M${n(x)} ${n(y)}L${n(x2)} ${n(y2)}`,'#6f9a3a',5-depth*.5)+fork(x2,y2,len*.72,ang-.45,depth-1)+fork(x2,y2,len*.72,ang+.45,depth-1);};
-        a+=fork(90,172,42,0,4)+fork(50,188,26,-.2,3)+fork(134,188,26,.2,3);
-        a+=E(90,176,26,16,'#8ab35a','#4f7d3a',2);
-        a+=patch(90,168,14,10,'#eef8d8');return a;}});
-    def('bloomcactus',
-      {name:'폭신한 토끼귀 선인장',face:[90,146],head:[90,62],neck:[90,176],st:'laugh',draw(){let a=soil();
-        const pad=(x,y,rx,ry,ang)=>E(x,y,rx,ry,'#8cb86a','#4f7d3a',2.5,rot(ang,x,y))+(()=>{let o='';for(let i=0;i<9;i++)o+=C(x+Math.cos(i*1.3)*rx*.6,y+Math.sin(i*1.9)*ry*.6,2.2,'#f4ecc0',op(.9));return o;})();
-        a+=pad(90,150,36,40,0)+pad(66,96,18,26,-22)+pad(114,96,18,26,22);
-        a+=bloom(66,70,6,'#f6d66b','#f28b3a')+bloom(114,70,6,'#f6d66b','#f28b3a');
-        a+=patch(90,148,15,11,'#f0f8e2');return a;}},
-      {name:'용의 피를 품은 용혈수',face:[90,150],head:[90,10],neck:[90,172],st:'cool',draw(){let a='';
-        a+=E(90,194,68,8,'#d0a870');
-        a+=trunk(90,110,194,20,34,'#b8a07a','#6a5a3a');
-        for(const [x,y] of [[40,78],[64,70],[90,66],[116,70],[140,78]])a+=L(`M90 112Q${(x+90)/2} ${y+30} ${x} ${y}`,'#b8a07a',6);
-        a+=P('M10 86Q20 20 90 14Q160 20 170 86Q90 100 10 86Z','#4f8a4a','#2f5a2a',2.5);
-        for(let i=0;i<20;i++)a+=L(`M${14+i*8} 86l-2 -12`,'#6fb35a',2);
-        for(const [x,y] of [[70,130],[108,140],[84,172]])a+=P(`M${x} ${y}q-4 8 0 10q4 -2 0 -10Z`,'#c0203f');
-        a+=patch(90,152,14,11,'#f2e6cc');return a;}});
-    def('goldcactus',
-      {name:'달밤의 월하미인',face:[90,76],head:[90,18],neck:[90,112],st:'sparkle',draw(){let a=soil();
-        a+=C(150,30,18,'#fff4c8',op(.9));
-        a+=P('M60 192Q56 150 70 120Q78 150 70 192Z','#6fa35a','#3f6d3c',2)+P('M120 192Q126 146 110 118Q102 150 110 192Z','#6fa35a','#3f6d3c',2)+P('M86 192Q80 150 90 110Q100 150 94 192Z','#7fb36a','#3f6d3c',2);
-        a+=L('M90 112Q100 100 92 94','#b8704a',3);
-        for(let i=0;i<14;i++)a+=petal(90,76,12,34,8,i*25.7,'#e8c8a0','#b88a5a');
-        for(let i=0;i<14;i++)a+=petal(90,76,8,30,9,i*25.7+12,'#ffffff','#e0dccf');
-        a+=C(90,76,14,'#fffbe8','#f0e6b0',1.5);
+      {name:'뜨거운 사막의 장미',face:[90,150],head:[90,60],neck:[90,176],st:'wink',draw(){let a=soil()+E(90,192,60,6,'#e0c08a',op(.7));
+        a+=`<path d="M58 194Q50 150 74 132Q90 120 106 132Q130 150 122 194Z" fill="#9a7a5a"/><path d="M64 194Q58 154 78 138Q90 130 98 136Q86 160 90 194Z" fill="#c4a27a"/>`;
+        for(const [x,y] of [[70,130],[110,128],[90,116]])a+=L(`M${x} ${y+6}Q${x} ${y-20} ${x+(x-90)*.6} ${y-44}`,'#8a6a4a',6);
+        for(const [x,y,s] of [[46,84,1],[90,62,1.15],[134,82,1],[66,100,.8],[114,98,.8]])a+=ring(x,y,5,16*s,8*s,'#e85a7a','#ffb0c4',0,1)+C(x,y,4*s,'#fff0c8');
         return a;}},
-      {name:'삼천 년에 한 번 피는 우담바라',face:[90,112],head:[90,40],neck:[90,146],st:'sparkle',draw(){let a='';
-        a+=C(90,110,70,'#fff4c8','',0,op(.4));
-        a+=L('M20 150Q90 136 160 150','#7a5a3a',4)+leaf(40,146,-100,.4,'#6f9a4a')+leaf(140,146,100,.4,'#6f9a4a');
-        for(let i=0;i<9;i++){const x=34+i*14;a+=L(`M${x} 148Q${x+(i-4)*1.5} 120 ${x+(i-4)*2} ${96-Math.abs(i-4)*3}`,'#f4f0e0',1.2)+C(x+(i-4)*2,96-Math.abs(i-4)*3,3,'#fffdf0','#e0d8b8',.8);}
-        for(let i=0;i<10;i++)a+=petal(90,112,8,26,8,i*36,'#fffdf4','#e8dcb8');
-        a+=C(90,112,14,'#fff3b0','#e0c860',1.5);
-        return a;}});
+      {name:'거꾸로 선 바오밥나무',face:[90,140],head:[90,20],neck:[90,168],st:'laugh',draw(){let a=soil()+E(90,194,70,6,'#d8b880',op(.6));
+        a+=`<path d="M54 194Q46 120 62 72H118Q134 120 126 194Z" fill="#b08868"/><path d="M96 194Q104 120 100 72H118Q134 120 126 194Z" fill="#8f6a4e"/><path d="M62 180Q56 130 68 84" stroke="#d4b08e" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+        for(const d of ['M66 76Q54 50 40 40','M78 74Q74 44 66 26','M102 74Q108 44 116 26','M114 76Q128 50 142 40'])a+=L(d,'#8f6a4e',6);
+        a+=blobs([[38,36,12],[64,22,13],[118,22,13],[144,36,12]],'#7aa85a','#4a7a3a');return a;}});
+    def('violeteuphorbia',
+      {name:'돌인 척하는 리톱스',face:[90,150],head:[90,84],neck:[90,170],st:'surprise',draw(){let a=soil()+E(90,192,70,8,'#c8b898',op(.6));
+        for(const [x,y,r] of [[30,186,9],[150,186,10],[44,192,6],[136,192,7],[160,176,6]])a+=E(x,y,r,r*.7,'#a89e8c')+E(x-2,y-2,r*.5,r*.3,'#cfc6b4');
+        a+=`<path d="M52 194Q48 136 88 132V194Z" fill="#b8a0b8"/><path d="M92 132Q132 136 128 194H92Z" fill="#a08aa0"/><path d="M56 190Q54 142 84 136" stroke="#d8c8d8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 150Q70 132 88 134V146Q70 142 52 150ZM92 134Q110 132 128 150Q110 142 92 146Z" fill="#c8b0c8"/>`;
+        for(const [x,y] of [[64,146],[74,152],[110,148],[118,156],[100,150]])a+=C(x,y,2,'#8a6a8a',op(.6));
+        a+=`<path d="M88 132Q90 110 92 132" fill="#f6d66a"/>`+ring(90,118,10,14,4,'#f6c84a','#fff0a8',0,1);return a;}},
+      {name:'최초의 식물 쿡소니아',face:[90,164],head:[90,40],neck:[90,180],st:'star',draw(){let a=E(90,194,74,8,'#6a8a6a',op(.35))+E(90,192,60,5,'#7ab0c8',op(.5));
+        const br=(d)=>L(d,'#3f7a3a',5)+L(d,'#7ab85a',1.6);
+        a+=br('M90 194Q90 160 90 130')+br('M90 130Q74 110 66 80')+br('M90 130Q106 110 114 80')+br('M66 80Q58 60 50 44')+br('M66 80Q72 60 74 40')+br('M114 80Q108 60 106 40')+br('M114 80Q122 60 130 44');
+        for(const [x,y] of [[50,40],[74,36],[106,36],[130,40]])a+=E(x,y,7,5,'#c8783a')+E(x-2,y-2,3,2,'#f0a86a');
+        a+=`<path d="M60 194Q70 178 90 176Q110 178 120 194Z" fill="#5a8a4a"/>`;return a;}});
+    def('bloomcactus',
+      {name:'폭신한 토끼귀 선인장',face:[90,146],head:[90,62],neck:[90,176],st:'laugh',draw(){let a=soil()+pot(176,'#d88a5a');
+        const pad2=(x,y,rx,ry,an)=>`<g transform="rotate(${an} ${x} ${y})"><ellipse cx="${x}" cy="${y+2}" rx="${rx}" ry="${ry}" fill="#5f8a4a"/><ellipse cx="${x-1}" cy="${y}" rx="${rx*.95}" ry="${ry*.95}" fill="#8ab866"/><ellipse cx="${x-rx*.3}" cy="${y-ry*.3}" rx="${rx*.4}" ry="${ry*.4}" fill="#b4d88a" opacity=".7"/>${[[-.4,-.3],[.3,-.5],[0,.1],[-.3,.4],[.4,.3],[.1,-.1]].map(([dx,dy])=>`<circle cx="${n(x+dx*rx)}" cy="${n(y+dy*ry)}" r="2" fill="#f4ecd0"/>`).join('')}</g>`;
+        a+=pad2(90,146,30,34,0)+pad2(64,96,14,22,-22)+pad2(116,96,14,22,22)+C(64,72,5,'#f6d66a')+C(116,72,5,'#f08aa0');return a;}},
+      {name:'용의 피를 품은 용혈수',face:[90,150],head:[90,10],neck:[90,172],st:'cool',draw(){let a=soil();
+        for(const d of ['M90 110Q70 80 44 64','M90 110Q110 80 136 64','M90 104Q84 70 72 46','M90 104Q96 70 108 46'])a+=L(d,'#a89878',8);
+        a+=shadeTrunk(90,96,194,22,38,'#b8a888','#7a6a52');
+        a+=`<path d="M14 64Q90 -6 166 64Q90 48 14 64Z" fill="#3f7a3a"/><path d="M20 62Q90 4 160 62Q90 50 20 62Z" fill="#5f9a4a"/>`;for(let i=0;i<24;i++)a+=L(`M${22+i*6} ${62-Math.sin(i/23*Math.PI)*46}l-1 ${8+Math.sin(i/23*Math.PI)*6}`,'#8ac46a',1.6);
+        for(const [x,y] of [[84,128],[98,140],[82,176]])a+=`<path d="M${x} ${y}q-3 8 0 12q3 -4 0 -12z" fill="#c8202a"/>`;return a;}});
+    def('goldcactus',
+      {name:'달밤의 월하미인',face:[90,76],head:[90,18],neck:[90,112],st:'sparkle',draw(){let a=C(150,30,18,'#fff4c8',op(.9))+soil()+pot(176,'#b88a6a');
+        a+=`<path d="M86 176Q70 150 84 120M94 176Q118 150 104 118" stroke="#5f8a4a" stroke-width="5" fill="none"/>`+G('rotate(-30 70 150)',sleaf(70,170,0,52,10,'#6fa85a'))+G('rotate(30 110 150)',sleaf(110,170,0,52,10,'#6fa85a'));
+        a+=ring(90,78,10,48,13,'#f4eee0','#ffffff',0,1)+ring(90,78,8,30,10,'#fff8ea','#ffffff',22,1);
+        for(let i=0;i<12;i++){const an=i*30*Math.PI/180;a+=L(`M90 78L${n(90+Math.cos(an)*16)} ${n(78+Math.sin(an)*16)}`,'#f2d66a',1)}a+=C(90,78,6,'#f6e6a0');return a;}},
+      {name:'삼천 년에 한 번 피는 우담바라',face:[90,112],head:[90,40],neck:[90,146],st:'sparkle',draw(){let a=C(90,100,88,'#fff6e0','',0,op(.55))+soil();
+        a+=ring(90,124,12,70,16,'#f6eee0','#ffffff',0,1)+ring(90,124,10,50,12,'#fff4d8','#ffffff',15,1)+ring(90,124,8,30,9,'#f6e08a','#fff8d0',0,1);
+        for(let i=0;i<9;i++){const x=34+i*14,y=30+((i*13)%26);a+=L(`M${x} ${y}V${y+18}`,'#e8e0c8',1)+E(x,y,2.6,3.6,'#fffaf0')}
+        a+=C(90,112,14,'#fff3b0');return a;}});
     /* ===== 마음잎 ===== */
     def('fiveleaf',
       {ink:'#fff6e6',name:'사랑스러운 사랑초',face:[90,86],head:[90,40],neck:[90,112],st:'heart',draw(){let a=soil();
