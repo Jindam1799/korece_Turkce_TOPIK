@@ -441,10 +441,13 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
         a+=sstem('M90 194Q86 140 70 110Q60 90 72 70Q90 52 120 60Q138 66 144 84',3,'#7a6a4a');
         const bh=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,`<path d="M0 -10C-14 -22 -26 -4 -14 8Q-6 16 0 20Q6 16 14 8C26 -4 14 -22 0 -10Z" fill="#c84a7a"/><path d="M0 -10C-10 -18 -20 -6 -12 4Q-6 10 0 14Z" fill="#f07aa8"/><path d="M-3 14Q0 26 3 14Z" fill="#ffffff"/>`);
         a+=bh(90,124,2)+bh(112,74,.8)+bh(132,84,.7)+bh(144,100,.6)+bh(76,82,.6);return a;}},
-      {name:'두 나무가 하나 된 연리지',face:[90,150],head:[90,14],neck:[90,172],st:'heart',draw(){let a=C(90,80,86,'#ffe8f0','',0,op(.5))+soil();
-        a+=`<path d="M48 196Q52 150 80 120Q90 112 100 120Q128 150 132 196H112Q110 156 90 140Q70 156 68 196Z" fill="#8a6446"/><path d="M48 196Q52 150 80 120Q86 116 90 118Q66 146 64 196Z" fill="#a8805a"/>`;
-        a+=blobs([[44,74,24],[66,48,26],[90,64,28],[114,48,26],[136,74,24]],'#f2a0b8','#c86a88');
-        for(const [x,y,s] of [[60,60,.9],[90,40,1.1],[120,60,.9],[90,86,.8]])a+=heart(x,y,5*s,'#e84a7a');return a;}});
+      {name:'두 나무가 하나 된 연리지',face:[90,122],head:[90,10],neck:[90,146],st:'heart',draw(){let a=C(90,80,86,'#ffe8f0','',0,op(.5))+soil();
+        a+=trunk(90,70,150,30,36,'#8a6446');
+        a+=`<path d="M44 196Q58 160 78 144Q76 136 76 124H104Q104 136 102 144Q122 160 136 196H116Q108 168 90 156Q72 168 64 196Z" fill="#7a5236"/><path d="M44 196Q58 160 80 146Q86 142 86 132H90Q90 146 82 152Q66 166 62 196Z" fill="#9a6e4a"/>`;
+        a+=L('M80 96Q60 80 44 72','#7a5236',6)+L('M100 92Q120 78 136 70','#7a5236',6);
+        a+=blobs([[36,66,24],[60,40,28],[90,28,30],[120,40,28],[144,66,24],[64,78,22],[116,78,22],[90,66,28]],'#f2a0b8','#c86a88');
+        for(const [x,y,s] of [[58,52,.9],[90,30,1.1],[122,52,.9],[90,70,.8],[40,72,.7],[140,72,.7]])a+=heart(x,y,5*s,'#e84a7a');
+        a+=heart(90,152,4,'#e84a7a');return a;}});
 
     /* ===== 마음열매 ===== */
     def('whiteberry',
@@ -500,10 +503,12 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
         a+=`<path d="M70 90Q60 140 84 186Q92 196 96 186Q118 140 110 90Z" fill="#a8141a"/><path d="M72 90Q64 136 84 182Q88 188 90 184Q78 140 86 90Z" fill="#e0262a"/><path d="M78 98Q72 130 82 162" stroke="#ff8a7a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
         for(const [x,y,ro,c] of [[40,120,20,'#e0262a'],[140,116,-20,'#f08a1a']])a+=G(`translate(${x} ${y}) rotate(${ro}) scale(.42) translate(-90 -130)`,`<path d="M70 90Q60 140 84 186Q92 196 96 186Q118 140 110 90Z" fill="${c}"/><path d="M70 82Q90 70 110 82L108 92H72Z" fill="#3f7a2a"/>`);return a;}},
       {name:'봉황이 깃든 봉황목',face:[90,154],head:[90,12],neck:[90,174],st:'fierce',draw(){let a=C(90,80,86,'#ffe8d0','',0,op(.5))+soil();
-        a+=L('M88 126Q64 106 40 98','#6e4a30',6)+L('M94 122Q118 102 142 94','#6e4a30',6)+trunk(90,104,194,22,40,'#7a5236');
-        a+=`<path d="M10 84Q90 20 170 84Q150 100 90 96Q30 100 10 84Z" fill="#3f7a3a"/><path d="M18 82Q90 30 162 82Q140 92 90 90Q40 92 18 82Z" fill="#5f9a4a"/>`;
-        for(let i=0;i<26;i++){const an=i*2.39996,r=Math.sqrt(i)*12;const x=90+Math.cos(an)*r*1.4,y=66+Math.sin(an)*r*.5;a+=ring(n(x),n(y),5,7,3.5,'#e83a1a','#ff8a3a',0,1)+C(x,y,1.6,'#ffd84a')}
-        a+=G('translate(140 40) scale(.9)',`<path d="M0 0Q-14 -10 -26 -4Q-12 2 0 0Z" fill="#e8642a"/><path d="M0 0Q10 -14 22 -16Q16 -4 0 0Z" fill="#f2c23a"/><circle cx="-24" cy="-6" r="3" fill="#e8642a"/><path d="M0 0Q20 10 34 30M0 0Q14 14 22 38M0 0Q8 14 8 40" stroke="#f2a03a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);return a;}});
+        a+=L('M86 124Q62 104 38 96','#6e4a30',7)+L('M94 120Q118 100 142 92','#6e4a30',7)+L('M90 110Q90 90 90 70','#6e4a30',6);
+        a+=trunk(90,100,194,24,42,'#7a5236');
+        a+=blobs([[24,86,20],[48,66,24],[76,52,26],[104,52,26],[132,66,24],[156,86,20],[60,90,22],[120,90,22],[90,82,26]],'#5f9a4a','#2f6a32');
+        for(let i=0;i<34;i++){const an=i*2.39996,r=Math.sqrt(i)*11.5,x=90+Math.cos(an)*r*1.45,y=70+Math.sin(an)*r*.55;if(y<100)a+=ring(n(x),n(y),5,7,3.6,'#e8321a','#ff7a3a',(i*17)%72,1)+C(x,y,1.7,'#ffd84a')}
+        a+=G('translate(128 34)',`<path d="M8 6Q26 20 46 24Q30 30 8 16Z" fill="#f2a03a"/><path d="M8 6Q30 30 40 46Q22 40 6 14Z" fill="#e8642a"/><path d="M6 8Q22 34 22 54Q10 40 2 12Z" fill="#f2c23a"/><ellipse cx="0" cy="6" rx="12" ry="8" fill="#e8462a"/><ellipse cx="-2" cy="4" rx="7" ry="4" fill="#ff8a5a"/><circle cx="-12" cy="-2" r="6" fill="#e8462a"/><path d="M-17 -3l-6 2 6 2z" fill="#f2c23a"/><circle cx="-13" cy="-3" r="1.2" fill="#2a1a10"/><path d="M-12 -8q-2 -8 4 -10M-10 -8q2 -8 8 -8" stroke="#f2c23a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-2 0Q8 -14 22 -10Q14 0 2 6Z" fill="#ff9a3a"/>`);
+        return a;}});
 
     /* ===== 마음나무 ===== */
     def('elderoak',
