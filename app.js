@@ -240,8 +240,8 @@ function sceneSVG(intro){
  </svg>`;
 }
 
-let sceneMode=DSC.istMode();$('scene').innerHTML=DSC.istSVG(sceneMode,'','150 250 700 450');
-setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').innerHTML=DSC.istSVG(m,'','150 250 700 450')}},120000);
+let sceneMode=DSC.istMode();$('scene').innerHTML=DSC.istSVG(sceneMode);DSC.istFit($('scene'));
+setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').innerHTML=DSC.istSVG(m);DSC.istFit($('scene'))}},120000);
 
 // ---------- ana sayfa ----------
 const curLevel=()=>lvById(S.lv);
@@ -1145,6 +1145,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.5','2026-12-02',{tr:["Dar ekranlarda da Galata Kulesi ve Türk bayrağı tam görünür (manzara ekrana göre ayarlanır)"],ko:['좁은 화면에서도 갈라타 탑과 튀르키예 국기가 잘리지 않게 풍경을 화면 비율에 맞춰 조정']}],
  ['9.4','2026-12-02',{tr:["İstanbul manzarası artık İstanbul saatine göre değişir: gündüz, gün doğumu/batımı ve gece (gerçek gün doğumu ve batımı saatleriyle). Gece Galata Kulesi ve köprü ışıl ışıl"],ko:['이스탄불 풍경이 튀르키예 시간에 따라 바뀜: 낮, 일출·일몰 노을, 밤 (실제 이스탄불 일출·일몰 시각 반영), 밤에는 갈라타 탑과 대교에 조명']}],
  ['9.3','2026-12-02',{tr:["İstanbul manzarası zenginleşti: Galata Kulesi, Türk bayrakları, Boğaz Köprüsü, rengârenk tepe evleri ve sahilde bir sokak kedisi"],ko:['이스탄불 풍경 강화: 갈라타 탑, 튀르키예 국기, 보스포루스 대교, 알록달록한 언덕 집들, 바닷가 길고양이']}],
  ['9.2','2026-12-02',{tr:["Yazma'ya 7 yeni konu: Yiyecekler, Meyve ve Sebze, Aile, Vücut, Ev, Okul, Hava ve Doğa","Her konuda artık 20 kelime; Hayvanlar'a 10 yeni hayvan ve resimleri eklendi"],ko:['쓰기에 새 주제 7개: 음식, 과일·채소, 가족, 몸, 집, 학교, 날씨·자연','주제마다 20단어, 동물에 새 동물 10마리와 그림 추가']}],
@@ -1712,7 +1713,7 @@ if(standalone)$('a2hs').hidden=true;
 S.level=Math.max(S.level,levelOf(S.xp));
 applyLang();
 
-$('iScene').innerHTML=DSC.istSVG('auto');$('iMascot').innerHTML=art();
+$('iScene').innerHTML=DSC.istSVG('auto');DSC.istFit($('iScene'));$('iMascot').innerHTML=art();
 /* ── 오프닝 안내 (덩이의 소개) ── */
 const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla!", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩이</b>'a hoş geldiniz!", "jump"], ["wonju", "<b>덩이</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık.", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩이</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작!", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "여러분 안녕하세요. <b>덩이</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩이</b>는 튀르키예에 살면서 한국어 공부에 마음을 쏟는 모든 분들을 위해 제가 만든 한국어 학습 앱입니다.", "wave"], ["roof", "<b>한국어 공부 여정에 필요한 모든 것을 한곳에 넣었습니다.</b> 이 모토로 출발해서 앱의 내용을 학습 목적에 따라 나눴어요.", "squish"], ["levels", "한국어를 처음 시작하거나 취미로 배우는 분들을 위해 <b>A1, A2, B1, B2, C1, C2</b> 단어를 준비했습니다.", "bounce"], ["topik", "TOPIK을 준비하거나 한국에서 공부하고 일하고 싶은 분들을 위해 <b>TOPIK Ⅰ</b>과 <b>TOPIK Ⅱ</b> 단어를 만들었어요.", "jump"], ["hanja", "고급 한국어를 배우고 TOPIK Ⅱ 5, 6급을 목표로 하는 분들을 위해 <b>한자</b> 공부도 넣었습니다.", "wiggle"], ["grow", "게다가 내용은 계속 업데이트될 거고요. 날마다 저희가 개선하고 수정하고 있습니다.", "spin"], ["all", "한국어 공부에 필요한 이렇게 풍부한 내용을 한곳에서 보기가 쉽지 않거든요. 특히 튀르키예어로 된 자료는 많이 없을 거예요.", "wave"], ["end", "자, 이제 여러분이 한국어 탐험을 할 차례입니다. 한국어 여정의 친구가 되어 드리겠습니다. <b>덩이!</b>", "spin"]]}};
 let gdLang=null;
@@ -1774,7 +1775,7 @@ function gdShow(n){
 }
 function gdApplyLang(){const g=gdT();$('gdLang').innerHTML=Object.keys(GD).map(k=>`<button data-gl="${k}" class="${k===gdLang?'on':''}">${k==='ko'?'한':k.toUpperCase()}</button>`).join('');$('gdMute').textContent=S.gdMute?'🔇':'🔊';$('gdMute').hidden=!GD_VOICE[gdLang];$('gdSkip').textContent=g.ui.skip;$('gdNext').textContent=g.ui.tap;$('gdGoB').innerHTML=esc(g.ui.start)+SPROUT;$('gdDots').innerHTML=g.s.map(()=>'<i></i>').join('')}
 function openGuide(done){try{document.querySelector('#gdBub .gname').textContent='덩이'}catch(e){}
- gdDone=done||null;gdLang=GD[S.lang]?S.lang:Object.keys(GD)[0];$('gdScene').innerHTML=DSC.istSVG('auto');$('gdM').innerHTML=art();gdApplyLang();$('guide').hidden=false;requestAnimationFrame(()=>$('guide').classList.add('in'));gdShow(0);
+ gdDone=done||null;gdLang=GD[S.lang]?S.lang:Object.keys(GD)[0];$('gdScene').innerHTML=DSC.istSVG('auto');DSC.istFit($('gdScene'));$('gdM').innerHTML=art();gdApplyLang();$('guide').hidden=false;requestAnimationFrame(()=>$('guide').classList.add('in'));gdShow(0);
 }
 function closeGuide(){
  if($('guide').hidden)return;clearInterval(gdTy);gdTy=null;gdStopVoice();S.guideSeen=true;save();
@@ -1849,7 +1850,7 @@ function stMapCam(){const bg=$('stBg'),svg=bg.querySelector('svg'),route=svg&&sv
   svg.style.transform=`translate3d(${Tx.toFixed(2)}px,${Ty.toFixed(2)}px,0) scale(${Z.toFixed(4)})`;
   const sc=s0*Z;deo.style.transform=`translate3d(${(Z*px+Tx).toFixed(2)}px,${(Z*py+Ty).toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
   if(t<9)STR.raf=requestAnimationFrame(step);else{svg.style.willChange='auto'}};STR.raf=requestAnimationFrame(step)}
-function stScene(n){const sc=STSC[n](),bg=$('stBg');if(STR.raf)cancelAnimationFrame(STR.raf);STR.sc=n;bg.innerHTML=sc.bg+(sc.over||'');bg.style.background=sc.stage||'';$('stFloor').style.background=sc.floor;stPetals(sc.petals||0);bg.classList.remove('in');void bg.offsetWidth;bg.classList.add('in');if(sc.cam)stMapCam()}
+function stScene(n){const sc=STSC[n](),bg=$('stBg');if(STR.raf)cancelAnimationFrame(STR.raf);STR.sc=n;bg.innerHTML=sc.bg+(sc.over||'');DSC.istFit(bg);bg.style.background=sc.stage||'';$('stFloor').style.background=sc.floor;stPetals(sc.petals||0);bg.classList.remove('in');void bg.offsetWidth;bg.classList.add('in');if(sc.cam)stMapCam()}
 let stTy=null,stFull='';
 function stType(h){clearInterval(stTy);const b=$('stBub'),t=$('stTxt');b.classList.remove('done');stFull=h;const parts=h.split(/(<[^>]+>)/).filter(Boolean);let out='',pi=0,ci=0;
  stTy=setInterval(()=>{while(pi<parts.length&&parts[pi].startsWith('<')){out+=parts[pi];pi++}

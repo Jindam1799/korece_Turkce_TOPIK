@@ -30,25 +30,31 @@ function istSun(d){d=d||new Date();const loc=new Date(d.getTime()+180*60000),y=l
 function istMode(d){try{const q=new URLSearchParams(location.search).get('tod');if(q)return q==='night'?'dusk':q}catch(e){}
  const t=istSun(d),n=t.now;if(n>=t.rise-30&&n<t.rise+30)return'sunset';if(n>=t.set-45&&n<t.set+35)return'sunset';if(n>=t.rise+30&&n<t.set-45)return'day';return'dusk'}
 function istFloor(m){m=m==='auto'?istMode():m;return m==='dusk'||m==='night'?'#c9a77c':m==='sunset'?'#e4c597':'#ead2a4'}
+
+/* dar ekranlarda Galata ve bayrak da görünsün: en az minW genişlik, gerekirse yukarıya gökyüzü ekle */
+const istRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>es.forEach(e=>istFit(e.target))):null,istObs=new WeakSet();
+function istFit(root,minW){(root||document).querySelectorAll('svg.istsvg').forEach(sv=>{const par=sv.parentElement;if(istRO&&!istObs.has(par)){istObs.add(par);istRO.observe(par)}const b=par.getBoundingClientRect();if(!b.width||!b.height)return;
+ const a=b.width/b.height,mw=minW||450;let w=Math.min(1000,700*a),h=700;if(w<mw){w=mw;h=w/a}sv.setAttribute('viewBox',`${(500-w/2).toFixed(1)} ${(700-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)})}
+try{addEventListener('resize',()=>istFit())}catch(e){}
 /* İstanbul panoraması · mode: 'dusk' (intro) | 'day' (hikâye) */
 function istSVG(mode,extra,vb){
  if(mode==='auto')mode=istMode();
  const dusk=mode==='dusk'||mode==='night',sun=mode==='sunset';if(dusk)mode='dusk';
  const sil=dusk?'#3a2b4c':sun?'#7a5f86':'#8f7d9e',far=dusk?'#5f4f7a':sun?'#b38fa8':'#b7bdd0',farH=dusk?'#4d4066':sun?'#9c7d9c':'#a3aac2';
- let stars='';if(dusk)for(let i=0;i<46;i++)stars+=`<circle cx="${R(0,1000,i).toFixed(0)}" cy="${R(10,330,i+50).toFixed(0)}" r="${R(.6,1.7,i+90).toFixed(1)}" fill="#fff" opacity="${R(.35,.9,i+7).toFixed(2)}" class="${i%5?'':'tw'}"/>`;
+ let stars='';if(dusk)for(let i=0;i<80;i++)stars+=`<circle cx="${R(0,1000,i).toFixed(0)}" cy="${R(-500,330,i+50).toFixed(0)}" r="${R(.6,1.7,i+90).toFixed(1)}" fill="#fff" opacity="${R(.35,.9,i+7).toFixed(2)}" class="${i%5?'':'tw'}"/>`;
  const HC=['#e9b8a6','#f1d39c','#a8c6d9','#c5d8ad','#e7c3d2','#f4e3c3','#d9a98f','#b9c9e3'];let houses='',win='';for(let i=0;i<44;i++){const x=i*23-6,h=12+R(0,22,i+20),w=20;houses+=dusk?`<rect x="${x}" y="${520-h}" width="${w}" height="${h}"/><path d="M${x-2} ${520-h}l${w/2+2} -7l${w/2+2} 7z"/>`:`<rect x="${x}" y="${520-h}" width="${w}" height="${h}" fill="${HC[Math.floor(R(0,8,i+77))%8]}"/><path d="M${x-2} ${520-h}l${w/2+2} -7l${w/2+2} 7z" fill="#b9705c"/><g fill="#8d7f99" opacity=".55"><rect x="${x+4}" y="${520-h+5}" width="3" height="4"/><rect x="${x+13}" y="${520-h+5}" width="3" height="4"/></g>`;
   if(dusk&&R(0,1,i+30)>.35)win+=`<rect x="${x+5}" y="${520-h+6}" width="3" height="4" fill="#ffd27a" opacity=".85"/>`+(R(0,1,i+40)>.5?`<rect x="${x+12}" y="${520-h+6}" width="3" height="4" fill="#ffd27a" opacity=".7"/>`:'')}
  let farh='';for(let i=0;i<40;i++){const x=i*26,h=6+R(0,12,i+60);farh+=`<rect x="${x}" y="${478-h-R(0,14,i+3)}" width="18" height="${h+30}"/>`}
  const scx=sun?580:500,streaks=(dusk||sun)?`<g stroke="${sun?'#ffd9a0':'#ffcf87'}" stroke-linecap="round" opacity="${sun?.85:.75}">${[0,1,2,3,4,5,6].map(i=>`<path d="M${scx-60+i*7-i*i*2} ${532+i*11}h${120-i*9+i*i*2}" stroke-width="${3-i*.25}"/>`).join('')}</g>`:'';
  const waves=`<g stroke="${dusk?'#8fb5d8':'#e7f4f7'}" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M60 545h60M220 560h40M700 548h80M820 590h60M120 600h70M640 600h40M380 590h30"/></g>`;
- return `<svg viewBox="${vb||'0 0 1000 700'}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+ return `<svg class="istsvg" viewBox="${vb||'0 0 1000 700'}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
- <linearGradient id="isky${mode}" x1="0" y1="0" x2="0" y2="1">${dusk?'<stop offset="0" stop-color="#16244a"/><stop offset=".35" stop-color="#2f4a86"/><stop offset=".58" stop-color="#9a6f9e"/><stop offset=".7" stop-color="#e99a74"/><stop offset=".76" stop-color="#f8cf8e"/>':sun?'<stop offset="0" stop-color="#4f6fa6"/><stop offset=".32" stop-color="#9b86b4"/><stop offset=".55" stop-color="#ec9b86"/><stop offset=".7" stop-color="#f8bd7c"/><stop offset=".76" stop-color="#fde0a6"/>':'<stop offset="0" stop-color="#6fb4e0"/><stop offset=".55" stop-color="#bfe2f2"/><stop offset=".76" stop-color="#fbeed6"/>'}</linearGradient>
+ <linearGradient id="isky${mode}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="700">${dusk?'<stop offset="0" stop-color="#16244a"/><stop offset=".35" stop-color="#2f4a86"/><stop offset=".58" stop-color="#9a6f9e"/><stop offset=".7" stop-color="#e99a74"/><stop offset=".76" stop-color="#f8cf8e"/>':sun?'<stop offset="0" stop-color="#4f6fa6"/><stop offset=".32" stop-color="#9b86b4"/><stop offset=".55" stop-color="#ec9b86"/><stop offset=".7" stop-color="#f8bd7c"/><stop offset=".76" stop-color="#fde0a6"/>':'<stop offset="0" stop-color="#6fb4e0"/><stop offset=".55" stop-color="#bfe2f2"/><stop offset=".76" stop-color="#fbeed6"/>'}</linearGradient>
  <linearGradient id="isea${mode}" x1="0" y1="0" x2="0" y2="1">${dusk?'<stop offset="0" stop-color="#3b5d8a"/><stop offset="1" stop-color="#1d355a"/>':sun?'<stop offset="0" stop-color="#7f8fb4"/><stop offset="1" stop-color="#3e5e8c"/>':'<stop offset="0" stop-color="#5fb0cf"/><stop offset="1" stop-color="#2f7fa8"/>'}</linearGradient>
  <radialGradient id="iglow${mode}"><stop offset="0" stop-color="${dusk?'#ffd590':sun?'#ffd08a':'#fff6d8'}" stop-opacity=".95"/><stop offset="1" stop-color="${dusk?'#ffb070':sun?'#ff9a6a':'#fff6d8'}" stop-opacity="0"/></radialGradient>
  ${tileDefs('itile'+mode)}
 </defs>
-<rect width="1000" height="700" fill="url(#isky${mode})"/>
+<rect x="-200" y="-1300" width="1400" height="2000" fill="url(#isky${mode})"/>
 ${stars}
 ${dusk?'<mask id="imoon"><rect width="1000" height="700" fill="#fff"/><circle cx="675" cy="325" r="13" fill="#000"/></mask><circle cx="668" cy="330" r="15" fill="#fff3cf" mask="url(#imoon)"/>':sun?'<circle cx="580" cy="448" r="95" fill="url(#iglowsunset)"/><circle cx="580" cy="448" r="34" fill="#ffcf7a"/><circle cx="580" cy="448" r="26" fill="#ffe2a4"/><g fill="#ffd2c2" opacity=".85" class="cloud"><ellipse cx="360" cy="330" rx="46" ry="12"/><ellipse cx="385" cy="320" rx="26" ry="14"/></g><g fill="#f7b9a8" opacity=".75" class="cloud c2"><ellipse cx="760" cy="300" rx="50" ry="11"/><ellipse cx="780" cy="291" rx="24" ry="12"/></g>':'<circle cx="640" cy="360" r="70" fill="url(#iglowday)"/><circle cx="640" cy="360" r="30" fill="#fff4d2"/><g fill="#fff" opacity=".85" class="cloud"><ellipse cx="360" cy="330" rx="46" ry="12"/><ellipse cx="385" cy="320" rx="26" ry="14"/></g><g fill="#fff" opacity=".7" class="cloud c2"><ellipse cx="760" cy="300" rx="50" ry="11"/><ellipse cx="780" cy="291" rx="24" ry="12"/></g>'}
 <ellipse cx="500" cy="500" rx="300" ry="110" fill="url(#iglow${mode})" opacity="${dusk?.9:sun?.7:.5}"/>
@@ -215,5 +221,5 @@ function person(who,x,y,s,pose,flip){
  <g class="pface"><ellipse cx="-11" cy="-128" rx="3.4" ry="4.4" fill="#2b2220"/><ellipse cx="11" cy="-128" rx="3.4" ry="4.4" fill="#2b2220"/><circle cx="-10" cy="-130" r="1.2" fill="#fff"/><circle cx="12" cy="-130" r="1.2" fill="#fff"/><ellipse cx="-19" cy="-117" rx="6" ry="3.5" fill="#f19c8a" opacity=".55"/><ellipse cx="19" cy="-117" rx="6" ry="3.5" fill="#f19c8a" opacity=".55"/><path d="M-7 -114Q0 -107 7 -114" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>${A?'':'<path d="M-9 -142l7 -2M9 -142l-7 -2" stroke="#2b2220" stroke-width="2.4" stroke-linecap="round"/>'}</g>
  ${prop}</g>`}
 
-window.DSC={istSVG,istMode,istSun,istFloor,koreaSVG,mapSVG,tileDefs,person};
+window.DSC={istFit,istSVG,istMode,istSun,istFloor,koreaSVG,mapSVG,tileDefs,person};
 })();
