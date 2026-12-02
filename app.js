@@ -253,8 +253,10 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
  // Deongi'nin tepesi (kedi katmanı koordinatında)
  function deoTop(){try{const sv=masc&&masc.querySelector('svg');if(!sv||!ov)return null;const bb=sv.getBBox(),m=sv.getScreenCTM(),inv=ov.getScreenCTM().inverse();
   const p=new DOMPoint(bb.x+bb.width/2,bb.y+bb.height*.04).matrixTransform(m).matrixTransform(inv);return{x:p.x,y:p.y}}catch(e){return null}}
- function jumpTo(k,x,y,dur,next){k.st='arc';k.a={x0:k.x,y0:k.y,x1:x,y1:y,t:0,d:dur||.7,h:Math.max(30,(k.y-y)*.35+30),next}}
- function knock(){for(const k of list)if(k.st==='top'||(k.st==='arc'&&k.a&&k.a.next==='top')){k.meow=1.2;k.dir=Math.random()<.5?-1:1;jumpTo(k,k.x+k.dir*(60+Math.random()*60),688,.75,'sit')}}
+ function jumpTo(k,x,y,dur,next,h){k.st='arc';k.a={x0:k.x,y0:k.y,x1:x,y1:y,t:0,d:dur||.7,h:h||Math.max(30,(k.y-y)*.35+30),next}}
+ // Deongi kıpırdayınca: kedi irkilir, yana doğru kavisli bir sıçrayışla iner
+ function knock(){const p=deoTop();for(const k of list)if(k.st==='top'||(k.st==='arc'&&k.a&&k.a.next==='top')){k.meow=1.3;k.dir=p?(k.x<p.x-2?-1:k.x>p.x+2?1:(Math.random()<.5?-1:1)):(Math.random()<.5?-1:1);
+  k.st='startle';k.t=.12;k.sy=k.y}}
  function mount(el,n,mascot){host=el;masc=mascot||null;list=[];const sv=el&&el.querySelector('svg');if(!sv)return;
   if(ov)ov.remove();ov=document.createElementNS(NS,'svg');ov.setAttribute('class','catov');ov.setAttribute('preserveAspectRatio',sv.getAttribute('preserveAspectRatio')||'xMidYMax slice');ov.setAttribute('viewBox',sv.getAttribute('viewBox'));
   (masc&&masc.parentElement===el.parentElement?masc:el).after(ov);const vb=sv.viewBox.baseVal;
@@ -282,12 +284,15 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
    else if(k.st==='arc'){const a=k.a;a.t+=dt/a.d;const u=Math.min(1,a.t),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
     if(a.next==='top'){const p=deoTop();if(p){a.x1=p.x;a.y1=p.y}}
     k.x=a.x0+(a.x1-a.x0)*e;k.y=a.y0+(a.y1-a.y0)*e-Math.sin(Math.PI*u)*a.h;
-    if(u>=1){if(a.next==='top'){k.st='top';k.t=4+Math.random()*5}else{k.st='sit';k.base=a.y1;k.y=a.y1;k.t=.8+Math.random()*1.5}}}
+    if(u>=1){if(a.next==='top'){k.st='top';k.t=4+Math.random()*5}else if(a.next==='land'){k.st='land';k.base=a.y1;k.y=a.y1;k.t=.18}else{k.st='sit';k.base=a.y1;k.y=a.y1;k.t=.8+Math.random()*1.5}}}
+   else if(k.st==='startle'){k.y=k.sy-Math.sin((1-k.t/.12)*Math.PI)*6;if(k.t<=0){k.y=k.sy;jumpTo(k,k.x+k.dir*(110+Math.random()*50),688,.8,'land',38)}}
+   else if(k.st==='land'){k.sq=Math.max(0,k.t);if(k.t<=0){k.st='sit';k.t=.6+Math.random()*1.2;k.sq=0}}
    else if(k.st==='top'){const p=deoTop();if(!p||masc.className.includes('m-')){knock()}else{k.x=p.x;k.y=p.y}if(k.t<=0){k.dir=Math.random()<.5?-1:1;jumpTo(k,k.x+k.dir*(70+Math.random()*60),688,.75,'sit')}}
    if(k.st==='sit')k.x=Math.max(vb.x+20,Math.min(vb.x+vb.width-20,k.x));
    if((k.st==='walk'||k.st==='sit')&&k.y!==k.base)k.y+=(k.base-k.y)*Math.min(1,dt*8);
-   const sw=k.st==='walk'?Math.sin(k.ph)*3:0,air=k.st==='jump'||k.st==='arc',sit=k.st==='sit'||k.st==='top';
-   k.e.setAttribute('transform',`translate(${k.x.toFixed(1)} ${k.y.toFixed(1)}) scale(${(k.dir*k.s).toFixed(2)} ${k.s.toFixed(2)})`);
+   const sw=k.st==='walk'?Math.sin(k.ph)*3:0,air=k.st==='jump'||k.st==='arc'||k.st==='startle',sit=k.st==='sit'||k.st==='top';
+   const tilt=k.st==='arc'&&k.a&&k.a.next!=='top'?(-25+50*Math.min(1,k.a.t)):k.st==='arc'?(-15+30*Math.min(1,k.a.t)):0,sqy=k.st==='land'?1-.25*(k.t/.18):1;
+   k.e.setAttribute('transform',`translate(${k.x.toFixed(1)} ${k.y.toFixed(1)}) rotate(${(tilt*k.dir).toFixed(1)}) scale(${(k.dir*k.s*(2-sqy)).toFixed(2)} ${(k.s*sqy).toFixed(2)})`);
    k.e.querySelectorAll('.clegs path').forEach((p,i)=>{const a=k.st==='walk'?((i%2?1:-1)*sw):air?(i<2?-4:4):0;p.setAttribute('transform',`rotate(${a*6} ${p.getAttribute('d').split(' ')[0].slice(1)} -4)`)});
    k.e.querySelector('.ctail').setAttribute('transform',`rotate(${(Math.sin(k.ph*(k.st==='top'?1.4:.6))*12).toFixed(1)} -13 -9)`);
    k.e.querySelector('.ckb').setAttribute('transform',sit?'translate(0 1.5) scale(1 .94)':'');
@@ -1368,6 +1373,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.23','2026-12-03',{tr:["Deongi'ye dokununca ya da Deongi takla atınca başındaki kedi irkilip yana doğru zıplayarak iner"],ko:['덩이를 누르거나 덩이가 구르면 머리 위 고양이가 깜짝 놀라 옆으로 폴짝 뛰어내려요']}],
  ['9.22','2026-12-03',{tr:["Kediler artık bazen Deongi'nin başına çıkıp oturuyor 🐈 (Deongi'ye dokununca atlar); sahildeki kedinin yeri her seferinde değişir","Kediler ekranın kenarından çıkıp gidiyor, sonra başka renkte yeni kediler geliyor (bazen 1, bazen 2)"],ko:['고양이가 가끔 덩이 머리 위에 올라가 앉아요 🐈 (덩이를 누르면 뛰어내려요), 바닷가에 앉은 고양이 위치도 매번 바뀌어요','고양이가 화면 밖으로 걸어 나가고, 잠시 뒤 다른 색 고양이가 들어와요 (한 마리 또는 두 마리)']}],
  ['9.21','2026-12-03',{tr:["Ana ekranda İstanbul'un sokak kedileri sahilde geziyor, oturuyor, zıplıyor — dokun, 야옹! desin 🐈"],ko:['로비에 이스탄불 길고양이들: 바닷가를 돌아다니고 앉고 점프해요 — 누르면 야옹! 🐈']}],
  ['9.20','2026-12-02',{tr:["C1–C2 900 kelimeye çıktı (+83 ileri kelime: 육아, 가성비, 번아웃, 기후 위기, 자율 주행…), hepsinde 짝꿍어휘"],ko:['C1–C2 900개로 확장 (+83개: 가성비, 번아웃, 기후 위기, 자율 주행 등), 모두 짝꿍어휘 포함']}],
