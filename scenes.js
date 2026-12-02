@@ -159,7 +159,7 @@ function mapSVG(lab,extra){
  return `<svg viewBox="120 40 820 470" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="mwave" width="40" height="20" patternUnits="userSpaceOnUse">${wave}</pattern><filter id="msh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="4" stdDeviation="0" flood-color="#5a9cbd" flood-opacity=".7"/></filter></defs>
 <rect x="-600" y="-600" width="2200" height="1800" fill="#82c3de"/><rect x="-600" y="-600" width="2200" height="1800" fill="url(#mwave)" opacity=".8"/>
-<g filter="url(#msh)" fill="#ecdfba" stroke="#d2c194" stroke-width="2" stroke-linejoin="round"><path d="${MP.afr}"/><path d="${MP.eur}"/><path d="${MP.japan}"/><path d="${MP.hok}"/><path d="${MP.uk}"/><path d="${MP.ire}"/><path d="${MP.tw}"/><path d="${MP.sri}"/><path d="${MP.sic}"/></g>
+<g fill="#5a9cbd" opacity=".55" transform="translate(0 4)"><path d="${MP.afr}"/><path d="${MP.eur}"/><path d="${MP.japan}"/></g><g fill="#ecdfba" stroke="#d2c194" stroke-width="2" stroke-linejoin="round"><path d="${MP.afr}"/><path d="${MP.eur}"/><path d="${MP.japan}"/><path d="${MP.hok}"/><path d="${MP.uk}"/><path d="${MP.ire}"/><path d="${MP.tw}"/><path d="${MP.sri}"/><path d="${MP.sic}"/></g>
 <g fill="#82c3de" stroke="#d2c194" stroke-width="2"><path d="${MP.black}"/><path d="${MP.casp}"/></g>
 <g fill="#cfe2a8" opacity=".9"><ellipse cx="330" cy="140" rx="110" ry="40"/><ellipse cx="830" cy="300" rx="50" ry="30"/><ellipse cx="760" cy="360" rx="60" ry="40"/><ellipse cx="600" cy="460" rx="50" ry="30"/><ellipse cx="250" cy="250" rx="60" ry="18"/></g>
 <g fill="#cfe2a8"><path d="${MP.japan}"/></g>
