@@ -143,7 +143,7 @@ ${azalea(470,586,.9)}${azalea(770,590,1)}${azalea(212,600,.9)}
 <path d="M0 630Q300 618 500 624T1000 620V700H0Z" fill="#8fbe6f"/>
 ${stones}${grass}${flw}
 ${blossom(880,640,1.35)}${blossom(60,650,1.1)}
-<ellipse cx="500" cy="648" rx="26" ry="4.5" fill="#3d5a2a" opacity=".25"/>
+
 ${extra||''}
 </svg>`}
 
