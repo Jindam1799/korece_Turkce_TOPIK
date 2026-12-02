@@ -128,7 +128,8 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
     return `<path d="${body}" fill="${c}"/><path d="${shade}" fill="${d}" opacity=".35"/><path d="M${_n(x-wt*.28)} ${_n(top+6)}Q${_n(x-wb*.3)} ${_n(mid)} ${_n(x-wb*.28)} ${_n(bot-14)}" stroke="${hl}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>${bark}`}
   const LEGEND=(()=>{
     const n=v=>Number(Number(v).toFixed(1));
-    const at=(s,w)=>s&&s.includes('=')?s:s&&s!=='none'?` stroke="${s}" stroke-width="${w}" stroke-linejoin="round"`:'';
+    // yeni stil: kalın koyu kontur yerine ince, yarı saydam kenar
+    const at=(s,w)=>s&&s.includes('=')?s:s&&s!=='none'?` stroke="${s}" stroke-width="${n(w*.55)}" stroke-opacity=".5" stroke-linejoin="round"`:'';
     const E=(cx,cy,rx,ry,f,s,w,x='')=>`<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${f}"${at(s,w)}${x}/>`;
     const C=(cx,cy,r,f,s,w,x='')=>`<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${f}"${at(s,w)}${x}/>`;
     const P=(d,f,s,w,x='')=>`<path d="${d}" fill="${f}"${at(s,w)}${x}/>`;
