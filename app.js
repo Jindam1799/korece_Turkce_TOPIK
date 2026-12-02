@@ -240,8 +240,43 @@ function sceneSVG(intro){
  </svg>`;
 }
 
-let sceneMode=DSC.istMode();$('scene').innerHTML=DSC.istSVG(sceneMode);DSC.istFit($('scene'));
-setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').innerHTML=DSC.istSVG(m);DSC.istFit($('scene'))}},120000);
+
+// ---------- İstanbul sokak kedileri: sahilde rastgele gezer, oturur, zıplar (dokununca 야옹!) ----------
+const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f','#fbe1bf'],['#8f96a3','#6f7683','#dfe3ea'],['#3b3433','#2a2423','#f4f1ec'],['#f4f1ec','#d9d2c6','#fff'],['#c98a4a','#3b3433','#f4f1ec']];
+ const body=(c)=>`<g class="ckb"><path class="ctail" d="M-13 -9Q-24 -14 -22 -26" stroke="${c[1]}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <g class="clegs" stroke="${c[1]}" stroke-width="3" stroke-linecap="round"><path class="l1" d="M-8 -4V3"/><path class="l2" d="M-4 -4V3"/><path class="l3" d="M6 -4V3"/><path class="l4" d="M10 -4V3"/></g>
+  <ellipse cx="0" cy="-8" rx="14" ry="7.5" fill="${c[0]}"/><path d="M-6 -14q2 3 0 6M0 -15q2 3 0 6" stroke="${c[1]}" stroke-width="1.6" fill="none" opacity=".7"/>
+  <circle cx="13" cy="-16" r="7.2" fill="${c[0]}"/><path d="M8 -20L8.5 -28L13 -22ZM14 -22L19 -28L19 -19Z" fill="${c[0]}"/><path d="M9.5 -21.5L9.8 -25.5L12 -22.5Z" fill="#f4a7b4"/>
+  <ellipse cx="16" cy="-13.5" rx="3.6" ry="2.6" fill="${c[2]}"/><circle cx="15.6" cy="-17.5" r="1.2" fill="#2b2420"/><path d="M19 -14.5l1 .6" stroke="#e07070" stroke-width="1.4"/></g>
+  <g class="cmeow" opacity="0"><rect x="-4" y="-52" width="40" height="17" rx="8" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.4"/><text x="16" y="-40" text-anchor="middle" font-size="10" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>`;
+ let list=[],raf=0,last=0,host=null;
+ function mount(el,n){host=el;list=[];const sv=el&&el.querySelector('svg');if(!sv)return;const vb=sv.viewBox.baseVal,g=document.createElementNS(NS,'g');g.setAttribute('class','catlayer');sv.appendChild(g);
+  const cnt=n||2;for(let i=0;i<cnt;i++){const c=COL[(Math.random()*COL.length)|0],e=document.createElementNS(NS,'g');e.innerHTML=body(c);e.style.cursor='pointer';e.style.pointerEvents='auto';g.appendChild(e);
+   const k={e,x:vb.x+40+Math.random()*(vb.width-80),y:688,base:688,dir:Math.random()<.5?-1:1,v:0,st:'sit',t:1+Math.random()*2,vy:0,ph:Math.random()*6,s:1.1+Math.random()*.3,meow:0};
+   e.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(k.st!=='jump'){k.st='jump';k.vy=-260;k.v=k.dir*40}k.meow=1.4;try{BGM.sfx('pop')}catch(_){}try{speak('야옹',true)}catch(_){}});list.push(k)}
+  if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
+ function pick(k,vb){const r=Math.random();if(r<.45){k.st='walk';k.v=18+Math.random()*16;if(Math.random()<.4)k.dir*=-1;k.t=2+Math.random()*4}
+  else if(r<.75){k.st='sit';k.v=0;k.t=1.5+Math.random()*3}else{k.st='jump';k.vy=-200-Math.random()*90;k.v=k.dir*(20+Math.random()*25);k.base=Math.random()<.5?688:628}}
+ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;raf=0;
+  if(!host||!document.body.contains(host)||document.hidden){if(host&&document.body.contains(host))raf=requestAnimationFrame(loop);return}
+  const vis=host.offsetParent!==null;const sv=host.querySelector('svg');if(!sv){return}const vb=sv.viewBox.baseVal;
+  if(vis)for(const k of list){k.t-=dt;k.ph+=dt*(k.st==='walk'?11:2);
+   if(k.st==='walk'){k.x+=k.dir*k.v*dt;if(k.x<vb.x+20){k.x=vb.x+20;k.dir=1}if(k.x>vb.x+vb.width-20){k.x=vb.x+vb.width-20;k.dir=-1}if(k.t<=0)pick(k,vb)}
+   else if(k.st==='sit'){if(k.t<=0)pick(k,vb)}
+   else if(k.st==='jump'){k.vy+=620*dt;k.y+=k.vy*dt;k.x+=k.v*dt;k.x=Math.max(vb.x+20,Math.min(vb.x+vb.width-20,k.x));if(k.vy>0&&k.y>=k.base){k.y=k.base;k.st='sit';k.t=.6+Math.random()*1.5}}
+   k.x=Math.max(vb.x+20,Math.min(vb.x+vb.width-20,k.x));
+   if(k.st!=='jump'&&k.y!==k.base){k.y+=(k.base-k.y)*Math.min(1,dt*8)}
+   const sw=k.st==='walk'?Math.sin(k.ph)*3:0,sq=k.st==='sit'?1:1,leg=k.st==='jump'?-.5:0;
+   k.e.setAttribute('transform',`translate(${k.x.toFixed(1)} ${k.y.toFixed(1)}) scale(${(k.dir*k.s).toFixed(2)} ${k.s.toFixed(2)})`);
+   const ls=k.e.querySelectorAll('.clegs path');ls.forEach((p,i)=>{const a=k.st==='walk'?((i%2?1:-1)*sw):k.st==='jump'?(i<2?-4:4):0;p.setAttribute('transform',`rotate(${a*6} ${p.getAttribute('d').split(' ')[0].slice(1)} -4)`)});
+   const tl=k.e.querySelector('.ctail');tl.setAttribute('transform',`rotate(${(Math.sin(k.ph*.6)*12).toFixed(1)} -13 -9)`);
+   const ckb=k.e.querySelector('.ckb');ckb.setAttribute('transform',k.st==='sit'?'translate(0 1.5) scale(1 .94)':'');
+   if(k.meow>0){k.meow-=dt}const m=k.e.querySelector('.cmeow');m.setAttribute('opacity',Math.max(0,Math.min(1,k.meow*2)).toFixed(2));m.setAttribute('transform',k.dir<0?'scale(-1 1) translate(-32 0)':'')}
+  raf=requestAnimationFrame(loop)}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&host&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}});
+ return{mount}})();
+let sceneMode=DSC.istMode();$('scene').innerHTML=DSC.istSVG(sceneMode);DSC.istFit($('scene'));CATS.mount($('scene'),2);
+setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').innerHTML=DSC.istSVG(m);DSC.istFit($('scene'));CATS.mount($('scene'),2)}},120000);
 
 // ---------- ana sayfa ----------
 const curLevel=()=>lvById(S.lv);
@@ -1312,6 +1347,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.21','2026-12-03',{tr:["Ana ekranda İstanbul'un sokak kedileri sahilde geziyor, oturuyor, zıplıyor — dokun, 야옹! desin 🐈"],ko:['로비에 이스탄불 길고양이들: 바닷가를 돌아다니고 앉고 점프해요 — 누르면 야옹! 🐈']}],
  ['9.20','2026-12-02',{tr:["C1–C2 900 kelimeye çıktı (+83 ileri kelime: 육아, 가성비, 번아웃, 기후 위기, 자율 주행…), hepsinde 짝꿍어휘"],ko:['C1–C2 900개로 확장 (+83개: 가성비, 번아웃, 기후 위기, 자율 주행 등), 모두 짝꿍어휘 포함']}],
  ['9.19','2026-12-02',{tr:["Hangıl ünsüzleri: sesi çok yakın kardeşler (ㄷ/ㅌ/ㄸ, ㄱ/ㅋ/ㄲ…) artık dinleme sorularında birlikte çıkmaz","Yeni soru türü: kardeşleri şekilden ayırt et (ㄷ + çizgi = ㅌ, ㄷ çift = ㄸ); ders kartında kardeşler karşılaştırması"],ko:['한글 자음: 소리가 아주 비슷한 삼형제(ㄷ/ㅌ/ㄸ, ㄱ/ㅋ/ㄲ…)는 듣기 문제 보기에 함께 나오지 않아요','새 문제 유형: 소리 말고 모양으로 구분 (ㄷ + 획 = ㅌ, ㄷ 두 번 = ㄸ), 글자 카드에 삼형제 비교 추가']}],
  ['9.18','2026-12-02',{tr:["Kartlar: kaydırırken kartın üzerinde Biliyorum/Bilmiyorum yazar ve köşedeki sayaç yanar"],ko:['카드: 밀 때 카드 위에 알아요/몰라요가 크게 뜨고 위쪽 모서리 카운터가 켜져요']}],
