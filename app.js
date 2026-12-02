@@ -570,12 +570,28 @@ function syFrame(type,fill,cls){const ko=S.lang==='ko',L=SY_LAB[ko?'ko':'tr'],ha
  if(has('s'))h+=cell('s','s');if(has('t'))h+=cell('t','s')+'<em class="sydbl">↔</em>';
  const rows={V:'1fr',H:'1fr 1fr',C:'1fr 1fr',V1:'1.3fr 1fr',V2:'1.3fr 1fr'}[type]||'1fr 1fr 1fr';
  return `<div class="syf ${cls||''}" style="grid-template-areas:${SY_AREAS[type]};grid-template-rows:${rows}">${h}</div>`}
+
+// Deongi'nin evi: her doğru hecede bir parça (9 parça)
+function syHouse(n,fresh,deo){const O='#5b4636',P=[
+ `<rect x="34" y="98" width="132" height="10" rx="2" fill="#b9aa95" stroke="${O}" stroke-width="2"/><path d="M48 98v10M70 98v10M92 98v10M114 98v10M136 98v10M154 98v10" stroke="${O}" stroke-width="1" opacity=".4"/>`,
+ `<rect x="42" y="60" width="58" height="38" fill="#fff4dc" stroke="${O}" stroke-width="2"/><path d="M42 72h58M42 85h58" stroke="#e6d6b0" stroke-width="1.4"/>`,
+ `<rect x="100" y="60" width="58" height="38" fill="#fff4dc" stroke="${O}" stroke-width="2"/><path d="M100 72h58M100 85h58" stroke="#e6d6b0" stroke-width="1.4"/>`,
+ `<rect x="89" y="72" width="22" height="26" rx="2" fill="#a8693a" stroke="${O}" stroke-width="2"/><path d="M100 72v26" stroke="${O}" stroke-width="1.2"/><circle cx="96" cy="86" r="1.5" fill="#f2c94c"/><circle cx="104" cy="86" r="1.5" fill="#f2c94c"/>`,
+ `<rect x="53" y="68" width="22" height="18" fill="#9fd3ea" stroke="${O}" stroke-width="2"/><path d="M64 68v18M53 77h22" stroke="#fff" stroke-width="2"/><path d="M53 68h22" stroke="${O}" stroke-width="2"/>`,
+ `<rect x="125" y="68" width="22" height="18" fill="#9fd3ea" stroke="${O}" stroke-width="2"/><path d="M136 68v18M125 77h22" stroke="#fff" stroke-width="2"/>`,
+ `<path d="M24 62Q36 58 44 46L100 32L156 46Q164 58 176 62Q100 52 24 62Z" fill="#4a5873" stroke="${O}" stroke-width="2"/><path d="M40 52Q100 40 160 52" stroke="#6d7d9a" stroke-width="2" fill="none"/><path d="M34 57Q100 46 166 57" stroke="#6d7d9a" stroke-width="2" fill="none"/><path d="M92 32Q100 28 108 32" stroke="${O}" stroke-width="3" fill="none"/>`,
+ `<rect x="128" y="30" width="11" height="16" fill="#c4704e" stroke="${O}" stroke-width="2"/><g fill="#e8453c" stroke="${O}" stroke-width="1"><path d="M30 98q-4-10 2-14q2 6 2 14z"/><path d="M170 98q4-10-2-14q-2 6-2 14z"/></g><path d="M32 98v-8M168 98v-8" stroke="#4f9a55" stroke-width="2"/><rect x="26" y="96" width="12" height="8" rx="1.5" fill="#3f6fa8" stroke="${O}" stroke-width="1.4"/><rect x="162" y="96" width="12" height="8" rx="1.5" fill="#3f6fa8" stroke="${O}" stroke-width="1.4"/>`,
+ `<rect x="82" y="50" width="36" height="12" rx="3" fill="#fffaf0" stroke="#e2b75a" stroke-width="1.6"/><text x="100" y="59" text-anchor="middle" font-size="8.5" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">덩이네 집</text><path d="M139 30V12" stroke="#ddd" stroke-width="1.6"/><path d="M139.5 12h16v10h-16z" fill="#e30a17"/><circle cx="145" cy="17" r="3" fill="#fff"/><circle cx="146" cy="17" r="2.4" fill="#e30a17"/>`
+ ];
+ const ghost=`<g fill="none" stroke="#c9bfae" stroke-width="1.4" stroke-dasharray="3 3"><rect x="34" y="98" width="132" height="10"/><rect x="42" y="60" width="116" height="38"/><path d="M24 62Q36 58 44 46L100 32L156 46Q164 58 176 62"/></g>`;
+ const d=deo?`<g class="hdeo">${art().replace('<svg ','<svg x="70" y="50" width="60" height="62" ')}</g>`:'';
+ return `<svg viewBox="0 0 200 112" class="hsvg"><ellipse cx="100" cy="109" rx="92" ry="4" fill="#c9dcae"/>${ghost}${P.slice(0,n).map((p,i)=>`<g class="${fresh&&i===n-1?'hnew':''}">${p}</g>`).join('')}${d}</svg>`}
 let SY=null;
 function syStars(g){S.sy=S.sy||{};return S.sy[g]||0}
 function syHubHTML(ko){const L=SY_LAB[ko?'ko':'tr'];
  const leg=ko?`<span class="sy-b">초 = 첫소리 (자음)</span><span class="sy-o">중 = 가운데 (모음)</span><span class="sy-s">종 = 받침 (자음)</span><span class="sy-o">⤴ 겹모음</span><span class="sy-s">↔ 겹받침</span>`:`<span class="sy-b">B = Hece başı (ünsüz)</span><span class="sy-o">O = Hece ortası (ünlü)</span><span class="sy-s">S = Hece sonu (ünsüz)</span><span class="sy-o">⤴ Birleşik ünlü</span><span class="sy-s">↔ Birleşik ünsüz</span>`;
  const games=[['g1','↔↕',ko?'1. 모음 방향 찾기':'1. Ünlü nereye?',ko?'자음 옆? 아래? 모음을 보고 골라요':'Ünlü ünsüzün yanına mı, altına mı gelir?'],
-  ['g2','🧱',ko?'2. 덩이의 블록 글자 만들기':'2. Deongi ile hece kur',ko?'낱자 블록을 틀에 넣어 글자 완성':'Harf bloklarını kalıba yerleştir, heceyi tamamla'],
+  ['g2','🏠',ko?'2. 덩이의 블록 집 짓기':'2. Deongi\'nin evini kur',ko?'글자를 완성할 때마다 덩이의 집이 한 칸씩 올라가요':'Her heceyi kurdukça Deongi\'nin evi yükselir'],
   ['g3','🔍',ko?'3. 어느 틀일까?':'3. Hangi kalıp?',ko?'글자를 보고 맞는 틀 고르기':'Heceye bak, doğru kalıbı seç']];
  return `<section class="hsec syhub"><div class="hsh"><h3>${ko?'한글 음절의 9가지 틀':'Hangıl hecesinin 9 kalıbı'}</h3></div>
  <p class="tiny sytip">${ko?'한글은 낱자를 블록처럼 쌓아 한 글자를 만들어요. 틀을 눌러 예시를 들어 보세요.':'Hangıl\'da harfler blok gibi üst üste dizilip tek bir hece olur. Örneği dinlemek için bir kalıba dokun.'}</p>
@@ -598,7 +614,7 @@ function syRender(){if(!SY)return;const ko=S.lang==='ko',q=SY.qs[SY.i];SY.lock=f
  else if(SY.g==='g2'){const w=q.w,p=syParts(w[0]),k=syType(w[0]);
   const ov=SY_CV[p.o]||[p.o],need=[p.b,...ov,...p.f],dc=shufA([...SY_CONS].filter(c=>!need.includes(c))).slice(0,2),dv=shufA([...'ㅏㅓㅗㅜㅡㅣ'].filter(v=>!ov.includes(v))).slice(0,1);
   q.k=k;q.p=p;q.ov=ov;q.fill={b:'',o:'',s:'',t:'',x:''};q.tiles=shufA([...need,...dc,...dv]).map((l,id)=>({l,id,used:false}));q.miss=q.miss||0;
-  $('hlBody').innerHTML=`<div class="hcard sybuild"><span class="qkind">${ko?'블록 글자 만들기':'Hece kur'} · ${esc(ko?'틀':'kalıp')} ${SY_TYPES.indexOf(k)+1}/9</span>
+  $('hlBody').innerHTML=`<div class="syhouse" id="syHouse">${syHouse(SY.i,false)}<span class="syhn">${SY.i}/9</span></div><div class="hcard sybuild"><span class="qkind">${ko?'블록 집 짓기':'Evi kur'} · ${esc(ko?'틀':'kalıp')} ${SY_TYPES.indexOf(k)+1}/9</span>
   <div class="sytarget"><button class="sysay" type="button" data-sy-say="${w[0]}">🔊</button><b class="syghost" lang="ko">${w[0]}</b><small>${esc(ko?w[2]===w[0]?'':w[2]:w[1])}</small></div>
   <div class="sybox" id="syBox">${syFrame(k,q.fill,'big')}</div><p class="hfb" id="hFb">${ov.length>1?(ko?`겹모음! ${ov[0]} + ${ov[1]} = ${p.o}`:`Birleşik ünlü! ${ov[0]} + ${ov[1]} = ${p.o}`):(ko?'블록을 눌러 틀에 넣어요':'Bloklara dokunup kalıba yerleştir')}</p>
   <div class="sytiles" id="syTiles"></div></div>`;syTiles()}
@@ -616,7 +632,7 @@ function syPlace(id){const q=SY.qs[SY.i],t=q.tiles.find(x=>x.id===id);if(!t||t.u
 function syUnplace(slot){const q=SY.qs[SY.i];if(SY.lock||!q.fill||!q.fill[slot])return;const t=q.tiles.find(x=>x.used&&x.slot===slot);if(t){t.used=false;t.slot=null}q.fill[slot]='';syTiles()}
 function syCheckBuild(){const q=SY.qs[SY.i],p=q.p,ko=S.lang==='ko',w=q.w;SY.lock=true;
  const want={b:p.b,x:q.ov.length>1?q.ov[0]:'',o:q.ov[q.ov.length-1],s:p.f[0]||'',t:p.f[1]||''},ok=q.fill.b===p.b&&q.fill.o===want.o&&(q.fill.x||'')===want.x&&(p.f[0]||'')===(q.fill.s||'')&&(p.f[1]||'')===(q.fill.t||'');
- if(ok){if(!q.miss)SY.score++;try{BGM.sfx('ok')}catch(e){}$('syBox').classList.add('good');
+ if(ok){if(!q.miss)SY.score++;try{BGM.sfx('ok')}catch(e){}$('syBox').classList.add('good');const hs=$('syHouse');if(hs)hs.innerHTML=syHouse(SY.i+1,true)+`<span class="syhn">${SY.i+1}/9</span>`;
   $('hFb').innerHTML=`<span lang="ko">${[p.b,...q.ov,...p.f].join(' + ')} = <em>${w[0]}</em></span>${q.ov.length>1?` <small lang="ko">(${q.ov.join('+')}=${p.o})</small>`:''} <small>${esc(ko?'':w[1])}</small>`;setTimeout(()=>sayA(w[0]),200);
   setTimeout(()=>{if(SY&&SY.qs[SY.i]===q)syNext()},1900)}
  else{q.miss++;try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
@@ -636,7 +652,7 @@ function syFinish(){const n=SY.qs.length,sc=SY.score,st=sc>=n?3:sc>=Math.ceil(n*
  if(sc)gain(sc);save();played=true;try{gcEv('tr/a0/hece-'+SY.g)}catch(e){}
  $('hlProg').style.width='100%';$('hlCount').textContent='';
  const title=st===3?(ko?'완벽해요!':'Mükemmel!'):st===2?(ko?'잘했어요!':'Çok iyi!'):(ko?'조금만 더 연습해요':'Biraz daha pratik yapalım'),nx=SY.g==='g1'?'g2':SY.g==='g2'?'g3':null;
- $('hlBody').innerHTML=`<div class="hcard done"><div class="rmini">${art()}</div><h2>${title}</h2>${a0Stars(st)}<p class="tiny">${sc} / ${n}</p></div>
+ $('hlBody').innerHTML=`<div class="hcard done">${SY.g==='g2'?`<div class="syhouse fin">${syHouse(9,false,true)}</div><p class="tiny"><b>${ko?'덩이네 집 완성! 🏠':'Deongi\'nin evi tamam! 🏠'}</b></p>`:`<div class="rmini">${art()}</div>`}<h2>${title}</h2>${a0Stars(st)}<p class="tiny">${sc} / ${n}</p></div>
  <div class="hbtns"><button class="secondary" type="button" data-sy-go="${SY.g}">${ko?'다시 하기':'Tekrar'}</button>${nx?`<button class="primary" type="button" data-sy-go="${nx}">${ko?'다음 게임':'Sonraki oyun'} →</button>`:`<button class="primary" type="button" data-sy-hub="1">${ko?'목록으로':'Listeye dön'}</button>`}</div>`;
  try{if(st>=2)cheer()}catch(e){}}
 $('hlBody').addEventListener('click',e=>{if(!SY)return;
@@ -1269,6 +1285,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.16','2026-12-02',{tr:["Yapı oyunu 2 artık 'Deongi'nin evini kur': her doğru hecede eve bir parça eklenir, 9 hecede ev tamamlanır ve Deongi içeri taşınır 🏠"],ko:['구조 게임 2가 「덩이의 블록 집 짓기」로: 글자를 맞힐 때마다 집이 한 칸씩 올라가고, 9개를 다 맞히면 집 완성 & 덩이 입주 🏠']}],
  ['9.15','2026-12-02',{tr:["Kartlar: kartı basılı tutup sağa kaydır = Biliyorum, sola = Bilmiyorum (düğmeler kaldırıldı)"],ko:['카드: 누른 채로 오른쪽으로 밀면 알아요, 왼쪽은 몰라요 (버튼 삭제)']}],
  ['9.14','2026-12-02',{tr:["Hece kur: birleşik ünlüler artık iki parçayla kurulur (ㅗ + ㅏ = ㅘ)"],ko:['블록 글자 만들기: 겹모음을 두 블록으로 (ㅗ + ㅏ = ㅘ)']}],
  ['9.13','2026-12-02',{tr:["A0'a yeni 'Yapı' sekmesi: Hangıl hecesinin 9 kalıbı (B·O·S) ve 3 oyun: Ünlü nereye?, Deongi ile hece kur, Hangi kalıp?"],ko:['A0에 「구조」 탭 추가: 한글 음절의 9가지 틀(초·중·종)과 게임 3개 — 모음 방향 찾기, 블록 글자 만들기, 어느 틀일까?']}],
