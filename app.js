@@ -1144,6 +1144,7 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
 
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.11','2026-12-02',{tr:["Ses düzeltmesi: telefonun Korece sesi çalışmazsa uygulama otomatik olarak Google sesine geçer"],ko:['음성 수정: 휴대폰 한국어 음성이 재생되지 않으면 자동으로 Google 음성으로 전환']}],
  ['9.10','2026-12-02',{tr:["Hangıl (A0): sesler daha hızlı başlar (önceden indirme sadeleşti, aynı ses iki kez indirilmez)"],ko:['한글(A0): 음성 재생이 더 빨라짐 (미리 받기 정리, 같은 음성 중복 다운로드 방지)']}],
  ['9.9','2026-12-02',{tr:["Düzeltme: \"덩이'ye hoş geldiniz\"","Telefonun karanlık modu uygulamanın renklerini artık bozmaz"],ko:["수정: 「덩이'ye hoş geldiniz」 (튀르키예어 어미)",'휴대폰 다크 모드가 앱 색을 강제로 바꾸지 않도록 수정']}],
  ['9.8','2026-12-02',{tr:["Kartlar: kelime artık kendiliğinden okunmaz; kartı çevirip 🔊 düğmesine basınca okunur"],ko:['카드: 자동 음성 없음, 카드를 뒤집고 🔊 버튼을 눌렀을 때만 재생']}],
@@ -1672,7 +1673,9 @@ function speakDevice(text,male){
  const v=male?(maleReal||voice):voice;if(v)u.voice=v;
  const r=+S.rate||1;u.rate=r;
  u.pitch=male?(maleReal?1:.65):S.voice==='low1'?.8:S.voice==='low2'?.62:(v&&FEMALE.test(v.name)||S.voice)?1:1.15;
- window.__utt=u;BGM.duck(true);ttsWait(true);u.onstart=()=>ttsWait(false);u.onend=u.onerror=()=>{if(window.__utt===u)window.__utt=null;ttsWait(false);BGM.duck(false)};
+ window.__utt=u;BGM.duck(true);ttsWait(true);let started=false;u.onstart=()=>{started=true;ttsWait(false)};
+ // cihaz sesi hiç başlamazsa (ör. Korece ses verisi yüklü değil) Google sesine geç
+ setTimeout(()=>{if(started||window.__utt!==u||navigator.onLine===false)return;try{speechSynthesis.cancel()}catch(e){}window.__utt=null;ttsWait(false);try{speakGT(text)}catch(e){}},1800);u.onend=u.onerror=()=>{if(window.__utt===u)window.__utt=null;ttsWait(false);BGM.duck(false)};
  if(busy)setTimeout(()=>{if(window.__utt===u)speechSynthesis.speak(u)},IOSA?150:60);else speechSynthesis.speak(u)}
 function speakGT(text){
  try{if(speechSynthesis.speaking)speechSynthesis.cancel()}catch(e){}
@@ -1683,7 +1686,7 @@ function speakGT(text){
   BGM.duck(true);const p=a.play();if(p&&p.catch)p.catch(onFail)};
  const pre=GTC.get(src);
  // önceden indirilmiş ses varsa onu çal (iOS engellerse normal yola dön)
- if(pre&&!pre.error&&(pre.readyState>=2||pre.networkState===2||pre.src===src)){if(!pre.src)pre.src=src;playOn(pre,()=>{if(done)return;pre.onerror=null;GTA.src=src;playOn(GTA,fail)});return}
+ if(pre&&pre.readyState>=2&&!pre.error){playOn(pre,()=>{if(done)return;pre.onerror=null;GTA.src=src;playOn(GTA,fail)});return}
  if(GTA.src!==src||GTA.readyState<2)GTA.src=src;playOn(GTA,fail)}
 function speak(text,force){
  if(!S.auto&&!force)return;lastSpeak=performance.now();
