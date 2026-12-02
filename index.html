@@ -184,7 +184,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 /* yazma: yatay ekranda tüm genişliği kullan */
 body.ywide .app{max-width:none}
 @media (orientation:landscape) and (max-height:560px){#yaz{gap:6px}#yaz .ycard{gap:4px;padding:8px 12px}#yaz .ymean b{font-size:20px}#yaz .ypic{width:56px;height:56px}#yaz .ystep{display:none}#yaz .ypad{max-height:none;min-height:110px;flex:1}#yaz .hfb{margin:0;font-size:13px}#yaz .kbtns button{padding-top:8px;padding-bottom:8px}}
-.htabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex:none;margin:2px 0 6px}
+.htabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:none;margin:2px 0 6px}
 .htab{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:7px;align-items:center;text-align:left;padding:8px 9px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
 .htab b{grid-row:1/3;font:800 26px "Noto Sans KR",sans-serif;color:#9a8a6a}.htab span{font-weight:900;font-size:14px;white-space:nowrap}.htab small{font-size:12px;opacity:.7}
 .htab.on{border-color:var(--green);background:#eaf1fa;box-shadow:0 3px 0 rgba(31,79,143,.25)}.htab.on b{color:var(--green)}
@@ -684,6 +684,42 @@ body.ywide .app{max-width:none}
 .biz button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;margin-left:6px}
 .brand-icon.logo-seed{background:var(--green);padding:3px}
 .ilogo.logo-seed{background:var(--green);box-shadow:0 6px 0 #163a6b;padding:7px;width:72px;height:72px}
+
+/* A0 · Hece yapısı */
+.htabs .htab{grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;text-align:center;padding:7px 4px;row-gap:1px}.htabs .htab b{grid-row:auto;font-size:21px;line-height:1.1}.htabs .htab span{font-size:12.5px;font-weight:800;white-space:nowrap}.htabs .htab small{font-size:10.5px;white-space:nowrap}
+.syf{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2.5px solid #3b3b3b;border-radius:6px;overflow:hidden;aspect-ratio:1.25;position:relative;background:#fff;box-shadow:inset 0 0 0 2px #fff}
+.syf .sya{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:15px;color:#2b2b2b;border:1px solid #4a4a4a55;position:relative;min-width:0;min-height:0}
+.syf .sy-b{background:#d99a9a}.syf .sy-o{background:#a3cfdc}.syf .sy-s{background:#f1c79c}.syf .syx{border-top:none}
+.syf .syarr{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:10px;opacity:.75}
+.syf .sydbl{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:900;z-index:2}
+.syf.big{width:min(62vw,240px);margin:6px auto;border-width:3px}.syf.big .sya{font-size:clamp(26px,9vw,40px);cursor:pointer}.syf.big .sya.empty{color:transparent}
+.syf.big .sya.empty::after{content:'';position:absolute;inset:18%;border:2.5px dashed #ffffffcc;border-radius:8px}
+.syf.mini{width:70px;display:inline-grid;vertical-align:middle;margin-right:8px}.syf.mini .sya{font-size:16px}
+.sybox.good .syf{box-shadow:0 0 0 4px #7cc46a,0 0 18px #7cc46a88}
+.sygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.sycard{border:2px solid var(--line);border-radius:14px;background:#fff;padding:7px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit}
+.sycard .syf{width:100%}.sycard b{font-size:20px;color:var(--ink)}.sycard.play{animation:hpop .5s}
+@keyframes hpop{40%{transform:scale(1.06)}}
+.syleg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}.syleg span{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;color:#2b2b2b}
+.syleg .sy-b{background:#e8b4b4}.syleg .sy-o{background:#bfe0ea}.syleg .sy-s{background:#f6d6b4}
+.sytip{margin:0 0 6px}
+.sygames{display:flex;flex-direction:column;gap:7px}
+.sygame{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:9px;text-align:left;border:2px solid var(--line);border-radius:16px;background:#fff;padding:9px 11px;cursor:pointer;font:inherit;color:var(--ink)}
+.sygame .syic{width:44px;height:44px;border-radius:12px;background:#e8eef8;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--green)}
+.sygame .sygt{display:flex;flex-direction:column}.sygame b{font-size:15px}.sygame small{font-size:12px;color:var(--muted)}
+.syopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.syopts.four{grid-template-columns:1fr 1fr}
+.syopt{border:2.5px solid var(--line);border-radius:14px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:5px;align-items:center;cursor:pointer;font:inherit;font-weight:800;font-size:13px;color:var(--ink)}
+.syopt .syf{width:100%}.syopts.four .syopt .syf{width:78%}
+.syopt.ok{border-color:#2f9a55;background:#e9f7ee}.syopt.no{border-color:#d0503c;background:#fdebe7}
+.sytarget{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}
+.sytarget .syghost{font-size:44px;color:#1e2d48}.sytarget small{font-size:14px;color:var(--muted);font-weight:700}
+.sysay{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.sytiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.sytile{width:54px;height:54px;border-radius:12px;border:2.5px solid #3b3b3b;font:900 26px/1 'Noto Sans KR',sans-serif;cursor:pointer;box-shadow:0 4px 0 #0002;color:#2b2b2b}
+.sytile.c{background:#e8b4b4}.sytile.v{background:#bfe0ea}.sytile.used{opacity:.25;box-shadow:none}
+.sytile:active{transform:translateY(2px)}
+.sybigsay{border:none;background:none;cursor:pointer;font-family:inherit;font-weight:900;color:var(--ink);display:block;margin:0 auto}.sym{display:block;text-align:center;color:var(--muted);font-weight:700}
+.syfb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -927,21 +963,21 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=187"></script>
-<script src="char.js?v=187"></script>
-<script src="data/a12.js?v=187"></script>
-<script src="data/b11.js?v=187"></script>
-<script src="data/b12.js?v=187"></script>
-<script src="data/b21.js?v=187"></script>
-<script src="data/b22.js?v=187"></script>
-<script src="data/c12.js?v=187"></script>
-<script src="data/topik1.js?v=187"></script>
-<script src="data/topik2.js?v=187"></script>
-<script src="data/hanja.js?v=187"></script>
-<script src="data/new_words.js?v=187"></script>
-<script src="data/a0.js?v=187"></script>
-<script src="scenes.js?v=187"></script>
-<script src="app.js?v=187"></script>
+<script src="config.js?v=188"></script>
+<script src="char.js?v=188"></script>
+<script src="data/a12.js?v=188"></script>
+<script src="data/b11.js?v=188"></script>
+<script src="data/b12.js?v=188"></script>
+<script src="data/b21.js?v=188"></script>
+<script src="data/b22.js?v=188"></script>
+<script src="data/c12.js?v=188"></script>
+<script src="data/topik1.js?v=188"></script>
+<script src="data/topik2.js?v=188"></script>
+<script src="data/hanja.js?v=188"></script>
+<script src="data/new_words.js?v=188"></script>
+<script src="data/a0.js?v=188"></script>
+<script src="scenes.js?v=188"></script>
+<script src="app.js?v=188"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
