@@ -317,7 +317,7 @@ async function openShare(kind){const m=$('shMsg');m.textContent='';m.className='
  if(shUrl)URL.revokeObjectURL(shUrl);shUrl=URL.createObjectURL(shBlob);$('shImg').src=shUrl;$('shGo').disabled=false;
  const f=new File([shBlob],'deongi.png',{type:'image/png'});const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
  $('shGo').textContent=can?L2('Paylaş 📸','공유하기 📸'):L2('Resmi kaydet','이미지 저장');
- m.textContent=L2('Instagram hikâyende paylaş, arkadaşlarını da davet et!','인스타 스토리에 올려서 친구도 초대해 보세요!')}
+ m.textContent=''}
 $('shGo').onclick=async()=>{if(!shBlob)return;const f=new File([shBlob],'deongi.png',{type:'image/png'}),m=$('shMsg');
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum! ','덩이와 한국어 공부 중! ')+URL0});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=shUrl;a.download='deongi.png';document.body.appendChild(a);a.click();a.remove();
@@ -1019,23 +1019,23 @@ function answer(id){
  state.chosen=id&&!correct?state.options.find(o=>o.id===id):null;state.timeout=id===null;
  document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;const o=b.dataset.o;b.classList.add(o===e.id?'ok':o===id?'no':'dim')});
  if(!bonus){
-  state.answered++;
-  const m=S.mem[item.id]||(S.mem[item.id]={c:0,w:0});
-  if(correct){m.c++;state.correct++}else m.w++;
-  if(correct)rqRight(item.id);
-  studied(1);
+  state.answered++;if(correct)state.correct++;
+  if(state.kind==='ch'){todayN();if(!S.act.includes(S.dd.d)){S.act=[...S.act,S.dd.d].slice(-2000);save()}}// meydan okuma: yalnızca yoklama, çalışma kaydı yok
+  else{const m=S.mem[item.id]||(S.mem[item.id]={c:0,w:0});if(correct)m.c++;else m.w++;
+   if(correct)rqRight(item.id);
+   studied(1)}
   if(!state.reAskNow){state.first.push({id:item.id,ok:correct});state.fms+=performance.now()-(state.qt0||performance.now())}
  }
- if(!correct){state.mistakes.set(e.id,e);addRetry(e.id)}
+ if(!correct){state.mistakes.set(e.id,e);if(state.kind!=='ch')addRetry(e.id)}
  else if(bonus)rqRight(e.id);
- // yanlış kelime aynı turda birkaç soru sonra bir kez daha gelir
- state.reask=false;if(!correct&&!bonus&&!state.again.has(item.id)){state.again.add(item.id);state.queue.splice(Math.min(state.queue.length,state.index+4),0,item);state.reask=true}
+ // yanlış kelimeler turun sonunda Tekrar listesine gider (aynı turda tekrar sorulmaz)
+ state.reask=false;
  let g=0,sb=0;
  if(!bonus){state.streak=correct?state.streak+1:0;state.bestStreak=Math.max(state.bestStreak,state.streak);S.best=Math.max(S.best,state.streak);
   }
- if(correct)g=(bonus?BONUS:BASE)+sb;
+ if(correct&&state.kind!=='ch')g=(bonus?BONUS:BASE)+sb;
  state.gain=g;state.sb=sb;state.correctNow=correct;state.xp+=g;
- state.offerBonus=!bonus&&correct&&!item.parent&&item.pairs.length>0;
+ state.offerBonus=state.kind!=='ch'&&!bonus&&correct&&!item.parent&&item.pairs.length>0;
  if(correct){$('qMini').classList.add('happy');setTimeout(()=>$('qMini').classList.remove('happy'),1500)}
  BGM.sfx(correct?'ok':'no');if(!correct&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const gm=$('game');gm.addEventListener('animationend',()=>gm.classList.remove('shake'),{once:true});gm.classList.remove('shake');void gm.offsetWidth;gm.classList.add('shake');setTimeout(()=>gm.classList.remove('shake'),600)}
  renderFeedback();const fbAt=state;setTimeout(()=>{if(state!==fbAt||state.phase!=='fb')return;$('fb').hidden=false;$('fNext').focus({preventScroll:true})},correct?750:650);
@@ -1045,7 +1045,7 @@ function renderFeedback(){
  const e=state.entry,correct=state.correctNow;
  $('fIcon').textContent=correct?'✓':state.timeout?'◷':'↻';$('fIcon').className='ficon'+(correct?'':' no');
  $('fTitle').textContent=correct?(state.sb?t('streakT',state.streak):t('right')):state.timeout?t('timeup'):t('wrong');
- $('fReward').textContent=correct?t('plus',state.gain,state.sb):state.bonus?t('bonusFree'):state.reask?L2('Birazdan bir kez daha soracağım ↺','조금 뒤에 한 번 더 물어볼게요 ↺'):t('willRepeat');
+ $('fReward').textContent=state.kind==='ch'?'':correct?t('plus',state.gain,state.sb):state.bonus?t('bonusFree'):state.reask?L2('Birazdan bir kez daha soracağım ↺','조금 뒤에 한 번 더 물어볼게요 ↺'):t('willRepeat');
  $('fWord').textContent=e.ko;$('fMean').textContent=e.tr;
  const w=e.parent||e;
  $('fPairs').innerHTML=(w.note&&!state.offerBonus?`<span class="note">${esc(w.note)}</span>`:'')+(!state.offerBonus?w.pairs:[]).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('');
@@ -1599,6 +1599,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.41','2026-12-04',{tr:["Testte yanlış kelime artık aynı turda tekrar sorulmaz; tur bitince Tekrar listesinden çalışırsın","Meydan okuma bağlantısı açılınca giriş ekranı atlanır, 'Kabul ediyor musun?' penceresi gelir","Meydan okuma saf yarışmadır: eş kelime sorusu yok, besin ve çalışma sayısına eklenmez (yalnızca o günkü yoklama)"],ko:['퀴즈에서 틀린 단어는 같은 판에 다시 나오지 않고, 끝난 뒤 복습에서 풀어요','도전장 링크로 열면 인트로 없이 "받아들일까요?" 창이 바로 떠요','도전장은 승부 전용: 짝꿍어휘 문제 없음, 양분·공부 수에 넣지 않음 (출석만 기록)']}],
  ['9.40','2026-12-03',{tr:["Meydan okuma yalnızca testin tüm sorularını ilk denemede doğru yaptığında gönderilebilir"],ko:['도전장은 퀴즈 문제를 처음 시도에 모두 맞혔을 때만 보낼 수 있어요']}],
  ['9.39','2026-12-03',{tr:["Günün Quiz'i ve Deongi'yi Kurtar artık bonus oyun: besin vermez, günlük hedefe sayılmaz","Rulo her zaman Deongi'nin sağında; balon patlayınca ses ve sarsıntı, doğru harfte 뾰로롱"],ko:['오늘의 퀴즈와 덩이맨은 보너스 게임: 양분을 주지 않고 오늘의 목표에도 세지 않아요','두루마리가 항상 덩이 오른쪽에, 풍선이 터지면 소리와 흔들림, 맞히면 뾰로롱']}],
  ['9.38','2026-12-03',{tr:["Deongi'yi Kurtar: sahne ekranı kenardan kenara doldurur, balonlar hiç kesilmez; heyecanlı Türk ezgisi (Hicaz, saz + darbuka, yanlışlarda hızlanır), sonuç penceresinde müzik durur"],ko:['덩이맨: 장면이 화면을 꽉 채우고 풍선이 잘리지 않아요. 긴박하고 신나는 튀르키예풍 음악(히자즈, 사즈+다르부카, 틀릴수록 빨라짐), 정답 팝업에선 음악이 멈춰요']}],
@@ -2381,7 +2382,7 @@ function stEnd(){if(!STR)return;clearInterval(stTy);stTy=null;const d=STR.done;S
 $('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}const l=e.target.closest('[data-sl]');if(l){stLang=l.dataset.sl;stApplyLang();stShow(STR.i,true);return}if(e.target.closest('#stGoB')){stEnd();return}stNext()});
 document.addEventListener('keydown',e=>{if(!STR||$('story').hidden)return;if(e.key==='Escape')stEnd();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();stNext()}});
 $('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(!S.storySeen)openStory(null)},550)}
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null)},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
@@ -2400,7 +2401,7 @@ renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 
 // ---------- 공부 기록: 공부한 날 · 공부 시간 (çalışma günleri ve süresi, 2026-12-03'ten itibaren) ----------
 let lastInput=Date.now();['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastInput=Date.now()},{passive:true,capture:true}));
-setInterval(()=>{if(document.hidden||Date.now()-lastInput>60000)return;
+setInterval(()=>{if(document.hidden||Date.now()-lastInput>60000)return;if(state&&state.kind==='ch'&&!$('game').hidden)return;
  if(['game','cards','hlesson','yaz','daily','hangul','prog','hman'].some(id=>{const e=$(id);return e&&!e.hidden})){S.tsec+=5;if(S.tsec%60===0)save()}},5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 function bestStreak(){const a=[...new Set(S.days)].sort((x,y)=>x-y);let b=0,c=0,p=null;for(const d of a){c=p!=null&&d===p+1?c+1:1;b=Math.max(b,c);p=d}return b}
@@ -2630,7 +2631,7 @@ function hmInviteOn(){try{return !!window.NOUNS&&introDone&&dqDone()&&!hmDone()}
 function dqInviteOn(){try{return !!window.DAILY&&introDone&&!dqDone()}catch(e){return false}}
 
 // ---------- 도전장 (meydan okuma): normal testin 10 kelimesi + seçenek sırası bağlantıda ----------
-let chIn=null,chRound=null;
+let chIn=null,chRound=null,chPending=/^#ch=/.test(location.hash);
 function seededOpts(e,seed){const R=Math.random;Math.random=rng32(seed);try{return optionsFor(e)}finally{Math.random=R}}
 async function chEncode(p){const js=JSON.stringify(p);let bytes=new TextEncoder().encode(js),tag='0';
  if(typeof CompressionStream!=='undefined'){try{bytes=new Uint8Array(await new Response(new Blob([js]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());tag='1'}catch(e){}}
@@ -2652,16 +2653,16 @@ $('rChal').onclick=async()=>{if(!chRound||chRound.s!==chRound.q)return;const b=$
  if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+' '+url);const o=b.textContent;b.textContent=L2('✓ Bağlantı kopyalandı, arkadaşına gönder!','✓ 링크를 복사했어요. 친구에게 보내세요!');setTimeout(()=>{b.textContent=o},2600)}catch(e){}};
 function chReady(){return introDone&&!$('home').hidden&&!document.querySelector('.modal:not([hidden])')&&$('guide').hidden&&(!$('story')||$('story').hidden)}
-let chT=0;function chOffer(){if(!chIn)return;clearInterval(chT);const t0=chT=setInterval(()=>{if(!chIn){clearInterval(t0);return}if(!chReady())return;clearInterval(t0);
- const o=chIn;$('chArt').innerHTML=art();$('chT').textContent=L2(`${o.n||'Bir arkadaşın'} sana meydan okuyor! ⚔️`,`${o.n||'친구'}의 도전장! ⚔️`);
- $('chSub').textContent=L2(`${o.q} kelimede ${o.s}/${o.q} · ${o.t} sn. Aynı kelimeleri aynı sırayla çöz. Onu geçebilir misin?`,`${o.q}문제 중 ${o.s}개 정답 · ${o.t}초. 같은 문제를 풀어서 이겨 보세요!`);
- $('chGo').textContent=L2('Başla!','도전하기!');$('chNo').textContent=L2('Sonra','나중에');$('mCh').hidden=false},700)}
+let chT=0;function chOffer(){if(!chIn)return;clearInterval(chT);const t0=chT=setInterval(()=>{if(!chIn){clearInterval(t0);return}if(!chReady())return;clearInterval(t0);chPending=false;
+ const o=chIn;$('chArt').innerHTML=art();$('chT').textContent=L2(`⚔️ ${o.n||'Bir arkadaşın'} sana meydan okudu!`,`⚔️ ${o.n||'친구'}의 도전장이 왔어요!`);
+ $('chSub').textContent=L2(`${o.q}/${o.q} · ${o.t} sn. Aynı ${o.q} kelime, aynı sıra. Kabul ediyor musun?`,`${o.q}문제 모두 정답 · ${o.t}초. 같은 ${o.q}문제, 같은 순서예요. 받아들일까요?`);
+ $('chGo').textContent=L2('Kabul et ⚔️','받아들이기 ⚔️');$('chNo').textContent=L2('Hayır','다음에');$('mCh').hidden=false},700)}
 $('chGo').onclick=()=>{$('mCh').hidden=true;const o=chIn;if(!o)return;const items=(o.ids||[]).map(id=>BYID.get(id)).filter(Boolean);
  if(items.length<3){chIn=null;cheer(false,['이 도전장은 열 수 없어요','Bu bağlantı açılamadı','jump']);return}start('ch',items)};
 $('chNo').onclick=()=>{$('mCh').hidden=true;chIn=null};
 async function chFromHash(){const m=location.hash.match(/^#ch=([\w-]+)/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  try{const p=await chDecode(m[1]);if(p&&Array.isArray(p.ids)&&p.ids.length){chIn=p;chOffer()}}catch(e){}}
-window.addEventListener('hashchange',chFromHash);chFromHash();
+window.addEventListener('hashchange',chFromHash);if(chPending){try{closeIntro()}catch(e){}}chFromHash();
 
 // ---------- 내 덩이 카드 (Deongi kartım) ----------
 function meLabel(){return L2('🪪 Deongi kartımı paylaş','🪪 내 덩이 카드 자랑하기')}
