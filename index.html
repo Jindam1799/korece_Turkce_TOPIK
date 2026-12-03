@@ -854,6 +854,16 @@ body.ywide .app{max-width:none}
 .wdend{background:#fff;border:2px solid #3f8a5a;border-radius:16px;padding:12px;text-align:center}.wdend.lose{border-color:#b33a2e}.wdend>b{font-size:16px;color:#1f4f8f}
 .wdans{display:flex;align-items:center;justify-content:center;gap:8px;font-size:30px;font-weight:900;color:#1f4f8f;margin-top:4px}.wdtr{font-weight:800;color:#5b6b85}.wdpairs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;font-size:13px}.wdpairs span{background:#f2f6fb;border-radius:999px;padding:4px 10px}
 .wdend .bkrow{display:flex;gap:8px;margin-top:8px}.wdend .bkrow>*{flex:1}
+
+/* 덩이맨 geçişi */
+.portal{position:absolute;inset:0;z-index:60;pointer-events:all;overflow:hidden;background:radial-gradient(circle at var(--px) var(--py),#fff6c9 0,#9fd8f5 22%,#4c93d6 55%,#1f3f7a 100%);clip-path:circle(0 at var(--px) var(--py));transition:clip-path .75s cubic-bezier(.65,0,.35,1),opacity .6s ease,transform .6s ease}
+.portal.in{clip-path:circle(160% at var(--px) var(--py))}.portal.out{opacity:0;transform:scale(1.35)}
+.pswirl{position:absolute;left:var(--px);top:var(--py);width:1800px;height:1800px;margin:-900px 0 0 -900px;animation:pspin 1.5s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes pspin{from{transform:rotate(-120deg) scale(.15)}to{transform:rotate(160deg) scale(1.1)}}
+.pring{position:absolute;left:var(--px);top:var(--py);width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #fff;opacity:.9;animation:pring .9s ease-out forwards}
+@keyframes pring{to{transform:scale(30);opacity:0}}
+.ptitle{position:absolute;inset:0;display:grid;place-items:center;font:900 64px/1 "Deongi Title","Noto Sans KR",serif;color:#fff;text-shadow:0 4px 0 #1f4f8f,0 0 24px rgba(31,79,143,.6);animation:ptz 1.4s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes ptz{0%{transform:scale(.2) rotate(-12deg);opacity:0}35%{transform:scale(1.08) rotate(3deg);opacity:1}55%{transform:scale(1)}100%{transform:scale(1.1);opacity:1}}
 </style>
 </head>
 <body>
@@ -1169,23 +1179,23 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=234"></script>
-<script src="char.js?v=234"></script>
-<script src="data/a12.js?v=234"></script>
-<script src="data/b11.js?v=234"></script>
-<script src="data/b12.js?v=234"></script>
-<script src="data/b21.js?v=234"></script>
-<script src="data/b22.js?v=234"></script>
-<script src="data/c12.js?v=234"></script>
-<script src="data/topik1.js?v=234"></script>
-<script src="data/topik2.js?v=234"></script>
-<script src="data/hanja.js?v=234"></script>
-<script src="data/new_words.js?v=234"></script>
-<script src="data/a0.js?v=234"></script>
-<script src="data/daily.js?v=234"></script>
-<script src="data/nouns.js?v=234"></script>
-<script src="scenes.js?v=234"></script>
-<script src="app.js?v=234"></script>
+<script src="config.js?v=235"></script>
+<script src="char.js?v=235"></script>
+<script src="data/a12.js?v=235"></script>
+<script src="data/b11.js?v=235"></script>
+<script src="data/b12.js?v=235"></script>
+<script src="data/b21.js?v=235"></script>
+<script src="data/b22.js?v=235"></script>
+<script src="data/c12.js?v=235"></script>
+<script src="data/topik1.js?v=235"></script>
+<script src="data/topik2.js?v=235"></script>
+<script src="data/hanja.js?v=235"></script>
+<script src="data/new_words.js?v=235"></script>
+<script src="data/a0.js?v=235"></script>
+<script src="data/daily.js?v=235"></script>
+<script src="data/nouns.js?v=235"></script>
+<script src="scenes.js?v=235"></script>
+<script src="app.js?v=235"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
