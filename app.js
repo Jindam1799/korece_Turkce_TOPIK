@@ -158,6 +158,164 @@ function pn(v){if(!S.name)return v;if(Array.isArray(v))return v.map(pn);if(typeo
  return v.replace(/Deongi(['-])nin/g,(m,sep)=>N+gen(N,sep)).replace(/Deongi \(덩이\)/g,N).replace(/Deongi/g,N).replace(/덩이는/g,N+josa(N,'은','는')).replace(/덩이가/g,N+josa(N,'이','가')).replace(/덩이를/g,N+josa(N,'을','를')).replace(/덩이(?!어)/g,N)}
 // oyun adı her yerde '덩이' kalır; özel ad yalnızca lobideki isim etiketi ve konuşma balonlarında ({N}) görünür
 const t=(k,...a)=>{const v=TX[S.lang][k];return typeof v==='function'?v(...a):v};
+// ---------- 오늘의 목표 · 연속 학습일 (günlük hedef + seri) ----------
+// Bir gün: cihazın yerel tarihi. Test sorusu, kart, yazma ve Hangıl alıştırmalarının her biri 1 sayılır.
+function L2(tr,ko){return S.lang==='ko'?ko:tr}
+function dayNo(t){const d=t?new Date(t):new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+const GOALS=[10,20,30,50];
+if(!GOALS.includes(S.goal))S.goal=20;
+S.days=Array.isArray(S.days)?S.days.filter(Number.isFinite):[];
+function todayN(){const d=dayNo();if(!S.dd||S.dd.d!==d)S.dd={d,n:0};return S.dd.n}
+function streakDays(){const set=new Set(S.days),d=dayNo();let k=set.has(d)?d:d-1,n=0;while(set.has(k)){n++;k--}return n}
+function catBonus(){const s=streakDays();return (s>=3?1:0)+(s>=7?1:0)}
+let goalJust=false,praiseCur=null,shareData=null;
+function goalCheck(){const n=todayN(),d=S.dd.d;if(n>=S.goal&&!S.days.includes(d)){S.days=[...S.days,d].slice(-400);goalJust=true;return true}return false}
+function studied(n){todayN();S.dd.n+=n||1;goalCheck();save();renderDayPill()}
+function FLAME(on,cls){return `<svg class="${cls==null?'dfl':cls}" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1.5c1 4.2 6.8 6.6 6.8 13.1A6.8 6.8 0 0 1 3.2 14.6c0-3 1.6-5 3.1-6.3.3 2 1.1 3.3 2.4 3.9C8.4 8.3 8.6 4.6 10 1.5z" fill="${on?'#f0a030':'#d5dde8'}" stroke="${on?'#c4561a':'#a9b6c8'}" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 12.5c2 1.6 3.2 3 3.2 5a3.2 3.2 0 0 1-6.4 0c0-1.4.8-2.6 1.6-3.3.2.9.6 1.4 1.1 1.6-.2-1.2 0-2.3.5-3.3z" fill="${on?'#ffe08a':'#eef2f7'}"/></svg>`}
+function ringSVG(p,done,big,n,g){const r=big?40:9,c=big?48:12,w=big?9:3.2,C=2*Math.PI*r,vb=big?96:24,col=done?'#3f8a5a':'#f0a030';
+ return `<svg${big?'':' class="dring"'} viewBox="0 0 ${vb} ${vb}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#fff" stroke="#e1e9f3" stroke-width="${w}"/>`+
+  (p>0?`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C*Math.min(1,p)).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:'')+
+  (big?`<text x="48" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-size="27" font-weight="900" fill="${done?'#3f8a5a':'#24467a'}">${n}</text><text x="48" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#8a97ab">/ ${g}</text>`
+   :done?'<path d="M8 12.4l2.7 2.7L16 9.6" fill="none" stroke="#3f8a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>'}
+function renderDayPill(){const b=$('dPill');if(!b)return;const n=todayN(),g=S.goal,s=streakDays(),done=n>=g;
+ b.innerHTML=ringSVG(n/g,done)+`<span>${done?L2('Tamam','완료'):n+'/'+g}</span>`+FLAME(s>0)+`<b>${s}</b>`;
+ b.classList.toggle('done',done);b.classList.toggle('zero',!s);
+ b.setAttribute('aria-label',L2(`Bugün ${n}/${g} · ${s} gün üst üste`,`오늘 ${n}/${g} · ${s}일 연속`))}
+const WD={tr:['Pz','Pt','Sa','Ça','Pe','Cu','Ct'],ko:['일','월','화','수','목','금','토']};
+function renderDay(){const n=todayN(),g=S.goal,s=streakDays(),done=n>=g,d=dayNo(),set=new Set(S.days),wd=WD[S.lang==='ko'?'ko':'tr'];
+ $('dyRing').innerHTML=ringSVG(n/g,done,true,n,g);
+ $('dyT').textContent=s?L2(`${s} gün üst üste 🔥`,`${s}일 연속 🔥`):L2('Seriye bugün başla!','오늘부터 연속 기록 시작!');
+ $('dySub').textContent=done?L2('Bugünkü hedef tamam! Harika! 🎉','오늘 목표 달성! 정말 잘했어요! 🎉'):L2(`Bugünkü hedefe ${g-n} kaldı`,`오늘 목표까지 ${g-n}개 남았어요`);
+ let h='';for(let i=6;i>=0;i--){const k=d-i,on=set.has(k);h+=`<div class="${on?'on':''}${k===d?' today':''}"><i>${on?FLAME(true,''):''}</i><span>${wd[new Date(k*864e5).getUTCDay()]}</span></div>`}
+ $('dyWeek').innerHTML=h;
+ $('dyGH').textContent=L2('Günlük hedef','오늘의 목표');
+ $('dyGoal').innerHTML=GOALS.map(x=>`<button class="chip" data-g="${x}" aria-pressed="${x===g}">${x}</button>`).join('');
+ $('dyNote').innerHTML=L2('Test sorusu, kart, yazma ve Hangıl alıştırmalarının <b>hepsi sayılır</b>. Hedefe ulaştığın günler seriye eklenir. Bir gün kaçırırsan sorun değil, yeniden başlarız.<br>🐱 <b>3 gün</b> üst üste: sahneye bir kedi daha gelir · <b>7 gün</b>: bir kedi daha!',
+  '퀴즈, 카드, 쓰기, 한글 연습이 <b>모두 세어져요</b>. 목표를 채운 날이 연속 기록이 돼요. 하루 빠져도 괜찮아요, 다시 시작하면 돼요.<br>🐱 <b>3일</b> 연속: 고양이 한 마리가 더 놀러 와요 · <b>7일</b>: 또 한 마리!');
+ $('dyOk').textContent=t('ok')}
+function openDay(){renderDay();$('cheer').classList.remove('show');$('mDay').hidden=false}
+function renderGoalChips(){$('goalH').textContent=L2('Günlük hedef','오늘의 목표');$('goalChips').innerHTML=GOALS.map(x=>`<button class="chip" data-g="${x}" aria-pressed="${x===S.goal}">${x}</button>`).join('')}
+function setGoal(g){S.goal=g;const won=goalCheck();save();renderDayPill();if(!$('mDay').hidden)renderDay();if(!$('mSet').hidden)renderGoalChips();
+ if(won){goalJust=false;const p=$('dPill');p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse');try{BGM.sfx('ok')}catch(e){}}}
+$('dyGoal').onclick=e=>{const b=e.target.closest('[data-g]');if(b)setGoal(+b.dataset.g)};
+$('goalChips').onclick=e=>{const b=e.target.closest('[data-g]');if(b)setGoal(+b.dataset.g)};
+$('dPill').addEventListener('click',e=>{e.stopPropagation();openDay()});
+$('dPill').addEventListener('pointerdown',e=>e.stopPropagation());
+$('dyOk').onclick=()=>{$('mDay').hidden=true};
+$('mDay').addEventListener('click',e=>{if(e.target.id==='mDay')$('mDay').hidden=true});
+// lobiye dönüşte (sonuç ekranı olmayan alıştırmalar için) kutlama
+function goalHomeCheer(){if(!goalJust)return;goalJust=false;const s=streakDays();
+ setTimeout(()=>{const p=$('dPill');p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse');
+  cheer(false,[`오늘 목표 달성! ${s}일 연속이에요!`,`Bugünkü hedef tamam! ${s}. gün!`,'jump'])},600)}
+function renderRGoal(){const b=$('rGoal'),n=todayN(),g=S.goal,s=streakDays();
+ if(goalJust){goalJust=false;b.className='rgoal win';b.innerHTML=FLAME(true,'')+`<span>${L2(`Bugünkü hedef tamam! · ${s} gün üst üste`,`오늘 목표 달성! · ${s}일 연속`)}</span>`}
+ else if(n>=g){b.className='rgoal';b.innerHTML=FLAME(true,'')+`<span>${L2(`Bugün ${n} · hedef tamam · ${s} gün üst üste`,`오늘 ${n}개 · 목표 달성 · ${s}일 연속`)}</span>`}
+ else{b.className='rgoal';b.innerHTML=FLAME(s>0,'')+`<span>${L2('Bugün','오늘')} ${n} / ${g}</span><span class="rgb"><i style="width:${(n/g*100).toFixed(0)}%"></i></span>`}}
+$('rGoal').onclick=openDay;
+setInterval(()=>{if(!document.hidden&&!$('home').hidden)renderDayPill()},60000);
+
+// ---------- 틀린 단어 다시 만나기 (aralıklı tekrar) ----------
+// Yanlış → bugün tekrar. Doğru → yarın, sonra 3 gün sonra; üçüncü doğruda listeden çıkar. Arada yanlış → baştan.
+const RQ_GAP=[0,1,3];
+S.rq=S.rq&&typeof S.rq==='object'?S.rq:{};for(const id of Object.keys(S.rq))if(!S.retry.includes(id))delete S.rq[id];
+function rqDue(id){const r=S.rq[id];return !r||r.d<=dayNo()}
+function dueIds(){return S.retry.filter(rqDue)}
+function rqRight(id){if(!S.retry.includes(id)||!rqDue(id))return;const s=((S.rq[id]||{}).s||0)+1;
+ if(s>=RQ_GAP.length){S.retry=S.retry.filter(x=>x!==id);delete S.rq[id]}else S.rq[id]={s,d:dayNo()+RQ_GAP[s]}}
+let mixNext=new Set();
+
+// ---------- 의견 보내기 (görüş bildir) ----------
+const FBK=[['bug','🐞','Hata','오류'],['idea','💡','Öneri','제안'],['word','✏️','Kelime düzeltme','단어 수정'],['love','💚','Teşekkür','응원']];
+let fbKind='bug';
+function appBuild(){const s=document.querySelector('script[src*="app.js"]');const m=s&&s.src.match(/v=(\d+)/);return m?m[1]:'?'}
+function devInfo(){const st=matchMedia('(display-mode: standalone)').matches?'app':'web';return `v${appBuild()} · ${st} · ${S.lv} · Lv.${S.level} · ${innerWidth}×${innerHeight} · ${navigator.userAgent}`}
+function fbLabels(){const l=L2('💬 Görüş bildir','💬 의견 보내기');['bFb','bFb2','bFb3'].forEach(id=>{const b=$(id);if(b){b.textContent=l;b.hidden=!CONTACT}});
+ const f=$('fFlag');if(f){f.textContent=L2('⚑ Bu kelimede hata mı var?','⚑ 이 단어에 오류가 있나요?');f.hidden=!CONTACT}}
+function renderFbKinds(){$('fbKind').innerHTML=FBK.map(k=>`<button class="chip" data-k="${k[0]}" aria-pressed="${k[0]===fbKind}">${k[1]} ${L2(k[2],k[3])}</button>`).join('')}
+function openFb(kind,pre){fbKind=kind||'bug';
+ $('fbT').textContent=L2('Görüş bildir','의견 보내기');
+ $('fbSub').textContent=L2('Hata mı buldun, bir fikrin mi var? Yaz, e-postayla bize gelsin. Her mesajı okuyoruz 💚','오류를 찾았거나 아이디어가 있나요? 적어서 이메일로 보내 주세요. 모든 메시지를 읽어요 💚');
+ renderFbKinds();$('fbTx').value=pre||'';$('fbTx').placeholder=L2('Ne oldu? Hangi ekranda? (Türkçe yazabilirsin)','무슨 일이 있었나요? 어느 화면인가요?');
+ $('fbInfoL').textContent=L2('Cihaz bilgisini ekle (hatayı bulmamıza yardım eder)','기기 정보 함께 보내기 (오류 찾기에 도움돼요)');
+ $('fbDev').textContent=devInfo();$('fbSend').textContent=L2('E-postayla gönder','메일로 보내기');$('fbClose').textContent=L2('Kapat','닫기');$('fbMsg').textContent='';$('fbMsg').className='hfb';
+ ['mSet','mWel','mNotes'].forEach(id=>{const m=$(id);if(m)m.hidden=true});$('cheer').classList.remove('show');$('mFb').hidden=false;
+ if(pre)setTimeout(()=>{const x=$('fbTx');try{x.focus({preventScroll:true});x.setSelectionRange(x.value.length,x.value.length)}catch(e){}},80)}
+$('fbKind').onclick=e=>{const b=e.target.closest('[data-k]');if(b){fbKind=b.dataset.k;renderFbKinds()}};
+$('fbInfo').onchange=()=>{$('fbDev').style.opacity=$('fbInfo').checked?1:.35};
+$('fbSend').onclick=()=>{const tx=$('fbTx').value.trim(),m=$('fbMsg');
+ if(!tx){m.textContent=L2('Önce birkaç kelime yaz 🙂','먼저 내용을 적어 주세요 🙂');m.className='hfb no';$('fbTx').focus();return}
+ const k=FBK.find(x=>x[0]===fbKind)||FBK[0],body=tx+($('fbInfo').checked?`\n\n---\n${devInfo()}`:'');
+ try{navigator.clipboard&&navigator.clipboard.writeText(body).catch(()=>{})}catch(e){}
+ location.href=`mailto:${CONTACT}?subject=${encodeURIComponent(`[Deongi TR] ${k[2]}`)}&body=${encodeURIComponent(body)}`;
+ m.innerHTML=L2(`E-posta uygulaman açılıyor… Açılmazsa mesajın kopyalandı, şu adrese yapıştırıp gönderebilirsin: <b>${esc(CONTACT)}</b>`,`메일 앱이 열려요… 열리지 않으면 내용이 복사되어 있으니 이 주소로 붙여 넣어 보내 주세요: <b>${esc(CONTACT)}</b>`);m.className='hfb ok'};
+$('fbClose').onclick=()=>{$('mFb').hidden=true};
+$('mFb').addEventListener('click',e=>{if(e.target.id==='mFb')$('mFb').hidden=true});
+['bFb','bFb2','bFb3'].forEach(id=>{$(id).onclick=()=>openFb('bug')});
+$('fFlag').onclick=()=>{if(!state||!state.entry)return;const e=state.entry,it=state.queue[state.index]||e;let lv='';try{lv=lvById(lvOf(it)).name}catch(_){}
+ openFb('word',`${e.ko} — ${e.tr}${lv?` (${lv})`:''}\n\n${L2('Sorun: ','문제: ')}`)};
+
+// ---------- 결과 공유 카드 (paylaşım kartı, 1080×1920) ----------
+function svgImg(s,w,h){return new Promise((res,rej)=>{s=s.replace(/^<svg/,`<svg width="${w}" height="${h}"`);if(!/^<svg[^>]*xmlns=/.test(s))s=s.replace(/^<svg/,'<svg xmlns="http://www.w3.org/2000/svg"');
+ const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+async function makeShareCard(){
+ const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ try{await document.fonts.ready}catch(e){}
+ const F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',SH=1390;
+ g.fillStyle='#bfe2f2';g.fillRect(0,0,W,H);
+ try{const bg=await svgImg(DSC.istSVG(sceneMode).trim(),W,SH);g.drawImage(bg,0,0,W,SH)}catch(e){}
+ // Deongi
+ try{const a=art().trim(),vb=(a.match(/viewBox="([^"]+)"/)||[,'0 0 200 200'])[1].split(/[ ,]+/).map(Number),mw=700,mh=mw*vb[3]/vb[2];
+  const im=await svgImg(a.replace(/\sclass="[^"]*"/,''),mw,mh);g.drawImage(im,(W-mw)/2,SH-mh-30,mw,mh)}catch(e){}
+ // konuşma balonu: Deongi'nin övgüsü
+ const p=praiseCur||['잘했어요!','Aferin sana!'];
+ g.font=`900 84px ${F}`;const kw=g.measureText(p[0]).width;g.font=`800 40px ${F}`;const tw=S.lang==='ko'?0:g.measureText(p[1]).width;
+ const bw=Math.min(W-120,Math.max(kw,tw)+110),bh=S.lang==='ko'?150:206,bx=(W-bw)/2,by=150;
+ g.fillStyle='rgba(31,79,143,.18)';rrect(g,bx,by+10,bw,bh,44);g.fill();
+ g.fillStyle='#fffaf0';g.strokeStyle='#1f4f8f';g.lineWidth=7;rrect(g,bx,by,bw,bh,44);g.fill();g.stroke();
+ g.beginPath();g.moveTo(W/2-30,by+bh-3);g.lineTo(W/2,by+bh+40);g.lineTo(W/2+30,by+bh-3);g.fill();g.beginPath();g.moveTo(W/2-30,by+bh+1);g.lineTo(W/2,by+bh+40);g.lineTo(W/2+30,by+bh+1);g.stroke();
+ g.fillStyle='#fffaf0';g.fillRect(W/2-27,by+bh-8,54,9);
+ g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#b33a2e';g.font=`900 84px ${F}`;g.fillText(p[0],W/2,by+112,bw-60);
+ if(S.lang!=='ko'){g.fillStyle='#5b6b85';g.font=`800 40px ${F}`;g.fillText(p[1],W/2,by+170,bw-60)}
+ // alt kart
+ const px=56,py=SH-60,pw=W-112,ph=H-py-56;
+ g.fillStyle='rgba(31,79,143,.2)';rrect(g,px,py+12,pw,ph,52);g.fill();
+ g.fillStyle='#fffaf0';g.strokeStyle='#1f4f8f';g.lineWidth=8;rrect(g,px,py,pw,ph,52);g.fill();g.stroke();
+ g.strokeStyle='#e2b75a';g.lineWidth=4;rrect(g,px+16,py+16,pw-32,ph-32,40);g.stroke();
+ const d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+ g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(L2('Bugün · ','오늘 · ')+ds,W/2,py+78);
+ const sd=shareData||{a:0,b:0,cards:false};
+ g.fillStyle='#1f4f8f';g.font=`900 64px ${F}`;
+ g.fillText(sd.cards?L2(`${sd.b} kartta ${sd.a} biliyorum`,`카드 ${sd.b}장 중 ${sd.a}장 알아요`):L2(`${sd.b} sorudan ${sd.a} doğru`,`${sd.b}문제 중 ${sd.a}개 정답`),W/2,py+158,pw-80);
+ // üç kutu
+ const s=streakDays(),n=todayN(),tiles=[[String(s),L2('gün üst üste','일 연속'),'#c4561a'],[String(n),L2('bugün çalıştım','오늘 공부'),'#1f4f8f'],['Lv.'+S.level,PN(),'#3f8a5a']];
+ const tw3=(pw-80-2*24)/3;tiles.forEach((tl,i)=>{const x=px+40+i*(tw3+24),y=py+196;
+  g.fillStyle='#fff';g.strokeStyle='#d8e2ef';g.lineWidth=3;rrect(g,x,y,tw3,170,30);g.fill();g.stroke();
+  g.fillStyle=tl[2];g.font=`900 66px ${F}`;g.fillText(tl[0],x+tw3/2+(i?0:22),y+86,tw3-20);if(!i)tl.w=g.measureText(tl[0]).width;
+  g.fillStyle='#5b6b85';g.font=`800 30px ${F}`;g.fillText(tl[1],x+tw3/2,y+136,tw3-20)});
+ // alev simgesi
+ try{const fl=await svgImg(FLAME(s>0,''),46,54);g.drawImage(fl,px+40+tw3/2+22-tiles[0].w/2-56,py+196+36,46,54)}catch(e){}
+ // alt yazı
+ g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',W/2,py+ph-100);
+ g.fillStyle='#5b6b85';g.font=`800 32px ${F}`;g.fillText(L2('Korece Öğren & TOPIK · Google Play','한국어 공부 & TOPIK · Google Play'),W/2,py+ph-54);
+ return await new Promise(r=>c.toBlob(r,'image/png'))}
+let shBlob=null,shUrl='';
+async function openShare(){const m=$('shMsg');m.textContent='';m.className='hfb';
+ $('shGo').textContent=L2('Paylaş','공유하기');$('shClose').textContent=L2('Kapat','닫기');$('shGo').disabled=true;$('shImg').removeAttribute('src');$('mShare').hidden=false;
+ try{shBlob=await makeShareCard()}catch(e){shBlob=null}
+ if(!shBlob){m.textContent=L2('Resim oluşturulamadı.','이미지를 만들지 못했어요.');m.className='hfb no';return}
+ if(shUrl)URL.revokeObjectURL(shUrl);shUrl=URL.createObjectURL(shBlob);$('shImg').src=shUrl;$('shGo').disabled=false;
+ const f=new File([shBlob],'deongi.png',{type:'image/png'});const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
+ $('shGo').textContent=can?L2('Paylaş 📸','공유하기 📸'):L2('Resmi kaydet','이미지 저장');
+ m.textContent=L2('Instagram hikâyende paylaş, arkadaşlarını da davet et!','인스타 스토리에 올려서 친구도 초대해 보세요!')}
+$('shGo').onclick=async()=>{if(!shBlob)return;const f=new File([shBlob],'deongi.png',{type:'image/png'}),m=$('shMsg');
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum! ','덩이와 한국어 공부 중! ')+URL0});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=shUrl;a.download='deongi.png';document.body.appendChild(a);a.click();a.remove();
+ m.textContent=L2('Resim kaydedildi.','이미지를 저장했어요.');m.className='hfb ok'};
+$('shClose').onclick=()=>{$('mShare').hidden=true};
+$('mShare').addEventListener('click',e=>{if(e.target.id==='mShare')$('mShare').hidden=true});
+$('rShare').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+$('rShare').onclick=openShare;
 
 function applyLang(){
  document.documentElement.lang=S.lang;
@@ -261,7 +419,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
  function mount(el,n,mascot){host=el;masc=mascot||null;list=[];const sv=el&&el.querySelector('svg');if(!sv)return;
   if(ov)ov.remove();ov=document.createElementNS(NS,'svg');ov.setAttribute('class','catov');ov.setAttribute('preserveAspectRatio',sv.getAttribute('preserveAspectRatio')||'xMidYMax slice');ov.setAttribute('viewBox',sv.getAttribute('viewBox'));
   (masc&&masc.parentElement===el.parentElement?masc:el).after(ov);const vb=sv.viewBox.baseVal;
-  clearTimeout(spawnT);maxN=1+(Math.random()<.6?1:0);const cnt=Math.random()<.25?1:maxN;for(let i=0;i<cnt;i++)add(vb.x+vb.width*(.2+.6*Math.random()),'sit');if(list.length<maxN)schedule();
+  clearTimeout(spawnT);maxN=1+(Math.random()<.6?1:0)+catBonus();const cnt=Math.random()<.25?1:maxN;for(let i=0;i<cnt;i++)add(vb.x+vb.width*(.2+.6*Math.random()),'sit');if(list.length<maxN)schedule();
   if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
  let spawnT=0,maxN=2;
  function add(x,st,dir){const c=COL[(Math.random()*COL.length)|0],e=document.createElementNS(NS,'g');e.innerHTML=body(c);e.style.cursor='pointer';e.style.pointerEvents='auto';ov.appendChild(e);
@@ -269,7 +427,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   e.addEventListener('pointerdown',ev=>{ev.stopPropagation();k.meow=1.4;try{speak('야옹',true)}catch(_){}if(k.st==='top'){knock();return}if(k.st!=='jump'&&k.st!=='arc'){k.st='jump';k.vy=-260;k.v=k.dir*40;k.base=688}});list.push(k);return k}
  // ekrandan çıkan kedi gider; bir süre sonra yeni renkte bir kedi kenardan gelir (1–2 kedi)
  function schedule(){clearTimeout(spawnT);spawnT=setTimeout(()=>{if(!ov||!host||!document.body.contains(host))return;const sv=host.querySelector('svg');if(!sv)return;const vb=sv.viewBox.baseVal;
-  if(Math.random()<.35)maxN=1+(Math.random()<.6?1:0);if(list.length<maxN){const side=Math.random()<.5?-1:1;add(side<0?vb.x-35:vb.x+vb.width+35,'walk',-side)}
+  if(Math.random()<.35)maxN=1+(Math.random()<.6?1:0)+catBonus();if(list.length<maxN){const side=Math.random()<.5?-1:1;add(side<0?vb.x-35:vb.x+vb.width+35,'walk',-side)}
   if(list.length<maxN)schedule()},3000+Math.random()*7000)}
  function pick(k){const r=Math.random(),busy=list.some(o=>o!==k&&(o.st==='top'||(o.st==='arc'&&o.a.next==='top')));
   if(r<.16&&!busy&&masc&&!document.querySelector('.modal:not([hidden])')){
@@ -328,7 +486,8 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('');
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
- $('bReview').textContent=t('review',S.retry.length);$('bReview').disabled=!S.retry.length;
+ {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
+ renderDayPill();fbLabels();goalHomeCheer();
 }
 $('selLv').onchange=e=>{if(e.target.value==='__A0'){e.target.value=S.lv;openHangul();return}S.lv=e.target.value;S.unit='all';save();renderHome()};
 // ---------- A0 · Hangul: harfler, sesler ve örnek kelimeler ----------
@@ -385,7 +544,7 @@ function renderWrite(){const L=HL.L,ko=S.lang==='ko',st=STK[L.l];
  const fb=(t)=>$('hFb').innerHTML=t,n=st.length;
  fb(ko?`주황색 점에서 시작해 순서대로 써요 (1/${n})`:`Turuncu noktadan başla, sırayla yaz (1/${n})`);
  HL.w=mkWriter($('wBox'),st,{onStroke:(ok,k)=>{if(ok){if(k<n)fb(ko?`좋아요! 다음 획 (${k+1}/${n})`:`Güzel! Sıradaki çizgi (${k+1}/${n})`)}else fb(ko?'다시 한번! 주황색 점에서 시작해요':'Tekrar dene! Turuncu noktadan başla')},
-  onDone:m=>{try{BGM.sfx('ok')}catch(e){}sayA(L.n);fb(`<em>${ko?'완성! 잘 썼어요':'Tamamlandı! Harika yazdın'}</em>`);$('wGo').classList.add('pulse')}});
+  onDone:m=>{try{BGM.sfx('ok')}catch(e){}studied(1);sayA(L.n);fb(`<em>${ko?'완성! 잘 썼어요':'Tamamlandı! Harika yazdın'}</em>`);$('wGo').classList.add('pulse')}});
  $('hlBody').scrollTop=0}
 // soru türleri: dinle → harf, harf → ses, eşleştir, birleştir, kelimedeki harf, eksik hece, dinle → kelime, dikte (yaz)
 const syl=(c,v,j=0)=>String.fromCharCode(0xAC00+(CHO.indexOf(c)*21+JUNG.indexOf(v))*28+j);
@@ -558,7 +717,7 @@ function renderQ(){$('hlesson').classList.remove('shake');const q=HL.qs[HL.i],ko
  $('hlBody').innerHTML=`<div class="hcard q"><p class="qins">${ins}</p>${top}<p class="hfb" id="hFb"></p></div>
   <div class="answers h${q.opts.length}">${opts}</div>${aud?`<button class="primary hgo" type="button" data-act="pick" disabled>${ko?'이 소리예요':'Bu ses'}</button>`:''}`;
  if(q.say)setTimeout(()=>sayA(q.say),120)}
-function hResult(q,ok,fb,say){if(ok){HL.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');s.addEventListener('animationend',()=>s.classList.remove('shake'),{once:true})}
+function hResult(q,ok,fb,say){studied(1);if(ok){HL.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');s.addEventListener('animationend',()=>s.classList.remove('shake'),{once:true})}
  $('hFb').innerHTML=fb;if(say)setTimeout(()=>sayA(say),250);
  setTimeout(()=>{if(!HL||HL.qs[HL.i]!==q)return;HL.i++;HL.i<HL.qs.length?renderQ():hFinish()},ok?1600:2600)}
 function hAnswer(i){if(HL.lock||i==null)return;const q=HL.qs[HL.i],o=q.opts[i],L=q.L;HL.lock=true;
@@ -717,7 +876,7 @@ function syPlace(id){const q=SY.qs[SY.i],t=q.tiles.find(x=>x.id===id);if(!t||t.u
 function syUnplace(slot){const q=SY.qs[SY.i];if(SY.lock||!q.fill||!q.fill[slot])return;const t=q.tiles.find(x=>x.used&&x.slot===slot);if(t){t.used=false;t.slot=null}q.fill[slot]='';syTiles()}
 function syCheckBuild(){const q=SY.qs[SY.i],p=q.p,ko=S.lang==='ko',w=q.w;SY.lock=true;
  const want={b:p.b,x:q.ov.length>1?q.ov[0]:'',o:q.ov[q.ov.length-1],s:p.f[0]||'',t:p.f[1]||''},ok=q.fill.b===p.b&&q.fill.o===want.o&&(q.fill.x||'')===want.x&&(p.f[0]||'')===(q.fill.s||'')&&(p.f[1]||'')===(q.fill.t||'');
- if(ok){if(!q.miss)SY.score++;try{BGM.sfx('ok')}catch(e){}$('syBox').classList.add('good');const hs=$('syHouse');if(hs)hs.innerHTML=syHouse(SY.i+1,true)+`<span class="syhn">${SY.i+1}/9</span>`;
+ if(ok){if(!q.miss)SY.score++;studied(1);try{BGM.sfx('ok')}catch(e){}$('syBox').classList.add('good');const hs=$('syHouse');if(hs)hs.innerHTML=syHouse(SY.i+1,true)+`<span class="syhn">${SY.i+1}/9</span>`;
   $('hFb').innerHTML=`<span lang="ko">${[p.b,...q.ov,...p.f].join(' + ')} = <em>${w[0]}</em></span>${q.ov.length>1?` <small lang="ko">(${q.ov.join('+')}=${p.o})</small>`:''} <small>${esc(ko?'':w[1])}</small>`;setTimeout(()=>sayA(w[0]),200);
   setTimeout(()=>{if(SY&&SY.qs[SY.i]===q)syNext()},1900)}
  else{q.miss++;try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
@@ -726,7 +885,7 @@ function syCheckBuild(){const q=SY.qs[SY.i],p=q.p,ko=S.lang==='ko',w=q.w;SY.lock
 function syAnswer(k){if(SY.lock)return;SY.lock=true;const q=SY.qs[SY.i],ko=S.lang==='ko';
  const right=SY.g==='g1'?(SY_V.includes(q.o)?'V':SY_H.includes(q.o)?'H':'C'):q.k,ok=k===right;
  $('hlBody').querySelectorAll('.syopt').forEach(b=>{if(b.dataset.syA===right)b.classList.add('ok');else if(b.dataset.syA===k)b.classList.add('no');b.disabled=true});
- if(ok){SY.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
+ studied(1);if(ok){SY.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
  let say,fb;
  if(SY.g==='g1'){say=syCompose('ㅇ',q.o);fb=`${syFrame(right,{b:'ㅇ',o:q.o},'mini')}<span lang="ko">ㅇ + ${q.o} = <em>${say}</em></span>`}
  else{const p=syParts(q.w[0]);say=q.w[0];fb=`${syFrame(q.k,{b:p.b,o:p.o,s:p.f[0],t:p.f[1]},'mini')}<span lang="ko">${[p.b,p.o,...p.f].join(' + ')} = <em>${say}</em></span>`}
@@ -782,12 +941,16 @@ function show(id){['home','game','cards','prog','review','result','hangul','hles
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
- return shuffle(pool().slice().sort((x,y)=>score(x)-score(y)).slice(0,S.size||Infinity));
+ const q=pool().slice().sort((x,y)=>score(x)-score(y)).slice(0,S.size||Infinity);
+ // tekrar zamanı gelmiş 1–2 yanlış kelime normal teste de karışır (다시 만나기)
+ const due=shuffle(dueIds().map(id=>BYID.get(id)).filter(w=>w&&!q.includes(w))).slice(0,q.length>=8?2:1);
+ mixNext=new Set();if(due.length&&q.length>3){q.splice(q.length-due.length,due.length,...due);mixNext=new Set(due.map(w=>w.id))}
+ return shuffle(q);
 }
 function start(kind,items){
- const queue=items||(kind==='review'?shuffle(S.retry.map(id=>BYID.get(id)).filter(Boolean)).slice(0,20):buildQueue());
+ mixNext=new Set();const queue=items||(kind==='review'?shuffle(dueIds().sort((a,b)=>(S.rq[a]||{d:0}).d-(S.rq[b]||{d:0}).d).slice(0,20).map(id=>BYID.get(id)).filter(Boolean)):buildQueue());
  if(!queue.length)return;
- state={kind,queue,index:0,phase:'q',bonus:false,entry:null,options:[],correct:0,answered:0,xp:0,streak:0,bestStreak:0,mistakes:new Map(),offerBonus:false,chosen:null};
+ state={kind,queue,index:0,phase:'q',bonus:false,entry:null,options:[],correct:0,answered:0,xp:0,streak:0,bestStreak:0,mistakes:new Map(),offerBonus:false,chosen:null,again:new Set(),seen:new Set(),mixed:kind==='normal'&&!items?mixNext:new Set()};
  deck=null;gtPre(queue.slice(0,3).map(sayText));show('game');ask(false);
 }
 const sayText=e=>e.hanja?(e.ko.match(/\((.+?)\)/)||[,e.ko])[1]:e.ko;
@@ -796,6 +959,7 @@ function ask(bonus){
  const item=state.queue[state.index];
  state.bonus=bonus;state.phase='q';state.chosen=null;
  state.entry=bonus?shuffle(item.pairs.slice())[0]:item;
+ if(!bonus){state.reAskNow=state.seen.has(item.id);state.seen.add(item.id)}
  state.options=optionsFor(state.entry);
  $('fb').hidden=true;
  renderQuestionText();
@@ -817,7 +981,8 @@ function renderQuestionText(){
  const k=$('qKind'),lvName=lvById(lvOf(item)).name;
  if(state.bonus){k.textContent=t('kBonus');k.className='qkind bonus'}
  else if(item.parent){k.textContent=t('kPairRev');k.className='qkind rev'}
- else if(state.kind==='review'){k.textContent=t('kRev')+' · '+lvName;k.className='qkind rev'}
+ else if(state.reAskNow){k.textContent=L2('↺ Tekrar karşılaşma','↺ 다시 만나기')+' · '+lvName;k.className='qkind rev'}
+ else if(state.kind==='review'||(state.mixed&&state.mixed.has(item.id))){k.textContent=t('kRev')+' · '+lvName;k.className='qkind rev'}
  else{k.textContent=(m?t('kBase'):t('kNew'))+' · '+lvName;k.className='qkind'}
  $('qIns').textContent=e.parent?t('qPair'):e.hanja?t('qHanja'):t('qWord');
  $('qWord').textContent=e.ko;$('qWord').classList.toggle('long',e.ko.length>6);
@@ -830,7 +995,7 @@ function tick(){
  $('tLine').classList.toggle('urgent',left<=3);$('gTime').classList.toggle('urgent',left<=3);
  if(left<=0)answer(null);
 }
-function addRetry(id){if(!S.retry.includes(id))S.retry=[...S.retry,id].slice(-200)}
+function addRetry(id){if(!S.retry.includes(id))S.retry=[...S.retry,id].slice(-200);S.rq[id]={s:0,d:dayNo()}}
 function gain(n){const before=S.level;S.xp+=n;S.level=Math.max(S.level,levelOf(S.xp));save();if(S.level>before)setTimeout(levelUp,350)}
 function answer(id){
  if(!state||state.phase!=='q')return;
@@ -842,10 +1007,13 @@ function answer(id){
   state.answered++;
   const m=S.mem[item.id]||(S.mem[item.id]={c:0,w:0});
   if(correct){m.c++;state.correct++}else m.w++;
-  if(correct&&state.kind==='review')S.retry=S.retry.filter(x=>x!==item.id);
+  if(correct)rqRight(item.id);
+  studied(1);
  }
  if(!correct){state.mistakes.set(e.id,e);addRetry(e.id)}
- else if(bonus)S.retry=S.retry.filter(x=>x!==e.id);
+ else if(bonus)rqRight(e.id);
+ // yanlış kelime aynı turda birkaç soru sonra bir kez daha gelir
+ state.reask=false;if(!correct&&!bonus&&!state.again.has(item.id)){state.again.add(item.id);state.queue.splice(Math.min(state.queue.length,state.index+4),0,item);state.reask=true}
  let g=0,sb=0;
  if(!bonus){state.streak=correct?state.streak+1:0;state.bestStreak=Math.max(state.bestStreak,state.streak);S.best=Math.max(S.best,state.streak);
   if(correct&&state.streak%STREAK_EVERY===0)sb=STREAK_XP}
@@ -861,7 +1029,7 @@ function renderFeedback(){
  const e=state.entry,correct=state.correctNow;
  $('fIcon').textContent=correct?'✓':state.timeout?'◷':'↻';$('fIcon').className='ficon'+(correct?'':' no');
  $('fTitle').textContent=correct?(state.sb?t('streakT',state.streak):t('right')):state.timeout?t('timeup'):t('wrong');
- $('fReward').textContent=correct?t('plus',state.gain,state.sb):state.bonus?t('bonusFree'):t('willRepeat');
+ $('fReward').textContent=correct?t('plus',state.gain,state.sb):state.bonus?t('bonusFree'):state.reask?L2('Birazdan bir kez daha soracağım ↺','조금 뒤에 한 번 더 물어볼게요 ↺'):t('willRepeat');
  $('fWord').textContent=e.ko;$('fMean').textContent=e.tr;
  const w=e.parent||e;
  $('fPairs').innerHTML=(w.note&&!state.offerBonus?`<span class="note">${esc(w.note)}</span>`:'')+(!state.offerBonus?w.pairs:[]).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('');
@@ -906,7 +1074,8 @@ $('flip').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if
 function cardAnswer(knew){
  if(!deck||$('cards').hidden)return;const w=deck.list[deck.i];
  const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});
- if(knew){m.c++;deck.known++;deck.xp+=1;S.retry=S.retry.filter(x=>x!==w.id);gain(1)}
+ studied(1);
+ if(knew){m.c++;deck.known++;deck.xp+=1;rqRight(w.id);gain(1)}
  else{m.w++;deck.unknown.set(w.id,w);addRetry(w.id);if(!deck.again.has(w.id)){deck.again.add(w.id);deck.list.push(w)}save()}
  if(deck.i>=deck.list.length-1){finishCards();return}
  deck.i++;renderCard();
@@ -1117,7 +1286,7 @@ function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),
  if(changed){yzDrawGuide();try{BGM.sfx('ok')}catch(e){}}
  if(out&&final){$('yFb').textContent=S.lang==='ko'?'글자 밖으로 너무 많이 나갔어요. 지우고 다시 써 봐요':'Harflerin dışına çok taştı. Sil ve tekrar dene';$('yFb').className='hfb no'}
  if(!c.complete&&c.done.every(Boolean)&&!out){c.complete=true;yzDone()}}
-function yzDone(){const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
+function yzDone(){studied(1);const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
  try{speak(c.word,true);sayOn($('ySay'))}catch(e){}
  setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
 function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else renderYaz()}
@@ -1153,7 +1322,7 @@ let lastList=[];
 const PRAISE=[['잘했어!','Aferin!'],['최고야!','Sen bir numarasın!'],['대박!','Vay be, harika!'],['짱이야!','Süpersin!'],['멋지다!','Çok havalısın!'],['쓰담쓰담~','(başını okşar) Aferin sana~'],['수고했어!','Emeğine sağlık!'],['역시 너야!','Tabii ki sensin, başka kim!'],['천재 아니야?','Yoksa dâhi misin?'],['오늘도 해냈어!','Bugün de başardın!']],
  CHEERUP=[['괜찮아, 할 수 있어!','Sorun yok, yapabilirsin!'],['조금만 더 힘내!','Biraz daha gayret!'],['천천히 해도 돼.','Yavaş yavaş da olur.'],['다시 해 보자!','Hadi bir daha deneyelim!'],['포기하지 마!','Pes etme!']];
 let praiseLast='';
-function praiseSay(good){const L=good?PRAISE:CHEERUP;let p;do{p=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&p[0]===praiseLast);praiseLast=p[0];
+function praiseSay(good){const L=good?PRAISE:CHEERUP;let p;do{p=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&p[0]===praiseLast);praiseLast=p[0];praiseCur=p;
  $('rPraise').innerHTML=`<button type="button" class="rpb" data-pk="${esc(p[0])}"><b lang="ko">${esc(p[0])}</b>${S.lang==='ko'?'':`<small>${esc(p[1])}</small>`}<span class="rps">${SPK}</span></button>`;
  $('rPraise').classList.remove('pop');void $('rPraise').offsetWidth;$('rPraise').classList.add('pop');setTimeout(()=>{if(!$('result').hidden)speak(p[0],true)},650)}
 $('rPraise').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b)speak(b.dataset.pk,true)});
@@ -1165,17 +1334,19 @@ function renderResult(){
   $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.bestStreak;$('rL3').textContent=t('streak');lastList=[...state.mistakes.values()]}
  $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}</strong><small>${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
  $('rHome').textContent=t('home');$('rRetry').textContent=t('retryWrong');$('rRetry').disabled=!lastList.length;
- {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6)}
+ {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6);shareData={cards:!!deck,a:k,b:n}}
+ renderRGoal();
 }
 $('rList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(sayText(BYID.get(b.dataset.s)),true)});
 $('rHome').onclick=()=>{state=null;deck=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
 $('rRetry').onclick=()=>{const list=shuffle(lastList.slice());if(deck)startCards(list);else start('review',list)};
 $('bStart').onclick=()=>start('normal');
 $('bCards').onclick=()=>startCards();$('bYaz').onclick=()=>startYaz();
-$('bReview').onclick=()=>start('review');
+$('bReview').onclick=()=>{if(dueIds().length){start('review');return}const d=dayNo(),ds=S.retry.map(id=>(S.rq[id]||{d:0}).d).filter(x=>x>d),m=ds.length?Math.min(...ds):0,c=ds.filter(x=>x===m).length;
+ cheer(false,[`오늘 복습은 끝! `+(m?(m===d+1?`내일 ${c}개가 기다려요`:`${m-d}일 뒤에 ${c}개가 기다려요`):''),`Bugünlük tekrar bitti! `+(m?(m===d+1?`Yarın ${c} kelime seni bekliyor.`:`${m-d} gün sonra ${c} kelime seni bekliyor.`):''),'jump'])};
 
 document.addEventListener('keydown',e=>{
- if(!$('mSoon').hidden||!$('mSong').hidden||!$('mName').hidden||!$('mLv').hidden||!$('mSet').hidden||!$('mWel').hidden||!$('mNotes').hidden||!$('mBook').hidden||!introDone||!$('review').hidden||!$('guide').hidden)return;
+ if(!$('mDay').hidden||!$('mFb').hidden||!$('mShare').hidden||!$('mSoon').hidden||!$('mSong').hidden||!$('mName').hidden||!$('mLv').hidden||!$('mSet').hidden||!$('mWel').hidden||!$('mNotes').hidden||!$('mBook').hidden||!introDone||!$('review').hidden||!$('guide').hidden)return;
  if(state&&!$('game').hidden){
   if(state.phase==='q'&&/^[1-4]$/.test(e.key))answer(state.options[+e.key-1].id);
   else if(state.phase==='fb'&&e.key==='Enter'&&document.activeElement.tagName!=='BUTTON')$('fNext').click();
@@ -1212,7 +1383,7 @@ $('lvBody').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b
 });
 
 // ---------- ayarlar ----------
-function renderSettings(){try{$('rvSet').hidden=!(RV.unlocked||Object.keys(RV.items||{}).length)}catch(e){}
+function renderSettings(){renderGoalChips();fbLabels();try{$('rvSet').hidden=!(RV.unlocked||Object.keys(RV.items||{}).length)}catch(e){}
  $('sizeChips').innerHTML=[10,0].map(n=>`<button class="chip" data-size="${n}" aria-pressed="${n===S.size}">${n?n:t('sizeAll')+' · '+pool().length}</button>`).join('');
  $('bTimer').textContent=S.timer?t('timerOn'):t('timerOff');$('bTimer').setAttribute('aria-pressed',S.timer);
  $('bAuto').textContent=S.auto?t('autoOn'):t('autoOff');$('bSfx').textContent=S.sfx===false?t('sfxOff'):t('sfxOn');$('bAuto').setAttribute('aria-pressed',S.auto);
@@ -1410,6 +1581,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.28','2026-12-03',{tr:["Günlük hedef ve seri 🔥: ana ekranın sağ üstünde bugünkü ilerlemen; hedefe ulaştığın günler seriye eklenir (3 ve 7 gün üst üste: sahneye yeni kediler gelir)","Yanlış kelimeleri yeniden karşılama: yanlış kelime aynı turda birkaç soru sonra bir kez daha gelir; Tekrar listesindeki kelimeler yarın ve 3 gün sonra tekrar sorulur, üç kez doğru bilince listeden çıkar","Sonuç ekranında paylaş düğmesi: Instagram hikâyesi için Deongi kartı","Görüş bildir: Ayarlar ve Duyurular'dan ya da testte '⚑ Bu kelimede hata mı var?' ile e-posta gönder"],ko:['오늘의 목표와 연속 학습일 🔥: 홈 오른쪽 위에 오늘 진행도, 목표를 채운 날이 연속 기록이 돼요 (3일·7일 연속이면 고양이가 더 놀러 와요)','틀린 단어 다시 만나기: 틀린 단어는 같은 판에서 몇 문제 뒤에 한 번 더 나오고, 복습 목록 단어는 내일과 3일 뒤에 다시 물어봐요. 세 번 맞히면 목록에서 빠져요','결과 화면 공유 버튼: 인스타 스토리용 덩이 카드','의견 보내기: 설정·공지에서, 또는 퀴즈에서 ⚑ 이 단어에 오류가 있나요?로 이메일 보내기']}],
  ['9.27','2026-12-03',{tr:["📢 Duyuru: ilerlemeni başka telefona / Google Play uygulamasına taşıma rehberi"],ko:['📢 공지: 기록을 다른 폰·Google Play 앱으로 옮기는 방법']}],
  ['9.26','2026-12-03',{tr:["Yeni: İlerleme yedeği (Ayarlar → 💾). İlerlemeni dosya ya da kod ile başka telefona veya Google Play uygulamasına taşı"],ko:['새 기능: 기록 백업 (설정 → 💾). 파일이나 코드로 다른 폰·Google Play 앱에 기록 옮기기']}],
  ['9.25','2026-12-03',{tr:["Aslı'nın kontrolü uygulandı: 488 kelime incelendi, C1–C2'de 29 kelimenin anlamı ve eş kelimeleri düzeltildi"],ko:['아슬르 검수 반영: 488개 확인, C1–C2 29개 뜻·짝꿍어휘 수정']}],

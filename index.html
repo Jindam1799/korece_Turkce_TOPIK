@@ -757,6 +757,34 @@ body.ywide .app{max-width:none}
 .bak textarea{width:100%;box-sizing:border-box;margin:8px 0 6px;font:12px/1.35 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:10px;padding:7px;resize:vertical;word-break:break-all}
 .bak .bkfile{display:flex;align-items:center;justify-content:center;cursor:pointer}
 #bkMsg{min-height:1.2em;margin:6px 0 0}
+/* günlük hedef · seri */
+#home .nowplay{max-width:calc(100% - 136px)}
+.dpill{position:absolute;right:8px;top:8px;z-index:2;display:flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,253,247,.9);border:1.5px solid rgba(31,79,143,.3);font:800 12px/1 Nunito,"Noto Sans KR",sans-serif;color:#24467a;box-shadow:0 2px 0 rgba(31,79,143,.12)}
+.dpill .dring{width:24px;height:24px;flex:none}.dpill .dfl{width:15px;height:17px;margin-left:3px}.dpill b{font-size:14px;color:#c4561a}.dpill.zero b{color:#8a97ab}
+.dpill.done{border-color:#3f8a5a}.dpill.pulse{animation:dpp .7s cubic-bezier(.3,1.6,.5,1) 2}@keyframes dpp{50%{transform:scale(1.15)}}
+.box.day{text-align:left}.dyhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}.dyring{width:84px;height:84px;flex:none}.dyring svg{width:100%;height:100%}
+.dyhead h2{margin:0 0 2px}.dyweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 4px;text-align:center}
+.dyweek div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#5b6b85}
+.dyweek i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#eef3f9;border:1.5px dashed #c5d3e6;box-sizing:border-box}
+.dyweek .on i{background:#fff3e0;border:2px solid #f0a030}.dyweek .today i{box-shadow:0 0 0 3px #bfe2f2}.dyweek i svg{width:16px;height:18px}
+.dynote{line-height:1.5;margin:10px 0}.dynote b{color:#24467a}
+#goalChips .chip[aria-pressed="true"],#dyGoal .chip[aria-pressed="true"]{background:#245aa0;color:#fff;border-color:#245aa0}
+.rgoal{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:13px;color:#24467a;min-height:38px}
+.rgoal svg{width:16px;height:18px;flex:none}.rgoal .rgb{flex:1;max-width:110px;height:7px;border-radius:9px;background:#e6edf6;overflow:hidden}.rgoal .rgb i{display:block;height:100%;background:#f0a030;border-radius:9px}
+.rgoal.win{background:#fff3e0;border:2px solid #f0a030;color:#a4460f;animation:rpop .5s cubic-bezier(.3,1.6,.5,1) both}
+/* görüş bildir */
+.flink{display:block;margin:-2px auto 8px;background:none;border:0;color:#5b6b85;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px 8px;min-height:30px}
+.box.fbk{text-align:left}.fbk textarea{width:100%;box-sizing:border-box;margin:10px 0 6px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:600 15px/1.45 Nunito,"Noto Sans KR",sans-serif;resize:vertical}
+.fbk .chips .chip[aria-pressed="true"]{background:#245aa0;color:#fff;border-color:#245aa0}
+.fbk .chips .chip{flex:none;font-size:13.5px;padding:6px 11px;white-space:nowrap;min-height:38px}
+.fbinfo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#24467a}.fbinfo input{width:18px;height:18px}
+.fbdev{margin:2px 0 10px 26px;color:#8a97ab;font-size:11px;word-break:break-word}
+.fbbtn{width:100%;margin:8px 0 2px}
+/* paylaşım kartı */
+.rbtns{grid-template-columns:1fr 1fr auto!important}.rshare{display:flex;align-items:center;justify-content:center;gap:6px;padding-left:14px!important;padding-right:14px!important}.rshare svg{width:22px;height:22px}
+.fbk .bkrow,.shr .bkrow{display:flex;gap:8px}.fbk .bkrow>*,.shr .bkrow>*{flex:1}
+.btn3 .rvdone{color:#3f8a5a;border-color:#a9d3b6;background:#f2faf4}
+.box.shr{display:flex;flex-direction:column;gap:10px;align-items:center}.shr img{width:min(100%,250px);aspect-ratio:9/16;border-radius:14px;box-shadow:0 4px 16px rgba(31,79,143,.25);background:#bfe2f2}.shr .bkrow{width:100%}
 </style>
 </head>
 <body>
@@ -793,7 +821,7 @@ body.ywide .app{max-width:none}
    <button class="icon" id="bSet" data-al="settings"><svg><use href="#i-set"/></svg></button>
   </div>
   <div class="companion">
-   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><button class="nowplay" id="nowPlay" type="button"></button><div class="mascot" id="mascot"></div><button class="cheer" id="cheer" aria-live="polite"></button></div>
+   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><div class="mascot" id="mascot"></div><button class="cheer" id="cheer" aria-live="polite"></button></div>
    <div class="cinfo">
     <div class="crow"><button class="cname nbtn" id="nameTag" type="button"><span id="cName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z" fill="#ffd54a" stroke="#245aa0" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5" stroke="#245aa0" stroke-width="2"/></svg><span class="nthint" id="ntHint"></span></button><span class="tag" id="cLv"></span></div>
     <div class="bar"><i id="xpBar"></i></div>
@@ -836,6 +864,7 @@ body.ywide .app{max-width:none}
     <div class="m" id="fMean"></div><div class="pairs ko" id="fPairs"></div><div class="mine" id="fMine" hidden></div>
    </div>
    <p class="note" id="fNote"></p>
+   <button class="flink" id="fFlag" type="button"></button>
    <button class="primary" id="fNext"></button><button class="secondary" id="fSkip" hidden></button>
   </div></div>
  </section>
@@ -896,9 +925,10 @@ body.ywide .app{max-width:none}
    <div><strong id="rXp"></strong><span data-t="nutrient"></span></div>
    <div><strong id="rStreak"></strong><span id="rL3"></span></div>
   </div>
+  <button class="rgoal" id="rGoal" type="button"></button>
   <p class="tiny" style="margin:0;font-weight:800" data-t="mistakes"></p>
   <div class="rlist" id="rList"></div>
-  <div class="btns"><button class="primary" id="rHome"></button><button class="secondary" id="rRetry"></button></div>
+  <div class="btns rbtns"><button class="primary" id="rHome"></button><button class="secondary" id="rRetry"></button><button class="secondary rshare" id="rShare" type="button"></button></div>
  </section>
 
  <div class="guide" id="guide" hidden>
@@ -916,6 +946,7 @@ body.ywide .app{max-width:none}
   <div class="ntc" id="ntc"></div>
   <a id="openChrome" href="#" hidden></a>
   <p class="fb-note" data-t="feedback"></p>
+  <button class="secondary fbbtn" id="bFb2" type="button"></button>
   <div class="links" id="linksW"></div>
   <button class="primary" id="bWel" data-t="start"></button>
   <p class="foot"><span class="copy"></span></p>
@@ -968,6 +999,7 @@ body.ywide .app{max-width:none}
  <div class="modal" id="mNotes" hidden><div class="box">
   <h2 data-t="notesH"></h2>
   <p class="fb-note" data-t="feedback"></p>
+  <button class="secondary fbbtn" id="bFb3" type="button"></button>
   <div class="links" id="linksN"></div>
   <div id="notesBody"></div>
   <button class="primary" id="bNotesOk" style="margin-top:12px" data-t="ok"></button>
@@ -984,6 +1016,7 @@ body.ywide .app{max-width:none}
   <button class="greplay" id="bStory"><span class="gplay">▶</span><span data-t="storyBtn"></span></button>
   <button class="greplay" id="bGuide"><span class="gplay">▶</span><span data-t="guideBtn"></span></button>
   <h3 data-t="lang"></h3><div class="lang" style="width:max-content"><button data-lang="tr">Türkçe</button><button data-lang="ko">한국어</button></div>
+  <h3 id="goalH"></h3><div class="chips" id="goalChips"></div>
   <h3 data-t="roundSize"></h3><div class="chips" id="sizeChips"></div>
   <h3 data-t="timeLimit"></h3><div class="chips"><button class="chip" id="bTimer"></button></div>
   <h3 data-t="sound"></h3><div class="chips"><button class="chip" id="bAuto"></button><button class="chip" id="bSfx"></button><button class="chip" id="bTest" data-t="test"></button></div>
@@ -991,7 +1024,7 @@ body.ywide .app{max-width:none}
   <h3 data-t="speedH"></h3><div class="chips" id="rateChips"></div>
   <h3 data-t="music"></h3><div class="chips"><button class="chip" id="bMusic"></button><input type="range" id="vol" min="0" max="100" aria-label="volume"></div>
   <h3 data-t="look"></h3><div class="chips"><button class="chip" id="bStache"></button></div>
-  <h3 data-t="notesH"></h3><div class="chips"><button class="chip" id="bNotes" data-t="notesBtn"></button><a class="chip" id="bPrivacy" href="privacy.html" target="_blank" rel="noopener" data-t="privacyBtn"></a></div>
+  <h3 data-t="notesH"></h3><div class="chips"><button class="chip" id="bNotes" data-t="notesBtn"></button><button class="chip" id="bFb" type="button"></button><a class="chip" id="bPrivacy" href="privacy.html" target="_blank" rel="noopener" data-t="privacyBtn"></a></div>
   <div id="rvSet" hidden><h3 data-t="rvH"></h3><div class="chips"><button class="chip" id="bReview2" data-t="rvOpen"></button></div></div>
   <h3 id="bakH"></h3><div class="chips"><button class="chip" id="bBackup"></button></div>
   <h3 data-t="name"></h3><div class="field"><input id="nameSet" maxlength="14"></div>
@@ -1013,21 +1046,45 @@ body.ywide .app{max-width:none}
   <button class="secondary" id="bkClose" style="margin-top:8px"></button>
  </div></div>
 
-<script src="config.js?v=204"></script>
-<script src="char.js?v=204"></script>
-<script src="data/a12.js?v=204"></script>
-<script src="data/b11.js?v=204"></script>
-<script src="data/b12.js?v=204"></script>
-<script src="data/b21.js?v=204"></script>
-<script src="data/b22.js?v=204"></script>
-<script src="data/c12.js?v=204"></script>
-<script src="data/topik1.js?v=204"></script>
-<script src="data/topik2.js?v=204"></script>
-<script src="data/hanja.js?v=204"></script>
-<script src="data/new_words.js?v=204"></script>
-<script src="data/a0.js?v=204"></script>
-<script src="scenes.js?v=204"></script>
-<script src="app.js?v=204"></script>
+<div class="modal" id="mDay" hidden><div class="box day">
+  <div class="dyhead"><div class="dyring" id="dyRing"></div><div><h2 id="dyT"></h2><p class="tiny" id="dySub"></p></div></div>
+  <div class="dyweek" id="dyWeek"></div>
+  <h3 id="dyGH"></h3><div class="chips" id="dyGoal"></div>
+  <p class="tiny dynote" id="dyNote"></p>
+  <button class="primary" id="dyOk"></button>
+ </div></div>
+
+<div class="modal" id="mFb" hidden><div class="box fbk">
+  <h2 id="fbT"></h2><p class="tiny" id="fbSub"></p>
+  <div class="chips" id="fbKind"></div>
+  <textarea id="fbTx" rows="5" maxlength="1500"></textarea>
+  <label class="fbinfo"><input type="checkbox" id="fbInfo" checked><span id="fbInfoL"></span></label>
+  <p class="tiny fbdev" id="fbDev"></p>
+  <div class="bkrow"><button class="primary" id="fbSend"></button><button class="secondary" id="fbClose"></button></div>
+  <p class="hfb" id="fbMsg"></p>
+ </div></div>
+
+<div class="modal" id="mShare" hidden><div class="box shr">
+  <img id="shImg" alt="">
+  <div class="bkrow"><button class="primary" id="shGo"></button><button class="secondary" id="shClose"></button></div>
+  <p class="hfb" id="shMsg"></p>
+ </div></div>
+
+<script src="config.js?v=205"></script>
+<script src="char.js?v=205"></script>
+<script src="data/a12.js?v=205"></script>
+<script src="data/b11.js?v=205"></script>
+<script src="data/b12.js?v=205"></script>
+<script src="data/b21.js?v=205"></script>
+<script src="data/b22.js?v=205"></script>
+<script src="data/c12.js?v=205"></script>
+<script src="data/topik1.js?v=205"></script>
+<script src="data/topik2.js?v=205"></script>
+<script src="data/hanja.js?v=205"></script>
+<script src="data/new_words.js?v=205"></script>
+<script src="data/a0.js?v=205"></script>
+<script src="scenes.js?v=205"></script>
+<script src="app.js?v=205"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
