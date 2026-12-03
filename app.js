@@ -1424,7 +1424,10 @@ $('bSet').onclick=()=>{renderSettings();$('mSet').hidden=false};
 $('bSetOk').onclick=()=>{$('mSet').hidden=true;if(nameIntro)setTimeout(()=>cheer(),350)};
 let resetArm=false;
 $('bReset').onclick=()=>{if(!resetArm){resetArm=true;$('bReset').textContent=t('resetSure');setTimeout(()=>{resetArm=false;$('bReset').textContent=t('reset')},3000);return}
- Object.assign(S,{xp:0,level:1,pet:'',route:'',branch:'',mem:{},retry:[],best:0});save();resetArm=false;$('mSet').hidden=true;renderHome()};
+ Object.assign(S,{xp:0,level:1,pet:'',route:'',branch:'',mem:{},retry:[],best:0,
+  // günün sorusu, 덩이맨, seri, günlük hedef, çalışma günleri/süresi ve tekrar takvimi de sıfırlanır (hedef ayarı korunur)
+  gq:null,gqn:0,gqp:0,hm:null,hmw:0,days:[],dd:{d:dayNo(),n:0},act:[],tsec:0,since:dayNo(),rq:{}});goalJust=false;
+ save();resetArm=false;$('mSet').hidden=true;renderHome();try{CATS.mount($('scene'),2,$('mascot'))}catch(e){}};
 
 // ---------- iletişim bağlantıları ----------
 function chromeURL(u){return /Android/i.test(navigator.userAgent)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end':u}
@@ -1598,6 +1601,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.36','2026-12-03',{tr:["İlerlemeyi sıfırla artık günün sorusunu, Deongi'yi Kurtar'ı, seriyi, günlük hedefi, çalışma günlerini/süresini ve tekrar takvimini de sıfırlar","덩이맨: bulunan harfler hecedeki yerinde gösterilir (ör. 받침 en altta)"],ko:['기록 초기화를 누르면 오늘의 퀴즈, 덩이맨, 연속 학습일, 오늘의 목표, 공부한 날·시간, 복습 일정도 모두 초기화돼요','덩이맨: 찾은 자모가 글자 안의 원래 자리(받침은 맨 아래)에 보여요']}],
  ['9.35','2026-12-03',{tr:["Deongi'yi Kurtar 🎈 (günde 1 kelime, bonus mini oyun): Deongi'nin solundaki balonlara dokun. Korece kelimeyi harf harf (ㄱ, ㅏ…) tahmin et; her yanlışta bir balon patlar. Son balonda Türkçe ipucu gelir. 6 balon da patlarsa Deongi suya düşer!"],ko:['덩이맨 🎈 (하루 1단어 보너스 미니게임): 덩이 왼쪽 풍선을 눌러요. 한국어 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 하나씩 터지고, 마지막 풍선에서 튀르키예어 힌트가 나와요. 풍선 6개가 다 터지면 덩이가 물에 빠져요!']}],
  ['9.34','2026-12-03',{tr:["Rulo: ✕ düğmesine ya da tahta çubuklara dokunarak soruyu çözmeden de kapatabilirsin"],ko:['두루마리: ✕ 버튼이나 나무 막대를 눌러 문제를 풀지 않아도 닫을 수 있어요']}],
  ['9.33','2026-12-03',{tr:["Günün sorusunu çözdükten sonra Deongi'nin yanında bir rulo 📜 belirir: dokun, rulo açılsın; soruyu tekrar çöz ve açıklamayı oku (kayıt değişmez)"],ko:['오늘의 문제를 풀면 덩이 옆에 두루마리 📜가 나타나요. 누르면 두루마리가 펼쳐지며 문제를 다시 풀고 해설을 볼 수 있어요 (기록은 그대로)']}],
