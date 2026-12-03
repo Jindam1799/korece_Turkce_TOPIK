@@ -825,12 +825,20 @@ body.ywide .app{max-width:none}
 
 
 /* 덩이맨 */
-.hmbtn{animation-delay:-1.4s}
+.hmbtn{animation-delay:-1.4s}#hman .wdbody{overflow:hidden}#hman{position:relative}
+.hmpopw{position:absolute;inset:0;z-index:15;background:rgba(30,54,45,.38);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:16px}.hmpopw[hidden]{display:none}
+.hmcard{width:min(100%,380px);max-height:88%;overflow-y:auto;background:#fffdf7;border:3px solid #3f8a5a;border-radius:22px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:rpop .45s cubic-bezier(.3,1.6,.5,1) both}.hmcard.lose{border-color:#b33a2e}
+.hmres{display:block;font-size:17px;color:#1f4f8f}.hmcard .wdans{font-size:38px}.hmexh{margin:12px 0 6px;font-size:12px;font-weight:900;color:#a4460f;text-align:left}
+.hmexs{display:grid;gap:6px;text-align:left}.hmex{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;background:#f2f6fb;border-radius:12px;padding:7px 10px}.hmex span{font-weight:800;color:#1f2d4a}.hmex small{grid-column:1/-1;color:#5b6b85;font-weight:700}
 .wdbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 0 6px}
-.hmscene{border-radius:18px;overflow:hidden;border:2px solid #d8e2ef;flex:none}.hmsvg{display:block;width:100%;height:auto;max-height:30vh}
-.hmsvg .hmdeo{transition:transform .5s}.hmsvg .hmpop{animation:hmpop .6s ease-out forwards}@keyframes hmpop{0%{opacity:1;transform-box:fill-box}100%{opacity:0}}
-.hmsvg.win .hmdeo{animation:hmfly 1.4s ease-in-out infinite alternate}@keyframes hmfly{to{transform:translateY(-6px)}}
-.hmsvg .hmsplash{animation:hmpop 1.2s ease-out forwards}
+.hmscene{flex:1;min-height:180px;border-radius:18px;overflow:hidden;border:2px solid #d8e2ef;position:relative}.hmsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hmui{flex:none;display:flex;flex-direction:column;gap:8px}
+.hmbal{animation:hmbob 2.6s ease-in-out infinite;transform-box:view-box}@keyframes hmbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hmpop{animation:hmpopa .7s ease-out forwards}@keyframes hmpopa{0%{opacity:1}100%{opacity:0}}
+.hmsw{opacity:0;transition:opacity .3s}.hmsw.on{opacity:1;animation:hmdrip 1.3s ease-in infinite}@keyframes hmdrip{0%{transform:translateY(0);opacity:1}80%{transform:translateY(10px);opacity:.9}100%{transform:translateY(12px);opacity:0}}
+#hmSplash.on{animation:hmspl 1.4s ease-out forwards}@keyframes hmspl{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:0}}#hmSplash{transform-box:fill-box;transform-origin:50% 100%}
+.hmw1{animation:hmwa 7s linear infinite}.hmw2{animation:hmwb 5s linear infinite}.hmw3{animation:hmwc 3.2s ease-in-out infinite alternate}
+@keyframes hmwa{from{transform:translateX(0)}to{transform:translateX(100px)}}@keyframes hmwb{from{transform:translateX(0)}to{transform:translateX(-120px)}}@keyframes hmwc{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
 .hmword{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .hmbox{width:64px;height:64px;border:3px dashed #9aa6b6;border-radius:14px;background:#fff;display:grid;place-items:center;font:900 34px/1 "Noto Sans KR",sans-serif;color:#1f4f8f;box-sizing:border-box}
 .hmbox small{font:800 15px/1.2 "Noto Sans KR",sans-serif;color:#3f8a5a;text-align:center;padding:2px}
@@ -984,6 +992,7 @@ body.ywide .app{max-width:none}
  <section class="screen" id="hman" hidden>
   <div class="gtop"><button class="icon" id="hmQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><h2 class="htitle" id="hmTitle"></h2><span class="count" id="hmWins"></span></div>
   <div class="wdbody" id="hmBody"></div>
+  <div class="hmpopw" id="hmPop" hidden></div>
  </section>
 
  <section class="screen" id="result" hidden>
@@ -1157,23 +1166,23 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=217"></script>
-<script src="char.js?v=217"></script>
-<script src="data/a12.js?v=217"></script>
-<script src="data/b11.js?v=217"></script>
-<script src="data/b12.js?v=217"></script>
-<script src="data/b21.js?v=217"></script>
-<script src="data/b22.js?v=217"></script>
-<script src="data/c12.js?v=217"></script>
-<script src="data/topik1.js?v=217"></script>
-<script src="data/topik2.js?v=217"></script>
-<script src="data/hanja.js?v=217"></script>
-<script src="data/new_words.js?v=217"></script>
-<script src="data/a0.js?v=217"></script>
-<script src="data/daily.js?v=217"></script>
-<script src="data/nouns.js?v=217"></script>
-<script src="scenes.js?v=217"></script>
-<script src="app.js?v=217"></script>
+<script src="config.js?v=219"></script>
+<script src="char.js?v=219"></script>
+<script src="data/a12.js?v=219"></script>
+<script src="data/b11.js?v=219"></script>
+<script src="data/b12.js?v=219"></script>
+<script src="data/b21.js?v=219"></script>
+<script src="data/b22.js?v=219"></script>
+<script src="data/c12.js?v=219"></script>
+<script src="data/topik1.js?v=219"></script>
+<script src="data/topik2.js?v=219"></script>
+<script src="data/hanja.js?v=219"></script>
+<script src="data/new_words.js?v=219"></script>
+<script src="data/a0.js?v=219"></script>
+<script src="data/daily.js?v=219"></script>
+<script src="data/nouns.js?v=219"></script>
+<script src="scenes.js?v=219"></script>
+<script src="app.js?v=219"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

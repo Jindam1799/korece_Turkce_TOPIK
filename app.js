@@ -500,7 +500,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
  {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
  renderDayPill();fbLabels();goalHomeCheer();renderScrollBtn();renderHmBtn();
- if(dqInviteOn())setTimeout(()=>{if(!$('home').hidden&&!$('cheer').classList.contains('show'))cheer()},1400);
+ if(dqInviteOn()||hmInviteOn())setTimeout(()=>{if(!$('home').hidden&&!$('cheer').classList.contains('show'))cheer()},1400);
 }
 $('selLv').onchange=e=>{if(e.target.value==='__A0'){e.target.value=S.lv;openHangul();return}S.lv=e.target.value;S.unit='all';save();renderHome()};
 // ---------- A0 · Hangul: harfler, sesler ve örnek kelimeler ----------
@@ -1598,7 +1598,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.35','2026-12-03',{tr:["Deongi'yi Kurtar 🎈: Deongi'nin solundaki balonlara dokun. Korece kelimeyi harf harf (ㄱ, ㅏ…) tahmin et; her yanlışta bir balon patlar. Son balonda Türkçe ipucu gelir. 6 balon da patlarsa Deongi suya düşer!"],ko:['덩이맨 🎈: 덩이 왼쪽 풍선을 눌러요. 한국어 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 하나씩 터지고, 마지막 풍선에서 튀르키예어 힌트가 나와요. 풍선 6개가 다 터지면 덩이가 물에 빠져요!']}],
+ ['9.35','2026-12-03',{tr:["Deongi'yi Kurtar 🎈 (günde 1 kelime, bonus mini oyun): Deongi'nin solundaki balonlara dokun. Korece kelimeyi harf harf (ㄱ, ㅏ…) tahmin et; her yanlışta bir balon patlar. Son balonda Türkçe ipucu gelir. 6 balon da patlarsa Deongi suya düşer!"],ko:['덩이맨 🎈 (하루 1단어 보너스 미니게임): 덩이 왼쪽 풍선을 눌러요. 한국어 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 하나씩 터지고, 마지막 풍선에서 튀르키예어 힌트가 나와요. 풍선 6개가 다 터지면 덩이가 물에 빠져요!']}],
  ['9.34','2026-12-03',{tr:["Rulo: ✕ düğmesine ya da tahta çubuklara dokunarak soruyu çözmeden de kapatabilirsin"],ko:['두루마리: ✕ 버튼이나 나무 막대를 눌러 문제를 풀지 않아도 닫을 수 있어요']}],
  ['9.33','2026-12-03',{tr:["Günün sorusunu çözdükten sonra Deongi'nin yanında bir rulo 📜 belirir: dokun, rulo açılsın; soruyu tekrar çöz ve açıklamayı oku (kayıt değişmez)"],ko:['오늘의 문제를 풀면 덩이 옆에 두루마리 📜가 나타나요. 누르면 두루마리가 펼쳐지며 문제를 다시 풀고 해설을 볼 수 있어요 (기록은 그대로)']}],
  ['9.32','2026-12-03',{tr:["Günün Quiz'i artık günde 1 soru; konu her gün rastgele (atasözü, deyim, Kore kültürü ya da Türkiye–Kore). Deongi'nin konuşma balonuna dokun ve başla!"],ko:['오늘의 퀴즈는 하루 1문제, 주제는 날마다 무작위 (속담·사자성어·한국 상식·튀르키예-한국). 덩이 말풍선을 누르면 시작!']}],
@@ -2071,14 +2071,15 @@ function cheer(tap,line){
  if(nameIntro&&S.name){nameIntro=false;[ko,tr,act]=NM_INTRO[Math.floor(Math.random()*NM_INTRO.length)]}
  else if(tap&&S.name&&Math.random()<.35)[ko,tr,act]=NM_TAP[Math.floor(Math.random()*NM_TAP.length)];
  if(line)[ko,tr,act]=line;
- let inv=false;if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
+ let inv=false,invH=false;if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
+ else if(!tap&&!line&&hmInviteOn()){inv=invH=true;[ko,tr,act]=['풍선이 날 기다려! 오늘의 덩이맨 할래?','Balonlar beni bekliyor! Bugünün Deongi oyununu oynayalım mı?','excited']}
  ko=ko.split('{N}').join(PN());tr=tr.split('{N}').join(PN());
- b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">📅 ${L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);
+ b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">📅 ${L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);b.classList.toggle('hm',invH);
  b.style.bottom=cheerY()+'px';
  b.classList.remove('show');void b.offsetWidth;b.classList.add('show');mAct(act);
  clearTimeout(chHide);chHide=setTimeout(()=>b.classList.remove('show'),inv?9500:6000);
 }
-$('cheer').addEventListener('click',e=>{e.stopPropagation();const c=$('cheer');if(c.classList.contains('dq')&&!dqDone()){c.classList.remove('show','dq');dqStart();return}cheer(true)});
+$('cheer').addEventListener('click',e=>{e.stopPropagation();const c=$('cheer');if(c.classList.contains('hm')&&!hmDone()){c.classList.remove('show','dq','hm');hmOpen();return}if(c.classList.contains('dq')&&!dqDone()){c.classList.remove('show','dq');dqStart();return}cheer(true)});
 setInterval(()=>{if(!document.hidden&&!$('cheer').classList.contains('show'))cheer()},10000);
 
 // ---------- isim etiketi + isim değiştirme ----------
@@ -2474,56 +2475,106 @@ const HM_KEYS=[['ㅂ','ㅈ','ㄷ','ㄱ','ㅅ','ㅛ','ㅕ','ㅑ','ㅐ','ㅔ'],['�
 const HM_MAX=6,HM_COL=['#e8554e','#f0a030','#ffd54a','#5cb85c','#4aa3df','#9b6bd6'];
 let HM=null;
 function hmParts(ch){const [c,v,...j]=jamo(ch);return {c,v:[...(HM_VS[v]||v)],j}}
-function hmNew(){const W=window.NOUNS||[];if(!W.length)return;let k;const last=HM&&HM.ko;do{k=W[(Math.random()*W.length)|0]}while(W.length>1&&k[0]===last);
- HM={ko:k[0],tr:k[1],syl:[...k[0]].map(hmParts),got:new Set(),bad:[],done:false,win:false};HM.need=new Set(HM.syl.flatMap(p=>[p.c,...p.v,...p.j]))}
+function hmNew(){const W=window.NOUNS||[];if(!W.length)return;const d=dayNo(),n=W.length,g=d-20788,perm=seededShuf([...Array(n).keys()],911+Math.floor(g/n)*104729),k=W[perm[((g%n)+n)%n]];
+ HM={d,ko:k[0],tr:k[1],syl:[...k[0]].map(hmParts),got:new Set(),bad:[],done:false,win:false};HM.need=new Set(HM.syl.flatMap(p=>[p.c,...p.v,...p.j]));
+ const st=S.hm&&S.hm.d===d?S.hm:null;if(st){HM.got=new Set(st.got||[]);HM.bad=(st.bad||[]).slice();HM.done=!!st.done;HM.win=!!st.win;HM.show=HM.done;HM.restored=HM.done}}
+function hmSave(){S.hm={d:HM.d,got:[...HM.got],bad:HM.bad.slice(),done:HM.done,win:HM.win};save()}
+function hmDone(){return !!(S.hm&&S.hm.d===dayNo()&&S.hm.done)}
 function hmOpen(){if(!window.NOUNS)return;hmNew();$('cheer').classList.remove('show');show('hman');hmRender()}
-function hmScene(){const left=HM_MAX-HM.bad.length,drop=HM.done&&!HM.win?150:HM.bad.length*10,lift=HM.done&&HM.win?-22:0,y=36+drop+lift;
- let bl='';for(let i=0;i<HM_MAX;i++){const x=110+(i-(HM_MAX-1)/2)*22,by=18+Math.abs(i-(HM_MAX-1)/2)*7,on=i<left;
-  bl+=on?`<g class="hmb"><path d="M${x} ${by+14}Q${x+3} ${by+34} 150 ${y+30}" stroke="#5b6b85" stroke-width="1.2" fill="none"/><ellipse cx="${x}" cy="${by}" rx="11" ry="13.5" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.3"/><ellipse cx="${x-4}" cy="${by-5}" rx="3" ry="4.5" fill="#fff" opacity=".55"/></g>`
-   :(i===left&&HM.popAt===HM.bad.length?`<g class="hmpop" transform="translate(${x} ${by})"><path d="M-12 0h-6M12 0h6M0 -14v-6M-9 -9l-4 -4M9 -9l4 -4M-9 9l-4 4M9 9l4 4" stroke="${HM_COL[i]}" stroke-width="2.4" stroke-linecap="round"/><text y="5" text-anchor="middle" font-size="12" font-weight="900" fill="#b33a2e" font-family="Nunito,sans-serif">POP!</text></g>`:'')}
- const sea=`<path d="M0 190q25 -8 50 0t50 0t50 0t50 0t50 0t50 0V230H0z" fill="#4aa3df"/><path d="M0 198q25 -8 50 0t50 0t50 0t50 0t50 0t50 0" stroke="#bfe2f2" stroke-width="2" fill="none"/>`+
-  (HM.done&&!HM.win?`<g class="hmsplash"><path d="M120 186q-12 -18 -4 -26M180 186q12 -18 4 -26M150 182v-22" stroke="#bfe2f2" stroke-width="4" stroke-linecap="round" fill="none"/></g>`:'');
- const a=art().replace(/^<svg/,`<svg x="104" y="${y}" width="92" height="104"`);
- return `<svg viewBox="0 0 300 230" class="hmsvg${HM.done&&HM.win?' win':''}" aria-hidden="true"><rect width="300" height="230" fill="url(#hmsky)"/><defs><linearGradient id="hmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcdf0"/><stop offset="1" stop-color="#d8eff9"/></linearGradient></defs>`+
-  `<g fill="#9a8aa8" opacity=".5"><path d="M0 190V150h18v-22l8-14 8 14v22h30v-30l26-20 26 20v30h14V190z"/><path d="M210 190v-34h16v-18l6-10 6 10v18h40v34z"/></g>${sea}${bl}<g class="hmdeo${HM.done&&HM.win?' happy':''}">${a}</g></svg>`}
-function hmRender(){const ko=S.lang==='ko',left=HM_MAX-HM.bad.length,showHint=HM.done||left<=1;
+// sahne: rüzgârda süzülen balon demeti + sepet içinde Deongi (koordinatlar düğüm noktasına göre)
+const HMB=[[-62,-58],[-38,-82],[-13,-96],[13,-96],[38,-82],[62,-58]];
+let HMA=null;
+function hmSceneSVG(){
+ const bal=HMB.map(([x,y],i)=>`<g class="hmbal" data-b="${i}" style="animation-delay:${(-i*.37).toFixed(2)}s"><path d="M${x} ${y+17}Q${x*.55} ${y*.45+12} 0 0" stroke="#4b5a72" stroke-width="1.3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.6"/><path d="M${x-3} ${y+17}l3 5 3-5z" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.2"/><ellipse cx="${x-5}" cy="${y-7}" rx="4" ry="6" fill="#fff" opacity=".5"/></g>`).join('');
+ const deo=art(1,'','','').replace(/viewBox="[^"]*"/,'viewBox="58 116 66 82"').replace(/^<svg/,'<svg x="-36" y="38" width="72" height="90"');
+ const ist=DSC.istSVG(sceneMode).trim().replace(/^<svg[^>]*>/,'<svg x="-150" y="-40" width="600" height="420" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">');
+ const sweat=[[-30,62],[33,58],[-38,82],[40,80],[-24,46],[28,44]].map(([x,y],i)=>`<path class="hmsw" data-s="${i}" d="M${x} ${y}c-3 5 -5 8 -5 11a5 5 0 0 0 10 0c0 -3 -2 -6 -5 -11z" fill="#7cc8f2" stroke="#2f7fb8" stroke-width="1.2" style="animation-delay:${(i*.23).toFixed(2)}s"/>`).join('');
+ return `<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" class="hmsvg" aria-hidden="true">
+  <defs><linearGradient id="hmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3ec"/><stop offset=".75" stop-color="#d6eef9"/></linearGradient></defs>
+  <rect width="300" height="420" fill="#bfe2f2"/>${ist}
+  <g id="hmGrp"><g id="hmRope"><path d="M0 0L-30 112M0 0L30 112" stroke="#6b4a2b" stroke-width="2"/></g><g id="hmBals">${bal}</g>
+   <g id="hmDeo">${deo}</g>
+   <g id="hmBasket"><path d="M-38 108h76l-7 36h-62z" fill="#c98b4e" stroke="#5a3216" stroke-width="2"/><path d="M-36 118h72M-34 129h68" stroke="#8a5a2c" stroke-width="1.6"/><rect x="-40" y="104" width="80" height="8" rx="4" fill="#a86a35" stroke="#5a3216" stroke-width="1.6"/></g>
+   <g id="hmSweat">${sweat}</g><g id="hmFx"></g></g>
+  <g id="hmSplash" opacity="0"><path d="M122 352q-14 -26 -4 -40M178 352q14 -26 4 -40M150 348v-34M134 350q-6 -18 0 -26M166 350q6 -18 0 -26" stroke="#e8f6fd" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+  <g class="hmsea"><g class="hmw1"><path d="M-100 352q25 -10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V420H-100z" fill="#3d8fcf" opacity=".9"/></g>
+   <g class="hmw2"><path d="M-100 364q30 -9 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V420H-100z" fill="#4aa3df"/><path d="M-100 368q30 -8 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#d6eef9" stroke-width="2.5" fill="none"/></g>
+   <g class="hmw3" fill="#fff" opacity=".55"><ellipse cx="40" cy="392" rx="10" ry="1.6"/><ellipse cx="150" cy="398" rx="14" ry="1.8"/><ellipse cx="250" cy="388" rx="9" ry="1.5"/></g></g>
+ </svg>`}
+function hmAnimStart(){cancelAnimationFrame(HMA&&HMA.raf);HMA={t0:performance.now(),last:performance.now(),p:[Math.random()*6,Math.random()*6,Math.random()*6],wx:0,wv:0,y:96,vy:0,fall:false,raf:0};
+ if(HM.restored&&!HM.win){HMA.fall=true;HMA.y=560;HMA.splash=1}
+ const step=now=>{if(!HM||$('hman').hidden){HMA.raf=0;return}const dt=Math.min(.05,(now-HMA.last)/1000),t=(now-HMA.t0)/1000;HMA.last=now;
+  // rüzgâr: yavaş rastgele yürüyüş + iki sinüs
+  HMA.wv+=(Math.random()-.5)*28*dt-HMA.wx*.35*dt;HMA.wv*=.985;HMA.wx=Math.max(-55,Math.min(55,HMA.wx+HMA.wv*dt*8));
+  const bad=HM.bad.length,shake=1+bad*.15,x=150+HMA.wx+Math.sin(t*.43+HMA.p[0])*22*shake+Math.sin(t*1.07+HMA.p[1])*7;
+  const rot=Math.sin(t*.8+HMA.p[2])*5*shake+HMA.wv*.15;
+  let target=HM.done&&HM.win?40:96+bad*20;
+  if(HMA.fall){HMA.vy+=520*dt;HMA.y+=HMA.vy*dt}else HMA.y+=(target-HMA.y)*Math.min(1,dt*2.2);
+  const bob=HMA.fall?0:Math.sin(t*1.4)*5;
+  $('hmGrp').setAttribute('transform',`translate(${x.toFixed(1)} ${(HMA.y+bob).toFixed(1)}) rotate(${(HMA.fall?Math.min(35,HMA.vy*.05):rot).toFixed(2)})`);
+  if(HMA.fall&&HMA.y>250&&!HMA.splash){HMA.splash=1;hmSplashSfx();const s=$('hmSplash');s.setAttribute('transform',`translate(${(x-150).toFixed(0)} 0)`);s.classList.add('on')}
+  HMA.raf=requestAnimationFrame(step)};
+ HMA.raf=requestAnimationFrame(step)}
+function hmSceneUpdate(popIdx){const left=HM_MAX-HM.bad.length;
+ document.querySelectorAll('#hmBals .hmbal').forEach(g=>{const i=+g.dataset.b;g.style.display=i<left?'':'none'});
+ if(popIdx!=null){const [x,y]=HMB[popIdx],fx=$('hmFx');fx.insertAdjacentHTML('beforeend',`<g class="hmpop" transform="translate(${x} ${y})"><path d="M-16 0h-8M16 0h8M0 -18v-8M-12 -12l-6 -6M12 -12l6 -6M-12 12l-6 6M12 12l6 6" stroke="${HM_COL[popIdx]}" stroke-width="3" stroke-linecap="round"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#b33a2e" font-family="Nunito,sans-serif">POP!</text></g>`);
+  const last=fx.lastElementChild;setTimeout(()=>last&&last.remove(),700)}
+ const nSw=Math.min(6,HM.bad.length);document.querySelectorAll('#hmSweat .hmsw').forEach(p=>p.classList.toggle('on',+p.dataset.s<nSw&&!(HM.done&&HM.win)));
+ $('hmRope').style.display=left>0||HM.win?'':'none';
+ $('hmDeo').classList.toggle('happy',HM.done&&HM.win)}
+function hmUI(){const left=HM_MAX-HM.bad.length,showHint=!HM.done&&left<=1;
  $('hmTitle').textContent=L2("Deongi'yi Kurtar",'덩이맨');$('hmWins').textContent=`🏆 ${S.hmw||0}`;
  const sylTxt=[...HM.ko],bx=HM.syl.map((p,i)=>{const all=[p.c,...p.v,...p.j];
   if(all.every(x=>HM.got.has(x)))return `<span class="hmbox full" lang="ko">${esc(sylTxt[i])}</span>`;
-  if(HM.done)return `<span class="hmbox rev" lang="ko">${esc(sylTxt[i])}</span>`;
+  if(HM.done&&HM.show)return `<span class="hmbox rev" lang="ko">${esc(sylTxt[i])}</span>`;
   const sh=all.filter(x=>HM.got.has(x));return `<span class="hmbox"><small lang="ko">${esc(sh.join(' '))}</small></span>`});
  const used=new Set([...HM.got,...HM.bad]);
  const kb=HM_KEYS.map(r=>`<div class="wdkr">${r.map(k=>`<button class="wdk ${HM.got.has(k)?'g':HM.bad.includes(k)?'b':''}" data-k="${k}"${used.has(k)||HM.done?' disabled':''}>${k}</button>`).join('')}</div>`).join('');
- let end='';
- if(HM.done){let pairs='';try{const hit=ALL.find(x=>x.ko===HM.ko);if(hit)pairs=(hit.pairs||[]).slice(0,2).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('')}catch(e){}
-  end=`<div class="wdend ${HM.win?'win':'lose'}"><b>${HM.win?L2('Deongi kurtuldu! 🎈','덩이를 구했어요! 🎈'):L2('Eyvah, Deongi suya düştü! 💦','앗, 덩이가 물에 빠졌어요! 💦')}</b>
-   <div class="wdans"><span lang="ko">${esc(HM.ko)}</span><button class="say sm" data-say="${esc(HM.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div class="wdtr">${esc(HM.tr)}</div>${pairs?`<div class="wdpairs" lang="ko">${pairs}</div>`:''}
-   <div class="bkrow"><button class="secondary" id="hmHome">${esc(t('home'))}</button><button class="primary" id="hmNext">${L2('Yeni kelime →','다음 단어 →')}</button></div></div>`}
- $('hmBody').innerHTML=`<div class="hmscene">${hmScene()}</div>`+
-  `<div class="hmword">${bx.join('')}</div>`+
+ hmPopup();
+ $('hmUI').innerHTML=`<div class="hmword">${bx.join('')}</div>`+
   `<div class="hminfo"><span>${L2(`${HM.syl.length} hece`,`${HM.syl.length}글자`)} · 🎈 ${left}/${HM_MAX}</span>${HM.bad.length?`<span class="hmbad">✗ <b lang="ko">${esc(HM.bad.join(' '))}</b></span>`:''}</div>`+
-  (showHint&&!HM.done?`<div class="hmhint">💡 ${L2('Son balon! İpucu','마지막 풍선! 힌트')}: <b>${esc(HM.tr)}</b></div>`:'')+
-  (HM.done?end:`<div class="wdkb">${kb}</div>`)}
-function hmKey(k){if(!HM||HM.done||HM.got.has(k)||HM.bad.includes(k))return;
- if(HM.need.has(k)){HM.got.add(k);try{BGM.sfx('ok')}catch(e){}}else{HM.bad.push(k);HM.popAt=HM.bad.length;try{BGM.sfx('no')}catch(e){}}
+  (showHint?`<div class="hmhint">💡 ${L2('Son balon! İpucu','마지막 풍선! 힌트')}: <b>${esc(HM.tr)}</b></div>`:'')+
+  `<div class="wdkb">${kb}</div>`}
+// sonuç penceresi: kelime, dinle düğmesi, anlam, eş kelimeler ve örnekler (otomatik okuma yok)
+function hmPopup(){const p=$('hmPop');if(!p)return;if(!(HM&&HM.done&&HM.show)){p.hidden=true;return}
+ let rows='';try{const hit=ALL.find(x=>x.ko===HM.ko);if(hit)rows=(hit.pairs||[]).slice(0,4).map(q=>`<div class="hmex"><span lang="ko">${esc(q.ko)}</span><button class="say sm" data-say="${esc(q.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button><small>${esc(q.tr)}</small></div>`).join('')}catch(e){}
+ p.innerHTML=`<div class="hmcard ${HM.win?'win':'lose'}"><b class="hmres">${HM.win?L2('Deongi kurtuldu! 🎈','덩이를 구했어요! 🎈'):L2('Eyvah, Deongi suya düştü! 💦','앗, 덩이가 물에 빠졌어요! 💦')}</b>
+  <div class="wdans"><span lang="ko">${esc(HM.ko)}</span><button class="say" data-say="${esc(HM.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div class="wdtr">${esc(HM.tr)}</div>
+  ${rows?`<div class="hmexh">${L2('Eş kelimeler · örnekler','짝꿍어휘 · 예문')}</div><div class="hmexs">${rows}</div>`:''}
+  <button class="primary" id="hmHome" style="width:100%;margin-top:10px">${esc(t('home'))}</button><p class="dqnote" style="text-align:center;margin:6px 0 0">${L2('Yarın yeni bir kelimeyle Deongi yine uçacak! 🎈','내일 새 단어로 덩이가 또 날아올라요! 🎈')}</p></div>`;
+ p.hidden=false}
+// suya düşme sesi: filtreli gürültü (şapırtı) + inen kabarcık tonları
+let hmAC=null;function hmSplashSfx(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.02;
+ const n=c.createBuffer(1,c.sampleRate*.9,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.2);
+ const src=c.createBufferSource();src.buffer=n;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(260,t+.7);
+ const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.85);src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);
+ [0,.12,.22,.36].forEach((dt,i)=>{const o=c.createOscillator(),og=c.createGain(),s0=t+.18+dt,f0=700-i*90;o.type='sine';o.frequency.setValueAtTime(f0,s0);o.frequency.exponentialRampToValueAtTime(f0*1.9,s0+.08);
+  og.gain.setValueAtTime(.0001,s0);og.gain.exponentialRampToValueAtTime(.16,s0+.01);og.gain.exponentialRampToValueAtTime(.0001,s0+.11);o.connect(og);og.connect(c.destination);o.start(s0);o.stop(s0+.13)})}catch(e){}}
+function hmRender(){$('hmBody').innerHTML=`<div class="hmscene">${hmSceneSVG()}</div><div class="hmui" id="hmUI"></div>`;hmSceneUpdate();hmUI();hmAnimStart()}
+function hmKey(k){if(!HM||HM.done||HM.got.has(k)||HM.bad.includes(k))return;let pop=null;
+ if(HM.need.has(k)){HM.got.add(k);try{BGM.sfx('ok')}catch(e){}}else{HM.bad.push(k);pop=HM_MAX-HM.bad.length;try{BGM.sfx('no')}catch(e){}}
  const win=[...HM.need].every(x=>HM.got.has(x)),lose=HM.bad.length>=HM_MAX;
- if(win||lose){HM.done=true;HM.win=win;studied(1);if(win){S.hmw=(S.hmw||0)+1;gain(5)}save();played=true;setTimeout(()=>speak(HM.ko,true),450)}
- hmRender()}
+ if(win||lose){HM.done=true;HM.win=win;studied(1);if(win){S.hmw=(S.hmw||0)+1;gain(5)}played=true;
+  if(lose&&HMA){HMA.fall=true;HMA.vy=-60}
+  const cur=HM;setTimeout(()=>{if(HM!==cur)return;HM.show=true;hmUI()},win?250:1600)}
+ hmSave();hmSceneUpdate(pop);hmUI()}
+
+$('hmPop').addEventListener('click',e=>{const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}if(e.target.closest('#hmHome'))hmClose()});
 $('hmBody').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){hmKey(k.dataset.k);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
- if(e.target.closest('#hmNext')){hmNew();hmRender();return}
  if(e.target.closest('#hmHome'))hmClose()});
-function hmClose(){HM=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}}
+function hmClose(){HM=null;$('hmPop').hidden=true;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}}
 $('hmQuit').onclick=hmClose;
 // lobide Deongi'nin solunda balon düğmesi
 function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&&window.NOUNS.length);b.hidden=!on;if(!on)return;
- b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`;
+ b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'<span class="ck new">?</span>');
  b.setAttribute('aria-label',L2("Deongi'yi Kurtar",'덩이맨'));
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();
   b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
 $('bHman').addEventListener('click',e=>{e.stopPropagation();hmOpen()});
 $('bHman').addEventListener('pointerdown',e=>e.stopPropagation());
+function hmInviteOn(){try{return !!window.NOUNS&&introDone&&dqDone()&&!hmDone()}catch(e){return false}}
 function dqInviteOn(){try{return !!window.DAILY&&introDone&&!dqDone()}catch(e){return false}}
 
 // ---------- 도전장 (meydan okuma): normal testin 10 kelimesi + seçenek sırası bağlantıda ----------
