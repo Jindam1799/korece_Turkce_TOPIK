@@ -1667,6 +1667,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.44','2026-12-04',{tr:["Samsung Internet'ten ilk kez gelenler otomatik olarak Chrome'da açılır (karanlık mod sorunu olmasın)","Bitki rehberi sadeleştirildi"],ko:['삼성 인터넷으로 처음 들어온 사람은 크롬으로 자동 전환 (다크 모드 문제 방지)','식물 도감 간결하게 정리']}],
  ['9.43','2026-12-04',{tr:["Günün Quiz'i artık rulonun içinde: ruloya dokununca açılır, soruyu orada çözersin","Deongi'yi Kurtar'a girerken ve çıkarken balon girdaplı geçiş efekti","Giriş ekranında sürüm ve tarih"],ko:['오늘의 퀴즈를 두루마리 안에서: 누르면 두루마리가 펼쳐지고 그 안에서 풀어요','덩이맨에 들어가고 나올 때 풍선 소용돌이 화면 전환','시작 화면에 버전과 날짜 표시']}],
  ['9.42','2026-12-04',{tr:["Paylaşım kartlarında QR kodu: kartı gören arkadaşın tarayıp Deongi'ye gelebilir","Kart paylaşılırken bağlantı otomatik kopyalanır; Instagram hikâyesinde Bağlantı çıkartmasına yapıştırabilirsin","Meydan okuma bağlantısı çok daha kısa"],ko:['공유 카드에 QR 코드: 카드를 본 친구가 찍어서 덩이로 올 수 있어요','카드를 공유하면 링크가 자동 복사돼요. 인스타 스토리의 링크 스티커에 붙여 넣으세요','도전장 링크가 훨씬 짧아졌어요']}],
  ['9.41','2026-12-04',{tr:["Testte yanlış kelime artık aynı turda tekrar sorulmaz; tur bitince Tekrar listesinden çalışırsın","Meydan okuma bağlantısı açılınca giriş ekranı atlanır, 'Kabul ediyor musun?' penceresi gelir","Meydan okuma saf yarışmadır: eş kelime sorusu yok, besin ve çalışma sayısına eklenmez (yalnızca o günkü yoklama)"],ko:['퀴즈에서 틀린 단어는 같은 판에 다시 나오지 않고, 끝난 뒤 복습에서 풀어요','도전장 링크로 열면 인트로 없이 "받아들일까요?" 창이 바로 떠요','도전장은 승부 전용: 짝꿍어휘 문제 없음, 양분·공부 수에 넣지 않음 (출석만 기록)']}],
@@ -2306,6 +2307,12 @@ if(inApp&&!standalone&&(isAndroid||/KAKAOTALK/i.test(ua))){
  let tried=false;try{tried=sessionStorage.getItem('toChrome')==='1';sessionStorage.setItem('toChrome','1')}catch(e){}
  if(!tried)setTimeout(()=>{location.href=$('openChrome').href},300);
 }
+// Samsung Internet (web, yüklü uygulama değil): yeni gelen kullanıcıyı bir kez Chrome'a geçir (zorunlu karanlık mod uygulanmasın).
+// Kaydı olan kullanıcı geçirilmez (tarayıcı değişince kayıt görünmez); meydan okuma bağlantısıyla gelen de geçirilmez.
+{const fresh=!S.xp&&(S.level||1)<=1&&!Object.keys(S.mem||{}).length;
+ if(IS_SAMSUNG&&isAndroid&&!standalone&&!inApp&&fresh&&!/^#c/.test(location.hash)){
+  let tried=false;try{tried=sessionStorage.getItem('toChromeS')==='1';sessionStorage.setItem('toChromeS','1')}catch(e){}
+  if(!tried)setTimeout(()=>{location.href='intent://'+bare+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(URL0)+';end'},400)}}
 // Ana ekrana ekleme
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
