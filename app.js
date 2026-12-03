@@ -1220,7 +1220,7 @@ function renderSettings(){try{$('rvSet').hidden=!(RV.unlocked||Object.keys(RV.it
  $('bStache').textContent=S.stache?t('stacheOn'):t('stacheOff');$('bStache').setAttribute('aria-pressed',S.stache);
  renderVoices();
  $('rateChips').innerHTML=RATES.map(([r,k])=>`<button class="chip" data-rate="${r}" aria-pressed="${S.rate==r}">${t(k)}</button>`).join('');
- $('nameSet').value=S.name;$('bReset').textContent=t('reset');
+ $('nameSet').value=S.name;$('bReset').textContent=t('reset');$('bakH').textContent=S.lang==='ko'?'기록 백업':'İlerleme yedeği';$('bBackup').textContent=S.lang==='ko'?'💾 백업 · 불러오기':'💾 Yedekle · Yükle';
 }
 $('sizeChips').addEventListener('click',e=>{const b=e.target.closest('[data-size]');if(b){S.size=+b.dataset.size;save();renderSettings()}});
 $('bTimer').onclick=()=>{S.timer=!S.timer;save();renderSettings()};
@@ -1377,8 +1377,40 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'덩이 kontrol'})}catch(e){}}
  else{alert(t('rvxNoShare'));rvDownload(JSON.stringify(rvPayload(),null,1),rvFileName('json'),'application/json')}};
 
+
+// ---------- İlerleme yedeği: dosya ya da kod ile başka telefona / Play uygulamasına taşı ----------
+const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
+ const enc=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+ const dec=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+ const payload=()=>{const p={app:'deongi-tr',v:1,date:new Date().toISOString(),S};try{if(RV&&Object.keys(RV.items||{}).length)p.RV=RV}catch(e){}return p};
+ async function toCode(){const js=JSON.stringify(payload());if(typeof CompressionStream!=='undefined'){try{const b=await new Response(new Blob([js]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return'DEONGI1.'+enc(b)}catch(e){}}return'DEONGI0.'+enc(new TextEncoder().encode(js))}
+ async function fromCode(c){c=(c||'').trim().replace(/\s+/g,'');const m=c.match(/^DEONGI([01])\.(.+)$/);if(!m)throw 0;const u=dec(m[2]);
+  if(m[1]==='0')return JSON.parse(new TextDecoder().decode(u));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();return JSON.parse(t)}
+ const fname=()=>{const d=new Date();return`deongi-yedek-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`};
+ function msg(t,ok){const m=$('bkMsg');m.textContent=t;m.style.color=ok?'var(--ok)':'#c8402e'}
+ function apply(p){if(!p||p.app!=='deongi-tr'||!p.S||typeof p.S!=='object'){msg(T('Bu bir Deongi yedeği değil.','덩이 백업 파일이 아니에요.'));return}
+  const L=p.S.level||1,nm=p.S.name||'Deongi',d=(p.date||'').slice(0,10);
+  if(!confirm(T(`Yedek bulundu: ${nm} · Seviye ${L} (${d}).\nBu telefondaki ilerlemenin yerine geçsin mi?`,`백업을 찾았어요: ${nm} · 레벨 ${L} (${d}).\n지금 이 폰의 기록을 이 백업으로 바꿀까요?`)))return;
+  try{localStorage.setItem('deongeoriForestTR2',JSON.stringify(p.S));if(p.RV)localStorage.setItem('deongeoriReview',JSON.stringify(p.RV))}catch(e){msg(T('Kaydedilemedi.','저장하지 못했어요.'));return}
+  msg(T('Yüklendi! Uygulama yeniden açılıyor…','불러왔어요! 앱을 다시 열어요…'),true);setTimeout(()=>location.reload(),900)}
+ function open(){$('bkT').textContent=T('İlerleme yedeği','기록 백업');$('bkSub').textContent=T('Seviyen, Deongi, yıldızların ve yanlış kelimelerin başka bir telefona ya da Google Play uygulamasına taşınır.','레벨, 덩이, 별, 틀린 단어를 다른 폰이나 Google Play 앱으로 옮길 수 있어요.');
+  $('bkOutH').textContent=T('1. Bu telefonda: yedeği al','1. 지금 폰에서: 백업하기');$('bkOutP').textContent=T('Dosyayı kendine gönder (WhatsApp, e-posta…) ya da kodu kopyala.','파일을 나에게 보내거나(카카오톡, WhatsApp, 메일…) 코드를 복사해요.');
+  $('bkShare').textContent=T('📤 Yedek dosyası','📤 백업 파일');$('bkCode').textContent=T('🔑 Kod göster','🔑 코드 보기');$('bkCopy').textContent=T('Kopyala','복사');
+  $('bkInH').textContent=T('2. Yeni telefonda: yedeği yükle','2. 새 폰에서: 불러오기');$('bkInP').textContent=T('Yedek dosyasını seç ya da kodu buraya yapıştır.','백업 파일을 고르거나 코드를 붙여 넣어요.');
+  $('bkFileL').textContent=T('📥 Dosyadan yükle','📥 파일에서 불러오기');$('bkCodeIn').placeholder=T('DEONGI1.… kodunu yapıştır','DEONGI1.… 코드 붙여 넣기');$('bkLoadCode').textContent=T('Kodla yükle','코드로 불러오기');$('bkClose').textContent=T('Kapat','닫기');
+  $('bkCodeBox').hidden=true;$('bkMsg').textContent='';$('bkCodeIn').value='';$('mBak').hidden=false}
+ $('bBackup').onclick=open;$('bkClose').onclick=()=>{$('mBak').hidden=true};
+ $('bkShare').onclick=async()=>{const js=JSON.stringify(payload()),f=new File([js],fname(),{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Deongi yedek'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  rvDownload(js,fname(),'application/json');msg(T('Dosya indirildi (İndirilenler klasörü).','파일을 내려받았어요 (다운로드 폴더).'),true)};
+ $('bkCode').onclick=async()=>{$('bkCodeOut').value=await toCode();$('bkCodeBox').hidden=false;$('bkCodeOut').select()};
+ $('bkCopy').onclick=async()=>{const v=$('bkCodeOut').value;try{await navigator.clipboard.writeText(v)}catch(e){$('bkCodeOut').select();try{document.execCommand('copy')}catch(_){}}msg(T('Kod kopyalandı! Kendine gönder.','코드를 복사했어요! 나에게 보내 두세요.'),true)};
+ $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const t=await f.text();let p;try{p=JSON.parse(t)}catch(_){p=await fromCode(t)}apply(p)}catch(err){msg(T('Dosya okunamadı.','파일을 읽지 못했어요.'))}};
+ $('bkLoadCode').onclick=async()=>{try{apply(await fromCode($('bkCodeIn').value))}catch(e){msg(T('Kod geçersiz. Tamamını kopyaladığından emin ol.','코드가 올바르지 않아요. 전체를 복사했는지 확인해 주세요.'))}};
+ return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.26','2026-12-03',{tr:["Yeni: İlerleme yedeği (Ayarlar → 💾). İlerlemeni dosya ya da kod ile başka telefona veya Google Play uygulamasına taşı"],ko:['새 기능: 기록 백업 (설정 → 💾). 파일이나 코드로 다른 폰·Google Play 앱에 기록 옮기기']}],
  ['9.25','2026-12-03',{tr:["Aslı'nın kontrolü uygulandı: 488 kelime incelendi, C1–C2'de 29 kelimenin anlamı ve eş kelimeleri düzeltildi"],ko:['아슬르 검수 반영: 488개 확인, C1–C2 29개 뜻·짝꿍어휘 수정']}],
  ['9.24','2026-12-03',{tr:["Deongi büyüdüğünde (Seviye 10+) kediler başına çıkmak yerine dibinde kıvrılıp uyuyor 💤"],ko:['덩이가 커지면(레벨 10 이상) 고양이가 머리 위 대신 덩이 옆에 웅크리고 낮잠을 자요 💤']}],
  ['9.23','2026-12-03',{tr:["Deongi'ye dokununca ya da Deongi takla atınca başındaki kedi irkilip yana doğru zıplayarak iner"],ko:['덩이를 누르거나 덩이가 구르면 머리 위 고양이가 깜짝 놀라 옆으로 폴짝 뛰어내려요']}],

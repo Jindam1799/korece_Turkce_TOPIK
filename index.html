@@ -751,6 +751,12 @@ body.ywide .app{max-width:none}
 .hfam{display:inline-flex;gap:10px;justify-content:center}.hfam span{display:flex;flex-direction:column;align-items:center}.hfam b{font-size:22px}.hfam small{font-size:11px;color:var(--muted)}
 .hfamn .hcmp.me{border-color:#e0503a;background:#fff3ef}
 .catov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bak .bkcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left}
+.bak .bkcard>b{font-size:15px}.bak .bkcard p{margin:3px 0 8px}
+.bak .bkrow{display:flex;gap:8px;flex-wrap:wrap}.bak .bkrow>*{flex:1;min-width:120px}
+.bak textarea{width:100%;box-sizing:border-box;margin:8px 0 6px;font:12px/1.35 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:10px;padding:7px;resize:vertical;word-break:break-all}
+.bak .bkfile{display:flex;align-items:center;justify-content:center;cursor:pointer}
+#bkMsg{min-height:1.2em;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -987,6 +993,7 @@ body.ywide .app{max-width:none}
   <h3 data-t="look"></h3><div class="chips"><button class="chip" id="bStache"></button></div>
   <h3 data-t="notesH"></h3><div class="chips"><button class="chip" id="bNotes" data-t="notesBtn"></button><a class="chip" id="bPrivacy" href="privacy.html" target="_blank" rel="noopener" data-t="privacyBtn"></a></div>
   <div id="rvSet" hidden><h3 data-t="rvH"></h3><div class="chips"><button class="chip" id="bReview2" data-t="rvOpen"></button></div></div>
+  <h3 id="bakH"></h3><div class="chips"><button class="chip" id="bBackup"></button></div>
   <h3 data-t="name"></h3><div class="field"><input id="nameSet" maxlength="14"></div>
   <div class="biz" id="bizBox"><b data-t="bizTitle"></b><br><span data-t="bizText"></span><div class="links" id="links"></div></div>
   <button class="secondary" id="bReset" style="margin-top:10px"></button>
@@ -995,21 +1002,32 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
-<script src="config.js?v=201"></script>
-<script src="char.js?v=201"></script>
-<script src="data/a12.js?v=201"></script>
-<script src="data/b11.js?v=201"></script>
-<script src="data/b12.js?v=201"></script>
-<script src="data/b21.js?v=201"></script>
-<script src="data/b22.js?v=201"></script>
-<script src="data/c12.js?v=201"></script>
-<script src="data/topik1.js?v=201"></script>
-<script src="data/topik2.js?v=201"></script>
-<script src="data/hanja.js?v=201"></script>
-<script src="data/new_words.js?v=201"></script>
-<script src="data/a0.js?v=201"></script>
-<script src="scenes.js?v=201"></script>
-<script src="app.js?v=201"></script>
+<div class="modal" id="mBak" hidden><div class="box bak">
+  <h2 id="bkT"></h2><p class="tiny" id="bkSub"></p>
+  <div class="bkcard"><b id="bkOutH"></b><p class="tiny" id="bkOutP"></p>
+   <div class="bkrow"><button class="primary" id="bkShare"></button><button class="secondary" id="bkCode"></button></div>
+   <div id="bkCodeBox" hidden><textarea id="bkCodeOut" readonly rows="3"></textarea><button class="chip" id="bkCopy"></button></div></div>
+  <div class="bkcard"><b id="bkInH"></b><p class="tiny" id="bkInP"></p>
+   <div class="bkrow"><label class="secondary bkfile"><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden><span id="bkFileL"></span></label></div>
+   <textarea id="bkCodeIn" rows="2"></textarea><button class="chip" id="bkLoadCode"></button><p class="hfb" id="bkMsg"></p></div>
+  <button class="secondary" id="bkClose" style="margin-top:8px"></button>
+ </div></div>
+
+<script src="config.js?v=202"></script>
+<script src="char.js?v=202"></script>
+<script src="data/a12.js?v=202"></script>
+<script src="data/b11.js?v=202"></script>
+<script src="data/b12.js?v=202"></script>
+<script src="data/b21.js?v=202"></script>
+<script src="data/b22.js?v=202"></script>
+<script src="data/c12.js?v=202"></script>
+<script src="data/topik1.js?v=202"></script>
+<script src="data/topik2.js?v=202"></script>
+<script src="data/hanja.js?v=202"></script>
+<script src="data/new_words.js?v=202"></script>
+<script src="data/a0.js?v=202"></script>
+<script src="scenes.js?v=202"></script>
+<script src="app.js?v=202"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
