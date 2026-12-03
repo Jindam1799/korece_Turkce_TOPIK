@@ -319,7 +319,7 @@ async function openShare(kind){const m=$('shMsg');m.textContent='';m.className='
  $('shGo').textContent=can?L2('Paylaş 📸','공유하기 📸'):L2('Resmi kaydet','이미지 저장');
  m.textContent=''}
 $('shGo').onclick=async()=>{if(!shBlob)return;const f=new File([shBlob],'deongi.png',{type:'image/png'}),m=$('shMsg');
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum! ','덩이와 한국어 공부 중! ')+URL0});return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum!','덩이와 한국어 공부 중!'),url:URL0});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=shUrl;a.download='deongi.png';document.body.appendChild(a);a.click();a.remove();
  m.textContent=L2('Resim kaydedildi.','이미지를 저장했어요.');m.className='hfb ok'};
 $('shClose').onclick=()=>{$('mShare').hidden=true};
@@ -2631,8 +2631,15 @@ function hmInviteOn(){try{return !!window.NOUNS&&introDone&&dqDone()&&!hmDone()}
 function dqInviteOn(){try{return !!window.DAILY&&introDone&&!dqDone()}catch(e){return false}}
 
 // ---------- 도전장 (meydan okuma): normal testin 10 kelimesi + seçenek sırası bağlantıda ----------
-let chIn=null,chRound=null,chPending=/^#ch=/.test(location.hash);
+let chIn=null,chRound=null,chPending=/^#ch?=/.test(location.hash);
 function seededOpts(e,seed){const R=Math.random;Math.random=rng32(seed);try{return optionsFor(e)}finally{Math.random=R}}
+// kısa bağlantı: tohum~puan~soru~süre~kelime sıraları(36 tabanı)~isim  →  #c=...
+let CHK=null;const chKeys=()=>CHK||(CHK=Array.from(BYID.keys()));
+function b64u(str){const u=new TextEncoder().encode(str);let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function ub64(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return new TextDecoder().decode(Uint8Array.from(atob(b),x=>x.charCodeAt(0)))}
+function chShort(p){const K=chKeys(),ix=p.ids.map(id=>K.indexOf(id));if(ix.some(i=>i<0))return null;
+ return [(p.seed>>>0).toString(36),p.s.toString(36),p.q.toString(36),Math.round(p.t*10).toString(36),ix.map(i=>i.toString(36)).join('.'),p.n&&p.n!=='덩이'?b64u(p.n):''].join('~')}
+function chUnshort(c){const [sd,s,q,t,ix,n]=c.split('~');const K=chKeys();return {v:2,seed:parseInt(sd,36),s:parseInt(s,36),q:parseInt(q,36),t:parseInt(t,36)/10,ids:ix.split('.').map(x=>K[parseInt(x,36)]).filter(Boolean),n:n?ub64(n):''}}
 async function chEncode(p){const js=JSON.stringify(p);let bytes=new TextEncoder().encode(js),tag='0';
  if(typeof CompressionStream!=='undefined'){try{bytes=new Uint8Array(await new Response(new Blob([js]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());tag='1'}catch(e){}}
  let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return tag+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -2648,10 +2655,10 @@ function renderChal(){const b=$('rChal'),c=$('rCh');b.hidden=true;c.hidden=true;
   c.hidden=false;c.innerHTML=`<div class="p"><b>${me.s}/${me.q}</b><small>${L2('Sen','나')} · ${me.t} ${L2('sn','초')}</small></div><span class="vs">VS</span><div class="p"><b>${o.s}/${o.q}</b><small>${esc(o.n||'?')} · ${o.t} ${L2('sn','초')}</small></div>`+
    `<div class="res">${tie?L2('Berabere! 🤝','무승부! 🤝'):win?L2('Kazandın! 🎉','이겼어요! 🎉'):L2('Bu sefer o kazandı. Rövanş? 💪','이번엔 졌어요. 다시 도전? 💪')}</div>`}}
 $('rChal').onclick=async()=>{if(!chRound||chRound.s!==chRound.q)return;const b=$('rChal'),r=chRound;
- const code=await chEncode({v:1,n:PN(),s:r.s,q:r.q,t:r.t,seed:r.seed,ids:r.ids});const url=URL0+'#ch='+code;
+ const pl={v:1,n:PN(),s:r.s,q:r.q,t:r.t,seed:r.seed,ids:r.ids},sh=chShort(pl),url=sh?URL0+'#c='+sh:URL0+'#ch='+await chEncode(pl);
  const text=L2(`Deongi'de ${r.q} Korece kelimede ${r.s}/${r.q} yaptım (${r.t} sn). Aynı kelimelerle beni geçebilir misin? ⚔️`,`덩이에서 한국어 단어 ${r.q}문제 중 ${r.s}개 정답 (${r.t}초)! 같은 문제로 나를 이길 수 있을까? ⚔️`);
  if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(text+' '+url);const o=b.textContent;b.textContent=L2('✓ Bağlantı kopyalandı, arkadaşına gönder!','✓ 링크를 복사했어요. 친구에게 보내세요!');setTimeout(()=>{b.textContent=o},2600)}catch(e){}};
+ try{await navigator.clipboard.writeText(text+'\n'+url);const o=b.textContent;b.textContent=L2('✓ Bağlantı kopyalandı, arkadaşına gönder!','✓ 링크를 복사했어요. 친구에게 보내세요!');setTimeout(()=>{b.textContent=o},2600)}catch(e){}};
 function chReady(){return introDone&&!$('home').hidden&&!document.querySelector('.modal:not([hidden])')&&$('guide').hidden&&(!$('story')||$('story').hidden)}
 let chT=0;function chOffer(){if(!chIn)return;clearInterval(chT);const t0=chT=setInterval(()=>{if(!chIn){clearInterval(t0);return}if(!chReady())return;clearInterval(t0);chPending=false;
  const o=chIn;$('chArt').innerHTML=art();$('chT').textContent=L2(`⚔️ ${o.n||'Bir arkadaşın'} sana meydan okudu!`,`⚔️ ${o.n||'친구'}의 도전장이 왔어요!`);
@@ -2660,8 +2667,8 @@ let chT=0;function chOffer(){if(!chIn)return;clearInterval(chT);const t0=chT=set
 $('chGo').onclick=()=>{$('mCh').hidden=true;const o=chIn;if(!o)return;const items=(o.ids||[]).map(id=>BYID.get(id)).filter(Boolean);
  if(items.length<3){chIn=null;cheer(false,['이 도전장은 열 수 없어요','Bu bağlantı açılamadı','jump']);return}start('ch',items)};
 $('chNo').onclick=()=>{$('mCh').hidden=true;chIn=null};
-async function chFromHash(){const m=location.hash.match(/^#ch=([\w-]+)/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
- try{const p=await chDecode(m[1]);if(p&&Array.isArray(p.ids)&&p.ids.length){chIn=p;chOffer()}}catch(e){}}
+async function chFromHash(){const m=location.hash.match(/^#c(h?)=([\w.~-]+)/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ try{const p=m[1]?await chDecode(m[2]):chUnshort(m[2]);if(p&&Array.isArray(p.ids)&&p.ids.length){chIn=p;chOffer()}}catch(e){}}
 window.addEventListener('hashchange',chFromHash);if(chPending){try{closeIntro()}catch(e){}}chFromHash();
 
 // ---------- 내 덩이 카드 (Deongi kartım) ----------
