@@ -259,6 +259,53 @@ $('fFlag').onclick=()=>{if(!state||!state.entry)return;const e=state.entry,it=st
 function svgImg(s,w,h){return new Promise((res,rej)=>{s=s.replace(/^<svg/,`<svg width="${w}" height="${h}"`);if(!/^<svg[^>]*xmlns=/.test(s))s=s.replace(/^<svg/,'<svg xmlns="http://www.w3.org/2000/svg"');
  const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+const CARD_URL='https://jindam1799.github.io/korece_Turkce_TOPIK/';
+// Küçük QR kodlayıcı: bayt modu, hata düzeltme M, sürüm 1–6 (≈106 bayta kadar)
+function qrMatrix(text){
+ const data=[...new TextEncoder().encode(text)];
+ const V=[null,[16,10,1,16,0,0],[28,16,1,28,0,0],[44,26,1,44,0,0],[64,18,2,32,0,0],[86,24,2,43,0,0],[108,16,4,27,0,0]];
+ const AL=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34]];
+ let v=1;while(v<=6&&V[v][0]-2<data.length)v++;if(v>6)return null;
+ const [dcw,ecn,nb,bs]=V[v],n=17+4*v;
+ // bit akışı
+ const bits=[];const put=(x,l)=>{for(let i=l-1;i>=0;i--)bits.push((x>>i)&1)};
+ put(4,4);put(data.length,8);data.forEach(b=>put(b,8));
+ const cap=dcw*8;for(let i=0;i<4&&bits.length<cap;i++)bits.push(0);while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));
+ for(let p=0;cw.length<dcw;p^=1)cw.push(p?0x11:0xEC);
+ // GF(256) Reed–Solomon
+ const EXP=new Array(512),LOG=new Array(256);let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11d}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+ const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+ let gen=[1];for(let i=0;i<ecn;i++){const g=new Array(gen.length+1).fill(0);gen.forEach((c,j)=>{g[j]^=c;g[j+1]^=mul(c,EXP[i])});gen=g}
+ const rs=blk=>{const r=blk.concat(new Array(ecn).fill(0));for(let i=0;i<blk.length;i++){const c=r[i];if(c)for(let j=0;j<gen.length;j++)r[i+j]^=mul(gen[j],c)}return r.slice(blk.length)};
+ const blocks=[],ecs=[];for(let b=0;b<nb;b++){const d=cw.slice(b*bs,b*bs+bs);blocks.push(d);ecs.push(rs(d))}
+ const fin=[];for(let i=0;i<bs;i++)blocks.forEach(b=>fin.push(b[i]));for(let i=0;i<ecn;i++)ecs.forEach(e=>fin.push(e[i]));
+ // matris
+ const M=[...Array(n)].map(()=>new Array(n).fill(null)),F=[...Array(n)].map(()=>new Array(n).fill(false));
+ const set=(r,c,val)=>{M[r][c]=val;F[r][c]=true};
+ const finder=(r,c)=>{for(let i=-1;i<=7;i++)for(let j=-1;j<=7;j++){const rr=r+i,cc=c+j;if(rr<0||cc<0||rr>=n||cc>=n)continue;
+  const on=i>=0&&i<=6&&j>=0&&j<=6&&(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4));set(rr,cc,on?1:0)}};
+ finder(0,0);finder(0,n-7);finder(n-7,0);
+ for(let i=8;i<n-8;i++){set(6,i,i%2?0:1);set(i,6,i%2?0:1)}
+ const al=AL[v];for(const r of al)for(const c of al){if(F[r][c])continue;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)set(r+i,c+j,Math.max(Math.abs(i),Math.abs(j))!==1?1:0)}
+ set(4*v+9,8,1);
+ for(let i=0;i<9;i++){if(!F[8][i])F[8][i]=true;if(!F[i][8])F[i][8]=true}for(let i=0;i<8;i++){F[8][n-1-i]=true;F[n-1-i][8]=true}
+ // veri yerleştirme
+ const db=[];fin.forEach(b=>{for(let i=7;i>=0;i--)db.push((b>>i)&1)});let k=0,up=true;
+ for(let c=n-1;c>0;c-=2){if(c===6)c--;for(let t=0;t<n;t++){const r=up?n-1-t:t;for(const cc of [c,c-1]){if(F[r][cc])continue;M[r][cc]=k<db.length?db[k++]:0}}up=!up}
+ const MASKS=[(r,c)=>(r+c)%2===0,(r,c)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,(r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>r*c%2+r*c%3===0,(r,c)=>(r*c%2+r*c%3)%2===0,(r,c)=>((r+c)%2+r*c%3)%2===0];
+ const fmt=mask=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);return ((d<<10)|r)^0x5412};
+ const build=mask=>{const A=M.map(r=>r.slice());for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(!F[r][c]&&MASKS[mask](r,c))A[r][c]^=1;
+  const f=fmt(mask),bit=i=>(f>>i)&1;
+  for(let i=0;i<=5;i++)A[i][8]=bit(i);A[7][8]=bit(6);A[8][8]=bit(7);A[8][7]=bit(8);for(let i=9;i<15;i++)A[8][14-i]=bit(i);
+  for(let i=0;i<8;i++)A[8][n-1-i]=bit(i);for(let i=8;i<15;i++)A[n-15+i][8]=bit(i);A[n-8][8]=1;
+  return A};
+ const pen=A=>{let p=0;for(let r=0;r<n;r++){let run=1;for(let c=1;c<n;c++){if(A[r][c]===A[r][c-1]){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+  for(let c=0;c<n;c++){let run=1;for(let r=1;r<n;r++){if(A[r][c]===A[r-1][c]){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+  for(let r=0;r<n-1;r++)for(let c=0;c<n-1;c++){const s=A[r][c]+A[r+1][c]+A[r][c+1]+A[r+1][c+1];if(s===0||s===4)p+=3}
+  let dark=0;A.forEach(r=>r.forEach(x=>dark+=x));p+=Math.floor(Math.abs(dark*100/(n*n)-50)/5)*10;return p};
+ let best=null,bp=1e9;for(let m=0;m<8;m++){const A=build(m),p=pen(A);if(p<bp){bp=p;best=A}}
+ return best}
 async function makeShareCard(kind){
  kind=kind||'res';
  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
@@ -297,7 +344,7 @@ async function makeShareCard(kind){
   const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#1f4f8f'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
    [String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f'],[String(S.gqp||0),L2('günün sorusu ✓','오늘의 퀴즈 정답'),'#c4561a'],['Lv.'+S.level,L2('Deongi seviyesi','덩이 레벨'),'#3f8a5a']];
   for(let i=0;i<6;i++){const t=T[i];await tile(col(i%3),py+196+Math.floor(i/3)*186,tw3,166,t[0],t[1],t[2],t[3])}
-  g.fillStyle='#8a97ab';g.font=`700 26px ${F}`;g.fillText(L2(`Gün ve süre kaydı: ${fmtDay(S.since)}'den beri`,`공부한 날·시간은 ${fmtDay(S.since)}부터 기록`),W/2,py+590,pw-80);
+  g.fillStyle='#8a97ab';g.font=`700 24px ${F}`;g.fillText(L2(`Gün ve süre kaydı: ${fmtDay(S.since)}'den beri`,`공부한 날·시간은 ${fmtDay(S.since)}부터 기록`),W/2,py+590,pw-80);
   }else{
   g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(L2('Bugün · ','오늘 · ')+ds,W/2,py+78);
   const sd=shareData||{a:0,b:0,cards:false};
@@ -306,8 +353,14 @@ async function makeShareCard(kind){
   const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#1f4f8f'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],['Lv.'+S.level,PN(),'#3f8a5a']];
   for(let i=0;i<3;i++){const t=T[i];await tile(col(i),py+196,tw3,170,t[0],t[1],t[2],t[3])}
  }
- g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',W/2,py+ph-100);
- g.fillStyle='#5b6b85';g.font=`800 32px ${F}`;g.fillText(L2('Korece Öğren & TOPIK · Google Play','한국어 공부 & TOPIK · Google Play'),W/2,py+ph-54);
+ // QR: kartı gören kişi tarayıp Deongi'ye gelir (yayından sonra CARD_URL = Play Store adresi)
+ const qs=kind==='me'?150:128,qx=px+pw-40-qs,qy=py+ph-36-qs;
+ try{const Q=qrMatrix(CARD_URL);if(Q){const n=Q.length,u=qs/(n+2);g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=3;rrect(g,qx-6,qy-6,qs+12,qs+12,14);g.fill();g.stroke();
+  g.fillStyle='#1f2d4a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),Math.ceil(u),Math.ceil(u))}}catch(e){}
+ const lx=px+48;g.textAlign='left';
+ g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',lx,py+ph-100);
+ g.fillStyle='#5b6b85';g.font=`800 30px ${F}`;g.fillText(L2('Korece Öğren & TOPIK','한국어 공부 & TOPIK'),lx,py+ph-58,qx-lx-24);
+ g.fillStyle='#a4460f';g.font=`800 24px ${F}`;g.fillText(L2('📷 QR\'ı tara, sen de başla!','📷 QR을 찍고 같이 시작해요!'),lx,py+ph-24,qx-lx-24);g.textAlign='center';
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 let shBlob=null,shUrl='';
 async function openShare(kind){const m=$('shMsg');m.textContent='';m.className='hfb';
@@ -319,7 +372,9 @@ async function openShare(kind){const m=$('shMsg');m.textContent='';m.className='
  $('shGo').textContent=can?L2('Paylaş 📸','공유하기 📸'):L2('Resmi kaydet','이미지 저장');
  m.textContent=''}
 $('shGo').onclick=async()=>{if(!shBlob)return;const f=new File([shBlob],'deongi.png',{type:'image/png'}),m=$('shMsg');
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum!','덩이와 한국어 공부 중!'),url:URL0});return}catch(e){if(e&&e.name==='AbortError')return}}
+ // Instagram yalnızca resmi alır: bağlantıyı panoya kopyala, hikâyede 'Bağlantı' çıkartmasına yapıştırılsın
+ try{navigator.clipboard&&navigator.clipboard.writeText(CARD_URL).then(()=>{m.textContent=L2('🔗 Bağlantı kopyalandı! Instagram hikâyesinde Çıkartma → Bağlantı → Yapıştır','🔗 링크를 복사했어요! 인스타 스토리에서 스티커 → 링크 → 붙여넣기');m.className='hfb ok'}).catch(()=>{})}catch(e){}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum!','덩이와 한국어 공부 중!'),url:CARD_URL});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=shUrl;a.download='deongi.png';document.body.appendChild(a);a.click();a.remove();
  m.textContent=L2('Resim kaydedildi.','이미지를 저장했어요.');m.className='hfb ok'};
 $('shClose').onclick=()=>{$('mShare').hidden=true};
@@ -1599,6 +1654,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.42','2026-12-04',{tr:["Paylaşım kartlarında QR kodu: kartı gören arkadaşın tarayıp Deongi'ye gelebilir","Kart paylaşılırken bağlantı otomatik kopyalanır; Instagram hikâyesinde Bağlantı çıkartmasına yapıştırabilirsin","Meydan okuma bağlantısı çok daha kısa"],ko:['공유 카드에 QR 코드: 카드를 본 친구가 찍어서 덩이로 올 수 있어요','카드를 공유하면 링크가 자동 복사돼요. 인스타 스토리의 링크 스티커에 붙여 넣으세요','도전장 링크가 훨씬 짧아졌어요']}],
  ['9.41','2026-12-04',{tr:["Testte yanlış kelime artık aynı turda tekrar sorulmaz; tur bitince Tekrar listesinden çalışırsın","Meydan okuma bağlantısı açılınca giriş ekranı atlanır, 'Kabul ediyor musun?' penceresi gelir","Meydan okuma saf yarışmadır: eş kelime sorusu yok, besin ve çalışma sayısına eklenmez (yalnızca o günkü yoklama)"],ko:['퀴즈에서 틀린 단어는 같은 판에 다시 나오지 않고, 끝난 뒤 복습에서 풀어요','도전장 링크로 열면 인트로 없이 "받아들일까요?" 창이 바로 떠요','도전장은 승부 전용: 짝꿍어휘 문제 없음, 양분·공부 수에 넣지 않음 (출석만 기록)']}],
  ['9.40','2026-12-03',{tr:["Meydan okuma yalnızca testin tüm sorularını ilk denemede doğru yaptığında gönderilebilir"],ko:['도전장은 퀴즈 문제를 처음 시도에 모두 맞혔을 때만 보낼 수 있어요']}],
  ['9.39','2026-12-03',{tr:["Günün Quiz'i ve Deongi'yi Kurtar artık bonus oyun: besin vermez, günlük hedefe sayılmaz","Rulo her zaman Deongi'nin sağında; balon patlayınca ses ve sarsıntı, doğru harfte 뾰로롱"],ko:['오늘의 퀴즈와 덩이맨은 보너스 게임: 양분을 주지 않고 오늘의 목표에도 세지 않아요','두루마리가 항상 덩이 오른쪽에, 풍선이 터지면 소리와 흔들림, 맞히면 뾰로롱']}],
