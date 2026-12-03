@@ -1506,7 +1506,11 @@ function svgAt(pet,lv,route,branch,lock){CH.setProfile({routes:route?{[pet]:rout
 function renderBook(){
  $('bkMascot').innerHTML=art();
  const L=S.level,stageIdx=L>=20?6:L>=15?5:L>=10?4:L>=4?3:L>=3?2:L>=2?1:0,mins=[1,2,3,4,10,15,20];
- $('bkPath').innerHTML=t('path').map(([lv,n,d],i)=>`<li class="${L>=mins[i]?'on':''}${i===stageIdx?' now':''}"><span class="lv">${esc(lv)}</span><div><b>${esc(n)}${i===stageIdx?` · ${esc(t('cur'))}`:''}</b><small>${esc(d)}</small></div></li>`).join('');
+ const P=t('path'),IC=['🌰','🌱','🌿','🌳','✨','🔮','👑'];
+ $('bkShort').textContent=S.lang==='ko'?'바람을 타고 이스탄불에 온 작은 씨앗. 네가 한국어를 배울수록 덩이가 자라요! 🌱':"Rüzgârla İstanbul'a gelen küçük bir tohum. Sen Korece öğrendikçe Deongi büyür! 🌱";
+ $('bkMore').textContent=S.lang==='ko'?'이야기 더 보기 ›':'Hikâyenin devamı ›';
+ $('bkPath').innerHTML=P.map(([lv],i)=>`<div class="ps${L>=mins[i]?' on':''}${i===stageIdx?' now':''}"><i>${IC[i]||'•'}</i><span>${esc(lv)}</span></div>`).join('');
+ {const c=P[stageIdx],nx=P[stageIdx+1];$('bkNow').innerHTML=`<b>${esc(c[1])}</b> · ${esc(c[2])}`+(nx?`<small>${S.lang==='ko'?'다음':'Sonraki'}: ${esc(nx[0])} · ${esc(nx[1])} — ${esc(nx[2])}</small>`:'')}
  const fams=Object.keys(CH.GROWTH);bookFam=bookFam||S.pet||fams[0];
  $('bkFam').innerHTML=fams.map(f=>`<button data-bf="${f}" aria-pressed="${f===bookFam}">${esc(TX[S.lang].fam[f])}${f===S.pet?' ★':''}</button>`).join('');
  const mine=bookFam===S.pet;
