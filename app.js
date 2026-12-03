@@ -229,12 +229,14 @@ const FBK=[['bug','🐞','Hata','오류'],['idea','💡','Öneri','제안'],['wo
 let fbKind='bug';
 function appBuild(){const s=document.querySelector('script[src*="app.js"]');const m=s&&s.src.match(/v=(\d+)/);return m?m[1]:'?'}
 function devInfo(){const st=matchMedia('(display-mode: standalone)').matches?'app':'web';return `v${appBuild()} · ${st} · ${S.lv} · Lv.${S.level} · ${innerWidth}×${innerHeight} · ${navigator.userAgent}`}
-function fbLabels(){const l=L2('💬 Görüş bildir','💬 의견 보내기');['bFb','bFb2','bFb3'].forEach(id=>{const b=$(id);if(b){b.textContent=l;b.hidden=!CONTACT}});
+function fbLabels(){const l=L2('💬 Görüş bildir','💬 의견 보내기');['bFb'].forEach(id=>{const b=$(id);if(b){b.textContent=l;b.hidden=!CONTACT&&!INSTA}});
  const f=$('fFlag');if(f){f.textContent=L2('⚑ Bu kelimede hata mı var?','⚑ 이 단어에 오류가 있나요?');f.hidden=!CONTACT}}
 function renderFbKinds(){$('fbKind').innerHTML=FBK.map(k=>`<button class="chip" data-k="${k[0]}" aria-pressed="${k[0]===fbKind}">${k[1]} ${L2(k[2],k[3])}</button>`).join('')}
 function openFb(kind,pre){fbKind=kind||'bug';
  $('fbT').textContent=L2('Görüş bildir','의견 보내기');
- $('fbSub').textContent=L2('Hata mı buldun, bir fikrin mi var? Yaz, e-postayla bize gelsin. Her mesajı okuyoruz 💚','오류를 찾았거나 아이디어가 있나요? 적어서 이메일로 보내 주세요. 모든 메시지를 읽어요 💚');
+ $('fbSub').textContent=L2('Hata mı buldun, bir fikrin mi var? Instagram\'dan mesaj at ya da aşağıya yazıp e-postayla gönder. Her mesajı okuyoruz 💚','오류를 찾았거나 아이디어가 있나요? 인스타 DM을 보내거나 아래에 적어 이메일로 보내 주세요. 모든 메시지를 읽어요 💚');
+ const ig=$('fbIg');ig.hidden=!INSTA;if(INSTA){ig.href=chromeURL('https://ig.me/m/'+encodeURIComponent(INSTA));ig.innerHTML=`<span class="ic"><svg><use href="#i-ig"/></svg></span><span class="tx"><b>${L2('Instagram\'dan mesaj at','인스타 DM 보내기')}</b><small>@${esc(INSTA)}</small></span>`}
+ $('fbOr').textContent=L2('ya da e-postayla','또는 이메일로');$('fbOr').hidden=!INSTA;$('fbMail').hidden=!CONTACT;
  renderFbKinds();$('fbTx').value=pre||'';$('fbTx').placeholder=L2('Ne oldu? Hangi ekranda? (Türkçe yazabilirsin)','무슨 일이 있었나요? 어느 화면인가요?');
  $('fbInfoL').textContent=L2('Cihaz bilgisini ekle (hatayı bulmamıza yardım eder)','기기 정보 함께 보내기 (오류 찾기에 도움돼요)');
  $('fbDev').textContent=devInfo();$('fbSend').textContent=L2('E-postayla gönder','메일로 보내기');$('fbClose').textContent=L2('Kapat','닫기');$('fbMsg').textContent='';$('fbMsg').className='hfb';
@@ -250,7 +252,7 @@ $('fbSend').onclick=()=>{const tx=$('fbTx').value.trim(),m=$('fbMsg');
  m.innerHTML=L2(`E-posta uygulaman açılıyor… Açılmazsa mesajın kopyalandı, şu adrese yapıştırıp gönderebilirsin: <b>${esc(CONTACT)}</b>`,`메일 앱이 열려요… 열리지 않으면 내용이 복사되어 있으니 이 주소로 붙여 넣어 보내 주세요: <b>${esc(CONTACT)}</b>`);m.className='hfb ok'};
 $('fbClose').onclick=()=>{$('mFb').hidden=true};
 $('mFb').addEventListener('click',e=>{if(e.target.id==='mFb')$('mFb').hidden=true});
-['bFb','bFb2','bFb3'].forEach(id=>{$(id).onclick=()=>openFb('bug')});
+$('bFb').onclick=()=>openFb('bug');
 $('fFlag').onclick=()=>{if(!state||!state.entry)return;const e=state.entry,it=state.queue[state.index]||e;let lv='';try{lv=lvById(lvOf(it)).name}catch(_){}
  openFb('word',`${e.ko} — ${e.tr}${lv?` (${lv})`:''}\n\n${L2('Sorun: ','문제: ')}`)};
 
@@ -1413,8 +1415,6 @@ function chromeURL(u){return /Android/i.test(navigator.userAgent)?'intent://'+u.
 function renderLinks(){
  const h=[];
  if(INSTA)h.push(`<a class="lk ig" href="${esc(chromeURL('https://www.instagram.com/'+encodeURIComponent(INSTA)+'/'))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><span class="tx"><b>Instagram<span class="igs"> · ${t('igSub')}</span></b><small>@${esc(INSTA)}</small></span></a>`);
- if(KAKAO_OPEN)h.push(`<a class="lk kk" href="${esc(KAKAO_OPEN)}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-kk"/></svg></span><span class="tx"><b>KakaoTalk</b><small>${esc(t('kakaoOpen'))}</small></span></a>`);
- else if(KAKAO)h.push(`<button class="lk kk" data-copy="${esc(KAKAO)}"><span class="ic"><svg><use href="#i-kk"/></svg></span><span class="tx"><b>KakaoTalk</b><small>ID · ${esc(KAKAO)}</small></span></button>`);
  if(CONTACT)h.push(`<a class="lk ml" href="${esc(chromeURL('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CONTACT)+'&su='+encodeURIComponent('덩이')))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="tx"><b>E-mail</b><small>${esc(CONTACT)}</small></span></a>`);
  ['links','linksW','linksN'].forEach(id=>{$(id).innerHTML=h.join('')});
  if(ASLI_YT&&$('asliYt')){const a=$('asliYt');a.href=chromeURL(ASLI_YT);a.hidden=false;const m=ASLI_YT.match(/@[\w.-]+/);if(m)a.querySelector('span').innerHTML='<i class="ytp">YouTube · </i>'+esc(m[0])}
@@ -1581,7 +1581,8 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.28','2026-12-03',{tr:["Günlük hedef ve seri 🔥: ana ekranın sağ üstünde bugünkü ilerlemen; hedefe ulaştığın günler seriye eklenir (3 ve 7 gün üst üste: sahneye yeni kediler gelir)","Yanlış kelimeleri yeniden karşılama: yanlış kelime aynı turda birkaç soru sonra bir kez daha gelir; Tekrar listesindeki kelimeler yarın ve 3 gün sonra tekrar sorulur, üç kez doğru bilince listeden çıkar","Sonuç ekranında paylaş düğmesi: Instagram hikâyesi için Deongi kartı","Görüş bildir: Ayarlar ve Duyurular'dan ya da testte '⚑ Bu kelimede hata mı var?' ile e-posta gönder"],ko:['오늘의 목표와 연속 학습일 🔥: 홈 오른쪽 위에 오늘 진행도, 목표를 채운 날이 연속 기록이 돼요 (3일·7일 연속이면 고양이가 더 놀러 와요)','틀린 단어 다시 만나기: 틀린 단어는 같은 판에서 몇 문제 뒤에 한 번 더 나오고, 복습 목록 단어는 내일과 3일 뒤에 다시 물어봐요. 세 번 맞히면 목록에서 빠져요','결과 화면 공유 버튼: 인스타 스토리용 덩이 카드','의견 보내기: 설정·공지에서, 또는 퀴즈에서 ⚑ 이 단어에 오류가 있나요?로 이메일 보내기']}],
+ ['9.29','2026-12-03',{tr:["İletişim: Instagram ve e-posta (KakaoTalk kaldırıldı)","Görüş bildir (Ayarlar): Instagram'dan mesaj at ya da yazıp e-postayla gönder"],ko:['연락처: 인스타그램과 이메일만 남김 (카카오톡 삭제)','의견 보내기(설정): 인스타 DM 또는 이메일']}],
+ ['9.28','2026-12-03',{tr:["Günlük hedef ve seri 🔥: ana ekranın sağ üstünde bugünkü ilerlemen; hedefe ulaştığın günler seriye eklenir (3 ve 7 gün üst üste: sahneye yeni kediler gelir)","Yanlış kelimeleri yeniden karşılama: yanlış kelime aynı turda birkaç soru sonra bir kez daha gelir; Tekrar listesindeki kelimeler yarın ve 3 gün sonra tekrar sorulur, üç kez doğru bilince listeden çıkar","Sonuç ekranında paylaş düğmesi: Instagram hikâyesi için Deongi kartı","Görüş bildir: Ayarlar'dan ya da testte '⚑ Bu kelimede hata mı var?' ile e-posta gönder"],ko:['오늘의 목표와 연속 학습일 🔥: 홈 오른쪽 위에 오늘 진행도, 목표를 채운 날이 연속 기록이 돼요 (3일·7일 연속이면 고양이가 더 놀러 와요)','틀린 단어 다시 만나기: 틀린 단어는 같은 판에서 몇 문제 뒤에 한 번 더 나오고, 복습 목록 단어는 내일과 3일 뒤에 다시 물어봐요. 세 번 맞히면 목록에서 빠져요','결과 화면 공유 버튼: 인스타 스토리용 덩이 카드','의견 보내기: 설정에서, 또는 퀴즈에서 ⚑ 이 단어에 오류가 있나요?로 이메일 보내기']}],
  ['9.27','2026-12-03',{tr:["📢 Duyuru: ilerlemeni başka telefona / Google Play uygulamasına taşıma rehberi"],ko:['📢 공지: 기록을 다른 폰·Google Play 앱으로 옮기는 방법']}],
  ['9.26','2026-12-03',{tr:["Yeni: İlerleme yedeği (Ayarlar → 💾). İlerlemeni dosya ya da kod ile başka telefona veya Google Play uygulamasına taşı"],ko:['새 기능: 기록 백업 (설정 → 💾). 파일이나 코드로 다른 폰·Google Play 앱에 기록 옮기기']}],
  ['9.25','2026-12-03',{tr:["Aslı'nın kontrolü uygulandı: 488 kelime incelendi, C1–C2'de 29 kelimenin anlamı ve eş kelimeleri düzeltildi"],ko:['아슬르 검수 반영: 488개 확인, C1–C2 29개 뜻·짝꿍어휘 수정']}],

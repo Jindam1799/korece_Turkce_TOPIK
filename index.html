@@ -777,6 +777,8 @@ body.ywide .app{max-width:none}
 .box.fbk{text-align:left}.fbk textarea{width:100%;box-sizing:border-box;margin:10px 0 6px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:600 15px/1.45 Nunito,"Noto Sans KR",sans-serif;resize:vertical}
 .fbk .chips .chip[aria-pressed="true"]{background:#245aa0;color:#fff;border-color:#245aa0}
 .fbk .chips .chip{flex:none;font-size:13.5px;padding:6px 11px;white-space:nowrap;min-height:38px}
+.fbor{display:flex;align-items:center;gap:10px;margin:10px 0 2px;font-size:12.5px;font-weight:800;color:#8a97ab}.fbor::before,.fbor::after{content:"";flex:1;height:1.5px;background:var(--line)}
+#mFb .links{grid-template-columns:1fr;margin:10px 0 0}
 .fbinfo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#24467a}.fbinfo input{width:18px;height:18px}
 .fbdev{margin:2px 0 10px 26px;color:#8a97ab;font-size:11px;word-break:break-word}
 .fbbtn{width:100%;margin:8px 0 2px}
@@ -946,7 +948,6 @@ body.ywide .app{max-width:none}
   <div class="ntc" id="ntc"></div>
   <a id="openChrome" href="#" hidden></a>
   <p class="fb-note" data-t="feedback"></p>
-  <button class="secondary fbbtn" id="bFb2" type="button"></button>
   <div class="links" id="linksW"></div>
   <button class="primary" id="bWel" data-t="start"></button>
   <p class="foot"><span class="copy"></span></p>
@@ -999,7 +1000,6 @@ body.ywide .app{max-width:none}
  <div class="modal" id="mNotes" hidden><div class="box">
   <h2 data-t="notesH"></h2>
   <p class="fb-note" data-t="feedback"></p>
-  <button class="secondary fbbtn" id="bFb3" type="button"></button>
   <div class="links" id="linksN"></div>
   <div id="notesBody"></div>
   <button class="primary" id="bNotesOk" style="margin-top:12px" data-t="ok"></button>
@@ -1056,12 +1056,17 @@ body.ywide .app{max-width:none}
 
 <div class="modal" id="mFb" hidden><div class="box fbk">
   <h2 id="fbT"></h2><p class="tiny" id="fbSub"></p>
+  <div class="links"><a class="lk ig" id="fbIg" target="_blank" rel="noopener"></a></div>
+  <p class="fbor" id="fbOr"></p>
+  <div id="fbMail">
   <div class="chips" id="fbKind"></div>
   <textarea id="fbTx" rows="5" maxlength="1500"></textarea>
   <label class="fbinfo"><input type="checkbox" id="fbInfo" checked><span id="fbInfoL"></span></label>
   <p class="tiny fbdev" id="fbDev"></p>
-  <div class="bkrow"><button class="primary" id="fbSend"></button><button class="secondary" id="fbClose"></button></div>
+  <div class="bkrow"><button class="primary" id="fbSend"></button></div>
   <p class="hfb" id="fbMsg"></p>
+  </div>
+  <button class="secondary" id="fbClose" style="width:100%;margin-top:6px"></button>
  </div></div>
 
 <div class="modal" id="mShare" hidden><div class="box shr">
@@ -1070,21 +1075,21 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=205"></script>
-<script src="char.js?v=205"></script>
-<script src="data/a12.js?v=205"></script>
-<script src="data/b11.js?v=205"></script>
-<script src="data/b12.js?v=205"></script>
-<script src="data/b21.js?v=205"></script>
-<script src="data/b22.js?v=205"></script>
-<script src="data/c12.js?v=205"></script>
-<script src="data/topik1.js?v=205"></script>
-<script src="data/topik2.js?v=205"></script>
-<script src="data/hanja.js?v=205"></script>
-<script src="data/new_words.js?v=205"></script>
-<script src="data/a0.js?v=205"></script>
-<script src="scenes.js?v=205"></script>
-<script src="app.js?v=205"></script>
+<script src="config.js?v=206"></script>
+<script src="char.js?v=206"></script>
+<script src="data/a12.js?v=206"></script>
+<script src="data/b11.js?v=206"></script>
+<script src="data/b12.js?v=206"></script>
+<script src="data/b21.js?v=206"></script>
+<script src="data/b22.js?v=206"></script>
+<script src="data/c12.js?v=206"></script>
+<script src="data/topik1.js?v=206"></script>
+<script src="data/topik2.js?v=206"></script>
+<script src="data/hanja.js?v=206"></script>
+<script src="data/new_words.js?v=206"></script>
+<script src="data/a0.js?v=206"></script>
+<script src="scenes.js?v=206"></script>
+<script src="app.js?v=206"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
