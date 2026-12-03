@@ -1599,6 +1599,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.39','2026-12-03',{tr:["Günün Quiz'i ve Deongi'yi Kurtar artık bonus oyun: besin vermez, günlük hedefe sayılmaz","Rulo her zaman Deongi'nin sağında; balon patlayınca ses ve sarsıntı, doğru harfte 뾰로롱"],ko:['오늘의 퀴즈와 덩이맨은 보너스 게임: 양분을 주지 않고 오늘의 목표에도 세지 않아요','두루마리가 항상 덩이 오른쪽에, 풍선이 터지면 소리와 흔들림, 맞히면 뾰로롱']}],
  ['9.38','2026-12-03',{tr:["Deongi'yi Kurtar: sahne ekranı kenardan kenara doldurur, balonlar hiç kesilmez; heyecanlı Türk ezgisi (Hicaz, saz + darbuka, yanlışlarda hızlanır), sonuç penceresinde müzik durur"],ko:['덩이맨: 장면이 화면을 꽉 채우고 풍선이 잘리지 않아요. 긴박하고 신나는 튀르키예풍 음악(히자즈, 사즈+다르부카, 틀릴수록 빨라짐), 정답 팝업에선 음악이 멈춰요']}],
  ['9.37','2026-12-03',{tr:["Seri sayıları kaldırıldı: ana ekranda yalnızca bugünkü hedef, testte 'üst üste doğru' ve 'en uzun seri' yok, Deongi'yi Kurtar'da kupa sayısı yok"],ko:['연속 숫자 없앰: 홈에는 오늘의 목표만, 퀴즈의 연속 정답·최고 연속, 덩이맨 🏆 숫자 삭제']}],
  ['9.36','2026-12-03',{tr:["İlerlemeyi sıfırla artık günün sorusunu, Deongi'yi Kurtar'ı, seriyi, günlük hedefi, çalışma günlerini/süresini ve tekrar takvimini de sıfırlar","덩이맨: bulunan harfler hecedeki yerinde gösterilir (ör. 받침 en altta)"],ko:['기록 초기화를 누르면 오늘의 퀴즈, 덩이맨, 연속 학습일, 오늘의 목표, 공부한 날·시간, 복습 일정도 모두 초기화돼요','덩이맨: 찾은 자모가 글자 안의 원래 자리(받침은 맨 아래)에 보여요']}],
@@ -2438,8 +2439,8 @@ function dqAsk(){const q=DQ.qs[DQ.i];if(!DQ.el){$('dqCount').textContent=fmtDay(
 }
 function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ.i],ok=q.opts[j].ok;
  if(!review&&DQ.el){try{BGM.sfx(ok?'ok':'no')}catch(e){}}
- if(!review&&!DQ.el){DQ.ms+=performance.now()-DQ.t0;DQ.ans.push(ok);studied(1);try{BGM.sfx(ok?'ok':'no')}catch(e){}
-  if(!dqDone()){S.gq={d:DQ.d,sc:ok?1:0,t:Math.round(DQ.ms/100)/10,r:[ok],j};S.gqn=(S.gqn||0)+1;if(ok)S.gqp=(S.gqp||0)+1;save();if(ok)gain(10)}}
+ if(!review&&!DQ.el){DQ.ms+=performance.now()-DQ.t0;DQ.ans.push(ok);try{BGM.sfx(ok?'ok':'no')}catch(e){}
+  if(!dqDone()){S.gq={d:DQ.d,sc:ok?1:0,t:Math.round(DQ.ms/100)/10,r:[ok],j};S.gqn=(S.gqn||0)+1;if(ok)S.gqp=(S.gqp||0)+1;save()}}
  dqBox().querySelectorAll('.answer').forEach((b,k)=>{b.disabled=true;b.classList.add(q.opts[k].ok?'ok':k===j?'no':'dim')});
  const ko=S.lang==='ko';let x='';
  if(q.cat==='prov')x=`<div class="full"><span lang="ko">${esc(q.p.full)}</span><button class="say sm" data-say="${esc(q.p.full)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div>${esc(ko?q.p.ko:q.p.tr)}</div>`+(q.p.eq?`<div class="eq"><b>${L2('Benzer Türk atasözü','비슷한 튀르키예 속담')}</b>${esc(q.p.eq)}</div>`:'');
@@ -2604,7 +2605,7 @@ function hmKey(k){if(!HM||HM.done||HM.got.has(k)||HM.bad.includes(k))return;let 
   const sc=document.querySelector('#hman .hmscene');if(sc&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sc.classList.remove('shk');void sc.offsetWidth;sc.classList.add('shk')}}
  const win=[...HM.need].every(x=>HM.got.has(x)),lose=HM.bad.length>=HM_MAX;
  if(win)setTimeout(()=>hmSparkle(true),120);
- if(win||lose){HM.done=true;HM.win=win;studied(1);if(win){S.hmw=(S.hmw||0)+1;gain(5)}
+ if(win||lose){HM.done=true;HM.win=win;if(win){S.hmw=(S.hmw||0)+1}
   if(lose&&HMA){HMA.fall=true;HMA.vy=-60}
   const cur=HM;setTimeout(()=>{if(HM!==cur)return;HM.show=true;hmUI()},win?250:1600)}
  hmSave();hmSceneUpdate(pop);hmUI()}
