@@ -2435,7 +2435,7 @@ function dqAsk(){const q=DQ.qs[DQ.i];if(!DQ.el){$('dqCount').textContent=fmtDay(
  else head=`<div class="tx">${esc((S.lang==='ko'?q.p.ko:q.p.tr).q)}</div>`;
  dqBox().innerHTML=`<span class="dqcat ${q.cat}">${esc(dqCatL(q.cat))}</span><div class="dqq">${head}</div><div class="dqans">${q.opts.map((o,j)=>`<button class="answer" data-j="${j}"${q.cat==='prov'?' lang="ko"':''}><span class="n">${j+1}</span><span>${esc(dqLabel(q,o))}</span></button>`).join('')}</div><div class="dqxw"></div>`;
  dqBox().scrollTop=0;DQ.lock=false;DQ.t0=performance.now();
- if(S.auto&&q.cat==='idiom')speak(q.p.k)}
+}
 function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ.i],ok=q.opts[j].ok;
  if(!review&&DQ.el){try{BGM.sfx(ok?'ok':'no')}catch(e){}}
  if(!review&&!DQ.el){DQ.ms+=performance.now()-DQ.t0;DQ.ans.push(ok);studied(1);try{BGM.sfx(ok?'ok':'no')}catch(e){}
@@ -2446,7 +2446,7 @@ function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ
  else if(q.cat==='idiom')x=`<div class="full"><span lang="ko">${esc(q.p.k)} · ${esc(q.p.h)}</span><button class="say sm" data-say="${esc(q.p.k)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div>${esc(ko?q.p.ko:q.p.tr)}</div>`;
  else x=`<div>${esc((ko?q.p.ko:q.p.tr).x)}</div>`;
  dqBox().querySelector('.dqxw').innerHTML=`<div class="dqx"><b style="color:${ok?'#3f8a5a':'#b33a2e'}">${ok?L2('Doğru! ✓','정답이에요! ✓'):L2('Olsun, şimdi öğrendin ↻','괜찮아요, 이제 알았어요 ↻')}</b><br>${x}</div><p class="dqnote" style="margin-top:8px">${L2('Yarın yeni bir soru seni bekliyor! 📅','내일 새 문제가 기다려요! 📅')}</p><button class="primary dqok" style="margin-top:6px;width:100%">${esc(t('ok'))}</button>`;
- if(q.cat==='prov'&&S.auto&&!review)speak(q.p.full,true);
+
  setTimeout(()=>{const n=dqBox().querySelector('.dqok');if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})},80)}
 $('dqBody').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){dqAnswer(+b.dataset.j);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
