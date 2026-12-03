@@ -2462,7 +2462,7 @@ $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
 // lobi alt bilgisi: telif · sürüm · güncelleme tarihi (dokununca yenilikler)
-function renderFoot(){const f=$('hFoot');if(!f||!NOTES.length)return;f.textContent=`© 2026 JINDAM LANGUAGE LAB (WONJU) · v${NOTES[0][0]} · ${NOTES[0][1].replace(/-/g,'.')}`}
+function renderFoot(){if(!NOTES.length)return;const tx=`© 2026 JINDAM LANGUAGE LAB (WONJU) · v${NOTES[0][0]} · ${NOTES[0][1].replace(/-/g,'.')}`;const f=$('hFoot');if(f)f.textContent=tx;const ic=document.querySelector('.icopy');if(ic)ic.textContent=tx}
 renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // kaydırma, yakınlaştırma ve kopyalama engeli (yazı alanları hariç)
 {const ed=el=>el&&el.closest&&el.closest('input,textarea,select,[contenteditable]');
