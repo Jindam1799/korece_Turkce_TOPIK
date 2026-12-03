@@ -820,6 +820,7 @@ body.ywide .app{max-width:none}
 .scroll .paper{margin:-8px 4px;background:linear-gradient(90deg,#ead9ae,#f8eed4 8%,#fbf3de 50%,#f8eed4 92%,#ead9ae);max-height:0;overflow:hidden;padding:0 16px;transition:max-height .85s cubic-bezier(.25,.8,.3,1),padding .85s}
 .scroll.open .paper{max-height:76vh;overflow-y:auto;padding:22px 16px 20px}
 .scroll .phead{text-align:center;margin-bottom:10px}.scroll .phead b{display:block;font-size:17px;color:#5a3216}.scroll .phead small{display:block;font-size:12px;color:#7a6440;font-weight:700;margin-top:3px}
+.scroll .paper{position:relative}.scx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:2px solid #7a4520;background:#fbf3de;color:#7a4520;font:900 15px/1 Nunito,sans-serif;display:grid;place-items:center;z-index:2}.scroll .rod{cursor:pointer}.scroll .phead{padding:0 34px}
 .scbody{flex:none;overflow:visible;padding:0}.scbody .dqq,.scbody .answer{background:#fffdf6}
 </style>
 </head>
@@ -1099,7 +1100,7 @@ body.ywide .app{max-width:none}
 
 <div class="modal" id="mScroll" hidden><div class="scroll" id="scWrap">
   <div class="rod"></div>
-  <div class="paper"><div class="phead"><b id="scT"></b><small id="scSub"></small></div><div class="dqbody scbody" id="scBody"></div></div>
+  <div class="paper"><button class="scx" id="scX" type="button" aria-label="Kapat">✕</button><div class="phead"><b id="scT"></b><small id="scSub"></small></div><div class="dqbody scbody" id="scBody"></div></div>
   <div class="rod"></div>
  </div></div>
 
@@ -1130,22 +1131,22 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=213"></script>
-<script src="char.js?v=213"></script>
-<script src="data/a12.js?v=213"></script>
-<script src="data/b11.js?v=213"></script>
-<script src="data/b12.js?v=213"></script>
-<script src="data/b21.js?v=213"></script>
-<script src="data/b22.js?v=213"></script>
-<script src="data/c12.js?v=213"></script>
-<script src="data/topik1.js?v=213"></script>
-<script src="data/topik2.js?v=213"></script>
-<script src="data/hanja.js?v=213"></script>
-<script src="data/new_words.js?v=213"></script>
-<script src="data/a0.js?v=213"></script>
-<script src="data/daily.js?v=213"></script>
-<script src="scenes.js?v=213"></script>
-<script src="app.js?v=213"></script>
+<script src="config.js?v=214"></script>
+<script src="char.js?v=214"></script>
+<script src="data/a12.js?v=214"></script>
+<script src="data/b11.js?v=214"></script>
+<script src="data/b12.js?v=214"></script>
+<script src="data/b21.js?v=214"></script>
+<script src="data/b22.js?v=214"></script>
+<script src="data/c12.js?v=214"></script>
+<script src="data/topik1.js?v=214"></script>
+<script src="data/topik2.js?v=214"></script>
+<script src="data/hanja.js?v=214"></script>
+<script src="data/new_words.js?v=214"></script>
+<script src="data/a0.js?v=214"></script>
+<script src="data/daily.js?v=214"></script>
+<script src="scenes.js?v=214"></script>
+<script src="app.js?v=214"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

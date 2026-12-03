@@ -1598,6 +1598,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.34','2026-12-03',{tr:["Rulo: ✕ düğmesine ya da tahta çubuklara dokunarak soruyu çözmeden de kapatabilirsin"],ko:['두루마리: ✕ 버튼이나 나무 막대를 눌러 문제를 풀지 않아도 닫을 수 있어요']}],
  ['9.33','2026-12-03',{tr:["Günün sorusunu çözdükten sonra Deongi'nin yanında bir rulo 📜 belirir: dokun, rulo açılsın; soruyu tekrar çöz ve açıklamayı oku (kayıt değişmez)"],ko:['오늘의 문제를 풀면 덩이 옆에 두루마리 📜가 나타나요. 누르면 두루마리가 펼쳐지며 문제를 다시 풀고 해설을 볼 수 있어요 (기록은 그대로)']}],
  ['9.32','2026-12-03',{tr:["Günün Quiz'i artık günde 1 soru; konu her gün rastgele (atasözü, deyim, Kore kültürü ya da Türkiye–Kore). Deongi'nin konuşma balonuna dokun ve başla!"],ko:['오늘의 퀴즈는 하루 1문제, 주제는 날마다 무작위 (속담·사자성어·한국 상식·튀르키예-한국). 덩이 말풍선을 누르면 시작!']}],
  ['9.31','2026-12-03',{tr:["Günün Quiz'i 📅: her gün herkese aynı 1 soru — Kore atasözünde boşluğu doldur (anlamı ve benzer Türk atasözüyle), dört heceli deyimler (사자성어), Kore kültürü ve Türkiye–Kore tarihi. Cevabı seçince açıklaması gelir.","Meydan oku ⚔️: testi bitirince aynı 10 kelimeyi bağlantıyla arkadaşına gönder; o da çözsün, kim kazandı görün","Deongi kartım 🪪: öğrendiğin kelimeler, çalıştığın günler, çalışma süresi ve serin tek kartta (Ayarlar veya 🔥 rozeti)","Kedilere dokununca artık ses çıkmıyor"],ko:['오늘의 퀴즈 📅: 매일 모두에게 같은 1문제 — 속담 빈칸(뜻과 비슷한 튀르키예 속담), 사자성어, 한국 상식, 튀르키예-한국 역사. 답을 고르면 바로 해설이 나와요.','도전장 ⚔️: 퀴즈를 마치면 같은 10문제를 링크로 친구에게 보내 승부','내 덩이 카드 🪪: 익힌 단어, 공부한 날, 공부 시간, 연속 기록을 한 장에 (설정 또는 🔥 배지)','고양이를 눌러도 이제 소리가 나지 않아요']}],
@@ -2462,7 +2463,7 @@ function openScroll(){if(!dqDone())return;const g=S.gq;DQ={d:g.d,qs:dqBuild(g.d)
 function closeScroll(){const w=$('scWrap');w.classList.remove('open');setTimeout(()=>{$('mScroll').hidden=true;$('scBody').innerHTML='';if(DQ&&DQ.el)DQ=null},450)}
 $('bScroll').addEventListener('click',e=>{e.stopPropagation();openScroll()});
 $('bScroll').addEventListener('pointerdown',e=>e.stopPropagation());
-$('mScroll').addEventListener('click',e=>{if(e.target.id==='mScroll'){closeScroll();return}
+$('mScroll').addEventListener('click',e=>{if(e.target.id==='mScroll'||e.target.closest('#scX')||e.target.closest('.rod')){closeScroll();return}
  const b=e.target.closest('[data-j]');if(b){dqAnswer(+b.dataset.j);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
  if(e.target.closest('.dqok'))closeScroll()});
