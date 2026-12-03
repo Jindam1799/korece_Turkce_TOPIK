@@ -1599,6 +1599,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.40','2026-12-03',{tr:["Meydan okuma yalnızca testin tüm sorularını ilk denemede doğru yaptığında gönderilebilir"],ko:['도전장은 퀴즈 문제를 처음 시도에 모두 맞혔을 때만 보낼 수 있어요']}],
  ['9.39','2026-12-03',{tr:["Günün Quiz'i ve Deongi'yi Kurtar artık bonus oyun: besin vermez, günlük hedefe sayılmaz","Rulo her zaman Deongi'nin sağında; balon patlayınca ses ve sarsıntı, doğru harfte 뾰로롱"],ko:['오늘의 퀴즈와 덩이맨은 보너스 게임: 양분을 주지 않고 오늘의 목표에도 세지 않아요','두루마리가 항상 덩이 오른쪽에, 풍선이 터지면 소리와 흔들림, 맞히면 뾰로롱']}],
  ['9.38','2026-12-03',{tr:["Deongi'yi Kurtar: sahne ekranı kenardan kenara doldurur, balonlar hiç kesilmez; heyecanlı Türk ezgisi (Hicaz, saz + darbuka, yanlışlarda hızlanır), sonuç penceresinde müzik durur"],ko:['덩이맨: 장면이 화면을 꽉 채우고 풍선이 잘리지 않아요. 긴박하고 신나는 튀르키예풍 음악(히자즈, 사즈+다르부카, 틀릴수록 빨라짐), 정답 팝업에선 음악이 멈춰요']}],
  ['9.37','2026-12-03',{tr:["Seri sayıları kaldırıldı: ana ekranda yalnızca bugünkü hedef, testte 'üst üste doğru' ve 'en uzun seri' yok, Deongi'yi Kurtar'da kupa sayısı yok"],ko:['연속 숫자 없앰: 홈에는 오늘의 목표만, 퀴즈의 연속 정답·최고 연속, 덩이맨 🏆 숫자 삭제']}],
@@ -2640,11 +2641,12 @@ function chScore(st){const f=st.first||[];return {s:f.filter(x=>x.ok).length,q:f
 function renderChal(){const b=$('rChal'),c=$('rCh');b.hidden=true;c.hidden=true;chRound=null;
  if(deck||!state||!['normal','ch'].includes(state.kind)||!state.orig||state.orig.length<5)return;
  const me=chScore(state);chRound={...me,seed:state.seed,ids:state.orig.map(w=>w.id)};
- b.hidden=false;b.textContent=state.ch?L2('⚔️ Rövanş için meydan oku','⚔️ 다시 도전장 보내기'):L2('⚔️ Arkadaşına meydan oku','⚔️ 친구에게 도전장 보내기');
+ const full=me.q>0&&me.s===me.q;b.hidden=false;b.disabled=!full;b.classList.toggle('lock',!full);
+ b.textContent=!full?L2(`🔒 ${me.q}/${me.q} yaparsan arkadaşına meydan okuyabilirsin`,`🔒 ${me.q}문제를 모두 맞히면 도전장을 보낼 수 있어요`):state.ch?L2('⚔️ Rövanş için meydan oku','⚔️ 다시 도전장 보내기'):L2('⚔️ Arkadaşına meydan oku','⚔️ 친구에게 도전장 보내기');
  if(state.ch){const o=state.ch,win=me.s>o.s||(me.s===o.s&&me.t<o.t),tie=me.s===o.s&&me.t===o.t;
   c.hidden=false;c.innerHTML=`<div class="p"><b>${me.s}/${me.q}</b><small>${L2('Sen','나')} · ${me.t} ${L2('sn','초')}</small></div><span class="vs">VS</span><div class="p"><b>${o.s}/${o.q}</b><small>${esc(o.n||'?')} · ${o.t} ${L2('sn','초')}</small></div>`+
    `<div class="res">${tie?L2('Berabere! 🤝','무승부! 🤝'):win?L2('Kazandın! 🎉','이겼어요! 🎉'):L2('Bu sefer o kazandı. Rövanş? 💪','이번엔 졌어요. 다시 도전? 💪')}</div>`}}
-$('rChal').onclick=async()=>{if(!chRound)return;const b=$('rChal'),r=chRound;
+$('rChal').onclick=async()=>{if(!chRound||chRound.s!==chRound.q)return;const b=$('rChal'),r=chRound;
  const code=await chEncode({v:1,n:PN(),s:r.s,q:r.q,t:r.t,seed:r.seed,ids:r.ids});const url=URL0+'#ch='+code;
  const text=L2(`Deongi'de ${r.q} Korece kelimede ${r.s}/${r.q} yaptım (${r.t} sn). Aynı kelimelerle beni geçebilir misin? ⚔️`,`덩이에서 한국어 단어 ${r.q}문제 중 ${r.s}개 정답 (${r.t}초)! 같은 문제로 나를 이길 수 있을까? ⚔️`);
  if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
