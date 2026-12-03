@@ -2439,7 +2439,7 @@ function dqAsk(){const q=DQ.qs[DQ.i];if(!DQ.el){$('dqCount').textContent=fmtDay(
 function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ.i],ok=q.opts[j].ok;
  if(!review&&DQ.el){try{BGM.sfx(ok?'ok':'no')}catch(e){}}
  if(!review&&!DQ.el){DQ.ms+=performance.now()-DQ.t0;DQ.ans.push(ok);studied(1);try{BGM.sfx(ok?'ok':'no')}catch(e){}
-  if(!dqDone()){S.gq={d:DQ.d,sc:ok?1:0,t:Math.round(DQ.ms/100)/10,r:[ok],j};S.gqn=(S.gqn||0)+1;if(ok)S.gqp=(S.gqp||0)+1;save();if(ok)gain(10);played=true}}
+  if(!dqDone()){S.gq={d:DQ.d,sc:ok?1:0,t:Math.round(DQ.ms/100)/10,r:[ok],j};S.gqn=(S.gqn||0)+1;if(ok)S.gqp=(S.gqp||0)+1;save();if(ok)gain(10)}}
  dqBox().querySelectorAll('.answer').forEach((b,k)=>{b.disabled=true;b.classList.add(q.opts[k].ok?'ok':k===j?'no':'dim')});
  const ko=S.lang==='ko';let x='';
  if(q.cat==='prov')x=`<div class="full"><span lang="ko">${esc(q.p.full)}</span><button class="say sm" data-say="${esc(q.p.full)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div>${esc(ko?q.p.ko:q.p.tr)}</div>`+(q.p.eq?`<div class="eq"><b>${L2('Benzer Türk atasözü','비슷한 튀르키예 속담')}</b>${esc(q.p.eq)}</div>`:'');
@@ -2450,10 +2450,10 @@ function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ
  setTimeout(()=>{const n=dqBox().querySelector('.dqok');if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})},80)}
 $('dqBody').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){dqAnswer(+b.dataset.j);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
- if(e.target.closest('.dqok')){DQ=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}return}
+ if(e.target.closest('.dqok')){DQ=null;show('home');renderHome();return}
  });
 // yarıda bırakılırsa: en az bir cevap verildiyse kalanlar yanlış sayılır ve günün kaydı kapanır (soruları görüp yeniden başlamayı önler)
-$('dqQuit').onclick=()=>{DQ=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
+$('dqQuit').onclick=()=>{DQ=null;show('home');renderHome()};
 // ---------- 두루마리 (rulo): bugünkü soruyu yeniden aç, tekrar çöz ve açıklamayı oku (kayıt değişmez) ----------
 function scrollIcon(ok){return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="12" width="28" height="24" rx="2" fill="#f7ecd0" stroke="#7a4520" stroke-width="2"/><path d="M15 19h18M15 24h18M15 29h11" stroke="#c9b68a" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="7" width="38" height="7" rx="3.5" fill="#8a4f26" stroke="#5a3216" stroke-width="1.5"/><rect x="5" y="34" width="38" height="7" rx="3.5" fill="#8a4f26" stroke="#5a3216" stroke-width="1.5"/><circle cx="5" cy="10.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="43" cy="10.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="5" cy="37.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="43" cy="37.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><path d="M30 33l3 9 3-4 3 4 1-9" fill="#b33a2e"/></svg><span class="ck ${ok?'':'no'}">${ok?'✓':'✗'}</span>`}
 function renderScrollBtn(){const b=$('bScroll');if(!b)return;const on=dqDone()&&!!window.DAILY;b.hidden=!on;if(!on)return;
@@ -2560,7 +2560,7 @@ function hmRender(){$('hmBody').innerHTML=`<div class="hmscene">${hmSceneSVG()}<
 function hmKey(k){if(!HM||HM.done||HM.got.has(k)||HM.bad.includes(k))return;let pop=null;
  if(HM.need.has(k)){HM.got.add(k);try{BGM.sfx('ok')}catch(e){}}else{HM.bad.push(k);pop=HM_MAX-HM.bad.length;try{BGM.sfx('no')}catch(e){}}
  const win=[...HM.need].every(x=>HM.got.has(x)),lose=HM.bad.length>=HM_MAX;
- if(win||lose){HM.done=true;HM.win=win;studied(1);if(win){S.hmw=(S.hmw||0)+1;gain(5)}played=true;
+ if(win||lose){HM.done=true;HM.win=win;studied(1);if(win){S.hmw=(S.hmw||0)+1;gain(5)}
   if(lose&&HMA){HMA.fall=true;HMA.vy=-60}
   const cur=HM;setTimeout(()=>{if(HM!==cur)return;HM.show=true;hmUI()},win?250:1600)}
  hmSave();hmSceneUpdate(pop);hmUI()}
@@ -2569,7 +2569,7 @@ $('hmPop').addEventListener('click',e=>{const sp=e.target.closest('[data-say]');
 $('hmBody').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){hmKey(k.dataset.k);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
  if(e.target.closest('#hmHome'))hmClose()});
-function hmClose(){HM=null;$('hmPop').hidden=true;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}}
+function hmClose(){HM=null;$('hmPop').hidden=true;show('home');renderHome()}
 $('hmQuit').onclick=hmClose;
 // lobide Deongi'nin solunda balon düğmesi
 function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&&window.NOUNS.length);b.hidden=!on;if(!on)return;
