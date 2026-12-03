@@ -178,21 +178,19 @@ function ringSVG(p,done,big,n,g){const r=big?40:9,c=big?48:12,w=big?9:3.2,C=2*Ma
   (p>0?`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C*Math.min(1,p)).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:'')+
   (big?`<text x="48" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-size="27" font-weight="900" fill="${done?'#3f8a5a':'#24467a'}">${n}</text><text x="48" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#8a97ab">/ ${g}</text>`
    :done?'<path d="M8 12.4l2.7 2.7L16 9.6" fill="none" stroke="#3f8a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>'}
-function renderDayPill(){const b=$('dPill');if(!b)return;const n=todayN(),g=S.goal,s=streakDays(),done=n>=g;
- b.innerHTML=ringSVG(n/g,done)+`<span>${done?L2('Tamam','완료'):n+'/'+g}</span>`+FLAME(s>0)+`<b>${s}</b>`;
- b.classList.toggle('done',done);b.classList.toggle('zero',!s);
- b.setAttribute('aria-label',L2(`Bugün ${n}/${g} · ${s} gün üst üste`,`오늘 ${n}/${g} · ${s}일 연속`))}
+function renderDayPill(){const b=$('dPill');if(!b)return;const n=todayN(),g=S.goal,done=n>=g;
+ b.innerHTML=ringSVG(n/g,done)+`<span>${done?L2('Tamam','완료'):n+'/'+g}</span>`;
+ b.classList.toggle('done',done);
+ b.setAttribute('aria-label',L2(`Bugünkü hedef ${n}/${g}`,`오늘의 목표 ${n}/${g}`))}
 const WD={tr:['Pz','Pt','Sa','Ça','Pe','Cu','Ct'],ko:['일','월','화','수','목','금','토']};
 function renderDay(){const n=todayN(),g=S.goal,s=streakDays(),done=n>=g,d=dayNo(),set=new Set(S.days),wd=WD[S.lang==='ko'?'ko':'tr'];
  $('dyRing').innerHTML=ringSVG(n/g,done,true,n,g);
- $('dyT').textContent=s?L2(`${s} gün üst üste 🔥`,`${s}일 연속 🔥`):L2('Seriye bugün başla!','오늘부터 연속 기록 시작!');
+ $('dyT').textContent=L2('Bugünkü hedef','오늘의 목표');
  $('dySub').textContent=done?L2('Bugünkü hedef tamam! Harika! 🎉','오늘 목표 달성! 정말 잘했어요! 🎉'):L2(`Bugünkü hedefe ${g-n} kaldı`,`오늘 목표까지 ${g-n}개 남았어요`);
- let h='';for(let i=6;i>=0;i--){const k=d-i,on=set.has(k);h+=`<div class="${on?'on':''}${k===d?' today':''}"><i>${on?FLAME(true,''):''}</i><span>${wd[new Date(k*864e5).getUTCDay()]}</span></div>`}
- $('dyWeek').innerHTML=h;
- $('dyGH').textContent=L2('Günlük hedef','오늘의 목표');
+ $('dyWeek').innerHTML='';
+ $('dyGH').textContent=L2('Hedefi değiştir','목표 바꾸기');
  $('dyGoal').innerHTML=GOALS.map(x=>`<button class="chip" data-g="${x}" aria-pressed="${x===g}">${x}</button>`).join('');
- $('dyNote').innerHTML=L2('Test sorusu, kart, yazma ve Hangıl alıştırmalarının <b>hepsi sayılır</b>. Hedefe ulaştığın günler seriye eklenir. Bir gün kaçırırsan sorun değil, yeniden başlarız.<br>🐱 <b>3 gün</b> üst üste: sahneye bir kedi daha gelir · <b>7 gün</b>: bir kedi daha!',
-  '퀴즈, 카드, 쓰기, 한글 연습이 <b>모두 세어져요</b>. 목표를 채운 날이 연속 기록이 돼요. 하루 빠져도 괜찮아요, 다시 시작하면 돼요.<br>🐱 <b>3일</b> 연속: 고양이 한 마리가 더 놀러 와요 · <b>7일</b>: 또 한 마리!');
+ $('dyNote').innerHTML=L2('Test sorusu, kart, yazma ve Hangıl alıştırmalarının <b>hepsi sayılır</b>. Her gün sıfırdan başlar.','퀴즈, 카드, 쓰기, 한글 연습이 <b>모두 세어져요</b>. 매일 0부터 다시 시작해요.');
  $('dyOk').textContent=t('ok');$('dyMe').textContent=meLabel()}
 function openDay(){renderDay();$('cheer').classList.remove('show');$('mDay').hidden=false}
 function renderGoalChips(){$('goalH').textContent=L2('Günlük hedef','오늘의 목표');$('goalChips').innerHTML=GOALS.map(x=>`<button class="chip" data-g="${x}" aria-pressed="${x===S.goal}">${x}</button>`).join('')}
@@ -205,13 +203,13 @@ $('dPill').addEventListener('pointerdown',e=>e.stopPropagation());
 $('dyOk').onclick=()=>{$('mDay').hidden=true};
 $('mDay').addEventListener('click',e=>{if(e.target.id==='mDay')$('mDay').hidden=true});
 // lobiye dönüşte (sonuç ekranı olmayan alıştırmalar için) kutlama
-function goalHomeCheer(){if(!goalJust)return;goalJust=false;const s=streakDays();
+function goalHomeCheer(){if(!goalJust)return;goalJust=false;
  setTimeout(()=>{const p=$('dPill');p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse');
-  cheer(false,[`오늘 목표 달성! ${s}일 연속이에요!`,`Bugünkü hedef tamam! ${s}. gün!`,'jump'])},600)}
-function renderRGoal(){const b=$('rGoal'),n=todayN(),g=S.goal,s=streakDays();
- if(goalJust){goalJust=false;b.className='rgoal win';b.innerHTML=FLAME(true,'')+`<span>${L2(`Bugünkü hedef tamam! · ${s} gün üst üste`,`오늘 목표 달성! · ${s}일 연속`)}</span>`}
- else if(n>=g){b.className='rgoal';b.innerHTML=FLAME(true,'')+`<span>${L2(`Bugün ${n} · hedef tamam · ${s} gün üst üste`,`오늘 ${n}개 · 목표 달성 · ${s}일 연속`)}</span>`}
- else{b.className='rgoal';b.innerHTML=FLAME(s>0,'')+`<span>${L2('Bugün','오늘')} ${n} / ${g}</span><span class="rgb"><i style="width:${(n/g*100).toFixed(0)}%"></i></span>`}}
+  cheer(false,['오늘 목표 달성! 정말 잘했어요!','Bugünkü hedef tamam! Harikasın!','jump'])},600)}
+function renderRGoal(){const b=$('rGoal'),n=todayN(),g=S.goal;
+ if(goalJust){goalJust=false;b.className='rgoal win';b.innerHTML=`<span>${L2('🎉 Bugünkü hedef tamam!','🎉 오늘 목표 달성!')}</span>`}
+ else if(n>=g){b.className='rgoal';b.innerHTML=`<span>${L2(`Bugün ${n} · hedef tamam ✓`,`오늘 ${n}개 · 목표 달성 ✓`)}</span>`}
+ else{b.className='rgoal';b.innerHTML=`<span>${L2('Bugün','오늘')} ${n} / ${g}</span><span class="rgb"><i style="width:${(n/g*100).toFixed(0)}%"></i></span>`}}
 $('rGoal').onclick=openDay;
 setInterval(()=>{if(!document.hidden&&!$('home').hidden)renderDayPill()},60000);
 
@@ -292,12 +290,12 @@ async function makeShareCard(kind){
   g.fillStyle='#5b6b85';g.font=`800 29px ${F}`;g.fillText(lab,x+w/2,y+h*.8,w-20);
   if(fl){try{const im=await svgImg(FLAME(fl>1,''),44,52);g.drawImage(im,x+w/2+off-Math.min(vw,w-72)/2-56,y+h*.52-48,44,52)}catch(e){}}};
  const d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
- const s=streakDays(),tw3=(pw-80-2*24)/3,col=i=>px+40+i*(tw3+24);
+ const tw3=(pw-80-2*24)/3,col=i=>px+40+i*(tw3+24);
  if(kind==='me'){
   g.fillStyle='#1f4f8f';g.font=`900 66px ${F}`;g.fillText(`${PN()} · Lv.${S.level}`,W/2,py+104,pw-80);
   g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(growthName(),W/2,py+154,pw-80);
   const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#1f4f8f'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
-   [String(s),L2('gün üst üste','일 연속'),'#c4561a',s>0?2:1],[String(bestStreak()),L2('en uzun seri','최고 연속'),'#c4561a'],[String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f']];
+   [String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f'],[String(S.gqp||0),L2('günün sorusu ✓','오늘의 퀴즈 정답'),'#c4561a'],['Lv.'+S.level,L2('Deongi seviyesi','덩이 레벨'),'#3f8a5a']];
   for(let i=0;i<6;i++){const t=T[i];await tile(col(i%3),py+196+Math.floor(i/3)*186,tw3,166,t[0],t[1],t[2],t[3])}
   g.fillStyle='#8a97ab';g.font=`700 26px ${F}`;g.fillText(L2(`Gün ve süre kaydı: ${fmtDay(S.since)}'den beri`,`공부한 날·시간은 ${fmtDay(S.since)}부터 기록`),W/2,py+590,pw-80);
   }else{
@@ -305,7 +303,7 @@ async function makeShareCard(kind){
   const sd=shareData||{a:0,b:0,cards:false};
   g.fillStyle='#1f4f8f';g.font=`900 64px ${F}`;
   g.fillText(sd.cards?L2(`${sd.b} kartta ${sd.a} biliyorum`,`카드 ${sd.b}장 중 ${sd.a}장 알아요`):L2(`${sd.b} sorudan ${sd.a} doğru`,`${sd.b}문제 중 ${sd.a}개 정답`),W/2,py+158,pw-80);
-  const T=[[String(s),L2('gün üst üste','일 연속'),'#c4561a',s>0?2:1],[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#1f4f8f'],['Lv.'+S.level,PN(),'#3f8a5a']];
+  const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#1f4f8f'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],['Lv.'+S.level,PN(),'#3f8a5a']];
   for(let i=0;i<3;i++){const t=T[i];await tile(col(i),py+196,tw3,170,t[0],t[1],t[2],t[3])}
  }
  g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',W/2,py+ph-100);
@@ -431,7 +429,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
  function mount(el,n,mascot){host=el;masc=mascot||null;list=[];const sv=el&&el.querySelector('svg');if(!sv)return;
   if(ov)ov.remove();ov=document.createElementNS(NS,'svg');ov.setAttribute('class','catov');ov.setAttribute('preserveAspectRatio',sv.getAttribute('preserveAspectRatio')||'xMidYMax slice');ov.setAttribute('viewBox',sv.getAttribute('viewBox'));
   (masc&&masc.parentElement===el.parentElement?masc:el).after(ov);const vb=sv.viewBox.baseVal;
-  clearTimeout(spawnT);maxN=1+(Math.random()<.6?1:0)+catBonus();const cnt=Math.random()<.25?1:maxN;for(let i=0;i<cnt;i++)add(vb.x+vb.width*(.2+.6*Math.random()),'sit');if(list.length<maxN)schedule();
+  clearTimeout(spawnT);maxN=1+(Math.random()<.6?1:0)+0;const cnt=Math.random()<.25?1:maxN;for(let i=0;i<cnt;i++)add(vb.x+vb.width*(.2+.6*Math.random()),'sit');if(list.length<maxN)schedule();
   if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
  let spawnT=0,maxN=2;
  function add(x,st,dir){const c=COL[(Math.random()*COL.length)|0],e=document.createElementNS(NS,'g');e.innerHTML=body(c);e.style.cursor='pointer';e.style.pointerEvents='auto';ov.appendChild(e);
@@ -439,7 +437,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   e.addEventListener('pointerdown',ev=>{ev.stopPropagation();k.meow=1.4;if(k.st==='top'){knock();return}if(k.st!=='jump'&&k.st!=='arc'){k.st='jump';k.vy=-260;k.v=k.dir*40;k.base=688}});list.push(k);return k}
  // ekrandan çıkan kedi gider; bir süre sonra yeni renkte bir kedi kenardan gelir (1–2 kedi)
  function schedule(){clearTimeout(spawnT);spawnT=setTimeout(()=>{if(!ov||!host||!document.body.contains(host))return;const sv=host.querySelector('svg');if(!sv)return;const vb=sv.viewBox.baseVal;
-  if(Math.random()<.35)maxN=1+(Math.random()<.6?1:0)+catBonus();if(list.length<maxN){const side=Math.random()<.5?-1:1;add(side<0?vb.x-35:vb.x+vb.width+35,'walk',-side)}
+  if(Math.random()<.35)maxN=1+(Math.random()<.6?1:0)+0;if(list.length<maxN){const side=Math.random()<.5?-1:1;add(side<0?vb.x-35:vb.x+vb.width+35,'walk',-side)}
   if(list.length<maxN)schedule()},3000+Math.random()*7000)}
  function pick(k){const r=Math.random(),busy=list.some(o=>o!==k&&(o.st==='top'||(o.st==='arc'&&o.a.next==='top')));
   if(r<.16&&!busy&&masc&&!document.querySelector('.modal:not([hidden])')){
@@ -1034,7 +1032,7 @@ function answer(id){
  state.reask=false;if(!correct&&!bonus&&!state.again.has(item.id)){state.again.add(item.id);state.queue.splice(Math.min(state.queue.length,state.index+4),0,item);state.reask=true}
  let g=0,sb=0;
  if(!bonus){state.streak=correct?state.streak+1:0;state.bestStreak=Math.max(state.bestStreak,state.streak);S.best=Math.max(S.best,state.streak);
-  if(correct&&state.streak%STREAK_EVERY===0)sb=STREAK_XP}
+  }
  if(correct)g=(bonus?BONUS:BASE)+sb;
  state.gain=g;state.sb=sb;state.correctNow=correct;state.xp+=g;
  state.offerBonus=!bonus&&correct&&!item.parent&&item.pairs.length>0;
@@ -1349,7 +1347,7 @@ function renderResult(){
  if(deck){$('rTitle').textContent=t('cardRes');$('rSub').textContent=t('cardSub',deck.known,deck.list.length);
   $('rCorrect').textContent=deck.known;$('rL1').textContent=t('known');$('rXp').textContent='+'+deck.xp;$('rStreak').textContent=deck.unknown.size;$('rL3').textContent=t('unknown');lastList=[...deck.unknown.values()]}
  else{$('rTitle').textContent=t('resTitle');$('rSub').textContent=t('resSub',state.correct,state.answered);
-  $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.bestStreak;$('rL3').textContent=t('streak');lastList=[...state.mistakes.values()]}
+  $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.mistakes.size;$('rL3').textContent=L2('Tekrar edilecek','다시 익힐 단어');lastList=[...state.mistakes.values()]}
  $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}</strong><small>${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
  $('rHome').textContent=t('home');$('rRetry').textContent=t('retryWrong');$('rRetry').disabled=!lastList.length;
  {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6);shareData={cards:!!deck,a:k,b:n}}
@@ -1601,6 +1599,8 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.38','2026-12-03',{tr:["Deongi'yi Kurtar: sahne ekranı kenardan kenara doldurur, balonlar hiç kesilmez; heyecanlı Türk ezgisi (Hicaz, saz + darbuka, yanlışlarda hızlanır), sonuç penceresinde müzik durur"],ko:['덩이맨: 장면이 화면을 꽉 채우고 풍선이 잘리지 않아요. 긴박하고 신나는 튀르키예풍 음악(히자즈, 사즈+다르부카, 틀릴수록 빨라짐), 정답 팝업에선 음악이 멈춰요']}],
+ ['9.37','2026-12-03',{tr:["Seri sayıları kaldırıldı: ana ekranda yalnızca bugünkü hedef, testte 'üst üste doğru' ve 'en uzun seri' yok, Deongi'yi Kurtar'da kupa sayısı yok"],ko:['연속 숫자 없앰: 홈에는 오늘의 목표만, 퀴즈의 연속 정답·최고 연속, 덩이맨 🏆 숫자 삭제']}],
  ['9.36','2026-12-03',{tr:["İlerlemeyi sıfırla artık günün sorusunu, Deongi'yi Kurtar'ı, seriyi, günlük hedefi, çalışma günlerini/süresini ve tekrar takvimini de sıfırlar","덩이맨: bulunan harfler hecedeki yerinde gösterilir (ör. 받침 en altta)"],ko:['기록 초기화를 누르면 오늘의 퀴즈, 덩이맨, 연속 학습일, 오늘의 목표, 공부한 날·시간, 복습 일정도 모두 초기화돼요','덩이맨: 찾은 자모가 글자 안의 원래 자리(받침은 맨 아래)에 보여요']}],
  ['9.35','2026-12-03',{tr:["Deongi'yi Kurtar 🎈 (günde 1 kelime, bonus mini oyun): Deongi'nin solundaki balonlara dokun. Korece kelimeyi harf harf (ㄱ, ㅏ…) tahmin et; her yanlışta bir balon patlar. Son balonda Türkçe ipucu gelir. 6 balon da patlarsa Deongi suya düşer!"],ko:['덩이맨 🎈 (하루 1단어 보너스 미니게임): 덩이 왼쪽 풍선을 눌러요. 한국어 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 하나씩 터지고, 마지막 풍선에서 튀르키예어 힌트가 나와요. 풍선 6개가 다 터지면 덩이가 물에 빠져요!']}],
  ['9.34','2026-12-03',{tr:["Rulo: ✕ düğmesine ya da tahta çubuklara dokunarak soruyu çözmeden de kapatabilirsin"],ko:['두루마리: ✕ 버튼이나 나무 막대를 눌러 문제를 풀지 않아도 닫을 수 있어요']}],
@@ -2491,11 +2491,11 @@ let HMA=null;
 function hmSceneSVG(){
  const bal=HMB.map(([x,y],i)=>`<g class="hmbal" data-b="${i}" style="animation-delay:${(-i*.37).toFixed(2)}s"><path d="M${x} ${y+17}Q${x*.55} ${y*.45+12} 0 0" stroke="#4b5a72" stroke-width="1.3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.6"/><path d="M${x-3} ${y+17}l3 5 3-5z" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.2"/><ellipse cx="${x-5}" cy="${y-7}" rx="4" ry="6" fill="#fff" opacity=".5"/></g>`).join('');
  const deo=art(1,'','','').replace(/viewBox="[^"]*"/,'viewBox="58 116 66 82"').replace(/^<svg/,'<svg x="-36" y="38" width="72" height="90"');
- const ist=DSC.istSVG(sceneMode).trim().replace(/^<svg[^>]*>/,'<svg x="-150" y="-40" width="600" height="420" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">');
+ const ist=DSC.istSVG(sceneMode).trim().replace(/^<svg[^>]*>/,'<svg id="hmIst" x="-150" y="-40" width="600" height="420" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">');
  const sweat=[[-30,62],[33,58],[-38,82],[40,80],[-24,46],[28,44]].map(([x,y],i)=>`<path class="hmsw" data-s="${i}" d="M${x} ${y}c-3 5 -5 8 -5 11a5 5 0 0 0 10 0c0 -3 -2 -6 -5 -11z" fill="#7cc8f2" stroke="#2f7fb8" stroke-width="1.2" style="animation-delay:${(i*.23).toFixed(2)}s"/>`).join('');
  return `<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" class="hmsvg" aria-hidden="true">
   <defs><linearGradient id="hmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3ec"/><stop offset=".75" stop-color="#d6eef9"/></linearGradient></defs>
-  <rect width="300" height="420" fill="#bfe2f2"/>${ist}
+  <rect id="hmBg" width="300" height="420" fill="#bfe2f2"/>${ist}
   <g id="hmGrp"><g id="hmRope"><path d="M0 0L-30 112M0 0L30 112" stroke="#6b4a2b" stroke-width="2"/></g><g id="hmBals">${bal}</g>
    <g id="hmDeo">${deo}</g>
    <g id="hmBasket"><path d="M-38 108h76l-7 36h-62z" fill="#c98b4e" stroke="#5a3216" stroke-width="2"/><path d="M-36 118h72M-34 129h68" stroke="#8a5a2c" stroke-width="1.6"/><rect x="-40" y="104" width="80" height="8" rx="4" fill="#a86a35" stroke="#5a3216" stroke-width="1.6"/></g>
@@ -2505,18 +2505,18 @@ function hmSceneSVG(){
    <g class="hmw2"><path d="M-100 364q30 -9 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V420H-100z" fill="#4aa3df"/><path d="M-100 368q30 -8 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#d6eef9" stroke-width="2.5" fill="none"/></g>
    <g class="hmw3" fill="#fff" opacity=".55"><ellipse cx="40" cy="392" rx="10" ry="1.6"/><ellipse cx="150" cy="398" rx="14" ry="1.8"/><ellipse cx="250" cy="388" rx="9" ry="1.5"/></g></g>
  </svg>`}
-function hmAnimStart(){cancelAnimationFrame(HMA&&HMA.raf);HMA={t0:performance.now(),last:performance.now(),p:[Math.random()*6,Math.random()*6,Math.random()*6],wx:0,wv:0,y:96,vy:0,fall:false,raf:0};
+function hmAnimStart(){cancelAnimationFrame(HMA&&HMA.raf);HMA={t0:performance.now(),last:performance.now(),p:[Math.random()*6,Math.random()*6,Math.random()*6],wx:0,wv:0,y:hmTop+118*Math.min(1,(352-hmTop-16)/262),vy:0,fall:false,raf:0};
  if(HM.restored&&!HM.win){HMA.fall=true;HMA.y=560;HMA.splash=1}
  const step=now=>{if(!HM||$('hman').hidden){HMA.raf=0;return}const dt=Math.min(.05,(now-HMA.last)/1000),t=(now-HMA.t0)/1000;HMA.last=now;
   // rüzgâr: yavaş rastgele yürüyüş + iki sinüs
-  HMA.wv+=(Math.random()-.5)*28*dt-HMA.wx*.35*dt;HMA.wv*=.985;HMA.wx=Math.max(-55,Math.min(55,HMA.wx+HMA.wv*dt*8));
-  const bad=HM.bad.length,shake=1+bad*.15,x=150+HMA.wx+Math.sin(t*.43+HMA.p[0])*22*shake+Math.sin(t*1.07+HMA.p[1])*7;
+  HMA.wv+=(Math.random()-.5)*28*dt-HMA.wx*.35*dt;HMA.wv*=.985;HMA.wx=Math.max(-30,Math.min(30,HMA.wx+HMA.wv*dt*8));
+  const bad=HM.bad.length,shake=1+bad*.15,x=150+HMA.wx+Math.sin(t*.43+HMA.p[0])*12*shake+Math.sin(t*1.07+HMA.p[1])*5;
   const rot=Math.sin(t*.8+HMA.p[2])*5*shake+HMA.wv*.15;
-  let target=HM.done&&HM.win?40:96+bad*20;
+  const k=Math.min(1,(352-hmTop-16)/262),base=hmTop+118*k,low=352-150*k-14,stepY=Math.max(2,(low-base)/(HM_MAX-1));let target=HM.done&&HM.win?base-4:Math.min(low,base+bad*stepY);HMA.k=k;
   if(HMA.fall){HMA.vy+=520*dt;HMA.y+=HMA.vy*dt}else HMA.y+=(target-HMA.y)*Math.min(1,dt*2.2);
   const bob=HMA.fall?0:Math.sin(t*1.4)*5;
-  $('hmGrp').setAttribute('transform',`translate(${x.toFixed(1)} ${(HMA.y+bob).toFixed(1)}) rotate(${(HMA.fall?Math.min(35,HMA.vy*.05):rot).toFixed(2)})`);
-  if(HMA.fall&&HMA.y>250&&!HMA.splash){HMA.splash=1;hmSplashSfx();const s=$('hmSplash');s.setAttribute('transform',`translate(${(x-150).toFixed(0)} 0)`);s.classList.add('on')}
+  $('hmGrp').setAttribute('transform',`translate(${x.toFixed(1)} ${(HMA.y+bob).toFixed(1)}) rotate(${(HMA.fall?Math.min(35,HMA.vy*.05):rot).toFixed(2)}) scale(${(HMA.k||1).toFixed(3)})`);
+  if(HMA.fall&&HMA.y>255&&!HMA.splash){HMA.splash=1;hmSplashSfx();const s=$('hmSplash');s.setAttribute('transform',`translate(${(x-150).toFixed(0)} 0)`);s.classList.add('on')}
   HMA.raf=requestAnimationFrame(step)};
  HMA.raf=requestAnimationFrame(step)}
 function hmSceneUpdate(popIdx){const left=HM_MAX-HM.bad.length;
@@ -2527,7 +2527,7 @@ function hmSceneUpdate(popIdx){const left=HM_MAX-HM.bad.length;
  $('hmRope').style.display=left>0||HM.win?'':'none';
  $('hmDeo').classList.toggle('happy',HM.done&&HM.win)}
 function hmUI(){const left=HM_MAX-HM.bad.length,showHint=!HM.done&&left<=1;
- $('hmTitle').textContent=L2("Deongi'yi Kurtar",'덩이맨');$('hmWins').textContent=`🏆 ${S.hmw||0}`;
+ $('hmTitle').textContent=L2("Deongi'yi Kurtar",'덩이맨');$('hmWins').textContent='';
  const sylTxt=[...HM.ko],bx=HM.syl.map((p,i)=>{const all=[p.c,...p.v,...p.j];
   if(all.every(x=>HM.got.has(x)))return `<span class="hmbox full" lang="ko">${esc(sylTxt[i])}</span>`;
   if(HM.done&&HM.show)return `<span class="hmbox rev" lang="ko">${esc(sylTxt[i])}</span>`;
@@ -2542,7 +2542,7 @@ function hmUI(){const left=HM_MAX-HM.bad.length,showHint=!HM.done&&left<=1;
   (showHint?`<div class="hmhint">💡 ${L2('Son balon! İpucu','마지막 풍선! 힌트')}: <b>${esc(HM.tr)}</b></div>`:'')+
   `<div class="wdkb">${kb}</div>`}
 // sonuç penceresi: kelime, dinle düğmesi, anlam, eş kelimeler ve örnekler (otomatik okuma yok)
-function hmPopup(){const p=$('hmPop');if(!p)return;if(!(HM&&HM.done&&HM.show)){p.hidden=true;return}
+function hmPopup(){const p=$('hmPop');if(!p)return;if(!(HM&&HM.done&&HM.show)){p.hidden=true;return}HMM.stop();
  let rows='';try{const hit=ALL.find(x=>x.ko===HM.ko);if(hit)rows=(hit.pairs||[]).slice(0,4).map(q=>`<div class="hmex"><span lang="ko">${esc(q.ko)}</span><button class="say sm" data-say="${esc(q.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button><small>${esc(q.tr)}</small></div>`).join('')}catch(e){}
  p.innerHTML=`<div class="hmcard ${HM.win?'win':'lose'}"><b class="hmres">${HM.win?L2('Deongi kurtuldu! 🎈','덩이를 구했어요! 🎈'):L2('Eyvah, Deongi suya düştü! 💦','앗, 덩이가 물에 빠졌어요! 💦')}</b>
   <div class="wdans"><span lang="ko">${esc(HM.ko)}</span><button class="say" data-say="${esc(HM.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div class="wdtr">${esc(HM.tr)}</div>
@@ -2556,7 +2556,40 @@ let hmAC=null;function hmSplashSfx(){if(S.sfx===false)return;try{const c=hmAC||(
  const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.85);src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);
  [0,.12,.22,.36].forEach((dt,i)=>{const o=c.createOscillator(),og=c.createGain(),s0=t+.18+dt,f0=700-i*90;o.type='sine';o.frequency.setValueAtTime(f0,s0);o.frequency.exponentialRampToValueAtTime(f0*1.9,s0+.08);
   og.gain.setValueAtTime(.0001,s0);og.gain.exponentialRampToValueAtTime(.16,s0+.01);og.gain.exponentialRampToValueAtTime(.0001,s0+.11);o.connect(og);og.connect(c.destination);o.start(s0);o.stop(s0+.13)})}catch(e){}}
-function hmRender(){$('hmBody').innerHTML=`<div class="hmscene">${hmSceneSVG()}</div><div class="hmui" id="hmUI"></div>`;hmSceneUpdate();hmUI();hmAnimStart()}
+// 덩이맨 müziği: Hicaz makamında saz + darbuka (9/8 aksak), yanlış sayısı arttıkça hızlanır. Sonuç penceresinde susar.
+const HMM=(()=>{let c=null,master=null,timer=0,next=0,step=0,on=false;
+ const HZ=[0,1,4,5,7,8,10,12,13,16],root=146.83;// D3 tabanlı Hicaz (D Eb F# G A Bb C D Eb F#)
+ const MEL=[7,null,8,7,5,null,4,5,4, 2,null,4,5,7,null,5,4,2, 0,2,1,null,0,null,2,4,5, 7,8,9,8,7,5,4,2,1];
+ const f=n=>root*Math.pow(2,HZ[((n%10)+10)%10]/12+Math.floor(n/10));
+ function nz(t,d,fr,q,g){const b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;
+  const s=c.createBufferSource();s.buffer=b;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fr;bp.Q.value=q;const gg=c.createGain();
+  gg.gain.setValueAtTime(g,t);gg.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(bp);bp.connect(gg);gg.connect(master);s.start(t)}
+ function doum(t){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(52,t+.18);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g);g.connect(master);o.start(t);o.stop(t+.27)}
+ function tek(t,v){nz(t,.05,3200,1.2,.32*v);const o=c.createOscillator(),g=c.createGain();o.frequency.value=780;g.gain.setValueAtTime(.08*v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g);g.connect(master);o.start(t);o.stop(t+.05)}
+ function saz(t,fr,d){[1,1.004].forEach((k,i)=>{const o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=fr*k*(i?2:1)/(i?2:1);
+  lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(700,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(i?.05:.09,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(lp);lp.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)})}
+ function drone(t,d){const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=root/2;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.07,t+.05);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+ function sched(){const bpm=150+((HM&&HM.bad.length)||0)*10,e=60/bpm/2;
+  while(next<c.currentTime+.12){const s=step%9,bar=Math.floor(step/9)%4;
+   if(s===0||s===4)doum(next);if(s===2||s===6||s===7)tek(next,1);if(s===8)tek(next,.5);if(s===0)drone(next,e*9);
+   const m=MEL[(bar*9+s)%MEL.length];if(m!=null)saz(next,f(m),e*1.6);
+   next+=e;step++}}
+ function vol(){return (S.vol/100)*.55}
+ return{start(){if(!S.music||on)return;try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();
+   master=c.createGain();master.gain.value=0;master.gain.linearRampToValueAtTime(vol(),c.currentTime+.4);master.connect(c.destination);on=true;step=0;next=c.currentTime+.08;timer=setInterval(sched,25);sched()}catch(e){}},
+  stop(){if(!on)return;on=false;clearInterval(timer);try{const m=master;m.gain.cancelScheduledValues(c.currentTime);m.gain.setValueAtTime(m.gain.value,c.currentTime);m.gain.linearRampToValueAtTime(0,c.currentTime+.3);setTimeout(()=>{try{m.disconnect()}catch(e){}},400)}catch(e){}}}})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)HMM.stop();else if(HM&&!$('hman').hidden&&!HM.done)HMM.start()});
+// sahneyi ekran oranına uydur: balonlar ve deniz her zaman görünür
+let hmTop=0;
+function hmFit(){const sc=document.querySelector('#hman .hmscene');if(!sc)return;const sv=sc.querySelector('svg.hmsvg');const W=sc.clientWidth,H=sc.clientHeight;if(!sv||!W||!H)return;
+ const vh=Math.max(250,300*H/W);hmTop=420-vh;sv.setAttribute('viewBox',`0 ${hmTop.toFixed(1)} 300 ${vh.toFixed(1)}`);
+ const ist=$('hmIst');if(ist){ist.setAttribute('y',hmTop.toFixed(1));ist.setAttribute('height',(380-hmTop).toFixed(1))}
+ const bg=$('hmBg');if(bg){bg.setAttribute('y',(hmTop-10).toFixed(1));bg.setAttribute('height',(440-hmTop).toFixed(1))}}
+let hmRO=null;
+function hmRender(){$('hmBody').innerHTML=`<div class="hmscene">${hmSceneSVG()}</div><div class="hmui" id="hmUI"></div>`;hmFit();hmSceneUpdate();hmUI();hmAnimStart();
+ try{if(hmRO)hmRO.disconnect();hmRO=new ResizeObserver(()=>hmFit());hmRO.observe(document.querySelector('#hman .hmscene'))}catch(e){}
+ if(!HM.done)HMM.start();else HMM.stop()}
 function hmKey(k){if(!HM||HM.done||HM.got.has(k)||HM.bad.includes(k))return;let pop=null;
  if(HM.need.has(k)){HM.got.add(k);try{BGM.sfx('ok')}catch(e){}}else{HM.bad.push(k);pop=HM_MAX-HM.bad.length;try{BGM.sfx('no')}catch(e){}}
  const win=[...HM.need].every(x=>HM.got.has(x)),lose=HM.bad.length>=HM_MAX;
@@ -2569,7 +2602,7 @@ $('hmPop').addEventListener('click',e=>{const sp=e.target.closest('[data-say]');
 $('hmBody').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){hmKey(k.dataset.k);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
  if(e.target.closest('#hmHome'))hmClose()});
-function hmClose(){HM=null;$('hmPop').hidden=true;show('home');renderHome()}
+function hmClose(){HMM.stop();HM=null;$('hmPop').hidden=true;show('home');renderHome()}
 $('hmQuit').onclick=hmClose;
 // lobide Deongi'nin solunda balon düğmesi
 function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&&window.NOUNS.length);b.hidden=!on;if(!on)return;
