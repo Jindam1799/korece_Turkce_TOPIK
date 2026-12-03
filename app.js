@@ -499,7 +499,8 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('');
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
  {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
- renderDayPill();fbLabels();renderDqBtn();goalHomeCheer();
+ renderDayPill();fbLabels();goalHomeCheer();
+ if(dqInviteOn())setTimeout(()=>{if(!$('home').hidden&&!$('cheer').classList.contains('show'))cheer()},1400);
 }
 $('selLv').onchange=e=>{if(e.target.value==='__A0'){e.target.value=S.lv;openHangul();return}S.lv=e.target.value;S.unit='all';save();renderHome()};
 // ---------- A0 · Hangul: harfler, sesler ve örnek kelimeler ----------
@@ -1597,7 +1598,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.32','2026-12-03',{tr:["Günün Quiz'i artık günde 1 soru; konu her gün rastgele (atasözü, deyim, Kore kültürü ya da Türkiye–Kore)"],ko:['오늘의 퀴즈는 하루 1문제, 주제는 날마다 무작위 (속담·사자성어·한국 상식·튀르키예-한국)']}],
+ ['9.32','2026-12-03',{tr:["Günün Quiz'i artık günde 1 soru; konu her gün rastgele (atasözü, deyim, Kore kültürü ya da Türkiye–Kore). Deongi'nin konuşma balonuna dokun ve başla!"],ko:['오늘의 퀴즈는 하루 1문제, 주제는 날마다 무작위 (속담·사자성어·한국 상식·튀르키예-한국). 덩이 말풍선을 누르면 시작!']}],
  ['9.31','2026-12-03',{tr:["Günün Quiz'i 📅: her gün herkese aynı 1 soru — Kore atasözünde boşluğu doldur (anlamı ve benzer Türk atasözüyle), dört heceli deyimler (사자성어), Kore kültürü ve Türkiye–Kore tarihi. Cevabı seçince açıklaması gelir.","Meydan oku ⚔️: testi bitirince aynı 10 kelimeyi bağlantıyla arkadaşına gönder; o da çözsün, kim kazandı görün","Deongi kartım 🪪: öğrendiğin kelimeler, çalıştığın günler, çalışma süresi ve serin tek kartta (Ayarlar veya 🔥 rozeti)","Kedilere dokununca artık ses çıkmıyor"],ko:['오늘의 퀴즈 📅: 매일 모두에게 같은 1문제 — 속담 빈칸(뜻과 비슷한 튀르키예 속담), 사자성어, 한국 상식, 튀르키예-한국 역사. 답을 고르면 바로 해설이 나와요.','도전장 ⚔️: 퀴즈를 마치면 같은 10문제를 링크로 친구에게 보내 승부','내 덩이 카드 🪪: 익힌 단어, 공부한 날, 공부 시간, 연속 기록을 한 장에 (설정 또는 🔥 배지)','고양이를 눌러도 이제 소리가 나지 않아요']}],
  ['9.30','2026-12-03',{tr:["İletişim listesine Aslı Hoca'nın YouTube kanalı eklendi (@gumguri_korean)"],ko:['연락처 목록에 아슬르 선생님 유튜브 채널 추가 (@gumguri_korean)']}],
  ['9.29','2026-12-03',{tr:["İletişim: Instagram ve e-posta (KakaoTalk kaldırıldı)","Görüş bildir (Ayarlar): Instagram'dan mesaj at ya da yazıp e-postayla gönder"],ko:['연락처: 인스타그램과 이메일만 남김 (카카오톡 삭제)','의견 보내기(설정): 인스타 DM 또는 이메일']}],
@@ -2067,13 +2068,14 @@ function cheer(tap,line){
  if(nameIntro&&S.name){nameIntro=false;[ko,tr,act]=NM_INTRO[Math.floor(Math.random()*NM_INTRO.length)]}
  else if(tap&&S.name&&Math.random()<.35)[ko,tr,act]=NM_TAP[Math.floor(Math.random()*NM_TAP.length)];
  if(line)[ko,tr,act]=line;
+ let inv=false;if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
  ko=ko.split('{N}').join(PN());tr=tr.split('{N}').join(PN());
- b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`);
+ b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">📅 ${L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);
  b.style.bottom=cheerY()+'px';
  b.classList.remove('show');void b.offsetWidth;b.classList.add('show');mAct(act);
- clearTimeout(chHide);chHide=setTimeout(()=>b.classList.remove('show'),6000);
+ clearTimeout(chHide);chHide=setTimeout(()=>b.classList.remove('show'),inv?9500:6000);
 }
-$('cheer').addEventListener('click',e=>{e.stopPropagation();cheer(true)});
+$('cheer').addEventListener('click',e=>{e.stopPropagation();if($('cheer').classList.contains('dq')&&!dqDone()){$('cheer').classList.remove('show','dq');dqStart();return}cheer(true)});
 setInterval(()=>{if(!document.hidden&&!$('cheer').classList.contains('show'))cheer()},10000);
 
 // ---------- isim etiketi + isim değiştirme ----------
@@ -2412,14 +2414,10 @@ function dqBuild(d){const D=window.DAILY;if(!D)return[];
  else q.opts=seededShuf([0,1,2,3],s0).map(j=>({j,ok:j===q.p.a}));
  return [q]}
 let DQ=null;
-function dqIcon(){return '<svg class="dqi" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="23" rx="5" fill="#fff" stroke="#1f4f8f" stroke-width="2.2"/><path d="M3 12h26" stroke="#1f4f8f" stroke-width="2.2"/><rect x="3" y="6" width="26" height="6" rx="3" fill="#b33a2e"/><path d="M10 3v6M22 3v6" stroke="#1f4f8f" stroke-width="2.4" stroke-linecap="round"/><path d="M16 15.5l1.9 3.8 4.2.6-3 3 .7 4.1-3.8-2-3.8 2 .7-4.1-3-3 4.2-.6z" fill="#f0a030" stroke="#c4561a" stroke-width="1.1" stroke-linejoin="round"/></svg>'}
 function dqDone(){return !!(S.gq&&S.gq.d===dayNo())}
-function renderDqBtn(){const b=$('bDaily');if(!b)return;if(!window.DAILY){b.hidden=true;return}const done=dqDone();
- const q=dqBuild(dayNo())[0];
- b.innerHTML=dqIcon()+`<span class="dqt"><b>${L2("Günün Quiz'i",'오늘의 퀴즈')}</b><small>${L2('Bugünün konusu: ','오늘의 주제: ')}${esc(q?dqCatL(q.cat).split(' · ')[0]:'')}</small></span><span class="dqs${done?(S.gq.sc?' done':' miss'):''}">${done?(S.gq.sc?L2('✓ Doğru','✓ 정답'):L2('✗ Yarın yine!','✗ 내일 또!')):L2('1 soru','1문제')}</span>`}
 function dqCatL(c){const x={prov:['Atasözü','속담'],idiom:['Dört heceli deyim · 사자성어','사자성어'],kr:['Kore kültürü','한국 상식'],trkr:['Türkiye ❤ Kore','튀르키예 ❤ 한국']}[c]||['',''];return L2(x[0],x[1])}
 function dqLabel(q,o){if(q.cat==='prov')return o.lab;if(q.cat==='idiom')return L2(o.x.tr,o.x.ko);return (S.lang==='ko'?q.p.ko:q.p.tr).o[o.j]}
-function dqStart(practice){const d=dayNo();DQ={d,qs:dqBuild(d),i:0,ans:[],ms:0};if(!DQ.qs.length)return;
+function dqStart(){const d=dayNo();DQ={d,qs:dqBuild(d),i:0,ans:[],ms:0};if(!DQ.qs.length)return;
  $('dqTime').textContent='';show('daily');dqAsk()}
 function dqAsk(){const q=DQ.qs[DQ.i];$('dqCount').textContent=fmtDay(DQ.d);$('dqProg').style.width='0%';
  let head='';
@@ -2446,8 +2444,7 @@ $('dqBody').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if
  });
 // yarıda bırakılırsa: en az bir cevap verildiyse kalanlar yanlış sayılır ve günün kaydı kapanır (soruları görüp yeniden başlamayı önler)
 $('dqQuit').onclick=()=>{DQ=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
-$('bDaily').onclick=()=>{if(dqDone()){const g=S.gq;DQ={d:g.d,qs:dqBuild(g.d),i:0,ans:[],ms:0};show('daily');dqAsk();$('dqTime').textContent='';
- const j=g.j!=null?g.j:DQ.qs[0].opts.findIndex(o=>o.ok===!!g.sc);dqAnswer(j<0?0:j,true)}else dqStart(false)};
+function dqInviteOn(){try{return !!window.DAILY&&introDone&&!dqDone()}catch(e){return false}}
 
 // ---------- 도전장 (meydan okuma): normal testin 10 kelimesi + seçenek sırası bağlantıda ----------
 let chIn=null,chRound=null;
