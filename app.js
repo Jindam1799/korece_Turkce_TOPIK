@@ -1488,7 +1488,7 @@ function renderLinks(){
  const h=[];
  if(INSTA)h.push(`<a class="lk ig" href="${esc(chromeURL('https://www.instagram.com/'+encodeURIComponent(INSTA)+'/'))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><span class="tx"><b>Instagram<span class="igs"> · ${t('igSub')}</span></b><small>@${esc(INSTA)}</small></span></a>`);
  if(ASLI_YT){const hd=(ASLI_YT.match(/@[\w.-]+/)||[''])[0];h.push(`<a class="lk yt" href="${esc(chromeURL(ASLI_YT))}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="tx"><b>YouTube<span class="igs"> · ${S.lang==='ko'?'아슬르 선생님 채널':'Aslı ile Korece'}</span></b><small>${esc(hd||'YouTube')}</small></span></a>`)}
- if(CONTACT)h.push(`<a class="lk ml" href="${esc(chromeURL('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CONTACT)+'&su='+encodeURIComponent('덩이')))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="tx"><b>E-mail</b><small>${esc(CONTACT)}</small></span></a>`);
+ if(CONTACT)h.push(`<a class="lk ml" href="${esc('mailto:'+CONTACT+'?subject='+encodeURIComponent('[Deongi TR] '+(S.lang==='ko'?'문의':'Soru')))}" rel="noopener"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="tx"><b>E-mail</b><small>${esc(CONTACT)}</small></span></a>`);
  ['links','linksW','linksN'].forEach(id=>{$(id).innerHTML=h.join('')});
  if(ASLI_YT&&$('asliYt')){const a=$('asliYt');a.href=chromeURL(ASLI_YT);a.hidden=false;const m=ASLI_YT.match(/@[\w.-]+/);if(m)a.querySelector('span').innerHTML='<i class="ytp">YouTube · </i>'+esc(m[0])}
 }
@@ -2243,6 +2243,25 @@ function speak(text,force){
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
+ {id:'dec4-new',date:'2026-12-04',tag:'news',
+  tr:{t:"Yeni: Günün Quiz'i, Deongi'yi Kurtar ve daha fazlası 🎉",b:`<p>Deongi'ye bugün birçok yeni şey geldi:</p><ul>
+<li><b>📜 Günün Quiz'i</b> — Deongi'nin <b>sağındaki ruloya</b> dokun. Her gün herkese aynı 1 soru: Kore atasözü (boşluğu doldur, anlamını ve benzer Türk atasözünü öğren), dört heceli deyim (사자성어), Kore kültürü ya da Türkiye–Kore tarihi. Çözdükten sonra ruloyu açıp açıklamayı tekrar okuyabilirsin.</li>
+<li><b>🎈 Deongi'yi Kurtar</b> — Deongi'nin <b>solundaki balonlara</b> dokun. Günün kelimesini harf harf (ㄱ, ㅏ…) bul. Her yanlışta bir balon patlar, Deongi aşağı iner! Son balonda Türkçe ipucu gelir.</li>
+<li><b>🎯 Günlük hedef</b> — Sağ üstteki halka bugün ne kadar çalıştığını gösterir (test, kart, yazma, Hangıl). Halkaya dokunup hedefi 10 · 20 · 30 · 50 yapabilirsin.</li>
+<li><b>↺ Akıllı tekrar</b> — Yanlış kelimeler <b>Tekrar</b> listesine gider; yarın ve 3 gün sonra yeniden sorulur, 3 kez doğru bilince listeden çıkar. Zamanı gelen 1–2 kelime normal teste de karışır.</li>
+<li><b>⚔️ Meydan oku</b> — Testi <b>10/10</b> bitirirsen aynı 10 kelimeyi bağlantıyla arkadaşına gönder. Kim daha hızlı?</li>
+<li><b>🪪 Deongi kartım</b> — Ayarlar'dan ya da hedef halkasından: öğrendiğin kelimeler, çalıştığın günler ve süre tek kartta. Kartta <b>QR kodu</b> var; paylaşınca bağlantı da kopyalanır, Instagram hikâyesinde <b>Bağlantı çıkartmasına</b> yapıştırabilirsin.</li>
+<li><b>💬 Görüş bildir</b> — Ayarlar'dan Instagram ya da e-postayla bize yaz. Testte bir kelimede hata görürsen <b>⚑ Bu kelimede hata mı var?</b> ile bildir.</li>
+</ul><p>Günün Quiz'i ve Deongi'yi Kurtar <b>bonus oyunlardır</b>: besin vermez, hedefe sayılmaz. Sadece eğlen! 😊</p>`},
+  ko:{t:'새 기능: 오늘의 퀴즈, 덩이맨 그리고 더 많은 것 🎉',b:`<p>오늘 덩이에 새 기능이 많이 생겼어요:</p><ul>
+<li><b>📜 오늘의 퀴즈</b> — 덩이 <b>오른쪽 두루마리</b>를 눌러요. 매일 모두에게 같은 1문제: 속담 빈칸(뜻과 비슷한 튀르키예 속담까지), 사자성어, 한국 상식, 튀르키예–한국 역사. 푼 뒤에도 두루마리를 펼쳐 해설을 다시 볼 수 있어요.</li>
+<li><b>🎈 덩이맨</b> — 덩이 <b>왼쪽 풍선</b>을 눌러요. 오늘의 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 터지고 덩이가 내려가요! 마지막 풍선에서 튀르키예어 힌트가 나와요.</li>
+<li><b>🎯 오늘의 목표</b> — 오른쪽 위 고리가 오늘 공부량을 보여 줘요(퀴즈·카드·쓰기·한글). 눌러서 목표를 10 · 20 · 30 · 50으로 바꿀 수 있어요.</li>
+<li><b>↺ 똑똑한 복습</b> — 틀린 단어는 <b>복습</b> 목록으로 가고, 내일과 3일 뒤에 다시 나와요. 3번 맞히면 목록에서 빠져요. 때가 된 단어 1~2개는 일반 퀴즈에도 섞여요.</li>
+<li><b>⚔️ 도전장</b> — 퀴즈를 <b>10/10</b>으로 끝내면 같은 10문제를 링크로 친구에게 보내 승부해요.</li>
+<li><b>🪪 내 덩이 카드</b> — 설정이나 목표 고리에서: 익힌 단어, 공부한 날, 공부 시간을 한 장에. 카드에 <b>QR 코드</b>가 있고, 공유하면 링크도 복사돼서 인스타 스토리 <b>링크 스티커</b>에 붙일 수 있어요.</li>
+<li><b>💬 의견 보내기</b> — 설정에서 인스타그램이나 이메일로 보내요. 퀴즈에서 단어 오류를 보면 <b>⚑ 이 단어에 오류가 있나요?</b>로 알려 주세요.</li>
+</ul><p>오늘의 퀴즈와 덩이맨은 <b>보너스 게임</b>이라 양분과 목표에는 들어가지 않아요. 즐겁게만 해요! 😊</p>`}},
  {id:'backup',date:'2026-12-03',tag:'news',
   tr:{t:'Yeni: İlerlemeni başka telefona taşı 💾',b:`<p>Deongi'yi tarayıcıda (Chrome, Safari…) kullandıysan ve şimdi <b>Google Play uygulamasına</b> ya da <b>yeni bir telefona</b> geçiyorsan, ilerlemeni kaybetme!</p><ol><li>Eski yerde: <b>⚙️ Ayarlar</b> → <b>💾 Yedekle · Yükle</b> → <b>📤 Yedek dosyası</b> ile dosyayı kendine gönder (WhatsApp, e-posta…) ya da <b>🔑 Kod göster</b> → <b>Kopyala</b></li><li>Yeni yerde: aynı menüde <b>📥 Dosyadan yükle</b> ya da kodu yapıştırıp <b>Kodla yükle</b></li></ol><p>Seviyen, Deongi, yıldızların ve yanlış kelimelerin aynen taşınır 🌱</p>`},
   ko:{t:'새 기능: 기록을 다른 폰으로 옮기기 💾',b:`<p>브라우저(Chrome, Safari 등)로 덩이를 쓰다가 <b>Google Play 앱</b>이나 <b>새 폰</b>으로 옮긴다면 기록을 잃지 마세요!</p><ol><li>쓰던 곳에서: <b>⚙️ 설정</b> → <b>💾 백업 · 불러오기</b> → <b>📤 백업 파일</b>을 나에게 보내거나 <b>🔑 코드 보기</b> → <b>복사</b></li><li>새로운 곳에서: 같은 메뉴에서 <b>📥 파일에서 불러오기</b> 또는 코드를 붙여 넣고 <b>코드로 불러오기</b></li></ol><p>레벨, 덩이, 별, 틀린 단어가 그대로 옮겨져요 🌱</p>`}},
