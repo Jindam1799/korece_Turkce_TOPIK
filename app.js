@@ -2455,9 +2455,9 @@ $('dqBody').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if
 // yarıda bırakılırsa: en az bir cevap verildiyse kalanlar yanlış sayılır ve günün kaydı kapanır (soruları görüp yeniden başlamayı önler)
 $('dqQuit').onclick=()=>{DQ=null;show('home');renderHome()};
 // ---------- 두루마리 (rulo): bugünkü soruyu yeniden aç, tekrar çöz ve açıklamayı oku (kayıt değişmez) ----------
-function scrollIcon(ok){return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="12" width="28" height="24" rx="2" fill="#f7ecd0" stroke="#7a4520" stroke-width="2"/><path d="M15 19h18M15 24h18M15 29h11" stroke="#c9b68a" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="7" width="38" height="7" rx="3.5" fill="#8a4f26" stroke="#5a3216" stroke-width="1.5"/><rect x="5" y="34" width="38" height="7" rx="3.5" fill="#8a4f26" stroke="#5a3216" stroke-width="1.5"/><circle cx="5" cy="10.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="43" cy="10.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="5" cy="37.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="43" cy="37.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><path d="M30 33l3 9 3-4 3 4 1-9" fill="#b33a2e"/></svg><span class="ck ${ok?'':'no'}">${ok?'✓':'✗'}</span>`}
-function renderScrollBtn(){const b=$('bScroll');if(!b)return;const on=dqDone()&&!!window.DAILY;b.hidden=!on;if(!on)return;
- b.innerHTML=scrollIcon(!!S.gq.sc);b.setAttribute('aria-label',L2("Günün sorusunu yeniden aç","오늘의 문제 다시 보기"));
+function scrollIcon(ok){return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="12" width="28" height="24" rx="2" fill="#f7ecd0" stroke="#7a4520" stroke-width="2"/><path d="M15 19h18M15 24h18M15 29h11" stroke="#c9b68a" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="7" width="38" height="7" rx="3.5" fill="#8a4f26" stroke="#5a3216" stroke-width="1.5"/><rect x="5" y="34" width="38" height="7" rx="3.5" fill="#8a4f26" stroke="#5a3216" stroke-width="1.5"/><circle cx="5" cy="10.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="43" cy="10.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="5" cy="37.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="43" cy="37.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><path d="M30 33l3 9 3-4 3 4 1-9" fill="#b33a2e"/></svg><span class="ck ${ok==null?'new':ok?'':'no'}">${ok==null?'?':ok?'✓':'✗'}</span>`}
+function renderScrollBtn(){const b=$('bScroll');if(!b)return;const on=!!window.DAILY;b.hidden=!on;if(!on)return;const done=dqDone();
+ b.innerHTML=scrollIcon(done?!!S.gq.sc:null);b.setAttribute('aria-label',done?L2("Günün sorusunu yeniden aç","오늘의 문제 다시 보기"):L2("Günün Quiz'i","오늘의 퀴즈"));
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();
   b.style.left=Math.min(hr.width-56,mr.left-hr.left+mr.width/2+52)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderScrollBtn()});
@@ -2467,7 +2467,7 @@ function openScroll(){if(!dqDone())return;const g=S.gq;DQ={d:g.d,qs:dqBuild(g.d)
  dqAsk();$('cheer').classList.remove('show');const w=$('scWrap');w.classList.remove('open');$('mScroll').hidden=false;void w.offsetWidth;
  try{flipSfx(true)}catch(e){}setTimeout(()=>w.classList.add('open'),60)}
 function closeScroll(){const w=$('scWrap');w.classList.remove('open');setTimeout(()=>{$('mScroll').hidden=true;$('scBody').innerHTML='';if(DQ&&DQ.el)DQ=null},450)}
-$('bScroll').addEventListener('click',e=>{e.stopPropagation();openScroll()});
+$('bScroll').addEventListener('click',e=>{e.stopPropagation();$('cheer').classList.remove('show','dq','hm');if(dqDone())openScroll();else dqStart()});
 $('bScroll').addEventListener('pointerdown',e=>e.stopPropagation());
 $('mScroll').addEventListener('click',e=>{if(e.target.id==='mScroll'||e.target.closest('#scX')||e.target.closest('.rod')){closeScroll();return}
  const b=e.target.closest('[data-j]');if(b){dqAnswer(+b.dataset.j);return}
