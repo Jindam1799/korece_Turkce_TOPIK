@@ -2587,12 +2587,23 @@ function hmFit(){const sc=document.querySelector('#hman .hmscene');if(!sc)return
  const ist=$('hmIst');if(ist){ist.setAttribute('y',hmTop.toFixed(1));ist.setAttribute('height',(380-hmTop).toFixed(1))}
  const bg=$('hmBg');if(bg){bg.setAttribute('y',(hmTop-10).toFixed(1));bg.setAttribute('height',(440-hmTop).toFixed(1))}}
 let hmRO=null;
+// balon patlama: keskin 'pat' (yüksek geçiren gürültü) + kısa boğuk vuruş
+function hmPopSfx(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
+ const n=c.createBuffer(1,c.sampleRate*.16,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,5);
+ const s=c.createBufferSource();s.buffer=n;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const g=c.createGain();g.gain.value=.9;s.connect(hp);hp.connect(g);g.connect(c.destination);s.start(t);
+ const o=c.createOscillator(),og=c.createGain();o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(og);og.connect(c.destination);o.start(t);o.stop(t+.18)}catch(e){}}
+// 뾰로롱: yukarı çıkan çan sesleri (doğru harf kısa, kurtarınca uzun)
+function hmSparkle(big){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
+ const notes=big?[1046.5,1318.5,1568,2093,2637,3136]:[1318.5,1760,2349.3];notes.forEach((f,i)=>{const s0=t+i*(big?.07:.055);[1,2.01].forEach((m,j)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
+  g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(j?.04:.16,s0+.006);g.gain.exponentialRampToValueAtTime(.0001,s0+(big?.5:.32));o.connect(g);g.connect(c.destination);o.start(s0);o.stop(s0+.55)})})}catch(e){}}
 function hmRender(){$('hmBody').innerHTML=`<div class="hmscene">${hmSceneSVG()}</div><div class="hmui" id="hmUI"></div>`;hmFit();hmSceneUpdate();hmUI();hmAnimStart();
  try{if(hmRO)hmRO.disconnect();hmRO=new ResizeObserver(()=>hmFit());hmRO.observe(document.querySelector('#hman .hmscene'))}catch(e){}
  if(!HM.done)HMM.start();else HMM.stop()}
 function hmKey(k){if(!HM||HM.done||HM.got.has(k)||HM.bad.includes(k))return;let pop=null;
- if(HM.need.has(k)){HM.got.add(k);try{BGM.sfx('ok')}catch(e){}}else{HM.bad.push(k);pop=HM_MAX-HM.bad.length;try{BGM.sfx('no')}catch(e){}}
+ if(HM.need.has(k)){HM.got.add(k);hmSparkle(false)}else{HM.bad.push(k);pop=HM_MAX-HM.bad.length;hmPopSfx();
+  const sc=document.querySelector('#hman .hmscene');if(sc&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sc.classList.remove('shk');void sc.offsetWidth;sc.classList.add('shk')}}
  const win=[...HM.need].every(x=>HM.got.has(x)),lose=HM.bad.length>=HM_MAX;
+ if(win)setTimeout(()=>hmSparkle(true),120);
  if(win||lose){HM.done=true;HM.win=win;studied(1);if(win){S.hmw=(S.hmw||0)+1;gain(5)}
   if(lose&&HMA){HMA.fall=true;HMA.vy=-60}
   const cur=HM;setTimeout(()=>{if(HM!==cur)return;HM.show=true;hmUI()},win?250:1600)}
