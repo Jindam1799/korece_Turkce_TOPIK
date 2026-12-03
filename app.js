@@ -2527,7 +2527,9 @@ function hmUI(){const left=HM_MAX-HM.bad.length,showHint=!HM.done&&left<=1;
  const sylTxt=[...HM.ko],bx=HM.syl.map((p,i)=>{const all=[p.c,...p.v,...p.j];
   if(all.every(x=>HM.got.has(x)))return `<span class="hmbox full" lang="ko">${esc(sylTxt[i])}</span>`;
   if(HM.done&&HM.show)return `<span class="hmbox rev" lang="ko">${esc(sylTxt[i])}</span>`;
-  const sh=all.filter(x=>HM.got.has(x));return `<span class="hmbox"><small lang="ko">${esc(sh.join(' '))}</small></span>`});
+  // hece içindeki yerine göre: 초성 sol üst, dikey ünlü sağ, yatay ünlü orta alt, 받침 en alt
+  const H='ㅗㅛㅜㅠㅡ',g=x=>HM.got.has(x)?esc(x):'',vh=p.v.filter(x=>H.includes(x)),vv=p.v.filter(x=>!H.includes(x));
+  return `<span class="hmbox hmsyl" lang="ko"><i class="c">${g(p.c)}</i><i class="vv">${vv.map(g).join('')}</i><i class="vh${vv.length?'':' w'}">${vh.map(g).join('')}</i><i class="j">${p.j.map(g).join('')}</i></span>`});
  const used=new Set([...HM.got,...HM.bad]);
  const kb=HM_KEYS.map(r=>`<div class="wdkr">${r.map(k=>`<button class="wdk ${HM.got.has(k)?'g':HM.bad.includes(k)?'b':''}" data-k="${k}"${used.has(k)||HM.done?' disabled':''}>${k}</button>`).join('')}</div>`).join('');
  hmPopup();
