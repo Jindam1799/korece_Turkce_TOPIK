@@ -270,7 +270,7 @@ async function makeShareCard(kind){
  try{const bg=await svgImg(DSC.istSVG(sceneMode).trim(),W,SH);g.drawImage(bg,0,0,W,SH)}catch(e){}
  // Deongi
  try{const a=art().trim(),vb=(a.match(/viewBox="([^"]+)"/)||[,'0 0 200 200'])[1].split(/[ ,]+/).map(Number),mw=kind==='me'?640:700,mh=mw*vb[3]/vb[2];
-  const im=await svgImg(a.replace(/\sclass="[^"]*"/,''),mw,mh);g.drawImage(im,(W-mw)/2,SH-mh-30,mw,mh)}catch(e){}
+  const im=await svgImg(a.replace(/\sclass="[^"]*"/,'').replace(/^(<svg[^>]*>)/,'$1<style>.expression-happy,.expression-lift,.expression-land{display:none}</style>'),mw,mh);g.drawImage(im,(W-mw)/2,SH-mh-30,mw,mh)}catch(e){}
  // konuşma balonu
  let p=praiseCur||['잘했어요!','Aferin sana!'];
  if(kind==='me')p=[`안녕! 나는 ${PN()}!`,`Merhaba! Ben ${PN()}!`];
