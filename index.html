@@ -788,6 +788,26 @@ body.ywide .app{max-width:none}
 .fbk .bkrow,.shr .bkrow{display:flex;gap:8px}.fbk .bkrow>*,.shr .bkrow>*{flex:1}
 .btn3 .rvdone{color:#3f8a5a;border-color:#a9d3b6;background:#f2faf4}
 .box.shr{display:flex;flex-direction:column;gap:10px;align-items:center}.shr img{width:min(100%,250px);aspect-ratio:9/16;border-radius:14px;box-shadow:0 4px 16px rgba(31,79,143,.25);background:#bfe2f2}.shr .bkrow{width:100%}
+/* günün quiz'i */
+.dqbtn{flex:none;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#fff6e3,#fffaf0);border:1.5px solid #e2b75a;border-radius:16px;padding:7px 12px;text-align:left;min-height:48px;color:#24467a}
+.dqbtn .dqi{width:32px;height:32px;flex:none}.dqbtn .dqt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.dqbtn .dqt b{font-size:15px}.dqbtn .dqt small{font-size:11.5px;color:#5b6b85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dqbtn .dqs{flex:none;font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px;background:#b33a2e;color:#fff}.dqbtn .dqs.done{background:#3f8a5a}
+.dqbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 8px}
+.dqcat{align-self:flex-start;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e8f0fa;color:#24467a}.dqcat.prov{background:#fff3e0;color:#a4460f}.dqcat.idiom{background:#f3ecfb;color:#6b3fa0}.dqcat.trkr{background:#fde8e6;color:#b33a2e}
+.dqq{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 14px;text-align:center}
+.dqq .ko{font-size:24px;font-weight:900;line-height:1.45;word-break:keep-all;color:#1f2d4a}.dqq .ko i{display:inline-block;min-width:2.6em;border-bottom:3px solid #e2b75a;font-style:normal;color:#b33a2e}
+.dqq .hj{display:block;font-size:15px;color:#8a97ab;margin-top:2px;letter-spacing:.1em}.dqq .tx{font-size:18px;font-weight:800;line-height:1.45;color:#1f2d4a}.dqq .ins{font-size:13px;color:#5b6b85;font-weight:700;margin-bottom:6px}
+.dqans{display:grid;gap:8px}.dqans .answer{min-height:52px}
+.dqx{background:#fffaf0;border:2px solid #e2b75a;border-radius:16px;padding:12px 14px;text-align:left;line-height:1.5;font-size:14.5px}
+.dqx .full{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;color:#1f4f8f;margin-bottom:4px;word-break:keep-all}.dqx .eq{margin-top:6px;font-weight:700;color:#a4460f}.dqx .eq b{color:#5b6b85;font-weight:800;font-size:12.5px;display:block}
+.dqres{text-align:center}.dqres .big{font-size:42px;font-weight:900;color:#1f4f8f;line-height:1.1}.dqres .tm{font-size:15px;font-weight:800;color:#5b6b85}
+.dqlist{display:grid;gap:6px;text-align:left}.dqlist div{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px;line-height:1.4}.dqlist .m{flex:none;font-weight:900}.dqlist .ok .m{color:#3f8a5a}.dqlist .no .m{color:#b33a2e}
+.dqnote{font-size:12.5px;color:#5b6b85;font-weight:700}
+/* meydan okuma */
+.chbtn{flex:none;width:100%;min-height:46px;border-radius:14px;border:2px solid #b33a2e;background:#fff4f2;color:#b33a2e;font-weight:900;font-size:15px}
+.rch{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:#fff;border:2px solid #1f4f8f;border-radius:16px;padding:8px 10px;text-align:center}
+.rch .p b{display:block;font-size:20px;color:#1f4f8f}.rch .p small{font-size:11.5px;color:#5b6b85;font-weight:700}.rch .vs{font-weight:900;color:#b33a2e}.rch .res{grid-column:1/-1;font-weight:900;font-size:15px;color:#a4460f}
+.box.chm{text-align:center}.chm .chart{width:120px;height:120px;margin:0 auto}.chm .chart svg{width:100%;height:100%}.chm .bkrow{display:flex;gap:8px;margin-top:10px}.chm .bkrow>*{flex:1}
 </style>
 </head>
 <body>
@@ -833,6 +853,7 @@ body.ywide .app{max-width:none}
   </div>
   <button class="progbtn" id="bProg"><span class="pt"><b data-t="myProg"></b><small id="progSmall"></small></span><span class="pbar"><i id="progBar"></i></span><span class="arr">›</span></button>
   <div class="sel2"><select id="selLv" data-al="level"></select><select id="selUnit" data-al="unit"></select></div>
+  <button class="dqbtn" id="bDaily" type="button"></button>
   <div class="btn3"><button class="primary" id="bStart"></button><button class="secondary" id="bCards"></button><button class="secondary" id="bYaz"></button><button class="secondary" id="bReview"></button></div>
   <button class="hfoot" id="hFoot" type="button"></button>
  </section>
@@ -921,6 +942,11 @@ body.ywide .app{max-width:none}
   <div class="rvacts"><button id="rvPrev" aria-label="‹">‹</button><button class="del" id="rvDel"></button><button class="ok" id="rvOk"></button><button id="rvNext" aria-label="›">›</button></div>
  </section>
 
+ <section class="screen" id="daily" hidden>
+  <div class="gtop"><button class="icon" id="dqQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><div class="line gp"><i id="dqProg"></i></div><span class="count" id="dqCount"></span><span class="xp" id="dqTime"></span></div>
+  <div class="dqbody" id="dqBody"></div>
+ </section>
+
  <section class="screen" id="result" hidden>
   <div class="rhead"><div class="rmini" id="rMini"></div><div class="rpraise" id="rPraise"></div><h2 id="rTitle"></h2><p class="tiny" id="rSub" style="margin:2px 0 0"></p></div>
   <div class="rstats">
@@ -928,10 +954,12 @@ body.ywide .app{max-width:none}
    <div><strong id="rXp"></strong><span data-t="nutrient"></span></div>
    <div><strong id="rStreak"></strong><span id="rL3"></span></div>
   </div>
+  <div class="rch" id="rCh" hidden></div>
   <button class="rgoal" id="rGoal" type="button"></button>
   <p class="tiny" style="margin:0;font-weight:800" data-t="mistakes"></p>
   <div class="rlist" id="rList"></div>
   <div class="btns rbtns"><button class="primary" id="rHome"></button><button class="secondary" id="rRetry"></button><button class="secondary rshare" id="rShare" type="button"></button></div>
+  <button class="chbtn" id="rChal" type="button" hidden></button>
  </section>
 
  <div class="guide" id="guide" hidden>
@@ -1018,6 +1046,7 @@ body.ywide .app{max-width:none}
   <button class="greplay" id="bGuide"><span class="gplay">▶</span><span data-t="guideBtn"></span></button>
   <h3 data-t="lang"></h3><div class="lang" style="width:max-content"><button data-lang="tr">Türkçe</button><button data-lang="ko">한국어</button></div>
   <h3 id="goalH"></h3><div class="chips" id="goalChips"></div>
+  <div class="chips" style="margin-top:6px"><button class="chip" id="bMe" type="button"></button></div>
   <h3 data-t="roundSize"></h3><div class="chips" id="sizeChips"></div>
   <h3 data-t="timeLimit"></h3><div class="chips"><button class="chip" id="bTimer"></button></div>
   <h3 data-t="sound"></h3><div class="chips"><button class="chip" id="bAuto"></button><button class="chip" id="bSfx"></button><button class="chip" id="bTest" data-t="test"></button></div>
@@ -1052,7 +1081,14 @@ body.ywide .app{max-width:none}
   <div class="dyweek" id="dyWeek"></div>
   <h3 id="dyGH"></h3><div class="chips" id="dyGoal"></div>
   <p class="tiny dynote" id="dyNote"></p>
+  <button class="secondary" id="dyMe" style="width:100%;margin-bottom:8px"></button>
   <button class="primary" id="dyOk"></button>
+ </div></div>
+
+<div class="modal" id="mCh" hidden><div class="box chm">
+  <div class="chart" id="chArt"></div>
+  <h2 id="chT"></h2><p class="tiny" id="chSub"></p>
+  <div class="bkrow"><button class="primary" id="chGo"></button><button class="secondary" id="chNo"></button></div>
  </div></div>
 
 <div class="modal" id="mFb" hidden><div class="box fbk">
@@ -1076,21 +1112,22 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=207"></script>
-<script src="char.js?v=207"></script>
-<script src="data/a12.js?v=207"></script>
-<script src="data/b11.js?v=207"></script>
-<script src="data/b12.js?v=207"></script>
-<script src="data/b21.js?v=207"></script>
-<script src="data/b22.js?v=207"></script>
-<script src="data/c12.js?v=207"></script>
-<script src="data/topik1.js?v=207"></script>
-<script src="data/topik2.js?v=207"></script>
-<script src="data/hanja.js?v=207"></script>
-<script src="data/new_words.js?v=207"></script>
-<script src="data/a0.js?v=207"></script>
-<script src="scenes.js?v=207"></script>
-<script src="app.js?v=207"></script>
+<script src="config.js?v=208"></script>
+<script src="char.js?v=208"></script>
+<script src="data/a12.js?v=208"></script>
+<script src="data/b11.js?v=208"></script>
+<script src="data/b12.js?v=208"></script>
+<script src="data/b21.js?v=208"></script>
+<script src="data/b22.js?v=208"></script>
+<script src="data/c12.js?v=208"></script>
+<script src="data/topik1.js?v=208"></script>
+<script src="data/topik2.js?v=208"></script>
+<script src="data/hanja.js?v=208"></script>
+<script src="data/new_words.js?v=208"></script>
+<script src="data/a0.js?v=208"></script>
+<script src="data/daily.js?v=208"></script>
+<script src="scenes.js?v=208"></script>
+<script src="app.js?v=208"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
