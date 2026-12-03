@@ -499,8 +499,8 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('');
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
  {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
- renderDayPill();fbLabels();goalHomeCheer();renderScrollBtn();renderWdBtn();
- if(dqInviteOn()||wdInviteOn())setTimeout(()=>{if(!$('home').hidden&&!$('cheer').classList.contains('show'))cheer()},1400);
+ renderDayPill();fbLabels();goalHomeCheer();renderScrollBtn();
+ if(dqInviteOn())setTimeout(()=>{if(!$('home').hidden&&!$('cheer').classList.contains('show'))cheer()},1400);
 }
 $('selLv').onchange=e=>{if(e.target.value==='__A0'){e.target.value=S.lv;openHangul();return}S.lv=e.target.value;S.unit='all';save();renderHome()};
 // ---------- A0 · Hangul: harfler, sesler ve örnek kelimeler ----------
@@ -950,7 +950,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','wordle'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz')}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz')}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -1598,7 +1598,6 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.35','2026-12-03',{tr:["Gizli Kelime 🟩🟨 (Korece Wordle): Deongi'nin solundaki kelime tahtasına dokun. İpucu olarak Türkçe anlamı verilir; 2–3 heceli Korece ismi harf harf (ㄱ, ㅏ…) 6 denemede bul. Her gün herkese aynı kelime, sonucu 🟩 karelerle paylaş!"],ko:['숨은 단어 🟩🟨 (한글 워들): 덩이 왼쪽의 글자판을 눌러요. 튀르키예어 뜻을 힌트로 2~3글자 명사를 자모 단위로 6번 안에 맞혀요. 매일 모두 같은 단어, 결과는 🟩 네모로 공유!']}],
  ['9.34','2026-12-03',{tr:["Rulo: ✕ düğmesine ya da tahta çubuklara dokunarak soruyu çözmeden de kapatabilirsin"],ko:['두루마리: ✕ 버튼이나 나무 막대를 눌러 문제를 풀지 않아도 닫을 수 있어요']}],
  ['9.33','2026-12-03',{tr:["Günün sorusunu çözdükten sonra Deongi'nin yanında bir rulo 📜 belirir: dokun, rulo açılsın; soruyu tekrar çöz ve açıklamayı oku (kayıt değişmez)"],ko:['오늘의 문제를 풀면 덩이 옆에 두루마리 📜가 나타나요. 누르면 두루마리가 펼쳐지며 문제를 다시 풀고 해설을 볼 수 있어요 (기록은 그대로)']}],
  ['9.32','2026-12-03',{tr:["Günün Quiz'i artık günde 1 soru; konu her gün rastgele (atasözü, deyim, Kore kültürü ya da Türkiye–Kore). Deongi'nin konuşma balonuna dokun ve başla!"],ko:['오늘의 퀴즈는 하루 1문제, 주제는 날마다 무작위 (속담·사자성어·한국 상식·튀르키예-한국). 덩이 말풍선을 누르면 시작!']}],
@@ -2071,15 +2070,14 @@ function cheer(tap,line){
  if(nameIntro&&S.name){nameIntro=false;[ko,tr,act]=NM_INTRO[Math.floor(Math.random()*NM_INTRO.length)]}
  else if(tap&&S.name&&Math.random()<.35)[ko,tr,act]=NM_TAP[Math.floor(Math.random()*NM_TAP.length)];
  if(line)[ko,tr,act]=line;
- let inv=false,invW=false;if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
- else if(!tap&&!line&&wdInviteOn()){inv=invW=true;[ko,tr,act]=['오늘의 숨은 단어도 찾아볼까?','Bugünün gizli kelimesini bulalım mı?','excited']}
+ let inv=false;if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
  ko=ko.split('{N}').join(PN());tr=tr.split('{N}').join(PN());
- b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">📅 ${L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);b.classList.toggle('wd',invW);
+ b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">📅 ${L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);
  b.style.bottom=cheerY()+'px';
  b.classList.remove('show');void b.offsetWidth;b.classList.add('show');mAct(act);
  clearTimeout(chHide);chHide=setTimeout(()=>b.classList.remove('show'),inv?9500:6000);
 }
-$('cheer').addEventListener('click',e=>{e.stopPropagation();const c=$('cheer');if(c.classList.contains('wd')&&!wdDone()){c.classList.remove('show','dq','wd');wdOpen();return}if(c.classList.contains('dq')&&!dqDone()){c.classList.remove('show','dq');dqStart();return}cheer(true)});
+$('cheer').addEventListener('click',e=>{e.stopPropagation();const c=$('cheer');if(c.classList.contains('dq')&&!dqDone()){c.classList.remove('show','dq');dqStart();return}cheer(true)});
 setInterval(()=>{if(!document.hidden&&!$('cheer').classList.contains('show'))cheer()},10000);
 
 // ---------- isim etiketi + isim değiştirme ----------
@@ -2395,7 +2393,7 @@ renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // ---------- 공부 기록: 공부한 날 · 공부 시간 (çalışma günleri ve süresi, 2026-12-03'ten itibaren) ----------
 let lastInput=Date.now();['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastInput=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.hidden||Date.now()-lastInput>60000)return;
- if(['game','cards','hlesson','yaz','daily','hangul','prog','wordle'].some(id=>{const e=$(id);return e&&!e.hidden})){S.tsec+=5;if(S.tsec%60===0)save()}},5000);
+ if(['game','cards','hlesson','yaz','daily','hangul','prog'].some(id=>{const e=$(id);return e&&!e.hidden})){S.tsec+=5;if(S.tsec%60===0)save()}},5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 function bestStreak(){const a=[...new Set(S.days)].sort((x,y)=>x-y);let b=0,c=0,p=null;for(const d of a){c=p!=null&&d===p+1?c+1:1;b=Math.max(b,c);p=d}return b}
 function wordsLearned(){return Object.values(S.mem||{}).filter(m=>m&&m.c>0).length}
@@ -2469,64 +2467,6 @@ $('mScroll').addEventListener('click',e=>{if(e.target.id==='mScroll'||e.target.c
  const b=e.target.closest('[data-j]');if(b){dqAnswer(+b.dataset.j);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
  if(e.target.closest('.dqok'))closeScroll()});
-// ---------- 숨은 단어 (Gizli Kelime · 한글 워들): her gün herkese aynı 2–3 heceli isim, ipucu = Türkçe anlam ----------
-const WD_VS={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
-function wdSyl(ch){const [c,v,...j]=jamo(ch);return [c,...[...(WD_VS[v]||v)],...j]}
-function wdWord(d){const W=window.WORDLE;if(!W||!W.length)return null;const n=W.length,g=d-20788,cyc=Math.floor(g/n),perm=seededShuf([...Array(n).keys()],777+cyc*104729);
- const [ko,tr]=W[perm[((g%n)+n)%n]],groups=[...ko].map(wdSyl);return {ko,tr,groups,flat:groups.flat()}}
-function wdDone(){return !!(S.wd&&S.wd.d===dayNo()&&S.wd.done)}
-function wdScore(g,a){const r=Array(a.length).fill('b'),left={};a.forEach((x,i)=>{if(g[i]===x)r[i]='g';else left[x]=(left[x]||0)+1});
- g.forEach((x,i)=>{if(r[i]!=='g'&&left[x]){r[i]='y';left[x]--}});return r}
-const WD_KEYS=[['ㅂ','ㅈ','ㄷ','ㄱ','ㅅ','ㅛ','ㅕ','ㅑ','ㅐ','ㅔ'],['ㅁ','ㄴ','ㅇ','ㄹ','ㅎ','ㅗ','ㅓ','ㅏ','ㅣ'],['ㅋ','ㅌ','ㅊ','ㅍ','ㅠ','ㅜ','ㅡ','⌫'],['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ','ㅒ','ㅖ','↵']];
-let WDG=null;
-function wdOpen(){const d=dayNo(),w=wdWord(d);if(!w)return;if(!S.wd||S.wd.d!==d)S.wd={d,g:[],done:false,win:false};
- WDG={w,cur:[]};$('cheer').classList.remove('show');show('wordle');wdRender()}
-function wdRender(){const w=WDG.w,st=S.wd,N=w.flat.length,ko=S.lang==='ko';
- $('wdTitle').textContent=L2('Gizli Kelime','숨은 단어');$('wdDate').textContent=fmtDay(st.d);
- const rows=[];for(let r=0;r<6;r++){const g=st.g[r]?[...st.g[r]]:r===st.g.length&&!st.done?WDG.cur:[],sc=st.g[r]?wdScore([...st.g[r]],w.flat):null;
-  let k=0,h='';w.groups.forEach(gr=>{h+='<span class="wdsy">'+gr.map(()=>{const i=k++,ch=g[i]||'';return `<i class="${sc?sc[i]:ch?'f':''}">${esc(ch)}</i>`}).join('')+'</span>'});
-  rows.push(`<div class="wdrow${r===st.g.length&&!st.done?' now':''}">${h}</div>`)}
- const best={};st.g.forEach(gs=>{const s=wdScore([...gs],w.flat);[...gs].forEach((x,i)=>{const o={g:3,y:2,b:1}[s[i]];if(!best[x]||best[x]<o)best[x]=o})});
- const kb=WD_KEYS.map(row=>`<div class="wdkr">${row.map(k=>`<button class="wdk${k==='⌫'||k==='↵'?' wide':''} ${['','b','y','g'][best[k]||0]}" data-k="${k}">${k==='↵'?L2('Gir','입력'):k}</button>`).join('')}</div>`).join('');
- let end='';
- if(st.done){let pairs='';try{const hit=ALL.find(x=>x.ko===w.ko);if(hit)pairs=(hit.pairs||[]).slice(0,2).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('')}catch(e){}
-  end=`<div class="wdend ${st.win?'win':'lose'}"><b>${st.win?L2(`Buldun! ${st.g.length}/6 🎉`,`찾았어요! ${st.g.length}/6 🎉`):L2('Bu sefer olmadı, yarın yine!','아쉬워요, 내일 또 도전!')}</b>
-   <div class="wdans"><span lang="ko">${esc(w.ko)}</span><button class="say sm" data-say="${esc(w.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div class="wdtr">${esc(w.tr)}</div>${pairs?`<div class="wdpairs" lang="ko">${pairs}</div>`:''}
-   <div class="bkrow"><button class="secondary" id="wdShare">${L2('Paylaş 🟩','공유 🟩')}</button><button class="primary" id="wdHome">${esc(t('home'))}</button></div><p class="dqnote" style="text-align:center">${L2('Yarın yeni bir gizli kelime!','내일 새 단어가 나와요!')}</p></div>`}
- $('wdBody').innerHTML=`<div class="wdhint"><small>${L2('İpucu · Türkçe anlamı','힌트 · 튀르키예어 뜻')}</small><b>${esc(w.tr)}</b><span>${L2(`${w.groups.length} hece · ${N} harf`,`${w.groups.length}글자 · 자모 ${N}개`)}</span></div>`+
-  `<div class="wdboard">${rows.join('')}</div><p class="wdmsg" id="wdMsg"></p>`+(st.done?end:`<div class="wdkb">${kb}</div>`)}
-function wdMsg(m){const e=$('wdMsg');if(e){e.textContent=m;clearTimeout(wdMsg.t);wdMsg.t=setTimeout(()=>{if($('wdMsg'))$('wdMsg').textContent=''},2200)}}
-function wdKey(k){if(!WDG||S.wd.done)return;const N=WDG.w.flat.length;
- if(k==='⌫'){WDG.cur.pop();wdRender();return}
- if(k==='↵'){if(WDG.cur.length<N){wdMsg(L2(`${N} harf gerekli`,`자모 ${N}개를 채워 주세요`));const r=document.querySelector('.wdrow.now');if(r){r.classList.remove('shk');void r.offsetWidth;r.classList.add('shk')}return}
-  const g=WDG.cur.join(''),win=g===WDG.w.flat.join('');S.wd.g.push(g);WDG.cur=[];
-  if(win||S.wd.g.length>=6){S.wd.done=true;S.wd.win=win;studied(1);if(win)gain(10);played=true;try{BGM.sfx(win?'ok':'no')}catch(e){}setTimeout(()=>speak(WDG.w.ko,true),500)}
-  save();wdRender();return}
- if(WDG.cur.length<N){WDG.cur.push(k);wdRender()}}
-$('wdBody').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){wdKey(k.dataset.k);return}
- const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
- if(e.target.closest('#wdHome')){wdClose();return}
- if(e.target.closest('#wdShare'))wdShare()});
-document.addEventListener('keydown',e=>{if(!WDG||$('wordle').hidden)return;if(e.key==='Backspace')wdKey('⌫');else if(e.key==='Enter')wdKey('↵')});
-function wdClose(){WDG=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}}
-$('wdQuit').onclick=wdClose;
-async function wdShare(){const st=S.wd,w=WDG&&WDG.w||wdWord(st.d);if(!w)return;
- const grid=st.g.map(gs=>{const s=wdScore([...gs],w.flat);let k=0;return w.groups.map(gr=>gr.map(()=>({g:'🟩',y:'🟨',b:'⬜'})[s[k++]]).join('')).join(' ')}).join('\n');
- const text=`덩이 · ${L2('Gizli Kelime','숨은 단어')} ${fmtDay(st.d)} ${st.win?st.g.length:'X'}/6\n${grid}\n`;
- if(navigator.share){try{await navigator.share({text:text+URL0});return}catch(e){if(e&&e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(text+URL0);const b=$('wdShare');if(b)b.textContent=L2('✓ Kopyalandı','✓ 복사했어요')}catch(e){}}
-// lobideki kelime tahtası (Deongi'nin solunda)
-function wdIcon(){const st=S.wd&&S.wd.d===dayNo()?S.wd:null,done=st&&st.done;
- return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="32" rx="6" fill="#b9814f" stroke="#5a3216" stroke-width="2"/><rect x="8" y="13" width="15" height="11" rx="2.5" fill="#3f8a5a"/><rect x="25" y="13" width="15" height="11" rx="2.5" fill="#e2b75a"/><rect x="8" y="26" width="15" height="11" rx="2.5" fill="#fffaf0"/><rect x="25" y="26" width="15" height="11" rx="2.5" fill="#3f8a5a"/><text x="15.5" y="22" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Noto Sans KR,sans-serif">ㄱ</text><text x="32.5" y="22" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Noto Sans KR,sans-serif">ㅏ</text><text x="15.5" y="35" text-anchor="middle" font-size="9" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">?</text><text x="32.5" y="35" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Noto Sans KR,sans-serif">ㅇ</text></svg>`+
-  `<span class="ck ${done?(st.win?'':'no'):'new'}">${done?(st.win?'✓':'✗'):'?'}</span>`}
-function renderWdBtn(){const b=$('bWordle');if(!b)return;const on=!!(window.WORDLE&&window.WORDLE.length);b.hidden=!on;if(!on)return;
- b.innerHTML=wdIcon();b.setAttribute('aria-label',L2('Gizli Kelime','숨은 단어'));
- requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();
-  b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
-window.addEventListener('resize',()=>{if(!$('home').hidden)renderWdBtn()});
-$('bWordle').addEventListener('click',e=>{e.stopPropagation();wdOpen()});
-$('bWordle').addEventListener('pointerdown',e=>e.stopPropagation());
-function wdInviteOn(){try{return !!window.WORDLE&&introDone&&dqDone()&&!wdDone()}catch(e){return false}}
 function dqInviteOn(){try{return !!window.DAILY&&introDone&&!dqDone()}catch(e){return false}}
 
 // ---------- 도전장 (meydan okuma): normal testin 10 kelimesi + seçenek sırası bağlantıda ----------

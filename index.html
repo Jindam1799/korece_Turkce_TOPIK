@@ -823,21 +823,6 @@ body.ywide .app{max-width:none}
 .scroll .paper{position:relative}.scx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:2px solid #7a4520;background:#fbf3de;color:#7a4520;font:900 15px/1 Nunito,sans-serif;display:grid;place-items:center;z-index:2}.scroll .rod{cursor:pointer}.scroll .phead{padding:0 34px}
 .scbody{flex:none;overflow:visible;padding:0}.scbody .dqq,.scbody .answer{background:#fffdf6}
 
-/* 숨은 단어 (wordle) */
-.wdbtn{animation-delay:-1.4s}.scrollbtn .ck.new{background:#b33a2e}
-.wdbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 0 6px}
-.wdhint{background:#fffaf0;border:2px solid #e2b75a;border-radius:16px;padding:8px 12px;text-align:center}.wdhint small{display:block;font-size:11.5px;font-weight:800;color:#a4460f}.wdhint b{display:block;font-size:20px;color:#1f2d4a;line-height:1.3}.wdhint span{font-size:12px;color:#5b6b85;font-weight:700}
-.wdboard{display:grid;gap:5px;justify-content:center}.wdrow{display:flex;gap:9px;justify-content:center}.wdsy{display:flex;gap:3px}
-.wdrow i{width:min(9vw,36px);height:min(9vw,36px);display:grid;place-items:center;border:2px solid #d8e2ef;border-radius:8px;background:#fff;font:900 min(5vw,19px)/1 "Noto Sans KR",sans-serif;font-style:normal;color:#1f2d4a;box-sizing:border-box}
-.wdrow i.f{border-color:#8a97ab;animation:wdpop .12s}.wdrow i.g{background:#3f8a5a;border-color:#3f8a5a;color:#fff}.wdrow i.y{background:#e2a93a;border-color:#e2a93a;color:#fff}.wdrow i.b{background:#9aa6b6;border-color:#9aa6b6;color:#fff}
-.wdrow.now{filter:drop-shadow(0 0 4px rgba(36,90,160,.25))}.wdrow.shk{animation:wdshk .35s}@keyframes wdshk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes wdpop{50%{transform:scale(1.12)}}
-.wdmsg{min-height:16px;margin:0;text-align:center;font-size:12.5px;font-weight:800;color:#b33a2e}
-.wdkb{display:grid;gap:5px;margin-top:auto}.wdkr{display:flex;gap:4px;justify-content:center}
-.wdk{flex:1;max-width:38px;height:44px;border:0;border-radius:8px;background:#e6edf6;font:800 17px/1 "Noto Sans KR",sans-serif;color:#1f2d4a;padding:0}.wdk.wide{max-width:64px;flex:1.6;font:900 13px/1 Nunito,"Noto Sans KR",sans-serif;background:#cdd9e8}
-.wdk.g{background:#3f8a5a;color:#fff}.wdk.y{background:#e2a93a;color:#fff}.wdk.b{background:#9aa6b6;color:#fff}
-.wdend{background:#fff;border:2px solid #3f8a5a;border-radius:16px;padding:12px;text-align:center}.wdend.lose{border-color:#b33a2e}.wdend>b{font-size:16px;color:#1f4f8f}
-.wdans{display:flex;align-items:center;justify-content:center;gap:8px;font-size:30px;font-weight:900;color:#1f4f8f;margin-top:4px}.wdtr{font-weight:800;color:#5b6b85}.wdpairs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;font-size:13px}.wdpairs span{background:#f2f6fb;border-radius:999px;padding:4px 10px}
-.wdend .bkrow{display:flex;gap:8px;margin-top:8px}.wdend .bkrow>*{flex:1}
 </style>
 </head>
 <body>
@@ -874,7 +859,7 @@ body.ywide .app{max-width:none}
    <button class="icon" id="bSet" data-al="settings"><svg><use href="#i-set"/></svg></button>
   </div>
   <div class="companion">
-   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><div class="mascot" id="mascot"></div><button class="scrollbtn" id="bScroll" type="button" hidden></button><button class="scrollbtn wdbtn" id="bWordle" type="button" hidden></button><button class="cheer" id="cheer" aria-live="polite"></button></div>
+   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><div class="mascot" id="mascot"></div><button class="scrollbtn" id="bScroll" type="button" hidden></button><button class="cheer" id="cheer" aria-live="polite"></button></div>
    <div class="cinfo">
     <div class="crow"><button class="cname nbtn" id="nameTag" type="button"><span id="cName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z" fill="#ffd54a" stroke="#245aa0" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5" stroke="#245aa0" stroke-width="2"/></svg><span class="nthint" id="ntHint"></span></button><span class="tag" id="cLv"></span></div>
     <div class="bar"><i id="xpBar"></i></div>
@@ -974,11 +959,6 @@ body.ywide .app{max-width:none}
  <section class="screen" id="daily" hidden>
   <div class="gtop"><button class="icon" id="dqQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><div class="line gp"><i id="dqProg"></i></div><span class="count" id="dqCount"></span><span class="xp" id="dqTime"></span></div>
   <div class="dqbody" id="dqBody"></div>
- </section>
-
- <section class="screen" id="wordle" hidden>
-  <div class="gtop"><button class="icon" id="wdQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><h2 class="htitle" id="wdTitle"></h2><span class="count" id="wdDate"></span></div>
-  <div class="wdbody" id="wdBody"></div>
  </section>
 
  <section class="screen" id="result" hidden>
@@ -1152,23 +1132,22 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=215"></script>
-<script src="char.js?v=215"></script>
-<script src="data/a12.js?v=215"></script>
-<script src="data/b11.js?v=215"></script>
-<script src="data/b12.js?v=215"></script>
-<script src="data/b21.js?v=215"></script>
-<script src="data/b22.js?v=215"></script>
-<script src="data/c12.js?v=215"></script>
-<script src="data/topik1.js?v=215"></script>
-<script src="data/topik2.js?v=215"></script>
-<script src="data/hanja.js?v=215"></script>
-<script src="data/new_words.js?v=215"></script>
-<script src="data/a0.js?v=215"></script>
-<script src="data/daily.js?v=215"></script>
-<script src="data/wordle.js?v=215"></script>
-<script src="scenes.js?v=215"></script>
-<script src="app.js?v=215"></script>
+<script src="config.js?v=216"></script>
+<script src="char.js?v=216"></script>
+<script src="data/a12.js?v=216"></script>
+<script src="data/b11.js?v=216"></script>
+<script src="data/b12.js?v=216"></script>
+<script src="data/b21.js?v=216"></script>
+<script src="data/b22.js?v=216"></script>
+<script src="data/c12.js?v=216"></script>
+<script src="data/topik1.js?v=216"></script>
+<script src="data/topik2.js?v=216"></script>
+<script src="data/hanja.js?v=216"></script>
+<script src="data/new_words.js?v=216"></script>
+<script src="data/a0.js?v=216"></script>
+<script src="data/daily.js?v=216"></script>
+<script src="scenes.js?v=216"></script>
+<script src="app.js?v=216"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
