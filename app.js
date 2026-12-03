@@ -1410,6 +1410,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.27','2026-12-03',{tr:["📢 Duyuru: ilerlemeni başka telefona / Google Play uygulamasına taşıma rehberi"],ko:['📢 공지: 기록을 다른 폰·Google Play 앱으로 옮기는 방법']}],
  ['9.26','2026-12-03',{tr:["Yeni: İlerleme yedeği (Ayarlar → 💾). İlerlemeni dosya ya da kod ile başka telefona veya Google Play uygulamasına taşı"],ko:['새 기능: 기록 백업 (설정 → 💾). 파일이나 코드로 다른 폰·Google Play 앱에 기록 옮기기']}],
  ['9.25','2026-12-03',{tr:["Aslı'nın kontrolü uygulandı: 488 kelime incelendi, C1–C2'de 29 kelimenin anlamı ve eş kelimeleri düzeltildi"],ko:['아슬르 검수 반영: 488개 확인, C1–C2 29개 뜻·짝꿍어휘 수정']}],
  ['9.24','2026-12-03',{tr:["Deongi büyüdüğünde (Seviye 10+) kediler başına çıkmak yerine dibinde kıvrılıp uyuyor 💤"],ko:['덩이가 커지면(레벨 10 이상) 고양이가 머리 위 대신 덩이 옆에 웅크리고 낮잠을 자요 💤']}],
@@ -1981,6 +1982,9 @@ function speak(text,force){
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
+ {id:'backup',date:'2026-12-03',tag:'news',
+  tr:{t:'Yeni: İlerlemeni başka telefona taşı 💾',b:`<p>Deongi'yi tarayıcıda (Chrome, Safari…) kullandıysan ve şimdi <b>Google Play uygulamasına</b> ya da <b>yeni bir telefona</b> geçiyorsan, ilerlemeni kaybetme!</p><ol><li>Eski yerde: <b>⚙️ Ayarlar</b> → <b>💾 Yedekle · Yükle</b> → <b>📤 Yedek dosyası</b> ile dosyayı kendine gönder (WhatsApp, e-posta…) ya da <b>🔑 Kod göster</b> → <b>Kopyala</b></li><li>Yeni yerde: aynı menüde <b>📥 Dosyadan yükle</b> ya da kodu yapıştırıp <b>Kodla yükle</b></li></ol><p>Seviyen, Deongi, yıldızların ve yanlış kelimelerin aynen taşınır 🌱</p>`},
+  ko:{t:'새 기능: 기록을 다른 폰으로 옮기기 💾',b:`<p>브라우저(Chrome, Safari 등)로 덩이를 쓰다가 <b>Google Play 앱</b>이나 <b>새 폰</b>으로 옮긴다면 기록을 잃지 마세요!</p><ol><li>쓰던 곳에서: <b>⚙️ 설정</b> → <b>💾 백업 · 불러오기</b> → <b>📤 백업 파일</b>을 나에게 보내거나 <b>🔑 코드 보기</b> → <b>복사</b></li><li>새로운 곳에서: 같은 메뉴에서 <b>📥 파일에서 불러오기</b> 또는 코드를 붙여 넣고 <b>코드로 불러오기</b></li></ol><p>레벨, 덩이, 별, 틀린 단어가 그대로 옮겨져요 🌱</p>`}},
  {id:'samsung-dark',date:'2026-12-02',tag:'fix',hot:()=>IS_SAMSUNG,
   tr:{t:'Samsung telefonda renkler koyu mu görünüyor?',b:`<p>Telefon <b>karanlık moddayken</b> Samsung Internet, Deongi'nin renklerini kendi kendine koyulaştırır. Sorun uygulamada değil; aşağıdakilerden <b>birini</b> yapman yeterli:</p><ol><li>Samsung Internet → <b>☰ menü</b> → <b>Karanlık mod</b>'u kapat</li><li>ya da ☰ → <b>Ayarlar</b> → <b>Labs</b> → <b>"Web sitesi koyu temasını kullan"</b> (<i>Use website dark theme</i>) seçeneğini aç</li><li>ya da telefon <b>Ayarlar</b> → <b>Uygulamalar</b> → <b>Varsayılan uygulamalar</b> → <b>Tarayıcı</b> → <b>Chrome</b></li></ol><p>Sonra Deongi'yi tamamen kapatıp yeniden aç ☀️ iPhone ve diğer Android telefonlarda bu sorun yok.</p>`},
   ko:{t:'삼성폰에서 색이 어둡게 보이나요?',b:`<p>휴대폰이 <b>다크 모드</b>일 때 삼성 인터넷이 덩이의 색을 강제로 어둡게 바꿔요. 앱 문제가 아니라서 아래 중 <b>하나</b>만 하면 돼요:</p><ol><li>삼성 인터넷 → <b>☰ 메뉴</b> → <b>다크 모드</b> 끄기</li><li>또는 ☰ → <b>설정</b> → <b>Labs</b> → <b>"웹사이트 다크 테마 사용"</b> 켜기</li><li>또는 휴대폰 <b>설정</b> → <b>애플리케이션</b> → <b>기본 앱 선택</b> → <b>브라우저</b> → <b>Chrome</b></li></ol><p>그다음 덩이를 완전히 껐다가 다시 열어요 ☀️ 아이폰과 다른 Android 폰은 괜찮아요.</p>`}}
