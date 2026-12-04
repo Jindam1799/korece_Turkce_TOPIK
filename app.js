@@ -1669,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.52','2026-12-04',{tr:['Doğru/yanlış efekt sesleri geri geldi'],ko:['정답·오답 효과음 다시 나옴']}],
  ['9.51','2026-12-04',{tr:['Fon müziği artık hazır kaydedilmiş dosyalardan çalar: zayıf telefonlarda takılma ve cızırtı yok, uygulama daha akıcı, müzik biraz daha net duyulur'],ko:['배경 음악을 미리 녹음한 파일로 재생: 저사양 폰에서 끊김·지직거림 없음, 앱이 더 가볍고 음악이 조금 더 잘 들림']}],
  ['9.50','2026-12-04',{tr:['Dokununca çıkan mavi vurgu ve sürükleme kaldırıldı','Chrome artık sayfayı çevirmeyi önermez'],ko:['누를 때 생기는 파란 강조·끌기 현상 없앰','크롬 번역 제안 팝업이 뜨지 않게']}],
  ['9.49','2026-12-04',{tr:["Deongi'yi Kurtar: klavye panelinin köşelerindeki beyaz boşluk giderildi"],ko:['덩이맨: 자판 패널 모서리의 흰 틈 없앰']}],
@@ -1808,6 +1809,7 @@ const BGM=(()=>{
  // Fon müziği: önceden kaydedilmiş halk ezgileri (music/*.mp3), rastgele sırayla.
  // Eskiden müzik cihazda anlık sentezleniyordu; zayıf telefonlarda takılıp susuyordu.
  //  · Kâtibim, Dere Geliyor Dere, Hey Onbeşli, Entarisi Ala Benziyor (Türk) · 아리랑, 밀양아리랑, 도라지타령 (Kore)
+ const N=m=>440*Math.pow(2,(m-69)/12);
  const SONGS=['katibim','dere','arirang','miryang','onbesli','entari','doraji'];
  let hushSfx=false,hushOn=false,hushWas=false,hushT=null,studyOn=false,duckWatch=null,ctx=null,master=null,duckG=null,el=null,routed=false,on=false,song=null,lastSong=-1,offT=null;
  function init(){
