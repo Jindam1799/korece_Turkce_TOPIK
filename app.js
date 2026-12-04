@@ -610,7 +610,7 @@ function renderWrite(){const L=HL.L,ko=S.lang==='ko',st=STK[L.l];
  const fb=(t)=>$('hFb').innerHTML=t,n=st.length;
  fb(ko?`주황색 점에서 시작해 순서대로 써요 (1/${n})`:`Turuncu noktadan başla, sırayla yaz (1/${n})`);
  HL.w=mkWriter($('wBox'),st,{onStroke:(ok,k)=>{if(ok){if(k<n)fb(ko?`좋아요! 다음 획 (${k+1}/${n})`:`Güzel! Sıradaki çizgi (${k+1}/${n})`)}else fb(ko?'다시 한번! 주황색 점에서 시작해요':'Tekrar dene! Turuncu noktadan başla')},
-  onDone:m=>{try{BGM.sfx('ok')}catch(e){}studied(1);sayA(L.n);fb(`<em>${ko?'완성! 잘 썼어요':'Tamamlandı! Harika yazdın'}</em>`);$('wGo').classList.add('pulse')}});
+  onDone:m=>{try{BGM.sfx('ok')}catch(e){}sayA(L.n);fb(`<em>${ko?'완성! 잘 썼어요':'Tamamlandı! Harika yazdın'}</em>`);$('wGo').classList.add('pulse')}});
  $('hlBody').scrollTop=0}
 // soru türleri: dinle → harf, harf → ses, eşleştir, birleştir, kelimedeki harf, eksik hece, dinle → kelime, dikte (yaz)
 const syl=(c,v,j=0)=>String.fromCharCode(0xAC00+(CHO.indexOf(c)*21+JUNG.indexOf(v))*28+j);
@@ -783,7 +783,7 @@ function renderQ(){$('hlesson').classList.remove('shake');const q=HL.qs[HL.i],ko
  $('hlBody').innerHTML=`<div class="hcard q"><p class="qins">${ins}</p>${top}<p class="hfb" id="hFb"></p></div>
   <div class="answers h${q.opts.length}">${opts}</div>${aud?`<button class="primary hgo" type="button" data-act="pick" disabled>${ko?'이 소리예요':'Bu ses'}</button>`:''}`;
  if(q.say)setTimeout(()=>sayA(q.say),120)}
-function hResult(q,ok,fb,say){studied(1);if(ok){HL.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');s.addEventListener('animationend',()=>s.classList.remove('shake'),{once:true})}
+function hResult(q,ok,fb,say){if(ok){HL.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');s.addEventListener('animationend',()=>s.classList.remove('shake'),{once:true})}
  $('hFb').innerHTML=fb;if(say)setTimeout(()=>sayA(say),250);
  setTimeout(()=>{if(!HL||HL.qs[HL.i]!==q)return;HL.i++;HL.i<HL.qs.length?renderQ():hFinish()},ok?1600:2600)}
 function hAnswer(i){if(HL.lock||i==null)return;const q=HL.qs[HL.i],o=q.opts[i],L=q.L;HL.lock=true;
@@ -942,7 +942,7 @@ function syPlace(id){const q=SY.qs[SY.i],t=q.tiles.find(x=>x.id===id);if(!t||t.u
 function syUnplace(slot){const q=SY.qs[SY.i];if(SY.lock||!q.fill||!q.fill[slot])return;const t=q.tiles.find(x=>x.used&&x.slot===slot);if(t){t.used=false;t.slot=null}q.fill[slot]='';syTiles()}
 function syCheckBuild(){const q=SY.qs[SY.i],p=q.p,ko=S.lang==='ko',w=q.w;SY.lock=true;
  const want={b:p.b,x:q.ov.length>1?q.ov[0]:'',o:q.ov[q.ov.length-1],s:p.f[0]||'',t:p.f[1]||''},ok=q.fill.b===p.b&&q.fill.o===want.o&&(q.fill.x||'')===want.x&&(p.f[0]||'')===(q.fill.s||'')&&(p.f[1]||'')===(q.fill.t||'');
- if(ok){if(!q.miss)SY.score++;studied(1);try{BGM.sfx('ok')}catch(e){}$('syBox').classList.add('good');const hs=$('syHouse');if(hs)hs.innerHTML=syHouse(SY.i+1,true)+`<span class="syhn">${SY.i+1}/9</span>`;
+ if(ok){if(!q.miss)SY.score++;try{BGM.sfx('ok')}catch(e){}$('syBox').classList.add('good');const hs=$('syHouse');if(hs)hs.innerHTML=syHouse(SY.i+1,true)+`<span class="syhn">${SY.i+1}/9</span>`;
   $('hFb').innerHTML=`<span lang="ko">${[p.b,...q.ov,...p.f].join(' + ')} = <em>${w[0]}</em></span>${q.ov.length>1?` <small lang="ko">(${q.ov.join('+')}=${p.o})</small>`:''} <small>${esc(ko?'':w[1])}</small>`;setTimeout(()=>sayA(w[0]),200);
   setTimeout(()=>{if(SY&&SY.qs[SY.i]===q)syNext()},1900)}
  else{q.miss++;try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
@@ -951,7 +951,7 @@ function syCheckBuild(){const q=SY.qs[SY.i],p=q.p,ko=S.lang==='ko',w=q.w;SY.lock
 function syAnswer(k){if(SY.lock)return;SY.lock=true;const q=SY.qs[SY.i],ko=S.lang==='ko';
  const right=SY.g==='g1'?(SY_V.includes(q.o)?'V':SY_H.includes(q.o)?'H':'C'):q.k,ok=k===right;
  $('hlBody').querySelectorAll('.syopt').forEach(b=>{if(b.dataset.syA===right)b.classList.add('ok');else if(b.dataset.syA===k)b.classList.add('no');b.disabled=true});
- studied(1);if(ok){SY.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
+ if(ok){SY.score++;try{BGM.sfx('ok')}catch(e){}}else{try{BGM.sfx('no')}catch(e){}const s=$('hlesson');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
  let say,fb;
  if(SY.g==='g1'){say=syCompose('ㅇ',q.o);fb=`${syFrame(right,{b:'ㅇ',o:q.o},'mini')}<span lang="ko">ㅇ + ${q.o} = <em>${say}</em></span>`}
  else{const p=syParts(q.w[0]);say=q.w[0];fb=`${syFrame(q.k,{b:p.b,o:p.o,s:p.f[0],t:p.f[1]},'mini')}<span lang="ko">${[p.b,p.o,...p.f].join(' + ')} = <em>${say}</em></span>`}
@@ -1359,7 +1359,7 @@ function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),
  if(changed){yzDrawGuide();try{BGM.sfx('ok')}catch(e){}}
  if(out&&final){$('yFb').textContent=S.lang==='ko'?'글자 밖으로 너무 많이 나갔어요. 지우고 다시 써 봐요':'Harflerin dışına çok taştı. Sil ve tekrar dene';$('yFb').className='hfb no'}
  if(!c.complete&&c.done.every(Boolean)&&!out){c.complete=true;yzDone()}}
-function yzDone(){studied(1);const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
+function yzDone(){const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
  try{speak(c.word,true);sayOn($('ySay'))}catch(e){}
  setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
 function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else renderYaz()}
@@ -1669,7 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.55','2026-12-05',{tr:['Kartlar artık bugünün hedefine ve kaydına sayılmaz'],ko:['카드 게임은 오늘의 목표·기록에 포함되지 않음']}],
+ ['9.55','2026-12-05',{tr:['Bugünün hedefi, çalışma günleri ve süresi artık yalnızca kelime testinden sayılır (kartlar, yazma, Hangıl dersleri sayılmaz)'],ko:['오늘의 목표·공부한 날·공부 시간은 이제 단어 퀴즈만 기록 (카드·쓰기·한글 수업 제외)']}],
  ['9.54','2026-12-04',{tr:['Kelime düzeltmesi: 눈병 = göz rahatsızlığı (tüm seviyelerde)'],ko:['단어 수정: 눈병 = göz rahatsızlığı (모든 단어장)']}],
  ['9.53','2026-12-04',{tr:['Kelime hatası bildirme bağlantısı kısaldı ve kartın sağ alt köşesine taşındı'],ko:['단어 오류 신고 링크를 짧게, 카드 오른쪽 아래 구석으로']}],
  ['9.52','2026-12-04',{tr:['Doğru/yanlış efekt sesleri geri geldi'],ko:['정답·오답 효과음 다시 나옴']}],
@@ -2308,7 +2308,8 @@ renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // ---------- 공부 기록: 공부한 날 · 공부 시간 (çalışma günleri ve süresi, 2026-12-03'ten itibaren) ----------
 let lastInput=Date.now();['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastInput=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.hidden||Date.now()-lastInput>60000)return;if(state&&state.kind==='ch'&&!$('game').hidden)return;
- if(['game','cards','hlesson','yaz','daily','hangul','prog','hman'].some(id=>{const e=$(id);return e&&!e.hidden})){S.tsec+=5;if(S.tsec%60===0)save()}},5000);
+ if(!$('game').hidden){S.tsec+=5;// çalışma süresi yalnızca kelime testinde sayılır
+ if(S.tsec%60===0)save()}},5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 function bestStreak(){const a=[...new Set(S.days)].sort((x,y)=>x-y);let b=0,c=0,p=null;for(const d of a){c=p!=null&&d===p+1?c+1:1;b=Math.max(b,c);p=d}return b}
 function wordsLearned(){return Object.values(S.mem||{}).filter(m=>m&&m.c>0).length}
