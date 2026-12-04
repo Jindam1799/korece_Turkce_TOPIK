@@ -1669,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.51','2026-12-04',{tr:['Fon müziği artık hazır kaydedilmiş dosyalardan çalar: zayıf telefonlarda takılma ve cızırtı yok, uygulama daha akıcı, müzik biraz daha net duyulur'],ko:['배경 음악을 미리 녹음한 파일로 재생: 저사양 폰에서 끊김·지직거림 없음, 앱이 더 가볍고 음악이 조금 더 잘 들림']}],
  ['9.50','2026-12-04',{tr:['Dokununca çıkan mavi vurgu ve sürükleme kaldırıldı','Chrome artık sayfayı çevirmeyi önermez'],ko:['누를 때 생기는 파란 강조·끌기 현상 없앰','크롬 번역 제안 팝업이 뜨지 않게']}],
  ['9.49','2026-12-04',{tr:["Deongi'yi Kurtar: klavye panelinin köşelerindeki beyaz boşluk giderildi"],ko:['덩이맨: 자판 패널 모서리의 흰 틈 없앰']}],
  ['9.48','2026-12-04',{tr:["Deongi'yi Kurtar: klavye alanı sahnenin üzerine yumuşak köşeli bir panel olarak oturur, kapat düğmesi daha zarif"],ko:['덩이맨: 자판 영역이 장면 위에 둥근 모서리 패널로 자연스럽게 얹히고, 닫기 버튼은 반투명으로 더 깔끔하게']}],
@@ -1804,248 +1805,36 @@ let lastSpeak=-1e9;
 // iOS: web sesi (müzik/efekt) ile cihaz okuması aynı anda çalınca okuma gecikir ve cızırdar
 const IOSA=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const BGM=(()=>{
- // Rastgele sırayla çalınan halk ezgileri (WebAudio ile üretilir):
- //  · "Üsküdar'a Gider İken" (Kâtibim), İstanbul türküsü, Bûselik — ney, bağlama, kanun, bendir
- //  · "Dere Geliyor Dere", Rumeli türküsü, Beyâtî, 9/8 karşılama (B yarım bemol)
- //  · "아리랑 (Arirang)", Kore halk şarkısı (bonjo, 3/4) — daegeum, gayageum, janggu
- //  · "밀양아리랑 (Miryang Arirang)", Kore halk şarkısı (9/8 semachi)
- //  · "도라지타령 (Doraji Taryeong)", Gyeonggi halk şarkısı (9/8 semachi)
- //  · "Hey Onbeşli" (Tokat) ve "Entarisi Ala Benziyor" (Rumeli, Hicaz) — Musa Çetiner notaları
- let hushSfx=false,hushOn=false,hushWas=false,hushT=null,studyOn=false,duckWatch=null,ctx=null,master=null,duckG=null,bus=null,timer=null,next=0,on=false,noise=null,pass=0,song=null,fi=0,lastSong=-1;
- const E=0.5;// bağlama tezene tremolosu için temel süre
- const N=m=>440*Math.pow(2,(m-69)/12);
- const R=null;
- // --- 1) Kâtibim (2/4, birim = onaltılık 0,25 sn) ---
- const K={A4:69,B4:71,C5:72,D5:74,E5:76,F5:77,G5:79,Gs:68};
- const KM={
-  1:[[K.E5,1],[K.F5,1],[K.E5,1],[K.D5,1],[K.C5,1],[K.B4,1],[K.C5,1],[K.D5,1]],
-  2:[[K.E5,1],[K.F5,1],[K.E5,1],[K.D5,1],[K.C5,1],[K.B4,1],[K.A4,2]],
-  4:[[K.E5,6],[R,2]],
-  5:[[K.B4,1],[K.D5,1],[K.C5,1],[K.B4,1],[K.B4,1],[K.A4,1],[K.A4,1],[K.Gs,1]],
-  6:[[K.A4,6],[R,2]],
-  7:[[K.A4,3],[K.E5,1],[K.E5,2],[K.E5,2]],
-  8:[[K.F5,1],[K.E5,1],[K.F5,1],[K.G5,1],[K.E5,2],[K.E5,2]],
-  9:[[K.D5,2],[K.D5,2],[K.C5,2],[K.D5,2]],
-  10:[[K.E5,8]],
-  11:[[K.A4,3],[K.B4,1],[K.C5,2],[K.D5,2]],
-  13:[[K.B4,1],[K.D5,1],[K.C5,1],[K.B4,1],[K.B4,1],[K.A4,1],[K.Gs,1],[K.A4,1]],
-  14:[[K.B4,4],[R,4]],
-  17:[[K.B4,1],[K.D5,1],[K.C5,1],[K.B4,1],[K.B4,1],[K.A4,1],[K.A4,1],[K.Gs,1]],
-  18:[[K.A4,4],[R,4]],
-  0:[[R,8]]};
- KM[3]=KM[1];KM[12]=KM[2];KM[15]=KM[11];KM[16]=KM[2];
- const Am=[45,52,57],Em=[40,47,52],Dm=[38,45,50],G=[43,50,55],C=[36,43,48],D=[38,45,50],Bm=[35,42,47],Ems=[40,47,52];
- // --- 2) Dere Geliyor Dere (9/8 = 2+2+2+3, birim = sekizlik) — B yarım bemol = 70.5 ---
- const Bh=70.5;
- const DM={
-  1:[[74,1],[76,1],[76,1],[76,1],[76,2],[74,1],[72,2]],
-  2:[[76,1],[74,1],[74,2],[72,1],[74,1],[Bh,1],[69,2]],
-  3:[[Bh,1],[72,1],[74,1],[76,1],[74,2],[Bh,1],[72,2]],
-  4:[[Bh,1],[69,1],[69,2],[69,3],[R,2]],
-  0:[[R,9]]};
- // --- 3) 아리랑 (3/4, birim = sekizlik) — kaynak: geleneksel bonjo Arirang, Sol majör pentatonik ---
- const T3=2/3;
- const AM={
-  1:[[62,3],[64,1],[62,1],[64,1]],
-  2:[[67,3],[69,1],[67,1],[69,1]],
-  3:[[71,2],[69,T3],[71,T3],[69,T3],[67,1],[64,1]],
-  6:[[71,1],[69,1],[67,1],[64,1],[62,1],[64,1]],
-  7:[[67,3],[69,1],[67,2]],
-  8:[[67,6]],
-  9:[[74,4],[74,2]],
-  10:[[74,2],[71,2],[69,2]],
-  0:[[R,6]]};
- AM[4]=AM[1];AM[5]=AM[2];AM[11]=AM[3];AM[12]=AM[1];AM[13]=AM[2];AM[14]=AM[6];AM[15]=AM[7];AM[16]=AM[8];
- // --- 4) 밀양아리랑 (9/8 세마치, birim = sekizlik) — kaynak: 김경호·신인자 창, 서정매 채보 notası ---
- const MM={
-  1:[[74,1],[74,2],[72,1],[74,1],[72,1],[69,3]],
-  3:[[74,3],[72,1],[74,1],[72,1],[69,1],[67,1],[69,1]],
-  4:[[72,3],[72,1],[74,1],[72,1],[69,3]],
-  5:[[69,1],[69,2],[67,2],[65,1],[62,1],[65,2]],
-  6:[[69,1],[69,2],[67,2],[72,1],[69,2],[67,1]],
-  7:[[65,3],[65,1],[67,1],[65,1],[62,2],[60,1]],
-  8:[[62,3],[62,2],[65,1],[62,2],[R,1]],
-  9:[[62,2],[60,1],[62,2],[64,1],[62,3]],
-  11:[[74,1],[74,2],[72,1],[74,1],[72,1],[69,1],[67,1],[69,1]],
-  13:[[69,3],[67,2],[65,1],[62,1],[65,2]],
-  14:[[69,3],[67,2],[72,1],[69,2],[67,1]],
-  0:[[R,9]]};
- MM[2]=MM[1];MM[10]=MM[9];MM[12]=MM[4];MM[15]=MM[7];MM[16]=MM[8];
- const Dmk=[38,45,50],Fk=[41,48,53],Ck=[36,43,48];
- // --- 5) Hey Onbeşli (Tokat, 4/4, birim = onaltılık) — Musa Çetiner notası; Si = 2 koma bemol (≈70.55) ---
- const Bk=70.55;
- const HM={
-  1:[[R,2],[72,1],[74,1],[76,2],[76,2],[76,2],[74,2],[76,2],[R,2]],
-  3:[[79,2],[79,1],[78,1],[79,1],[78,1],[79,1],[76,1],[76,1],[76,2],[74,1],[76,2],[74,.5],[72,.5],[74,1]],
-  4:[[72,1],[76,1],[74,2],[74,2],[74,2],[74,1],[76,1],[72,1],[76,1],[74,2],[R,2]],
-  5:[[74,2],[74,1],[Bk,1],[72,2],[Bk,1],[69,1],[69,2],[69,1],[67,1],[69,2],[Bk,1],[69,1]],
-  6:[[74,1],[72,1],[74,1],[Bk,1],[72,2],[Bk,1],[69,1],[69,4],[69,1],[67,1],[69,2]],
-  8:[[72,2],[74,1],[Bk,1],[72,2],[Bk,1],[69,1],[69,3],[69,1],[69,1],[67,1],[69,2]],
-  9:[[74,2],[74,1],[Bk,1],[72,2],[Bk,1],[69,1],[69,2],[69,1],[67,1],[69,1],[69,1],[Bk,1],[69,1]],
-  0:[[R,16]]};
- HM[2]=HM[1];HM[7]=HM[5];HM[10]=HM[6];
- // --- 6) Entarisi Ala Benziyor (Rumeli, 9/8, birim = sekizlik, Hicaz: Si♭ · Do♯) — Musa Çetiner notası ---
- const EM={
-  1:[[74,1],[76,1],[77,1],[76,1],[74,1],[73,2],[73,2]],
-  2:[[69,1],[70,1],[74,1],[73,1],[70,1],[69,2],[76,2]],
-  3:[[74,1],[76,1],[77,1],[76,1],[74,1],[76,1],[74,1],[73,2]],
-  4:[[69,1],[70,1],[74,1],[73,1],[70,1],[69,2],[R,2]],
-  5:[[69,2],[74,2],[73,1],[74,2],[R,2]],
-  6:[[73,1],[74,1],[76,2],[77,1],[76,1],[74,1],[73,1],[70,1]],
-  7:[[76,1],[74,1],[73,2],[69,1],[70,2],[70,1],[69,1]],
-  8:[[76,1],[74,1],[73,2],[70,1],[69,2],[R,2]],
-  0:[[R,9]]};
- const Ak=[45,52,57];
- // --- 7) 도라지타령 (경기민요, 세마치 9/8, birim = sekizlik) ---
- const TM={
-  1:[[69,3],[69,3],[69,3]],
-  2:[[69,3],[69,2],[67,1],[65,3]],
-  3:[[72,3],[72,3],[74,2],[72,1]],
-  5:[[67,2],[69,1],[69,3],[69,3]],
-  6:[[67,2],[69,1],[67,2],[65,1],[62,1],[60,2]],
-  7:[[62,3],[65,3],[65,2],[62,1]],
-  8:[[60,3],[60,3],[R,3]],
-  9:[[62,3],[62,2],[65,1],[60,3]],
-  11:[[65,3],[65,3],[65,2],[67,1]],
-  12:[[65,3],[65,3],[67,3]],
-  15:[[72,2],[72,1],[72,3],[74,2],[72,1]],
-  19:[[62,3],[65,3],[62,3]],
-  0:[[R,9]]};
- TM[4]=TM[2];TM[10]=TM[9];TM[13]=TM[1];TM[14]=TM[2];TM[16]=TM[2];TM[17]=TM[5];TM[18]=TM[6];TM[20]=TM[8];
- const SONGS=[
-  {name:'katibim',kit:'tr',u:.25,bar:8,M:KM,
-   CH:{1:Am,2:Am,3:Am,4:Em,5:Em,6:Am,7:Am,8:Dm,9:G,10:Am,11:Am,12:Am,13:Em,14:Em,15:Am,16:Am,17:Em,18:Am,0:Am},
-   FORM:[1,2,3,4,1,2,5,6,7,8,9,10,7,8,9,10,11,12,13,14,15,16,17,18,0,0],
-   perc(t,u){dum(t,.1);tek(t+4*u,.026);if(Math.random()<.5)tek(t+6*u,.016)}},
-  {name:'dere',kit:'tr',u:.27,bar:9,M:DM,
-   CH:{1:Am,2:Am,3:G,4:Am,0:Am},
-   FORM:[1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4,0],
-   perc(t,u){dum(t,.1);tek(t+2*u,.024);dum(t+4*u,.07);tek(t+6*u,.022);tek(t+7.5*u,.016)}},
-  {name:'arirang',kit:'ko',u:.42,bar:6,M:AM,scale:[67,69,71,74,76],
-   CH:{1:G,2:G,3:G,4:D,5:G,6:Ems,7:C,8:G,9:Bm,10:D,11:G,12:D,13:G,14:Ems,15:C,16:G,0:G},
-   FORM:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,0],
-   perc(t,u){kung(t,.09);deok(t,.02);deok(t+2*u,.018);kung(t+3*u,.06);deok(t+4*u,.016);if(Math.random()<.5)deok(t+5*u,.012)}},
-  {name:'miryang',kit:'ko',u:.28,bar:9,M:MM,scale:[62,65,67,69,72,74],
-   CH:{1:Dmk,2:Dmk,3:Dmk,4:Fk,5:Dmk,6:Ck,7:Fk,8:Dmk,9:Dmk,10:Dmk,11:Dmk,12:Fk,13:Dmk,14:Ck,15:Fk,16:Dmk,0:Dmk},
-   FORM:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,0],
-   perc(t,u){kung(t,.08);deok(t,.018);deok(t+2*u,.014);kung(t+3*u,.05);deok(t+4*u,.016);kung(t+6*u,.05);deok(t+7*u,.016);if(Math.random()<.5)deok(t+8*u,.011)}},
-  {name:'onbesli',kit:'tr',u:.2,bar:16,M:HM,
-   CH:{1:Am,2:Am,3:G,4:G,5:Am,6:Am,7:Am,8:Am,9:Am,10:Am,0:Am},
-   FORM:[1,2,1,2,3,4,5,6,7,8,9,10,0],
-   perc(t,u){dum(t,.1);tek(t+4*u,.024);dum(t+8*u,.07);tek(t+12*u,.024);if(Math.random()<.5)tek(t+14*u,.015)}},
-  {name:'entari',kit:'tr',u:.24,bar:9,M:EM,
-   CH:{1:Dm,2:Ak,3:Dm,4:Ak,5:Ak,6:Dm,7:Ak,8:Ak,0:Ak},
-   FORM:[1,2,3,4,1,2,3,4,5,6,5,6,7,8,7,8,5,6,7,8,1,2,3,4,0],
-   perc(t,u){dum(t,.1);tek(t+2*u,.024);dum(t+4*u,.07);tek(t+6*u,.022);tek(t+7.5*u,.016)}},
-  {name:'doraji',kit:'ko',u:.26,bar:9,M:TM,scale:[60,62,65,67,69,72],
-   CH:{1:Fk,2:Fk,3:Ck,4:Fk,5:Fk,6:Ck,7:Dmk,8:Ck,9:Dmk,10:Dmk,11:Fk,12:Fk,13:Fk,14:Fk,15:Ck,16:Fk,17:Fk,18:Ck,19:Dmk,20:Ck,0:Fk},
-   FORM:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,0],
-   perc(t,u){kung(t,.08);deok(t,.018);deok(t+2*u,.014);kung(t+3*u,.05);deok(t+4*u,.016);kung(t+6*u,.05);deok(t+7*u,.016);if(Math.random()<.5)deok(t+8*u,.011)}}
- ];
- function pick(){let i;do i=Math.floor(Math.random()*SONGS.length);while(i===lastSong&&SONGS.length>1);lastSong=i;song=SONGS[i];fi=0;pass++;
-  const nm=song.name,d=ctx?Math.max(0,(next-ctx.currentTime)*1000):0;setTimeout(()=>{if(song&&song.name===nm)try{npShow(nm)}catch(e){}},d)}
- function reverb(){const len=ctx.sampleRate*3,b=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4)}const r=ctx.createConvolver();r.buffer=b;return r}
+ // Fon müziği: önceden kaydedilmiş halk ezgileri (music/*.mp3), rastgele sırayla.
+ // Eskiden müzik cihazda anlık sentezleniyordu; zayıf telefonlarda takılıp susuyordu.
+ //  · Kâtibim, Dere Geliyor Dere, Hey Onbeşli, Entarisi Ala Benziyor (Türk) · 아리랑, 밀양아리랑, 도라지타령 (Kore)
+ const SONGS=['katibim','dere','arirang','miryang','onbesli','entari','doraji'];
+ let hushSfx=false,hushOn=false,hushWas=false,hushT=null,studyOn=false,duckWatch=null,ctx=null,master=null,duckG=null,el=null,routed=false,on=false,song=null,lastSong=-1,offT=null;
  function init(){
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   ctx.onstatechange=()=>{if(on&&ctx.state!=='running'&&!document.hidden)setTimeout(()=>BGM.wake(),300)};
-  master=ctx.createGain();master.gain.value=0;duckG=ctx.createGain();duckG.gain.value=studyOn?.32:1;bus=ctx.createGain();bus.connect(duckG);
-  const rv=reverb(),wet=ctx.createGain();wet.gain.value=.55;duckG.connect(master);duckG.connect(rv);rv.connect(wet);wet.connect(master);master.connect(ctx.destination);
-  const len=ctx.sampleRate;noise=ctx.createBuffer(1,len,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  master=ctx.createGain();master.gain.value=0;duckG=ctx.createGain();duckG.gain.value=studyOn?.32:1;duckG.connect(master);master.connect(ctx.destination);
  }
- // yumuşak, sıcak dem: akorun kökü ve beşlisi
- function pad(ch,t,dur){
-  ch.forEach((m,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
-   o.type=i?'triangle':'sawtooth';o.frequency.value=N(m);o.detune.value=i*3;f.type='lowpass';f.frequency.value=i?900:380;
-   const v=[.04,.03,.018][i];
-   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.8);g.gain.setValueAtTime(v,t+dur-.4);g.gain.linearRampToValueAtTime(0,t+dur+.5);
-   o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.6)});
- }
- // bağlama: parlak tel; uzun notalarda tezene tremolosu
- function saz(m,t,v=.08,len=1.2){
-  const f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=3;f.frequency.setValueAtTime(4200,t);f.frequency.exponentialRampToValueAtTime(900,t+.5);
-  const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0008,t+len);
-  [[0,'sawtooth',.5,1],[6,'triangle',.6,1],[-4,'triangle',.22,2]].forEach(([det,ty,gv,mul])=>{const o=ctx.createOscillator();o.type=ty;o.frequency.value=N(m)*mul;o.detune.value=det;
-   const og=ctx.createGain();og.gain.value=gv;o.connect(og);og.connect(f);o.start(t);o.stop(t+len+.1)});
-  f.connect(g);g.connect(bus);
- }
- function sazNote(m,t,dur,v){if(dur<=E*1.5){saz(m,t,v);return}const n=Math.round(dur/(E/2));for(let i=0;i<n;i++)saz(m,t+i*E/2,v*(i?(i%2?.55:.7):1),.45)}
- // ney: nefesli, hafif vibratolu
- function ney(m,t,dur,v=.055){
-  const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();
-  o.type='sine';o2.type='triangle';o.frequency.value=N(m);o2.frequency.value=N(m);lfo.frequency.value=4.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(7,t+Math.min(.5,dur*.6));lfo.connect(lg);lg.connect(o.detune);lg.connect(o2.detune);
-  o.detune.setValueAtTime(-35,t);o.detune.linearRampToValueAtTime(0,t+.09);
-  const g2=ctx.createGain();g2.gain.value=.22;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.setValueAtTime(v,t+Math.max(.1,dur-.12));g.gain.linearRampToValueAtTime(0,t+dur+.15);
-  const n=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();n.buffer=noise;n.loop=true;bp.type='bandpass';bp.frequency.value=N(m)*2;bp.Q.value=2.5;ng.gain.value=.01;
-  o.connect(g);o2.connect(g2);g2.connect(g);n.connect(bp);bp.connect(ng);ng.connect(g);g.connect(bus);
-  [o,o2,lfo,n].forEach(x=>{x.start(t);x.stop(t+dur+.25)});
- }
- // kanun: tiz, ışıltılı çekme
- function kanun(m,t,v=.035){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o2.type='sine';o.frequency.value=N(m);o2.frequency.value=N(m)*2;
-  const g2=ctx.createGain();g2.gain.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0006,t+.9);
-  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(bus);o.start(t);o2.start(t);o.stop(t+1);o2.stop(t+1)}
- // bendir: yumuşak düm ve parmak tek
- function dum(t,v=.12){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(55,t+.25);
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.5)}
- function tek(t,v=.03){const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=noise;f.type='bandpass';f.frequency.value=2600;f.Q.value=1.1;
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);n.connect(f);f.connect(g);g.connect(bus);n.start(t);n.stop(t+.1)}
- // daegeum: derin nefesli bambu flüt, geniş vibrato ve aşağıdan kayarak giriş (sigimsae)
- function daegeum(m,t,dur,v=.05){
-  const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();
-  o.type='sine';o2.type='triangle';o.frequency.value=N(m);o2.frequency.value=N(m);lfo.frequency.value=5.2;
-  lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(4,t+Math.min(.3,dur*.4));lg.gain.linearRampToValueAtTime(14,t+Math.max(.35,dur*.9));lfo.connect(lg);lg.connect(o.detune);lg.connect(o2.detune);
-  o.detune.setValueAtTime(-70,t);o.detune.linearRampToValueAtTime(0,t+.14);o2.detune.setValueAtTime(-70,t);o2.detune.linearRampToValueAtTime(0,t+.14);
-  const g2=ctx.createGain();g2.gain.value=.3;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.1);g.gain.setValueAtTime(v,t+Math.max(.12,dur-.15));g.gain.linearRampToValueAtTime(0,t+dur+.2);
-  const n=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();n.buffer=noise;n.loop=true;bp.type='bandpass';bp.frequency.value=N(m)*1.5;bp.Q.value=1.6;ng.gain.value=.018;
-  o.connect(g);o2.connect(g2);g2.connect(g);n.connect(bp);bp.connect(ng);ng.connect(g);g.connect(bus);
-  [o,o2,lfo,n].forEach(x=>{x.start(t);x.stop(t+dur+.3)});
- }
- // gayageum: yumuşak çekilen ipek tel; sonunda hafif titreşim (nonghyeon)
- function gayageum(m,t,v=.06,len=1.6){
-  const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter(),g2=ctx.createGain();
-  o.type='triangle';o2.type='sine';o.frequency.value=N(m);o2.frequency.value=N(m)*2;g2.gain.value=.25;
-  [o,o2].forEach(x=>{x.detune.setValueAtTime(0,t+.18);x.detune.linearRampToValueAtTime(35,t+.4);x.detune.linearRampToValueAtTime(-10,t+.62);x.detune.linearRampToValueAtTime(0,t+.8)});
-  f.type='lowpass';f.frequency.setValueAtTime(3000,t);f.frequency.exponentialRampToValueAtTime(700,t+.6);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0006,t+len);
-  o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(bus);o.start(t);o2.start(t);o.stop(t+len+.1);o2.stop(t+len+.1)}
- // janggu: kung (sol, derin) ve deok (sağ, çubuk)
- function kung(t,v=.1){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(70,t+.3);
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.55)}
- function deok(t,v=.02){const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=noise;f.type='bandpass';f.frequency.value=1800;f.Q.value=2.2;
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);n.connect(f);f.connect(g);g.connect(bus);n.start(t);n.stop(t+.08)}
- function schedule(){
-  if(!song)pick();
-  while(next<ctx.currentTime+1.6){
-   const s=song,id=s.FORM[fi],t=next,u=s.u,bd=s.bar*u,ch=s.CH[id]||s.CH[0],ko=s.kit==='ko',lead=pass%2?'a':'b';
-   pad(ch,t,bd);
-   if(id)s.perc(t,u);
-   // arpej: kanun (Türk) / gayageum (Kore)
-   for(let p=1;p<s.bar;p+=2)if(Math.random()<.55){const tt=t+p*u;
-    if(ko){const sc=s.scale;gayageum(sc[Math.random()*sc.length|0]+12,tt,.018,1.1)}
-    else kanun(ch[Math.random()*3|0]+24+(Math.random()<.3?12:0),tt,.022)}
-   // melodi
-   let acc=0;for(const[m,l]of s.M[id]){const tt=t+acc*u,dur=l*u;
-    if(m!==null){
-     if(ko){if(lead==='a'){daegeum(m,tt,dur*.97,.04);if(l>=3)gayageum(m-12,tt,.024)}else{gayageum(m,tt,.055,Math.max(1.2,dur*1.2));if(l>=3)daegeum(m-12,tt,dur*.9,.022)}}
-     else{if(lead==='a'){ney(m,tt,dur*.97,.05);if(l>=4)kanun(m+12,tt,.02)}else{sazNote(m,tt,dur,.07);if(l>=4)ney(m-12,tt,dur*.9,.02)}}}
-    acc+=l}
-   next+=bd;fi++;if(fi>=s.FORM.length)pick();
-  }
- }
- function vol(){return (S.vol/100)*.75}
+ function mkEl(){if(el)return;el=new Audio();el.preload='auto';el.setAttribute('playsinline','');
+  el.addEventListener('ended',()=>{if(on){pick();play()}});
+  el.addEventListener('error',()=>{if(on)setTimeout(()=>{if(on){pick();play()}},4000)});
+  try{ctx.createMediaElementSource(el).connect(duckG);routed=true}catch(e){routed=false}}
+ function pick(){let i;do i=Math.floor(Math.random()*SONGS.length);while(i===lastSong&&SONGS.length>1);lastSong=i;song=SONGS[i];el.src='music/'+song+'.mp3';try{npShow(song)}catch(e){}}
+ function play(){try{const p=el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+ function vol(){return (S.vol/100)*.5}
+ function ramp(v,sec){if(!ctx)return;const g=master.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+sec);
+  if(!routed&&el){const d=studyOn?.32:1;el.volume=Math.max(0,Math.min(1,v*d))}}
  return{
-  start(fast){if(!S.music||hushOn)return;try{if(!ctx)init();ctx.resume();if(on)return;on=true;next=ctx.currentTime+.1;schedule();try{npShow(song&&song.name)}catch(e){}timer=setInterval(schedule,300);
-   master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(vol(),ctx.currentTime+(fast?.6:3))}catch(e){}},
-  stop(){if(!ctx||!on)return;on=false;clearInterval(timer);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.8)},
-  setVol(){if(ctx&&on){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(vol(),ctx.currentTime,.1)}},
-  // ses/okuma sırasında müziği yumuşakça kıs, bitince yavaşça geri aç; iOS'ta bitiş olayı gelmezse kendisi fark eder
+  start(fast){if(!S.music)return;if(hushOn){hushWas=true;return}try{if(!ctx)init();mkEl();ctx.resume();if(on)return;on=true;clearTimeout(offT);if(!song||el.ended)pick();play();
+   ramp(vol(),fast?.6:2.5);try{npShow(song)}catch(e){}}catch(e){}},
+  stop(){if(!ctx||!on)return;on=false;ramp(0,.8);clearTimeout(offT);offT=setTimeout(()=>{if(!on&&el)el.pause()},900)},
+  setVol(){if(ctx&&on){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(vol(),ctx.currentTime,.1);if(!routed&&el)el.volume=Math.min(1,vol())}},
   // çalışma ekranlarında müzik hep kısık kalır, okuma için açılıp kapanmaz (iOS'ta gecikme olmasın)
   study(v){studyOn=v;clearInterval(duckWatch);if(ctx&&duckG){const g=duckG.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(v?.32:1,t,.6)}},
   duck(d){if(!ctx||!duckG||studyOn)return;const g=duckG.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(d?.3:1,t,d?.12:.5);
    clearInterval(duckWatch);if(d){let n=0;duckWatch=setInterval(()=>{n++;if(n>2&&!voiceBusy()||n>40)BGM.duck(false)},400)}else this.wake()},
-  wake(){if(hushOn)return;if(ctx&&on&&!document.hidden&&ctx.state!=='running'&&!voiceBusy()&&performance.now()-lastSpeak>2500)try{ctx.resume().catch(()=>{})}catch(e){}},
-  // efekt sesleri: doğru = kanun ile Hicaz'da parlak çıkış (띠리링), yanlış = bağlamada inen iki tel (또롱)
+  wake(){if(hushOn)return;if(ctx&&on&&!document.hidden&&ctx.state!=='running'&&!voiceBusy()&&performance.now()-lastSpeak>2500)try{ctx.resume().catch(()=>{})}catch(e){}
+   if(on&&el&&el.paused&&!document.hidden)play()},
   sfx(kind){if(S.sfx===false||hushOn&&hushSfx)return;try{if(!ctx)init();if(ctx.state!=='running'){if(voiceBusy())return;ctx.resume()}
    const t0=ctx.currentTime+.02,out=ctx.createGain();out.gain.value=.9;out.connect(ctx.destination);
    const pl=(m,t,v,len,bright,tri)=>{const f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(bright,t);f.frequency.exponentialRampToValueAtTime(bright*.25,t+len*.6);
@@ -2060,14 +1849,13 @@ const BGM=(()=>{
   }catch(e){}},
   // iOS Hangıl dersi: müziği ve web sesini tamamen sustur (okuma temiz ve hızlı çıksın), çıkınca geri aç
   hush(v,quiet){hushSfx=!!quiet;if(v===hushOn)return;hushOn=v;clearTimeout(hushT);
-   if(v){hushWas=on;if(on)this.stop();if(ctx&&quiet)hushT=setTimeout(()=>{try{if(hushOn)ctx.suspend()}catch(e){}},900)}
+   if(v){hushWas=hushWas||on;if(on)this.stop();if(ctx&&quiet)hushT=setTimeout(()=>{try{if(hushOn)ctx.suspend()}catch(e){}},900)}
    else if(hushWas&&S.music){hushWas=false;this.start(true)}},
-  pause(){if(ctx)ctx.suspend()},resume(){if(ctx&&on)ctx.resume()},
+  pause(){if(el&&on)el.pause();if(ctx)ctx.suspend()},resume(){if(ctx&&on){ctx.resume();play()}},
   // kullanıcı kontrolleri: çal/duraklat, sonraki türkü
-  playing(){return on},cur(){return song&&song.name},
-  toggle(){if(on){this.stop();try{npShow(song&&song.name)}catch(e){}}else{S.music=true;save();this.start(true)}return on},
-  skip(){try{if(!ctx)init();if(on){const t=ctx.currentTime,old=bus;old.gain.cancelScheduledValues(t);old.gain.setValueAtTime(old.gain.value,t);old.gain.linearRampToValueAtTime(0,t+.35);setTimeout(()=>{try{old.disconnect()}catch(e){}},1500);
-    bus=ctx.createGain();bus.connect(duckG);next=t+.45;pick();schedule()}else{pick();this.start(true)}}catch(e){}}
+  playing(){return on},cur(){return song},
+  toggle(){if(on){this.stop();try{npShow(song)}catch(e){}}else{S.music=true;save();this.start(true)}return on},
+  skip(){try{if(!ctx)init();mkEl();if(on){const t=ctx.currentTime,g=duckG.gain;ramp(0,.35);setTimeout(()=>{if(!on)return;pick();play();ramp(vol(),.8)},380)}else{pick();this.start(true)}}catch(e){}}
  };
 })();
 $('bMusic').onclick=()=>{S.music=!S.music;save();renderSettings();if(S.music)BGM.start();else{BGM.stop();npShow(null)}};
