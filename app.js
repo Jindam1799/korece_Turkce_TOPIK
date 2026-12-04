@@ -1145,7 +1145,7 @@ $('flip').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if
 function cardAnswer(knew){
  if(!deck||$('cards').hidden)return;const w=deck.list[deck.i];
  const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});
- studied(1);
+ // kartlar oyunu bugünün hedefine/kaydına sayılmaz
  if(knew){m.c++;deck.known++;deck.xp+=1;rqRight(w.id);gain(1)}
  else{m.w++;deck.unknown.set(w.id,w);addRetry(w.id);if(!deck.again.has(w.id)){deck.again.add(w.id);deck.list.push(w)}save()}
  if(deck.i>=deck.list.length-1){finishCards();return}
@@ -1669,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.55','2026-12-05',{tr:['Kartlar artık bugünün hedefine ve kaydına sayılmaz'],ko:['카드 게임은 오늘의 목표·기록에 포함되지 않음']}],
  ['9.54','2026-12-04',{tr:['Kelime düzeltmesi: 눈병 = göz rahatsızlığı (tüm seviyelerde)'],ko:['단어 수정: 눈병 = göz rahatsızlığı (모든 단어장)']}],
  ['9.53','2026-12-04',{tr:['Kelime hatası bildirme bağlantısı kısaldı ve kartın sağ alt köşesine taşındı'],ko:['단어 오류 신고 링크를 짧게, 카드 오른쪽 아래 구석으로']}],
  ['9.52','2026-12-04',{tr:['Doğru/yanlış efekt sesleri geri geldi'],ko:['정답·오답 효과음 다시 나옴']}],
