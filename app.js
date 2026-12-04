@@ -1189,7 +1189,9 @@ $('pQuit').onclick=()=>{show('home');renderHome()};
 $('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){progLv=b.dataset.pl;renderProg();$('pList').scrollTop=0}});
 $('pList').addEventListener('click',e=>{
  const r=e.target.closest('.wrow');if(r){speak(sayText(BYID.get(r.dataset.w)),true);return}
- const u=e.target.closest('.unit>button');if(u){const k=u.parentElement.dataset.u;openUnits.has(k)?openUnits.delete(k):openUnits.add(k);const y=$('pList').scrollTop;renderProg();$('pList').scrollTop=y}
+ const u=e.target.closest('.unit>button');if(u){const k=u.parentElement.dataset.u,was=openUnits.has(k),pl=$('pList'),y=pl.scrollTop;
+  openUnits.clear();if(!was)openUnits.add(k);renderProg();pl.scrollTop=y;
+  if(!was){const el=[...pl.querySelectorAll('.unit')].find(x=>x.dataset.u===k);if(el)pl.scrollTop+=el.getBoundingClientRect().top-pl.getBoundingClientRect().top-6}}
 });
 
 
@@ -1667,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.45','2026-12-04',{tr:['İlerleme tablosu: kelimeler iki sütunda, daha büyük yazıyla','Bir üniteyi açınca diğerleri otomatik kapanır'],ko:['진도표: 단어를 2열 타일로, 글씨 더 크게','단원을 열면 다른 단원은 자동으로 접힘']}],
  ['9.44','2026-12-04',{tr:["Samsung Internet'ten ilk kez gelenler otomatik olarak Chrome'da açılır (karanlık mod sorunu olmasın)","Bitki rehberi sadeleştirildi"],ko:['삼성 인터넷으로 처음 들어온 사람은 크롬으로 자동 전환 (다크 모드 문제 방지)','식물 도감 간결하게 정리']}],
  ['9.43','2026-12-04',{tr:["Günün Quiz'i artık rulonun içinde: ruloya dokununca açılır, soruyu orada çözersin","Deongi'yi Kurtar'a girerken ve çıkarken balon girdaplı geçiş efekti","Giriş ekranında sürüm ve tarih"],ko:['오늘의 퀴즈를 두루마리 안에서: 누르면 두루마리가 펼쳐지고 그 안에서 풀어요','덩이맨에 들어가고 나올 때 풍선 소용돌이 화면 전환','시작 화면에 버전과 날짜 표시']}],
  ['9.42','2026-12-04',{tr:["Paylaşım kartlarında QR kodu: kartı gören arkadaşın tarayıp Deongi'ye gelebilir","Kart paylaşılırken bağlantı otomatik kopyalanır; Instagram hikâyesinde Bağlantı çıkartmasına yapıştırabilirsin","Meydan okuma bağlantısı çok daha kısa"],ko:['공유 카드에 QR 코드: 카드를 본 친구가 찍어서 덩이로 올 수 있어요','카드를 공유하면 링크가 자동 복사돼요. 인스타 스토리의 링크 스티커에 붙여 넣으세요','도전장 링크가 훨씬 짧아졌어요']}],
