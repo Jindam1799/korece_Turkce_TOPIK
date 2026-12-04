@@ -1670,6 +1670,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.61','2026-12-05',{tr:['Meydan okuma yalnızca 10 sorunun hepsi cevaplanıp hepsi doğru olunca açılır (tur yarıda bitirilince açılmaz)'],ko:['도전장은 10문제를 모두 풀고 모두 맞혔을 때만 열림 (중간에 그만두면 안 열림)']}],
  ['9.60','2026-12-05',{tr:["iPhone: okuma (ör. günün sorusundaki atasözü) yarıda kesiliyordu, düzeltildi"],ko:['아이폰: 읽어 주기가 중간에 끊기던 문제 수정 (예: 오늘의 퀴즈 속담)']}],
  ['9.59','2026-12-05',{tr:['Geri tuşu bazı telefonlarda uygulamayı hemen kapatıyordu: düzeltildi (2. düzeltme)'],ko:['일부 폰에서 뒤로가기가 바로 앱을 닫던 문제 수정 (2차)']}],
  ['9.58','2026-12-05',{tr:['C1–C2: 302 kelimenin Türkçe anlamı düzeltildi (ör. 며느리 = gelin, 사위 = damat, 거스름돈 = para üstü)'],ko:['C1–C2: 302개 단어의 터키어 뜻 수정 (예: 며느리 = gelin, 사위 = damat, 거스름돈 = para üstü)']}],
@@ -2584,7 +2585,7 @@ function chScore(st){const f=st.first||[];return {s:f.filter(x=>x.ok).length,q:f
 function renderChal(){const b=$('rChal'),c=$('rCh');b.hidden=true;c.hidden=true;chRound=null;
  if(deck||!state||!['normal','ch'].includes(state.kind)||!state.orig||state.orig.length<5)return;
  const me=chScore(state);chRound={...me,seed:state.seed,ids:state.orig.map(w=>w.id)};
- const full=me.q>0&&me.s===me.q;b.hidden=false;b.disabled=!full;b.classList.toggle('lock',!full);
+ const full=me.q>=10&&me.q>=state.orig.length&&me.s===me.q;// tüm tur (en az 10 soru) eksiksiz ve hepsi doğrub.hidden=false;b.disabled=!full;b.classList.toggle('lock',!full);
  b.textContent=!full?L2(`🔒 ${me.q}/${me.q} yaparsan arkadaşına meydan okuyabilirsin`,`🔒 ${me.q}문제를 모두 맞히면 도전장을 보낼 수 있어요`):state.ch?L2('⚔️ Rövanş için meydan oku','⚔️ 다시 도전장 보내기'):L2('⚔️ Arkadaşına meydan oku','⚔️ 친구에게 도전장 보내기');
  if(state.ch){const o=state.ch,win=me.s>o.s||(me.s===o.s&&me.t<o.t),tie=me.s===o.s&&me.t===o.t;
   c.hidden=false;c.innerHTML=`<div class="p"><b>${me.s}/${me.q}</b><small>${L2('Sen','나')} · ${me.t} ${L2('sn','초')}</small></div><span class="vs">VS</span><div class="p"><b>${o.s}/${o.q}</b><small>${esc(o.n||'?')} · ${o.t} ${L2('sn','초')}</small></div>`+
