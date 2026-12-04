@@ -1056,3 +1056,20 @@
 여파|ardından gelen etki, artçı|위기의 여파=krizin etkileri;여파가 이어지다=etkileri sürmek
 시발점|başlangıç noktası|변화의 시발점=değişimin başlangıç noktası;시발점이 되다=çıkış noktası olmak
 초석|temel taşı|발전의 초석=gelişmenin temel taşı;초석을 다지다=temel atmak
+#경제·금융
+경상 수지|cari işlemler dengesi|경상 수지 흑자=cari fazla;경상 수지가 악화되다=cari denge kötüleşmek
+긴축 재정|kemer sıkma politikası|긴축 재정을 실시하다=kemer sıkmaya gitmek;긴축 재정 정책=kemer sıkma politikası
+#사회·정치·법
+포퓰리즘|popülizm|포퓰리즘 정책=popülist politika;포퓰리즘을 경계하다=popülizme karşı dikkatli olmak
+정경 유착|siyaset-iş dünyası iç içeliği|정경 유착을 끊다=siyaset ile iş dünyası arasındaki çıkar bağını koparmak;정경 유착 비리=siyaset-iş yolsuzluğu
+#과학·기술
+양자 컴퓨터|kuantum bilgisayar|양자 컴퓨터를 개발하다=kuantum bilgisayar geliştirmek;양자 컴퓨터 시대=kuantum bilgisayar çağı
+초전도체|süperiletken|초전도체 연구=süperiletken araştırması;상온 초전도체=oda sıcaklığında süperiletken
+#환경·자연·날씨
+탄소 발자국|karbon ayak izi|탄소 발자국을 줄이다=karbon ayak izini azaltmak;탄소 발자국을 계산하다=karbon ayak izini hesaplamak
+기후 난민|iklim mültecisi|기후 난민이 발생하다=iklim mültecileri ortaya çıkmak;기후 난민 문제=iklim mültecisi sorunu
+#생각·개념
+딜레마|ikilem|딜레마에 빠지다=ikileme düşmek;도덕적 딜레마=ahlaki ikilem
+아이러니|ironi|아이러니하게도=ironik biçimde;역사의 아이러니=tarihin ironisi
+#자주 쓰는 형용사
+첨예하다|keskin, sivri olmak (çatışma)|첨예한 대립=keskin karşıtlık;의견이 첨예하게 갈리다=görüşler keskin biçimde ayrışmak

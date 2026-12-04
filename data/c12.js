@@ -1,4 +1,4 @@
-/* C1–C2 · Kaynak: Aslı'nın gönderdiği C1–C2 kelime listesi + 42 + 83 ek ileri kelime (2026-12-05: alt seviyelerle çakışan 183 ve temel düzeydeki 241 kelime çıkarıldı → 476; ardından Sejong Hakdang 6A/6B, SNU 5A/5B ve 문화가 있는 한국어 읽기 5–6 temalarına göre 1013 ileri düzey kelime eklendi) · konulara göre bölümler · tüm kelimelerde 짝꿍어휘 */
+/* C1–C2 · Kaynak: Aslı'nın gönderdiği C1–C2 kelime listesi + 42 + 83 ek ileri kelime (2026-12-05: alt seviyelerle çakışan 183 ve temel düzeydeki 241 kelime çıkarıldı → 476; ardından Sejong Hakdang 6A/6B, SNU 5A/5B ve 문화가 있는 한국어 읽기 5–6 temalarına göre 1024 ileri düzey kelime eklendi (toplam 1500)) · konulara göre bölümler · tüm kelimelerde 짝꿍어휘 */
 (window.LEVELS=window.LEVELS||[]).push({id:'C1-C2',name:'C1–C2',nameKo:'C1–C2',text:`
 #사람·관계·성격 (insanlar, ilişkiler, kişilik)
 맺다|bağlamak, kurmak (ilişki, anlaşma); meyve vermek|관계를 맺다=ilişki kurmak;계약을 맺다=sözleşme yapmak
@@ -469,6 +469,8 @@
 국민 소득|milli gelir|국민 소득이 증가하다=milli gelir artmak;1인당 국민 소득=kişi başına milli gelir
 선진국|gelişmiş ülke|선진국에 진입하다=gelişmiş ülkeler arasına girmek;선진국 수준=gelişmiş ülke seviyesi
 개발 도상국|gelişmekte olan ülke|개발 도상국을 지원하다=gelişmekte olan ülkeleri desteklemek;개발 도상국의 성장=gelişmekte olan ülkelerin büyümesi
+경상 수지|cari işlemler dengesi|경상 수지 흑자=cari fazla;경상 수지가 악화되다=cari denge kötüleşmek
+긴축 재정|kemer sıkma politikası|긴축 재정을 실시하다=kemer sıkmaya gitmek;긴축 재정 정책=kemer sıkma politikası
 #사회·정치·법 (toplum, siyaset, hukuk)
 갈등|çatışma, anlaşmazlık|갈등이 생기다=çatışma çıkmak;갈등을 해결하다=anlaşmazlığı çözmek
 경계|sınır; tetikte olma|경계를 넘다=sınırı geçmek;경계가 모호하다=sınır belirsiz olmak
@@ -618,6 +620,8 @@
 민심|halkın nabzı, halkın gönlü|민심을 얻다=halkın gönlünü kazanmak;민심이 떠나다=halk desteğini çekmek
 국정 감사|meclis denetimi|국정 감사를 하다=meclis denetimi yapmak;국정 감사에서 지적되다=meclis denetiminde eleştirilmek
 청원|dilekçe, kamu dilekçesi|국민 청원=halk dilekçesi;청원을 올리다=dilekçe vermek
+포퓰리즘|popülizm|포퓰리즘 정책=popülist politika;포퓰리즘을 경계하다=popülizme karşı dikkatli olmak
+정경 유착|siyaset-iş dünyası iç içeliği|정경 유착을 끊다=siyaset ile iş dünyası arasındaki çıkar bağını koparmak;정경 유착 비리=siyaset-iş yolsuzluğu
 #문화·예술·여가 (kültür, sanat, boş zaman)
 건축|inşaat, yapı|건축 양식=mimari tarz;건축가=mimar
 창작|yaratma (sanatsal eser)|창작 활동=yaratıcı faaliyet;창작 동화=özgün masal
@@ -771,6 +775,8 @@
 무중력|yerçekimsizlik|무중력 상태=yerçekimsiz ortam;무중력을 체험하다=yerçekimsizliği deneyimlemek
 천체|gök cismi|천체 망원경=astronomik teleskop;천체를 관측하다=gök cisimlerini gözlemlemek
 행성|gezegen|태양계 행성=Güneş Sistemi gezegenleri;행성을 탐사하다=gezegeni keşfetmek
+양자 컴퓨터|kuantum bilgisayar|양자 컴퓨터를 개발하다=kuantum bilgisayar geliştirmek;양자 컴퓨터 시대=kuantum bilgisayar çağı
+초전도체|süperiletken|초전도체 연구=süperiletken araştırması;상온 초전도체=oda sıcaklığında süperiletken
 #환경·자연·날씨 (çevre, doğa, hava)
 대기|atmosfer, hava; bekleme|대기 오염=hava kirliliği;대기 중의 먼지=havadaki toz
 지형|arazi yapısı, coğrafi şekil|지형이 험하다=arazi engebeli olmak;지형을 이용하다=araziden yararlanmak
@@ -834,6 +840,8 @@
 보호 구역|koruma alanı|자연 보호 구역=doğal koruma alanı;보호 구역으로 지정하다=koruma alanı ilan etmek
 생물종|canlı türü|생물종이 사라지다=canlı türleri yok olmak;다양한 생물종=çeşitli canlı türleri
 서식지|yaşam alanı (hayvan)|서식지가 파괴되다=yaşam alanı yok edilmek;서식지를 보호하다=yaşam alanlarını korumak
+탄소 발자국|karbon ayak izi|탄소 발자국을 줄이다=karbon ayak izini azaltmak;탄소 발자국을 계산하다=karbon ayak izini hesaplamak
+기후 난민|iklim mültecisi|기후 난민이 발생하다=iklim mültecileri ortaya çıkmak;기후 난민 문제=iklim mültecisi sorunu
 #교통·여행·장소 (ulaşım, seyahat, yerler)
 구역|alan, bölge|금연 구역=sigara içilmeyen alan;주차 구역=park alanı
 일대|çevre, bölge, havali|서울 일대=Seul ve çevresi;일대를 둘러보다=çevreyi gezmek
@@ -1039,6 +1047,8 @@
 여파|ardından gelen etki, artçı|위기의 여파=krizin etkileri;여파가 이어지다=etkileri sürmek
 시발점|başlangıç noktası|변화의 시발점=değişimin başlangıç noktası;시발점이 되다=çıkış noktası olmak
 초석|temel taşı|발전의 초석=gelişmenin temel taşı;초석을 다지다=temel atmak
+딜레마|ikilem|딜레마에 빠지다=ikileme düşmek;도덕적 딜레마=ahlaki ikilem
+아이러니|ironi|아이러니하게도=ironik biçimde;역사의 아이러니=tarihin ironisi
 #역사·전통 (tarih ve gelenek)
 일제 강점기|Japon sömürge dönemi (1910–1945)|일제 강점기를 거치다=Japon işgali dönemini yaşamak;일제 강점기의 역사=sömürge döneminin tarihi
 한국 전쟁|Kore Savaşı|한국 전쟁 당시=Kore Savaşı sırasında;한국 전쟁 이후=Kore Savaşı'ndan sonra
@@ -1451,6 +1461,7 @@
 암묵적|örtük, sözsüz|암묵적인 합의=örtük uzlaşma;암묵적으로 동의하다=zımnen kabul etmek
 명시적|açık, yazılı (belirtilmiş)|명시적인 규정=açık kural;명시적으로 밝히다=açıkça belirtmek
 포괄적이다|kapsamlı olmak|포괄적인 대책=kapsamlı önlem;포괄적으로 다루다=kapsamlı biçimde ele almak
+첨예하다|keskin, sivri olmak (çatışma)|첨예한 대립=keskin karşıtlık;의견이 첨예하게 갈리다=görüşler keskin biçimde ayrışmak
 #부사·접속 표현 (zarflar ve bağlaçlar)
 문득|aniden, birdenbire, ansızın|문득 생각나다=birden aklına gelmek;문득 깨닫다=birden fark etmek
 여간|(olumsuzla) az buz değil, epey|여간 어렵지 않다=hiç de kolay değil;여간 아니다=hiç azımsanmayacak kadar
