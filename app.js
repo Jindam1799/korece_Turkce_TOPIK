@@ -1670,6 +1670,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.64','2026-12-05',{tr:["Aslı Hoca'nın kontrolü uygulandı: C1–C2'de 53 kelimenin anlamı ve eş kelimeleri iyileştirildi"],ko:['아슬르 선생님 검수 반영: C1–C2 단어 53개의 뜻과 짝꿍 표현 수정']}],
  ['9.63','2026-12-05',{tr:["C1–C2'ye 1024 ileri düzey kelime eklendi (toplam 1500): ekonomi, siyaset, bilim, iklim, tarih, iletişim, deyimler — haber ve akademik metinlerde sık geçen kelimeler; her birinde eş kelimeler"],ko:['C1–C2에 고급 어휘 1024개 추가 (총 1500개): 경제·정치·과학·기후·역사·의사소통·관용 표현 등 뉴스·학술 텍스트 핵심 어휘, 모두 짝꿍 표현 포함']}],
  ['9.62','2026-12-05',{tr:["C1–C2 sadeleşti: alt seviyelerde zaten olan ve temel düzeydeki 424 kelime çıkarıldı (476 kelime kaldı; ileri düzey kelimeler eklenecek)","B2.2: A1–A2 ile aynı olan 50 kelime yerine yeni B2 kelimeleri (ör. 서운하다, 털어놓다, 하마터면)"],ko:['C1–C2 정리: 아래 레벨과 겹치거나 기초 수준인 424개 삭제 (476개 남음, 고급 어휘는 추가 예정)','B2.2: A1–A2와 겹치던 50개를 새 B2 단어로 교체 (예: 서운하다, 털어놓다, 하마터면)']}],
  ['9.61','2026-12-05',{tr:['Meydan okuma yalnızca 10 sorunun hepsi cevaplanıp hepsi doğru olunca açılır (tur yarıda bitirilince açılmaz)'],ko:['도전장은 10문제를 모두 풀고 모두 맞혔을 때만 열림 (중간에 그만두면 안 열림)']}],

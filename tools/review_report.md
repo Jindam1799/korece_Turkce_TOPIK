@@ -1,50 +1,237 @@
-# 검수 반영 보고서 (2026-12-03)
+# 검수 반영 보고서 (2026-12-05)
 
-파일: /tmp/rv/review.json
-맞음 452 · 고침 36 · 뺌 0
+파일: /mnt/user-data/uploads/e2626806-deongeori-kontrol-20261204-2109.json
+맞음 76 · 고침 53 · 뺌 0
 
 
 ## C1-C2
 
-- ✏️ **허탈감**: boşluk hissi, hayal kırıklığı → boşluk hissi, hayal kırıklığı
-- ✏️ **자괴감**: kendinden utanma → kendinden utanma
-- ✏️ **서운함**: kırgınlık → kırgınlık
-- ✏️ **조바심**: sabırsızlık, huzursuz bekleyiş → sabırsızlık, huzursuz bekleyiş
-- ✏️ **이웃사촌**: yakın komşu → yakın komşu
-- ✏️ **층간 소음**: kat arası gürültü → kat arası gürültü
-- ✏️ **살림살이**: ev eşyası, ev geçimi → ev eşyası, ev geçimi
-- ✏️ **끼니**: öğün → öğün
-- ✏️ **후유증**: sekel, yan etki (sonradan) → sekel, yan etki (sonradan)
-- ✏️ **예후**: prognoz, hastalığın seyri → prognoz, hastalığın seyri
-- ✏️ **제철**: mevsimi (meyve/sebze) → mevsimi (meyve/sebze)
-- ✏️ **감칠맛**: umami, iştah açıcı lezzet → kendine özgü tat, iştah açıcı lezzet
-- ✏️ **손맛**: el lezzeti (yemekte) → el lezzeti (yemek)
-- ✏️ **충동구매**: dürtüsel alışveriş → ani, dürtüsel alışveriş
-- ✏️ **가성비**: fiyat/performans → fiyat/performans
-- ✏️ **품절**: stokta kalmama → stokta tükenme
-- ✏️ **진로**: kariyer yolu, gelecek yönü → kariyer yolu, mesleki yönelim
-- ✏️ **학점**: kredi, not (üniversite) → ders kredisi, not (üniversite)
-- ✏️ **학구열**: öğrenme tutkusu → öğrenme tutkusu
-- ✏️ **고령화**: yaşlanma (toplum) → yaşlanma (toplum)
-- ✏️ **덕질**: hayranlık uğraşı (fandom) → hayranlık tutkusu (fandom)
-- ✏️ **발명**: icat → icat
-- ✏️ **검증**: doğrulama → doğrulama, denetleme, teyit
-- ✏️ **탄소**: karbon → karbon
-- ✏️ **폭염**: sıcak hava dalgası → sıcak hava dalgası
-- ✏️ **생물 다양성**: biyolojik çeşitlilik → biyolojik çeşitlilik
-- ✏️ **정체**: trafik sıkışıklığı → trafik sıkışıklığı
-- ✏️ **우회**: dolambaçlı yol, sapma → dolambaçlı yol, güzergah değişikliği
-- ✏️ **경유**: aktarma, üzerinden geçme → aktarma, üzerinden geçme
+- ✏️ **맺다**: bağlamak, kurmak (ilişki, anlaşma); meyve vermek → kurmak, oluşturmak, bağlamak (ilişki, anlaşma), meyve vermek
+- ✏️ **배려**: düşünceli davranma, başkasını gözetme, özen → başkalarını gözetme, karşısındakini düşünme, incelik.
+- ✏️ **인연**: kader bağı, nasip; ilişki, bağ → kader bağı, kısmet, anlamlı karşılaşma, bağ
+- ✏️ **사연**: hikâye, (bir olayın) iç yüzü → bir kişinin başından geçen olaylar, kişisel hikâyesi
+- ✏️ **해소**: giderme, çözme (stres, sorun) → giderme, ortadan kaldırma, çözme (stres, sorun)
+- ✏️ **전세**: depozitolu kiralama (jeonse) → depozitolu kiralama
+- ✏️ **뱃속**: karnın içi; (mecaz) içindeki niyet → karnın içi, (mecaz) içindeki niyet
+- ✏️ **바가지**: kazık (fahiş fiyat); kepçe → kazık (fahiş fiyat), kepçe, su tası
+- ✏️ **시중**: piyasa → piyasa
+- ✏️ **학문**: bilim, akademik çalışma → ilim, bilim dalı, akademik bilgi
+- ✏️ **감상문**: izlenim yazısı, inceleme yazısı → izlenim yazısı, bir eser hakkındaki duygu ve düşünceleri anlatan yazı
+- ✏️ **경영**: işletme yönetimi → işletme/yönetim
+- ✏️ **용건**: iş, mesele (gelme/arama sebebi) → iş, konu, mesele (görüşme veya gelme amacı)
+- ✏️ **대가**: bedel, karşılık → bedel, karşılık
+- ✏️ **이해관계**: çıkar ilişkisi → çıkar ilişkisi
+- ✏️ **경계**: sınır; tetikte olma → sınır, ayrım , tetikte olma, ihtiyatlı davranma
+- ✏️ **공적**: kamusal, resmî → kamusal, resmî
+- ✏️ **성립**: kurulma, gerçekleşme → oluşma/kurulma/geçerli olma
+- ✏️ **세력**: güç, nüfuz (grubu) → güç, nüfuz (grubu)
+- ✏️ **의논**: danışma, fikir alışverişi → danışma, fikir alışverişi
+- ✏️ **제도**: sistem, düzen (kurumsal) → sistem, düzen (kurumsal)
+- ✏️ **구속**: tutuklama; kısıtlama → tutuklama, kısıtlama
+- ✏️ **도입**: getirme, uygulamaya koyma → getirme, uygulamaya koyma
+- ✏️ **평**: değerlendirme, eleştiri → değerlendirme, eleştiri, yorum
+- ✏️ **분포**: dağılım → dağılım, yayılım (alan, kitle)
+- ✏️ **일대**: çevre, bölge, havali → çevre, bölge, civar
+- ✏️ **수용**: kabul etme; barındırma → kabul etme, barındırma
+- ✏️ **실천**: uygulama, eyleme geçirme → uygulama, eyleme geçirme
+- ✏️ **이성**: akıl, mantık; karşı cins → akıl, mantık, karşı cins
+- ✏️ **인식**: algı, farkındalık → algı, farkındalık
+- ✏️ **적용**: uygulama → uygulama, tatbik etme
+- ✏️ **종합**: bütünleştirme, toplu (değerlendirme) → birleştirme, bütünleştirme (bilgi, unsur)
+- ✏️ **구성**: yapı, oluşturma → oluşum, yapı, bileşim
+- ✏️ **시각**: bakış açısı; an, saat → bakış açısı, an, saat
+- ✏️ **시점**: zaman noktası, an; bakış açısı → zaman noktası, belirli bir an, bakış açısı
+- ✏️ **요구**: talep, istek → talep, istek
+- ✏️ **조정**: ayarlama, uzlaştırma → ayarlama, düzenleme
+- ✏️ **거들다**: yardım etmek, el uzatmak → yardım etmek, destek olmak
+- ✏️ **미치다**: (etki) etmek, ulaşmak; delirmek → ulaşmak, erişmek, yetişmek, aklını kaçırmak
+- ✏️ **솟다**: fışkırmak, yükselmek → fışkırmak, yükselmek, yukarı doğru çıkmak
+- ✏️ **들어서다**: içeri girmek; (dönem) başlamak → içeri girmek, bir aşamaya geçmek, ilerlemek (dönem)
+- ✏️ **물러서다**: geri çekilmek → geri çekilmek, geri durmak
+- ✏️ **빠뜨리다**: düşürmek; atlamak (unutmak) → atlamak, gözden kaçırmak, sıvı içine düşürmek
+- ✏️ **빠트리다**: düşürmek; atlamak (unutmak) → unutmak, gözden kaçırmak, bir yere düşürmek
+- ✏️ **앞장서다**: öncülük etmek, başı çekmek → öncülük etmek, başı çekmek
+- ✏️ **이끌다**: yönetmek, liderlik etmek, sürüklemek → yönetmek, liderlik etmek, sürüklemek
+- ✏️ **독하다**: sert, zehirli; acımasız → sert, etkisi güçlü, acımasız, sert mizaçlı
+- ✏️ **든든하다**: güven veren, içi rahat; tok → güven vermek, iç rahatlatmak, tok, doyurucu olmak
+- ✏️ **엄숙하다**: ciddi, ağırbaşlı, vakur → ciddi, ağırbaşlı olmak
+- ✏️ **다름없다**: farkı yok, aynı sayılır → aynı olmak, farklı olmamak
+- ✏️ **마땅하다**: uygun, yerinde; gereken → uygun olmak, yerinde olmak, gereken olmak
+- ✏️ **만만하다**: kolay lokma, hafife alınacak → kolay görünmek, hafife alınabilir olmak
+- ✏️ **여간**: (olumsuzla) az buz değil, epey → azımsanmayacak derecede (kolay olmayan)
 
-## TOPIK1
+## 찾지 못한 단어
 
-- ✏️ **들르다**: uğramak → uğramak
-- ✏️ **야식**: gece atıştırması → gece atıştırması
-- ✏️ **게임기**: oyun konsolu → oyun konsolu
-- ✏️ **쿠션**: minder, yastık → minder, yastık
-- ✏️ **손톱**: tırnak → tırnak
-- ✏️ **피부**: cilt → cilt
-
-## TOPIK2
-
-- ✏️ **자아도취적이다**: kendine hayran/kendini beğenmiş olmak → kendine hayran/kendini beğenmiş olmak
+- C1-C2:겉모습
+- C1-C2:모범
+- C1-C2:생김새
+- C1-C2:외모
+- C1-C2:인물
+- C1-C2:인생
+- C1-C2:자
+- C1-C2:출신
+- C1-C2:각자
+- C1-C2:구세대
+- C1-C2:며느리
+- C1-C2:사위
+- C1-C2:생년월일
+- C1-C2:시부모
+- C1-C2:시아버지
+- C1-C2:신세대
+- C1-C2:장인
+- C1-C2:현대인
+- C1-C2:덕택
+- C1-C2:한
+- C1-C2:흥미
+- C1-C2:간절하다
+- C1-C2:감동
+- C1-C2:반하다
+- C1-C2:아깝다
+- C1-C2:낳다
+- C1-C2:수도
+- C1-C2:목숨
+- C1-C2:오른발
+- C1-C2:운동량
+- C1-C2:치료법
+- C1-C2:해
+- C1-C2:배부르다
+- C1-C2:거스름돈
+- C1-C2:낭비
+- C1-C2:번호표
+- C1-C2:수리비
+- C1-C2:싼값
+- C1-C2:잔돈
+- C1-C2:-짜리
+- C1-C2:고등
+- C1-C2:교양
+- C1-C2:받침
+- C1-C2:보기
+- C1-C2:실습
+- C1-C2:원서
+- C1-C2:응시
+- C1-C2:지식
+- C1-C2:회화
+- C1-C2:견학
+- C1-C2:과외
+- C1-C2:교육비
+- C1-C2:사립
+- C1-C2:상식
+- C1-C2:신청서
+- C1-C2:여고
+- C1-C2:중급
+- C1-C2:표준어
+- C1-C2:관리
+- C1-C2:근무
+- C1-C2:업체
+- C1-C2:경력
+- C1-C2:대기업
+- C1-C2:맞벌이
+- C1-C2:승진
+- C1-C2:경기
+- C1-C2:금액
+- C1-C2:이자
+- C1-C2:인상
+- C1-C2:증가
+- C1-C2:대규모
+- C1-C2:수입
+- C1-C2:찬성
+- C1-C2:사회생활
+- C1-C2:정당
+- C1-C2:골
+- C1-C2:관람
+- C1-C2:미술
+- C1-C2:순위
+- C1-C2:양식
+- C1-C2:연기
+- C1-C2:연주
+- C1-C2:공연
+- C1-C2:대중문화
+- C1-C2:무대
+- C1-C2:무용
+- C1-C2:쇼
+- C1-C2:심판
+- C1-C2:등장
+- C1-C2:응답
+- C1-C2:정보
+- C1-C2:출연
+- C1-C2:조사
+- C1-C2:개발
+- C1-C2:법칙
+- C1-C2:연구소
+- C1-C2:개다
+- C1-C2:나뭇가지
+- C1-C2:돌멩이
+- C1-C2:보호
+- C1-C2:공사
+- C1-C2:면적
+- C1-C2:이동
+- C1-C2:고속
+- C1-C2:고층
+- C1-C2:공공장소
+- C1-C2:교통편
+- C1-C2:농촌
+- C1-C2:단지
+- C1-C2:대중교통
+- C1-C2:만원
+- C1-C2:번지
+- C1-C2:안내소
+- C1-C2:안내판
+- C1-C2:야경
+- C1-C2:오른편
+- C1-C2:우측
+- C1-C2:우회전
+- C1-C2:운반
+- C1-C2:넓이
+- C1-C2:대비
+- C1-C2:변화
+- C1-C2:사물
+- C1-C2:실례
+- C1-C2:용도
+- C1-C2:원인
+- C1-C2:조건
+- C1-C2:특징
+- C1-C2:경우
+- C1-C2:고급
+- C1-C2:수
+- C1-C2:요청
+- C1-C2:저급
+- C1-C2:권하다
+- C1-C2:높아지다
+- C1-C2:다가가다
+- C1-C2:다가서다
+- C1-C2:들어주다
+- C1-C2:많아지다
+- C1-C2:줄어들다
+- C1-C2:감다
+- C1-C2:넘어가다
+- C1-C2:넘어오다
+- C1-C2:늘리다
+- C1-C2:늘어나다
+- C1-C2:달다
+- C1-C2:달라지다
+- C1-C2:떠오르다
+- C1-C2:뜨다
+- C1-C2:바르다
+- C1-C2:밟다
+- C1-C2:빠지다
+- C1-C2:뿌리다
+- C1-C2:숨다
+- C1-C2:쓰러지다
+- C1-C2:대형
+- C1-C2:딴
+- C1-C2:색다르다
+- C1-C2:흔하다
+- C1-C2:간편하다
+- C1-C2:단단하다
+- C1-C2:당연하다
+- C1-C2:딱딱하다
+- C1-C2:확
+- C1-C2:곧바로
+- C1-C2:곧장
+- C1-C2:그러게
+- C1-C2:그렇지
+- C1-C2:당장
+- C1-C2:되도록
+- C1-C2:여전히
+- C1-C2:웬일
+- C1-C2:이래서
