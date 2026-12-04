@@ -1669,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.47','2026-12-04',{tr:["Deongi'yi Kurtar: başlık yazısı kaldırıldı, sahne ekranın en üstüne kadar uzanır; geçiş efektinde yazı yok"],ko:['덩이맨: 제목 글자 없애고 장면이 화면 맨 위까지 채움, 화면 전환 효과의 글자도 없앰']}],
  ['9.46','2026-12-04',{tr:['Duyuru: Google Play uygulamasının yeni sürümü (Samsung\'da Chrome ile açılır)','Samsung koyu renk çözümü artık sadece Samsung telefonlarda görünür'],ko:['공지: 구글 플레이 앱 새 버전 안내 (삼성폰에서 크롬으로 열림)','삼성 다크 모드 해결법 공지는 이제 삼성폰에서만 보여요']}],
  ['9.45','2026-12-04',{tr:['İlerleme tablosu: kelimeler iki sütunda, daha büyük yazıyla','Bir üniteyi açınca diğerleri otomatik kapanır'],ko:['진도표: 단어를 2열 타일로, 글씨 더 크게','단원을 열면 다른 단원은 자동으로 접힘']}],
  ['9.44','2026-12-04',{tr:["Samsung Internet'ten ilk kez gelenler otomatik olarak Chrome'da açılır (karanlık mod sorunu olmasın)","Bitki rehberi sadeleştirildi"],ko:['삼성 인터넷으로 처음 들어온 사람은 크롬으로 자동 전환 (다크 모드 문제 방지)','식물 도감 간결하게 정리']}],
@@ -2731,7 +2732,7 @@ function hmCloseNow(){HMM.stop();HM=null;$('hmPop').hidden=true;show('home');ren
 function hmPortal(x,y,title,mid){const app=document.querySelector('.app');if(!app||matchMedia('(prefers-reduced-motion: reduce)').matches){mid();return}
  const o=document.createElement('div');o.className='portal';o.style.setProperty('--px',x+'px');o.style.setProperty('--py',y+'px');
  let b='';for(let i=0;i<30;i++){const a=i*0.62,r=40+i*26,cx=Math.cos(a)*r,cy=Math.sin(a)*r,s=10+i*.9;b+=`<g transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><path d="M0 ${s}v${s*1.4}" stroke="#ffffffaa" stroke-width="1.5"/><ellipse rx="${s*.82}" ry="${s}" fill="${HM_COL[i%6]}" stroke="#1f2d4a" stroke-width="1.5"/><ellipse cx="${-s*.3}" cy="${-s*.35}" rx="${s*.2}" ry="${s*.3}" fill="#fff" opacity=".55"/></g>`}
- o.innerHTML=`<svg class="pswirl" viewBox="-900 -900 1800 1800">${b}</svg><div class="pring"></div><div class="ptitle" lang="ko">${title}</div>`;
+ o.innerHTML=`<svg class="pswirl" viewBox="-900 -900 1800 1800">${b}</svg><div class="pring"></div>`;
  app.appendChild(o);hmWhoosh();void o.offsetWidth;o.classList.add('in');
  setTimeout(()=>{mid();o.classList.add('out')},780);setTimeout(()=>o.remove(),1500)}
 function hmWhoosh(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
