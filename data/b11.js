@@ -145,7 +145,7 @@
 콧물을 닦다|burnunu silmek|휴지로 콧물을 닦다=mendille burnunu silmek;콧물이 흐르다=burnu akmak
 혈액|kan|혈액 검사=kan tahlili;혈액형=kan grubu
 불면증|uykusuzluk|불면증에 시달리다=uykusuzluk çekmek;불면증이 생기다=uykusuzluk çekmeye başlamak
-눈병|göz hastalığı|눈병에 걸리다=göz hastalığına yakalanmak;눈병이 유행하다=göz hastalığı salgını yayılmak
+눈병|göz rahatsızlığı|눈병에 걸리다=göz hastalığına yakalanmak;눈병이 유행하다=göz hastalığı salgını yayılmak
 보약|takviye ilacı (bitkisel)|보약을 먹다=takviye ilacı içmek;보약을 지어 드리다=bitkisel ilaç hazırlatıp vermek
 피로|yorgunluk|피로가 쌓이다=yorgunluk birikmesi;피로를 풀다=yorgunluk atmak
 면역력|bağışıklık|면역력을 높이다=bağışıklığı güçlendirmek;면역력이 약하다=bağışıklığı zayıf olmak

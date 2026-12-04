@@ -1669,7 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.54','2026-12-04',{tr:['Kelime düzeltmesi (C1–C2): 눈병 = göz rahatsızlığı'],ko:['단어 수정 (C1–C2): 눈병 = göz rahatsızlığı']}],
+ ['9.54','2026-12-04',{tr:['Kelime düzeltmesi: 눈병 = göz rahatsızlığı (tüm seviyelerde)'],ko:['단어 수정: 눈병 = göz rahatsızlığı (모든 단어장)']}],
  ['9.53','2026-12-04',{tr:['Kelime hatası bildirme bağlantısı kısaldı ve kartın sağ alt köşesine taşındı'],ko:['단어 오류 신고 링크를 짧게, 카드 오른쪽 아래 구석으로']}],
  ['9.52','2026-12-04',{tr:['Doğru/yanlış efekt sesleri geri geldi'],ko:['정답·오답 효과음 다시 나옴']}],
  ['9.51','2026-12-04',{tr:['Fon müziği artık hazır kaydedilmiş dosyalardan çalar: zayıf telefonlarda takılma ve cızırtı yok, uygulama daha akıcı, müzik biraz daha net duyulur'],ko:['배경 음악을 미리 녹음한 파일로 재생: 저사양 폰에서 끊김·지직거림 없음, 앱이 더 가볍고 음악이 조금 더 잘 들림']}],
