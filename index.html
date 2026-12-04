@@ -650,6 +650,10 @@ body.ywide .app{max-width:none}
 .lk.ml,.lk.ig,.lk.kk,.lk.yt{grid-column:1/-1}.lk.ml .ic{background:var(--green);color:#fff}
 .note{font-size:14px}
 .nver{border-left:3px solid var(--green);padding:4px 0 4px 12px;margin:10px 0}
+#mNotes .box{padding-top:0}.nhead{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 8px;margin-bottom:2px}.nhead h2{margin:0}
+.nx{width:38px;height:38px;min-height:0;flex:none;font-size:17px;display:grid;place-items:center;padding:0}
+.nday{border:1px solid var(--line);border-radius:12px;margin:7px 0;padding:0 11px;background:#fffdf6}.nday summary{cursor:pointer;padding:9px 0;font-weight:800;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}.nday summary::-webkit-details-marker{display:none}.nday summary:after{content:"⌄";color:var(--muted);font-size:16px}.nday[open] summary:after{content:"⌃"}
+.nday summary small{color:var(--muted);font-weight:700;margin-left:auto;margin-right:8px}.nday ul{margin:0 0 10px;padding-left:18px;font-size:13.5px;line-height:1.4}.nday li{margin:2px 0}.nold>summary{cursor:pointer;text-align:center;color:var(--muted);font-weight:800;font-size:13.5px;padding:10px 0;list-style:none}.nold>summary::-webkit-details-marker{display:none}
 .nver b{display:block}.nver small{color:var(--muted)}.nver ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 #vol{flex:1;min-width:120px;accent-color:var(--green)}
 .thanks{background:var(--light);border-radius:14px;padding:10px 14px;margin:8px 0;display:grid;gap:2px;text-align:center;justify-items:center}
@@ -1111,9 +1115,7 @@ body.ywide .app{max-width:none}
  </div></div>
 
  <div class="modal" id="mNotes" hidden><div class="box">
-  <h2 data-t="notesH"></h2>
-  <p class="fb-note" data-t="feedback"></p>
-  <div class="links" id="linksN"></div>
+  <div class="nhead"><h2 data-t="notesH"></h2><button class="icon nx" id="bNotesX" type="button" aria-label="Kapat">✕</button></div>
   <div id="notesBody"></div>
   <button class="primary" id="bNotesOk" style="margin-top:12px" data-t="ok"></button>
  </div></div>
@@ -1202,23 +1204,23 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=253"></script>
-<script src="char.js?v=253"></script>
-<script src="data/a12.js?v=253"></script>
-<script src="data/b11.js?v=253"></script>
-<script src="data/b12.js?v=253"></script>
-<script src="data/b21.js?v=253"></script>
-<script src="data/b22.js?v=253"></script>
-<script src="data/c12.js?v=253"></script>
-<script src="data/topik1.js?v=253"></script>
-<script src="data/topik2.js?v=253"></script>
-<script src="data/hanja.js?v=253"></script>
-<script src="data/new_words.js?v=253"></script>
-<script src="data/a0.js?v=253"></script>
-<script src="data/daily.js?v=253"></script>
-<script src="data/nouns.js?v=253"></script>
-<script src="scenes.js?v=253"></script>
-<script src="app.js?v=253"></script>
+<script src="config.js?v=254"></script>
+<script src="char.js?v=254"></script>
+<script src="data/a12.js?v=254"></script>
+<script src="data/b11.js?v=254"></script>
+<script src="data/b12.js?v=254"></script>
+<script src="data/b21.js?v=254"></script>
+<script src="data/b22.js?v=254"></script>
+<script src="data/c12.js?v=254"></script>
+<script src="data/topik1.js?v=254"></script>
+<script src="data/topik2.js?v=254"></script>
+<script src="data/hanja.js?v=254"></script>
+<script src="data/new_words.js?v=254"></script>
+<script src="data/a0.js?v=254"></script>
+<script src="data/daily.js?v=254"></script>
+<script src="data/nouns.js?v=254"></script>
+<script src="scenes.js?v=254"></script>
+<script src="app.js?v=254"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

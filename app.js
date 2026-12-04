@@ -1492,7 +1492,7 @@ function renderLinks(){
  if(INSTA)h.push(`<a class="lk ig" href="${esc(chromeURL('https://www.instagram.com/'+encodeURIComponent(INSTA)+'/'))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><span class="tx"><b>Instagram<span class="igs"> · ${t('igSub')}</span></b><small>@${esc(INSTA)}</small></span></a>`);
  if(ASLI_YT){const hd=(ASLI_YT.match(/@[\w.-]+/)||[''])[0];h.push(`<a class="lk yt" href="${esc(chromeURL(ASLI_YT))}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="tx"><b>YouTube<span class="igs"> · ${S.lang==='ko'?'아슬르 선생님 채널':'Aslı ile Korece'}</span></b><small>${esc(hd||'YouTube')}</small></span></a>`)}
  if(CONTACT)h.push(`<a class="lk ml" href="${esc('mailto:'+CONTACT+'?subject='+encodeURIComponent('[Deongi TR] '+(S.lang==='ko'?'문의':'Soru')))}" rel="noopener"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="tx"><b>E-mail</b><small>${esc(CONTACT)}</small></span></a>`);
- ['links','linksW','linksN'].forEach(id=>{$(id).innerHTML=h.join('')});
+ ['links','linksW','linksN'].forEach(id=>{const e=$(id);if(e)e.innerHTML=h.join('')});
  if(ASLI_YT&&$('asliYt')){const a=$('asliYt');a.href=chromeURL(ASLI_YT);a.hidden=false;const m=ASLI_YT.match(/@[\w.-]+/);if(m)a.querySelector('span').innerHTML='<i class="ytp">YouTube · </i>'+esc(m[0])}
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const sm=b.querySelector('small');
@@ -1670,6 +1670,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.57','2026-12-05',{tr:['Güncelleme notları sadeleşti: günlere göre katlanır, sağ üstte ✕ ile hemen kapanır'],ko:['업데이트 노트 간소화: 날짜별로 접고 펼치기, 오른쪽 위 ✕로 바로 닫기']}],
  ['9.56','2026-12-05',{tr:['Android geri tuşu: açık pencereyi kapatır; oyunda "Ana sayfaya dönülsün mü?" diye sorar; ana sayfada iki kez basınca çıkar'],ko:['안드로이드 뒤로가기: 열린 창은 닫기, 게임 중엔 "홈으로 돌아갈까요?" 확인, 홈에서 두 번 누르면 종료']}],
  ['9.55','2026-12-05',{tr:['Bugünün hedefi artık yalnızca kelime testinden sayılır; kartlar, yazma ve Hangıl dersleri çalışma günü ve süresine eklenir'],ko:['오늘의 목표는 단어 퀴즈만 카운트, 카드·쓰기·한글 수업은 공부한 날·공부 시간에만 기록']}],
  ['9.54','2026-12-04',{tr:['Kelime düzeltmesi: 눈병 = göz rahatsızlığı (tüm seviyelerde)'],ko:['단어 수정: 눈병 = göz rahatsızlığı (모든 단어장)']}],
@@ -1801,7 +1802,12 @@ const NOTES=[
  ['1.1','2026-11-24',{tr:['Dört seçenekli test ve eş kelime bonusu','Türkçe / Korece arayüz, kadın sesiyle okuma'],ko:['4지선다 퀴즈와 짝꿍어휘 보너스','튀르키예어·한국어 화면, 여성 목소리 읽기']}],
  ['1.0','2026-11-24',{tr:['İlk sürüm'],ko:['첫 버전']}]
 ];
-function renderNotes(){$('notesBody').innerHTML=NOTES.map(([v,d,n])=>`<div class="nver"><b>v${v}</b><small>${d}</small><ul>${n[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+function renderNotes(){// tarihe göre grupla; yalnızca en yeni gün açık, diğerleri kapalı
+ const ko=S.lang==='ko',g=[];NOTES.forEach(([v,d,n])=>{let x=g.find(y=>y.d===d);if(!x)g.push(x={d,v:[],it:[]});x.v.push(v);x.it.push(...n[S.lang])});
+ const day=(x,i)=>`<details class="nday"${i===0?' open':''}><summary><span>${x.d.replace(/-/g,'.')}</span><small>${x.it.length} ${ko?'개':'yenilik'}</small></summary><ul>${x.it.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
+ const N=3,old=g.slice(N);
+ $('notesBody').innerHTML=g.slice(0,N).map(day).join('')+(old.length?`<details class="nold"><summary>${ko?`이전 업데이트 보기 (${old.length}일)`:`Daha eski güncellemeler (${old.length} gün)`}</summary>${old.map((x)=>day(x,1)).join('')}</details>`:'')}
+$('bNotesX').onclick=()=>{$('mNotes').hidden=true};
 $('mBook').addEventListener('click',e=>{if(e.target.id==='mBook')$('mBook').hidden=true});
 $('bNotes').onclick=()=>{renderNotes();$('mSet').hidden=true;$('mNotes').hidden=false;$('mNotes').querySelector('.box').scrollTop=0};
 $('bNotesOk').onclick=()=>{$('mNotes').hidden=true};
