@@ -45,7 +45,8 @@ setTimeout(function(){d.style.visibility=''},2500)})();</script>
 <style>
 :root{--paper:#f7f7ef;--ink:#1e2d48;--muted:#778077;--green:#1f4f8f;--light:#e9eff8;--line:#dde4ee;--orange:#db794c;--red:#b94b3d;--leaf:#91af63;--ok:#2f7d4f;color-scheme:only light}@media (prefers-color-scheme:dark){:root{color-scheme:only light}html,body{background:#fbf6e3;color:#1e2d48}}
 *{box-sizing:border-box;min-width:0}
-*{-webkit-tap-highlight-color:transparent}img,svg,a{-webkit-user-drag:none;user-drag:none}
+*{-webkit-tap-highlight-color:transparent}#mBack{z-index:60}.bkbox h2{font-size:19px;margin:4px 0 14px;text-align:center}#mBack .btns{display:flex;flex-direction:column;gap:8px}#mBack .btns button{width:100%;flex:none;min-height:48px}
+.bktoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2a44e6;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;z-index:9999;pointer-events:none;animation:bkt .2s ease-out}@keyframes bkt{from{opacity:0;transform:translate(-50%,8px)}}img,svg,a{-webkit-user-drag:none;user-drag:none}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg{-webkit-user-drag:none}html{background:#fbf6e3}
 body{margin:0;background:#fbf6e3;color:var(--ink);font:16px/1.45 Nunito,"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit}
@@ -1201,23 +1202,23 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=252"></script>
-<script src="char.js?v=252"></script>
-<script src="data/a12.js?v=252"></script>
-<script src="data/b11.js?v=252"></script>
-<script src="data/b12.js?v=252"></script>
-<script src="data/b21.js?v=252"></script>
-<script src="data/b22.js?v=252"></script>
-<script src="data/c12.js?v=252"></script>
-<script src="data/topik1.js?v=252"></script>
-<script src="data/topik2.js?v=252"></script>
-<script src="data/hanja.js?v=252"></script>
-<script src="data/new_words.js?v=252"></script>
-<script src="data/a0.js?v=252"></script>
-<script src="data/daily.js?v=252"></script>
-<script src="data/nouns.js?v=252"></script>
-<script src="scenes.js?v=252"></script>
-<script src="app.js?v=252"></script>
+<script src="config.js?v=253"></script>
+<script src="char.js?v=253"></script>
+<script src="data/a12.js?v=253"></script>
+<script src="data/b11.js?v=253"></script>
+<script src="data/b12.js?v=253"></script>
+<script src="data/b21.js?v=253"></script>
+<script src="data/b22.js?v=253"></script>
+<script src="data/c12.js?v=253"></script>
+<script src="data/topik1.js?v=253"></script>
+<script src="data/topik2.js?v=253"></script>
+<script src="data/hanja.js?v=253"></script>
+<script src="data/new_words.js?v=253"></script>
+<script src="data/a0.js?v=253"></script>
+<script src="data/daily.js?v=253"></script>
+<script src="data/nouns.js?v=253"></script>
+<script src="scenes.js?v=253"></script>
+<script src="app.js?v=253"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
