@@ -229,7 +229,7 @@ let fbKind='bug';
 function appBuild(){const s=document.querySelector('script[src*="app.js"]');const m=s&&s.src.match(/v=(\d+)/);return m?m[1]:'?'}
 function devInfo(){const st=matchMedia('(display-mode: standalone)').matches?'app':'web';return `v${appBuild()} · ${st} · ${S.lv} · Lv.${S.level} · ${innerWidth}×${innerHeight} · ${navigator.userAgent}`}
 function fbLabels(){const l=L2('💬 Görüş bildir','💬 의견 보내기');['bFb'].forEach(id=>{const b=$(id);if(b){b.textContent=l;b.hidden=!CONTACT&&!INSTA}});
- const f=$('fFlag');if(f){f.textContent=L2('⚑ Bu kelimede hata mı var?','⚑ 이 단어에 오류가 있나요?');f.hidden=!CONTACT}}
+ const f=$('fFlag');if(f){f.textContent=L2('⚑ Hata bildir','⚑ 오류 신고');f.hidden=!CONTACT}}
 function renderFbKinds(){$('fbKind').innerHTML=FBK.map(k=>`<button class="chip" data-k="${k[0]}" aria-pressed="${k[0]===fbKind}">${k[1]} ${L2(k[2],k[3])}</button>`).join('')}
 function openFb(kind,pre){fbKind=kind||'bug';
  $('fbT').textContent=L2('Görüş bildir','의견 보내기');
@@ -1669,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.53','2026-12-04',{tr:['Kelime hatası bildirme bağlantısı kısaldı ve kartın sağ alt köşesine taşındı'],ko:['단어 오류 신고 링크를 짧게, 카드 오른쪽 아래 구석으로']}],
  ['9.52','2026-12-04',{tr:['Doğru/yanlış efekt sesleri geri geldi'],ko:['정답·오답 효과음 다시 나옴']}],
  ['9.51','2026-12-04',{tr:['Fon müziği artık hazır kaydedilmiş dosyalardan çalar: zayıf telefonlarda takılma ve cızırtı yok, uygulama daha akıcı, müzik biraz daha net duyulur'],ko:['배경 음악을 미리 녹음한 파일로 재생: 저사양 폰에서 끊김·지직거림 없음, 앱이 더 가볍고 음악이 조금 더 잘 들림']}],
  ['9.50','2026-12-04',{tr:['Dokununca çıkan mavi vurgu ve sürükleme kaldırıldı','Chrome artık sayfayı çevirmeyi önermez'],ko:['누를 때 생기는 파란 강조·끌기 현상 없앰','크롬 번역 제안 팝업이 뜨지 않게']}],
