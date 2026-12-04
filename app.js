@@ -1670,6 +1670,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.60','2026-12-05',{tr:["iPhone: okuma (ör. günün sorusundaki atasözü) yarıda kesiliyordu, düzeltildi"],ko:['아이폰: 읽어 주기가 중간에 끊기던 문제 수정 (예: 오늘의 퀴즈 속담)']}],
  ['9.59','2026-12-05',{tr:['Geri tuşu bazı telefonlarda uygulamayı hemen kapatıyordu: düzeltildi (2. düzeltme)'],ko:['일부 폰에서 뒤로가기가 바로 앱을 닫던 문제 수정 (2차)']}],
  ['9.58','2026-12-05',{tr:['C1–C2: 302 kelimenin Türkçe anlamı düzeltildi (ör. 며느리 = gelin, 사위 = damat, 거스름돈 = para üstü)'],ko:['C1–C2: 302개 단어의 터키어 뜻 수정 (예: 며느리 = gelin, 사위 = damat, 거스름돈 = para üstü)']}],
  ['9.57','2026-12-05',{tr:['Güncelleme notları sadeleşti: günlere göre katlanır, sağ üstte ✕ ile hemen kapanır'],ko:['업데이트 노트 간소화: 날짜별로 접고 펼치기, 오른쪽 위 ✕로 바로 닫기']}],
@@ -1848,8 +1849,10 @@ const BGM=(()=>{
   study(v){studyOn=v;clearInterval(duckWatch);if(ctx&&duckG){const g=duckG.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(v?.32:1,t,.6)}},
   duck(d){if(!ctx||!duckG||studyOn)return;const g=duckG.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(d?.3:1,t,d?.12:.5);
    clearInterval(duckWatch);if(d){let n=0;duckWatch=setInterval(()=>{n++;if(n>2&&!voiceBusy()||n>40)BGM.duck(false)},400)}else this.wake()},
-  wake(){if(hushOn)return;if(ctx&&on&&!document.hidden&&ctx.state!=='running'&&!voiceBusy()&&performance.now()-lastSpeak>2500)try{ctx.resume().catch(()=>{})}catch(e){}
-   if(on&&el&&el.paused&&!document.hidden)play()},
+  // okuma (TTS) sürerken ya da yeni bittiyse müziği yeniden başlatma: iOS'ta müzik çalmaya başlayınca okuma yarıda kesilir
+  wake(){if(hushOn||!on||document.hidden||voiceBusy()||performance.now()-lastSpeak<2500)return;
+   if(ctx&&ctx.state!=='running')try{ctx.resume().catch(()=>{})}catch(e){}
+   if(el&&el.paused)play()},
   sfx(kind){if(S.sfx===false||hushOn&&hushSfx)return;try{if(!ctx)init();if(ctx.state!=='running'){if(voiceBusy())return;ctx.resume()}
    const t0=ctx.currentTime+.02,out=ctx.createGain();out.gain.value=.9;out.connect(ctx.destination);
    const pl=(m,t,v,len,bright,tri)=>{const f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(bright,t);f.frequency.exponentialRampToValueAtTime(bright*.25,t+len*.6);
