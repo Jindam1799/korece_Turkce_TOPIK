@@ -1669,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.50','2026-12-04',{tr:['Dokununca çıkan mavi vurgu ve sürükleme kaldırıldı','Chrome artık sayfayı çevirmeyi önermez'],ko:['누를 때 생기는 파란 강조·끌기 현상 없앰','크롬 번역 제안 팝업이 뜨지 않게']}],
  ['9.49','2026-12-04',{tr:["Deongi'yi Kurtar: klavye panelinin köşelerindeki beyaz boşluk giderildi"],ko:['덩이맨: 자판 패널 모서리의 흰 틈 없앰']}],
  ['9.48','2026-12-04',{tr:["Deongi'yi Kurtar: klavye alanı sahnenin üzerine yumuşak köşeli bir panel olarak oturur, kapat düğmesi daha zarif"],ko:['덩이맨: 자판 영역이 장면 위에 둥근 모서리 패널로 자연스럽게 얹히고, 닫기 버튼은 반투명으로 더 깔끔하게']}],
  ['9.47','2026-12-04',{tr:["Deongi'yi Kurtar: başlık yazısı kaldırıldı, sahne ekranın en üstüne kadar uzanır; geçiş efektinde yazı yok"],ko:['덩이맨: 제목 글자 없애고 장면이 화면 맨 위까지 채움, 화면 전환 효과의 글자도 없앰']}],
