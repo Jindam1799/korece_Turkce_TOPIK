@@ -1670,6 +1670,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.62','2026-12-05',{tr:["C1–C2 sadeleşti: alt seviyelerde zaten olan ve temel düzeydeki 424 kelime çıkarıldı (476 kelime kaldı; ileri düzey kelimeler eklenecek)","B2.2: A1–A2 ile aynı olan 50 kelime yerine yeni B2 kelimeleri (ör. 서운하다, 털어놓다, 하마터면)"],ko:['C1–C2 정리: 아래 레벨과 겹치거나 기초 수준인 424개 삭제 (476개 남음, 고급 어휘는 추가 예정)','B2.2: A1–A2와 겹치던 50개를 새 B2 단어로 교체 (예: 서운하다, 털어놓다, 하마터면)']}],
  ['9.61','2026-12-05',{tr:['Meydan okuma yalnızca 10 sorunun hepsi cevaplanıp hepsi doğru olunca açılır (tur yarıda bitirilince açılmaz)'],ko:['도전장은 10문제를 모두 풀고 모두 맞혔을 때만 열림 (중간에 그만두면 안 열림)']}],
  ['9.60','2026-12-05',{tr:["iPhone: okuma (ör. günün sorusundaki atasözü) yarıda kesiliyordu, düzeltildi"],ko:['아이폰: 읽어 주기가 중간에 끊기던 문제 수정 (예: 오늘의 퀴즈 속담)']}],
  ['9.59','2026-12-05',{tr:['Geri tuşu bazı telefonlarda uygulamayı hemen kapatıyordu: düzeltildi (2. düzeltme)'],ko:['일부 폰에서 뒤로가기가 바로 앱을 닫던 문제 수정 (2차)']}],
