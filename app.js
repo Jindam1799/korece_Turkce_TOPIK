@@ -1669,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.46','2026-12-04',{tr:['Duyuru: Google Play uygulamasının yeni sürümü (Samsung\'da Chrome ile açılır)','Samsung koyu renk çözümü artık sadece Samsung telefonlarda görünür'],ko:['공지: 구글 플레이 앱 새 버전 안내 (삼성폰에서 크롬으로 열림)','삼성 다크 모드 해결법 공지는 이제 삼성폰에서만 보여요']}],
  ['9.45','2026-12-04',{tr:['İlerleme tablosu: kelimeler iki sütunda, daha büyük yazıyla','Bir üniteyi açınca diğerleri otomatik kapanır'],ko:['진도표: 단어를 2열 타일로, 글씨 더 크게','단원을 열면 다른 단원은 자동으로 접힘']}],
  ['9.44','2026-12-04',{tr:["Samsung Internet'ten ilk kez gelenler otomatik olarak Chrome'da açılır (karanlık mod sorunu olmasın)","Bitki rehberi sadeleştirildi"],ko:['삼성 인터넷으로 처음 들어온 사람은 크롬으로 자동 전환 (다크 모드 문제 방지)','식물 도감 간결하게 정리']}],
  ['9.43','2026-12-04',{tr:["Günün Quiz'i artık rulonun içinde: ruloya dokununca açılır, soruyu orada çözersin","Deongi'yi Kurtar'a girerken ve çıkarken balon girdaplı geçiş efekti","Giriş ekranında sürüm ve tarih"],ko:['오늘의 퀴즈를 두루마리 안에서: 누르면 두루마리가 펼쳐지고 그 안에서 풀어요','덩이맨에 들어가고 나올 때 풍선 소용돌이 화면 전환','시작 화면에 버전과 날짜 표시']}],
@@ -2261,6 +2262,15 @@ function speak(text,force){
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
+ {id:'dec4-app2',date:'2026-12-04',tag:'news',
+  tr:{t:"Google Play uygulaması güncellendi: Samsung'da renkler artık doğru ☀️",b:`<p>Deongi'nin Google Play uygulamasının yeni sürümü geldi:</p><ul>
+<li><b>Samsung telefonlar:</b> Uygulama artık Samsung Internet yerine <b>Chrome</b> ile açılır, böylece karanlık mod Deongi'nin renklerini bozmaz. (Telefonda Chrome yoksa eskisi gibi açılır.)</li>
+<li><b>İlerleme tablom:</b> Kelimeler iki sütunda ve daha büyük yazıyla. Bir üniteyi açınca diğerleri kendiliğinden kapanır.</li>
+</ul><p><b>Samsung'da güncellemeden önce:</b> Uygulama Chrome'a geçince eski kayıtların görünmez. Önce <b>⚙️ Ayarlar → 💾 Yedekle · Yükle → 🔑 Kod göster → Kopyala</b>, güncelledikten sonra aynı menüde <b>Kodla yükle</b>.</p><p>Güncellemek için: Play Store'da Deongi'yi aç → <b>Güncelle</b>.</p>`},
+  ko:{t:'구글 플레이 앱 업데이트: 삼성폰에서도 색이 제대로 ☀️',b:`<p>덩이 구글 플레이 앱의 새 버전이 나왔어요:</p><ul>
+<li><b>삼성폰:</b> 앱이 이제 삼성 인터넷 대신 <b>크롬</b>으로 열려서, 다크 모드가 덩이의 색을 바꾸지 않아요. (크롬이 없는 폰은 예전처럼 열려요.)</li>
+<li><b>진도표:</b> 단어가 2열로, 글씨는 더 크게. 한 단원을 열면 다른 단원은 자동으로 접혀요.</li>
+</ul><p><b>삼성폰에서 업데이트 전에:</b> 앱이 크롬으로 바뀌면 이전 기록이 보이지 않아요. 먼저 <b>⚙️ 설정 → 💾 백업 · 불러오기 → 🔑 코드 보기 → 복사</b>, 업데이트 후 같은 메뉴에서 <b>코드로 불러오기</b>를 해 주세요.</p><p>업데이트 방법: 플레이 스토어에서 덩이 → <b>업데이트</b>.</p>`}},
  {id:'dec4-new',date:'2026-12-04',tag:'news',
   tr:{t:"Yeni: Günün Quiz'i, Deongi'yi Kurtar ve daha fazlası 🎉",b:`<p>Deongi'ye bugün birçok yeni şey geldi:</p><ul>
 <li><b>📜 Günün Quiz'i</b> — Deongi'nin <b>sağındaki ruloya</b> dokun. Her gün herkese aynı 1 soru: Kore atasözü (boşluğu doldur, anlamını ve benzer Türk atasözünü öğren), dört heceli deyim (사자성어), Kore kültürü ya da Türkiye–Kore tarihi. Çözdükten sonra ruloyu açıp açıklamayı tekrar okuyabilirsin.</li>
@@ -2283,9 +2293,9 @@ const NOTICES=[
  {id:'backup',date:'2026-12-03',tag:'news',
   tr:{t:'Yeni: İlerlemeni başka telefona taşı 💾',b:`<p>Deongi'yi tarayıcıda (Chrome, Safari…) kullandıysan ve şimdi <b>Google Play uygulamasına</b> ya da <b>yeni bir telefona</b> geçiyorsan, ilerlemeni kaybetme!</p><ol><li>Eski yerde: <b>⚙️ Ayarlar</b> → <b>💾 Yedekle · Yükle</b> → <b>📤 Yedek dosyası</b> ile dosyayı kendine gönder (WhatsApp, e-posta…) ya da <b>🔑 Kod göster</b> → <b>Kopyala</b></li><li>Yeni yerde: aynı menüde <b>📥 Dosyadan yükle</b> ya da kodu yapıştırıp <b>Kodla yükle</b></li></ol><p>Seviyen, Deongi, yıldızların ve yanlış kelimelerin aynen taşınır 🌱</p>`},
   ko:{t:'새 기능: 기록을 다른 폰으로 옮기기 💾',b:`<p>브라우저(Chrome, Safari 등)로 덩이를 쓰다가 <b>Google Play 앱</b>이나 <b>새 폰</b>으로 옮긴다면 기록을 잃지 마세요!</p><ol><li>쓰던 곳에서: <b>⚙️ 설정</b> → <b>💾 백업 · 불러오기</b> → <b>📤 백업 파일</b>을 나에게 보내거나 <b>🔑 코드 보기</b> → <b>복사</b></li><li>새로운 곳에서: 같은 메뉴에서 <b>📥 파일에서 불러오기</b> 또는 코드를 붙여 넣고 <b>코드로 불러오기</b></li></ol><p>레벨, 덩이, 별, 틀린 단어가 그대로 옮겨져요 🌱</p>`}},
- {id:'samsung-dark',date:'2026-12-02',tag:'fix',hot:()=>IS_SAMSUNG,
-  tr:{t:'Samsung telefonda renkler koyu mu görünüyor?',b:`<p>Telefon <b>karanlık moddayken</b> Samsung Internet, Deongi'nin renklerini kendi kendine koyulaştırır. Sorun uygulamada değil; aşağıdakilerden <b>birini</b> yapman yeterli:</p><ol><li>Samsung Internet → <b>☰ menü</b> → <b>Karanlık mod</b>'u kapat</li><li>ya da ☰ → <b>Ayarlar</b> → <b>Labs</b> → <b>"Web sitesi koyu temasını kullan"</b> (<i>Use website dark theme</i>) seçeneğini aç</li><li>ya da telefon <b>Ayarlar</b> → <b>Uygulamalar</b> → <b>Varsayılan uygulamalar</b> → <b>Tarayıcı</b> → <b>Chrome</b></li></ol><p>Sonra Deongi'yi tamamen kapatıp yeniden aç ☀️ iPhone ve diğer Android telefonlarda bu sorun yok.</p>`},
-  ko:{t:'삼성폰에서 색이 어둡게 보이나요?',b:`<p>휴대폰이 <b>다크 모드</b>일 때 삼성 인터넷이 덩이의 색을 강제로 어둡게 바꿔요. 앱 문제가 아니라서 아래 중 <b>하나</b>만 하면 돼요:</p><ol><li>삼성 인터넷 → <b>☰ 메뉴</b> → <b>다크 모드</b> 끄기</li><li>또는 ☰ → <b>설정</b> → <b>Labs</b> → <b>"웹사이트 다크 테마 사용"</b> 켜기</li><li>또는 휴대폰 <b>설정</b> → <b>애플리케이션</b> → <b>기본 앱 선택</b> → <b>브라우저</b> → <b>Chrome</b></li></ol><p>그다음 덩이를 완전히 껐다가 다시 열어요 ☀️ 아이폰과 다른 Android 폰은 괜찮아요.</p>`}}
+ {id:'samsung-dark',date:'2026-12-02',tag:'fix',hot:()=>IS_SAMSUNG,only:()=>IS_SAMSUNG,
+  tr:{t:'Samsung telefonda renkler koyu mu görünüyor?',b:`<p>Telefon <b>karanlık moddayken</b> Samsung Internet, Deongi'nin renklerini kendi kendine koyulaştırır. Sorun uygulamada değil; aşağıdakilerden <b>birini</b> yapman yeterli:</p><ol><li><b>Google Play uygulaması</b> kullanıyorsan: Play Store'dan Deongi'yi <b>güncelle</b> (yeni sürüm Chrome ile açılır)</li><li>Samsung Internet → <b>☰ menü</b> → <b>Karanlık mod</b>'u kapat</li><li>ya da ☰ → <b>Ayarlar</b> → <b>Labs</b> → <b>"Web sitesi koyu temasını kullan"</b> (<i>Use website dark theme</i>) seçeneğini aç</li><li>ya da telefon <b>Ayarlar</b> → <b>Uygulamalar</b> → <b>Varsayılan uygulamalar</b> → <b>Tarayıcı</b> → <b>Chrome</b></li></ol><p>Sonra Deongi'yi tamamen kapatıp yeniden aç ☀️ iPhone ve diğer Android telefonlarda bu sorun yok.</p>`},
+  ko:{t:'삼성폰에서 색이 어둡게 보이나요?',b:`<p>휴대폰이 <b>다크 모드</b>일 때 삼성 인터넷이 덩이의 색을 강제로 어둡게 바꿔요. 앱 문제가 아니라서 아래 중 <b>하나</b>만 하면 돼요:</p><ol><li><b>구글 플레이 앱</b>을 쓰고 있다면: 플레이 스토어에서 덩이 <b>업데이트</b> (새 버전은 크롬으로 열려요)</li><li>삼성 인터넷 → <b>☰ 메뉴</b> → <b>다크 모드</b> 끄기</li><li>또는 ☰ → <b>설정</b> → <b>Labs</b> → <b>"웹사이트 다크 테마 사용"</b> 켜기</li><li>또는 휴대폰 <b>설정</b> → <b>애플리케이션</b> → <b>기본 앱 선택</b> → <b>브라우저</b> → <b>Chrome</b></li></ol><p>그다음 덩이를 완전히 껐다가 다시 열어요 ☀️ 아이폰과 다른 Android 폰은 괜찮아요.</p>`}}
 ];
 function ntcSeen(){return S.ntcSeen||(S.ntcSeen=[])}
 function renderNotices(){try{const ko=S.lang==='ko',seen=ntcSeen(),list=NOTICES.filter(n=>!n.only||n.only());
