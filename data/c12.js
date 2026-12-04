@@ -126,7 +126,7 @@
 간지럽다|gıdıklanan, kaşınan|발바닥이 간지럽다=ayak tabanı gıdıklanmak;귀가 간지럽다=kulakları çınlamak
 간호|hemşirelik bakımı|간호사=hemşire;환자를 간호하다=hastaya bakmak
 갈증|susuzluk|갈증이 나다=susamak;갈증을 풀다=susuzluğu gidermek
-눈병|hastalık|눈병에 걸리다=göz hastalığına yakalanmak;눈병이 유행하다=göz hastalığı salgını yayılmak
+눈병|göz rahatsızlığı|눈병에 걸리다=göz hastalığına yakalanmak;눈병이 유행하다=göz hastalığı salgını yayılmak
 방지|önleme|사고 방지=kaza önleme;방지하다=önlemek
 예방|önleme|감기 예방=soğuk algınlığından korunma;예방 주사=aşı
 오른발|hak|오른발로 차다=sağ ayakla vurmak;오른발을 다치다=sağ ayağını incitmek
