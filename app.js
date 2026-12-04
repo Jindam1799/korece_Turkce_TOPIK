@@ -1670,6 +1670,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.59','2026-12-05',{tr:['Geri tuşu bazı telefonlarda uygulamayı hemen kapatıyordu: düzeltildi'],ko:['일부 폰에서 뒤로가기가 바로 앱을 닫던 문제 수정']}],
  ['9.58','2026-12-05',{tr:['C1–C2: 302 kelimenin Türkçe anlamı düzeltildi (ör. 며느리 = gelin, 사위 = damat, 거스름돈 = para üstü)'],ko:['C1–C2: 302개 단어의 터키어 뜻 수정 (예: 며느리 = gelin, 사위 = damat, 거스름돈 = para üstü)']}],
  ['9.57','2026-12-05',{tr:['Güncelleme notları sadeleşti: günlere göre katlanır, sağ üstte ✕ ile hemen kapanır'],ko:['업데이트 노트 간소화: 날짜별로 접고 펼치기, 오른쪽 위 ✕로 바로 닫기']}],
  ['9.56','2026-12-05',{tr:['Android geri tuşu: açık pencereyi kapatır; oyunda "Ana sayfaya dönülsün mü?" diye sorar; ana sayfada iki kez basınca çıkar'],ko:['안드로이드 뒤로가기: 열린 창은 닫기, 게임 중엔 "홈으로 돌아갈까요?" 확인, 홈에서 두 번 누르면 종료']}],
@@ -2626,14 +2627,16 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
    (document.querySelector('.app')||document.body).appendChild(m);m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});$('mbNo').onclick=()=>{m.hidden=true}}
   $('mbT').textContent=L2('Ana sayfaya dönülsün mü?','홈으로 돌아갈까요?');$('mbYes').textContent=L2('Evet, ana sayfa','네, 홈으로');$('mbNo').textContent=L2('Hayır, devam et','아니요, 계속');
   $('mbYes').onclick=()=>{m.hidden=true;go()};m.hidden=false}
- let armT=null;const arm=()=>{try{history.pushState({dg:1},'')}catch(e){}};
- if(history.state==null||!history.state.dg)arm();
+ // Chrome, kullanıcı dokunmadan eklenen geçmiş kayıtlarını geri tuşunda atlar: kaydı yalnızca dokunuş/tuş anında ekle
+ // her dokunuşta geride 2 kayıt hazır tutulur (ör. geri → "ana sayfa?" sorusu → geri → soruyu kapat)
+ let armT=null;const dep=()=>(history.state&&history.state.dg)||0;const arm=()=>{try{let k=dep();while(k<2)history.pushState({dg:++k},'')}catch(e){}};
+ ['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,arm,{capture:true,passive:true}));
  addEventListener('popstate',()=>{
-  if(backStep()){arm();return}
+  if(backStep())return;
   // ana sayfa: ilk basışta uyar; 2 sn içinde tekrar basılırsa uygulamadan çıkılır
-  if(armT){clearTimeout(armT);armT=null;history.back();return}
+  if(armT){clearTimeout(armT);armT=null;try{document.querySelector('.bktoast').remove()}catch(e){}history.back();return}
   const tt=document.createElement('div');tt.className='bktoast';tt.textContent=L2('Çıkmak için tekrar geri bas','한 번 더 누르면 종료돼요');document.body.appendChild(tt);
-  armT=setTimeout(()=>{armT=null;tt.remove();arm()},2000)});
+  armT=setTimeout(()=>{armT=null;tt.remove()},2000)});
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
