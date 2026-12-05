@@ -649,7 +649,7 @@
 공감을 얻다|empati kazanmak|많은 사람의 공감을 얻다=pek çok kişinin empatisini kazanmak;공감을 얻는 이야기=empati uyandıran hikaye
 문학|edebiyat|현대 문학=modern edebiyat;문학 작품=edebî eser
 서사|anlatı, kurgu, öyküleme (edebiyat)|서사 구조=anlatı yapısı;서사가 탄탄하다=kurgusu sağlam olmak
-은유|metaforik, mecazi, simgesel|은유적 표현=mecazi ifade;은유를 사용하다=metafor kullanmak
+은유|metafor, eğretileme|은유적 표현=mecazi ifade;은유를 사용하다=metafor kullanmak
 풍자|hiciv, alaycı eleştiri|사회를 풍자하다=toplumu hicvetmek;풍자 소설=hiciv romanı
 비평|eleştiri (sanat)|문학 비평=edebiyat eleştirisi;비평을 쓰다=eleştiri yazısı yazmak
 시대적 배경|tarihsel arka plan|소설의 시대적 배경=romanın tarihsel arka planı;시대적 배경을 반영하다=dönemin koşullarını yansıtmak
