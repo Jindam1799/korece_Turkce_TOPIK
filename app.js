@@ -310,12 +310,17 @@ async function makeShareCard(kind){
  kind=kind||'res';
  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  try{await document.fonts.ready}catch(e){}
- const F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',SH=kind==='me'?1180:1390;
+ const F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',ST=kind==='me'?1150:1352,SH=ST+80;// ST: alt yaprağın üst kenarı
  g.fillStyle='#bfe2f2';g.fillRect(0,0,W,H);
  try{const bg=await svgImg(DSC.istSVG(sceneMode).trim(),W,SH);g.drawImage(bg,0,0,W,SH)}catch(e){}
  // Deongi
- try{const a=art().trim(),vb=(a.match(/viewBox="([^"]+)"/)||[,'0 0 200 200'])[1].split(/[ ,]+/).map(Number),mw=kind==='me'?640:700,mh=mw*vb[3]/vb[2];
-  const im=await svgImg(a.replace(/\sclass="[^"]*"/,'').replace(/^(<svg[^>]*>)/,'$1<style>.expression-happy,.expression-lift,.expression-land{display:none}</style>'),mw,mh);g.drawImage(im,(W-mw)/2,SH-mh-30,mw,mh)}catch(e){}
+ try{let a=art().trim().replace(/\sclass="[^"]*"/,'').replace(/^(<svg[^>]*>)/,'$1<style>.expression-happy,.expression-lift,.expression-land{display:none}</style>');
+  // boş kenarları kırp (gerçek çizim kutusu), sonra büyük çiz
+  let vb=(a.match(/viewBox="([^"]+)"/)||[,'0 0 200 200'])[1].split(/[ ,]+/).map(Number);
+  try{const hold=document.createElement('div');hold.style.cssText='position:fixed;left:-9999px;top:0;width:400px;height:400px;visibility:hidden';hold.innerHTML=a;document.body.appendChild(hold);
+   const sv=hold.querySelector('svg'),bb=sv.getBBox();hold.remove();if(bb.width>10){const m=bb.width*.04;vb=[bb.x-m,bb.y-m,bb.width+2*m,bb.height+2*m];a=a.replace(/viewBox="[^"]+"/,`viewBox="${vb.join(' ')}"`)}}catch(e){}
+  const room=ST+30-(kind==='me'?360:400);let mh=Math.min(room,kind==='me'?500:460),mw=mh*vb[2]/vb[3];if(mw>W*.8){mw=W*.8;mh=mw*vb[3]/vb[2]}
+  const im=await svgImg(a,mw,mh);g.drawImage(im,(W-mw)/2,ST+30-mh,mw,mh)}catch(e){}
  // konuşma balonu
  let p=praiseCur||['잘했어요!','Aferin sana!'];
  if(kind==='me')p=[`안녕! 나는 ${PN()}!`,`Merhaba! Ben ${PN()}!`];
@@ -328,10 +333,11 @@ async function makeShareCard(kind){
  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#b33a2e';g.font=`900 84px ${F}`;g.fillText(p[0],W/2,by+112,bw-60);
  if(S.lang!=='ko'){g.fillStyle='#5b6b85';g.font=`800 40px ${F}`;g.fillText(p[1],W/2,by+170,bw-60)}
  // alt kart
- const px=56,py=SH-60,pw=W-112,ph=H-py-56;
- g.fillStyle='rgba(31,79,143,.2)';rrect(g,px,py+12,pw,ph,52);g.fill();
- g.fillStyle='#fffaf0';g.strokeStyle='#1f4f8f';g.lineWidth=8;rrect(g,px,py,pw,ph,52);g.fill();g.stroke();
- g.strokeStyle='#e2b75a';g.lineWidth=4;rrect(g,px+16,py+16,pw-32,ph-32,40);g.stroke();
+ // sahnenin üstüne kayan yumuşak bir yaprak (ayrı yapıştırılmış kutu gibi durmasın)
+ const px=56,py=ST-8,pw=W-112,ph=H-py-40;
+ g.save();g.shadowColor='rgba(20,40,90,.32)';g.shadowBlur=40;g.shadowOffsetY=-8;g.fillStyle='#fffaf0';rrect(g,0,ST,W,H-ST+80,64);g.fill();g.restore();
+ const gr=g.createLinearGradient(0,ST,0,ST+90);gr.addColorStop(0,'#fff6e2');gr.addColorStop(1,'#fffaf0');g.fillStyle=gr;rrect(g,0,ST,W,H-ST+80,64);g.fill();
+ g.fillStyle='#e3d6b8';rrect(g,W/2-44,ST+16,88,8,4);g.fill();
  const tile=async(x,y,w,h,val,lab,col,fl)=>{g.fillStyle='#fff';g.strokeStyle='#d8e2ef';g.lineWidth=3;rrect(g,x,y,w,h,30);g.fill();g.stroke();
   g.font=`900 ${val.length>6?50:62}px ${F}`;const vw=g.measureText(val).width,off=fl?24:0;g.fillStyle=col;g.fillText(val,x+w/2+off,y+h*.52,w-24-off*2);
   g.fillStyle='#5b6b85';g.font=`800 29px ${F}`;g.fillText(lab,x+w/2,y+h*.8,w-20);
@@ -1673,6 +1679,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.67','2026-12-05',{tr:['Paylaşım kartı: Deongi daha büyük; bilgiler sahnenin üstüne kayan yumuşak bir yaprakta'],ko:['공유 카드: 덩이를 더 크게, 정보 창은 장면 위로 자연스럽게 올라오는 시트 모양으로']}],
  ['9.66','2026-12-05',{tr:['Paylaşım kartı: QR kodu ve alt bölüm düzgün hizalandı; seviye ve günün sorusu kutuları kaldırıldı (4 kutu), kayıt tarihi notu sadeleşti'],ko:['공유 카드: QR 코드와 아래 부분을 깔끔하게 정렬, 덩이 레벨·오늘의 퀴즈 정답 칸 삭제 (4칸), 기록 시작일 문구 간소화']}],
  ['9.65','2026-12-05',{tr:['Günlük hedef herkes için 20 soru olarak sabitlendi'],ko:['오늘의 목표를 모두 20문제로 통일']}],
  ['9.64','2026-12-05',{tr:["Aslı Hoca'nın kontrolü uygulandı: C1–C2'de 53 kelimenin anlamı ve eş kelimeleri iyileştirildi"],ko:['아슬르 선생님 검수 반영: C1–C2 단어 53개의 뜻과 짝꿍 표현 수정']}],
