@@ -90,7 +90,7 @@
 서운함|kırgınlık|서운함을 느끼다=kırılmak, gücenmek;서운함을 털어놓다=kırgınlığını dile getirmek
 조바심|sabırsızlık, huzursuz bekleyiş|조바심이 나다=sabırsızlanmak;조바심을 내다=telaşlanmak (endişeyle acele etmek)
 현타|gerçekle yüzleşme anı (argo)|현타가 오다=birden gerçeği fark edip boşluğa düşmek;현타를 느끼다=gerçeklik çarpması yaşamak
-불안감|kaygı, huzursuzluk duygusu|불안감을 느끼다=kaygı duymak;불안감이 커지다=huzursuzluk artmak
+불안감|kaygı, huzursuzluk duygusu|불안감을 느끼다=kaygı duymak;불안감이 커지다=kaygısı artmak
 안도감|iç rahatlığı, ferahlama duygusu|안도감을 느끼다=ferahlamak, iç rahatlığı hissetmek;안도감이 들다=içi rahatlamak
 소외감|dışlanma duygusu, yanız bırakılma hissi|소외감을 느끼다=dışlanmış hissetmek;소외감에 시달리다=dışlanmışlık duygusuyla boğuşmak
 죄책감|suçluluk duygusu|죄책감이 들다=suçluluk duymak;죄책감에 시달리다=suçluluk duygusuyla boğuşmak
@@ -240,12 +240,12 @@
 보급하다|yaygınlaştırmak, dağıtmak|기술을 보급하다=teknolojiyi yaygınlaştırmak;국내에 보급하다=yurt içinde yaygınlaştırmak
 영양소|besin öğesi|필수 영양소=temel besin öğesi;영양소를 골고루 섭취하다=besin öğelerini dengeli almak
 식품 첨가물|gıda katkı maddesi|식품 첨가물이 들어가다=gıda katkı maddesi içermek;식품 첨가물을 줄이다=katkı maddelerini azaltmak
-유기농|organik|유기농 채소=organik sebze;유기농으로 재배하다=organik yetiştirmek
+유기농|organik (tarım, üretim)|유기농 채소=organik sebze;유기농으로 재배하다=organik yetiştirmek
 식량난|gıda kıtlığı|식량난을 겪다=gıda kıtlığı yaşamak;식량난이 심각하다=gıda kıtlığı ciddi olmak
 식량 안보|gıda güvenliği|식량 안보를 지키다=gıda güvenliğini korumak;식량 안보 위기=gıda güvenliği krizi
 미식가|gurme|미식가의 입맛=gurmenin damak zevki;미식가로 유명하다=gurme olarak tanınmak
-향신료|baharat|향신료를 넣다=baharat koymak;강한 향신료=sert baharat
-숙성되다|olgunlaşmak, dinlenmek (yiyecek)|김치가 숙성되다=kimçi olgunlaşmak;숙성된 고기=dinlendirilmiş et
+향신료|baharat|향신료를 넣다=baharat koymak;강한 향신료=keskin aromalı baharat
+숙성되다|olgunlaşmak, fermente olmak|김치가 숙성되다=kimçinin fermente olması;숙성된 고기=dinlendirilmiş et
 절이다|tuzlamak, salamura yapmak|배추를 소금에 절이다=lahanayı tuzlamak;절인 채소=salamura sebze
 #쇼핑·소비 (alışveriş ve tüketim)
 바가지|kazık (fahiş fiyat), kepçe, su tası|바가지를 쓰다=kazıklanmak;바가지를 씌우다=kazıklamak, fahiş fiyat uygulamak
@@ -254,29 +254,29 @@
 과소비|aşırı tüketim|과소비를 줄이다=aşırı tüketimi azaltmak;과소비 풍조=aşırı tüketim eğilimi
 가성비|fiyat/performans|가성비가 좋다=fiyat/performansı iyi olmak;가성비를 따지다=fiyat/performans değerlendirmesi yapmak
 소비 심리|tüketici eğilimi|소비 심리가 위축되다=tüketici güveni düşmek;소비 심리를 자극하다=tüketimi teşvik etmek
-과시하다|gösteriş yapmak|부를 과시하다=zenginliğini göstermek;힘을 과시하다=gücünü göstermek
+과시하다|gösteriş yapmak (yetenek, güç, zenginlik vb.)|부를 과시하다=zenginliğini göstermek;힘을 과시하다=gücünü göstermek
 과시 소비|gösteriş tüketimi|과시 소비를 하다=gösteriş için harcamak;과시 소비가 늘다=gösteriş tüketimi artmak
-유행에 뒤처지다|modanın gerisinde kalmak|유행에 뒤처진 옷=modası geçmiş giysi;유행에 뒤처지지 않다=modayı takip etmek
+유행에 뒤처지다|modanın gerisinde kalmak|유행에 뒤처진 옷=modası geçmiş giysi;유행에 뒤처지지 않다=modanın gerisinde kalmamak
 유행을 타다|modaya bağlı olmak|유행을 타지 않는 디자인=modası geçmeyen tasarım;유행을 많이 타다=moda değiştikçe eskimek
 소비자|tüketici|소비자의 권리=tüketici hakları;소비자 만족도=tüketici memnuniyeti
 소비 패턴|tüketim alışkanlığı|소비 패턴이 바뀌다=tüketim alışkanlığı değişmek;소비 패턴을 분석하다=tüketim alışkanlığını incelemek
 가치 소비|değer odaklı tüketim|가치 소비를 하다=değerlerine göre tüketmek;가치 소비가 확산되다=değer odaklı tüketim yayılmak
 윤리적 소비|etik tüketim|윤리적 소비를 실천하다=etik tüketimi uygulamak;윤리적 소비 운동=etik tüketim hareketi
 구매력|satın alma gücü|구매력이 떨어지다=satın alma gücü düşmek;구매력을 높이다=satın alma gücünü artırmak
-구매욕|satın alma isteği|구매욕을 자극하다=satın alma isteğini kışkırtmak;구매욕이 생기다=alma isteği doğmak
-불매 운동|boykot|불매 운동을 벌이다=boykot başlatmak;불매 운동이 확산되다=boykot yayılmak
-판촉|satış promosyonu|판촉 행사=promosyon etkinliği;판촉 활동을 하다=satış promosyonu yapmak
-할인 행사|indirim kampanyası|할인 행사를 하다=indirim kampanyası yapmak;대규모 할인 행사=büyük indirim
+구매욕|satın alma isteği/arzusu|구매욕을 자극하다=satın alma isteğini tetiklemek;구매욕이 생기다=alma isteği doğmak
+불매 운동|boykot, satın almama eylemi|불매 운동을 벌이다=boykot kampanyası yürütmek;불매 운동이 확산되다=boykot yayılmak
+판촉|satış teşviki, kampanyası|판촉 행사=satış kampanyası;판촉 활동을 하다=satış teşvik faaliyetleri yürütmek
+할인 행사|indirim kampanyası|할인 행사를 하다=indirim kampanyası yapmak;대규모 할인 행사=büyük indirim kampanyası
 공동 구매|toplu alım|공동 구매를 하다=toplu alım yapmak;공동 구매로 싸게 사다=toplu alımla ucuza almak
 중고 거래|ikinci el alım satım|중고 거래를 하다=ikinci el alışveriş yapmak;중고 거래 앱=ikinci el uygulaması
 구독 경제|abonelik ekonomisi|구독 경제가 성장하다=abonelik ekonomisi büyümek;구독 경제 서비스=abonelik hizmeti
-소유|sahiplik, mülkiyet|소유보다 경험=sahiplikten çok deneyim;소유권=mülkiyet hakkı
+소유|sahiplik, mülkiyet|소유보다 경험=sahip olmaktan ziyade deneyim;소유권=mülkiyet hakkı
 공유 경제|paylaşım ekonomisi|공유 경제 서비스=paylaşım ekonomisi hizmeti;공유 경제가 확산되다=paylaşım ekonomisi yaygınlaşmak
-허영심|kendini beğenmişlik, gösteriş merakı|허영심을 채우다=gösteriş merakını tatmin etmek;허영심이 강하다=çok gösteriş meraklı olmak
+허영심|gösteriş merakı, boş gurur, kibir|허영심을 채우다=gösteriş merakını tatmin etmek;허영심이 강하다=gösteriş merakı fazla olmak
 명품|lüks marka ürün|명품 가방=lüks marka çanta;명품을 선호하다=lüks markaları tercih etmek
 가격 경쟁력|fiyat rekabet gücü|가격 경쟁력을 갖추다=fiyat rekabet gücüne sahip olmak;가격 경쟁력이 떨어지다=fiyat rekabeti zayıflamak
 소비 성향|tüketim eğilimi|소비 성향이 높다=harcama eğilimi yüksek olmak;소비 성향을 분석하다=tüketim eğilimini incelemek
-합리적 소비|akılcı tüketim|합리적 소비를 하다=akılcı tüketmek;합리적 소비 습관=akılcı tüketim alışkanlığı
+합리적 소비|bilinçli ve akılcı tüketim|합리적 소비를 하다=bilinçli tüketmek;합리적 소비 습관=bilinçli tüketim alışkanlığı
 제로 웨이스트|sıfır atık|제로 웨이스트 운동=sıfır atık hareketi;제로 웨이스트를 실천하다=sıfır atığı uygulamak
 #교육·학교 (eğitim ve okul)
 학문|ilim, bilim dalı, akademik bilgi|학문을 닦다=bilimsel bilgi edinmek;학문의 자유=akademik özgürlük
@@ -292,30 +292,30 @@
 논문|tez, makale|논문을 쓰다=tez yazmak;논문을 발표하다=makale sunmak
 수강|ders alma|수강 신청=ders kaydı;수강하다=derse kayıt olmak
 학구열|öğrenme tutkusu|학구열이 높다=öğrenme isteği yüksek olmak;학구열을 불태우다=öğrenme tutkusunu ortaya koymak
-교육열|eğitim tutkusu|교육열이 높다=eğitime verilen önem yüksek olmak;한국의 교육열=Kore'nin eğitim tutkusu
+교육열|eğitime verilen önem, eğitim tutkusu|교육열이 높다=eğitime verilen önem yüksek olmak;한국의 교육열=Kore'nin eğitim tutkusu
 입시|giriş sınavı (okul)|대학 입시=üniversite giriş sınavı;입시 경쟁=sınav rekabeti
 입시 위주|sınav odaklı|입시 위주의 교육=sınav odaklı eğitim;입시 위주에서 벗어나다=sınav odaklılıktan kurtulmak
 주입식 교육|ezberci eğitim|주입식 교육의 문제점=ezberci eğitimin sorunları;주입식 교육에서 벗어나다=ezberci eğitimden uzaklaşmak
-창의력|yaratıcılık|창의력을 기르다=yaratıcılığı geliştirmek;창의력이 뛰어나다=çok yaratıcı olmak
+창의력|yaratıcılık|창의력을 기르다=yaratıcılığı geliştirmek;창의력이 뛰어나다=yaratıcılığı üstün olmak
 사고력|düşünme becerisi|사고력을 키우다=düşünme becerisini geliştirmek;비판적 사고력=eleştirel düşünme
-문해력|okuryazarlık (anlama becerisi)|문해력이 떨어지다=okuduğunu anlama düşmek;디지털 문해력=dijital okuryazarlık
+문해력|okuryazarlık (anlama becerisi)|문해력이 떨어지다=okuryazarlık becerisi düşük olmak;디지털 문해력=dijital okuryazarlık
 평생 교육|yaşam boyu eğitim|평생 교육 기관=yaşam boyu eğitim kurumu;평생 교육 프로그램=yaşam boyu öğrenme programı
 교육 격차|eğitim eşitsizliği|교육 격차를 해소하다=eğitim eşitsizliğini gidermek;지역 간 교육 격차=bölgeler arası eğitim farkı
 장학금|burs|장학금을 받다=burs almak;장학금 제도=burs sistemi
 학위|akademik derece|학위를 받다=diploma/derece almak;박사 학위=doktora derecesi
 연구 윤리|araştırma etiği|연구 윤리를 지키다=araştırma etiğine uymak;연구 윤리 위반=araştırma etiği ihlali
-표절|intihal|표절 의혹=intihal şüphesi;논문을 표절하다=makale intihal etmek
-인용하다|alıntı yapmak|논문을 인용하다=makaleden alıntı yapmak;출처를 밝히고 인용하다=kaynak göstererek alıntılamak
-출처|kaynak|출처를 밝히다=kaynağı belirtmek;출처가 불분명하다=kaynağı belirsiz olmak
-가설|hipotez|가설을 세우다=hipotez kurmak;가설을 검증하다=hipotezi sınamak
-결론을 도출하다|sonuç çıkarmak|연구 결과에서 결론을 도출하다=araştırmadan sonuç çıkarmak;성급하게 결론을 도출하다=aceleyle sonuca varmak
+표절|intihal|표절 의혹=intihal şüphesi;논문을 표절하다=tezden / akademik makaleden intihal yapma
+인용하다|alıntı yapmak, atıfta bulunmak|논문을 인용하다=makaleden alıntı yapmak;출처를 밝히고 인용하다=kaynak göstererek alıntılamak
+출처|kaynak (bilginin alındığı yer)|출처를 밝히다=kaynağı belirtmek;출처가 불분명하다=kaynağı belirsiz olmak
+가설|hipotez, varsayım|가설을 세우다=hipotez kurmak;가설을 검증하다=hipotezi doğrulamak/test etmek
+결론을 도출하다|sonuç çıkarmak, sonuca varmak|연구 결과에서 결론을 도출하다=araştırmadan sonuç çıkarmak;성급하게 결론을 도출하다=aceleyle sonuca varmak
 요약하다|özetlemek|내용을 요약하다=içeriği özetlemek;한 문장으로 요약하다=tek cümleyle özetlemek
 탐구하다|araştırmak, incelemek|진리를 탐구하다=hakikati araştırmak;탐구 정신=araştırma ruhu
 습득하다|edinmek, öğrenmek|지식을 습득하다=bilgi edinmek;언어를 습득하다=dil edinmek
 교과 과정|müfredat|교과 과정을 개편하다=müfredatı yenilemek;새 교과 과정=yeni müfredat
-학벌|okul kökeni (diploma prestiji)|학벌 사회=diploma odaklı toplum;학벌을 중시하다=okul prestijine önem vermek
+학벌|eğitim geçmişi (diploma prestiji)|학벌 사회=diploma odaklı toplum;학벌을 중시하다=okul prestijine önem vermek
 스펙|özgeçmiş nitelikleri (iş için)|스펙을 쌓다=özgeçmişini güçlendirmek;스펙 경쟁=nitelik yarışı
-조기 교육|erken eğitim|조기 교육 열풍=erken eğitim çılgınlığı;조기 교육의 효과=erken eğitimin etkisi
+조기 교육|erken eğitim|조기 교육 열풍=erken eğitim furyası;조기 교육의 효과=erken eğitimin etkisi
 #직장·직업 (iş hayatı ve meslekler)
 경영|işletme/yönetim|경영 위기=yönetim krizi;경영을 맡다=yönetimi üstlenmek
 기획|planlama, proje hazırlama|기획안=plan taslağı;행사를 기획하다=etkinlik planlamak
@@ -339,29 +339,29 @@
 워라밸|iş-özel hayat dengesi|워라밸을 중시하다=iş-yaşam dengesine önem vermek;워라밸이 좋다=iş-yaşam dengesi iyi olmak
 번아웃|tükenmişlik (burnout)|번아웃이 오다=tükenmişlik yaşamak;번아웃을 극복하다=tükenmişliği atlatmak
 사내 문화|şirket kültürü|수평적인 사내 문화=hiyerarşisiz şirket kültürü;사내 문화를 바꾸다=şirket kültürünü değiştirmek
-기업 경영|şirket yönetimi|기업 경영 전략=şirket yönetim stratejisi;기업 경영에 참여하다=şirket yönetimine katılmak
+기업 경영|şirket/işletme yönetimi|기업 경영 전략=şirket yönetim stratejisi;기업 경영에 참여하다=şirket yönetimine katılmak
 생존 전략|hayatta kalma stratejisi|기업의 생존 전략=şirketin hayatta kalma stratejisi;생존 전략을 세우다=hayatta kalma stratejisi oluşturmak
 시장을 주도하다|piyasaya yön vermek|세계 시장을 주도하다=dünya piyasasına yön vermek;시장을 주도하는 기업=piyasaya yön veren şirket
 점유율|pazar payı|시장 점유율=pazar payı;점유율을 회복하다=pazar payını geri kazanmak
 전성기|altın çağ, en parlak dönem|전성기를 맞다=altın çağını yaşamak;전성기가 지나다=en parlak dönemi geçmek
 방향을 전환하다|yön değiştirmek|사업 방향을 전환하다=iş yönünü değiştirmek;정책 방향을 전환하다=politika yönünü değiştirmek
-접목하다|birleştirmek, aşılamak (iki alanı)|기술과 예술을 접목하다=teknoloji ile sanatı birleştirmek;새로운 아이디어를 접목하다=yeni fikirleri harmanlamak
+접목하다|birleştirmek, harmanlamak (iki alanı)|기술과 예술을 접목하다=teknoloji ile sanatı birleştirmek;새로운 아이디어를 접목하다=yeni fikirleri harmanlamak
 윤리 경영|etik yönetim|윤리 경영을 실천하다=etik yönetimi uygulamak;윤리 경영 원칙=etik yönetim ilkeleri
 사회적 책임|sosyal sorumluluk|기업의 사회적 책임=kurumsal sosyal sorumluluk;사회적 책임을 다하다=sosyal sorumluluğunu yerine getirmek
-보상하다|tazmin etmek, ödüllendirmek|피해를 보상하다=zararı tazmin etmek;노력을 보상하다=emeğin karşılığını vermek
+보상하다|tazmin etmek, karşılığını vermek|피해를 보상하다=zararı tazmin etmek;노력을 보상하다=emeğin karşılığını vermek
 출시하다|piyasaya sürmek|신제품을 출시하다=yeni ürünü piyasaya sürmek;다음 달에 출시하다=gelecek ay piyasaya çıkarmak
-창업|girişim kurma, iş kurma|창업을 하다=iş kurmak;청년 창업=genç girişimcilik
+창업|iş kurma, girişimcilik|창업을 하다=iş kurmak;청년 창업=genç girişimcilik
 스타트업|start-up (girişim şirketi)|스타트업을 세우다=start-up kurmak;스타트업에 투자하다=girişime yatırım yapmak
 구조 조정|yeniden yapılanma (işten çıkarma)|구조 조정을 하다=yeniden yapılanmaya gitmek;대규모 구조 조정=büyük çaplı küçülme
-정규직|kadrolu, sürekli çalışan|정규직으로 전환되다=kadroya geçirilmek;정규직 채용=kadrolu alım
-비정규직|sözleşmeli, geçici çalışan|비정규직 근로자=geçici işçi;비정규직 문제=geçici istihdam sorunu
+정규직|tam zamanlı, kadrolu|정규직으로 전환되다=kadroya geçirilmek;정규직 채용=kadrolu alım
+비정규직|sözleşmeli, geçici|비정규직 근로자=sözleşmeli işçi;비정규직 문제=geçici istihdam sorunu
 고용|istihdam|고용을 창출하다=istihdam yaratmak;고용 불안=iş güvencesizliği
 채용하다|işe almak|신입 사원을 채용하다=yeni personel almak;공개 채용=açık işe alım
 해고|işten çıkarma|해고를 당하다=işten çıkarılmak;부당 해고=haksız işten çıkarma
-노사|işçi ve işveren|노사 갈등=işçi-işveren çatışması;노사 협상=toplu pazarlık
+노사|işçi ve işveren|노사 갈등=işçi-işveren çatışması;노사 협상=işçi-işveren pazarlığı
 파업|grev|파업을 벌이다=grev yapmak;파업에 돌입하다=greve başlamak
 근로 조건|çalışma koşulları|근로 조건을 개선하다=çalışma koşullarını iyileştirmek;열악한 근로 조건=kötü çalışma koşulları
-생산성|verimlilik|생산성이 증대되다=verimlilik artmak;생산성을 높이다=verimliliği artırmak
+생산성|verimlilik, üretkenlik|생산성이 증대되다=verimlilik artması;생산성을 높이다=verimliliği artırmak
 업무 효율|iş verimliliği|업무 효율을 높이다=iş verimliliğini artırmak;업무 효율이 떨어지다=iş verimliliği düşmek
 재택근무|evden çalışma|재택근무를 하다=evden çalışmak;재택근무가 확산되다=evden çalışma yaygınlaşmak
 유연 근무제|esnek çalışma sistemi|유연 근무제를 도입하다=esnek çalışmaya geçmek;유연 근무제를 시행하다=esnek mesai uygulamak
@@ -372,8 +372,8 @@
 직업 윤리|meslek etiği|직업 윤리를 지키다=meslek etiğine uymak;직업 윤리 의식=meslek etiği bilinci
 근로자|işçi, çalışan|근로자의 권리=çalışan hakları;외국인 근로자=yabancı işçi
 고용주|işveren|고용주와 근로자=işveren ve çalışan;고용주의 의무=işverenin yükümlülüğü
-임금 체불|maaşın ödenmemesi|임금 체불 문제=ödenmeyen maaş sorunu;임금 체불을 해결하다=birikmiş maaşları ödetmek
-이직률|işten ayrılma oranı|이직률이 높다=işten ayrılma oranı yüksek olmak;이직률을 낮추다=personel devir hızını düşürmek
+임금 체불|maaşın ödenmemesi, ücret gecikmesi|임금 체불 문제=ödenmeyen maaş sorunu;임금 체불을 해결하다=ödenmemiş ücret sorununu çözmek
+이직률|işten ayrılma oranı|이직률이 높다=işten ayrılma oranı yüksek olmak;이직률을 낮추다=işten ayrılma oranını azaltmak
 적성|yetenek, eğilim (iş için)|적성에 맞다=yeteneğine uygun olmak;적성 검사=yetenek testi
 역량을 발휘하다|yeteneğini ortaya koymak|자신의 역량을 발휘하다=yeteneklerini göstermek;역량을 충분히 발휘하다=kapasitesini tam kullanmak
 성과급|performans primi|성과급을 받다=prim almak;성과급 제도=performans primi sistemi
@@ -406,55 +406,55 @@
 실업률|işsizlik oranı|실업률이 높다=işsizlik oranı yüksek olmak;실업률이 떨어지다=işsizlik oranı düşmek
 절감하다|azaltmak, tasarruf etmek|비용을 절감하다=maliyeti düşürmek;에너지 절감=enerji tasarrufu
 회복세|toparlanma eğilimi|회복세를 보이다=toparlanma göstermek;경기 회복세=ekonomik toparlanma
-불황|durgunluk (ekonomik)|불황이 계속되다=durgunluk sürmek;불황을 이겨 내다=durgunluğu atlatmak
-호황|refah dönemi, canlılık (ekonomik)|호황을 누리다=refah dönemi yaşamak;경기가 호황이다=ekonomi canlı olmak
-인플레이션|enflasyon|인플레이션이 심하다=enflasyon yüksek olmak;인플레이션을 억제하다=enflasyonu frenlemek
+불황|(ekonomik) durgunluk|불황이 계속되다=durgunluk sürmek;불황을 이겨 내다=durgunluğu atlatmak
+호황|(ekonomik) canlılık, refah|호황을 누리다=refah dönemi yaşamak;경제가 활성화되다=ekonomi canlı olmak
+인플레이션|enflasyon|인플레이션이 심하다=enflasyon yüksek olmak;인플레이션을 억제하다=enflasyonu baskılamak
 디플레이션|deflasyon|디플레이션 우려=deflasyon endişesi;디플레이션에 빠지다=deflasyona girmek
-경기 침체|ekonomik durgunluk, resesyon|경기 침체가 길어지다=resesyon uzamak;경기 침체에서 벗어나다=durgunluktan çıkmak
-물가 상승률|enflasyon oranı|물가 상승률이 높다=enflasyon oranı yüksek olmak;물가 상승률을 잡다=enflasyonu dizginlemek
-빈부 격차|gelir uçurumu, zengin-yoksul farkı|빈부 격차가 심하다=gelir uçurumu derin olmak;빈부 격차를 줄이다=zengin-yoksul farkını azaltmak
-인하하다|indirmek (fiyat, faiz)|금리를 인하하다=faizi indirmek;가격을 인하하다=fiyatı düşürmek
+경기 침체|ekonomik durgunluk, resesyon|경기 침체가 길어지다=ekonomik durgunluğun uzaması;경기 침체에서 벗어나다=ekonomik durgunluktan çıkmak
+물가 상승률|enflasyon oranı|물가 상승률이 높다=enflasyon oranı yüksek olmak;물가 상승률을 잡다=enflasyon oranını kontrol altına almak
+빈부 격차|gelir eşitsizliği, gelir dağılımı adaletsizliği|빈부 격차가 심하다=gelir eşitsizliği derin olmak;빈부 격차를 줄이다=gelir eşitsizliği farkını azaltmak
+인하하다|düşürmek, aşağı çekmek (fiyat, faiz)|금리를 인하하다=faizi indirmek;가격을 인하하다=fiyatı düşürmek
 인상하다|artırmak, zam yapmak|요금을 인상하다=ücretlere zam yapmak;금리를 인상하다=faizi artırmak
 금리|faiz oranı|금리가 오르다=faiz oranı yükselmek;기준 금리=politika faizi
 자국 화폐|ulusal para birimi|자국 화폐의 가치=ulusal paranın değeri;자국 화폐로 바꾸다=ulusal paraya çevirmek
-외화|döviz|외화를 벌어들이다=döviz kazanmak;외화 보유액=döviz rezervi
-수출액|ihracat tutarı|수출액이 증가하다=ihracat tutarı artmak;수출액이 감소하다=ihracat tutarı azalmak
+외화|döviz|외화를 벌어들이다=döviz kazandırmak (ülkeye);외화 보유액=döviz rezervi
+수출액|ihracat tutarı, ihracat hacmi|수출액이 증가하다=ihracat tutarı artmak;수출액이 감소하다=ihracat tutarı azalmak
 무역 수지|dış ticaret dengesi|무역 수지 흑자=dış ticaret fazlası;무역 수지 적자=dış ticaret açığı
 흑자|fazla, kâr|흑자를 내다=kâr etmek;흑자로 돌아서다=kâra geçmek
 적자|açık, zarar|적자가 나다=zarar etmek;재정 적자=bütçe açığı
 재정|maliye, mali durum|재정 상태=mali durum;재정을 확충하다=mali kaynakları artırmak
 세금|vergi|세금을 내다=vergi ödemek;세금을 인상하다=vergileri artırmak
-세수|vergi geliri|세수가 줄다=vergi geliri azalmak;세수를 확보하다=vergi geliri sağlamak
+세수|vergi geliri|세수가 줄다=vergi geliri azalmak;세수를 확보하다=vergi gelirini güvence altına almak
 부채|borç|부채가 늘다=borç artmak;부채를 갚다=borcu ödemek
 가계 부채|hane halkı borcu|가계 부채가 증가하다=hane halkı borcu artmak;가계 부채 문제=hane borcu sorunu
 대출|kredi, borç alma|대출을 받다=kredi çekmek;대출 금리=kredi faizi
 자산|varlık, servet|자산을 관리하다=varlıkları yönetmek;부동산 자산=gayrimenkul varlığı
 증시|borsa (hisse piyasası)|증시가 폭락하다=borsa çökmek;증시가 회복되다=borsa toparlanmak
-폭락하다|sert düşüş yaşamak, çakılmak|주가가 폭락하다=hisse fiyatları çakılmak;가격이 폭락하다=fiyatlar çökmek
+폭락하다|ani/sert düşüş yaşamak, çakılmak (fiyat vb.)|주가가 폭락하다=hisse fiyatları çakılmak;가격이 폭락하다=fiyatların çakılması (ani düşüş)
 급등하다|fırlamak (fiyat)|집값이 급등하다=konut fiyatları fırlamak;환율이 급등하다=döviz kuru fırlamak
 변동|dalgalanma, değişim|환율 변동=kur dalgalanması;가격 변동이 심하다=fiyat dalgalanması sert olmak
 수급|arz ve talep|수급 불균형=arz-talep dengesizliği;수급이 안정되다=arz-talep dengelenmek
-공공요금|kamu hizmet ücretleri|공공요금이 오르다=kamu hizmet ücretleri artmak;공공요금을 동결하다=kamu ücretlerini dondurmak
-생계|geçim|생계를 유지하다=geçimini sağlamak;생계가 어렵다=geçinmek zor olmak
+공공요금|kamu hizmet ücretleri|공공요금이 오르다=kamu hizmet ücretleri artmak;공공요금을 동결하다=kamu hizmet ücretlerini dondurmak
+생계|geçim|생계를 유지하다=geçimini sağlamak;생계가 어렵다=geçim sıkıntısı çekmek
 최저 임금|asgari ücret|최저 임금이 오르다=asgari ücret artmak;최저 임금을 인상하다=asgari ücreti yükseltmek
-저성장|düşük büyüme|저성장 시대=düşük büyüme çağı;저성장이 지속되다=düşük büyüme sürmek
-경제 성장률|ekonomik büyüme oranı|경제 성장률이 둔화되다=büyüme oranı yavaşlamak;경제 성장률 전망=büyüme beklentisi
-둔화되다|yavaşlamak|성장세가 둔화되다=büyüme hızı yavaşlamak;수요가 둔화되다=talep yavaşlamak
-경기 부양|ekonomiyi canlandırma|경기 부양책=ekonomiyi canlandırma tedbiri;경기 부양을 위해=ekonomiyi canlandırmak için
+저성장|düşük büyüme (ekonomi vb.)|저성장 시대=düşük büyüme çağı;저성장이 지속되다=düşük büyüme sürmek
+경제 성장률|ekonomik büyüme oranı|경제 성장률이 둔화되다=büyüme oranı yavaşlamak;경제 성장률 전망=ekonomik büyüme beklentisi
+둔화되다|yavaşlamak (ekonomi vb.)|성장세가 둔화되다=büyüme hızı yavaşlamak;수요가 둔화되다=talep yavaşlamak
+경기 부양|ekonomik canlandırma|경기 부양책=ekonomiyi canlandırma tedbiri;경기 부양을 위해=ekonomiyi canlandırmak için
 규제|düzenleme, kısıtlama|규제를 강화하다=kısıtlamaları sıkılaştırmak;규제를 완화하다=düzenlemeleri gevşetmek
 완화하다|hafifletmek, gevşetmek|규제를 완화하다=kuralları gevşetmek;통증을 완화하다=ağrıyı hafifletmek
-독점|tekel|시장 독점=piyasa tekeli;독점 기업=tekelci şirket
-보조금|sübvansiyon, devlet desteği|보조금을 지급하다=sübvansiyon vermek;정부 보조금=devlet desteği
+독점|tekel, tekelcilik|시장 독점=piyasa tekeli;독점 기업=tekelci şirket
+보조금|mali teşvik, devlet desteği|보조금을 지급하다=devlet desteği sağlamak;정부 보조금=devlet desteği
 관세|gümrük vergisi|관세를 부과하다=gümrük vergisi koymak;관세를 철폐하다=gümrük vergisini kaldırmak
 자유 무역|serbest ticaret|자유 무역 협정=serbest ticaret anlaşması;자유 무역을 확대하다=serbest ticareti genişletmek
-보호 무역|korumacı ticaret|보호 무역주의=korumacılık;보호 무역을 강화하다=korumacılığı artırmak
-수출입|ihracat ve ithalat|수출입 규모=dış ticaret hacmi;수출입 동향=ihracat-ithalat eğilimi
+보호 무역|ticari korumacılık, yerli üretimi koruma|보호 무역주의=ticari korumacılık;보호 무역을 강화하다=ticari korumacılığı artırmak
+수출입|ihracat ve ithalat, dış ticaret|수출입 규모=dış ticaret hacmi;수출입 동향=ihracat-ithalat eğilimi
 공급망|tedarik zinciri|공급망이 무너지다=tedarik zinciri çökmek;공급망을 다변화하다=tedarik zincirini çeşitlendirmek
-다변화|çeşitlendirme|수출 시장 다변화=ihracat pazarlarının çeşitlendirilmesi;다변화를 꾀하다=çeşitlendirmeye çalışmak
+다변화|çeşitlendirme (ürün, pazar vb.)|수출 시장 다변화=ihracat pazarlarının çeşitlendirilmesi;다변화를 꾀하다=çeşitlendirmeye çalışmak
 경제 위기|ekonomik kriz|경제 위기를 극복하다=ekonomik krizi atlatmak;경제 위기가 닥치다=ekonomik kriz patlak vermek
 금융 위기|finans krizi|세계 금융 위기=küresel finans krizi;금융 위기를 겪다=finans krizi yaşamak
 화폐 가치|paranın değeri|화폐 가치가 떨어지다=paranın değeri düşmek;화폐 가치를 안정시키다=para değerini istikrara kavuşturmak
-소비 심리 위축|tüketici güveninin daralması|소비 심리가 위축되다=tüketici güveni azalmak;소비 심리 위축으로=harcama isteği düştüğü için
+소비 심리 위축|tüketici güveninin sarsılması/azalması|소비 심리가 위축되다=tüketici güveni azalmak;소비 심리 위축으로=harcama eğiliminin azalmasıyla
 가처분 소득|harcanabilir gelir|가처분 소득이 줄다=harcanabilir gelir azalmak;가처분 소득을 늘리다=harcanabilir geliri artırmak
 양극화 현상|kutuplaşma olgusu|소득 양극화 현상=gelir kutuplaşması;양극화 현상이 심해지다=kutuplaşma derinleşmek
 경제 활동 인구|ekonomik olarak aktif nüfus|경제 활동 인구가 줄다=aktif nüfus azalmak;경제 활동 인구 비율=aktif nüfus oranı

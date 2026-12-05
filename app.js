@@ -1681,6 +1681,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.71','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (2. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 2차 반영']}],
  ['9.70','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü uygulandı: 87 anlam ve eşdizim düzeltildi"],ko:['Aslı의 C1–C2 검수 반영: 뜻·짝꿍어휘 87개 수정']}],
  ['9.69','2026-12-05',{tr:['Telif hakkı bildirimi eklendi: Deongi açık kaynak değildir, izinsiz kopyalanamaz','Resmî olmayan kopya sitelerde uyarı ve resmî adres gösterilir'],ko:['저작권 고지 추가: 덩이는 오픈소스가 아니며 무단 복제·재배포 금지','공식 주소가 아닌 복제 사이트에서는 경고와 공식 주소 표시']}],
  ['9.68','2026-12-05',{tr:["Android'de web'den açanlar için Google Play indirme çubuğu hazırlandı (yayınla birlikte açılacak)"],ko:['안드로이드에서 웹으로 연 사람에게 Google Play 받기 안내 바 준비 (정식 출시 때 켜짐)']}],
