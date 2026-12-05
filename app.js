@@ -162,8 +162,7 @@ const t=(k,...a)=>{const v=TX[S.lang][k];return typeof v==='function'?v(...a):v}
 // Bir gün: cihazın yerel tarihi. Test sorusu, kart, yazma ve Hangıl alıştırmalarının her biri 1 sayılır.
 function L2(tr,ko){return S.lang==='ko'?ko:tr}
 function dayNo(t){const d=t?new Date(t):new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
-const GOALS=[10,20,30,50];
-if(!GOALS.includes(S.goal))S.goal=20;
+const GOALS=[20];S.goal=20;// günlük hedef herkes için 20 soru
 S.days=Array.isArray(S.days)?S.days.filter(Number.isFinite):[];
 S.act=Array.isArray(S.act)?S.act.filter(Number.isFinite):[];S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();
 function todayN(){const d=dayNo();if(!S.dd||S.dd.d!==d)S.dd={d,n:0};return S.dd.n}
@@ -191,7 +190,7 @@ function renderDay(){const n=todayN(),g=S.goal,s=streakDays(),done=n>=g,d=dayNo(
  $('dyWeek').innerHTML='';
  $('dyGH').textContent=L2('Hedefi değiştir','목표 바꾸기');
  $('dyGoal').innerHTML=GOALS.map(x=>`<button class="chip" data-g="${x}" aria-pressed="${x===g}">${x}</button>`).join('');
- $('dyNote').innerHTML=L2('Test sorusu, kart, yazma ve Hangıl alıştırmalarının <b>hepsi sayılır</b>. Her gün sıfırdan başlar.','퀴즈, 카드, 쓰기, 한글 연습이 <b>모두 세어져요</b>. 매일 0부터 다시 시작해요.');
+ $('dyNote').innerHTML=L2('Günlük hedef herkes için <b>20 soru</b>. Yalnızca <b>kelime testinde</b> cevapladığın sorular sayılır. Her gün sıfırdan başlar.','오늘의 목표는 모두 <b>20문제</b>예요. <b>단어 퀴즈</b>에서 푼 문제만 세어져요. 매일 0부터 다시 시작해요.');
  $('dyOk').textContent=t('ok');$('dyMe').textContent=meLabel()}
 function openDay(){renderDay();$('cheer').classList.remove('show');$('mDay').hidden=false}
 function renderGoalChips(){$('goalH').textContent=L2('Günlük hedef','오늘의 목표');$('goalChips').innerHTML=GOALS.map(x=>`<button class="chip" data-g="${x}" aria-pressed="${x===S.goal}">${x}</button>`).join('')}
@@ -1670,6 +1669,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.65','2026-12-05',{tr:['Günlük hedef herkes için 20 soru olarak sabitlendi'],ko:['오늘의 목표를 모두 20문제로 통일']}],
  ['9.64','2026-12-05',{tr:["Aslı Hoca'nın kontrolü uygulandı: C1–C2'de 53 kelimenin anlamı ve eş kelimeleri iyileştirildi"],ko:['아슬르 선생님 검수 반영: C1–C2 단어 53개의 뜻과 짝꿍 표현 수정']}],
  ['9.63','2026-12-05',{tr:["C1–C2'ye 1024 ileri düzey kelime eklendi (toplam 1500): ekonomi, siyaset, bilim, iklim, tarih, iletişim, deyimler — haber ve akademik metinlerde sık geçen kelimeler; her birinde eş kelimeler"],ko:['C1–C2에 고급 어휘 1024개 추가 (총 1500개): 경제·정치·과학·기후·역사·의사소통·관용 표현 등 뉴스·학술 텍스트 핵심 어휘, 모두 짝꿍 표현 포함']}],
  ['9.62','2026-12-05',{tr:["C1–C2 sadeleşti: alt seviyelerde zaten olan ve temel düzeydeki 424 kelime çıkarıldı (476 kelime kaldı; ileri düzey kelimeler eklenecek)","B2.2: A1–A2 ile aynı olan 50 kelime yerine yeni B2 kelimeleri (ör. 서운하다, 털어놓다, 하마터면)"],ko:['C1–C2 정리: 아래 레벨과 겹치거나 기초 수준인 424개 삭제 (476개 남음, 고급 어휘는 추가 예정)','B2.2: A1–A2와 겹치던 50개를 새 B2 단어로 교체 (예: 서운하다, 털어놓다, 하마터면)']}],
