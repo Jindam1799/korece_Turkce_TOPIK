@@ -310,16 +310,17 @@ async function makeShareCard(kind){
  kind=kind||'res';
  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  try{await document.fonts.ready}catch(e){}
- const F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',ST=kind==='me'?1150:1352,SH=ST+80;// ST: alt yaprağın üst kenarı
+ const F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',ST=kind==='me'?1186:1352,SH=ST+80;// ST: alt yaprağın üst kenarı
  g.fillStyle='#bfe2f2';g.fillRect(0,0,W,H);
  try{const bg=await svgImg(DSC.istSVG(sceneMode).trim(),W,SH);g.drawImage(bg,0,0,W,SH)}catch(e){}
  // Deongi
  try{let a=art().trim().replace(/\sclass="[^"]*"/,'').replace(/^(<svg[^>]*>)/,'$1<style>.expression-happy,.expression-lift,.expression-land{display:none}</style>');
   // boş kenarları kırp (gerçek çizim kutusu), sonra büyük çiz
-  let vb=(a.match(/viewBox="([^"]+)"/)||[,'0 0 200 200'])[1].split(/[ ,]+/).map(Number);
+  let vb=(a.match(/viewBox="([^"]+)"/)||[,'0 0 200 200'])[1].split(/[ ,]+/).map(Number),bbH=0;
   try{const hold=document.createElement('div');hold.style.cssText='position:fixed;left:-9999px;top:0;width:400px;height:400px;visibility:hidden';hold.innerHTML=a;document.body.appendChild(hold);
-   const sv=hold.querySelector('svg'),bb=sv.getBBox();hold.remove();if(bb.width>10){const m=bb.width*.04;vb=[bb.x-m,bb.y-m,bb.width+2*m,bb.height+2*m];a=a.replace(/viewBox="[^"]+"/,`viewBox="${vb.join(' ')}"`)}}catch(e){}
-  const room=ST+30-(kind==='me'?360:400);let mh=Math.min(room,kind==='me'?500:460),mw=mh*vb[2]/vb[3];if(mw>W*.8){mw=W*.8;mh=mw*vb[3]/vb[2]}
+   const sv=hold.querySelector('svg'),bb=sv.getBBox();hold.remove();if(bb.width>10){bbH=bb.height;const m=bb.width*.04;vb=[bb.x-m,bb.y-m,bb.width+2*m,bb.height+2*m];a=a.replace(/viewBox="[^"]+"/,`viewBox="${vb.join(' ')}"`)}}catch(e){}
+  const room=ST+30-(kind==='me'?360:400);// sabit ölçek: Deongi büyüdükçe (bitki, aşama) kartta da büyük görünür; Lv.1 ≈ 333px
+  let mh=Math.min(room,bbH?bbH*(kind==='me'?5.2:4.8):(kind==='me'?333:307)),mw=mh*vb[2]/vb[3];if(mw>W*.8){mw=W*.8;mh=mw*vb[3]/vb[2]}
   const im=await svgImg(a,mw,mh);g.drawImage(im,(W-mw)/2,ST+30-mh,mw,mh)}catch(e){}
  // konuşma balonu
  let p=praiseCur||['잘했어요!','Aferin sana!'];
@@ -345,13 +346,14 @@ async function makeShareCard(kind){
  const d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
  const tw3=(pw-80-2*24)/3,col=i=>px+40+i*(tw3+24);
  if(kind==='me'){
-  g.fillStyle='#1f4f8f';g.font=`900 66px ${F}`;g.fillText(`${PN()} · Lv.${S.level}`,W/2,py+104,pw-80);
-  g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(growthName(),W/2,py+154,pw-80);
+  // tek satır: isim · seviye · büyüme aşaması
+  {const t1=`${PN()} · Lv.${S.level}`,t2=` · ${growthName()}`;g.font=`900 60px ${F}`;const w1=g.measureText(t1).width;g.font=`800 36px ${F}`;const w2=g.measureText(t2).width;const sc=Math.min(1,(pw-80)/(w1+w2)),x0=W/2-(w1+w2)*sc/2;
+   g.save();g.translate(x0,py+108);g.scale(sc,sc);g.textAlign='left';g.fillStyle='#1f4f8f';g.font=`900 60px ${F}`;g.fillText(t1,0,0);g.fillStyle='#5b6b85';g.font=`800 36px ${F}`;g.fillText(t2,w1,0);g.restore();g.textAlign='center'}
   const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#1f4f8f'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
    [String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f']];
   // 4 kutu (2×2): seviye başlıkta yazıyor, günün sorusu sayılmıyor
-  const tw2=(pw-80-24)/2;for(let i=0;i<4;i++){const t=T[i];await tile(px+40+(i%2)*(tw2+24),py+186+Math.floor(i/2)*168,tw2,152,t[0],t[1],t[2],t[3])}
-  g.fillStyle='#a9b3c2';g.font=`700 19px ${F}`;g.fillText(L2(`* ${fmtDay(S.since)}'den beri kayıtlı`,`* ${fmtDay(S.since)}부터 기록`),W/2,py+542,pw-80);
+  const tw2=(pw-80-24)/2;for(let i=0;i<4;i++){const t=T[i];await tile(px+40+(i%2)*(tw2+24),py+150+Math.floor(i/2)*168,tw2,152,t[0],t[1],t[2],t[3])}
+  g.fillStyle='#a9b3c2';g.font=`700 19px ${F}`;g.fillText(L2(`* ${fmtDay(S.since)}'den beri kayıtlı`,`* ${fmtDay(S.since)}부터 기록`),W/2,py+506,pw-80);
   }else{
   g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(L2('Bugün · ','오늘 · ')+ds,W/2,py+78);
   const sd=shareData||{a:0,b:0,cards:false};
@@ -361,7 +363,7 @@ async function makeShareCard(kind){
   for(let i=0;i<3;i++){const t=T[i];await tile(col(i),py+190,tw3,156,t[0],t[1],t[2],t[3])}
  }
  // alt bant: solda Deongi yazısı, sağda QR — ikisi de bandın ortasına hizalı, QR modülleri tam piksel (kaymasın)
- const fT=py+(kind==='me'?574:372),fB=py+ph-34,fH=fB-fT;
+ const fT=py+(kind==='me'?538:372),fB=py+ph-34,fH=fB-fT;
  g.strokeStyle='#e8d9b4';g.lineWidth=3;g.setLineDash([10,9]);g.beginPath();g.moveTo(px+44,fT);g.lineTo(px+pw-44,fT);g.stroke();g.setLineDash([]);
  let qx=px+pw-48,qs=0;
  try{const Q=qrMatrix(CARD_URL);if(Q){const n=Q.length,u=Math.max(2,Math.floor((fH-22)/(n+2)));qs=u*(n+2);qx=Math.round(px+pw-48-qs);const qy=Math.round(fT+(fH-qs)/2);
@@ -1679,7 +1681,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.67','2026-12-05',{tr:['Paylaşım kartı: Deongi daha büyük; bilgiler sahnenin üstüne kayan yumuşak bir yaprakta'],ko:['공유 카드: 덩이를 더 크게, 정보 창은 장면 위로 자연스럽게 올라오는 시트 모양으로']}],
+ ['9.67','2026-12-05',{tr:['Paylaşım kartı: bilgiler sahnenin üstüne kayan yumuşak bir yaprakta; isim · seviye · aşama tek satırda'],ko:['공유 카드: 정보 창을 장면 위로 올라오는 시트 모양으로, 이름·레벨·단계를 한 줄로']}],
  ['9.66','2026-12-05',{tr:['Paylaşım kartı: QR kodu ve alt bölüm düzgün hizalandı; seviye ve günün sorusu kutuları kaldırıldı (4 kutu), kayıt tarihi notu sadeleşti'],ko:['공유 카드: QR 코드와 아래 부분을 깔끔하게 정렬, 덩이 레벨·오늘의 퀴즈 정답 칸 삭제 (4칸), 기록 시작일 문구 간소화']}],
  ['9.65','2026-12-05',{tr:['Günlük hedef herkes için 20 soru olarak sabitlendi'],ko:['오늘의 목표를 모두 20문제로 통일']}],
  ['9.64','2026-12-05',{tr:["Aslı Hoca'nın kontrolü uygulandı: C1–C2'de 53 kelimenin anlamı ve eş kelimeleri iyileştirildi"],ko:['아슬르 선생님 검수 반영: C1–C2 단어 53개의 뜻과 짝꿍 표현 수정']}],
