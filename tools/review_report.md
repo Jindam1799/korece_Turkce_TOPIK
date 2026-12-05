@@ -1,64 +1,150 @@
 # 검수 반영 보고서 (2026-12-05)
 
-파일: /mnt/user-data/uploads/e2626806-deongeori-kontrol-20261204-2109.json
-맞음 76 · 고침 53 · 뺌 0
+파일: /mnt/user-data/uploads/62b5c5a6-deongeori-kontrol-20261204-2328_1.json
+맞음 151 · 고침 139 · 뺌 0
 
 
 ## C1-C2
 
-- ✏️ **맺다**: bağlamak, kurmak (ilişki, anlaşma); meyve vermek → kurmak, oluşturmak, bağlamak (ilişki, anlaşma), meyve vermek
-- ✏️ **배려**: düşünceli davranma, başkasını gözetme, özen → başkalarını gözetme, karşısındakini düşünme, incelik.
-- ✏️ **인연**: kader bağı, nasip; ilişki, bağ → kader bağı, kısmet, anlamlı karşılaşma, bağ
-- ✏️ **사연**: hikâye, (bir olayın) iç yüzü → bir kişinin başından geçen olaylar, kişisel hikâyesi
-- ✏️ **해소**: giderme, çözme (stres, sorun) → giderme, ortadan kaldırma, çözme (stres, sorun)
-- ✏️ **전세**: depozitolu kiralama (jeonse) → depozitolu kiralama
-- ✏️ **뱃속**: karnın içi; (mecaz) içindeki niyet → karnın içi, (mecaz) içindeki niyet
-- ✏️ **바가지**: kazık (fahiş fiyat); kepçe → kazık (fahiş fiyat), kepçe, su tası
+- ✏️ **맺다**: kurmak, oluşturmak, bağlamak (ilişki, anlaşma), meyve vermek → kurmak, oluşturmak, bağlamak (ilişki, anlaşma), meyve vermek
+- ✏️ **배려**: başkalarını gözetme, karşısındakini düşünme, incelik → başkalarını gözetme, karşısındakini düşünme, incelik.
+- ✏️ **인연**: kader bağı, kısmet, anlamlı karşılaşma, bağ → kader bağı, kısmet, anlamlı karşılaşma, bağ
+- ✏️ **내향적**: içe dönük → içe dönük, içine kapanık
+- ✏️ **외향적**: dışa dönük → dışa dönük, sosyal, girişken
+- ✏️ **계획적**: planlı → planlı, programlı, düzenli
+- ✏️ **낙천적**: iyimser, neşeli yaradılışlı → iyimser, olumlu
+- ✏️ **예민하다**: hassas, alıngan olmak → hassas olmak, alıngan olmak, duyarlı olmak
+- ✏️ **둔감하다**: duyarsız, hissiz olmak → duyarsız, hissiz olmak
+- ✏️ **정체성**: kimlik (kişisel, toplumsal) → kimlik, öz (kişisel, toplumsal)
+- ✏️ **주관**: öznellik, kişisel görüş → öznel görüş, kişisel bakış açısı
+- ✏️ **객관적**: nesnel, tarafsız → nesnel, tarafsız
+- ✏️ **주관적**: öznel → öznel, kişisel
+- ✏️ **고집**: inat, dik kafalılık → inat, direnme, dik kafalılık
+- ✏️ **융통성**: esneklik, uyum yeteneği → esneklik, uyum sağlama yeteneği
+- ✏️ **우유부단하다**: kararsız olmak → kararsız olmak, tereddüt etmek
+- ✏️ **과묵하다**: az konuşan, ağzı sıkı olmak → az konuşan olmak, sessiz veya az sözlü olmak
+- ✏️ **유대감**: bağ, yakınlık duygusu → bağlılık, yakınlık duygusu
+- ✏️ **갈등을 빚다**: anlaşmazlığa yol açmak → çatışma ve anlaşmazlığa yol açmak
+- ✏️ **마찰**: sürtüşme, anlaşmazlık → sürtüşme(gerginlik), anlaşmazlık
+- ✏️ **배타적**: dışlayıcı, ayrıcalıkçı → dışlayıcı, tekelci, kapalı
+- ✏️ **존중**: saygı → saygı, değer
+- ✏️ **리더십**: liderlik → liderlik
+- ✏️ **이타적**: özgeci, başkasını düşünen → özgeci, başkasını düşünen, fedakar
+- ✏️ **허세**: gösteriş, caka → hava atma, gösteriş
+- ✏️ **너그럽다**: hoşgörülü, geniş gönüllü olmak → hoşgörülü, cömert
+- ✏️ **까다롭다**: titiz, zor beğenen olmak → titiz, zor beğenen olmak, seçici, zorlayıcı
+- ✏️ **깐깐하다**: titiz ve katı olmak → titiz ve sert/tavizsiz olmak
+- ✏️ **소탈하다**: sade, gösterişsiz olmak → sade, içten, doğal
+- ✏️ **의젓하다**: ağırbaşlı, olgun olmak → olgun/ağırbaşlı olmak
+- ✏️ **대범하다**: cesur, gözü pek olmak → cesur/atılgan, geniş yürekli
+- ✏️ **사연**: bir kişinin başından geçen olaylar, kişisel hikâyesi → bir kişinin başından geçen olaylar, kişisel hikâyesi
+- ✏️ **해소**: giderme, ortadan kaldırma, çözme (stres, sorun) → giderme, ortadan kaldırma, çözme (stres, sorun)
+- ✏️ **실감**: gerçekliğini hissetme, iliklerinde hissetme → gerçeklik hissi, canlı/somut algı
+- ✏️ **안도감**: rahatlama, içi rahatlamış olma hissi → iç rahatlığı, ferahlama duygusu
+- ✏️ **소외감**: dışlanmışlık duygusu → dışlanma duygusu, yanız bırakılma hissi
+- ✏️ **좌절감**: hayal kırıklığı, yılgınlık → hayal kırıklığı, bozguna uğramışlık
+- ✏️ **회의감**: kuşku, anlamsızlık duygusu → kuşku, anlamsızlık duygusu, şüphe
+- ✏️ **막막하다**: çaresiz, ne yapacağını bilemez olmak → önünü görememek, belirsizlik içinde kalmak
+- ✏️ **착잡하다**: duyguları karmakarışık olmak → karmaşık/buruk olmak
+- ✏️ **씁쓸하다**: buruk olmak, acı acı hissetmek → buruk olmak, acı tatlı hissetmek
+- ✏️ **애틋하다**: içten ve özlemli, şefkat dolu olmak → özlem dolu olmak, şefkatli/dokunaklı olmak
+- ✏️ **벅차다**: (duygu) taşmak; (iş) ağır gelmek → taşmak/sığmamak, ağır gelmek (duygu, yük)
+- ✏️ **울컥하다**: birden duygulanmak, içi burkulmak → ansızın duygulanmak, boğazı düğümlenmek
+- ✏️ **분노**: öfke → öfke
+- ✏️ **경외감**: hayranlıkla karışık saygı → hayranlıkla karışık saygı
+- ✏️ **무의식**: bilinçaltı → bilinçdışı
+- ✏️ **동기 부여**: motivasyon sağlama → motivasyon, güdüleme
+- ✏️ **의욕**: istek, hevesli olma → istek, hevesli olma
+- ✏️ **욕망**: tutku, hırs, arzu → tutku, hırs, arzu
+- ✏️ **집착하다**: takıntılı olmak, bağlanıp kalmak → takıntı hâline getirmek, aşırı bağlanmak
+- ✏️ **체념하다**: umudu kesip boyun eğmek → umudunu kesmek, vazgeçmek, çaresizce kabullenmek
+- ✏️ **낙담하다**: cesareti kırılmak, hayal kırıklığına uğramak → cesaret ve moral kaybetmek, hayal kırıklığına uğramak
+- ✏️ **열망**: güçlü arzu, özlem → güçlü arzu, derin istek, büyük özlem
+- ✏️ **갈망하다**: çok arzulamak, hasret çekmek → şiddetle arzulamak, derin bir özlem duymak
+- ✏️ **치유하다**: iyileştirmek, sağaltmak → iyileştirmek, şifa vermek
+- ✏️ **공허하다**: boş, anlamsız hissetmek → boş, anlamsız hissetmek
+- ✏️ **무력감**: güçsüzlük, çaresizlik duygusu → güçsüzlük, çaresizlik duygusu
+- ✏️ **위화감**: uyumsuzluk, yabancılık hissi → yadırgama hissi, uyumsuzluk hissi
+- ✏️ **전세**: depozitolu kiralama → depozitolu kiralama
+- ✏️ **핵가족**: çekirdek aile → çekirdek aile
+- ✏️ **육아**: çocuk bakımı → çocuk bakımı
+- ✏️ **양육비**: çocuk yetiştirme masrafı, nafaka → çocuk yetiştirme masrafı, nafaka
+- ✏️ **효도**: anne babaya hürmet ve bakım → anne babaya saygı, sevgi ve bağlılık gösterme
+- ✏️ **가사 분담**: ev işlerinin paylaşımı → ev işlerinin paylaşımı
+- ✏️ **살림**: ev idaresi, ev geçimi → ev idaresi, ev geçimi
+- ✏️ **주거**: konut, barınma → konut, barınma, ikamet
+- ✏️ **내 집 마련**: ev sahibi olma → ev sahibi olma
+- ✏️ **돌봄**: bakım (çocuk, yaşlı) → bakım, ilgilenme, gözetme
+- ✏️ **층간 갈등**: komşular arası (kat) anlaşmazlık → kat komşuları arasındaki anlaşmazlık
+- ✏️ **뱃속**: karnın içi, (mecaz) içindeki niyet → karnın içi, (mecaz) içindeki niyet
+- ✏️ **숙면**: deliksiz uyku → derin ve kesintisiz uyku
+- ✏️ **무기력**: bitkinlik, isteksizlik → güçsüzlük, takatsizlik, isteksizlik
+- ✏️ **고갈되다**: tükenmek → tükenmek
+- ✏️ **섭취하다**: almak, tüketmek (besin) → almak, tüketmek (besin)
+- ✏️ **과잉**: aşırılık, fazlalık → aşırılık, fazlalık
+- ✏️ **억제하다**: bastırmak, frenlemek → bastırmak, engellemek, kontrol altına almak
+- ✏️ **급성**: akut → akut, aniden gelişen (hastalık)
+- ✏️ **백신**: aşı → aşı
+- ✏️ **진단**: teşhis → teşhis
+- ✏️ **투병**: hastalıkla mücadele → hastalıkla mücadele
+- ✏️ **심신**: beden ve ruh → beden ve ruh
+- ✏️ **고령화 사회**: yaşlanan toplum → yaşlanan toplum
+- ✏️ **금단 증상**: yoksunluk belirtileri → yoksunluk belirtileri
+- ✏️ **재발하다**: nüksetmek → nüksetmek, tekrarlamak
+- ✏️ **먹거리**: yiyecekler, gıda → yiyecek, gıda, besin
+- ✏️ **곁들이다**: yanında sunmak, eşlik ettirmek → yanında sunmak, eşlik ettirmek
+- ✏️ **각양각색**: türlü türlü, rengârenk çeşitlilik → çeşit çeşit, türlü türlü, her çeşitten
+- ✏️ **입맛을 사로잡다**: damak zevkini fethetmek → damak zevkini fethetmek, iştah kabartmak
+- ✏️ **유래하다**: kökeni -e dayanmak → Köken almak, kaynaklanmak, -e dayanmak
+- ✏️ **선풍적**: fırtına gibi, büyük (ilgi) → fırtına gibi, büyük yankı uyandıran
+- ✏️ **유서가 깊다**: köklü, uzun geçmişi olmak → köklü bir geçmişe sahip olmak
+- ✏️ **사치스럽다**: lüks, savurgan olmak → şatafatlı, gösterişli, savurgan olmak
+- ✏️ **바가지**: kazık (fahiş fiyat), kepçe, su tası → kazık (fahiş fiyat), kepçe, su tası
 - ✏️ **시중**: piyasa → piyasa
-- ✏️ **학문**: bilim, akademik çalışma → ilim, bilim dalı, akademik bilgi
-- ✏️ **감상문**: izlenim yazısı, inceleme yazısı → izlenim yazısı, bir eser hakkındaki duygu ve düşünceleri anlatan yazı
-- ✏️ **경영**: işletme yönetimi → işletme/yönetim
-- ✏️ **용건**: iş, mesele (gelme/arama sebebi) → iş, konu, mesele (görüşme veya gelme amacı)
+- ✏️ **학문**: ilim, bilim dalı, akademik bilgi → ilim, bilim dalı, akademik bilgi
+- ✏️ **감상문**: izlenim yazısı, bir eser hakkındaki duygu ve düşünceleri anlatan yazı → izlenim yazısı, bir eser hakkındaki duygu ve düşünceleri anlatan yazı
+- ✏️ **경영**: işletme/yönetim → işletme/yönetim
+- ✏️ **용건**: iş, konu, mesele (görüşme veya gelme amacı) → iş, konu, mesele (görüşme veya gelme amacı)
 - ✏️ **대가**: bedel, karşılık → bedel, karşılık
 - ✏️ **이해관계**: çıkar ilişkisi → çıkar ilişkisi
-- ✏️ **경계**: sınır; tetikte olma → sınır, ayrım , tetikte olma, ihtiyatlı davranma
+- ✏️ **경계**: sınır, ayrım , tetikte olma, ihtiyatlı davranma → sınır, ayrım , tetikte olma, ihtiyatlı davranma
 - ✏️ **공적**: kamusal, resmî → kamusal, resmî
-- ✏️ **성립**: kurulma, gerçekleşme → oluşma/kurulma/geçerli olma
+- ✏️ **성립**: oluşma/kurulma/geçerli olma → oluşma/kurulma/geçerli olma
 - ✏️ **세력**: güç, nüfuz (grubu) → güç, nüfuz (grubu)
 - ✏️ **의논**: danışma, fikir alışverişi → danışma, fikir alışverişi
 - ✏️ **제도**: sistem, düzen (kurumsal) → sistem, düzen (kurumsal)
-- ✏️ **구속**: tutuklama; kısıtlama → tutuklama, kısıtlama
+- ✏️ **구속**: tutuklama, kısıtlama → tutuklama, kısıtlama
 - ✏️ **도입**: getirme, uygulamaya koyma → getirme, uygulamaya koyma
-- ✏️ **평**: değerlendirme, eleştiri → değerlendirme, eleştiri, yorum
-- ✏️ **분포**: dağılım → dağılım, yayılım (alan, kitle)
-- ✏️ **일대**: çevre, bölge, havali → çevre, bölge, civar
-- ✏️ **수용**: kabul etme; barındırma → kabul etme, barındırma
+- ✏️ **평**: değerlendirme, eleştiri, yorum → değerlendirme, eleştiri, yorum
+- ✏️ **분포**: dağılım, yayılım (alan, kitle) → dağılım, yayılım (alan, kitle)
+- ✏️ **일대**: çevre, bölge, civar → çevre, bölge, civar
+- ✏️ **수용**: kabul etme, barındırma → kabul etme, barındırma
 - ✏️ **실천**: uygulama, eyleme geçirme → uygulama, eyleme geçirme
-- ✏️ **이성**: akıl, mantık; karşı cins → akıl, mantık, karşı cins
+- ✏️ **이성**: akıl, mantık, karşı cins → akıl, mantık, karşı cins
 - ✏️ **인식**: algı, farkındalık → algı, farkındalık
-- ✏️ **적용**: uygulama → uygulama, tatbik etme
-- ✏️ **종합**: bütünleştirme, toplu (değerlendirme) → birleştirme, bütünleştirme (bilgi, unsur)
-- ✏️ **구성**: yapı, oluşturma → oluşum, yapı, bileşim
-- ✏️ **시각**: bakış açısı; an, saat → bakış açısı, an, saat
-- ✏️ **시점**: zaman noktası, an; bakış açısı → zaman noktası, belirli bir an, bakış açısı
+- ✏️ **적용**: uygulama, tatbik etme → uygulama, tatbik etme
+- ✏️ **종합**: birleştirme, bütünleştirme (bilgi, unsur) → birleştirme, bütünleştirme (bilgi, unsur)
+- ✏️ **구성**: oluşum, yapı, bileşim → oluşum, yapı, bileşim
+- ✏️ **시각**: bakış açısı, an, saat → bakış açısı, an, saat
+- ✏️ **시점**: zaman noktası, belirli bir an, bakış açısı → zaman noktası, belirli bir an, bakış açısı
 - ✏️ **요구**: talep, istek → talep, istek
-- ✏️ **조정**: ayarlama, uzlaştırma → ayarlama, düzenleme
-- ✏️ **거들다**: yardım etmek, el uzatmak → yardım etmek, destek olmak
-- ✏️ **미치다**: (etki) etmek, ulaşmak; delirmek → ulaşmak, erişmek, yetişmek, aklını kaçırmak
-- ✏️ **솟다**: fışkırmak, yükselmek → fışkırmak, yükselmek, yukarı doğru çıkmak
-- ✏️ **들어서다**: içeri girmek; (dönem) başlamak → içeri girmek, bir aşamaya geçmek, ilerlemek (dönem)
-- ✏️ **물러서다**: geri çekilmek → geri çekilmek, geri durmak
-- ✏️ **빠뜨리다**: düşürmek; atlamak (unutmak) → atlamak, gözden kaçırmak, sıvı içine düşürmek
-- ✏️ **빠트리다**: düşürmek; atlamak (unutmak) → unutmak, gözden kaçırmak, bir yere düşürmek
+- ✏️ **조정**: ayarlama, düzenleme → ayarlama, düzenleme
+- ✏️ **거들다**: yardım etmek, destek olmak → yardım etmek, destek olmak
+- ✏️ **미치다**: ulaşmak, erişmek, yetişmek, aklını kaçırmak → ulaşmak, erişmek, yetişmek, aklını kaçırmak
+- ✏️ **솟다**: fışkırmak, yükselmek, yukarı doğru çıkmak → fışkırmak, yükselmek, yukarı doğru çıkmak
+- ✏️ **들어서다**: içeri girmek, bir aşamaya geçmek, ilerlemek (dönem) → içeri girmek, bir aşamaya geçmek, ilerlemek (dönem)
+- ✏️ **물러서다**: geri çekilmek, geri durmak → geri çekilmek, geri durmak
+- ✏️ **빠뜨리다**: atlamak, gözden kaçırmak, sıvı içine düşürmek → atlamak, gözden kaçırmak, sıvı içine düşürmek
+- ✏️ **빠트리다**: unutmak, gözden kaçırmak, bir yere düşürmek → unutmak, gözden kaçırmak, bir yere düşürmek
 - ✏️ **앞장서다**: öncülük etmek, başı çekmek → öncülük etmek, başı çekmek
 - ✏️ **이끌다**: yönetmek, liderlik etmek, sürüklemek → yönetmek, liderlik etmek, sürüklemek
-- ✏️ **독하다**: sert, zehirli; acımasız → sert, etkisi güçlü, acımasız, sert mizaçlı
-- ✏️ **든든하다**: güven veren, içi rahat; tok → güven vermek, iç rahatlatmak, tok, doyurucu olmak
-- ✏️ **엄숙하다**: ciddi, ağırbaşlı, vakur → ciddi, ağırbaşlı olmak
-- ✏️ **다름없다**: farkı yok, aynı sayılır → aynı olmak, farklı olmamak
-- ✏️ **마땅하다**: uygun, yerinde; gereken → uygun olmak, yerinde olmak, gereken olmak
-- ✏️ **만만하다**: kolay lokma, hafife alınacak → kolay görünmek, hafife alınabilir olmak
-- ✏️ **여간**: (olumsuzla) az buz değil, epey → azımsanmayacak derecede (kolay olmayan)
+- ✏️ **독하다**: sert, etkisi güçlü, acımasız, sert mizaçlı → sert, etkisi güçlü, acımasız, sert mizaçlı
+- ✏️ **든든하다**: güven vermek, iç rahatlatmak, tok, doyurucu olmak → güven vermek, iç rahatlatmak, tok, doyurucu olmak
+- ✏️ **엄숙하다**: ciddi, ağırbaşlı olmak → ciddi, ağırbaşlı olmak
+- ✏️ **다름없다**: aynı olmak, farklı olmamak → aynı olmak, farklı olmamak
+- ✏️ **마땅하다**: uygun olmak, yerinde olmak, gereken olmak → uygun olmak, yerinde olmak, gereken olmak
+- ✏️ **만만하다**: kolay görünmek, hafife alınabilir olmak → kolay görünmek, hafife alınabilir olmak
+- ✏️ **여간**: azımsanmayacak derecede (kolay olmayan) → azımsanmayacak derecede (kolay olmayan)
 
 ## 찾지 못한 단어
 

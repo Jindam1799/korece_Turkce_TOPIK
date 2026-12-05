@@ -12,54 +12,54 @@
 친근하다|samimi, sıcak, yakın hissettiren|친근한 얼굴=sıcak bir yüz;친근하게 느끼다=samimi bulmak
 사적|özel|사적인 이야기=özel konuşma;사적으로 만나다=özel olarak görüşmek
 수동적|pasif|수동적인 태도=pasif tutum;수동적으로 받아들이다=edilgen biçimde kabullenmek
-내향적|içe dönük|내향적인 성격=içe dönük kişilik;내향적인 사람=içe dönük biri
-외향적|dışa dönük|외향적인 성향=dışa dönük eğilim;외향적으로 바뀌다=dışa dönük hâle gelmek
-계획적|planlı|계획적인 사람=planlı biri;계획적으로 움직이다=planlı hareket etmek
+내향적|içe dönük, içine kapanık|내향적인 성격=içe dönük kişilik;내향적인 사람=içe dönük biri
+외향적|dışa dönük, sosyal, girişken|외향적인 성향=dışa dönük eğilim;외향적으로 바뀌다=dışa dönük hâle gelmek
+계획적|planlı, programlı, düzenli|계획적인 사람=planlı programlı kişi;계획적으로 움직이다=planlı hareket etmek
 즉흥적|anlık, doğaçlama, plansız|즉흥적인 여행=plansız yolculuk;즉흥적으로 결정하다=anlık karar vermek
 분석적|analitik|분석적인 사고=analitik düşünce;분석적으로 접근하다=analitik yaklaşmak
-낙천적|iyimser, neşeli yaradılışlı|낙천적인 성격=iyimser kişilik;낙천적으로 생각하다=iyimser düşünmek
-예민하다|hassas, alıngan olmak|예민한 성격=alıngan kişilik;소리에 예민하다=sese karşı hassas olmak
-둔감하다|duyarsız, hissiz olmak|감정에 둔감하다=duygulara karşı duyarsız olmak;둔감한 반응=duyarsız tepki
+낙천적|iyimser, olumlu|낙천적인 성격=iyimser kişilik;낙천적으로 생각하다=iyimser düşünmek
+예민하다|hassas olmak, alıngan olmak, duyarlı olmak|예민한 성격=alıngan kişilik;소리에 예민하다=sese karşı hassas olmak
+둔감하다|duyarsız, hissiz olmak|감정에 둔감하다=duygulara karşı duyarsız olmak;둔감한 반응=duyarsız/kayıtsız tepki
 완벽주의|mükemmeliyetçilik|완벽주의 성향=mükemmeliyetçi eğilim;완벽주의에서 벗어나다=mükemmeliyetçilikten kurtulmak
 성향|eğilim, yatkınlık|소비 성향=tüketim eğilimi;정치적 성향=siyasi eğilim
 기질|mizaç, yaradılış|타고난 기질=doğuştan gelen mizaç;예술가 기질=sanatçı mizacı
 자존감|öz saygı|자존감이 높다=öz saygısı yüksek olmak;자존감을 회복하다=öz saygısını geri kazanmak
 자아|benlik, ego|자아를 찾다=benliğini bulmak;자아 정체성=benlik kimliği
-정체성|kimlik (kişisel, toplumsal)|정체성을 확립하다=kimliğini oturtmak;문화적 정체성=kültürel kimlik
-주관|öznellik, kişisel görüş|주관이 뚜렷하다=net bir görüşü olmak;주관적 판단=öznel yargı
-객관적|nesnel, tarafsız|객관적인 시각=nesnel bakış;객관적으로 평가하다=tarafsızca değerlendirmek
-주관적|öznel|주관적인 의견=öznel görüş;지나치게 주관적이다=fazlasıyla öznel olmak
-고집|inat, dik kafalılık|고집이 세다=çok inatçı olmak;고집을 부리다=inat etmek
-융통성|esneklik, uyum yeteneği|융통성이 없다=esnek olmamak;융통성을 발휘하다=esneklik göstermek
-우유부단하다|kararsız olmak|우유부단한 태도=kararsız tavır;우유부단해서 결정을 못 하다=kararsızlıktan karar verememek
-과묵하다|az konuşan, ağzı sıkı olmak|과묵한 성격=az konuşan kişilik;과묵하게 일하다=sessizce çalışmak
+정체성|kimlik, öz (kişisel, toplumsal)|정체성을 확립하다=kimliğini oturtmak;문화적 정체성=kültürel kimlik
+주관|öznel görüş, kişisel bakış açısı|주관이 뚜렷하다=net bir görüşü olmak;주관적 판단=öznel yargı
+객관적|nesnel, tarafsız|객관적인 시각=nesnel bakış açısı;객관적으로 평가하다=tarafsızca değerlendirmek
+주관적|öznel, kişisel|주관적인 의견=öznel görüş;지나치게 주관적이다=fazlasıyla öznel olmak
+고집|inat, direnme, dik kafalılık|고집이 세다=çok inatçı olmak;고집을 부리다=inat etmek
+융통성|esneklik, uyum sağlama yeteneği|융통성이 없다=esnek olmamak (koşul, durum);융통성을 발휘하다=esneklik göstermek
+우유부단하다|kararsız olmak, tereddüt etmek|우유부단한 태도=kararsız tavır;우유부단해서 결정을 못 하다=kararsızlıktan karar verememek
+과묵하다|az konuşan olmak, sessiz veya az sözlü olmak|과묵한 성격=az konuşan kişilik;과묵하게 일하다=sessizce çalışmak
 겸손하다|alçakgönüllü olmak|겸손한 태도=alçakgönüllü tavır;겸손하게 말하다=mütevazı konuşmak
 오만하다|kibirli, küstah olmak|오만한 태도=kibirli tavır;오만하게 굴다=küstahça davranmak
 관대하다|hoşgörülü, cömert olmak|실수에 관대하다=hatalara karşı hoşgörülü olmak;관대한 처벌=hafif ceza
 냉정하다|soğukkanlı; soğuk, duygusuz olmak|냉정하게 판단하다=soğukkanlılıkla karar vermek;냉정한 태도=soğuk tavır
 대인 관계|insan ilişkileri|대인 관계가 원만하다=insan ilişkileri iyi olmak;대인 관계 능력=insan ilişkileri becerisi
-유대감|bağ, yakınlık duygusu|유대감을 형성하다=bağ kurmak;가족 간의 유대감=aile içi bağ
+유대감|bağlılık, yakınlık duygusu|유대감을 형성하다=bağ kurmak;가족 간의 유대감=aile içi bağ
 신뢰|güven|신뢰를 쌓다=güven inşa etmek;신뢰를 잃다=güveni kaybetmek
 배신|ihanet|배신을 당하다=ihanete uğramak;배신감을 느끼다=ihanete uğramış hissetmek
-갈등을 빚다|anlaşmazlığa yol açmak|의견 차이로 갈등을 빚다=görüş farkı yüzünden anlaşmazlık yaşamak;세대 간 갈등을 빚다=kuşaklar arası çatışma doğurmak
-마찰|sürtüşme, anlaşmazlık|마찰이 생기다=sürtüşme çıkmak;마찰을 줄이다=sürtüşmeyi azaltmak
-배타적|dışlayıcı, ayrıcalıkçı|배타적인 태도=dışlayıcı tavır;배타적 집단=kapalı grup
+갈등을 빚다|çatışma ve anlaşmazlığa yol açmak|의견 차이로 갈등을 빚다=görüş farkı yüzünden anlaşmazlık yaşamak;세대 간 갈등을 빚다=kuşaklar arası çatışma doğurmak
+마찰|sürtüşme(gerginlik), anlaşmazlık|마찰이 생기다=sürtüşme çıkmak;마찰을 줄이다=sürtüşmeyi azaltmak
+배타적|dışlayıcı, tekelci, kapalı|배타적인 태도=dışlayıcı tavır;배타적 집단=kapalı grup
 포용|kucaklama, kapsayıcılık|포용 정책=kapsayıcı politika;다양성을 포용하다=çeşitliliği kucaklamak
-존중|saygı|서로 존중하다=birbirine saygı duymak;의견을 존중하다=görüşe saygı göstermek
+존중|saygı, değer|서로 존중하다=birbirine saygı duymak;의견을 존중하다=görüşe saygı göstermek
 공감 능력|empati yeteneği|공감 능력이 뛰어나다=empati yeteneği güçlü olmak;공감 능력을 기르다=empati geliştirmek
-리더십|liderlik|리더십을 발휘하다=liderlik göstermek;리더십이 부족하다=liderlik eksik olmak
+리더십|liderlik|리더십을 발휘하다=liderlik göstermek;리더십이 부족하다=liderlik vasfı eksik olmak
 사교적|sosyal, girişken|사교적인 성격=girişken kişilik;사교적인 모임=sosyal buluşma
-이타적|özgeci, başkasını düşünen|이타적인 행동=özgeci davranış;이타적인 마음=başkasını düşünen bir yürek
+이타적|özgeci, başkasını düşünen, fedakar|이타적인 행동=özgecil davranış;이타적인 마음=fedakar kalp
 이기적|bencil|이기적인 태도=bencil tavır;이기적으로 행동하다=bencilce davranmak
 위선|ikiyüzlülük|위선을 드러내다=ikiyüzlülüğü ortaya koymak;위선적인 태도=ikiyüzlü tavır
-허세|gösteriş, caka|허세를 부리다=caka satmak;허세가 심하다=çok gösterişçi olmak
-너그럽다|hoşgörülü, geniş gönüllü olmak|너그러운 마음=geniş bir gönül;너그럽게 이해하다=hoşgörüyle karşılamak
-까다롭다|titiz, zor beğenen olmak|입맛이 까다롭다=yemek konusunda zor beğenmek;까다로운 조건=zor koşullar
-깐깐하다|titiz ve katı olmak|깐깐한 상사=titiz ve katı bir amir;깐깐하게 따지다=titizlikle sorgulamak
-소탈하다|sade, gösterişsiz olmak|소탈한 성격=sade kişilik;소탈하게 웃다=içtenlikle gülmek
-의젓하다|ağırbaşlı, olgun olmak|나이에 비해 의젓하다=yaşına göre olgun olmak;의젓한 태도=ağırbaşlı tavır
+허세|hava atma, gösteriş|허세를 부리다=hava atmak;허세가 심하다=gösteriş yapması aşırı olmak
+너그럽다|hoşgörülü, cömert|너그러운 마음=hoşgörülü kalp veya anlayışlı zihniyet;너그럽게 이해하다=hoşgörüyle karşılamak
+까다롭다|titiz, zor beğenen olmak, seçici, zorlayıcı|입맛이 까다롭다=yemek konusunda zor beğenmek;까다로운 조건=zorlayıcı koşullar
+깐깐하다|titiz ve sert/tavizsiz olmak|깐깐한 상사=çok titiz, tavizsiz yönetici;깐깐하게 따지다=titizlikle sorgulamak
+소탈하다|sade, içten, doğal|소탈한 성격=sade kişilik;소탈하게 웃다=içtenlikle gülmek
+의젓하다|olgun/ağırbaşlı olmak|나이에 비해 의젓하다=yaşına göre olgun olmak;의젓한 태도=ağırbaşlı tavır
 경솔하다|düşüncesiz, aceleci olmak|경솔한 행동=düşüncesiz davranış;경솔하게 말하다=düşünmeden konuşmak
-대범하다|cesur, gözü pek olmak|대범한 결정=cesur karar;대범하게 행동하다=gözü pek davranmak
+대범하다|cesur/atılgan, geniş yürekli|대범한 결정=cesur karar;대범하게 행동하다=gözü pek davranmak
 소심하다|çekingen, ürkek olmak|소심한 성격=çekingen kişilik;소심하게 굴다=ürkekçe davranmak
 #감정·심리 (duygular ve psikoloji)
 사연|bir kişinin başından geçen olaylar, kişisel hikâyesi|사연을 듣다=hikâyesini dinlemek;슬픈 사연=hüzünlü hikâye
@@ -76,7 +76,7 @@
 -감|duygusu, hissi|책임감=sorumluluk duygusu;만족감=memnuniyet duygusu
 극복|üstesinden gelmek|어려움을 극복하다=zorlukların üstesinden gelmek;위기 극복=krizi aşma
 마음가짐|tutum|마음가짐을 새롭게 하다=tutumunu yenilemek;올바른 마음가짐=doğru tutum
-실감|gerçekliğini hissetme, iliklerinde hissetme|실감이 나다=gerçekliğini hissetmek;실감하다=içten hissetmek
+실감|gerçeklik hissi, canlı/somut algı|실감이 나다=gerçekliğini hissetmek;실감하다=gerçek olduğunu hissetmek
 공감대|ortak duygu zemini, paylaşılan duygu|공감대를 형성하다=ortak zemin oluşturmak;공감대가 넓다=geniş kitlece paylaşılmak
 박탈감|yoksun bırakılmışlık duygusu|상대적 박탈감=göreli yoksunluk duygusu;박탈감을 느끼다=mahrumiyet hissetmek
 우려|endişe, kaygı|우려를 표하다=endişesini dile getirmek;우려가 커지다=endişe artmak
@@ -91,51 +91,51 @@
 조바심|sabırsızlık, huzursuz bekleyiş|조바심이 나다=sabırsızlanmak;조바심을 내다=telaşlanmak (endişeyle acele etmek)
 현타|gerçekle yüzleşme anı (argo)|현타가 오다=birden gerçeği fark edip boşluğa düşmek;현타를 느끼다=gerçeklik çarpması yaşamak
 불안감|kaygı, huzursuzluk duygusu|불안감을 느끼다=kaygı duymak;불안감이 커지다=huzursuzluk artmak
-안도감|rahatlama, içi rahatlamış olma hissi|안도감을 느끼다=rahatlamak;안도감이 들다=içi rahatlamak
-소외감|dışlanmışlık duygusu|소외감을 느끼다=dışlanmış hissetmek;소외감에 시달리다=dışlanmışlık duygusuyla boğuşmak
+안도감|iç rahatlığı, ferahlama duygusu|안도감을 느끼다=ferahlamak, iç rahatlığı hissetmek;안도감이 들다=içi rahatlamak
+소외감|dışlanma duygusu, yanız bırakılma hissi|소외감을 느끼다=dışlanmış hissetmek;소외감에 시달리다=dışlanmışlık duygusuyla boğuşmak
 죄책감|suçluluk duygusu|죄책감이 들다=suçluluk duymak;죄책감에 시달리다=suçluluk duygusuyla boğuşmak
 수치심|utanç duygusu|수치심을 느끼다=utanç duymak;수치심을 주다=utandırmak
 성취감|başarı duygusu|성취감을 느끼다=başarma hazzı duymak;성취감이 크다=başarı duygusu büyük olmak
-좌절감|hayal kırıklığı, yılgınlık|좌절감에 빠지다=yılgınlığa düşmek;좌절감을 맛보다=hayal kırıklığı yaşamak
-회의감|kuşku, anlamsızlık duygusu|회의감이 들다=kuşkuya düşmek;일에 회의감을 느끼다=işin anlamını sorgulamak
-막막하다|çaresiz, ne yapacağını bilemez olmak|앞길이 막막하다=geleceği belirsiz görünmek;막막한 심정=çaresizlik duygusu
-착잡하다|duyguları karmakarışık olmak|마음이 착잡하다=içi karmakarışık olmak;착잡한 표정=karışık duygulu bir yüz
-씁쓸하다|buruk olmak, acı acı hissetmek|씁쓸한 기분=buruk bir his;씁쓸하게 웃다=buruk gülümsemek
-애틋하다|içten ve özlemli, şefkat dolu olmak|애틋한 마음=şefkat dolu yürek;애틋한 그리움=içten bir özlem
-벅차다|(duygu) taşmak; (iş) ağır gelmek|가슴이 벅차다=yüreği coşkuyla dolmak;혼자 하기 벅차다=tek başına yapmaya güç yetmemek
-울컥하다|birden duygulanmak, içi burkulmak|울컥하는 마음=birden yükselen duygu;눈물이 나서 울컥하다=gözleri dolup duygulanmak
+좌절감|hayal kırıklığı, bozguna uğramışlık|좌절감에 빠지다=hayal kırıklığına kapılmak;좌절감을 맛보다=hayal kırıklığı yaşamak
+회의감|kuşku, anlamsızlık duygusu, şüphe|회의감이 들다=kuşkuya düşmek;일에 회의감을 느끼다=işe karşı kuşku duymak
+막막하다|önünü görememek, belirsizlik içinde kalmak|앞길이 막막하다=geleceği belirsiz görünmek;막막한 심정=çaresizlik duygusu
+착잡하다|karmaşık/buruk olmak|마음이 착잡하다=içi karmakarışık olmak;착잡한 표정=karmaşık/buruk ifade
+씁쓸하다|buruk olmak, acı tatlı hissetmek|씁쓸한 기분=buruk his/ruh hali;씁쓸하게 웃다=buruk gülümsemek
+애틋하다|özlem dolu olmak, şefkatli/dokunaklı olmak|애틋한 마음=şefkat dolu yürek;애틋한 그리움=iç burkan bir özlem
+벅차다|taşmak/sığmamak, ağır gelmek (duygu, yük)|가슴이 벅차다=göğsü dolup taşmak;혼자 하기 벅차다=tek başına yapmaya gücü yetmemek
+울컥하다|ansızın duygulanmak, boğazı düğümlenmek|울컥하는 마음=içinin bir anda kabarıp dolması;눈물이 나서 울컥하다=gözleri dolup ansızın duygulanmak
 절망|umutsuzluk|절망에 빠지다=umutsuzluğa düşmek;절망적인 상황=umutsuz durum
-분노|öfke|분노를 느끼다=öfke duymak;분노가 폭발하다=öfkesi patlamak
+분노|öfke|분노를 느끼다=öfke duymak;분노가 폭발하다=öfkeye kapılıp patlamak
 증오|nefret|증오심=nefret duygusu;증오를 품다=nefret beslemek
 질투|kıskançlık|질투를 느끼다=kıskançlık duymak;질투가 나다=kıskanmak
 동정|acıma, merhamet|동정을 받다=acınmak;동정심을 느끼다=merhamet duymak
 연민|şefkat, acıma|연민을 느끼다=şefkat duymak;자기 연민=kendine acıma
-경외감|hayranlıkla karışık saygı|자연에 대한 경외감=doğaya karşı saygı ve hayranlık;경외감을 느끼다=huşu duymak
+경외감|hayranlıkla karışık saygı|자연에 대한 경외감=doğaya karşı saygı ve hayranlık;경외감을 느끼다=derin bir saygı ve hayranlık hissetmek
 트라우마|travma|트라우마를 겪다=travma yaşamak;트라우마를 극복하다=travmayı atlatmak
 스트레스 해소|stres atma|스트레스 해소 방법=stres atma yöntemi;운동으로 스트레스 해소를 하다=sporla stres atmak
 심리적|psikolojik|심리적 부담=psikolojik yük;심리적으로 안정되다=psikolojik olarak dengelenmek
-무의식|bilinçaltı|무의식중에=farkında olmadan;무의식의 세계=bilinçaltı dünyası
-동기 부여|motivasyon sağlama|동기 부여가 되다=motive olmak;동기 부여를 하다=motive etmek
-의욕|istek, hevesli olma|의욕이 넘치다=istekle dolu olmak;의욕을 잃다=hevesini kaybetmek
+무의식|bilinçdışı|무의식중에=farkında olmadan, bilinçsizce;무의식적 행동=bilinçdışı davranış
+동기 부여|motivasyon, güdüleme|동기 부여가 되다=motive olmak;동기 부여를 하다=motive etmek
+의욕|istek, hevesli olma|의욕이 넘치다=hevesle dolup taşmak;의욕을 잃다=hevesini kaybetmek
 충동|dürtü|충동을 억제하다=dürtüyü bastırmak;충동적으로 행동하다=dürtüsel davranmak
 욕구|ihtiyaç, arzu|욕구를 충족하다=ihtiyacı karşılamak;인정 욕구=takdir edilme ihtiyacı
-욕망|tutku, hırs, arzu|욕망에 사로잡히다=hırsa kapılmak;욕망을 채우다=arzusunu tatmin etmek
+욕망|tutku, hırs, arzu|욕망에 사로잡히다=arzularına kapılmak;욕망을 채우다=arzusunu tatmin etmek
 회피하다|kaçınmak, kaçmak|책임을 회피하다=sorumluluktan kaçmak;갈등을 회피하다=çatışmadan kaçınmak
-집착하다|takıntılı olmak, bağlanıp kalmak|결과에 집착하다=sonuca takılıp kalmak;과거에 집착하다=geçmişe takılıp kalmak
+집착하다|takıntı hâline getirmek, aşırı bağlanmak|결과에 집착하다=sonuca takılıp kalmak;과거에 집착하다=geçmişe takılıp kalmak
 위로하다|teselli etmek|친구를 위로하다=arkadaşını teselli etmek;마음을 위로하다=gönlünü teselli etmek
 주저하다|tereddüt etmek|대답을 주저하다=cevap vermekte tereddüt etmek;주저하지 않다=tereddüt etmemek
-체념하다|umudu kesip boyun eğmek|운명을 체념하다=kaderine boyun eğmek;체념한 표정=umudunu kesmiş bir yüz
-낙담하다|cesareti kırılmak, hayal kırıklığına uğramak|실패에 낙담하다=başarısızlıkla cesareti kırılmak;낙담하지 말다=moralini bozmamak
+체념하다|umudunu kesmek, vazgeçmek, çaresizce kabullenmek|운명을 체념하다=kaderine boyun eğmek;체념한 표정=umudunu kesmiş ifade
+낙담하다|cesaret ve moral kaybetmek, hayal kırıklığına uğramak|실패에 낙담하다=başarısızlıkla cesareti kırılmak;낙담하지 말다=moralini bozmamak
 자부심|gurur, öz güven|자부심을 느끼다=gurur duymak;자부심이 강하다=gururlu olmak
 긍지|onur, iftihar|긍지를 가지다=iftihar etmek;민족적 긍지=ulusal gurur
-열망|güçlü arzu, özlem|열망을 품다=güçlü bir arzu beslemek;자유에 대한 열망=özgürlük özlemi
-갈망하다|çok arzulamak, hasret çekmek|평화를 갈망하다=barışı özlemek;인정을 갈망하다=takdir edilmeyi çok istemek
+열망|güçlü arzu, derin istek, büyük özlem|열망을 품다=güçlü bir arzu beslemek;자유에 대한 열망=özgürlük arzusu
+갈망하다|şiddetle arzulamak, derin bir özlem duymak|평화를 갈망하다=barışı özlemek;인정을 갈망하다=takdir edilmeyi çok istemek
 그리움|özlem|그리움이 쌓이다=özlem birikmek;고향에 대한 그리움=memleket özlemi
 상처를 입다|yara almak, incinmek|마음에 상처를 입다=kalbi kırılmak;큰 상처를 입다=büyük yara almak
-치유하다|iyileştirmek, sağaltmak|상처를 치유하다=yarayı iyileştirmek;마음을 치유하다=ruhu sağaltmak
-공허하다|boş, anlamsız hissetmek|마음이 공허하다=içi bomboş hissetmek;공허한 웃음=boş bir gülüş
-무력감|güçsüzlük, çaresizlik duygusu|무력감을 느끼다=çaresiz hissetmek;무력감에 빠지다=güçsüzlüğe kapılmak
-위화감|uyumsuzluk, yabancılık hissi|위화감을 주다=yabancılık hissettirmek;위화감이 들다=bir tuhaflık hissetmek
+치유하다|iyileştirmek, şifa vermek|상처를 치유하다=yarayı iyileştirmek;마음을 치유하다=ruhu iyileştirmek
+공허하다|boş, anlamsız hissetmek|마음이 공허하다=içinde boşluk hissetmek;공허한 웃음=boş, anlamsız gülüş
+무력감|güçsüzlük, çaresizlik duygusu|무력감을 느끼다=çaresiz hissetmek;무력감에 빠지다=çaresizlik hissine kapılmak
+위화감|yadırgama hissi, uyumsuzluk hissi|위화감을 주다=yabancılık hissettirmek;위화감이 들다=uyumsuzluk hissine kapılmak
 #가정·일상생활 (ev ve günlük yaşam)
 뒤척이다|dönüp durmak, yatakta kıvranmak|밤새 뒤척이다=bütün gece dönüp durmak;잠을 못 이루고 뒤척이다=uyuyamayıp dönmek
 가꾸다|bakımını yapmak, yetiştirmek, güzelleştirmek|정원을 가꾸다=bahçeye bakmak;꽃을 가꾸다=çiçek yetiştirmek
@@ -146,24 +146,24 @@
 이웃사촌|yakın komşu|이웃사촌처럼 지내다=akraba gibi komşuluk etmek;먼 친척보다 이웃사촌=yakın komşu uzak akrabadan iyidir (deyim)
 층간 소음|kat arası gürültü|층간 소음 문제=katlar arası gürültü sorunu;층간 소음에 시달리다=üst kat gürültüsünden bıkmak
 살림살이|ev eşyası, ev geçimi|살림살이가 넉넉하다=ev geçimi rahat olmak (maddi);살림살이를 장만하다=ev eşyası edinmek
-핵가족|çekirdek aile|핵가족화=çekirdek aileye geçiş;핵가족 시대=çekirdek aile dönemi
+핵가족|çekirdek aile|핵가족화=çekirdek aileleşme;핵가족 시대=çekirdek aile dönemi
 대가족|geniş aile|대가족 제도=geniş aile düzeni;대가족이 함께 살다=geniş aileyle birlikte yaşamak
 1인 가구|tek kişilik hane|1인 가구가 늘다=tek kişilik haneler artmak;1인 가구 시대=tek kişilik hane çağı
-육아|çocuk bakımı|육아 휴직=ebeveyn izni;육아에 지치다=çocuk bakımından yorulmak
-양육비|çocuk yetiştirme masrafı, nafaka|양육비를 부담하다=çocuk masrafını üstlenmek;양육비를 지급하다=nafaka ödemek
+육아|çocuk bakımı|육아 휴직=çocuk bakım izni;육아에 지치다=çocuk bakımından yorulmak
+양육비|çocuk yetiştirme masrafı, nafaka|양육비를 부담하다=çocuk masrafını üstlenmek;양육비를 지급하다=nafaka / bakım desteği ödemek
 부양하다|geçindirmek, bakmak (aile)|가족을 부양하다=aileyi geçindirmek;노부모를 부양하다=yaşlı anne babaya bakmak
-효도|anne babaya hürmet ve bakım|효도를 하다=anne babasına iyi bakmak;효도 여행=anne babaya hediye gezi
+효도|anne babaya saygı, sevgi ve bağlılık gösterme|효도를 하다=anne babasına iyilik etmek;효도 여행=anne babaya hediye gezi
 세대 차이|kuşak farkı|세대 차이를 느끼다=kuşak farkı hissetmek;세대 차이를 좁히다=kuşak farkını azaltmak
-가사 분담|ev işlerinin paylaşımı|가사 분담을 하다=ev işlerini paylaşmak;공평한 가사 분담=adil iş bölümü
+가사 분담|ev işlerinin paylaşımı|가사 분담을 하다=ev işlerini paylaşmak;공평한 가사 분담=adil ev işi bölümü
 생활고|geçim sıkıntısı|생활고에 시달리다=geçim sıkıntısı çekmek;생활고를 겪다=geçim derdi yaşamak
-살림|ev idaresi, ev geçimi|살림을 꾸리다=evi idare etmek;살림이 넉넉하다=evin durumu iyi olmak
-주거|konut, barınma|주거 환경=yaşam/konut ortamı;주거 비용=barınma masrafı
-내 집 마련|ev sahibi olma|내 집 마련의 꿈=ev sahibi olma hayali;내 집 마련이 어렵다=ev sahibi olmak zor olmak
+살림|ev idaresi, ev geçimi|살림을 꾸리다=ev geçindirmek;살림이 넉넉하다=ev geçimi rahat olmak (maddi)
+주거|konut, barınma, ikamet|주거 환경=konut/barınma ortamı;주거 비용=barınma masrafı
+내 집 마련|ev sahibi olma|내 집 마련의 꿈=ev sahibi olma hayali;내 집 마련이 어렵다=kendi evine sahip olmak zor
 반려동물|evcil hayvan (yol arkadaşı)|반려동물을 키우다=evcil hayvan beslemek;반려동물 인구=evcil hayvan sahibi nüfus
 워킹맘|çalışan anne|워킹맘의 고충=çalışan annelerin zorlukları;워킹맘으로 살다=çalışan anne olarak yaşamak
-돌봄|bakım (çocuk, yaşlı)|돌봄 서비스=bakım hizmeti;아이 돌봄=çocuk bakımı
+돌봄|bakım, ilgilenme, gözetme|노인 돌봄=yaşlı bakımı;아이 돌봄=çocuk bakımı
 고독사|yalnız ölüm (kimsesiz ölüm)|고독사 문제=yalnız ölüm sorunu;고독사를 예방하다=kimsesiz ölümleri önlemek
-층간 갈등|komşular arası (kat) anlaşmazlık|층간 갈등이 생기다=kat komşularıyla sorun çıkmak;층간 갈등을 줄이다=komşu anlaşmazlıklarını azaltmak
+층간 갈등|kat komşuları arasındaki anlaşmazlık|층간 갈등이 생기다=komşu katlar arasında anlaşmazlık çıkması;층간 갈등을 줄이다=kat komşuları arasındaki anlaşmazlıkları azaltmak
 #건강·의료 (sağlık ve tıp)
 뱃속|karnın içi, (mecaz) içindeki niyet|뱃속이 편하다=midesi rahat olmak (mecazen içi rahat olmak);뱃속의 아기=karnındaki bebek
 시리다|sızlamak, üşümek, soğuktan acımak|이가 시리다=dişleri sızlamak;손이 시리다=elleri üşümek
@@ -180,8 +180,8 @@
 완치|tam iyileşme|완치되다=tamamen iyileşmek;완치 판정을 받다=tamamen iyileştiği onaylanmak
 합병증|komplikasyon|합병증이 생기다=komplikasyon gelişmek;합병증을 예방하다=komplikasyonu önlemek
 예후|prognoz, hastalığın seyri|예후가 좋다=iyileşme beklentisi iyi olmak;예후를 지켜보다=hastalığın seyrini izlemek
-숙면|deliksiz uyku|숙면을 취하다=deliksiz uyumak;숙면에 도움이 되다=iyi uykuya yardımcı olmak
-무기력|bitkinlik, isteksizlik|무기력에 빠지다=bitkinliğe düşmek;무기력한 상태=isteksiz, bitkin hâl
+숙면|derin ve kesintisiz uyku|숙면을 취하다=deliksiz uyumak;숙면에 도움이 되다=kesintisiz uykuya yardımı olmak
+무기력|güçsüzlük, takatsizlik, isteksizlik|무기력에 빠지다=bitkinliğe düşmek;무기력한 상태=isteksiz, bitkin hâl
 번아웃 증후군|tükenmişlik sendromu|번아웃 증후군에 시달리다=tükenmişlik sendromuyla boğuşmak;번아웃 증후군을 예방하다=tükenmişliği önlemek
 정신 질환|ruhsal hastalık|정신 질환을 겪다=ruhsal hastalık yaşamak;정신 질환에 대한 편견=ruhsal hastalığa dair önyargı
 우울증|depresyon|우울증을 앓다=depresyonda olmak;우울증 치료=depresyon tedavisi
@@ -189,32 +189,32 @@
 혈액 순환|kan dolaşımı|혈액 순환이 잘되다=kan dolaşımı iyi olmak;혈액 순환을 돕다=kan dolaşımına yardımcı olmak
 호르몬|hormon|호르몬이 분비되다=hormon salgılanmak;호르몬 불균형=hormon dengesizliği
 분비되다|salgılanmak|침이 분비되다=tükürük salgılanmak;스트레스 호르몬이 분비되다=stres hormonu salgılanmak
-고갈되다|tükenmek|체력이 고갈되다=gücü tükenmek;자원이 고갈되다=kaynaklar tükenmek
+고갈되다|tükenmek|체력이 고갈되다=fiziksel gücü tükenmek;자원이 고갈되다=kaynaklar tükenmek
 과다하다|aşırı, fazla olmak|당분 섭취가 과다하다=şeker tüketimi aşırı olmak;과다한 업무=aşırı iş yükü
-섭취하다|almak, tüketmek (besin)|영양소를 섭취하다=besin öğesi almak;과도하게 섭취하다=aşırı tüketmek
-과잉|aşırılık, fazlalık|영양 과잉=aşırı beslenme;과잉 진료=gereksiz tıbbi müdahale
-억제하다|bastırmak, frenlemek|식욕을 억제하다=iştahı bastırmak;물가 상승을 억제하다=fiyat artışını frenlemek
+섭취하다|almak, tüketmek (besin)|영양소를 섭취하다=besin öğelerini almak;과도하게 섭취하다=aşırı tüketmek (vücuda almak)
+과잉|aşırılık, fazlalık|영양 과잉=aşırı beslenme;정보 과잉=bilgi fazlalığı
+억제하다|bastırmak, engellemek, kontrol altına almak|식욕을 억제하다=iştahı bastırmak;물가 상승을 억제하다=fiyat artışını frenlemek
 만성|kronik|만성 피로=kronik yorgunluk;만성 질환=kronik hastalık
-급성|akut|급성 질환=akut hastalık;급성 장염=akut bağırsak iltihabı
+급성|akut, aniden gelişen (hastalık)|급성 질환=akut hastalık;급성 장염=akut bağırsak iltihabı
 질환|hastalık, rahatsızlık|심장 질환=kalp hastalığı;질환을 앓다=bir hastalığı olmak
-백신|aşı|백신을 맞다=aşı olmak;백신 접종=aşılama
+백신|aşı|백신을 맞다=aşı olmak;백신 접종=aşı uygulaması
 접종하다|aşılamak|예방 접종을 하다=koruyucu aşı yaptırmak;백신을 접종하다=aşı uygulamak
-진단|teşhis|진단을 받다=teşhis konmak;조기 진단=erken teşhis
+진단|teşhis|진단을 받다=teşhis konulmak;조기 진단=erken teşhis
 수술|ameliyat|수술을 받다=ameliyat olmak;수술이 성공하다=ameliyat başarılı olmak
-투병|hastalıkla mücadele|투병 생활=hastalıkla geçen yaşam;오랜 투병 끝에=uzun bir mücadelenin sonunda
+투병|hastalıkla mücadele|투병 생활=hastalıkla geçen yaşam;오랜 투병 끝에=uzun bir tedavi sürecinin sonunda
 회복|iyileşme, toparlanma|회복이 빠르다=çabuk iyileşmek;건강을 회복하다=sağlığına kavuşmak
 노화|yaşlanma|노화를 늦추다=yaşlanmayı yavaşlatmak;피부 노화=cilt yaşlanması
 수명|ömür, yaşam süresi|평균 수명=ortalama ömür;수명이 늘어나다=yaşam süresi uzamak
 의료진|sağlık ekibi|의료진의 노력=sağlık ekibinin emeği;의료진을 투입하다=sağlık ekibi görevlendirmek
 의료 보험|sağlık sigortası|의료 보험에 가입하다=sağlık sigortası yaptırmak;의료 보험 혜택=sağlık sigortası avantajı
 처방전|reçete|처방전을 받다=reçete almak;처방전 없이=reçetesiz
-심신|beden ve ruh|심신이 지치다=beden ve ruhça yorulmak;심신의 안정=beden ve ruh dinginliği
-고령화 사회|yaşlanan toplum|고령화 사회의 의료 문제=yaşlanan toplumun sağlık sorunları;고령화 사회로 접어들다=yaşlanan toplum aşamasına girmek
+심신|beden ve ruh|심신이 지치다=beden ve ruhen yorulmak;심신의 안정=zihinsel ve bedensel denge
+고령화 사회|yaşlanan toplum|고령화 사회의 의료 문제=yaşlanan toplumun sağlık sorunları;고령화 사회로 접어들다=yaşlanan topluma geçmek
 치매|demans, bunama|치매를 예방하다=demansı önlemek;치매 환자=demans hastası
 비만|obezite|비만을 예방하다=obeziteyi önlemek;소아 비만=çocukluk çağı obezitesi
 중독|bağımlılık; zehirlenme|스마트폰 중독=akıllı telefon bağımlılığı;식중독=gıda zehirlenmesi
-금단 증상|yoksunluk belirtileri|금단 증상이 나타나다=yoksunluk belirtileri görülmek;금단 증상을 겪다=yoksunluk yaşamak
-재발하다|nüksetmek|병이 재발하다=hastalık nüksetmek;재발을 막다=nüksetmesini önlemek
+금단 증상|yoksunluk belirtileri|금단 증상이 나타나다=yoksunluk belirtileri ortaya çıkmak;금단 증상을 겪다=yoksunluk belirtileri yaşamak
+재발하다|nüksetmek, tekrarlamak|병이 재발하다=hastalık nüksetmek;재발을 막다=nüksetmesini önlemek
 완화 치료|palyatif bakım|완화 치료를 받다=palyatif bakım almak;완화 치료 병동=palyatif bakım servisi
 #음식·요리 (yemek ve mutfak)
 산지|üretim bölgesi, yetiştirildiği yer|원산지=menşe ülke;산지 직송=üreticiden doğrudan gönderim
@@ -225,18 +225,18 @@
 감칠맛|kendine özgü tat, iştah açıcı lezzet|감칠맛이 나다=yoğun bir lezzet vermek;감칠맛을 더하다=lezzet katmak
 군침|ağız sulanması|군침이 돌다=ağzı sulanmak;군침을 삼키다=yutkunmak (iştahla)
 손맛|el lezzeti (yemek)|어머니의 손맛=annenin el lezzeti;손맛이 좋다=eli lezzetli olmak
-먹거리|yiyecekler, gıda|안전한 먹거리=güvenli gıda;먹거리 문화=yeme içme kültürü
+먹거리|yiyecek, gıda, besin|안전한 먹거리=güvenli gıda;먹거리 문화=yemek kültürü
 식문화|yemek kültürü|한국의 식문화=Kore yemek kültürü;식문화가 변하다=yemek kültürü değişmek
 기호 식품|keyif verici gıda (kahve, çay vb.)|기호 식품을 즐기다=keyif gıdalarını sevmek;대표적인 기호 식품=başlıca keyif gıdası
-곁들이다|yanında sunmak, eşlik ettirmek|반찬을 곁들이다=yanına garnitür koymak;와인을 곁들이다=yanında şarap sunmak
+곁들이다|yanında sunmak, eşlik ettirmek|반찬을 곁들이다=meze/yan lezzet eşlik ettirmek;와인을 곁들이다=yanında şarap sunmak
 통째로|bütün hâlinde|통째로 굽다=bütün olarak pişirmek;통째로 삼키다=bütün yutmak
-각양각색|türlü türlü, rengârenk çeşitlilik|각양각색의 음식=türlü türlü yemek;각양각색의 의견=birbirinden farklı görüşler
-입맛을 사로잡다|damak zevkini fethetmek|한국인의 입맛을 사로잡다=Korelilerin damak zevkini fethetmek;세계인의 입맛을 사로잡다=dünyanın damak zevkini fethetmek
-유래하다|kökeni -e dayanmak|미국에서 유래하다=kökeni Amerika'ya dayanmak;이름이 유래하다=adı -den gelmek
+각양각색|çeşit çeşit, türlü türlü, her çeşitten|각양각색의 음식=türlü türlü yemek;각양각색의 의견=birbirinden farklı görüşler
+입맛을 사로잡다|damak zevkini fethetmek, iştah kabartmak|한국인의 입맛을 사로잡다=Korelilerin damak zevkini fethetmek;세계인의 입맛을 사로잡다=dünyanın damak zevkini fethetmek
+유래하다|Köken almak, kaynaklanmak, -e dayanmak|미국에서 유래하다=kökeni Amerika'ya dayanmak;이름이 유래하다=adı -den gelmek
 대중화되다|yaygınlaşmak, halka mal olmak|치킨이 대중화되다=kızarmış tavuk yaygınlaşmak;인터넷이 대중화되다=internet yaygınlaşmak
-선풍적|fırtına gibi, büyük (ilgi)|선풍적인 인기=büyük bir popülerlik;선풍적으로 유행하다=fırtına gibi moda olmak
-유서가 깊다|köklü, uzun geçmişi olmak|유서가 깊은 식당=köklü bir lokanta;유서 깊은 도시=tarihi zengin şehir
-사치스럽다|lüks, savurgan olmak|사치스러운 생활=lüks yaşam;사치스럽게 쓰다=savurganca harcamak
+선풍적|fırtına gibi, büyük yankı uyandıran|선풍적인 인기=büyük bir popülerlik;선풍적으로 유행하다=büyük bir hızla moda olmak
+유서가 깊다|köklü bir geçmişe sahip olmak|유서가 깊은 식당=köklü bir lokanta;유서 깊은 도시=tarihi zengin şehir
+사치스럽다|şatafatlı, gösterişli, savurgan olmak|사치스러운 생활=gösterişli yaşam;사치스럽게 쓰다=savurganca harcamak
 보급하다|yaygınlaştırmak, dağıtmak|기술을 보급하다=teknolojiyi yaygınlaştırmak;국내에 보급하다=yurt içinde yaygınlaştırmak
 영양소|besin öğesi|필수 영양소=temel besin öğesi;영양소를 골고루 섭취하다=besin öğelerini dengeli almak
 식품 첨가물|gıda katkı maddesi|식품 첨가물이 들어가다=gıda katkı maddesi içermek;식품 첨가물을 줄이다=katkı maddelerini azaltmak
@@ -474,7 +474,7 @@
 긴축 재정|kemer sıkma politikası|긴축 재정을 실시하다=kemer sıkmaya gitmek;긴축 재정 정책=kemer sıkma politikası
 #사회·정치·법 (toplum, siyaset, hukuk)
 갈등|çatışma, anlaşmazlık|갈등이 생기다=çatışma çıkmak;갈등을 해결하다=anlaşmazlığı çözmek
-경계|sınır, ayrım , tetikte olma, ihtiyatlı davranma|경계를 넘다=sınırı geçmek;경계가 모호하다=sınırları belirsiz olmak
+경계|sınır, ayrım, tetikte olma, ihtiyatlı davranma|경계를 넘다=sınırı geçmek;경계가 모호하다=sınırları belirsiz olmak
 공공|kamusal, halk|공공 기관=kamu kurumu;공공요금=kamu hizmet bedeli (fatura)
 공동|ortak, birlikte|공동 작업=ortak çalışma;공동으로=ortaklaşa
 공적|kamusal, resmî|공적인 자리=resmî ortam;공적 업무=kamu görevi, resmi görev

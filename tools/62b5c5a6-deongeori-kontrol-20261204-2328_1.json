@@ -1,0 +1,5064 @@
+{
+ "app": "덩어리숲",
+ "kind": "review",
+ "reviewer": "이슬",
+ "updated": "2026-12-04T20:28:10.274Z",
+ "count": 463,
+ "items": {
+  "C1-C2:겉모습": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "겉모습",
+   "otr": "dış görünüş",
+   "tr": "dış görünüş, fiziksel görünüş",
+   "pairs": [
+    [
+     "겉모습만 보다",
+     "yalnızca dış görünüşe bakmak"
+    ],
+    [
+     "겉모습이 화려하다",
+     "dış görünüşü gösterişli olmak"
+    ]
+   ]
+  },
+  "C1-C2:맺다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "맺다",
+   "otr": "bağlamak, kurmak (ilişki, anlaşma); meyve vermek",
+   "tr": "kurmak, oluşturmak, bağlamak (ilişki, anlaşma); meyve vermek",
+   "pairs": [
+    [
+     "관계를 맺다",
+     "ilişki kurmak, bağlantı kurmak"
+    ],
+    [
+     "계약을 맺다",
+     "sözleşme yapmak"
+    ]
+   ]
+  },
+  "C1-C2:모범": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "모범",
+   "otr": "örnek (model), ideal örnek",
+   "tr": "örnek (model), örnek alınacak davranış veya kişi",
+   "pairs": [
+    [
+     "모범생",
+     "örnek öğrenci"
+    ],
+    [
+     "모범을 보이다",
+     "örnek olmak"
+    ]
+   ]
+  },
+  "C1-C2:배려": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "배려",
+   "otr": "düşünceli davranma, başkasını gözetme, özen",
+   "tr": "başkalarını gözetme, karşısındakini düşünme, incelik.",
+   "pairs": [
+    [
+     "배려가 깊다",
+     "ince düşünceli olmak"
+    ],
+    [
+     "배려심",
+     "başkasını gözetme duygusu"
+    ]
+   ]
+  },
+  "C1-C2:생김새": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "생김새",
+   "otr": "görünüş, yüz hatları",
+   "tr": "görünüş, dış görünüş, şekil",
+   "pairs": [
+    [
+     "생김새가 비슷하다",
+     "görünüşleri benzer olmak"
+    ],
+    [
+     "독특한 생김새",
+     "farklı ve özgün dış görünüş"
+    ]
+   ]
+  },
+  "C1-C2:신세": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "신세",
+   "otr": "kişinin durumu, talihi; minnet (borcu)"
+  },
+  "C1-C2:외모": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "외모",
+   "otr": "dış görünüş",
+   "tr": "dış görünüş",
+   "pairs": [
+    [
+     "외모가 뛰어나다",
+     "dış görünüşü çok güzel olmak"
+    ],
+    [
+     "외모보다 성격",
+     "dış görünüşten ziyade karakter"
+    ]
+   ]
+  },
+  "C1-C2:인물": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "인물",
+   "otr": "kişi, şahsiyet; karakter (eserde)",
+   "tr": "tarihî şahsiyet, tarihî kişilik, tarihî figür",
+   "pairs": [
+    [
+     "역사적 인물",
+     "tarihî kişilik"
+    ],
+    [
+     "인물이 좋다",
+     "karakteri iyi olmak, kişiliği güzel olmak"
+    ]
+   ]
+  },
+  "C1-C2:인생": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "인생",
+   "otr": "hayat, ömür",
+   "tr": "hayat, yaşam",
+   "pairs": [
+    [
+     "인생을 즐기다",
+     "hayatın tadını çıkarmak"
+    ],
+    [
+     "인생 목표",
+     "hayat hedefi, yaşam amacı"
+    ]
+   ]
+  },
+  "C1-C2:인연": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "인연",
+   "otr": "kader bağı, nasip; ilişki, bağ",
+   "tr": "kader bağı, kısmet, anlamlı karşılaşma, bağ",
+   "pairs": [
+    [
+     "인연을 맺다",
+     "bağ kurmak"
+    ],
+    [
+     "좋은 인연",
+     "güzel bir tanışıklık"
+    ]
+   ]
+  },
+  "C1-C2:자": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "자",
+   "otr": "haydi (ünlem); cetvel"
+  },
+  "C1-C2:출신": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "출신",
+   "otr": "memleket, köken; mezun olunan yer",
+   "tr": "köken, geldiği yer, memleket",
+   "pairs": [
+    [
+     "서울 출신",
+     "Seul doğumlu/kökenli"
+    ],
+    [
+     "출신 학교",
+     "mezun olunan okul"
+    ]
+   ]
+  },
+  "C1-C2:각자": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "각자",
+   "otr": "herkes kendisi, her biri",
+   "tr": "herkes kendi, her biri ayrı ayrı",
+   "pairs": [
+    [
+     "각자 계산하다",
+     "hesabı ayrı ayrı ödemek"
+    ],
+    [
+     "각자의 생각",
+     "herkesin kendi düşüncesi, bireysel fikir"
+    ]
+   ]
+  },
+  "C1-C2:구세대": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "구세대",
+   "otr": "eski kuşak",
+   "tr": "Eski nesil, önceki kuşak",
+   "pairs": [
+    [
+     "구세대와 신세대",
+     "eski ve yeni nesil"
+    ],
+    [
+     "구세대의 가치관",
+     "eski kuşağın değerleri"
+    ]
+   ]
+  },
+  "C1-C2:며느리": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "며느리",
+   "otr": "gelin (oğlun eşi)",
+   "tr": "gelin (oğlun eşi)",
+   "pairs": [
+    [
+     "며느리를 보다",
+     "gelin almak/ gelin sahibi olmak"
+    ],
+    [
+     "며느리와 시어머니",
+     "gelin ve kayınvalide"
+    ]
+   ]
+  },
+  "C1-C2:사위": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "사위",
+   "otr": "damat (kızın eşi)",
+   "tr": "damat (kızın eşi)",
+   "pairs": [
+    [
+     "사위를 보다",
+     "damat almak/ damat sahibi olmak"
+    ],
+    [
+     "사위와 장모",
+     "damat ve kayınvalide"
+    ]
+   ]
+  },
+  "C1-C2:생년월일": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "생년월일",
+   "otr": "doğum tarihi"
+  },
+  "C1-C2:시부모": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "시부모",
+   "otr": "kayınvalide ve kayınpeder (kocanın anne babası)",
+   "tr": "kayınvalide ve kayınpeder (kocanın anne babası)",
+   "pairs": [
+    [
+     "시부모를 모시다",
+     "kayınpeder ve kayınvalideye bakmak"
+    ],
+    [
+     "시부모님",
+     "eşin(erkek) anne babası"
+    ]
+   ]
+  },
+  "C1-C2:시아버지": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "시아버지",
+   "otr": "kayınpeder (kocanın babası)"
+  },
+  "C1-C2:신세대": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "신세대",
+   "otr": "yeni kuşak",
+   "tr": "yeni nesil/kuşak",
+   "pairs": [
+    [
+     "신세대의 문화",
+     "yeni kuşak kültürü"
+    ],
+    [
+     "신세대 감각",
+     "yeni nesil anlayışı"
+    ]
+   ]
+  },
+  "C1-C2:장인": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "장인",
+   "otr": "kayınpeder (karının babası); usta zanaatkâr"
+  },
+  "C1-C2:현대인": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "현대인",
+   "otr": "modern insan, günümüz insanı"
+  },
+  "C1-C2:덕택": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "덕택",
+   "otr": "sayesinde, yardım, iyilik",
+   "tr": "sayesinde, yardımıyla",
+   "pairs": [
+    [
+     "덕택에",
+     "sayesinde"
+    ],
+    [
+     "선생님 덕택",
+     "öğretmen sayesinde"
+    ]
+   ]
+  },
+  "C1-C2:사연": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "사연",
+   "otr": "hikâye, (bir olayın) iç yüzü",
+   "tr": "bir kişinin başından geçen olaylar, kişisel hikâyesi",
+   "pairs": [
+    [
+     "사연을 듣다",
+     "hikâyesini dinlemek"
+    ],
+    [
+     "슬픈 사연",
+     "hüzünlü hikâye"
+    ]
+   ]
+  },
+  "C1-C2:한": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "한",
+   "otr": "bir (adet); derin keder, içte biriken acı",
+   "tr": "bir (adet); derin keder, içte biriken acı",
+   "pairs": [
+    [
+     "한 사람",
+     "bir kişi"
+    ],
+    [
+     "가슴에 한이 맺히다",
+     "yüreğinde derin bir acı taşımak"
+    ]
+   ]
+  },
+  "C1-C2:해소": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "해소",
+   "otr": "giderme, çözme (stres, sorun)",
+   "tr": "giderme, ortadan kaldırma, çözme (stres, sorun)",
+   "pairs": [
+    [
+     "스트레스 해소",
+     "stres atma"
+    ],
+    [
+     "갈등 해소",
+     "anlaşmazlığın giderilmesi"
+    ]
+   ]
+  },
+  "C1-C2:흥미": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "흥미",
+   "otr": "ilgi, merak"
+  },
+  "C1-C2:간절하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "간절하다",
+   "otr": "içten, yürekten (istemek); çok arzulu olmak",
+   "tr": "Çok istemek, içtenlikle arzulamak, yürekten dilemek",
+   "pairs": [
+    [
+     "간절한 소원",
+     "içten arzulanan dilek"
+    ],
+    [
+     "간절히 바라다",
+     "yürekten istemek"
+    ]
+   ]
+  },
+  "C1-C2:감동": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "감동",
+   "otr": "duygulanma, derinden etkilenme",
+   "tr": "duygulanma, derinden etkilenme",
+   "pairs": [
+    [
+     "감동을 받다",
+     "çok etkilenmek, derinden etkilenmek"
+    ],
+    [
+     "깊은 감동",
+     "derin duygu, derinden etkilenme"
+    ]
+   ]
+  },
+  "C1-C2:반하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "반하다",
+   "otr": "âşık olmak, vurulmak; (-에 반하다) aykırı olmak",
+   "tr": "âşık olmak, vurulmak(-에 반하다); aykırı olmak",
+   "pairs": [
+    [
+     "첫눈에 반하다",
+     "ilk görüşte âşık olmak"
+    ],
+    [
+     "법에 반하다",
+     "kanuna aykırı olmak"
+    ]
+   ]
+  },
+  "C1-C2:실감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "실감",
+   "otr": "gerçekliğini hissetme, iliklerinde hissetme",
+   "tr": "gerçeklik hissi, canlı/somut algı",
+   "pairs": [
+    [
+     "실감이 나다",
+     "gerçekliğini hissetmek"
+    ],
+    [
+     "실감하다",
+     "gerçek olduğunu hissetmek"
+    ]
+   ]
+  },
+  "C1-C2:아깝다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "아깝다",
+   "otr": "yazık olmak, ziyan olmak; kıyamamak"
+  },
+  "C1-C2:낳다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "낳다",
+   "otr": "doğurmak; ortaya çıkarmak"
+  },
+  "C1-C2:수도": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "수도",
+   "otr": "su şebekesi, musluk suyu; başkent"
+  },
+  "C1-C2:전세": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "전세",
+   "otr": "depozitolu kiralama (jeonse)",
+   "tr": "depozitolu kiralama",
+   "pairs": [
+    [
+     "전세를 얻다",
+     "kira depozitolu ev tutmak"
+    ],
+    [
+     "전셋집",
+     "depozitolu kiralık ev"
+    ]
+   ]
+  },
+  "C1-C2:정착": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "정착",
+   "otr": "yerleşme, yerleşik hayata geçme"
+  },
+  "C1-C2:목숨": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "목숨",
+   "otr": "can",
+   "tr": "can, hayat, yaşam",
+   "pairs": [
+    [
+     "목숨을 걸다",
+     "canını ortaya koymak"
+    ],
+    [
+     "목숨을 구하다",
+     "hayat kurtarmak"
+    ]
+   ]
+  },
+  "C1-C2:뱃속": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "뱃속",
+   "otr": "karnın içi; (mecaz) içindeki niyet",
+   "tr": "karnın içi; (mecaz) içindeki niyet",
+   "pairs": [
+    [
+     "뱃속이 편하다",
+     "midesi rahat olmak (mecazen içi rahat olmak)"
+    ],
+    [
+     "뱃속의 아기",
+     "karnındaki bebek"
+    ]
+   ]
+  },
+  "C1-C2:오른발": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "오른발",
+   "otr": "sağ ayak"
+  },
+  "C1-C2:운동량": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "운동량",
+   "otr": "egzersiz miktarı",
+   "tr": "egzersiz miktarı, fiziksel aktivite miktarı",
+   "pairs": [
+    [
+     "운동량이 부족하다",
+     "hareket eksikliği olmak"
+    ],
+    [
+     "운동량을 늘리다",
+     "egzersiz miktarını artırmak"
+    ]
+   ]
+  },
+  "C1-C2:치료법": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "치료법",
+   "otr": "tedavi yöntemi"
+  },
+  "C1-C2:해": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "해",
+   "otr": "güneş; yıl; zarar"
+  },
+  "C1-C2:배부르다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "배부르다",
+   "otr": "karnı tok olmak, doymak"
+  },
+  "C1-C2:거스름돈": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "거스름돈",
+   "otr": "para üstü"
+  },
+  "C1-C2:낭비": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "낭비",
+   "otr": "israf",
+   "tr": "israf, savurganlık, gereksiz yere harcama veya tüketme",
+   "pairs": [
+    [
+     "시간 낭비",
+     "zaman kaybı"
+    ],
+    [
+     "낭비하다",
+     "israf etmek, boşa harcamak"
+    ]
+   ]
+  },
+  "C1-C2:바가지": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "바가지",
+   "otr": "kazık (fahiş fiyat); kepçe",
+   "tr": "kazık (fahiş fiyat); kepçe, su tası",
+   "pairs": [
+    [
+     "바가지를 쓰다",
+     "kazıklanmak"
+    ],
+    [
+     "바가지를 씌우다",
+     "kazıklamak, fahiş fiyat uygulamak"
+    ]
+   ]
+  },
+  "C1-C2:번호표": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "번호표",
+   "otr": "sıra numarası fişi",
+   "tr": "sıra numarası, sıra fişi",
+   "pairs": [
+    [
+     "번호표를 뽑다",
+     "sıra numarası almak"
+    ],
+    [
+     "번호표를 받다",
+     "numara fişi almak"
+    ]
+   ]
+  },
+  "C1-C2:수리비": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "수리비",
+   "otr": "tamir ücreti"
+  },
+  "C1-C2:시중": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "시중",
+   "otr": "piyasa",
+   "tr": "piyasa",
+   "pairs": [
+    [
+     "시중에 팔다",
+     "piyasaya sürmek, satışa sunmak"
+    ],
+    [
+     "시중 가격",
+     "piyasa fiyatı"
+    ]
+   ]
+  },
+  "C1-C2:싼값": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "싼값",
+   "otr": "ucuz fiyat"
+  },
+  "C1-C2:잔돈": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "잔돈",
+   "otr": "bozuk para, para üstü",
+   "tr": "bozuk para, para üstü",
+   "pairs": [
+    [
+     "잔돈으로 바꾸다",
+     "bozuk paraya çevirmek"
+    ],
+    [
+     "잔돈이 없다",
+     "bozuk parası olmamak"
+    ]
+   ]
+  },
+  "C1-C2:-짜리": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "-짜리",
+   "otr": "değerinde, -lik (ör. 만 원짜리)",
+   "tr": "değerinde olan, tutarında olan, -lık/-lik.",
+   "pairs": [
+    [
+     "만 원짜리",
+     "on bin wonluk (banknot veya para)"
+    ],
+    [
+     "두 살짜리",
+     "iki yaşında olan"
+    ]
+   ]
+  },
+  "C1-C2:고등": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "고등",
+   "otr": "ileri, yüksek (düzey)"
+  },
+  "C1-C2:교양": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "교양",
+   "otr": "genel kültür, görgü",
+   "tr": "genel kültür, görgü",
+   "pairs": [
+    [
+     "교양 프로그램",
+     "kültür programı"
+    ],
+    [
+     "교양을 쌓다",
+     "kendini kültürel açıdan geliştirmek"
+    ]
+   ]
+  },
+  "C1-C2:받침": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "받침",
+   "otr": "alt ünsüz (hece sonu harfi); altlık",
+   "tr": "Kore alfabesinde bir hecenin altında bulunan son harf veya harfler (son ünsüz)",
+   "pairs": [
+    [
+     "받침 글자",
+     "hece son ünsüz harfi"
+    ],
+    [
+     "받침이 있다",
+     "hece son ünsüzü bulunmak"
+    ]
+   ]
+  },
+  "C1-C2:보기": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "보기",
+   "otr": "örnek; seçenek (sınav sorusunda)",
+   "tr": "örnek; seçenek, şık (sınavlarda)",
+   "pairs": [
+    [
+     "보기를 들다",
+     "örnek vermek"
+    ],
+    [
+     "보기 중에서 고르다",
+     "seçenekler arasından seçmek"
+    ]
+   ]
+  },
+  "C1-C2:실습": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "실습",
+   "otr": "uygulamalı çalışma, staj",
+   "tr": "uygulamalı eğitim, staj",
+   "pairs": [
+    [
+     "현장 실습",
+     "staj, saha uygulaması"
+    ],
+    [
+     "실습하다",
+     "uygulama yapmak"
+    ]
+   ]
+  },
+  "C1-C2:원서": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "원서",
+   "otr": "başvuru formu; orijinal metin",
+   "tr": "başvuru formu, resmî başvuru dilekçesi",
+   "pairs": [
+    [
+     "원서를 내다",
+     "başvuru formu vermek"
+    ],
+    [
+     "입학 원서",
+     "okul başvuru formu"
+    ]
+   ]
+  },
+  "C1-C2:응시": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "응시",
+   "otr": "sınava girme, başvurma"
+  },
+  "C1-C2:지식": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "지식",
+   "otr": "bilgi (birikim)"
+  },
+  "C1-C2:학문": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "학문",
+   "otr": "bilim, akademik çalışma",
+   "tr": "ilim, bilim dalı, akademik bilgi",
+   "pairs": [
+    [
+     "학문을 닦다",
+     "bilimsel bilgi edinmek"
+    ],
+    [
+     "학문의 자유",
+     "akademik özgürlük"
+    ]
+   ]
+  },
+  "C1-C2:회화": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "회화",
+   "otr": "resim (sanatı); konuşma",
+   "tr": "resim (sanatı); konuşma, sözlü iletişim",
+   "pairs": [
+    [
+     "서양 회화",
+     "Batı resim sanatı"
+    ],
+    [
+     "일상 회화",
+     "günlük konuşma"
+    ]
+   ]
+  },
+  "C1-C2:감상문": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "감상문",
+   "otr": "izlenim yazısı, inceleme yazısı",
+   "tr": "izlenim yazısı; bir eser hakkındaki duygu ve düşünceleri anlatan yazı",
+   "pairs": [
+    [
+     "감상문을 쓰다",
+     "değerlendirme yazısı yazmak"
+    ],
+    [
+     "독서 감상문",
+     "kitap değerlendirmesi"
+    ]
+   ]
+  },
+  "C1-C2:견학": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "견학",
+   "otr": "inceleme gezisi, gözlem gezisi"
+  },
+  "C1-C2:과외": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "과외",
+   "otr": "özel ders"
+  },
+  "C1-C2:교육비": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "교육비",
+   "otr": "eğitim masrafı"
+  },
+  "C1-C2:사립": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "사립",
+   "otr": "özel (okul vb.)",
+   "tr": "özel kişi veya kurumlara ait olan",
+   "pairs": [
+    [
+     "사립 학교",
+     "özel okul"
+    ],
+    [
+     "사립 대학",
+     "özel üniversite"
+    ]
+   ]
+  },
+  "C1-C2:상식": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "상식",
+   "otr": "genel bilgi, sağduyu",
+   "tr": "genel bilgi, sağduyu",
+   "pairs": [
+    [
+     "상식이 없다",
+     "genel kültürü olmamak"
+    ],
+    [
+     "기본 상식",
+     "temel bilgi/genel kültür"
+    ]
+   ]
+  },
+  "C1-C2:신청서": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "신청서",
+   "otr": "başvuru formu, dilekçe"
+  },
+  "C1-C2:심사": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "심사",
+   "otr": "değerlendirme, inceleme (jüri)"
+  },
+  "C1-C2:여고": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "여고",
+   "otr": "kız lisesi"
+  },
+  "C1-C2:중급": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "중급",
+   "otr": "orta düzey"
+  },
+  "C1-C2:표준어": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "표준어",
+   "otr": "standart dil",
+   "tr": "standart dil, ortak iletişim dili",
+   "pairs": [
+    [
+     "표준어를 쓰다",
+     "standart dil kullanmak"
+    ],
+    [
+     "표준어와 사투리",
+     "standart dil ve şive"
+    ]
+   ]
+  },
+  "C1-C2:-학": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "-학",
+   "otr": "-bilim, bilim dalı (ör. 경제학)"
+  },
+  "C1-C2:경영": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "경영",
+   "otr": "işletme yönetimi",
+   "tr": "işletme/yönetim",
+   "pairs": [
+    [
+     "경영 위기",
+     "yönetim krizi"
+    ],
+    [
+     "경영을 맡다",
+     "yönetimi üstlenmek"
+    ]
+   ]
+  },
+  "C1-C2:관리": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "관리",
+   "otr": "yönetim, bakım"
+  },
+  "C1-C2:근무": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "근무",
+   "otr": "çalışma, görev başında olma"
+  },
+  "C1-C2:기획": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "기획",
+   "otr": "planlama, proje hazırlama"
+  },
+  "C1-C2:업적": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "업적",
+   "otr": "başarı, kazanım, eser"
+  },
+  "C1-C2:업체": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "업체",
+   "otr": "firma, şirket"
+  },
+  "C1-C2:영업": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "영업",
+   "otr": "satış, ticari faaliyet; (dükkân) açık olma"
+  },
+  "C1-C2:용건": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "용건",
+   "otr": "iş, mesele (gelme/arama sebebi)",
+   "tr": "iş, konu, mesele (görüşme veya gelme amacı)",
+   "pairs": [
+    [
+     "용건을 말하다",
+     "ne için geldiğini söylemek"
+    ],
+    [
+     "용건이 있다",
+     "işi olmak/söyleyecek bir şeyi olmak"
+    ]
+   ]
+  },
+  "C1-C2:경력": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "경력",
+   "otr": "kariyer, iş deneyimi"
+  },
+  "C1-C2:대기업": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대기업",
+   "otr": "büyük şirket"
+  },
+  "C1-C2:맞벌이": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "맞벌이",
+   "otr": "çift gelirli (eşlerin ikisinin de çalışması)",
+   "tr": "çift gelirli (eşlerin ikisinin de çalışması)",
+   "pairs": [
+    [
+     "맞벌이 부부",
+     "çift gelirli karı koca"
+    ],
+    [
+     "맞벌이를 하다",
+     "çift maaşlı çalışmak (eşlerin)"
+    ]
+   ]
+  },
+  "C1-C2:설립": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "설립",
+   "otr": "kuruluş, kurma"
+  },
+  "C1-C2:승진": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "승진",
+   "otr": "terfi"
+  },
+  "C1-C2:업계": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "업계",
+   "otr": "sektör, iş dünyası"
+  },
+  "C1-C2:중소기업": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "중소기업",
+   "otr": "küçük ve orta ölçekli işletme (KOBİ)"
+  },
+  "C1-C2:진출": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "진출",
+   "otr": "(bir alana, piyasaya) açılma, girme"
+  },
+  "C1-C2:경기": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "경기",
+   "otr": "ekonomik durum, piyasa; maç"
+  },
+  "C1-C2:금액": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "금액",
+   "otr": "tutar, para miktarı"
+  },
+  "C1-C2:대가": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "대가",
+   "otr": "bedel, karşılık",
+   "tr": "bedel, karşılık",
+   "pairs": [
+    [
+     "대가를 치르다",
+     "bedelini ödemek, karşılığını vermek"
+    ],
+    [
+     "노력의 대가",
+     "emeğin karşılığı"
+    ]
+   ]
+  },
+  "C1-C2:상승": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "상승",
+   "otr": "yükseliş, artış"
+  },
+  "C1-C2:이자": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "이자",
+   "otr": "faiz"
+  },
+  "C1-C2:이해관계": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "이해관계",
+   "otr": "çıkar ilişkisi",
+   "tr": "çıkar ilişkisi",
+   "pairs": [
+    [
+     "이해관계가 얽히다",
+     "çıkar ilişkisinin birbirine girmesi"
+    ],
+    [
+     "이해관계를 따지다",
+     "çıkar hesabı yapmak"
+    ]
+   ]
+  },
+  "C1-C2:인상": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "인상",
+   "otr": "artış, zam (fiyat); izlenim",
+   "tr": "izlenim / etki; zam, fiyat artışı",
+   "pairs": [
+    [
+     "첫인상",
+     "ilk izlenim"
+    ],
+    [
+     "인상이 깊다",
+     "derin izlenim bırakmak"
+    ]
+   ]
+  },
+  "C1-C2:증가": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "증가",
+   "otr": "artış, çoğalma"
+  },
+  "C1-C2:경제력": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "경제력",
+   "otr": "ekonomik güç"
+  },
+  "C1-C2:급증": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "급증",
+   "otr": "hızlı artış"
+  },
+  "C1-C2:대규모": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대규모",
+   "otr": "büyük ölçekli"
+  },
+  "C1-C2:대량": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대량",
+   "otr": "büyük miktar, toplu"
+  },
+  "C1-C2:수요": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "수요",
+   "otr": "talep (ekonomi)"
+  },
+  "C1-C2:수입": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "수입",
+   "otr": "gelir; ithalat"
+  },
+  "C1-C2:환율": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "환율",
+   "otr": "döviz kuru"
+  },
+  "C1-C2:경계": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "경계",
+   "otr": "sınır; tetikte olma",
+   "tr": "sınır, ayrım ; tetikte olma, ihtiyatlı davranma",
+   "pairs": [
+    [
+     "경계를 넘다",
+     "sınırı geçmek"
+    ],
+    [
+     "경계가 모호하다",
+     "sınırları belirsiz olmak"
+    ]
+   ]
+  },
+  "C1-C2:공동": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "공동",
+   "otr": "ortak, birlikte"
+  },
+  "C1-C2:공적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "공적",
+   "otr": "kamusal, resmî",
+   "tr": "kamusal, resmî",
+   "pairs": [
+    [
+     "공적인 자리",
+     "resmî ortam"
+    ],
+    [
+     "공적 업무",
+     "kamu görevi, resmi görev"
+    ]
+   ]
+  },
+  "C1-C2:논쟁": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "논쟁",
+   "otr": "tartışma, polemik"
+  },
+  "C1-C2:대중": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대중",
+   "otr": "halk, kitle"
+  },
+  "C1-C2:대책": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대책",
+   "otr": "önlem, tedbir"
+  },
+  "C1-C2:명령": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "명령",
+   "otr": "emir, komut"
+  },
+  "C1-C2:성립": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "성립",
+   "otr": "kurulma, gerçekleşme",
+   "tr": "oluşma/kurulma/geçerli olma",
+   "pairs": [
+    [
+     "계약이 성립되다",
+     "sözleşme kurulmak"
+    ],
+    [
+     "성립하다",
+     "oluşmak/meydana gelmek"
+    ]
+   ]
+  },
+  "C1-C2:세력": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "세력",
+   "otr": "güç, nüfuz (grubu)",
+   "tr": "güç, nüfuz (grubu)",
+   "pairs": [
+    [
+     "세력을 넓히다",
+     "etkisini genişletmek"
+    ],
+    [
+     "반대 세력",
+     "karşı güç, muhalif kesim"
+    ]
+   ]
+  },
+  "C1-C2:신분": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "신분",
+   "otr": "kimlik, statü"
+  },
+  "C1-C2:의논": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "의논",
+   "otr": "danışma, fikir alışverişi",
+   "tr": "danışma, fikir alışverişi",
+   "pairs": [
+    [
+     "의논을 하다",
+     "danışmak, istişare etmek"
+    ],
+    [
+     "부모님과 의논하다",
+     "anne babaya danışmak"
+    ]
+   ]
+  },
+  "C1-C2:제도": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "제도",
+   "otr": "sistem, düzen (kurumsal)",
+   "tr": "sistem, düzen (kurumsal)",
+   "pairs": [
+    [
+     "제도를 도입하다",
+     "sistem getirmek, uygulamaya koymak"
+    ],
+    [
+     "교육 제도",
+     "eğitim sistemi"
+    ]
+   ]
+  },
+  "C1-C2:찬성": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "찬성",
+   "otr": "onaylama, destekleme"
+  },
+  "C1-C2:구속": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "구속",
+   "otr": "tutuklama; kısıtlama",
+   "tr": "tutuklama; kısıtlama",
+   "pairs": [
+    [
+     "구속을 받다",
+     "kısıtlanmak, tutuklanmak"
+    ],
+    [
+     "구속에서 벗어나다",
+     "kısıtlamadan kurtulmak"
+    ]
+   ]
+  },
+  "C1-C2:근대": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "근대",
+   "otr": "modern çağ, yakın çağ"
+  },
+  "C1-C2:단속": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "단속",
+   "otr": "denetim, kontrol (kural ihlallerine karşı)"
+  },
+  "C1-C2:도입": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "도입",
+   "otr": "getirme, uygulamaya koyma",
+   "tr": "getirme, uygulamaya koyma",
+   "pairs": [
+    [
+     "제도 도입",
+     "sistemin getirilmesi, uygulamaya konulması"
+    ],
+    [
+     "도입하다",
+     "uygulamaya koymak"
+    ]
+   ]
+  },
+  "C1-C2:사회생활": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "사회생활",
+   "otr": "sosyal hayat, iş hayatı"
+  },
+  "C1-C2:정당": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "정당",
+   "otr": "siyasi parti",
+   "tr": "siyasi parti",
+   "pairs": [
+    [
+     "정당에 가입하다",
+     "siyasi partiye katılmak"
+    ],
+    [
+     "여당과 야당",
+     "iktidar ve muhalefet partisi"
+    ]
+   ]
+  },
+  "C1-C2:골": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "골",
+   "otr": "gol"
+  },
+  "C1-C2:관람": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "관람",
+   "otr": "izleme, seyretme (gösteri, maç)"
+  },
+  "C1-C2:미술": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "미술",
+   "otr": "güzel sanatlar, resim sanatı"
+  },
+  "C1-C2:순위": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "순위",
+   "otr": "sıralama"
+  },
+  "C1-C2:양식": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "양식",
+   "otr": "biçim, üslup; form"
+  },
+  "C1-C2:연기": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "연기",
+   "otr": "oyunculuk; duman; erteleme"
+  },
+  "C1-C2:연주": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "연주",
+   "otr": "(müzik) çalma, icra"
+  },
+  "C1-C2:창작": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "창작",
+   "otr": "yaratma (sanatsal eser)"
+  },
+  "C1-C2:창조": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "창조",
+   "otr": "yaratma (yoktan var etme)"
+  },
+  "C1-C2:감독": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "감독",
+   "otr": "yönetmen; teknik direktör; denetim"
+  },
+  "C1-C2:감상": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "감상",
+   "otr": "(sanat eserini) beğeniyle izleme, dinleme"
+  },
+  "C1-C2:공연": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "공연",
+   "otr": "gösteri, sahne performansı"
+  },
+  "C1-C2:대중문화": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대중문화",
+   "otr": "popüler kültür"
+  },
+  "C1-C2:무늬": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "무늬",
+   "otr": "desen"
+  },
+  "C1-C2:무대": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "무대",
+   "otr": "sahne"
+  },
+  "C1-C2:무용": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "무용",
+   "otr": "dans"
+  },
+  "C1-C2:문화재": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "문화재",
+   "otr": "kültürel miras"
+  },
+  "C1-C2:소극장": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "소극장",
+   "otr": "küçük tiyatro salonu"
+  },
+  "C1-C2:쇼": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "쇼",
+   "otr": "şov, gösteri"
+  },
+  "C1-C2:심판": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "심판",
+   "otr": "hakem; yargı"
+  },
+  "C1-C2:등장": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "등장",
+   "otr": "ortaya çıkma, sahneye çıkma"
+  },
+  "C1-C2:응답": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "응답",
+   "otr": "yanıt"
+  },
+  "C1-C2:정보": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "정보",
+   "otr": "bilgi (enformasyon)"
+  },
+  "C1-C2:출연": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "출연",
+   "otr": "(film, programda) rol alma, çıkma"
+  },
+  "C1-C2:조사": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "조사",
+   "otr": "araştırma, inceleme"
+  },
+  "C1-C2:평": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "평",
+   "otr": "değerlendirme, eleştiri",
+   "tr": "değerlendirme, eleştiri, yorum",
+   "pairs": [
+    [
+     "평이 좋다",
+     "yorumlar iyi olmak"
+    ],
+    [
+     "평을 듣다",
+     "yorum almak/eleştiri almak"
+    ]
+   ]
+  },
+  "C1-C2:개발": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "개발",
+   "otr": "geliştirme, kalkınma"
+  },
+  "C1-C2:법칙": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "법칙",
+   "otr": "yasa (bilimsel), kural"
+  },
+  "C1-C2:작동": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "작동",
+   "otr": "çalışma (makine), işleme"
+  },
+  "C1-C2:작용": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "작용",
+   "otr": "etki, işlev"
+  },
+  "C1-C2:접속": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "접속",
+   "otr": "bağlantı, bağlanma (internet)"
+  },
+  "C1-C2:조절": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "조절",
+   "otr": "ayarlama, düzenleme"
+  },
+  "C1-C2:발달": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "발달",
+   "otr": "gelişme"
+  },
+  "C1-C2:연구소": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "연구소",
+   "otr": "araştırma enstitüsü"
+  },
+  "C1-C2:대기": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대기",
+   "otr": "atmosfer, hava; bekleme"
+  },
+  "C1-C2:개다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "개다",
+   "otr": "(hava) açılmak; katlamak",
+   "tr": "(hava) açılmak, berraklaşmak; katlamak",
+   "pairs": [
+    [
+     "날이 개다",
+     "hava açmak, gökyüzü aydınlanmak"
+    ],
+    [
+     "옷을 개다",
+     "kıyafetleri katlamak"
+    ]
+   ]
+  },
+  "C1-C2:공해": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "공해",
+   "otr": "çevre kirliliği"
+  },
+  "C1-C2:나뭇가지": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "나뭇가지",
+   "otr": "ağaç dalı"
+  },
+  "C1-C2:돌멩이": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "돌멩이",
+   "otr": "küçük taş, çakıl"
+  },
+  "C1-C2:보호": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "보호",
+   "otr": "koruma"
+  },
+  "C1-C2:분포": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "분포",
+   "otr": "dağılım",
+   "tr": "dağılım, yayılım (alan, kitle)",
+   "pairs": [
+    [
+     "인구 분포",
+     "nüfus dağılımı"
+    ],
+    [
+     "분포하다",
+     "dağılmak, yayılmak"
+    ]
+   ]
+  },
+  "C1-C2:오염": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "오염",
+   "otr": "kirlenme, kirlilik"
+  },
+  "C1-C2:공사": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "공사",
+   "otr": "inşaat çalışması"
+  },
+  "C1-C2:면적": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "면적",
+   "otr": "alan, yüzölçümü"
+  },
+  "C1-C2:이동": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "이동",
+   "otr": "yer değiştirme, hareket"
+  },
+  "C1-C2:일대": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "일대",
+   "otr": "çevre, bölge, havali",
+   "tr": "çevre, bölge, civar",
+   "pairs": [
+    [
+     "서울 일대",
+     "Seul ve çevresi"
+    ],
+    [
+     "일대를 둘러보다",
+     "çevreyi gezmek"
+    ]
+   ]
+  },
+  "C1-C2:고속": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "고속",
+   "otr": "yüksek hız"
+  },
+  "C1-C2:고층": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "고층",
+   "otr": "yüksek katlı"
+  },
+  "C1-C2:공공장소": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "공공장소",
+   "otr": "kamusal alan",
+   "tr": "kamusal alan, ortak kullanım alanı",
+   "pairs": [
+    [
+     "공공장소에서 흡연하다",
+     "kamusal alanda sigara içmek"
+    ],
+    [
+     "공공장소 예절",
+     "toplum içi görgü kuralları"
+    ]
+   ]
+  },
+  "C1-C2:교통편": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "교통편",
+   "otr": "ulaşım imkânı, ulaşım aracı",
+   "tr": "ulaşım imkânı, ulaşım aracı",
+   "pairs": [
+    [
+     "교통편을 알아보다",
+     "ulaşım imkânlarını araştırmak"
+    ],
+    [
+     "교통편이 좋다",
+     "ulaşım imkanı iyi olmak"
+    ]
+   ]
+  },
+  "C1-C2:농촌": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "농촌",
+   "otr": "kırsal bölge, köy"
+  },
+  "C1-C2:단지": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "단지",
+   "otr": "site, kompleks (konut)",
+   "tr": "site, kompleks (konut); sadece, yalnızca",
+   "pairs": [
+    [
+     "산업 단지",
+     "sanayi bölgesi"
+    ],
+    [
+     "단지 시간 문제",
+     "yalnızca zaman meselesi"
+    ]
+   ]
+  },
+  "C1-C2:대중교통": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대중교통",
+   "otr": "toplu taşıma"
+  },
+  "C1-C2:만원": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "만원",
+   "otr": "tıklım tıklım dolu (araç, salon)",
+   "tr": "tıklım tıklım dolu (araç, salon)",
+   "pairs": [
+    [
+     "만원 버스",
+     "tıklım tıklım dolu otobüs"
+    ],
+    [
+     "극장이 만원이다",
+     "sinema dolu olmak"
+    ]
+   ]
+  },
+  "C1-C2:번지": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "번지",
+   "otr": "parsel numarası, adres numarası"
+  },
+  "C1-C2:수도권": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "수도권",
+   "otr": "başkent bölgesi (Seul ve çevresi)"
+  },
+  "C1-C2:안내소": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "안내소",
+   "otr": "danışma bürosu"
+  },
+  "C1-C2:안내판": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "안내판",
+   "otr": "bilgi tabelası",
+   "tr": "bilgi tabelası",
+   "pairs": [
+    [
+     "안내판을 보다",
+     "bilgi tabelasına bakmak"
+    ],
+    [
+     "안내판을 세우다",
+     "bilgilendirme tabelası dikmek"
+    ]
+   ]
+  },
+  "C1-C2:야경": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "야경",
+   "otr": "gece manzarası"
+  },
+  "C1-C2:오른편": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "오른편",
+   "otr": "sağ taraf"
+  },
+  "C1-C2:우측": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "우측",
+   "otr": "sağ taraf"
+  },
+  "C1-C2:우회전": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "우회전",
+   "otr": "sağa dönüş"
+  },
+  "C1-C2:운반": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "운반",
+   "otr": "taşıma",
+   "tr": "taşıma, nakil (lojistik)",
+   "pairs": [
+    [
+     "짐을 운반하다",
+     "yük taşımak"
+    ],
+    [
+     "운반 비용",
+     "taşıma ücreti"
+    ]
+   ]
+  },
+  "C1-C2:운행": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "운행",
+   "otr": "(araç) sefer, işleme"
+  },
+  "C1-C2:개념": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "개념",
+   "otr": "kavram"
+  },
+  "C1-C2:계기": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "계기",
+   "otr": "vesile, dönüm noktası"
+  },
+  "C1-C2:기원": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "기원",
+   "otr": "köken; dilek"
+  },
+  "C1-C2:넓이": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "넓이",
+   "otr": "genişlik, alan",
+   "tr": "genişlik, alan, yüzölçümü",
+   "pairs": [
+    [
+     "넓이를 재다",
+     "alanını ölçmek"
+    ],
+    [
+     "넓이가 넓다",
+     "alanı geniş olmak"
+    ]
+   ]
+  },
+  "C1-C2:달성": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "달성",
+   "otr": "elde etme, ulaşma (hedefe)"
+  },
+  "C1-C2:대비": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대비",
+   "otr": "hazırlık, önlem; karşılaştırma"
+  },
+  "C1-C2:대응": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대응",
+   "otr": "karşılık verme, müdahale"
+  },
+  "C1-C2:변경": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "변경",
+   "otr": "değiştirme (plan, kural)"
+  },
+  "C1-C2:변화": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "변화",
+   "otr": "değişim",
+   "tr": "değişim, dönüşüm, farklılaşma",
+   "pairs": [
+    [
+     "변화가 생기다",
+     "değişiklik meydana gelmek"
+    ],
+    [
+     "기후 변화",
+     "iklim değişikliği"
+    ]
+   ]
+  },
+  "C1-C2:본질": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "본질",
+   "otr": "öz, asıl nitelik"
+  },
+  "C1-C2:사물": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "사물",
+   "otr": "nesne, şey"
+  },
+  "C1-C2:수용": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "수용",
+   "otr": "kabul etme; barındırma",
+   "tr": "kabul etme; barındırma",
+   "pairs": [
+    [
+     "의견을 수용하다",
+     "görüşü kabul etmek"
+    ],
+    [
+     "수용 인원",
+     "kişi kapasitesi"
+    ]
+   ]
+  },
+  "C1-C2:실례": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "실례",
+   "otr": "kabalık (실례지만=affedersiniz); somut örnek",
+   "tr": "kusur, nezaketsizlik; somut örnek",
+   "pairs": [
+    [
+     "실례가 되다",
+     "kabalık sayılmak, birini rahatsız etmek"
+    ],
+    [
+     "실례지만",
+     "affedersiniz ama"
+    ]
+   ]
+  },
+  "C1-C2:실천": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "실천",
+   "otr": "uygulama, eyleme geçirme",
+   "tr": "uygulama, eyleme geçirme",
+   "pairs": [
+    [
+     "실천에 옮기다",
+     "uygulamaya geçirmek"
+    ],
+    [
+     "실천이 중요하다",
+     "uygulama önemlidir"
+    ]
+   ]
+  },
+  "C1-C2:용도": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "용도",
+   "otr": "kullanım amacı",
+   "tr": "kullanım amacı",
+   "pairs": [
+    [
+     "용도가 다양하다",
+     "kullanım alanı çeşitli olmak"
+    ],
+    [
+     "용도에 맞게",
+     "kullanım amacına uygun şekilde"
+    ]
+   ]
+  },
+  "C1-C2:원인": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "원인",
+   "otr": "sebep, neden"
+  },
+  "C1-C2:이성": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "이성",
+   "otr": "akıl, mantık; karşı cins",
+   "tr": "akıl, mantık; karşı cins",
+   "pairs": [
+    [
+     "이성적으로",
+     "mantıklı biçimde"
+    ],
+    [
+     "이성에게 관심이 있다",
+     "karşı cinse ilgi duymak"
+    ]
+   ]
+  },
+  "C1-C2:인식": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "인식",
+   "otr": "algı, farkındalık",
+   "tr": "algı, farkındalık",
+   "pairs": [
+    [
+     "인식이 바뀌다",
+     "bakış açısı değişmek"
+    ],
+    [
+     "인식을 개선하다",
+     "farkındalığı artırmak"
+    ]
+   ]
+  },
+  "C1-C2:일반적": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "일반적",
+   "otr": "genel, yaygın"
+  },
+  "C1-C2:일치": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "일치",
+   "otr": "uyuşma, örtüşme"
+  },
+  "C1-C2:적용": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "적용",
+   "otr": "uygulama",
+   "tr": "uygulama, tatbik etme",
+   "pairs": [
+    [
+     "적용하다",
+     "uygulamak"
+    ],
+    [
+     "규칙 적용",
+     "kuralın uygulanması"
+    ]
+   ]
+  },
+  "C1-C2:전개": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "전개",
+   "otr": "gelişme, ilerleyiş (olay)"
+  },
+  "C1-C2:전망": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "전망",
+   "otr": "beklenti, öngörü; manzara"
+  },
+  "C1-C2:조건": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "조건",
+   "otr": "koşul, şart"
+  },
+  "C1-C2:종합": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "종합",
+   "otr": "bütünleştirme, toplu (değerlendirme)",
+   "tr": "birleştirme, bütünleştirme (bilgi, unsur)",
+   "pairs": [
+    [
+     "종합하다",
+     "birleştirmek, bütünleştirmek"
+    ],
+    [
+     "종합 병원",
+     "genel hastane"
+    ]
+   ]
+  },
+  "C1-C2:주장": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "주장",
+   "otr": "iddia, görüş"
+  },
+  "C1-C2:진행": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "진행",
+   "otr": "ilerleme, yürütme"
+  },
+  "C1-C2:특징": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "특징",
+   "otr": "özellik"
+  },
+  "C1-C2:효과": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "효과",
+   "otr": "etki, fayda"
+  },
+  "C1-C2:검토": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "검토",
+   "otr": "inceleme, gözden geçirme"
+  },
+  "C1-C2:경우": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "경우",
+   "otr": "durum, hâl"
+  },
+  "C1-C2:고급": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "고급",
+   "otr": "ileri düzey, kaliteli"
+  },
+  "C1-C2:구성": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "구성",
+   "otr": "yapı, oluşturma",
+   "tr": "oluşum, yapı, bileşim",
+   "pairs": [
+    [
+     "구성하다",
+     "oluşturmak"
+    ],
+    [
+     "구성원",
+     "üye"
+    ]
+   ]
+  },
+  "C1-C2:발생": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "발생",
+   "otr": "meydana gelme"
+  },
+  "C1-C2:소요": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "소요",
+   "otr": "gereken (zaman, masraf)"
+  },
+  "C1-C2:수": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "수",
+   "otr": "sayı; yol, imkân (-ㄹ 수 있다)",
+   "tr": "sayı, adet, miktar",
+   "pairs": [
+    [
+     "수를 세다",
+     "sayı saymak"
+    ],
+    [
+     "학생 수",
+     "öğrenci sayısı"
+    ]
+   ]
+  },
+  "C1-C2:시각": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "시각",
+   "otr": "bakış açısı; an, saat",
+   "tr": "bakış açısı; an, saat",
+   "pairs": [
+    [
+     "다른 시각",
+     "farklı bakış açısı"
+    ],
+    [
+     "출발 시각",
+     "hareket saati"
+    ]
+   ]
+  },
+  "C1-C2:시야": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "시야",
+   "otr": "görüş alanı"
+  },
+  "C1-C2:시점": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "시점",
+   "otr": "zaman noktası, an; bakış açısı",
+   "tr": "zaman noktası, belirli bir an; bakış açısı",
+   "pairs": [
+    [
+     "현재 시점",
+     "şu an itibarıyla"
+    ],
+    [
+     "적절한 시점",
+     "uygun zaman"
+    ]
+   ]
+  },
+  "C1-C2:요구": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "요구",
+   "otr": "talep, istek",
+   "tr": "talep, istek",
+   "pairs": [
+    [
+     "요구를 들어주다",
+     "talebi kabul etmek"
+    ],
+    [
+     "요구 사항",
+     "talepler, gereklilikler"
+    ]
+   ]
+  },
+  "C1-C2:요청": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "요청",
+   "otr": "rica, talep",
+   "tr": "rica, talep, istek",
+   "pairs": [
+    [
+     "도움을 요청하다",
+     "yardım istemek"
+    ],
+    [
+     "요청을 받다",
+     "talep almak"
+    ]
+   ]
+  },
+  "C1-C2:유도": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "유도",
+   "otr": "yönlendirme, teşvik etme"
+  },
+  "C1-C2:저급": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "저급",
+   "otr": "düşük düzey, bayağı",
+   "tr": "düşük seviyeli, kalitesiz, bayağı",
+   "pairs": [
+    [
+     "저급한 말",
+     "kaba söz"
+    ],
+    [
+     "저급 문화",
+     "düşük kültür"
+    ]
+   ]
+  },
+  "C1-C2:제시": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "제시",
+   "otr": "sunma, öne sürme"
+  },
+  "C1-C2:조정": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "조정",
+   "otr": "ayarlama, uzlaştırma",
+   "tr": "ayarlama, düzenleme",
+   "pairs": [
+    [
+     "일정을 조정하다",
+     "programı ayarlamak"
+    ],
+    [
+     "조정이 필요하다",
+     "düzenleme gerekmek"
+    ]
+   ]
+  },
+  "C1-C2:현대": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "현대",
+   "otr": "günümüz, modern çağ"
+  },
+  "C1-C2:거들다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "거들다",
+   "otr": "yardım etmek, el uzatmak",
+   "tr": "yardım etmek, destek olmak",
+   "pairs": [
+    [
+     "일을 거들다",
+     "işe yardım etmek"
+    ],
+    [
+     "집안일을 거들다",
+     "ev işlerine yardım etmek"
+    ]
+   ]
+  },
+  "C1-C2:겪다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "겪다",
+   "otr": "yaşamak, tecrübe etmek (zorluk vb.)"
+  },
+  "C1-C2:권하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "권하다",
+   "otr": "tavsiye etmek, önermek; ikram etmek"
+  },
+  "C1-C2:끼치다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "끼치다",
+   "otr": "(etki, zarar) vermek, yol açmak"
+  },
+  "C1-C2:높아지다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "높아지다",
+   "otr": "yükselmek"
+  },
+  "C1-C2:다가가다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "다가가다",
+   "otr": "yaklaşmak",
+   "tr": "yaklaşmak (fiziksel ve mecazi)",
+   "pairs": [
+    [
+     "친구에게 다가가다",
+     "arkadaşına yaklaşmak"
+    ],
+    [
+     "한 걸음 다가가다",
+     "bir adım yaklaşmak"
+    ]
+   ]
+  },
+  "C1-C2:다가서다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "다가서다",
+   "otr": "yaklaşmak, yanına gelmek",
+   "tr": "yaklaşmak, yanına gelmek (fiziksel)",
+   "pairs": [
+    [
+     "가까이 다가서다",
+     "yakına gelmek"
+    ],
+    [
+     "문 앞에 다가서다",
+     "kapının önüne gelmek"
+    ]
+   ]
+  },
+  "C1-C2:들어주다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "들어주다",
+   "otr": "(isteği) kabul etmek; dinlemek"
+  },
+  "C1-C2:많아지다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "많아지다",
+   "otr": "çoğalmak"
+  },
+  "C1-C2:미치다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "미치다",
+   "otr": "(etki) etmek, ulaşmak; delirmek",
+   "tr": "ulaşmak, erişmek, yetişmek; aklını kaçırmak",
+   "pairs": [
+    [
+     "영향을 미치다",
+     "etki etmek"
+    ],
+    [
+     "기준에 못 미치다",
+     "ölçüt/standartları karşılayamamak"
+    ]
+   ]
+  },
+  "C1-C2:솟다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "솟다",
+   "otr": "fışkırmak, yükselmek",
+   "tr": "fışkırmak, yükselmek, yukarı doğru çıkmak",
+   "pairs": [
+    [
+     "해가 솟다",
+     "güneş doğmak"
+    ],
+    [
+     "힘이 솟다",
+     "güç gelmek, coşmak"
+    ]
+   ]
+  },
+  "C1-C2:줄어들다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "줄어들다",
+   "otr": "azalmak",
+   "tr": "azalmak",
+   "pairs": [
+    [
+     "인구가 줄어들다",
+     "nüfus azalmak"
+    ],
+    [
+     "옷이 줄어들다",
+     "kıyafet çekmesi/küçülmesi"
+    ]
+   ]
+  },
+  "C1-C2:감다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "감다",
+   "otr": "(göz) kapamak; (saç) yıkamak; sarmak",
+   "tr": "(göz) kapamak; (saç) yıkamak; bir şeyin etrafını sarmak, dolamak",
+   "pairs": [
+    [
+     "눈을 감다",
+     "gözlerini kapamak"
+    ],
+    [
+     "붕대를 감다",
+     "bandaj sarmak"
+    ]
+   ]
+  },
+  "C1-C2:나아가다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "나아가다",
+   "otr": "ilerlemek"
+  },
+  "C1-C2:내주다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "내주다",
+   "otr": "vermek, teslim etmek"
+  },
+  "C1-C2:넘어가다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "넘어가다",
+   "otr": "geçmek; devrilmek; kanmak"
+  },
+  "C1-C2:넘어오다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "넘어오다",
+   "otr": "(bu tarafa) geçmek, gelmek",
+   "tr": "aşarak gelmek, karşı tarafa geçmek",
+   "pairs": [
+    [
+     "국경을 넘어오다",
+     "sınırı geçip gelmek"
+    ],
+    [
+     "담을 넘어오다",
+     "duvarı aşıp gelmek"
+    ]
+   ]
+  },
+  "C1-C2:늘리다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "늘리다",
+   "otr": "artırmak",
+   "tr": "artırmak, çoğaltmak (miktar, sayı)",
+   "pairs": [
+    [
+     "시간을 늘리다",
+     "süreyi uzatmak"
+    ],
+    [
+     "인원을 늘리다",
+     "kişi sayısını artırmak"
+    ]
+   ]
+  },
+  "C1-C2:늘어나다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "늘어나다",
+   "otr": "artmak"
+  },
+  "C1-C2:달다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "달다",
+   "otr": "tatlı olmak; asmak, takmak",
+   "tr": "tatlı olmak; asmak, takmak; eklemek, iliştirmek",
+   "pairs": [
+    [
+     "벽에 그림을 달다",
+     "duvara resim asmak"
+    ],
+    [
+     "너무 달다",
+     "çok tatlı olmak (yiyecek)"
+    ]
+   ]
+  },
+  "C1-C2:달라지다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "달라지다",
+   "otr": "değişmek, farklılaşmak"
+  },
+  "C1-C2:뒤떨어지다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "뒤떨어지다",
+   "otr": "geride kalmak"
+  },
+  "C1-C2:들어서다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "들어서다",
+   "otr": "içeri girmek; (dönem) başlamak",
+   "tr": "içeri girmek; bir aşamaya geçmek, ilerlemek (dönem)",
+   "pairs": [
+    [
+     "길에 들어서다",
+     "bir yola girmek"
+    ],
+    [
+     "방에 들어서다",
+     "odaya girmek"
+    ]
+   ]
+  },
+  "C1-C2:떠오르다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "떠오르다",
+   "otr": "yükselmek; (aklına) gelmek"
+  },
+  "C1-C2:뜨다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "뜨다",
+   "otr": "(göz) açmak; (güneş) doğmak; yüzmek"
+  },
+  "C1-C2:물러나다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "물러나다",
+   "otr": "geri çekilmek; görevden ayrılmak"
+  },
+  "C1-C2:물러서다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "물러서다",
+   "otr": "geri çekilmek",
+   "tr": "geri çekilmek, geri durmak",
+   "pairs": [
+    [
+     "한 발 물러서다",
+     "bir adım geri çekilmek"
+    ],
+    [
+     "물러서지 않다",
+     "geri adım atmamak"
+    ]
+   ]
+  },
+  "C1-C2:바르다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "바르다",
+   "otr": "sürmek (krem vb.); doğru, düzgün"
+  },
+  "C1-C2:바치다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "바치다",
+   "otr": "sunmak, adamak"
+  },
+  "C1-C2:밟다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "밟다",
+   "otr": "basmak, çiğnemek; (prosedürü) izlemek",
+   "tr": "basmak, üzerine basmak (yer, nesne)",
+   "pairs": [
+    [
+     "발을 밟다",
+     "ayağına basmak"
+    ],
+    [
+     "잔디를 밟다",
+     "çimenlere basmak"
+    ]
+   ]
+  },
+  "C1-C2:벌리다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "벌리다",
+   "otr": "açmak, aralamak"
+  },
+  "C1-C2:빠뜨리다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "빠뜨리다",
+   "otr": "düşürmek; atlamak (unutmak)",
+   "tr": "atlamak, gözden kaçırmak; sıvı içine düşürmek",
+   "pairs": [
+    [
+     "중요한 것을 빠뜨리다",
+     "önemli bir şeyi atlamak"
+    ],
+    [
+     "물에 빠뜨리다",
+     "suya düşürmek"
+    ]
+   ]
+  },
+  "C1-C2:빠지다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "빠지다",
+   "otr": "(suya) düşmek; çıkmak, dökülmek; eksik olmak",
+   "tr": "içine düşmek; yoksun kalmak, eksilmek",
+   "pairs": [
+    [
+     "물에 빠지다",
+     "suya düşmek"
+    ],
+    [
+     "매력에 빠지다",
+     "cazibesine kapılmak"
+    ]
+   ]
+  },
+  "C1-C2:빠트리다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "빠트리다",
+   "otr": "düşürmek; atlamak (unutmak)",
+   "tr": "unutmak, gözden kaçırmak; bir yere düşürmek",
+   "pairs": [
+    [
+     "중요한 내용을 빠트리다",
+     "önemli bir içeriği atlamak"
+    ],
+    [
+     "물에 빠트리다",
+     "suya düşürmek"
+    ]
+   ]
+  },
+  "C1-C2:뿌리다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "뿌리다",
+   "otr": "serpmek, saçmak, püskürtmek"
+  },
+  "C1-C2:숨다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "숨다",
+   "otr": "saklanmak"
+  },
+  "C1-C2:쓰러지다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "쓰러지다",
+   "otr": "yere yığılmak, devrilmek"
+  },
+  "C1-C2:앞장서다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "앞장서다",
+   "otr": "öncülük etmek, başı çekmek",
+   "tr": "öncülük etmek, başı çekmek",
+   "pairs": [
+    [
+     "환경 보호에 앞장서다",
+     "çevre korumaya öncülük etmek"
+    ],
+    [
+     "일을 앞장서서 하다",
+     "bir işte öncülük etmek"
+    ]
+   ]
+  },
+  "C1-C2:여기다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "여기다",
+   "otr": "saymak, gibi görmek"
+  },
+  "C1-C2:올라서다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "올라서다",
+   "otr": "üzerine çıkmak; yükselmek"
+  },
+  "C1-C2:이끌다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "이끌다",
+   "otr": "yönetmek, liderlik etmek, sürüklemek",
+   "tr": "yönetmek, liderlik etmek, sürüklemek",
+   "pairs": [
+    [
+     "팀을 이끌다",
+     "takımı yönetmek"
+    ],
+    [
+     "회의를 이끌다",
+     "toplantıyı yönetmek"
+    ]
+   ]
+  },
+  "C1-C2:접하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "접하다",
+   "otr": "karşılaşmak, temas etmek (haber vb.)"
+  },
+  "C1-C2:대형": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대형",
+   "otr": "büyük boy"
+  },
+  "C1-C2:독하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "독하다",
+   "otr": "sert, zehirli; acımasız",
+   "tr": "sert, etkisi güçlü; acımasız, sert mizaçlı",
+   "pairs": [
+    [
+     "독한 술",
+     "sert içki"
+    ],
+    [
+     "독한 사람",
+     "sert mizaçlı kişi"
+    ]
+   ]
+  },
+  "C1-C2:든든하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "든든하다",
+   "otr": "güven veren, içi rahat; tok",
+   "tr": "güven vermek, iç rahatlatmak; tok, doyurucu olmak",
+   "pairs": [
+    [
+     "마음이 든든하다",
+     "içi rahat olmak"
+    ],
+    [
+     "든든하게 먹다",
+     "karnını iyice doyurmak"
+    ]
+   ]
+  },
+  "C1-C2:딴": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "딴",
+   "otr": "başka",
+   "tr": "başka, farklı, diğer",
+   "pairs": [
+    [
+     "딴 사람",
+     "başka biri"
+    ],
+    [
+     "딴 생각",
+     "başka düşünce"
+    ]
+   ]
+  },
+  "C1-C2:색다르다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "색다르다",
+   "otr": "farklı, alışılmışın dışında"
+  },
+  "C1-C2:엄숙하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "엄숙하다",
+   "otr": "ciddi, ağırbaşlı, vakur",
+   "tr": "ciddi, ağırbaşlı olmak",
+   "pairs": [
+    [
+     "엄숙한 분위기",
+     "ciddi/resmi atmosfer"
+    ],
+    [
+     "엄숙하게",
+     "ciddiyetle"
+    ]
+   ]
+  },
+  "C1-C2:흔하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "흔하다",
+   "otr": "yaygın, sık görülen",
+   "tr": "yaygın, sık görülen",
+   "pairs": [
+    [
+     "흔한 이름",
+     "yaygın isim"
+    ],
+    [
+     "흔하지 않다",
+     "yaygın olmamak"
+    ]
+   ]
+  },
+  "C1-C2:간편하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "간편하다",
+   "otr": "pratik, kolay",
+   "tr": "pratik, kolay, kullanışlı",
+   "pairs": [
+    [
+     "간편한 요리",
+     "pratik yemek"
+    ],
+    [
+     "사용이 간편하다",
+     "kullanımı kolay olmak"
+    ]
+   ]
+  },
+  "C1-C2:다름없다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "다름없다",
+   "otr": "farkı yok, aynı sayılır",
+   "tr": "aynı olmak, farklı olmamak",
+   "pairs": [
+    [
+     "가족이나 다름없다",
+     "aileden farksız olmak"
+    ],
+    [
+     "새것과 다름없다",
+     "yeniden farksız olmak"
+    ]
+   ]
+  },
+  "C1-C2:단단하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "단단하다",
+   "otr": "sert, sağlam",
+   "tr": "sert, sağlam, dayanıklı olmak",
+   "pairs": [
+    [
+     "단단한 껍질",
+     "sert kabuk"
+    ],
+    [
+     "마음이 단단하다",
+     "sağlam iradeli olmak"
+    ]
+   ]
+  },
+  "C1-C2:당연하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "당연하다",
+   "otr": "doğal, olağan (elbette)"
+  },
+  "C1-C2:딱딱하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "딱딱하다",
+   "otr": "sert, katı; resmî, soğuk"
+  },
+  "C1-C2:마땅하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "마땅하다",
+   "otr": "uygun, yerinde; gereken",
+   "tr": "uygun olmak, yerinde olmak, gereken olmak",
+   "pairs": [
+    [
+     "마땅한 방법",
+     "uygun yöntem"
+    ],
+    [
+     "마땅히 해야 하다",
+     "elbette yapılması gerek"
+    ]
+   ]
+  },
+  "C1-C2:만만하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "만만하다",
+   "otr": "kolay lokma, hafife alınacak",
+   "tr": "kolay görünmek, hafife alınabilir olmak",
+   "pairs": [
+    [
+     "만만한 상대",
+     "hafife alınacak rakip"
+    ],
+    [
+     "일이 만만하지 않다",
+     "iş kolay olmamak"
+    ]
+   ]
+  },
+  "C1-C2:여간": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "여간",
+   "otr": "(olumsuzla) az buz değil, epey",
+   "tr": "azımsanmayacak derecede (kolay olmayan)",
+   "pairs": [
+    [
+     "여간 어렵지 않다",
+     "hiç de kolay olmamak"
+    ],
+    [
+     "여간 아니다",
+     "hiç de az/hafif olmamak"
+    ]
+   ]
+  },
+  "C1-C2:확": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "확",
+   "otr": "birden, hızla",
+   "tr": "birdenbire, aniden",
+   "pairs": [
+    [
+     "확 바뀌다",
+     "birden değişmek"
+    ],
+    [
+     "확 열다",
+     "birden açmak"
+    ]
+   ]
+  },
+  "C1-C2:곧바로": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "곧바로",
+   "otr": "hemen, doğrudan",
+   "tr": "hemen, doğrudan, oyalanmadan",
+   "pairs": [
+    [
+     "곧바로 출발하다",
+     "hemen yola çıkmak"
+    ],
+    [
+     "곧바로 대답하다",
+     "hemen cevap vermek"
+    ]
+   ]
+  },
+  "C1-C2:곧장": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "곧장",
+   "otr": "dosdoğru, hemen",
+   "tr": "dosdoğru, hemen, doğrudan",
+   "pairs": [
+    [
+     "곧장 집으로 가다",
+     "doğruca eve gitmek"
+    ],
+    [
+     "곧장 대답하다",
+     "hemen cevap vermek"
+    ]
+   ]
+  },
+  "C1-C2:그러게": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "그러게",
+   "otr": "öyle ya, ben de onu diyorum",
+   "tr": "aynen öyle, katılıyorum",
+   "pairs": [
+    [
+     "그러게 말이야",
+     "ben de onu diyorum"
+    ],
+    [
+     "그러게 내가 뭐랬어",
+     "ben sana demedim mi?"
+    ]
+   ]
+  },
+  "C1-C2:그렇지": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "그렇지",
+   "otr": "değil mi; işte öyle",
+   "tr": "değil mi; işte öyle; tabii ya",
+   "pairs": [
+    [
+     "그렇지, 바로 그거야",
+     "evet, tam olarak o"
+    ],
+    [
+     "그렇지 않아요?",
+     "öyle değil mi?"
+    ]
+   ]
+  },
+  "C1-C2:당장": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "당장",
+   "otr": "hemen, derhal"
+  },
+  "C1-C2:되도록": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "되도록",
+   "otr": "mümkün olduğunca"
+  },
+  "C1-C2:막상": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "막상",
+   "otr": "iş başa gelince, gerçekte"
+  },
+  "C1-C2:여전히": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "여전히",
+   "otr": "hâlâ, eskisi gibi"
+  },
+  "C1-C2:웬일": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "웬일",
+   "otr": "ne oldu, hayırdır (şaşkınlık)"
+  },
+  "C1-C2:이래서": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "이래서",
+   "otr": "bu yüzden, bu sebeple"
+  },
+  "C1-C2:내향적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "내향적",
+   "otr": "içe dönük",
+   "tr": "içe dönük, içine kapanık",
+   "pairs": [
+    [
+     "내향적인 성격",
+     "içe dönük kişilik"
+    ],
+    [
+     "내향적인 사람",
+     "içe dönük biri"
+    ]
+   ]
+  },
+  "C1-C2:외향적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "외향적",
+   "otr": "dışa dönük",
+   "tr": "dışa dönük, sosyal, girişken",
+   "pairs": [
+    [
+     "외향적인 성향",
+     "dışa dönük eğilim"
+    ],
+    [
+     "외향적으로 바뀌다",
+     "dışa dönük hâle gelmek"
+    ]
+   ]
+  },
+  "C1-C2:계획적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "계획적",
+   "otr": "planlı",
+   "tr": "planlı, programlı, düzenli",
+   "pairs": [
+    [
+     "계획적인 사람",
+     "planlı programlı kişi"
+    ],
+    [
+     "계획적으로 움직이다",
+     "planlı hareket etmek"
+    ]
+   ]
+  },
+  "C1-C2:즉흥적": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "즉흥적",
+   "otr": "anlık, doğaçlama, plansız"
+  },
+  "C1-C2:분석적": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "분석적",
+   "otr": "analitik"
+  },
+  "C1-C2:낙천적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "낙천적",
+   "otr": "iyimser, neşeli yaradılışlı",
+   "tr": "iyimser, olumlu",
+   "pairs": [
+    [
+     "낙천적인 성격",
+     "iyimser kişilik"
+    ],
+    [
+     "낙천적으로 생각하다",
+     "iyimser düşünmek"
+    ]
+   ]
+  },
+  "C1-C2:예민하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "예민하다",
+   "otr": "hassas, alıngan olmak",
+   "tr": "hassas olmak, alıngan olmak, duyarlı olmak",
+   "pairs": [
+    [
+     "예민한 성격",
+     "alıngan kişilik"
+    ],
+    [
+     "소리에 예민하다",
+     "sese karşı hassas olmak"
+    ]
+   ]
+  },
+  "C1-C2:둔감하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "둔감하다",
+   "otr": "duyarsız, hissiz olmak",
+   "tr": "duyarsız, hissiz olmak",
+   "pairs": [
+    [
+     "감정에 둔감하다",
+     "duygulara karşı duyarsız olmak"
+    ],
+    [
+     "둔감한 반응",
+     "duyarsız/kayıtsız tepki"
+    ]
+   ]
+  },
+  "C1-C2:완벽주의": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "완벽주의",
+   "otr": "mükemmeliyetçilik"
+  },
+  "C1-C2:성향": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "성향",
+   "otr": "eğilim, yatkınlık"
+  },
+  "C1-C2:기질": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "기질",
+   "otr": "mizaç, yaradılış"
+  },
+  "C1-C2:자존감": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "자존감",
+   "otr": "öz saygı"
+  },
+  "C1-C2:자아": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "자아",
+   "otr": "benlik, ego"
+  },
+  "C1-C2:정체성": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "정체성",
+   "otr": "kimlik (kişisel, toplumsal)",
+   "tr": "kimlik, öz (kişisel, toplumsal)",
+   "pairs": [
+    [
+     "정체성을 확립하다",
+     "kimliğini oturtmak"
+    ],
+    [
+     "문화적 정체성",
+     "kültürel kimlik"
+    ]
+   ]
+  },
+  "C1-C2:주관": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "주관",
+   "otr": "öznellik, kişisel görüş",
+   "tr": "öznel görüş, kişisel bakış açısı",
+   "pairs": [
+    [
+     "주관이 뚜렷하다",
+     "net bir görüşü olmak"
+    ],
+    [
+     "주관적 판단",
+     "öznel yargı"
+    ]
+   ]
+  },
+  "C1-C2:객관적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "객관적",
+   "otr": "nesnel, tarafsız",
+   "tr": "nesnel, tarafsız",
+   "pairs": [
+    [
+     "객관적인 시각",
+     "nesnel bakış açısı"
+    ],
+    [
+     "객관적으로 평가하다",
+     "tarafsızca değerlendirmek"
+    ]
+   ]
+  },
+  "C1-C2:주관적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "주관적",
+   "otr": "öznel",
+   "tr": "öznel, kişisel",
+   "pairs": [
+    [
+     "주관적인 의견",
+     "öznel görüş"
+    ],
+    [
+     "지나치게 주관적이다",
+     "fazlasıyla öznel olmak"
+    ]
+   ]
+  },
+  "C1-C2:고집": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "고집",
+   "otr": "inat, dik kafalılık",
+   "tr": "inat, direnme, dik kafalılık",
+   "pairs": [
+    [
+     "고집이 세다",
+     "çok inatçı olmak"
+    ],
+    [
+     "고집을 부리다",
+     "inat etmek"
+    ]
+   ]
+  },
+  "C1-C2:융통성": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "융통성",
+   "otr": "esneklik, uyum yeteneği",
+   "tr": "esneklik, uyum sağlama yeteneği",
+   "pairs": [
+    [
+     "융통성이 없다",
+     "esnek olmamak (koşul, durum)"
+    ],
+    [
+     "융통성을 발휘하다",
+     "esneklik göstermek"
+    ]
+   ]
+  },
+  "C1-C2:우유부단하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "우유부단하다",
+   "otr": "kararsız olmak",
+   "tr": "kararsız olmak, tereddüt etmek",
+   "pairs": [
+    [
+     "우유부단한 태도",
+     "kararsız tavır"
+    ],
+    [
+     "우유부단해서 결정을 못 하다",
+     "kararsızlıktan karar verememek"
+    ]
+   ]
+  },
+  "C1-C2:과묵하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "과묵하다",
+   "otr": "az konuşan, ağzı sıkı olmak",
+   "tr": "az konuşan olmak, sessiz veya az sözlü olmak",
+   "pairs": [
+    [
+     "과묵한 성격",
+     "az konuşan kişilik"
+    ],
+    [
+     "과묵하게 일하다",
+     "sessizce çalışmak"
+    ]
+   ]
+  },
+  "C1-C2:겸손하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "겸손하다",
+   "otr": "alçakgönüllü olmak"
+  },
+  "C1-C2:오만하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "오만하다",
+   "otr": "kibirli, küstah olmak"
+  },
+  "C1-C2:관대하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "관대하다",
+   "otr": "hoşgörülü, cömert olmak"
+  },
+  "C1-C2:냉정하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "냉정하다",
+   "otr": "soğukkanlı; soğuk, duygusuz olmak"
+  },
+  "C1-C2:대인 관계": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대인 관계",
+   "otr": "insan ilişkileri"
+  },
+  "C1-C2:유대감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "유대감",
+   "otr": "bağ, yakınlık duygusu",
+   "tr": "bağlılık, yakınlık duygusu",
+   "pairs": [
+    [
+     "유대감을 형성하다",
+     "bağ kurmak"
+    ],
+    [
+     "가족 간의 유대감",
+     "aile içi bağ"
+    ]
+   ]
+  },
+  "C1-C2:신뢰": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "신뢰",
+   "otr": "güven"
+  },
+  "C1-C2:배신": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "배신",
+   "otr": "ihanet"
+  },
+  "C1-C2:갈등을 빚다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "갈등을 빚다",
+   "otr": "anlaşmazlığa yol açmak",
+   "tr": "çatışma ve anlaşmazlığa yol açmak",
+   "pairs": [
+    [
+     "의견 차이로 갈등을 빚다",
+     "görüş farkı yüzünden anlaşmazlık yaşamak"
+    ],
+    [
+     "세대 간 갈등을 빚다",
+     "kuşaklar arası çatışma doğurmak"
+    ]
+   ]
+  },
+  "C1-C2:마찰": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "마찰",
+   "otr": "sürtüşme, anlaşmazlık",
+   "tr": "sürtüşme(gerginlik), anlaşmazlık",
+   "pairs": [
+    [
+     "마찰이 생기다",
+     "sürtüşme çıkmak"
+    ],
+    [
+     "마찰을 줄이다",
+     "sürtüşmeyi azaltmak"
+    ]
+   ]
+  },
+  "C1-C2:배타적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "배타적",
+   "otr": "dışlayıcı, ayrıcalıkçı",
+   "tr": "dışlayıcı, tekelci, kapalı",
+   "pairs": [
+    [
+     "배타적인 태도",
+     "dışlayıcı tavır"
+    ],
+    [
+     "배타적 집단",
+     "kapalı grup"
+    ]
+   ]
+  },
+  "C1-C2:포용": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "포용",
+   "otr": "kucaklama, kapsayıcılık"
+  },
+  "C1-C2:존중": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "존중",
+   "otr": "saygı",
+   "tr": "saygı, değer",
+   "pairs": [
+    [
+     "서로 존중하다",
+     "birbirine saygı duymak"
+    ],
+    [
+     "의견을 존중하다",
+     "görüşe saygı göstermek"
+    ]
+   ]
+  },
+  "C1-C2:공감 능력": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "공감 능력",
+   "otr": "empati yeteneği"
+  },
+  "C1-C2:리더십": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "리더십",
+   "otr": "liderlik",
+   "tr": "liderlik",
+   "pairs": [
+    [
+     "리더십을 발휘하다",
+     "liderlik göstermek"
+    ],
+    [
+     "리더십이 부족하다",
+     "liderlik vasfı eksik olmak"
+    ]
+   ]
+  },
+  "C1-C2:사교적": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "사교적",
+   "otr": "sosyal, girişken"
+  },
+  "C1-C2:이타적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "이타적",
+   "otr": "özgeci, başkasını düşünen",
+   "tr": "özgeci, başkasını düşünen, fedakar",
+   "pairs": [
+    [
+     "이타적인 행동",
+     "özgecil davranış"
+    ],
+    [
+     "이타적인 마음",
+     "fedakar kalp"
+    ]
+   ]
+  },
+  "C1-C2:이기적": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "이기적",
+   "otr": "bencil"
+  },
+  "C1-C2:위선": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "위선",
+   "otr": "ikiyüzlülük"
+  },
+  "C1-C2:허세": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "허세",
+   "otr": "gösteriş, caka",
+   "tr": "hava atma, gösteriş",
+   "pairs": [
+    [
+     "허세를 부리다",
+     "hava atmak"
+    ],
+    [
+     "허세가 심하다",
+     "gösteriş yapması aşırı olmak"
+    ]
+   ]
+  },
+  "C1-C2:너그럽다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "너그럽다",
+   "otr": "hoşgörülü, geniş gönüllü olmak",
+   "tr": "hoşgörülü, cömert",
+   "pairs": [
+    [
+     "너그러운 마음",
+     "hoşgörülü kalp veya anlayışlı zihniyet"
+    ],
+    [
+     "너그럽게 이해하다",
+     "hoşgörüyle karşılamak"
+    ]
+   ]
+  },
+  "C1-C2:까다롭다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "까다롭다",
+   "otr": "titiz, zor beğenen olmak",
+   "tr": "titiz, zor beğenen olmak, seçici; zorlayıcı",
+   "pairs": [
+    [
+     "입맛이 까다롭다",
+     "yemek konusunda zor beğenmek"
+    ],
+    [
+     "까다로운 조건",
+     "zorlayıcı koşullar"
+    ]
+   ]
+  },
+  "C1-C2:깐깐하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "깐깐하다",
+   "otr": "titiz ve katı olmak",
+   "tr": "titiz ve sert/tavizsiz olmak",
+   "pairs": [
+    [
+     "깐깐한 상사",
+     "çok titiz, tavizsiz yönetici"
+    ],
+    [
+     "깐깐하게 따지다",
+     "titizlikle sorgulamak"
+    ]
+   ]
+  },
+  "C1-C2:소탈하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "소탈하다",
+   "otr": "sade, gösterişsiz olmak",
+   "tr": "sade, içten, doğal",
+   "pairs": [
+    [
+     "소탈한 성격",
+     "sade kişilik"
+    ],
+    [
+     "소탈하게 웃다",
+     "içtenlikle gülmek"
+    ]
+   ]
+  },
+  "C1-C2:의젓하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "의젓하다",
+   "otr": "ağırbaşlı, olgun olmak",
+   "tr": "olgun/ağırbaşlı olmak",
+   "pairs": [
+    [
+     "나이에 비해 의젓하다",
+     "yaşına göre olgun olmak"
+    ],
+    [
+     "의젓한 태도",
+     "ağırbaşlı tavır"
+    ]
+   ]
+  },
+  "C1-C2:경솔하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "경솔하다",
+   "otr": "düşüncesiz, aceleci olmak"
+  },
+  "C1-C2:대범하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "대범하다",
+   "otr": "cesur, gözü pek olmak",
+   "tr": "cesur/atılgan, geniş yürekli",
+   "pairs": [
+    [
+     "대범한 결정",
+     "cesur karar"
+    ],
+    [
+     "대범하게 행동하다",
+     "gözü pek davranmak"
+    ]
+   ]
+  },
+  "C1-C2:소심하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "소심하다",
+   "otr": "çekingen, ürkek olmak"
+  },
+  "C1-C2:불안감": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "불안감",
+   "otr": "kaygı, huzursuzluk duygusu"
+  },
+  "C1-C2:안도감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "안도감",
+   "otr": "rahatlama, içi rahatlamış olma hissi",
+   "tr": "iç rahatlığı, ferahlama duygusu",
+   "pairs": [
+    [
+     "안도감을 느끼다",
+     "ferahlamak, iç rahatlığı hissetmek"
+    ],
+    [
+     "안도감이 들다",
+     "içi rahatlamak"
+    ]
+   ]
+  },
+  "C1-C2:소외감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "소외감",
+   "otr": "dışlanmışlık duygusu",
+   "tr": "dışlanma duygusu, yanız bırakılma hissi",
+   "pairs": [
+    [
+     "소외감을 느끼다",
+     "dışlanmış hissetmek"
+    ],
+    [
+     "소외감에 시달리다",
+     "dışlanmışlık duygusuyla boğuşmak"
+    ]
+   ]
+  },
+  "C1-C2:죄책감": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "죄책감",
+   "otr": "suçluluk duygusu"
+  },
+  "C1-C2:수치심": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "수치심",
+   "otr": "utanç duygusu"
+  },
+  "C1-C2:성취감": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "성취감",
+   "otr": "başarı duygusu"
+  },
+  "C1-C2:좌절감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "좌절감",
+   "otr": "hayal kırıklığı, yılgınlık",
+   "tr": "hayal kırıklığı, bozguna uğramışlık",
+   "pairs": [
+    [
+     "좌절감에 빠지다",
+     "hayal kırıklığına kapılmak"
+    ],
+    [
+     "좌절감을 맛보다",
+     "hayal kırıklığı yaşamak"
+    ]
+   ]
+  },
+  "C1-C2:회의감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "회의감",
+   "otr": "kuşku, anlamsızlık duygusu",
+   "tr": "kuşku, anlamsızlık duygusu, şüphe",
+   "pairs": [
+    [
+     "회의감이 들다",
+     "kuşkuya düşmek"
+    ],
+    [
+     "일에 회의감을 느끼다",
+     "işe karşı kuşku duymak"
+    ]
+   ]
+  },
+  "C1-C2:막막하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "막막하다",
+   "otr": "çaresiz, ne yapacağını bilemez olmak",
+   "tr": "önünü görememek, belirsizlik içinde kalmak",
+   "pairs": [
+    [
+     "앞길이 막막하다",
+     "geleceği belirsiz görünmek"
+    ],
+    [
+     "막막한 심정",
+     "çaresizlik duygusu"
+    ]
+   ]
+  },
+  "C1-C2:착잡하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "착잡하다",
+   "otr": "duyguları karmakarışık olmak",
+   "tr": "karmaşık/buruk olmak",
+   "pairs": [
+    [
+     "마음이 착잡하다",
+     "içi karmakarışık olmak"
+    ],
+    [
+     "착잡한 표정",
+     "karmaşık/buruk ifade"
+    ]
+   ]
+  },
+  "C1-C2:씁쓸하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "씁쓸하다",
+   "otr": "buruk olmak, acı acı hissetmek",
+   "tr": "buruk olmak, acı tatlı hissetmek",
+   "pairs": [
+    [
+     "씁쓸한 기분",
+     "buruk his/ruh hali"
+    ],
+    [
+     "씁쓸하게 웃다",
+     "buruk gülümsemek"
+    ]
+   ]
+  },
+  "C1-C2:애틋하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "애틋하다",
+   "otr": "içten ve özlemli, şefkat dolu olmak",
+   "tr": "özlem dolu olmak, şefkatli/dokunaklı olmak",
+   "pairs": [
+    [
+     "애틋한 마음",
+     "şefkat dolu yürek"
+    ],
+    [
+     "애틋한 그리움",
+     "iç burkan bir özlem"
+    ]
+   ]
+  },
+  "C1-C2:벅차다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "벅차다",
+   "otr": "(duygu) taşmak; (iş) ağır gelmek",
+   "tr": "taşmak/sığmamak, ağır gelmek (duygu, yük)",
+   "pairs": [
+    [
+     "가슴이 벅차다",
+     "göğsü dolup taşmak"
+    ],
+    [
+     "혼자 하기 벅차다",
+     "tek başına yapmaya gücü yetmemek"
+    ]
+   ]
+  },
+  "C1-C2:울컥하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "울컥하다",
+   "otr": "birden duygulanmak, içi burkulmak",
+   "tr": "ansızın duygulanmak, boğazı düğümlenmek",
+   "pairs": [
+    [
+     "울컥하는 마음",
+     "içinin bir anda kabarıp dolması"
+    ],
+    [
+     "눈물이 나서 울컥하다",
+     "gözleri dolup ansızın duygulanmak"
+    ]
+   ]
+  },
+  "C1-C2:절망": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "절망",
+   "otr": "umutsuzluk"
+  },
+  "C1-C2:분노": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "분노",
+   "otr": "öfke",
+   "tr": "öfke",
+   "pairs": [
+    [
+     "분노를 느끼다",
+     "öfke duymak"
+    ],
+    [
+     "분노가 폭발하다",
+     "öfkeye kapılıp patlamak"
+    ]
+   ]
+  },
+  "C1-C2:증오": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "증오",
+   "otr": "nefret"
+  },
+  "C1-C2:질투": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "질투",
+   "otr": "kıskançlık"
+  },
+  "C1-C2:동정": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "동정",
+   "otr": "acıma, merhamet"
+  },
+  "C1-C2:연민": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "연민",
+   "otr": "şefkat, acıma"
+  },
+  "C1-C2:경외감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "경외감",
+   "otr": "hayranlıkla karışık saygı",
+   "tr": "hayranlıkla karışık saygı",
+   "pairs": [
+    [
+     "자연에 대한 경외감",
+     "doğaya karşı saygı ve hayranlık"
+    ],
+    [
+     "경외감을 느끼다",
+     "derin bir saygı ve hayranlık hissetmek"
+    ]
+   ]
+  },
+  "C1-C2:트라우마": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "트라우마",
+   "otr": "travma"
+  },
+  "C1-C2:스트레스 해소": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "스트레스 해소",
+   "otr": "stres atma"
+  },
+  "C1-C2:심리적": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "심리적",
+   "otr": "psikolojik"
+  },
+  "C1-C2:무의식": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "무의식",
+   "otr": "bilinçaltı",
+   "tr": "bilinçdışı",
+   "pairs": [
+    [
+     "무의식중에",
+     "farkında olmadan, bilinçsizce"
+    ],
+    [
+     "무의식적 행동",
+     "bilinçdışı davranış"
+    ]
+   ]
+  },
+  "C1-C2:동기 부여": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "동기 부여",
+   "otr": "motivasyon sağlama",
+   "tr": "motivasyon, güdüleme",
+   "pairs": [
+    [
+     "동기 부여가 되다",
+     "motive olmak"
+    ],
+    [
+     "동기 부여를 하다",
+     "motive etmek"
+    ]
+   ]
+  },
+  "C1-C2:의욕": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "의욕",
+   "otr": "istek, hevesli olma",
+   "tr": "istek, hevesli olma",
+   "pairs": [
+    [
+     "의욕이 넘치다",
+     "hevesle dolup taşmak"
+    ],
+    [
+     "의욕을 잃다",
+     "hevesini kaybetmek"
+    ]
+   ]
+  },
+  "C1-C2:충동": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "충동",
+   "otr": "dürtü"
+  },
+  "C1-C2:욕구": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "욕구",
+   "otr": "ihtiyaç, arzu"
+  },
+  "C1-C2:욕망": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "욕망",
+   "otr": "tutku, hırs, arzu",
+   "tr": "tutku, hırs, arzu",
+   "pairs": [
+    [
+     "욕망에 사로잡히다",
+     "arzularına kapılmak"
+    ],
+    [
+     "욕망을 채우다",
+     "arzusunu tatmin etmek"
+    ]
+   ]
+  },
+  "C1-C2:회피하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "회피하다",
+   "otr": "kaçınmak, kaçmak"
+  },
+  "C1-C2:집착하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "집착하다",
+   "otr": "takıntılı olmak, bağlanıp kalmak",
+   "tr": "takıntı hâline getirmek, aşırı bağlanmak",
+   "pairs": [
+    [
+     "결과에 집착하다",
+     "sonuca takılıp kalmak"
+    ],
+    [
+     "과거에 집착하다",
+     "geçmişe takılıp kalmak"
+    ]
+   ]
+  },
+  "C1-C2:위로하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "위로하다",
+   "otr": "teselli etmek"
+  },
+  "C1-C2:주저하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "주저하다",
+   "otr": "tereddüt etmek"
+  },
+  "C1-C2:체념하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "체념하다",
+   "otr": "umudu kesip boyun eğmek",
+   "tr": "umudunu kesmek, vazgeçmek, çaresizce kabullenmek",
+   "pairs": [
+    [
+     "운명을 체념하다",
+     "kaderine boyun eğmek"
+    ],
+    [
+     "체념한 표정",
+     "umudunu kesmiş ifade"
+    ]
+   ]
+  },
+  "C1-C2:낙담하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "낙담하다",
+   "otr": "cesareti kırılmak, hayal kırıklığına uğramak",
+   "tr": "cesaret ve moral kaybetmek, hayal kırıklığına uğramak",
+   "pairs": [
+    [
+     "실패에 낙담하다",
+     "başarısızlıkla cesareti kırılmak"
+    ],
+    [
+     "낙담하지 말다",
+     "moralini bozmamak"
+    ]
+   ]
+  },
+  "C1-C2:자부심": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "자부심",
+   "otr": "gurur, öz güven"
+  },
+  "C1-C2:긍지": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "긍지",
+   "otr": "onur, iftihar"
+  },
+  "C1-C2:열망": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "열망",
+   "otr": "güçlü arzu, özlem",
+   "tr": "güçlü arzu, derin istek, büyük özlem",
+   "pairs": [
+    [
+     "열망을 품다",
+     "güçlü bir arzu beslemek"
+    ],
+    [
+     "자유에 대한 열망",
+     "özgürlük arzusu"
+    ]
+   ]
+  },
+  "C1-C2:갈망하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "갈망하다",
+   "otr": "çok arzulamak, hasret çekmek",
+   "tr": "şiddetle arzulamak, derin bir özlem duymak",
+   "pairs": [
+    [
+     "평화를 갈망하다",
+     "barışı özlemek"
+    ],
+    [
+     "인정을 갈망하다",
+     "takdir edilmeyi çok istemek"
+    ]
+   ]
+  },
+  "C1-C2:그리움": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "그리움",
+   "otr": "özlem"
+  },
+  "C1-C2:상처를 입다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "상처를 입다",
+   "otr": "yara almak, incinmek"
+  },
+  "C1-C2:치유하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "치유하다",
+   "otr": "iyileştirmek, sağaltmak",
+   "tr": "iyileştirmek, şifa vermek",
+   "pairs": [
+    [
+     "상처를 치유하다",
+     "yarayı iyileştirmek"
+    ],
+    [
+     "마음을 치유하다",
+     "ruhu iyileştirmek"
+    ]
+   ]
+  },
+  "C1-C2:공허하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "공허하다",
+   "otr": "boş, anlamsız hissetmek",
+   "tr": "boş, anlamsız hissetmek",
+   "pairs": [
+    [
+     "마음이 공허하다",
+     "içinde boşluk hissetmek"
+    ],
+    [
+     "공허한 웃음",
+     "boş, anlamsız gülüş"
+    ]
+   ]
+  },
+  "C1-C2:무력감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "무력감",
+   "otr": "güçsüzlük, çaresizlik duygusu",
+   "tr": "güçsüzlük, çaresizlik duygusu",
+   "pairs": [
+    [
+     "무력감을 느끼다",
+     "çaresiz hissetmek"
+    ],
+    [
+     "무력감에 빠지다",
+     "çaresizlik hissine kapılmak"
+    ]
+   ]
+  },
+  "C1-C2:위화감": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "위화감",
+   "otr": "uyumsuzluk, yabancılık hissi",
+   "tr": "yadırgama hissi, uyumsuzluk hissi",
+   "pairs": [
+    [
+     "위화감을 주다",
+     "yabancılık hissettirmek"
+    ],
+    [
+     "위화감이 들다",
+     "uyumsuzluk hissine kapılmak"
+    ]
+   ]
+  },
+  "C1-C2:핵가족": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "핵가족",
+   "otr": "çekirdek aile",
+   "tr": "çekirdek aile",
+   "pairs": [
+    [
+     "핵가족화",
+     "çekirdek aileleşme"
+    ],
+    [
+     "핵가족 시대",
+     "çekirdek aile dönemi"
+    ]
+   ]
+  },
+  "C1-C2:대가족": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대가족",
+   "otr": "geniş aile"
+  },
+  "C1-C2:1인 가구": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "1인 가구",
+   "otr": "tek kişilik hane"
+  },
+  "C1-C2:육아": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "육아",
+   "otr": "çocuk bakımı",
+   "tr": "çocuk bakımı",
+   "pairs": [
+    [
+     "육아 휴직",
+     "çocuk bakım izni"
+    ],
+    [
+     "육아에 지치다",
+     "çocuk bakımından yorulmak"
+    ]
+   ]
+  },
+  "C1-C2:양육비": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "양육비",
+   "otr": "çocuk yetiştirme masrafı, nafaka",
+   "tr": "çocuk yetiştirme masrafı, nafaka",
+   "pairs": [
+    [
+     "양육비를 부담하다",
+     "çocuk masrafını üstlenmek"
+    ],
+    [
+     "양육비를 지급하다",
+     "nafaka / bakım desteği ödemek"
+    ]
+   ]
+  },
+  "C1-C2:부양하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "부양하다",
+   "otr": "geçindirmek, bakmak (aile)"
+  },
+  "C1-C2:효도": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "효도",
+   "otr": "anne babaya hürmet ve bakım",
+   "tr": "anne babaya saygı, sevgi ve bağlılık gösterme",
+   "pairs": [
+    [
+     "효도를 하다",
+     "anne babasına iyilik etmek"
+    ],
+    [
+     "효도 여행",
+     "anne babaya hediye gezi"
+    ]
+   ]
+  },
+  "C1-C2:세대 차이": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "세대 차이",
+   "otr": "kuşak farkı"
+  },
+  "C1-C2:가사 분담": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "가사 분담",
+   "otr": "ev işlerinin paylaşımı",
+   "tr": "ev işlerinin paylaşımı",
+   "pairs": [
+    [
+     "가사 분담을 하다",
+     "ev işlerini paylaşmak"
+    ],
+    [
+     "공평한 가사 분담",
+     "adil ev işi bölümü"
+    ]
+   ]
+  },
+  "C1-C2:생활고": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "생활고",
+   "otr": "geçim sıkıntısı"
+  },
+  "C1-C2:살림": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "살림",
+   "otr": "ev idaresi, ev geçimi",
+   "tr": "ev idaresi, ev geçimi",
+   "pairs": [
+    [
+     "살림을 꾸리다",
+     "ev geçindirmek"
+    ],
+    [
+     "살림이 넉넉하다",
+     "ev geçimi rahat olmak (maddi)"
+    ]
+   ]
+  },
+  "C1-C2:주거": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "주거",
+   "otr": "konut, barınma",
+   "tr": "konut, barınma, ikamet",
+   "pairs": [
+    [
+     "주거 환경",
+     "konut/barınma ortamı"
+    ],
+    [
+     "주거 비용",
+     "barınma masrafı"
+    ]
+   ]
+  },
+  "C1-C2:내 집 마련": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "내 집 마련",
+   "otr": "ev sahibi olma",
+   "tr": "ev sahibi olma",
+   "pairs": [
+    [
+     "내 집 마련의 꿈",
+     "ev sahibi olma hayali"
+    ],
+    [
+     "내 집 마련이 어렵다",
+     "kendi evine sahip olmak zor"
+    ]
+   ]
+  },
+  "C1-C2:반려동물": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "반려동물",
+   "otr": "evcil hayvan (yol arkadaşı)"
+  },
+  "C1-C2:워킹맘": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "워킹맘",
+   "otr": "çalışan anne"
+  },
+  "C1-C2:돌봄": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "돌봄",
+   "otr": "bakım (çocuk, yaşlı)",
+   "tr": "bakım, ilgilenme, gözetme",
+   "pairs": [
+    [
+     "노인 돌봄",
+     "yaşlı bakımı"
+    ],
+    [
+     "아이 돌봄",
+     "çocuk bakımı"
+    ]
+   ]
+  },
+  "C1-C2:고독사": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "고독사",
+   "otr": "yalnız ölüm (kimsesiz ölüm)"
+  },
+  "C1-C2:층간 갈등": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "층간 갈등",
+   "otr": "komşular arası (kat) anlaşmazlık",
+   "tr": "kat komşuları arasındaki anlaşmazlık",
+   "pairs": [
+    [
+     "층간 갈등이 생기다",
+     "komşu katlar arasında anlaşmazlık çıkması"
+    ],
+    [
+     "층간 갈등을 줄이다",
+     "kat komşuları arasındaki anlaşmazlıkları azaltmak"
+    ]
+   ]
+  },
+  "C1-C2:숙면": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "숙면",
+   "otr": "deliksiz uyku",
+   "tr": "derin ve kesintisiz uyku",
+   "pairs": [
+    [
+     "숙면을 취하다",
+     "deliksiz uyumak"
+    ],
+    [
+     "숙면에 도움이 되다",
+     "kesintisiz uykuya yardımı olmak"
+    ]
+   ]
+  },
+  "C1-C2:무기력": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "무기력",
+   "otr": "bitkinlik, isteksizlik",
+   "tr": "güçsüzlük, takatsizlik, isteksizlik",
+   "pairs": [
+    [
+     "무기력에 빠지다",
+     "bitkinliğe düşmek"
+    ],
+    [
+     "무기력한 상태",
+     "isteksiz, bitkin hâl"
+    ]
+   ]
+  },
+  "C1-C2:번아웃 증후군": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "번아웃 증후군",
+   "otr": "tükenmişlik sendromu"
+  },
+  "C1-C2:정신 질환": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "정신 질환",
+   "otr": "ruhsal hastalık"
+  },
+  "C1-C2:우울증": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "우울증",
+   "otr": "depresyon"
+  },
+  "C1-C2:공황 장애": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "공황 장애",
+   "otr": "panik bozukluk"
+  },
+  "C1-C2:혈액 순환": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "혈액 순환",
+   "otr": "kan dolaşımı"
+  },
+  "C1-C2:호르몬": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "호르몬",
+   "otr": "hormon"
+  },
+  "C1-C2:분비되다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "분비되다",
+   "otr": "salgılanmak"
+  },
+  "C1-C2:고갈되다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "고갈되다",
+   "otr": "tükenmek",
+   "tr": "tükenmek",
+   "pairs": [
+    [
+     "체력이 고갈되다",
+     "fiziksel gücü tükenmek"
+    ],
+    [
+     "자원이 고갈되다",
+     "kaynaklar tükenmek"
+    ]
+   ]
+  },
+  "C1-C2:과다하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "과다하다",
+   "otr": "aşırı, fazla olmak"
+  },
+  "C1-C2:섭취하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "섭취하다",
+   "otr": "almak, tüketmek (besin)",
+   "tr": "almak, tüketmek (besin)",
+   "pairs": [
+    [
+     "영양소를 섭취하다",
+     "besin öğelerini almak"
+    ],
+    [
+     "과도하게 섭취하다",
+     "aşırı tüketmek (vücuda almak)"
+    ]
+   ]
+  },
+  "C1-C2:과잉": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "과잉",
+   "otr": "aşırılık, fazlalık",
+   "tr": "aşırılık, fazlalık",
+   "pairs": [
+    [
+     "영양 과잉",
+     "aşırı beslenme"
+    ],
+    [
+     "정보 과잉",
+     "bilgi fazlalığı"
+    ]
+   ]
+  },
+  "C1-C2:억제하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "억제하다",
+   "otr": "bastırmak, frenlemek",
+   "tr": "bastırmak, engellemek, kontrol altına almak",
+   "pairs": [
+    [
+     "식욕을 억제하다",
+     "iştahı bastırmak"
+    ],
+    [
+     "물가 상승을 억제하다",
+     "fiyat artışını frenlemek"
+    ]
+   ]
+  },
+  "C1-C2:만성": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "만성",
+   "otr": "kronik"
+  },
+  "C1-C2:급성": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "급성",
+   "otr": "akut",
+   "tr": "akut, aniden gelişen (hastalık)",
+   "pairs": [
+    [
+     "급성 질환",
+     "akut hastalık"
+    ],
+    [
+     "급성 장염",
+     "akut bağırsak iltihabı"
+    ]
+   ]
+  },
+  "C1-C2:질환": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "질환",
+   "otr": "hastalık, rahatsızlık"
+  },
+  "C1-C2:백신": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "백신",
+   "otr": "aşı",
+   "tr": "aşı",
+   "pairs": [
+    [
+     "백신을 맞다",
+     "aşı olmak"
+    ],
+    [
+     "백신 접종",
+     "aşı uygulaması"
+    ]
+   ]
+  },
+  "C1-C2:접종하다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "접종하다",
+   "otr": "aşılamak"
+  },
+  "C1-C2:진단": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "진단",
+   "otr": "teşhis",
+   "tr": "teşhis",
+   "pairs": [
+    [
+     "진단을 받다",
+     "teşhis konulmak"
+    ],
+    [
+     "조기 진단",
+     "erken teşhis"
+    ]
+   ]
+  },
+  "C1-C2:수술": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "수술",
+   "otr": "ameliyat"
+  },
+  "C1-C2:투병": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "투병",
+   "otr": "hastalıkla mücadele",
+   "tr": "hastalıkla mücadele",
+   "pairs": [
+    [
+     "투병 생활",
+     "hastalıkla geçen yaşam"
+    ],
+    [
+     "오랜 투병 끝에",
+     "uzun bir tedavi sürecinin sonunda"
+    ]
+   ]
+  },
+  "C1-C2:회복": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "회복",
+   "otr": "iyileşme, toparlanma"
+  },
+  "C1-C2:노화": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "노화",
+   "otr": "yaşlanma"
+  },
+  "C1-C2:수명": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "수명",
+   "otr": "ömür, yaşam süresi"
+  },
+  "C1-C2:의료진": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "의료진",
+   "otr": "sağlık ekibi"
+  },
+  "C1-C2:의료 보험": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "의료 보험",
+   "otr": "sağlık sigortası"
+  },
+  "C1-C2:처방전": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "처방전",
+   "otr": "reçete"
+  },
+  "C1-C2:심신": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "심신",
+   "otr": "beden ve ruh",
+   "tr": "beden ve ruh",
+   "pairs": [
+    [
+     "심신이 지치다",
+     "beden ve ruhen yorulmak"
+    ],
+    [
+     "심신의 안정",
+     "zihinsel ve bedensel denge"
+    ]
+   ]
+  },
+  "C1-C2:고령화 사회": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "고령화 사회",
+   "otr": "yaşlanan toplum",
+   "tr": "yaşlanan toplum",
+   "pairs": [
+    [
+     "고령화 사회의 의료 문제",
+     "yaşlanan toplumun sağlık sorunları"
+    ],
+    [
+     "고령화 사회로 접어들다",
+     "yaşlanan topluma geçmek"
+    ]
+   ]
+  },
+  "C1-C2:치매": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "치매",
+   "otr": "demans, bunama"
+  },
+  "C1-C2:비만": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "비만",
+   "otr": "obezite"
+  },
+  "C1-C2:중독": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "중독",
+   "otr": "bağımlılık; zehirlenme"
+  },
+  "C1-C2:금단 증상": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "금단 증상",
+   "otr": "yoksunluk belirtileri",
+   "tr": "yoksunluk belirtileri",
+   "pairs": [
+    [
+     "금단 증상이 나타나다",
+     "yoksunluk belirtileri ortaya çıkmak"
+    ],
+    [
+     "금단 증상을 겪다",
+     "yoksunluk belirtileri yaşamak"
+    ]
+   ]
+  },
+  "C1-C2:재발하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "재발하다",
+   "otr": "nüksetmek",
+   "tr": "nüksetmek, tekrarlamak",
+   "pairs": [
+    [
+     "병이 재발하다",
+     "hastalık nüksetmek"
+    ],
+    [
+     "재발을 막다",
+     "nüksetmesini önlemek"
+    ]
+   ]
+  },
+  "C1-C2:완화 치료": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "완화 치료",
+   "otr": "palyatif bakım"
+  },
+  "C1-C2:먹거리": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "먹거리",
+   "otr": "yiyecekler, gıda",
+   "tr": "yiyecek, gıda, besin",
+   "pairs": [
+    [
+     "안전한 먹거리",
+     "güvenli gıda"
+    ],
+    [
+     "먹거리 문화",
+     "yemek kültürü"
+    ]
+   ]
+  },
+  "C1-C2:식문화": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "식문화",
+   "otr": "yemek kültürü"
+  },
+  "C1-C2:기호 식품": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "기호 식품",
+   "otr": "keyif verici gıda (kahve, çay vb.)"
+  },
+  "C1-C2:곁들이다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "곁들이다",
+   "otr": "yanında sunmak, eşlik ettirmek",
+   "tr": "yanında sunmak, eşlik ettirmek",
+   "pairs": [
+    [
+     "반찬을 곁들이다",
+     "meze/yan lezzet eşlik ettirmek"
+    ],
+    [
+     "와인을 곁들이다",
+     "yanında şarap sunmak"
+    ]
+   ]
+  },
+  "C1-C2:통째로": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "통째로",
+   "otr": "bütün hâlinde"
+  },
+  "C1-C2:각양각색": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "각양각색",
+   "otr": "türlü türlü, rengârenk çeşitlilik",
+   "tr": "çeşit çeşit, türlü türlü, her çeşitten",
+   "pairs": [
+    [
+     "각양각색의 음식",
+     "türlü türlü yemek"
+    ],
+    [
+     "각양각색의 의견",
+     "birbirinden farklı görüşler"
+    ]
+   ]
+  },
+  "C1-C2:입맛을 사로잡다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "입맛을 사로잡다",
+   "otr": "damak zevkini fethetmek",
+   "tr": "damak zevkini fethetmek, iştah kabartmak",
+   "pairs": [
+    [
+     "한국인의 입맛을 사로잡다",
+     "Korelilerin damak zevkini fethetmek"
+    ],
+    [
+     "세계인의 입맛을 사로잡다",
+     "dünyanın damak zevkini fethetmek"
+    ]
+   ]
+  },
+  "C1-C2:유래하다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "유래하다",
+   "otr": "kökeni -e dayanmak",
+   "tr": "Köken almak, kaynaklanmak, -e dayanmak",
+   "pairs": [
+    [
+     "미국에서 유래하다",
+     "kökeni Amerika'ya dayanmak"
+    ],
+    [
+     "이름이 유래하다",
+     "adı -den gelmek"
+    ]
+   ]
+  },
+  "C1-C2:대중화되다": {
+   "st": "ok",
+   "lv": "C1-C2",
+   "ko": "대중화되다",
+   "otr": "yaygınlaşmak, halka mal olmak"
+  },
+  "C1-C2:선풍적": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "선풍적",
+   "otr": "fırtına gibi, büyük (ilgi)",
+   "tr": "fırtına gibi, büyük yankı uyandıran",
+   "pairs": [
+    [
+     "선풍적인 인기",
+     "büyük bir popülerlik"
+    ],
+    [
+     "선풍적으로 유행하다",
+     "büyük bir hızla moda olmak"
+    ]
+   ]
+  },
+  "C1-C2:유서가 깊다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "유서가 깊다",
+   "otr": "köklü, uzun geçmişi olmak",
+   "tr": "köklü bir geçmişe sahip olmak",
+   "pairs": [
+    [
+     "유서가 깊은 식당",
+     "köklü bir lokanta"
+    ],
+    [
+     "유서 깊은 도시",
+     "tarihi zengin şehir"
+    ]
+   ]
+  },
+  "C1-C2:사치스럽다": {
+   "st": "edit",
+   "lv": "C1-C2",
+   "ko": "사치스럽다",
+   "otr": "lüks, savurgan olmak",
+   "tr": "şatafatlı, gösterişli, savurgan olmak",
+   "pairs": [
+    [
+     "사치스러운 생활",
+     "gösterişli yaşam"
+    ],
+    [
+     "사치스럽게 쓰다",
+     "savurganca harcamak"
+    ]
+   ]
+  }
+ }
+}
