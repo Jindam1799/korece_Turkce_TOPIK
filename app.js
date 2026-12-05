@@ -1681,6 +1681,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.69','2026-12-05',{tr:['Telif hakkı bildirimi eklendi: Deongi açık kaynak değildir, izinsiz kopyalanamaz','Resmî olmayan kopya sitelerde uyarı ve resmî adres gösterilir'],ko:['저작권 고지 추가: 덩이는 오픈소스가 아니며 무단 복제·재배포 금지','공식 주소가 아닌 복제 사이트에서는 경고와 공식 주소 표시']}],
  ['9.68','2026-12-05',{tr:["Android'de web'den açanlar için Google Play indirme çubuğu hazırlandı (yayınla birlikte açılacak)"],ko:['안드로이드에서 웹으로 연 사람에게 Google Play 받기 안내 바 준비 (정식 출시 때 켜짐)']}],
  ['9.67','2026-12-05',{tr:['Paylaşım kartı: düz üst kenarlı bilgi alanı, Deongi tamamen görünür; isim · seviye · aşama tek satırda'],ko:['공유 카드: 정보 창 윗부분을 일자로, 덩이가 가려지지 않게, 이름·레벨·단계를 한 줄로']}],
  ['9.66','2026-12-05',{tr:['Paylaşım kartı: QR kodu ve alt bölüm düzgün hizalandı; seviye ve günün sorusu kutuları kaldırıldı (4 kutu), kayıt tarihi notu sadeleşti'],ko:['공유 카드: QR 코드와 아래 부분을 깔끔하게 정렬, 덩이 레벨·오늘의 퀴즈 정답 칸 삭제 (4칸), 기록 시작일 문구 간소화']}],
@@ -2167,6 +2168,11 @@ if(inApp&&!standalone&&(isAndroid||/KAKAOTALK/i.test(ua))){
   const host=$('intro');if(host&&!host.hidden){host.appendChild(bar);bar.addEventListener('click',e=>e.stopPropagation());requestAnimationFrame(()=>bar.classList.add('on'))}
   bar.querySelector('.pbx').onclick=()=>{bar.classList.remove('on');setTimeout(()=>bar.remove(),300);try{localStorage.setItem('playBarHide',String(Date.now()+7*864e5))}catch(e){}};
  }}
+// Resmî olmayan kopya uyarısı (복제 사이트 경고)
+{const OFFICIAL='https://jindam1799.github.io/korece_Turkce_TOPIK/',okHost=['jindam1799.github.io','localhost','127.0.0.1',''];
+ if(!okHost.includes(location.hostname)){const ko=S.lang==='ko',d=document.createElement('div');d.className='offc';
+  d.innerHTML=(ko?'⚠ 덩이 공식 사이트가 아니에요. 공식 주소: ':"⚠ Burası Deongi'nin resmî sitesi değil. Resmî adres: ")+`<a href="${OFFICIAL}">jindam1799.github.io/korece_Turkce_TOPIK</a>`;
+  document.body.appendChild(d)}}
 // Ana ekrana ekleme
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});

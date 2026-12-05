@@ -1,3 +1,4 @@
+/* © 2026 JINDAM LANGUAGE LAB (WONJU) · Kelime verisi: Aslıhan Erdoğan · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* TOPIK Ⅱ sınav kelimeleri — Aslıhan Erdoğan'ın derlediği liste (yaklaşık 15 TOPIK Ⅱ sınavının okuma bölümlerinden).
    #54–#66: Aslı'nın 3–4. seviye ek listesi (tools/topik2_34.txt).
    Konu bölümleri (경제, 감정, 의성어·의태어, 건강, 과학 기술): tools/topik2_topics.txt.

@@ -1,3 +1,4 @@
+/* © 2026 JINDAM LANGUAGE LAB (WONJU) · Kelime verisi: Aslıhan Erdoğan · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* TOPIK Ⅰ kelimeleri (1671). Anlamların bir kısmı Aslı'nın kontrol ettiği seviyelerden alınmıştır.
    tools/build_topik1.py ile üretilir — elle düzenlemeyin. */
 (window.LEVELS=window.LEVELS||[]).push({id:'TOPIK1',name:'TOPIK Ⅰ',nameKo:'TOPIK Ⅰ',text:`

@@ -1,3 +1,4 @@
+/* © 2026 JINDAM LANGUAGE LAB (WONJU) · Kelime verisi: Aslıhan Erdoğan · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* B2.2 · Kaynak: Aslıhan Erdoğan, KOREAN VOCAB (Sejong) · 짝꿍어휘: Wonju */
 (window.LEVELS=window.LEVELS||[]).push({id:'B2.2',name:'B2.2',text:`
 #사람·관계·성격 (insanlar, ilişkiler, kişilik)

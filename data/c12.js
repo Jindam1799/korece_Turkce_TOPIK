@@ -1,3 +1,4 @@
+/* © 2026 JINDAM LANGUAGE LAB (WONJU) · Kelime verisi: Aslıhan Erdoğan · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* C1–C2 · Kaynak: Aslı'nın gönderdiği C1–C2 kelime listesi + 42 + 83 ek ileri kelime (2026-12-05: alt seviyelerle çakışan 183 ve temel düzeydeki 241 kelime çıkarıldı → 476; ardından Sejong Hakdang 6A/6B, SNU 5A/5B ve 문화가 있는 한국어 읽기 5–6 temalarına göre 1024 ileri düzey kelime eklendi (toplam 1500)) · konulara göre bölümler · tüm kelimelerde 짝꿍어휘 */
 (window.LEVELS=window.LEVELS||[]).push({id:'C1-C2',name:'C1–C2',nameKo:'C1–C2',text:`
 #사람·관계·성격 (insanlar, ilişkiler, kişilik)

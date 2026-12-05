@@ -1,3 +1,4 @@
+/* © 2026 JINDAM LANGUAGE LAB (WONJU) · Kelime verisi: Aslıhan Erdoğan · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* Günün Quiz'i · 오늘의 퀴즈 — atasözü, dört heceli deyim, Kore kültürü, Türkiye–Kore
  * prov: q(boşluklu), a(doğru), o(4 seçenek, a dahil), full, tr/ko(anlam), eq(benzer Türk atasözü, varsa)
  * idiom: k(한글), h(漢字), tr/ko(anlam)  → seçenekler diğer deyimlerin anlamlarından

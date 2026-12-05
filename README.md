@@ -1,7 +1,12 @@
-# 덩어리숲 · Korece Kelime Ormanı
+# 덩이 (Deongi) · Korece Öğren & TOPIK
 
-튀르키예 친구들을 위한 한국어 단어 게임. © 2026 Wonju (원주)
-Türk arkadaşlar için Korece kelime oyunu.
+튀르키예 친구들을 위한 한국어 단어 게임. Türk arkadaşlar için Korece kelime oyunu.
+
+> **© 2026 JINDAM LANGUAGE LAB (WONJU). All rights reserved. · Tüm hakları saklıdır. · 무단 복제·재배포 금지**
+> 이 저장소는 무료 사이트 운영을 위해 공개되어 있을 뿐 오픈소스가 아닙니다. 코드·단어 자료·그림·음악을 허락 없이 복제하거나 앱·사이트로 재배포할 수 없습니다. 자세한 내용: [LICENSE](LICENSE)
+> Bu depo açık kaynak değildir; izinsiz kopyalanamaz ve yeniden yayınlanamaz.
+>
+> 공식 사이트 · Resmî site: https://jindam1799.github.io/korece_Turkce_TOPIK/ · 공식 앱 · Resmî uygulama: Google Play `com.jindamlab.deongi`
 
 ▶ https://jindam1799.github.io/korece_Turkce_TOPIK/
 

@@ -1,3 +1,4 @@
+/* © 2026 JINDAM LANGUAGE LAB (WONJU) · Kelime verisi: Aslıhan Erdoğan · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* A1–A2 · Kaynak: Aslıhan Erdoğan, KOREAN VOCAB (Sejong) · 짝꿍어휘: Wonju
  * Satır biçimi:  kelime | Türkçe anlam | eş kelime=anlam ; eş kelime=anlam
  * "#" ile başlayan satır yeni bir bölüm (단원) başlatır.
