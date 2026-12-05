@@ -1,7 +1,7 @@
 # 검수 반영 보고서 (2026-12-05)
 
-파일: /mnt/user-data/uploads/cf98a61e-deongeori-kontrol-20261205-1116.json
-맞음 240 · 고침 195 · 뺌 0
+파일: /mnt/user-data/uploads/be94bb44-deongeori-kontrol-20261205-1248.json
+맞음 306 · 고침 253 · 뺌 0
 
 
 ## C1-C2
@@ -100,69 +100,79 @@
 - ✏️ **선풍적**: fırtına gibi, büyük yankı uyandıran → fırtına gibi, büyük yankı uyandıran
 - ✏️ **유서가 깊다**: köklü bir geçmişe sahip olmak → köklü bir geçmişe sahip olmak
 - ✏️ **사치스럽다**: şatafatlı, gösterişli, savurgan olmak → şatafatlı, gösterişli, savurgan olmak
-- ✏️ **유기농**: organik → organik (tarım, üretim)
+- ✏️ **유기농**: organik (tarım, üretim) → organik (tarım, üretim)
 - ✏️ **향신료**: baharat → baharat
-- ✏️ **숙성되다**: olgunlaşmak, dinlenmek (yiyecek) → olgunlaşmak, fermente olmak
+- ✏️ **숙성되다**: olgunlaşmak, fermente olmak → olgunlaşmak, fermente olmak
 - ✏️ **바가지**: kazık (fahiş fiyat), kepçe, su tası → kazık (fahiş fiyat), kepçe, su tası
 - ✏️ **시중**: piyasa → piyasa
-- ✏️ **과시하다**: gösteriş yapmak → gösteriş yapmak (yetenek, güç, zenginlik vb.)
+- ✏️ **과시하다**: gösteriş yapmak (yetenek, güç, zenginlik vb.) → gösteriş yapmak (yetenek, güç, zenginlik vb.)
 - ✏️ **유행에 뒤처지다**: modanın gerisinde kalmak → modanın gerisinde kalmak
-- ✏️ **구매욕**: satın alma isteği → satın alma isteği/arzusu
-- ✏️ **불매 운동**: boykot → boykot, satın almama eylemi
-- ✏️ **판촉**: satış promosyonu → satış teşviki, kampanyası
+- ✏️ **구매욕**: satın alma isteği/arzusu → satın alma isteği/arzusu
+- ✏️ **불매 운동**: boykot, satın almama eylemi → boykot, satın almama eylemi
+- ✏️ **판촉**: satış teşviki, kampanyası → satış teşviki, kampanyası
 - ✏️ **할인 행사**: indirim kampanyası → indirim kampanyası
 - ✏️ **소유**: sahiplik, mülkiyet → sahiplik, mülkiyet
-- ✏️ **허영심**: kendini beğenmişlik, gösteriş merakı → gösteriş merakı, boş gurur, kibir
-- ✏️ **합리적 소비**: akılcı tüketim → bilinçli ve akılcı tüketim
+- ✏️ **허영심**: gösteriş merakı, boş gurur, kibir → gösteriş merakı, boş gurur, kibir
+- ✏️ **합리적 소비**: bilinçli ve akılcı tüketim → bilinçli ve akılcı tüketim
 - ✏️ **학문**: ilim, bilim dalı, akademik bilgi → ilim, bilim dalı, akademik bilgi
 - ✏️ **감상문**: izlenim yazısı, bir eser hakkındaki duygu ve düşünceleri anlatan yazı → izlenim yazısı, bir eser hakkındaki duygu ve düşünceleri anlatan yazı
-- ✏️ **교육열**: eğitim tutkusu → eğitime verilen önem, eğitim tutkusu
+- ✏️ **교육열**: eğitime verilen önem, eğitim tutkusu → eğitime verilen önem, eğitim tutkusu
 - ✏️ **창의력**: yaratıcılık → yaratıcılık
 - ✏️ **문해력**: okuryazarlık (anlama becerisi) → okuryazarlık (anlama becerisi)
 - ✏️ **표절**: intihal → intihal
-- ✏️ **인용하다**: alıntı yapmak → alıntı yapmak, atıfta bulunmak
-- ✏️ **출처**: kaynak → kaynak (bilginin alındığı yer)
-- ✏️ **가설**: hipotez → hipotez, varsayım
-- ✏️ **결론을 도출하다**: sonuç çıkarmak → sonuç çıkarmak, sonuca varmak
-- ✏️ **학벌**: okul kökeni (diploma prestiji) → eğitim geçmişi (diploma prestiji)
+- ✏️ **인용하다**: alıntı yapmak, atıfta bulunmak → alıntı yapmak, atıfta bulunmak
+- ✏️ **출처**: kaynak (bilginin alındığı yer) → kaynak (bilginin alındığı yer)
+- ✏️ **가설**: hipotez, varsayım → hipotez, varsayım
+- ✏️ **결론을 도출하다**: sonuç çıkarmak, sonuca varmak → sonuç çıkarmak, sonuca varmak
+- ✏️ **학벌**: eğitim geçmişi (diploma prestiji) → eğitim geçmişi (diploma prestiji)
 - ✏️ **조기 교육**: erken eğitim → erken eğitim
 - ✏️ **경영**: işletme/yönetim → işletme/yönetim
 - ✏️ **용건**: iş, konu, mesele (görüşme veya gelme amacı) → iş, konu, mesele (görüşme veya gelme amacı)
-- ✏️ **기업 경영**: şirket yönetimi → şirket/işletme yönetimi
-- ✏️ **접목하다**: birleştirmek, aşılamak (iki alanı) → birleştirmek, harmanlamak (iki alanı)
-- ✏️ **보상하다**: tazmin etmek, ödüllendirmek → tazmin etmek, karşılığını vermek
-- ✏️ **창업**: girişim kurma, iş kurma → iş kurma, girişimcilik
-- ✏️ **정규직**: kadrolu, sürekli çalışan → tam zamanlı, kadrolu
-- ✏️ **비정규직**: sözleşmeli, geçici çalışan → sözleşmeli, geçici
+- ✏️ **기업 경영**: şirket/işletme yönetimi → şirket/işletme yönetimi
+- ✏️ **접목하다**: birleştirmek, harmanlamak (iki alanı) → birleştirmek, harmanlamak (iki alanı)
+- ✏️ **보상하다**: tazmin etmek, karşılığını vermek → tazmin etmek, karşılığını vermek
+- ✏️ **창업**: iş kurma, girişimcilik → iş kurma, girişimcilik
+- ✏️ **정규직**: tam zamanlı, kadrolu → tam zamanlı, kadrolu
+- ✏️ **비정규직**: sözleşmeli, geçici → sözleşmeli, geçici
 - ✏️ **노사**: işçi ve işveren → işçi ve işveren
-- ✏️ **생산성**: verimlilik → verimlilik, üretkenlik
-- ✏️ **임금 체불**: maaşın ödenmemesi → maaşın ödenmemesi, ücret gecikmesi
+- ✏️ **생산성**: verimlilik, üretkenlik → verimlilik, üretkenlik
+- ✏️ **임금 체불**: maaşın ödenmemesi, ücret gecikmesi → maaşın ödenmemesi, ücret gecikmesi
 - ✏️ **이직률**: işten ayrılma oranı → işten ayrılma oranı
 - ✏️ **대가**: bedel, karşılık → bedel, karşılık
 - ✏️ **이해관계**: çıkar ilişkisi → çıkar ilişkisi
-- ✏️ **불황**: durgunluk (ekonomik) → (ekonomik) durgunluk
-- ✏️ **호황**: refah dönemi, canlılık (ekonomik) → (ekonomik) canlılık, refah
+- ✏️ **불황**: (ekonomik) durgunluk → (ekonomik) durgunluk
+- ✏️ **호황**: (ekonomik) canlılık, refah → (ekonomik) canlılık, refah
 - ✏️ **인플레이션**: enflasyon → enflasyon
 - ✏️ **경기 침체**: ekonomik durgunluk, resesyon → ekonomik durgunluk, resesyon
 - ✏️ **물가 상승률**: enflasyon oranı → enflasyon oranı
-- ✏️ **빈부 격차**: gelir uçurumu, zengin-yoksul farkı → gelir eşitsizliği, gelir dağılımı adaletsizliği
-- ✏️ **인하하다**: indirmek (fiyat, faiz) → düşürmek, aşağı çekmek (fiyat, faiz)
+- ✏️ **빈부 격차**: gelir eşitsizliği, gelir dağılımı adaletsizliği → gelir eşitsizliği, gelir dağılımı adaletsizliği
+- ✏️ **인하하다**: düşürmek, aşağı çekmek (fiyat, faiz) → düşürmek, aşağı çekmek (fiyat, faiz)
 - ✏️ **외화**: döviz → döviz
-- ✏️ **수출액**: ihracat tutarı → ihracat tutarı, ihracat hacmi
+- ✏️ **수출액**: ihracat tutarı, ihracat hacmi → ihracat tutarı, ihracat hacmi
 - ✏️ **세수**: vergi geliri → vergi geliri
-- ✏️ **폭락하다**: sert düşüş yaşamak, çakılmak → ani/sert düşüş yaşamak, çakılmak (fiyat vb.)
+- ✏️ **폭락하다**: ani/sert düşüş yaşamak, çakılmak (fiyat vb.) → ani/sert düşüş yaşamak, çakılmak (fiyat vb.)
 - ✏️ **공공요금**: kamu hizmet ücretleri → kamu hizmet ücretleri
 - ✏️ **생계**: geçim → geçim
-- ✏️ **저성장**: düşük büyüme → düşük büyüme (ekonomi vb.)
+- ✏️ **저성장**: düşük büyüme (ekonomi vb.) → düşük büyüme (ekonomi vb.)
 - ✏️ **경제 성장률**: ekonomik büyüme oranı → ekonomik büyüme oranı
-- ✏️ **둔화되다**: yavaşlamak → yavaşlamak (ekonomi vb.)
-- ✏️ **경기 부양**: ekonomiyi canlandırma → ekonomik canlandırma
-- ✏️ **독점**: tekel → tekel, tekelcilik
-- ✏️ **보조금**: sübvansiyon, devlet desteği → mali teşvik, devlet desteği
-- ✏️ **보호 무역**: korumacı ticaret → ticari korumacılık, yerli üretimi koruma
-- ✏️ **수출입**: ihracat ve ithalat → ihracat ve ithalat, dış ticaret
-- ✏️ **다변화**: çeşitlendirme → çeşitlendirme (ürün, pazar vb.)
-- ✏️ **소비 심리 위축**: tüketici güveninin daralması → tüketici güveninin sarsılması/azalması
+- ✏️ **둔화되다**: yavaşlamak (ekonomi vb.) → yavaşlamak (ekonomi vb.)
+- ✏️ **경기 부양**: ekonomik canlandırma → ekonomik canlandırma
+- ✏️ **독점**: tekel, tekelcilik → tekel, tekelcilik
+- ✏️ **보조금**: mali teşvik, devlet desteği → mali teşvik, devlet desteği
+- ✏️ **보호 무역**: ticari korumacılık, yerli üretimi koruma → ticari korumacılık, yerli üretimi koruma
+- ✏️ **수출입**: ihracat ve ithalat, dış ticaret → ihracat ve ithalat, dış ticaret
+- ✏️ **다변화**: çeşitlendirme (ürün, pazar vb.) → çeşitlendirme (ürün, pazar vb.)
+- ✏️ **소비 심리 위축**: tüketici güveninin sarsılması/azalması → tüketici güveninin sarsılması/azalması
+- ✏️ **가처분 소득**: harcanabilir gelir → harcanabilir gelir (vergi/kesinti sonrası kalan)
+- ✏️ **경제 활동 인구**: ekonomik olarak aktif nüfus → iş gücü/ekonomik olarak aktif nüfus
+- ✏️ **노동 시장**: iş gücü piyasası → iş gücü piyasası
+- ✏️ **소상공인**: küçük esnaf → küçük esnaf/küçük ölçekli işletme
+- ✏️ **대기업 중심**: büyük şirket odaklı → büyük şirket odaklı
+- ✏️ **경공업**: hafif sanayi → hafif sanayi (tekstil, gıda vb.)
+- ✏️ **중공업**: ağır sanayi → ağır sanayi (gemi, çelik vb.)
+- ✏️ **섬유 산업**: tekstil sanayisi → tekstil sanayisi
+- ✏️ **경상 수지**: cari işlemler dengesi → cari işlemler dengesi
+- ✏️ **긴축 재정**: kemer sıkma politikası → kemer sıkma politikası/mali sıkılaştırma
 - ✏️ **경계**: sınır, ayrım, tetikte olma, ihtiyatlı davranma → sınır, ayrım , tetikte olma, ihtiyatlı davranma
 - ✏️ **공적**: kamusal, resmî → kamusal, resmî
 - ✏️ **성립**: oluşma/kurulma/geçerli olma → oluşma/kurulma/geçerli olma
@@ -171,6 +181,54 @@
 - ✏️ **제도**: sistem, düzen (kurumsal) → sistem, düzen (kurumsal)
 - ✏️ **구속**: tutuklama, kısıtlama → tutuklama, kısıtlama
 - ✏️ **도입**: getirme, uygulamaya koyma → getirme, uygulamaya koyma
+- ✏️ **임명되다**: atanmak → atanmak, göreve getirilmek
+- ✏️ **국정**: devlet işleri → devlet işleri/ülke yönetimi
+- ✏️ **야당**: muhalefet partisi → muhalefet partisi/muhalefet
+- ✏️ **민주화**: demokratikleşme → demokratikleşme
+- ✏️ **쟁취하다**: mücadeleyle elde etmek → mücadele ederek kazanmak/elde etmek
+- ✏️ **정권**: iktidar, hükümet (dönemi) → iktidar, siyasi yönetim
+- ✏️ **장악하다**: ele geçirmek, hâkim olmak → ele geçirmek, hâkimiyet altına almak
+- ✏️ **침해하다**: ihlal etmek → ihlal etmek, çiğnemek (hak, özgürlük vb.)
+- ✏️ **여론 조사**: kamuoyu yoklaması → kamuoyu araştırması/yoklaması
+- ✏️ **지지율**: destek oranı → destek oranı (siyasi)
+- ✏️ **저출생**: düşük doğum oranı → düşük doğum oranı
+- ✏️ **판결**: karar, hüküm (mahkeme) → mahkeme kararı, hüküm
+- ✏️ **피해자**: mağdur → mağdur, zarar gören kişi
+- ✏️ **가해자**: fail, zarar veren → fail, zarar veren kişi
+- ✏️ **준수하다**: uymak (kurala) → uymak (kural, yasa vb.)
+- ✏️ **공정하다**: adil, hakkaniyetli olmak → adil, hakkaniyetli olmak
+- ✏️ **부패**: yolsuzluk, çürüme → yolsuzluk, yozlaşma
+- ✏️ **비리**: usulsüzlük → usulsüzlük, yolsuzluk
+- ✏️ **협상**: müzakere → müzakere
+- ✏️ **결렬되다**: çıkmaza girmek, bozulmak (görüşme) → bozulmak / sonuçsuz kalmak (anlaşma, müzakere)
+- ✏️ **동맹**: ittifak → ittifak, müttefiklik
+- ✏️ **분쟁**: uyuşmazlık, çatışma → anlaşmazlık / uyuşmazlık / çatışma
+- ✏️ **성차별**: cinsiyet ayrımcılığı → cinsiyet ayrımcılığı
+- ✏️ **인종 차별**: ırk ayrımcılığı → ırk ayrımcılığı, ırkçılık
+- ✏️ **사회 통합**: toplumsal bütünleşme → toplumsal bütünleşme/uyum
+- ✏️ **시민 단체**: sivil toplum kuruluşu → sivil toplum kuruluşu (STK)
+- ✏️ **공청회**: kamuya açık oturum → kamuya açık oturum
+- ✏️ **행정부**: yürütme → yürütme organı
+- ✏️ **삼권 분립**: güçler ayrılığı → kuvvetler ayrılığı (yasama, yürütme ve yargı)
+- ✏️ **탄압하다**: baskı uygulamak → baskı altına almak/sindirmek
+- ✏️ **항의하다**: protesto etmek, itiraz etmek → protesto etmek, itiraz etmek
+- ✏️ **검문하다**: kimlik kontrolü yapmak → kimlik veya araç kontrolü (güvenlik)
+- ✏️ **증언하다**: tanıklık etmek → tanıklık etmek, ifade vermek
+- ✏️ **배심원**: jüri üyesi → jüri üyesi (mahkeme)
+- ✏️ **형벌**: ceza (yasal) → hukuki ceza/yaptırım
+- ✏️ **무죄**: suçsuz, beraat → suçsuzluk/masumiyet (mahkeme)
+- ✏️ **유죄**: suçlu → suçluluk/suçlu bulunma (mahkeme)
+- ✏️ **혐의**: şüphe, suçlama → suç şüphesi, suçlama
+- ✏️ **여론이 들끓다**: kamuoyu kaynamak → kamuoyunun öfkeyle çalkalanması
+- ✏️ **정경 유착**: siyaset-iş dünyası iç içeliği → siyaset-iş dünyası çıkar ilişkisi
+- ✏️ **창작물**: yaratıcı eser → yaratıcı eser, özgün yapıt
+- ✏️ **집필하다**: kaleme almak, yazmak → kaleme almak, yazmak
+- ✏️ **연재하다**: tefrika etmek, bölüm bölüm yayımlamak → bölüm bölüm yayımlamak, seri olarak yayımlamak
+- ✏️ **공감을 얻다**: beğeni ve anlayış kazanmak → empati kazanmak
+- ✏️ **서사**: anlatı → anlatı, kurgu, öyküleme (edebiyat)
+- ✏️ **은유**: eğretileme, metafor → metaforik, mecazi, simgesel
+- ✏️ **풍자**: hiciv → hiciv, alaycı eleştiri
+- ✏️ **고전**: klasik (eser) → klasik (eser)
 - ✏️ **평**: değerlendirme, eleştiri, yorum → değerlendirme, eleştiri, yorum
 - ✏️ **분포**: dağılım, yayılım (alan, kitle) → dağılım, yayılım (alan, kitle)
 - ✏️ **일대**: çevre, bölge, civar → çevre, bölge, civar

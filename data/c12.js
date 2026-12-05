@@ -455,23 +455,23 @@
 금융 위기|finans krizi|세계 금융 위기=küresel finans krizi;금융 위기를 겪다=finans krizi yaşamak
 화폐 가치|paranın değeri|화폐 가치가 떨어지다=paranın değeri düşmek;화폐 가치를 안정시키다=para değerini istikrara kavuşturmak
 소비 심리 위축|tüketici güveninin sarsılması/azalması|소비 심리가 위축되다=tüketici güveni azalmak;소비 심리 위축으로=harcama eğiliminin azalmasıyla
-가처분 소득|harcanabilir gelir|가처분 소득이 줄다=harcanabilir gelir azalmak;가처분 소득을 늘리다=harcanabilir geliri artırmak
+가처분 소득|harcanabilir gelir (vergi/kesinti sonrası kalan)|가처분 소득이 줄다=harcanabilir gelir azalmak;가처분 소득을 늘리다=harcanabilir geliri artırmak
 양극화 현상|kutuplaşma olgusu|소득 양극화 현상=gelir kutuplaşması;양극화 현상이 심해지다=kutuplaşma derinleşmek
-경제 활동 인구|ekonomik olarak aktif nüfus|경제 활동 인구가 줄다=aktif nüfus azalmak;경제 활동 인구 비율=aktif nüfus oranı
+경제 활동 인구|iş gücü/ekonomik olarak aktif nüfus|경제 활동 인구가 줄다=iş gücüne katılan nüfusun azalması;경제 활동 인구 비율=iş gücüne katılan nüfus oranı
 고용률|istihdam oranı|고용률이 오르다=istihdam oranı artmak;청년 고용률=genç istihdam oranı
 청년 실업|genç işsizliği|청년 실업 문제=genç işsizliği sorunu;청년 실업률=genç işsizlik oranı
-노동 시장|iş gücü piyasası|노동 시장이 경직되다=iş piyasası katılaşmak;노동 시장 개혁=iş piyasası reformu
-소상공인|küçük esnaf|소상공인을 지원하다=küçük esnafı desteklemek;소상공인 대출=küçük esnaf kredisi
+노동 시장|iş gücü piyasası|노동 시장이 경직되다=iş piyasası katılaşmak;노동 시장 개혁=iş gücü piyasası reformu
+소상공인|küçük esnaf/küçük ölçekli işletme|소상공인을 지원하다=küçük esnafı desteklemek;소상공인 대출=küçük esnaf kredisi
 자영업자|serbest meslek sahibi, esnaf|자영업자가 늘다=esnaf sayısı artmak;자영업자의 어려움=esnafın zorlukları
-대기업 중심|büyük şirket odaklı|대기업 중심 경제=büyük şirket odaklı ekonomi;대기업 중심 구조=holding merkezli yapı
-경공업|hafif sanayi|경공업이 발달하다=hafif sanayi gelişmek;경공업 제품=hafif sanayi ürünleri
-중공업|ağır sanayi|중공업 중심=ağır sanayi ağırlıklı;중공업을 육성하다=ağır sanayiyi geliştirmek
-섬유 산업|tekstil sanayisi|섬유 산업이 발달하다=tekstil sanayisi gelişmek;섬유 산업의 쇠퇴=tekstil sanayisinin gerilemesi
+대기업 중심|büyük şirket odaklı|대기업 중심 경제=büyük şirket odaklı ekonomi;대기업 중심 구조=büyük şirket merkezli yapı
+경공업|hafif sanayi (tekstil, gıda vb.)|경공업이 발달하다=hafif sanayi gelişmek;경공업 제품=hafif sanayi ürünleri
+중공업|ağır sanayi (gemi, çelik vb.)|중공업 중심=ağır sanayi ağırlıklı;중공업을 육성하다=ağır sanayiyi geliştirmek
+섬유 산업|tekstil sanayisi|섬유 산업이 발달하다=tekstil sanayisi gelişmek;섬유 산업의 쇠퇴=tekstil sektörü gerilemesi
 국민 소득|milli gelir|국민 소득이 증가하다=milli gelir artmak;1인당 국민 소득=kişi başına milli gelir
 선진국|gelişmiş ülke|선진국에 진입하다=gelişmiş ülkeler arasına girmek;선진국 수준=gelişmiş ülke seviyesi
 개발 도상국|gelişmekte olan ülke|개발 도상국을 지원하다=gelişmekte olan ülkeleri desteklemek;개발 도상국의 성장=gelişmekte olan ülkelerin büyümesi
-경상 수지|cari işlemler dengesi|경상 수지 흑자=cari fazla;경상 수지가 악화되다=cari denge kötüleşmek
-긴축 재정|kemer sıkma politikası|긴축 재정을 실시하다=kemer sıkmaya gitmek;긴축 재정 정책=kemer sıkma politikası
+경상 수지|cari işlemler dengesi|경상 수지 흑자=cari hesap fazlası;경상 수지가 악화되다=cari denge kötüleşmek
+긴축 재정|kemer sıkma politikası/mali sıkılaştırma|긴축 재정을 실시하다=kemer sıkmaya gitmek;긴축 재정 정책=kemer sıkma politikası
 #사회·정치·법 (toplum, siyaset, hukuk)
 갈등|çatışma, anlaşmazlık|갈등이 생기다=çatışma çıkmak;갈등을 해결하다=anlaşmazlığı çözmek
 경계|sınır, ayrım, tetikte olma, ihtiyatlı davranma|경계를 넘다=sınırı geçmek;경계가 모호하다=sınırları belirsiz olmak
@@ -539,90 +539,90 @@
 공약|seçim vaadi|공약을 내걸다=vaat vermek;공약을 지키다=vaadini tutmak
 당선되다|seçilmek|대통령에 당선되다=cumhurbaşkanı seçilmek;압도적으로 당선되다=ezici farkla seçilmek
 낙선하다|seçimi kaybetmek|선거에서 낙선하다=seçimde kaybetmek;아깝게 낙선하다=az farkla kaybetmek
-임명되다|atanmak|장관에 임명되다=bakan olarak atanmak;새로 임명되다=yeni atanmak
+임명되다|atanmak, göreve getirilmek|장관에 임명되다=bakan olarak atanmak;새로 임명되다=yeni atanmak
 임기|görev süresi|임기를 마치다=görev süresini tamamlamak;임기가 끝나다=görev süresi dolmak
-국정|devlet işleri|국정 운영=devlet yönetimi;국정을 책임지다=devlet işlerinden sorumlu olmak
+국정|devlet işleri/ülke yönetimi|국정 운영=devlet yönetimi;국정을 책임지다=devlet işlerinden sorumlu olmak
 여당|iktidar partisi|여당과 야당=iktidar ve muhalefet;여당 대표=iktidar partisi lideri
-야당|muhalefet partisi|야당의 반발=muhalefetin tepkisi;야당 의원=muhalefet milletvekili
+야당|muhalefet partisi/muhalefet|야당의 반발=muhalefetin tepkisi;야당 의원=muhalefet milletvekili
 국회|meclis, parlamento|국회 의원=milletvekili;국회를 통과하다=meclisten geçmek
 법안|yasa tasarısı|법안을 발의하다=yasa tasarısı sunmak;법안이 통과되다=yasa tasarısı kabul edilmek
 개정하다|değiştirmek (yasa)|법을 개정하다=yasayı değiştirmek;헌법을 개정하다=anayasayı değiştirmek
 헌법|anayasa|헌법을 지키다=anayasaya uymak;헌법 재판소=Anayasa Mahkemesi
 민주주의|demokrasi|민주주의를 쟁취하다=demokrasiyi elde etmek;민주주의의 가치=demokrasinin değerleri
-민주화|demokratikleşme|민주화 운동=demokratikleşme hareketi;민주화를 이루다=demokratikleşmeyi sağlamak
-쟁취하다|mücadeleyle elde etmek|자유를 쟁취하다=özgürlüğü kazanmak;권리를 쟁취하다=hakkını mücadeleyle almak
+민주화|demokratikleşme|민주화 운동=demokratikleşme hareketi;민주화를 이루다=demokrasiye geçişi sağlamak
+쟁취하다|mücadele ederek kazanmak/elde etmek|자유를 쟁취하다=özgürlüğü kazanmak;권리를 쟁취하다=hakkını mücadeleyle almak
 시위|gösteri, protesto|시위가 벌어지다=protesto düzenlenmek;평화 시위=barışçıl gösteri
-정권|iktidar, hükümet (dönemi)|정권을 잡다=iktidarı ele geçirmek;정권이 바뀌다=iktidar değişmek
+정권|iktidar, siyasi yönetim|정권을 잡다=iktidarı ele geçirmek;정권이 바뀌다=iktidar değişmek
 통제하다|denetim altında tutmak, kontrol etmek|언론을 통제하다=basını denetim altına almak;출입을 통제하다=giriş çıkışı kontrol etmek
-장악하다|ele geçirmek, hâkim olmak|권력을 장악하다=gücü ele geçirmek;시장을 장악하다=piyasaya hâkim olmak
+장악하다|ele geçirmek, hâkimiyet altına almak|권력을 장악하다=iktidarı ele geçirmek;시장을 장악하다=piyasaya hâkim olmak
 검열|sansür|검열을 받다=sansüre uğramak;언론 검열=basın sansürü
 인권|insan hakları|인권을 보호하다=insan haklarını korumak;인권 침해=insan hakları ihlali
-침해하다|ihlal etmek|사생활을 침해하다=özel hayatı ihlal etmek;권리를 침해하다=hakkı çiğnemek
+침해하다|ihlal etmek, çiğnemek (hak, özgürlük vb.)|사생활을 침해하다=özel hayatı ihlal etmek;권리를 침해하다=hakları ihlal etmek
 사생활|özel hayat|사생활 보호=özel hayatın korunması;사생활을 존중하다=özel hayata saygı göstermek
 표현의 자유|ifade özgürlüğü|표현의 자유를 보장하다=ifade özgürlüğünü güvence altına almak;표현의 자유를 제한하다=ifade özgürlüğünü kısıtlamak
-여론 조사|kamuoyu yoklaması|여론 조사 결과=anket sonucu;여론 조사를 실시하다=kamuoyu yoklaması yapmak
-지지율|destek oranı|지지율이 오르다=destek oranı yükselmek;지지율이 하락하다=destek oranı düşmek
+여론 조사|kamuoyu araştırması/yoklaması|여론 조사 결과=kamuoyu araştırması sonucu;여론 조사를 실시하다=kamuoyu yoklaması yapmak
+지지율|destek oranı (siyasi)|지지율이 오르다=destek oranı yükselmek;지지율이 하락하다=destek oranı düşmek
 사각지대|kör nokta (ihmal edilen alan)|복지 사각지대=sosyal yardımın ulaşmadığı kesim;사각지대를 없애다=kör noktaları gidermek
 취약 계층|kırılgan kesim, dezavantajlı gruplar|취약 계층을 지원하다=dezavantajlı kesimi desteklemek;사회적 취약 계층=toplumun kırılgan kesimi
-저출생|düşük doğum oranı|저출생 문제=düşük doğum oranı sorunu;저출생 대책=doğum oranını artırma tedbirleri
+저출생|düşük doğum oranı|저출생 문제=düşük doğum oranı sorunu;저출생 대책=düşük doğum oranını artırma tedbirleri
 다문화|çok kültürlülük|다문화 가정=çok kültürlü aile;다문화 사회=çok kültürlü toplum
 이민|göç (ülke değiştirme)|이민을 가다=göç etmek;이민 정책=göç politikası
 난민|mülteci|난민을 수용하다=mülteci kabul etmek;난민 문제=mülteci sorunu
 혐오|nefret, tiksinti|혐오 표현=nefret söylemi;혐오를 조장하다=nefreti körüklemek
 편견을 깨다|önyargıyı kırmak|사회적 편견을 깨다=toplumsal önyargıyı kırmak;편견을 깨는 작품=önyargıları yıkan eser
 처벌|ceza, cezalandırma|처벌을 받다=ceza almak;처벌을 강화하다=cezaları ağırlaştırmak
-판결|karar, hüküm (mahkeme)|판결을 내리다=hüküm vermek;무죄 판결=beraat kararı
+판결|mahkeme kararı, hüküm|판결을 내리다=hüküm vermek;무죄 판결=beraat kararı
 재판|yargılama, dava|재판을 받다=yargılanmak;재판에서 이기다=davayı kazanmak
-피해자|mağdur|피해자를 보호하다=mağduru korumak;피해자 지원=mağdur desteği
-가해자|fail, zarar veren|가해자를 처벌하다=faili cezalandırmak;가해자와 피해자=fail ve mağdur
+피해자|mağdur, zarar gören kişi|피해자를 보호하다=mağduru korumak;피해자 지원=mağdur desteği
+가해자|fail, zarar veren kişi|가해자를 처벌하다=faili cezalandırmak;가해자와 피해자=fail ve mağdur
 고소하다|dava açmak, şikâyette bulunmak|명예 훼손으로 고소하다=hakaretten dava açmak;경찰에 고소하다=polise şikâyette bulunmak
 위반하다|ihlal etmek, çiğnemek|법을 위반하다=yasayı çiğnemek;교통 법규를 위반하다=trafik kurallarını ihlal etmek
-준수하다|uymak (kurala)|법규를 준수하다=kurallara uymak;안전 수칙을 준수하다=güvenlik kurallarına uymak
-공정하다|adil, hakkaniyetli olmak|공정한 경쟁=adil rekabet;공정하게 처리하다=adil biçimde halletmek
-부패|yolsuzluk, çürüme|부패를 척결하다=yolsuzluğu kökünden sökmek;부패한 정치인=yozlaşmış politikacı
-비리|usulsüzlük|비리를 저지르다=usulsüzlük yapmak;비리가 드러나다=usulsüzlük ortaya çıkmak
+준수하다|uymak (kural, yasa vb.)|법규를 준수하다=kurallara uymak;안전 수칙을 준수하다=güvenlik kurallarına uymak
+공정하다|adil, hakkaniyetli olmak|공정한 경쟁=adil rekabet;공정하게 처리하다=tarafsızca sonuçlandırmak
+부패|yolsuzluk, yozlaşma|부패를 척결하다=yolsuzluğu ortadan kaldırmak;부패한 정치인=yozlaşmış politikacı
+비리|usulsüzlük, yolsuzluk|비리를 저지르다=yolsuzluk yapmak;비리가 드러나다=yolsuzluğun ortaya çıkması
 외교|diplomasi|외교 관계=diplomatik ilişkiler;외교 정책=dış politika
-협상|müzakere|협상을 벌이다=müzakere yürütmek;협상이 결렬되다=müzakereler çıkmaza girmek
-결렬되다|çıkmaza girmek, bozulmak (görüşme)|회담이 결렬되다=görüşmeler bozulmak;협상이 결렬되다=müzakere sonuçsuz kalmak
+협상|müzakere|협상을 벌이다=müzakere yürütmek;협상이 결렬되다=müzakerelerin sonuçsuz kalması
+결렬되다|bozulmak / sonuçsuz kalmak (anlaşma, müzakere)|회담이 결렬되다=görüşmeler bozulmak;협상이 결렬되다=müzakere sonuçsuz kalmak
 제재|yaptırım|제재를 가하다=yaptırım uygulamak;경제 제재=ekonomik yaptırım
-동맹|ittifak|동맹을 맺다=ittifak kurmak;동맹국=müttefik ülke
-분쟁|uyuşmazlık, çatışma|국제 분쟁=uluslararası anlaşmazlık;분쟁을 해결하다=uyuşmazlığı çözmek
+동맹|ittifak, müttefiklik|동맹을 맺다=ittifak kurmak;동맹국=müttefik ülke
+분쟁|anlaşmazlık / uyuşmazlık / çatışma|국제 분쟁=uluslararası anlaşmazlık;분쟁을 해결하다=uyuşmazlığı çözmek
 안보|güvenlik (ulusal)|국가 안보=ulusal güvenlik;안보를 강화하다=güvenliği güçlendirmek
 고령 사회|yaşlı toplum|고령 사회에 진입하다=yaşlı toplum aşamasına girmek;고령 사회 대책=yaşlanan topluma yönelik önlemler
 세대 갈등|kuşak çatışması|세대 갈등을 해소하다=kuşak çatışmasını gidermek;세대 갈등이 심해지다=kuşak çatışması artmak
 성 평등|cinsiyet eşitliği|성 평등을 실현하다=cinsiyet eşitliğini sağlamak;성 평등 정책=cinsiyet eşitliği politikası
-성차별|cinsiyet ayrımcılığı|성차별을 없애다=cinsiyet ayrımcılığını ortadan kaldırmak;성차별적 발언=cinsiyetçi söz
-인종 차별|ırk ayrımcılığı|인종 차별에 반대하다=ırkçılığa karşı çıkmak;인종 차별 문제=ırkçılık sorunu
-사회 통합|toplumsal bütünleşme|사회 통합을 이루다=toplumsal bütünleşmeyi sağlamak;사회 통합 정책=uyum politikası
+성차별|cinsiyet ayrımcılığı|성차별을 없애다=cinsiyet ayrımcılığını ortadan kaldırmak;성차별적 발언=cinsiyetçi söylem
+인종 차별|ırk ayrımcılığı, ırkçılık|인종 차별에 반대하다=ırkçılığa karşı çıkmak;인종 차별 문제=ırkçılık sorunu
+사회 통합|toplumsal bütünleşme/uyum|사회 통합을 이루다=toplumsal bütünleşmeyi sağlamak;사회 통합 정책=toplumsal uyum politikası
 시민 의식|vatandaşlık bilinci|시민 의식을 높이다=vatandaşlık bilincini yükseltmek;성숙한 시민 의식=olgun vatandaşlık bilinci
-시민 단체|sivil toplum kuruluşu|시민 단체가 반발하다=sivil toplum kuruluşları tepki göstermek;시민 단체 활동=STK faaliyetleri
-공청회|kamuya açık oturum|공청회를 열다=kamuya açık oturum düzenlemek;공청회에서 의견을 듣다=oturumda görüş dinlemek
+시민 단체|sivil toplum kuruluşu (STK)|시민 단체가 반발하다=sivil toplum kuruluşları tepki göstermek;시민 단체 활동=STK faaliyetleri
+공청회|kamuya açık oturum|공청회를 열다=kamuya açık oturum düzenlemek;공청회에서 의견을 듣다=kamuya açık toplantıda görüşleri dinlemek
 입법|yasama|입법 기관=yasama organı;입법 절차=yasama süreci
 사법|yargı|사법 기관=yargı organı;사법 개혁=yargı reformu
-행정부|yürütme|행정부와 입법부=yürütme ve yasama;행정부 수반=yürütmenin başı
-삼권 분립|güçler ayrılığı|삼권 분립의 원칙=güçler ayrılığı ilkesi;삼권 분립을 지키다=güçler ayrılığını korumak
+행정부|yürütme organı|행정부와 입법부=yürütme ve yasama organları;행정부 수반=yürütmenin başı
+삼권 분립|kuvvetler ayrılığı (yasama, yürütme ve yargı)|삼권 분립의 원칙=kuvvetler ayrılığı ilkesi;삼권 분립을 지키다=kuvvetler ayrılığını korumak
 지방 자치|yerel yönetim (özerklik)|지방 자치 단체=yerel yönetim birimi;지방 자치 제도=yerel yönetim sistemi
 공권력|kamu gücü|공권력을 행사하다=kamu gücünü kullanmak;공권력 남용=kamu gücünün kötüye kullanılması
 남용하다|kötüye kullanmak|권력을 남용하다=gücü kötüye kullanmak;약물을 남용하다=ilacı kötüye kullanmak
-탄압하다|baskı uygulamak|언론을 탄압하다=basını baskı altına almak;시위대를 탄압하다=göstericilere baskı yapmak
-항의하다|protesto etmek, itiraz etmek|결정에 항의하다=karara itiraz etmek;거세게 항의하다=sert biçimde protesto etmek
+탄압하다|baskı altına almak/sindirmek|언론을 탄압하다=basını baskı altına almak;시위대를 탄압하다=göstericilere baskı yapmak
+항의하다|protesto etmek, itiraz etmek|결정에 항의하다=karara itiraz etmek;거세게 항의하다=sert bir şekilde protesto etmek
 진압하다|bastırmak (isyan)|시위를 진압하다=gösteriyi bastırmak;반란을 진압하다=isyanı bastırmak
-검문하다|kimlik kontrolü yapmak|도로에서 검문하다=yolda kontrol yapmak;검문을 받다=kontrolden geçirilmek
+검문하다|kimlik veya araç kontrolü (güvenlik)|도로에서 검문하다=yolda kontrol yapmak;검문을 받다=kontrolden geçirilmek
 목격하다|tanık olmak|사건을 목격하다=olaya tanık olmak;현장을 목격하다=olay yerini görmek
-증언하다|tanıklık etmek|법정에서 증언하다=mahkemede tanıklık etmek;생존자가 증언하다=hayatta kalan tanıklık etmek
-배심원|jüri üyesi|배심원 제도=jüri sistemi;배심원단=jüri heyeti
-형벌|ceza (yasal)|형벌을 받다=ceza almak;형벌이 무겁다=cezası ağır olmak
-무죄|suçsuz, beraat|무죄를 선고받다=beraat etmek;무죄를 주장하다=suçsuz olduğunu iddia etmek
-유죄|suçlu|유죄 판결=mahkûmiyet kararı;유죄가 인정되다=suçlu bulunmak
+증언하다|tanıklık etmek, ifade vermek|법정에서 증언하다=mahkemede tanıklık etmek;생존자가 증언하다=hayatta kalan kişinin tanıklık etmesi
+배심원|jüri üyesi (mahkeme)|배심원 제도=jüri sistemi;배심원단=jüri heyeti
+형벌|hukuki ceza/yaptırım|형벌을 받다=ceza almak;형벌이 무겁다=cezası ağır olmak
+무죄|suçsuzluk/masumiyet (mahkeme)|무죄를 선고받다=beraat etmek;무죄를 주장하다=suçsuz olduğunu iddia etmek
+유죄|suçluluk/suçlu bulunma (mahkeme)|유죄 판결=mahkûmiyet kararı;유죄가 인정되다=suçlu bulunmak
 명예 훼손|hakaret, itibar zedeleme|명예 훼손으로 고소하다=hakaret davası açmak;명예 훼손 혐의=hakaret suçlaması
-혐의|şüphe, suçlama|혐의를 받다=şüpheli olmak;혐의를 벗다=suçlamadan aklanmak
+혐의|suç şüphesi, suçlama|혐의를 받다=şüpheli olmak;혐의를 벗다=suçlamadan aklanmak
 공론화하다|kamuoyunda tartışmaya açmak|문제를 공론화하다=sorunu kamuoyuna taşımak;공론화 과정=kamusal tartışma süreci
-여론이 들끓다|kamuoyu kaynamak|사건으로 여론이 들끓다=olay yüzünden kamuoyu ayağa kalkmak;여론이 들끓는 상황=kamuoyunun öfkeli olduğu durum
+여론이 들끓다|kamuoyunun öfkeyle çalkalanması|사건으로 여론이 들끓다=olay yüzünden kamuoyu ayağa kalkmak;여론이 들끓는 상황=kamuoyunun öfkeli olduğu durum
 민심|halkın nabzı, halkın gönlü|민심을 얻다=halkın gönlünü kazanmak;민심이 떠나다=halk desteğini çekmek
 국정 감사|meclis denetimi|국정 감사를 하다=meclis denetimi yapmak;국정 감사에서 지적되다=meclis denetiminde eleştirilmek
 청원|dilekçe, kamu dilekçesi|국민 청원=halk dilekçesi;청원을 올리다=dilekçe vermek
 포퓰리즘|popülizm|포퓰리즘 정책=popülist politika;포퓰리즘을 경계하다=popülizme karşı dikkatli olmak
-정경 유착|siyaset-iş dünyası iç içeliği|정경 유착을 끊다=siyaset ile iş dünyası arasındaki çıkar bağını koparmak;정경 유착 비리=siyaset-iş yolsuzluğu
+정경 유착|siyaset-iş dünyası çıkar ilişkisi|정경 유착을 끊다=siyaset ile iş dünyası arasındaki çıkar bağını koparmak;정경 유착 비리=siyaset-iş yolsuzluğu
 #문화·예술·여가 (kültür, sanat, boş zaman)
 건축|inşaat, yapı|건축 양식=mimari tarz;건축가=mimar
 창작|yaratma (sanatsal eser)|창작 활동=yaratıcı faaliyet;창작 동화=özgün masal
@@ -641,21 +641,21 @@
 대중문화 산업|popüler kültür endüstrisi|대중문화 산업이 성장하다=popüler kültür endüstrisi büyümek;대중문화 산업의 발전=popüler kültür endüstrisinin gelişimi
 문화 콘텐츠|kültürel içerik|문화 콘텐츠를 수출하다=kültürel içerik ihraç etmek;문화 콘텐츠 산업=kültürel içerik sektörü
 저작권|telif hakkı|저작권을 침해하다=telif hakkını ihlal etmek;저작권을 보호하다=telif hakkını korumak
-창작물|yaratıcı eser|창작물을 발표하다=eserini yayımlamak;창작물의 가치=eserin değeri
-집필하다|kaleme almak, yazmak|소설을 집필하다=roman yazmak;집필에 몰두하다=yazmaya dalmak
-연재하다|tefrika etmek, bölüm bölüm yayımlamak|웹툰을 연재하다=webtoon'u bölüm bölüm yayımlamak;연재를 중단하다=yayını ara vermek
+창작물|yaratıcı eser, özgün yapıt|창작물을 발표하다=yaratıcı bir eser yayımlamak;창작물의 가치=yaratıcı eserin değeri
+집필하다|kaleme almak, yazmak|소설을 집필하다=roman yazmak;집필에 몰두하다=yazmaya kendini kaptırmak
+연재하다|bölüm bölüm yayımlamak, seri olarak yayımlamak|웹툰을 연재하다=webtoon'u bölüm bölüm yayımlamak;연재를 중단하다=seri yayımı durdurmak (geçici/kalıcı)
 구상하다|tasarlamak, kurgulamak|작품을 구상하다=eser tasarlamak;계획을 구상하다=plan kurgulamak
 호응을 얻다|ilgi ve destek görmek|독자들의 호응을 얻다=okurların ilgisini görmek;큰 호응을 얻다=büyük ilgi görmek
-공감을 얻다|beğeni ve anlayış kazanmak|많은 사람의 공감을 얻다=pek çok kişinin anlayışını kazanmak;공감을 얻는 이야기=insanlara dokunan hikâye
+공감을 얻다|empati kazanmak|많은 사람의 공감을 얻다=pek çok kişinin empatisini kazanmak;공감을 얻는 이야기=empati uyandıran hikaye
 문학|edebiyat|현대 문학=modern edebiyat;문학 작품=edebî eser
-서사|anlatı|서사 구조=anlatı yapısı;서사가 탄탄하다=anlatısı sağlam olmak
-은유|eğretileme, metafor|은유적 표현=metaforik ifade;은유를 사용하다=metafor kullanmak
-풍자|hiciv|사회를 풍자하다=toplumu hicvetmek;풍자 소설=hiciv romanı
+서사|anlatı, kurgu, öyküleme (edebiyat)|서사 구조=anlatı yapısı;서사가 탄탄하다=kurgusu sağlam olmak
+은유|metaforik, mecazi, simgesel|은유적 표현=mecazi ifade;은유를 사용하다=metafor kullanmak
+풍자|hiciv, alaycı eleştiri|사회를 풍자하다=toplumu hicvetmek;풍자 소설=hiciv romanı
 비평|eleştiri (sanat)|문학 비평=edebiyat eleştirisi;비평을 쓰다=eleştiri yazısı yazmak
 시대적 배경|tarihsel arka plan|소설의 시대적 배경=romanın tarihsel arka planı;시대적 배경을 반영하다=dönemin koşullarını yansıtmak
 독자|okur|독자의 반응=okur tepkisi;독자층=okur kitlesi
 출판|yayıncılık, basım|출판사=yayınevi;책을 출판하다=kitap yayımlamak
-고전|klasik (eser)|고전 문학=klasik edebiyat;고전을 읽다=klasikleri okumak
+고전|klasik (eser)|고전 문학=klasik edebiyat;고전을 읽다=klasik eser okumak
 명작|başyapıt|불후의 명작=ölümsüz başyapıt;명작으로 꼽히다=başyapıt sayılmak
 예술성|sanatsal değer|예술성을 인정받다=sanatsal değeri kabul görmek;예술성이 뛰어나다=sanatsal değeri yüksek olmak
 상업성|ticari yön|상업성을 띠다=ticari nitelik taşımak;예술성과 상업성=sanatsallık ve ticarilik
