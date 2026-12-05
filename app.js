@@ -1681,6 +1681,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.68','2026-12-05',{tr:["Android'de web'den açanlar için Google Play indirme çubuğu hazırlandı (yayınla birlikte açılacak)"],ko:['안드로이드에서 웹으로 연 사람에게 Google Play 받기 안내 바 준비 (정식 출시 때 켜짐)']}],
  ['9.67','2026-12-05',{tr:['Paylaşım kartı: düz üst kenarlı bilgi alanı, Deongi tamamen görünür; isim · seviye · aşama tek satırda'],ko:['공유 카드: 정보 창 윗부분을 일자로, 덩이가 가려지지 않게, 이름·레벨·단계를 한 줄로']}],
  ['9.66','2026-12-05',{tr:['Paylaşım kartı: QR kodu ve alt bölüm düzgün hizalandı; seviye ve günün sorusu kutuları kaldırıldı (4 kutu), kayıt tarihi notu sadeleşti'],ko:['공유 카드: QR 코드와 아래 부분을 깔끔하게 정렬, 덩이 레벨·오늘의 퀴즈 정답 칸 삭제 (4칸), 기록 시작일 문구 간소화']}],
  ['9.65','2026-12-05',{tr:['Günlük hedef herkes için 20 soru olarak sabitlendi'],ko:['오늘의 목표를 모두 20문제로 통일']}],
@@ -2154,6 +2155,18 @@ if(inApp&&!standalone&&(isAndroid||/KAKAOTALK/i.test(ua))){
  if(IS_SAMSUNG&&isAndroid&&!standalone&&!inApp&&fresh&&!/^#c/.test(location.hash)){
   let tried=false;try{tried=sessionStorage.getItem('toChromeS')==='1';sessionStorage.setItem('toChromeS','1')}catch(e){}
   if(!tried)setTimeout(()=>{location.href='intent://'+bare+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(URL0)+';end'},400)}}
+// Google Play çubuğu: Android'de uygulama yerine web'den (Chrome vb.) açanlara Play Store bağlantısı.
+// Yüklü uygulamada (TWA), ana ekran sürümünde ve uygulama içi tarayıcıda görünmez. Yayından önce kapalı:
+// config.js → playLive:true yapılınca açılır. Denemek için adresin sonuna ?play=1 eklenebilir.
+{const PLAY_ID='com.jindamlab.deongi',live=!!(window.SITE_CONFIG&&SITE_CONFIG.playLive),force=/[?&]play=1/.test(location.search);
+ let twa=false,hide=0;try{if(/^android-app:\/\//.test(document.referrer))sessionStorage.setItem('twa','1');twa=sessionStorage.getItem('twa')==='1';hide=+localStorage.getItem('playBarHide')||0}catch(e){}
+ if(isAndroid&&!standalone&&!twa&&!inApp&&(live||force)&&(force||Date.now()>hide)){
+  const ko=S.lang==='ko',bar=document.createElement('div');bar.className='playbar';bar.setAttribute('translate','no');
+  bar.innerHTML=`<img src="icons/icon-192.png" alt=""><div class="pbt"><b>${ko?'덩이 앱이 나왔어요!':'Deongi uygulaması çıktı!'}</b></div><a class="pbgo" href="https://play.google.com/store/apps/details?id=${PLAY_ID}&referrer=utm_source%3Dweb_bar" target="_blank" rel="noopener">▶ Google Play</a><button class="pbx" type="button" aria-label="${ko?'닫기':'Kapat'}">✕</button>`;
+  // yalnızca giriş ekranında (ana sayfa düğmelerini kapatmasın); dokunuş giriş ekranını kapatmasın
+  const host=$('intro');if(host&&!host.hidden){host.appendChild(bar);bar.addEventListener('click',e=>e.stopPropagation());requestAnimationFrame(()=>bar.classList.add('on'))}
+  bar.querySelector('.pbx').onclick=()=>{bar.classList.remove('on');setTimeout(()=>bar.remove(),300);try{localStorage.setItem('playBarHide',String(Date.now()+7*864e5))}catch(e){}};
+ }}
 // Ana ekrana ekleme
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});

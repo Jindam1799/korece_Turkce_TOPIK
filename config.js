@@ -10,5 +10,7 @@ window.SITE_CONFIG = {
   kakao: 'wj5298',
   kakaoOpen: 'https://open.kakao.com/o/szRGcEYi',
   instagram: 'turkce_gunlugum52',
-  asliYoutube: 'https://www.youtube.com/@gumguri_korean'
+  asliYoutube: 'https://www.youtube.com/@gumguri_korean',
+  // Google Play'de herkese açık yayın başlayınca true yapın: Android'de web'den açanlara "Google Play'de indir" çubuğu görünür
+  playLive: false
 };
