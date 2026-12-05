@@ -319,9 +319,9 @@ async function makeShareCard(kind){
   let vb=(a.match(/viewBox="([^"]+)"/)||[,'0 0 200 200'])[1].split(/[ ,]+/).map(Number),bbH=0;
   try{const hold=document.createElement('div');hold.style.cssText='position:fixed;left:-9999px;top:0;width:400px;height:400px;visibility:hidden';hold.innerHTML=a;document.body.appendChild(hold);
    const sv=hold.querySelector('svg'),bb=sv.getBBox();hold.remove();if(bb.width>10){bbH=bb.height;const m=bb.width*.04;vb=[bb.x-m,bb.y-m,bb.width+2*m,bb.height+2*m];a=a.replace(/viewBox="[^"]+"/,`viewBox="${vb.join(' ')}"`)}}catch(e){}
-  const room=ST+30-(kind==='me'?360:400);// sabit ölçek: Deongi büyüdükçe (bitki, aşama) kartta da büyük görünür; Lv.1 ≈ 333px
+  const room=ST-8-(kind==='me'?360:400);// sabit ölçek: Deongi büyüdükçe (bitki, aşama) kartta da büyük görünür; Lv.1 ≈ 333px
   let mh=Math.min(room,bbH?bbH*(kind==='me'?5.2:4.8):(kind==='me'?333:307)),mw=mh*vb[2]/vb[3];if(mw>W*.8){mw=W*.8;mh=mw*vb[3]/vb[2]}
-  const im=await svgImg(a,mw,mh);g.drawImage(im,(W-mw)/2,ST+30-mh,mw,mh)}catch(e){}
+  const im=await svgImg(a,mw,mh);g.drawImage(im,(W-mw)/2,ST-8-mh,mw,mh)}catch(e){}// tamamı görünsün, yaprağın üstünde dursun
  // konuşma balonu
  let p=praiseCur||['잘했어요!','Aferin sana!'];
  if(kind==='me')p=[`안녕! 나는 ${PN()}!`,`Merhaba! Ben ${PN()}!`];
@@ -336,9 +336,9 @@ async function makeShareCard(kind){
  // alt kart
  // sahnenin üstüne kayan yumuşak bir yaprak (ayrı yapıştırılmış kutu gibi durmasın)
  const px=56,py=ST-8,pw=W-112,ph=H-py-40;
- g.save();g.shadowColor='rgba(20,40,90,.32)';g.shadowBlur=40;g.shadowOffsetY=-8;g.fillStyle='#fffaf0';rrect(g,0,ST,W,H-ST+80,64);g.fill();g.restore();
- const gr=g.createLinearGradient(0,ST,0,ST+90);gr.addColorStop(0,'#fff6e2');gr.addColorStop(1,'#fffaf0');g.fillStyle=gr;rrect(g,0,ST,W,H-ST+80,64);g.fill();
- g.fillStyle='#e3d6b8';rrect(g,W/2-44,ST+16,88,8,4);g.fill();
+ g.save();g.shadowColor='rgba(20,40,90,.3)';g.shadowBlur=36;g.shadowOffsetY=-6;g.fillStyle='#fffaf0';g.fillRect(0,ST,W,H-ST);g.restore();
+ const gr=g.createLinearGradient(0,ST,0,ST+90);gr.addColorStop(0,'#fff6e2');gr.addColorStop(1,'#fffaf0');g.fillStyle=gr;g.fillRect(0,ST,W,H-ST);
+ g.fillStyle='#e2b75a';g.fillRect(0,ST,W,6);// düz üst kenar, ince altın çizgi
  const tile=async(x,y,w,h,val,lab,col,fl)=>{g.fillStyle='#fff';g.strokeStyle='#d8e2ef';g.lineWidth=3;rrect(g,x,y,w,h,30);g.fill();g.stroke();
   g.font=`900 ${val.length>6?50:62}px ${F}`;const vw=g.measureText(val).width,off=fl?24:0;g.fillStyle=col;g.fillText(val,x+w/2+off,y+h*.52,w-24-off*2);
   g.fillStyle='#5b6b85';g.font=`800 29px ${F}`;g.fillText(lab,x+w/2,y+h*.8,w-20);
@@ -1681,7 +1681,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.67','2026-12-05',{tr:['Paylaşım kartı: bilgiler sahnenin üstüne kayan yumuşak bir yaprakta; isim · seviye · aşama tek satırda'],ko:['공유 카드: 정보 창을 장면 위로 올라오는 시트 모양으로, 이름·레벨·단계를 한 줄로']}],
+ ['9.67','2026-12-05',{tr:['Paylaşım kartı: düz üst kenarlı bilgi alanı, Deongi tamamen görünür; isim · seviye · aşama tek satırda'],ko:['공유 카드: 정보 창 윗부분을 일자로, 덩이가 가려지지 않게, 이름·레벨·단계를 한 줄로']}],
  ['9.66','2026-12-05',{tr:['Paylaşım kartı: QR kodu ve alt bölüm düzgün hizalandı; seviye ve günün sorusu kutuları kaldırıldı (4 kutu), kayıt tarihi notu sadeleşti'],ko:['공유 카드: QR 코드와 아래 부분을 깔끔하게 정렬, 덩이 레벨·오늘의 퀴즈 정답 칸 삭제 (4칸), 기록 시작일 문구 간소화']}],
  ['9.65','2026-12-05',{tr:['Günlük hedef herkes için 20 soru olarak sabitlendi'],ko:['오늘의 목표를 모두 20문제로 통일']}],
  ['9.64','2026-12-05',{tr:["Aslı Hoca'nın kontrolü uygulandı: C1–C2'de 53 kelimenin anlamı ve eş kelimeleri iyileştirildi"],ko:['아슬르 선생님 검수 반영: C1–C2 단어 53개의 뜻과 짝꿍 표현 수정']}],
