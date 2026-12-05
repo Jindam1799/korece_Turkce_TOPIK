@@ -1,7 +1,7 @@
 # 검수 반영 보고서 (2026-12-05)
 
-파일: /mnt/user-data/uploads/be94bb44-deongeori-kontrol-20261205-1248.json
-맞음 306 · 고침 253 · 뺌 0
+파일: /mnt/user-data/uploads/896b77b1-deongeori-kontrol-20261205-1441_1.json
+맞음 433 · 고침 328 · 뺌 0
 
 
 ## C1-C2
@@ -163,16 +163,16 @@
 - ✏️ **수출입**: ihracat ve ithalat, dış ticaret → ihracat ve ithalat, dış ticaret
 - ✏️ **다변화**: çeşitlendirme (ürün, pazar vb.) → çeşitlendirme (ürün, pazar vb.)
 - ✏️ **소비 심리 위축**: tüketici güveninin sarsılması/azalması → tüketici güveninin sarsılması/azalması
-- ✏️ **가처분 소득**: harcanabilir gelir → harcanabilir gelir (vergi/kesinti sonrası kalan)
-- ✏️ **경제 활동 인구**: ekonomik olarak aktif nüfus → iş gücü/ekonomik olarak aktif nüfus
+- ✏️ **가처분 소득**: harcanabilir gelir (vergi/kesinti sonrası kalan) → harcanabilir gelir (vergi/kesinti sonrası kalan)
+- ✏️ **경제 활동 인구**: iş gücü/ekonomik olarak aktif nüfus → iş gücü/ekonomik olarak aktif nüfus
 - ✏️ **노동 시장**: iş gücü piyasası → iş gücü piyasası
-- ✏️ **소상공인**: küçük esnaf → küçük esnaf/küçük ölçekli işletme
+- ✏️ **소상공인**: küçük esnaf/küçük ölçekli işletme → küçük esnaf/küçük ölçekli işletme
 - ✏️ **대기업 중심**: büyük şirket odaklı → büyük şirket odaklı
-- ✏️ **경공업**: hafif sanayi → hafif sanayi (tekstil, gıda vb.)
-- ✏️ **중공업**: ağır sanayi → ağır sanayi (gemi, çelik vb.)
+- ✏️ **경공업**: hafif sanayi (tekstil, gıda vb.) → hafif sanayi (tekstil, gıda vb.)
+- ✏️ **중공업**: ağır sanayi (gemi, çelik vb.) → ağır sanayi (gemi, çelik vb.)
 - ✏️ **섬유 산업**: tekstil sanayisi → tekstil sanayisi
 - ✏️ **경상 수지**: cari işlemler dengesi → cari işlemler dengesi
-- ✏️ **긴축 재정**: kemer sıkma politikası → kemer sıkma politikası/mali sıkılaştırma
+- ✏️ **긴축 재정**: kemer sıkma politikası/mali sıkılaştırma → kemer sıkma politikası/mali sıkılaştırma
 - ✏️ **경계**: sınır, ayrım, tetikte olma, ihtiyatlı davranma → sınır, ayrım , tetikte olma, ihtiyatlı davranma
 - ✏️ **공적**: kamusal, resmî → kamusal, resmî
 - ✏️ **성립**: oluşma/kurulma/geçerli olma → oluşma/kurulma/geçerli olma
@@ -181,57 +181,109 @@
 - ✏️ **제도**: sistem, düzen (kurumsal) → sistem, düzen (kurumsal)
 - ✏️ **구속**: tutuklama, kısıtlama → tutuklama, kısıtlama
 - ✏️ **도입**: getirme, uygulamaya koyma → getirme, uygulamaya koyma
-- ✏️ **임명되다**: atanmak → atanmak, göreve getirilmek
-- ✏️ **국정**: devlet işleri → devlet işleri/ülke yönetimi
-- ✏️ **야당**: muhalefet partisi → muhalefet partisi/muhalefet
+- ✏️ **임명되다**: atanmak, göreve getirilmek → atanmak, göreve getirilmek
+- ✏️ **국정**: devlet işleri/ülke yönetimi → devlet işleri/ülke yönetimi
+- ✏️ **야당**: muhalefet partisi/muhalefet → muhalefet partisi/muhalefet
 - ✏️ **민주화**: demokratikleşme → demokratikleşme
-- ✏️ **쟁취하다**: mücadeleyle elde etmek → mücadele ederek kazanmak/elde etmek
-- ✏️ **정권**: iktidar, hükümet (dönemi) → iktidar, siyasi yönetim
-- ✏️ **장악하다**: ele geçirmek, hâkim olmak → ele geçirmek, hâkimiyet altına almak
-- ✏️ **침해하다**: ihlal etmek → ihlal etmek, çiğnemek (hak, özgürlük vb.)
-- ✏️ **여론 조사**: kamuoyu yoklaması → kamuoyu araştırması/yoklaması
-- ✏️ **지지율**: destek oranı → destek oranı (siyasi)
+- ✏️ **쟁취하다**: mücadele ederek kazanmak/elde etmek → mücadele ederek kazanmak/elde etmek
+- ✏️ **정권**: iktidar, siyasi yönetim → iktidar, siyasi yönetim
+- ✏️ **장악하다**: ele geçirmek, hâkimiyet altına almak → ele geçirmek, hâkimiyet altına almak
+- ✏️ **침해하다**: ihlal etmek, çiğnemek (hak, özgürlük vb.) → ihlal etmek, çiğnemek (hak, özgürlük vb.)
+- ✏️ **여론 조사**: kamuoyu araştırması/yoklaması → kamuoyu araştırması/yoklaması
+- ✏️ **지지율**: destek oranı (siyasi) → destek oranı (siyasi)
 - ✏️ **저출생**: düşük doğum oranı → düşük doğum oranı
-- ✏️ **판결**: karar, hüküm (mahkeme) → mahkeme kararı, hüküm
-- ✏️ **피해자**: mağdur → mağdur, zarar gören kişi
-- ✏️ **가해자**: fail, zarar veren → fail, zarar veren kişi
-- ✏️ **준수하다**: uymak (kurala) → uymak (kural, yasa vb.)
+- ✏️ **판결**: mahkeme kararı, hüküm → mahkeme kararı, hüküm
+- ✏️ **피해자**: mağdur, zarar gören kişi → mağdur, zarar gören kişi
+- ✏️ **가해자**: fail, zarar veren kişi → fail, zarar veren kişi
+- ✏️ **준수하다**: uymak (kural, yasa vb.) → uymak (kural, yasa vb.)
 - ✏️ **공정하다**: adil, hakkaniyetli olmak → adil, hakkaniyetli olmak
-- ✏️ **부패**: yolsuzluk, çürüme → yolsuzluk, yozlaşma
-- ✏️ **비리**: usulsüzlük → usulsüzlük, yolsuzluk
+- ✏️ **부패**: yolsuzluk, yozlaşma → yolsuzluk, yozlaşma
+- ✏️ **비리**: usulsüzlük, yolsuzluk → usulsüzlük, yolsuzluk
 - ✏️ **협상**: müzakere → müzakere
-- ✏️ **결렬되다**: çıkmaza girmek, bozulmak (görüşme) → bozulmak / sonuçsuz kalmak (anlaşma, müzakere)
-- ✏️ **동맹**: ittifak → ittifak, müttefiklik
-- ✏️ **분쟁**: uyuşmazlık, çatışma → anlaşmazlık / uyuşmazlık / çatışma
+- ✏️ **결렬되다**: bozulmak / sonuçsuz kalmak (anlaşma, müzakere) → bozulmak / sonuçsuz kalmak (anlaşma, müzakere)
+- ✏️ **동맹**: ittifak, müttefiklik → ittifak, müttefiklik
+- ✏️ **분쟁**: anlaşmazlık / uyuşmazlık / çatışma → anlaşmazlık / uyuşmazlık / çatışma
 - ✏️ **성차별**: cinsiyet ayrımcılığı → cinsiyet ayrımcılığı
-- ✏️ **인종 차별**: ırk ayrımcılığı → ırk ayrımcılığı, ırkçılık
-- ✏️ **사회 통합**: toplumsal bütünleşme → toplumsal bütünleşme/uyum
-- ✏️ **시민 단체**: sivil toplum kuruluşu → sivil toplum kuruluşu (STK)
+- ✏️ **인종 차별**: ırk ayrımcılığı, ırkçılık → ırk ayrımcılığı, ırkçılık
+- ✏️ **사회 통합**: toplumsal bütünleşme/uyum → toplumsal bütünleşme/uyum
+- ✏️ **시민 단체**: sivil toplum kuruluşu (STK) → sivil toplum kuruluşu (STK)
 - ✏️ **공청회**: kamuya açık oturum → kamuya açık oturum
-- ✏️ **행정부**: yürütme → yürütme organı
-- ✏️ **삼권 분립**: güçler ayrılığı → kuvvetler ayrılığı (yasama, yürütme ve yargı)
-- ✏️ **탄압하다**: baskı uygulamak → baskı altına almak/sindirmek
+- ✏️ **행정부**: yürütme organı → yürütme organı
+- ✏️ **삼권 분립**: kuvvetler ayrılığı (yasama, yürütme ve yargı) → kuvvetler ayrılığı (yasama, yürütme ve yargı)
+- ✏️ **탄압하다**: baskı altına almak/sindirmek → baskı altına almak/sindirmek
 - ✏️ **항의하다**: protesto etmek, itiraz etmek → protesto etmek, itiraz etmek
-- ✏️ **검문하다**: kimlik kontrolü yapmak → kimlik veya araç kontrolü (güvenlik)
-- ✏️ **증언하다**: tanıklık etmek → tanıklık etmek, ifade vermek
-- ✏️ **배심원**: jüri üyesi → jüri üyesi (mahkeme)
-- ✏️ **형벌**: ceza (yasal) → hukuki ceza/yaptırım
-- ✏️ **무죄**: suçsuz, beraat → suçsuzluk/masumiyet (mahkeme)
-- ✏️ **유죄**: suçlu → suçluluk/suçlu bulunma (mahkeme)
-- ✏️ **혐의**: şüphe, suçlama → suç şüphesi, suçlama
-- ✏️ **여론이 들끓다**: kamuoyu kaynamak → kamuoyunun öfkeyle çalkalanması
-- ✏️ **정경 유착**: siyaset-iş dünyası iç içeliği → siyaset-iş dünyası çıkar ilişkisi
-- ✏️ **창작물**: yaratıcı eser → yaratıcı eser, özgün yapıt
+- ✏️ **검문하다**: kimlik veya araç kontrolü (güvenlik) → kimlik veya araç kontrolü (güvenlik)
+- ✏️ **증언하다**: tanıklık etmek, ifade vermek → tanıklık etmek, ifade vermek
+- ✏️ **배심원**: jüri üyesi (mahkeme) → jüri üyesi (mahkeme)
+- ✏️ **형벌**: hukuki ceza/yaptırım → hukuki ceza/yaptırım
+- ✏️ **무죄**: suçsuzluk/masumiyet (mahkeme) → suçsuzluk/masumiyet (mahkeme)
+- ✏️ **유죄**: suçluluk/suçlu bulunma (mahkeme) → suçluluk/suçlu bulunma (mahkeme)
+- ✏️ **혐의**: suç şüphesi, suçlama → suç şüphesi, suçlama
+- ✏️ **여론이 들끓다**: kamuoyunun öfkeyle çalkalanması → kamuoyunun öfkeyle çalkalanması
+- ✏️ **정경 유착**: siyaset-iş dünyası çıkar ilişkisi → siyaset-iş dünyası çıkar ilişkisi
+- ✏️ **창작물**: yaratıcı eser, özgün yapıt → yaratıcı eser, özgün yapıt
 - ✏️ **집필하다**: kaleme almak, yazmak → kaleme almak, yazmak
-- ✏️ **연재하다**: tefrika etmek, bölüm bölüm yayımlamak → bölüm bölüm yayımlamak, seri olarak yayımlamak
-- ✏️ **공감을 얻다**: beğeni ve anlayış kazanmak → empati kazanmak
-- ✏️ **서사**: anlatı → anlatı, kurgu, öyküleme (edebiyat)
-- ✏️ **은유**: eğretileme, metafor → metaforik, mecazi, simgesel
-- ✏️ **풍자**: hiciv → hiciv, alaycı eleştiri
+- ✏️ **연재하다**: bölüm bölüm yayımlamak, seri olarak yayımlamak → bölüm bölüm yayımlamak, seri olarak yayımlamak
+- ✏️ **공감을 얻다**: empati kazanmak → empati kazanmak
+- ✏️ **서사**: anlatı, kurgu, öyküleme (edebiyat) → anlatı, kurgu, öyküleme (edebiyat)
+- ✏️ **은유**: metafor, eğretileme → metaforik, mecazi, simgesel
+- ✏️ **풍자**: hiciv, alaycı eleştiri → hiciv, alaycı eleştiri
 - ✏️ **고전**: klasik (eser) → klasik (eser)
+- ✏️ **명작**: başyapıt → başyapıt
+- ✏️ **계승하다**: sürdürmek, devralmak (gelenek) → sürdürmek, devralmak, yaşatmak
 - ✏️ **평**: değerlendirme, eleştiri, yorum → değerlendirme, eleştiri, yorum
+- ✏️ **취재하다**: haber toplamak, röportaj yapmak → haber toplamak, röportaj yapmak
+- ✏️ **언론사**: basın kuruluşu → basın kuruluşu
+- ✏️ **기록물**: belgeler, kayıtlar → arşiv belgesi, kayıt/doküman
+- ✏️ **허위 정보**: dezenformasyon, yanlış bilgi → yanlış bilgi, asılsız/gerçek dışı bilgi
+- ✏️ **여론 몰이**: kamuoyunu yönlendirme → kamuoyunu yönlendirme (algı/kanaat güdümü)
+- ✏️ **자극적**: kışkırtıcı, uyarıcı → kışkırtıcı, uyarıcı
+- ✏️ **신뢰도**: güvenilirlik → güvenilirlik düzeyi, güven derecesi
+- ✏️ **파장**: yankı, etki dalgası → dalga etkisi, yankı/etki alanı
+- ✏️ **기계 학습**: makine öğrenmesi → makine öğrenimi
+- ✏️ **모방하다**: taklit etmek → taklit etmek, öykünmek
+- ✏️ **첨단 산업**: ileri teknoloji sanayisi → yüksek/ileri teknoloji sanayisi
+- ✏️ **정보화 사회**: bilgi toplumu → bilgi toplumu
+- ✏️ **야기하다**: neden olmak, yol açmak → neden olmak, yol açmak (olumsuz)
+- ✏️ **개인 정보 유출**: kişisel veri sızıntısı → sızıntı, dışarı sızma (bilgi, veri vb.)
+- ✏️ **발사하다**: fırlatmak → fırlatmak, ateşlemek (roket, füze vb.)
+- ✏️ **유전자 조작**: genetik değişiklik → genetik değişiklik
+- ✏️ **의료 기기**: tıbbi cihaz → tıbbi cihaz
+- ✏️ **원격 진료**: uzaktan muayene → uzaktan muayene
+- ✏️ **태양광**: güneş enerjisi (ışık) → güneş enerjisi (ışık)
+- ✏️ **정밀하다**: hassas, kesin olmak → hassas / son derece ayrıntılı ve doğru
+- ✏️ **검출되다**: tespit edilmek → tespit edilmek / saptanmak (test, ölçüm yoluyla)
+- ✏️ **실증**: ampirik kanıt, saha kanıtı → uygulamalı kanıtlama / deneysel olarak doğrulama
+- ✏️ **변수**: değişken → değişken
+- ✏️ **무중력**: yerçekimsizlik → ağırlıksızlık / yer çekimsiz ortam
 - ✏️ **분포**: dağılım, yayılım (alan, kitle) → dağılım, yayılım (alan, kitle)
+- ✏️ **해수면 상승**: deniz seviyesinin yükselmesi → deniz seviyesinin yükselmesi
+- ✏️ **붕괴**: çöküş → çöküş, yıkılma
+- ✏️ **멸종 위기**: nesli tükenme tehlikesi → nesli tükenme tehlikesi
+- ✏️ **감축하다**: azaltmak (miktar) → azaltmak (miktar)
+- ✏️ **친환경**: çevre dostu → çevre dostu
+- ✏️ **지속 가능한 개발**: sürdürülebilir kalkınma → sürdürülebilir kalkınma
+- ✏️ **일회용품**: tek kullanımlık ürün → tek kullanımlık ürün
+- ✏️ **이상 기후**: anormal iklim olayları → anormal iklim olayları
+- ✏️ **사막화**: çölleşme → çölleşme
+- ✏️ **열대 우림**: tropikal yağmur ormanı → tropikal yağmur ormanı
+- ✏️ **분지**: havza, çanak (coğrafya) → havza, çanak (coğrafya)
+- ✏️ **사구**: kum tepesi → kum tepesi, kumul
+- ✏️ **온대 기후**: ılıman iklim → ılıman iklim
+- ✏️ **강수량**: yağış miktarı → yağış miktarı
+- ✏️ **천연자원**: doğal kaynak → doğal kaynak
+- ✏️ **폐기물**: atık → atık
+- ✏️ **생태 관광**: ekoturizm → ekolojik turizm, ekoturizm
 - ✏️ **일대**: çevre, bölge, civar → çevre, bölge, civar
+- ✏️ **기반 시설**: altyapı → altyapı/ temel tesisler
+- ✏️ **항구**: liman → liman
+- ✏️ **도시화**: kentleşme → kentleşme/şehirleşme
+- ✏️ **지방 소멸**: taşra nüfusunun tükenmesi → taşra nüfusunun tükenmesi
+- ✏️ **수도권 집중**: başkent bölgesine yığılma → başkent bölgesine yığılma (nüfus)
+- ✏️ **관광객**: turist → turist
+- ✏️ **문화 유적지**: kültürel miras alanı → kültürel miras alanı
+- ✏️ **외곽**: kenar, dış bölge → kent çeperi, şehir dışı/kent çevresi
+- ✏️ **젠트리피케이션**: soylulaştırma (gentrifikasyon) → soylulaştırma, mutenalaştırma
 - ✏️ **수용**: kabul etme, barındırma → kabul etme, barındırma
 - ✏️ **실천**: uygulama, eyleme geçirme → uygulama, eyleme geçirme
 - ✏️ **이성**: akıl, mantık, karşı cins → akıl, mantık, karşı cins
@@ -243,6 +295,29 @@
 - ✏️ **시점**: zaman noktası, belirli bir an, bakış açısı → zaman noktası, belirli bir an, bakış açısı
 - ✏️ **요구**: talep, istek → talep, istek
 - ✏️ **조정**: ayarlama, düzenleme → ayarlama, düzenleme
+- ✏️ **통념**: genel kanı → genel kanı, yerleşik kabul düşünce
+- ✏️ **패러다임**: paradigma → paradigma, temel düşünce çerçevesi
+- ✏️ **전제**: ön kabul, öncül → ön kabul, öncül
+- ✏️ **근거를 제시하다**: dayanak göstermek → kanıt/dayanak sunmak
+- ✏️ **모순**: çelişki → çelişki, tutarsızlık
+- ✏️ **역설**: paradoks → paradoks, çelişki
+- ✏️ **양면성**: iki yönlülük → iki yönlülük (olumlu ve olumsuz)
+- ✏️ **상관관계**: korelasyon, karşılıklı ilişki → korelasyon, karşılıklı ilişki
+- ✏️ **근원**: kaynak, kök → kaynak, kök
+- ✏️ **보편적**: evrensel, genel geçer → evrensel, genel geçer
+- ✏️ **상대적**: göreli → öreceli, mutlak olmayan
+- ✏️ **획일적**: tek tip, standart → tek tip, standart
+- ✏️ **자체**: kendisi, bizzat → kendi / öz / bizzat kendisi
+- ✏️ **분류하다**: sınıflandırmak → sınıflandırmak
+- ✏️ **범주**: kategori → kategori, kapsam, sınıf
+- ✏️ **실태**: gerçek durum → gerçek durum
+- ✏️ **부작용을 낳다**: yan etki doğurmak → (istenmeyen) yan etkilere yol açmak
+- ✏️ **분기점**: ayrım noktası → ayrım noktası
+- ✏️ **계층**: sınıf, tabaka (toplum) → sınıf, tabaka (toplum)
+- ✏️ **상생**: birlikte kazanma, karşılıklı yarar → birlikte kazanma, karşılıklı yarar (ortak kazanç)
+- ✏️ **균형을 잡다**: denge kurmak → dengeyi sağlamak / denge kurmak
+- ✏️ **불균형**: dengesizlik → dengesizlik
+- ✏️ **발상**: fikir, düşünce tarzı → fikir / düşünce / ortaya atılan özgün fikir
 - ✏️ **거들다**: yardım etmek, destek olmak → yardım etmek, destek olmak
 - ✏️ **미치다**: ulaşmak, erişmek, yetişmek, aklını kaçırmak → ulaşmak, erişmek, yetişmek, aklını kaçırmak
 - ✏️ **솟다**: fışkırmak, yükselmek, yukarı doğru çıkmak → fışkırmak, yükselmek, yukarı doğru çıkmak

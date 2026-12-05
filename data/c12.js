@@ -656,13 +656,13 @@
 독자|okur|독자의 반응=okur tepkisi;독자층=okur kitlesi
 출판|yayıncılık, basım|출판사=yayınevi;책을 출판하다=kitap yayımlamak
 고전|klasik (eser)|고전 문학=klasik edebiyat;고전을 읽다=klasik eser okumak
-명작|başyapıt|불후의 명작=ölümsüz başyapıt;명작으로 꼽히다=başyapıt sayılmak
+명작|başyapıt|불후의 명작=ölümsüz başyapıt;명작으로 꼽히다=başyapıt olarak görülmek
 예술성|sanatsal değer|예술성을 인정받다=sanatsal değeri kabul görmek;예술성이 뛰어나다=sanatsal değeri yüksek olmak
 상업성|ticari yön|상업성을 띠다=ticari nitelik taşımak;예술성과 상업성=sanatsallık ve ticarilik
 무형 문화유산|somut olmayan kültürel miras|유네스코 무형 문화유산=UNESCO somut olmayan kültürel mirası;무형 문화유산으로 등재되다=somut olmayan miras listesine girmek
 세계 기록 유산|dünya belleği mirası (UNESCO)|세계 기록 유산으로 등재되다=Dünya Belleği listesine girmek;세계 기록 유산을 보존하다=belge mirasını korumak
 등재되다|(listeye) kaydedilmek|유산 목록에 등재되다=miras listesine kaydedilmek;사전에 등재되다=sözlüğe girmek
-계승하다|sürdürmek, devralmak (gelenek)|전통을 계승하다=geleneği sürdürmek;정신을 계승하다=mirası devralmak
+계승하다|sürdürmek, devralmak, yaşatmak|전통을 계승하다=geleneği sürdürmek;정신을 계승하다=mirası devralmak
 여가 생활|boş zaman etkinlikleri|여가 생활을 즐기다=boş zamanın tadını çıkarmak;다양한 여가 생활=çeşitli boş zaman etkinlikleri
 #언론·미디어 (basın ve medya)
 해설|açıklama|경기 해설=maç yorumu;해설을 듣다=açıklamayı dinlemek
@@ -680,27 +680,27 @@
 알권리|bilgi edinme hakkı|국민의 알권리=halkın bilgi edinme hakkı;알권리를 보장하다=bilgi edinme hakkını güvence altına almak
 편파 보도|taraflı haber|편파 보도를 하다=taraflı haber yapmak;편파 보도 논란=taraflı haber tartışması
 보도하다|haber yapmak, bildirmek|사건을 보도하다=olayı haber yapmak;단독 보도하다=özel haber olarak vermek
-취재하다|haber toplamak, röportaj yapmak|현장을 취재하다=yerinde haber toplamak;취재 기자=muhabir
-언론사|basın kuruluşu|주요 언론사=büyük basın kuruluşları;언론사에 제보하다=basına bilgi vermek
+취재하다|haber toplamak, röportaj yapmak|현장을 취재하다=olay yerinde haber toplamak;취재 기자=muhabir
+언론사|basın kuruluşu|주요 언론사=büyük basın kuruluşları;언론사에 제보하다=basına bilgi ulaştırmak
 언론의 자유|basın özgürlüğü|언론의 자유를 보장하다=basın özgürlüğünü güvenceye almak;언론의 자유를 억압하다=basın özgürlüğünü bastırmak
 여론을 형성하다|kamuoyu oluşturmak|언론이 여론을 형성하다=medya kamuoyu oluşturmak;여론을 형성하는 힘=kamuoyunu biçimlendiren güç
 시청률|izlenme oranı (reyting)|시청률이 높다=reyting yüksek olmak;최고 시청률=en yüksek reyting
 방영되다|yayınlanmak (TV)|드라마가 방영되다=dizi yayınlanmak;첫 방영=ilk yayın
 생방송|canlı yayın|생방송으로 진행하다=canlı yayın yapmak;생방송 중=canlı yayında
-기록물|belgeler, kayıtlar|방송 기록물=yayın arşivi;기록물을 보존하다=belgeleri korumak
-허위 정보|dezenformasyon, yanlış bilgi|허위 정보를 퍼뜨리다=yanlış bilgi yaymak;허위 정보에 속다=yalan habere kanmak
+기록물|arşiv belgesi, kayıt/doküman|방송 기록물=yayın arşivi;기록물을 보존하다=belgeleri korumak
+허위 정보|yanlış bilgi, asılsız/gerçek dışı bilgi|허위 정보를 퍼뜨리다=yanlış bilgi yaymak;허위 정보에 속다=asılsız bilgiye kanmak
 팩트 체크|doğrulama (fact-check)|팩트 체크를 하다=bilgiyi doğrulamak;팩트 체크 기사=doğrulama haberi
 미디어 리터러시|medya okuryazarlığı|미디어 리터러시 교육=medya okuryazarlığı eğitimi;미디어 리터러시를 기르다=medya okuryazarlığı geliştirmek
-여론 몰이|kamuoyunu yönlendirme|여론 몰이를 하다=kamuoyunu yönlendirmeye çalışmak;여론 몰이에 휩쓸리다=kamuoyu baskısına kapılmak
+여론 몰이|kamuoyunu yönlendirme (algı/kanaat güdümü)|여론 몰이를 하다=kamuoyunu yönlendirmeye çalışmak;여론 몰이에 휩쓸리다=kamuoyu yönlendirmesine kapılmak
 선정적|sansasyonel, kışkırtıcı|선정적인 보도=sansasyonel haber;선정적인 제목=kışkırtıcı başlık
-자극적|kışkırtıcı, uyarıcı|자극적인 내용=kışkırtıcı içerik;자극적인 음식=sert, baharatlı yemek
+자극적|kışkırtıcı, uyarıcı|자극적인 내용=kışkırtıcı içerik;자극적인 음식=keskin/yoğun tat ve baharatlı yiyecek
 1인 미디어|bireysel medya (YouTuber vb.)|1인 미디어 시대=bireysel medya çağı;1인 미디어 창작자=bireysel içerik üreticisi
 플랫폼|platform|온라인 플랫폼=çevrim içi platform;플랫폼 기업=platform şirketi
 알고리즘 추천|algoritma önerisi|알고리즘 추천 영상=algoritmanın önerdiği video;알고리즘 추천에 의존하다=algoritma önerilerine bağlı kalmak
 확증 편향|doğrulama yanlılığı|확증 편향에 빠지다=doğrulama yanlılığına düşmek;확증 편향을 경계하다=doğrulama yanlılığına karşı dikkatli olmak
-신뢰도|güvenilirlik|신뢰도가 높다=güvenilirliği yüksek olmak;언론의 신뢰도=medyanın güvenilirliği
+신뢰도|güvenilirlik düzeyi, güven derecesi|신뢰도가 높다=güvenilirliği yüksek olmak;언론의 신뢰도=medyanın güvenilirliği
 논란|tartışma, polemik|논란이 되다=tartışma konusu olmak;논란을 빚다=tartışma yaratmak
-파장|yankı, etki dalgası|파장이 크다=yankısı büyük olmak;파장을 일으키다=yankı uyandırmak
+파장|dalga etkisi, yankı/etki alanı|파장이 크다=yankısı büyük olmak;파장을 일으키다=yankı uyandırmak
 #과학·기술 (bilim ve teknoloji)
 관찰|gözlem|관찰하다=gözlemlemek;관찰 일기=gözlem günlüğü
 분석|analiz, çözümleme|자료 분석=veri analizi;분석하다=analiz etmek
@@ -719,30 +719,30 @@
 자율 주행|otonom sürüş|자율 주행 자동차=sürücüsüz araba;자율 주행 기술=otonom sürüş teknolojisi
 인공 지능|yapay zekâ|인공 지능 기술=yapay zekâ teknolojisi;인공 지능을 활용하다=yapay zekâdan yararlanmak
 생성형 인공 지능|üretken yapay zekâ|생성형 인공 지능이 만든 그림=üretken yapay zekânın yaptığı resim;생성형 인공 지능을 활용하다=üretken yapay zekâyı kullanmak
-기계 학습|makine öğrenmesi|기계 학습 기술=makine öğrenmesi teknolojisi;기계 학습을 통해=makine öğrenmesi yoluyla
+기계 학습|makine öğrenimi|기계 학습 기술=makine öğrenim teknolojisi;기계 학습을 통해=makine öğrenimi yoluyla
 학습하다|öğrenmek (sistem, veri ile)|데이터를 학습하다=veriden öğrenmek;정보를 학습하다=bilgiyi öğrenmek
-모방하다|taklit etmek|인간을 모방하다=insanı taklit etmek;작품을 모방하다=eseri taklit etmek
+모방하다|taklit etmek, öykünmek|인간을 모방하다=insanı taklit etmek;작품을 모방하다=eseri taklit etmek
 대체하다|yerini almak, ikame etmek|사람을 대체하다=insanın yerini almak;대체 에너지=alternatif enerji
 자동화|otomasyon|공장 자동화=fabrika otomasyonu;업무 자동화=iş süreçlerinin otomasyonu
 산업 혁명|sanayi devrimi|4차 산업 혁명=Dördüncü Sanayi Devrimi;산업 혁명 이후=sanayi devriminden sonra
 증기 기관|buhar makinesi|증기 기관의 발명=buhar makinesinin icadı;증기 기관차=buharlı lokomotif
 반도체|yarı iletken|반도체 산업=yarı iletken sektörü;반도체를 생산하다=yarı iletken üretmek
-첨단 산업|ileri teknoloji sanayisi|첨단 산업을 육성하다=ileri teknoloji sanayisini desteklemek;첨단 산업 단지=teknoloji parkı
-정보화 사회|bilgi toplumu|정보화 사회가 도래하다=bilgi toplumu çağı gelmek;정보화 사회의 특징=bilgi toplumunun özellikleri
+첨단 산업|yüksek/ileri teknoloji sanayisi|첨단 산업을 육성하다=ileri teknoloji sanayisini desteklemek;첨단 산업 단지=yüksek teknoloji sanayi bölgesi
+정보화 사회|bilgi toplumu|정보화 사회가 도래하다=bilgi toplumunun ortaya çıkması;정보화 사회의 특징=bilgi toplumunun özellikleri
 도래하다|gelmek, başlamak (çağ)|새로운 시대가 도래하다=yeni bir çağ başlamak;인공 지능 시대가 도래하다=yapay zekâ çağı gelmek
-야기하다|neden olmak, yol açmak|문제를 야기하다=soruna yol açmak;혼란을 야기하다=karmaşaya neden olmak
+야기하다|neden olmak, yol açmak (olumsuz)|문제를 야기하다=soruna yol açmak;혼란을 야기하다=karmaşaya neden olmak
 상용화|ticarileştirme, yaygın kullanıma sunma|기술을 상용화하다=teknolojiyi ticarileştirmek;상용화 단계=ticarileşme aşaması
 특허|patent|특허를 내다=patent almak;특허를 침해하다=patent ihlal etmek
 가상 현실|sanal gerçeklik|가상 현실 체험=sanal gerçeklik deneyimi;가상 현실 기술=sanal gerçeklik teknolojisi
 증강 현실|artırılmış gerçeklik|증강 현실 기술=artırılmış gerçeklik teknolojisi;증강 현실 게임=artırılmış gerçeklik oyunu
 사물 인터넷|nesnelerin interneti|사물 인터넷 기술=nesnelerin interneti teknolojisi;사물 인터넷 기기=akıllı cihaz
 빅데이터|büyük veri|빅데이터를 분석하다=büyük veriyi analiz etmek;빅데이터 활용=büyük veri kullanımı
-개인 정보 유출|kişisel veri sızıntısı|개인 정보 유출 사고=kişisel veri sızıntısı olayı;개인 정보 유출을 막다=veri sızıntısını önlemek
+개인 정보 유출|sızıntı, dışarı sızma (bilgi, veri vb.)|개인 정보 유출 사고=kişisel veri sızıntısı olayı;개인 정보 유출을 막다=veri sızıntısını önlemek
 해킹|bilgisayar korsanlığı|해킹을 당하다=hacklenmek;해킹 피해=siber saldırı zararı
 디지털 격차|dijital uçurum|디지털 격차를 줄이다=dijital uçurumu azaltmak;세대 간 디지털 격차=kuşaklar arası dijital uçurum
 우주 산업|uzay sanayisi|우주 산업의 전망=uzay sanayisinin geleceği;우주 산업에 투자하다=uzay sanayisine yatırım yapmak
 탐험하다|keşfetmek (araştırarak)|우주를 탐험하다=uzayı keşfetmek;미지의 세계를 탐험하다=bilinmeyen dünyayı keşfetmek
-발사하다|fırlatmak|로켓을 발사하다=roket fırlatmak;위성을 발사하다=uydu fırlatmak
+발사하다|fırlatmak, ateşlemek (roket, füze vb.)|로켓을 발사하다=roket fırlatmak;위성을 발사하다=uydu fırlatmak
 관측하다|gözlemlemek (bilimsel)|천체를 관측하다=gök cisimlerini gözlemlemek;기상을 관측하다=hava durumunu gözlemlemek
 인공위성|yapay uydu|인공위성을 쏘아 올리다=yapay uydu fırlatmak;인공위성 사진=uydu görüntüsü
 궤도|yörünge|궤도를 돌다=yörüngede dönmek;궤도에 진입하다=yörüngeye girmek
@@ -752,28 +752,28 @@
 발굴하다|ortaya çıkarmak, keşfetmek|자원을 발굴하다=kaynak keşfetmek;인재를 발굴하다=yetenek keşfetmek
 이주시키다|göç ettirmek, yerleştirmek|인류를 이주시키다=insanlığı başka yere yerleştirmek;주민을 이주시키다=halkı yerinden taşımak
 유전자|gen|유전자 정보=genetik bilgi;유전자를 분석하다=genleri analiz etmek
-유전자 조작|genetik değişiklik|유전자 조작 식품=GDO'lu gıda;유전자 조작 기술=genetik mühendisliği
+유전자 조작|genetik değişiklik|유전자 조작 식품=GDO'lu gıda;유전자 조작 기술=genetik değiştirme teknolojisi
 복제|kopyalama, klonlama|동물 복제=hayvan klonlama;불법 복제=korsan kopyalama
 줄기세포|kök hücre|줄기세포 연구=kök hücre araştırması;줄기세포 치료=kök hücre tedavisi
-의료 기기|tıbbi cihaz|의료 기기 사업=tıbbi cihaz işi;의료 기기를 개발하다=tıbbi cihaz geliştirmek
-원격 진료|uzaktan muayene|원격 진료를 도입하다=uzaktan muayeneyi başlatmak;원격 진료 서비스=tele-tıp hizmeti
+의료 기기|tıbbi cihaz|의료 기기 사업=tıbbi cihaz sektörü;의료 기기를 개발하다=tıbbi cihaz geliştirmek
+원격 진료|uzaktan muayene|원격 진료를 도입하다=uzaktan muayeneyi başlatmak;원격 진료 서비스=uzaktan sağlık hizmeti
 자율 주행차|otonom araç|자율 주행차를 시험하다=sürücüsüz aracı test etmek;자율 주행차 시대=otonom araç çağı
 전기차|elektrikli araç|전기차를 충전하다=elektrikli aracı şarj etmek;전기차 보급=elektrikli araç yaygınlaşması
 이차 전지|şarj edilebilir pil (batarya)|이차 전지 산업=batarya sanayisi;이차 전지를 생산하다=batarya üretmek
 원자력|nükleer enerji|원자력 발전소=nükleer santral;원자력 에너지=nükleer enerji
-태양광|güneş enerjisi (ışık)|태양광 발전=güneş enerjisinden elektrik üretimi;태양광 패널=güneş paneli
+태양광|güneş enerjisi (ışık)|태양광 발전=güneş enerjisiyle elektrik üretimi;태양광 패널=güneş paneli
 풍력|rüzgâr enerjisi|풍력 발전=rüzgâr enerjisi üretimi;풍력 발전기=rüzgâr türbini
 효율성|verimlilik|효율성을 높이다=verimliliği artırmak;에너지 효율성=enerji verimliliği
-정밀하다|hassas, kesin olmak|정밀한 측정=hassas ölçüm;정밀하게 분석하다=titizlikle analiz etmek
+정밀하다|hassas / son derece ayrıntılı ve doğru|정밀한 측정=hassas ölçüm;정밀하게 분석하다=titizlikle analiz etmek
 측정하다|ölçmek|거리를 측정하다=mesafeyi ölçmek;정확히 측정하다=tam olarak ölçmek
-검출되다|tespit edilmek|유해 물질이 검출되다=zararlı madde tespit edilmek;바이러스가 검출되다=virüs saptanmak
+검출되다|tespit edilmek / saptanmak (test, ölçüm yoluyla)|유해 물질이 검출되다=zararlı madde tespit edilmek;바이러스가 검출되다=virüs saptanmak
 입증되다|kanıtlanmak|효과가 입증되다=etkisi kanıtlanmak;과학적으로 입증되다=bilimsel olarak kanıtlanmak
-실증|ampirik kanıt, saha kanıtı|실증 연구=uygulamalı araştırma;실증 자료=ampirik veri
-변수|değişken|변수가 많다=değişken çok olmak;중요한 변수=önemli değişken
+실증|uygulamalı kanıtlama / deneysel olarak doğrulama|실증 연구=uygulamalı araştırma;실증 자료=deneysel veri
+변수|değişken|변수가 많다=değişken sayısı fazla olmak;중요한 변수=önemli değişken
 오차|hata payı|오차 범위=hata payı aralığı;오차가 크다=hata payı büyük olmak
 우주 정거장|uzay istasyonu|국제 우주 정거장=Uluslararası Uzay İstasyonu;우주 정거장에 머물다=uzay istasyonunda kalmak
 탐사선|keşif aracı (uzay)|화성 탐사선=Mars keşif aracı;탐사선을 보내다=keşif aracı göndermek
-무중력|yerçekimsizlik|무중력 상태=yerçekimsiz ortam;무중력을 체험하다=yerçekimsizliği deneyimlemek
+무중력|ağırlıksızlık / yer çekimsiz ortam|무중력 상태=yer çekimsiz hâl;무중력을 체험하다=yerçekimsizliği deneyimlemek
 천체|gök cismi|천체 망원경=astronomik teleskop;천체를 관측하다=gök cisimlerini gözlemlemek
 행성|gezegen|태양계 행성=Güneş Sistemi gezegenleri;행성을 탐사하다=gezegeni keşfetmek
 양자 컴퓨터|kuantum bilgisayar|양자 컴퓨터를 개발하다=kuantum bilgisayar geliştirmek;양자 컴퓨터 시대=kuantum bilgisayar çağı
@@ -799,45 +799,45 @@
 생물 다양성|biyolojik çeşitlilik|생물 다양성을 보전하다=biyoçeşitliliği korumak;생물 다양성 감소=biyoçeşitliliğin azalması
 기후 위기|iklim krizi|기후 위기에 대응하다=iklim krizine karşı önlem almak;기후 위기 극복=iklim krizini aşma
 지구 온난화|küresel ısınma|지구 온난화가 가속화되다=küresel ısınma hızlanmak;지구 온난화를 막다=küresel ısınmayı önlemek
-해수면 상승|deniz seviyesinin yükselmesi|해수면 상승으로 잠기다=deniz seviyesi yükselince sular altında kalmak;해수면 상승 문제=deniz seviyesi sorunu
+해수면 상승|deniz seviyesinin yükselmesi|해수면 상승으로 잠기다=deniz seviyesi yükselince sular altında kalmak;해수면 상승 문제=deniz seviyesinin yükselmesi sorunu
 생태계|ekosistem|생태계가 붕괴되다=ekosistem çökmek;생태계를 보호하다=ekosistemi korumak
-붕괴|çöküş|생태계 붕괴=ekosistemin çöküşü;건물 붕괴=bina çökmesi
-멸종 위기|nesli tükenme tehlikesi|멸종 위기에 처하다=nesli tükenme tehlikesiyle karşı karşıya olmak;멸종 위기 동물=nesli tehlikedeki hayvan
+붕괴|çöküş, yıkılma|생태계 붕괴=ekosistemin çöküşü;건물 붕괴=bina çökmesi
+멸종 위기|nesli tükenme tehlikesi|멸종 위기에 처하다=nesli tükenme tehlikesiyle karşı karşıya olmak;멸종 위기 동물=nesli tükenme tehlikesi altındaki hayvanlar
 탄소 중립|karbon nötr|탄소 중립을 실현하다=karbon nötrlüğe ulaşmak;탄소 중립 정책=karbon nötr politikası
 탄소 배출|karbon salımı|탄소 배출을 줄이다=karbon salımını azaltmak;탄소 배출량=karbon salım miktarı
 온실가스|sera gazı|온실가스를 감축하다=sera gazını azaltmak;온실가스 배출=sera gazı salımı
 이산화탄소|karbondioksit|이산화탄소를 흡수하다=karbondioksiti emmek;이산화탄소 농도=karbondioksit yoğunluğu
-감축하다|azaltmak (miktar)|배출량을 감축하다=salım miktarını azaltmak;인원을 감축하다=personeli azaltmak
-친환경|çevre dostu|친환경 제품=çevre dostu ürün;친환경 에너지=temiz enerji
+감축하다|azaltmak (miktar)|배출량을 감축하다=emisyon miktarını azaltmak;인원을 감축하다=personeli azaltmak
+친환경|çevre dostu|친환경 제품=çevre dostu ürün;친환경 에너지=çevre dostu enerji
 신재생 에너지|yenilenebilir enerji|신재생 에너지로 전환하다=yenilenebilir enerjiye geçmek;신재생 에너지 비중=yenilenebilir enerjinin payı
 화석 연료|fosil yakıt|화석 연료를 줄이다=fosil yakıtı azaltmak;화석 연료 의존=fosil yakıt bağımlılığı
-지속 가능한 개발|sürdürülebilir kalkınma|지속 가능한 개발 목표=sürdürülebilir kalkınma hedefleri;지속 가능한 개발을 추구하다=sürdürülebilir kalkınmayı hedeflemek
+지속 가능한 개발|sürdürülebilir kalkınma|지속 가능한 개발 목표=sürdürülebilir kalkınma hedefleri;지속 가능한 개발을 추구하다=sürdürülebilir kalkınmayı benimsemek
 자연 분해|doğada çözünme|자연 분해되는 소재=doğada çözünen malzeme;자연 분해에 오랜 시간이 걸리다=doğada çözünmesi uzun sürmek
 다회용품|çok kullanımlık ürün|다회용품을 사용하다=çok kullanımlık ürün kullanmak;일회용품 대신 다회용품=tek kullanımlık yerine çok kullanımlık ürün
-일회용품|tek kullanımlık ürün|일회용품을 줄이다=tek kullanımlıkları azaltmak;일회용품 사용 규제=tek kullanımlık kısıtlaması
-이상 기후|anormal iklim olayları|이상 기후 현상=anormal iklim olayı;이상 기후가 잦아지다=aşırı hava olayları sıklaşmak
+일회용품|tek kullanımlık ürün|일회용품을 줄이다=tek kullanım ürünleri azaltmak;일회용품 사용 규제=tek kullanımlık ürün kısıtlaması
+이상 기후|anormal iklim olayları|이상 기후 현상=olağandışı hava olayları;이상 기후가 잦아지다=anormal iklim olaylarının sıklaşması
 자연재해|doğal afet|자연재해가 일어나다=doğal afet olmak;자연재해에 대비하다=doğal afetlere hazırlanmak
 가뭄이 심하다|kuraklık şiddetli olmak|가뭄이 심해지다=kuraklık şiddetlenmek;가뭄이 심한 지역=kuraklığın şiddetli olduğu bölge
-사막화|çölleşme|사막화가 진행되다=çölleşme ilerlemek;사막화를 막다=çölleşmeyi önlemek
-열대 우림|tropikal yağmur ormanı|열대 우림이 파괴되다=yağmur ormanları yok edilmek;아마존 열대 우림=Amazon yağmur ormanı
+사막화|çölleşme|사막화가 진행되다=çölleşme artması;사막화를 막다=çölleşmeyi önlemek
+열대 우림|tropikal yağmur ormanı|열대 우림이 파괴되다=yağmur ormanları tahrip edilmek;아마존 열대 우림=Amazon yağmur ormanı
 기후 변화|iklim değişikliği|기후 변화에 대응하다=iklim değişikliğiyle mücadele etmek;기후 변화의 영향=iklim değişikliğinin etkisi
 해안|kıyı, sahil|해안 지역=kıyı bölgesi;해안을 따라=kıyı boyunca
 산맥|sıradağlar|산맥을 넘다=sıradağları aşmak;산맥이 이어지다=sıradağlar uzanmak
 고원|plato, yayla|티베트 고원=Tibet Platosu;고원 지대=yayla bölgesi
-분지|havza, çanak (coğrafya)|분지 지형=havza yapısı;분지라서 덥다=çanak bir yer olduğu için sıcak olmak
-사구|kum tepesi|모래 사구=kum tepesi;사구가 형성되다=kum tepesi oluşmak
+분지|havza, çanak (coğrafya)|분지 지형=havza yapısı;분지라서 덥다=havza bölgesi olduğu için sıcak olmak
+사구|kum tepesi, kumul|모래 사구=kum tepesi;사구가 형성되다=kum tepesi oluşmak
 건조 기후|kurak iklim|건조 기후 지역=kurak iklim bölgesi;건조 기후에 적응하다=kurak iklime uyum sağlamak
 열대 기후|tropikal iklim|열대 기후 지역=tropikal iklim bölgesi;열대 기후의 특징=tropikal iklimin özellikleri
-온대 기후|ılıman iklim|온대 기후에 속하다=ılıman iklim kuşağında olmak;온대 기후 지역=ılıman bölge
+온대 기후|ılıman iklim|온대 기후에 속하다=ılıman iklim kuşağında yer almak;온대 기후 지역=ılıman iklim bölgesi
 한대 기후|kutup iklimi|한대 기후 지역=kutup iklimi bölgesi;한대 기후의 특징=kutup ikliminin özellikleri
-강수량|yağış miktarı|강수량이 많다=yağış miktarı fazla olmak;연평균 강수량=yıllık ortalama yağış
+강수량|yağış miktarı|강수량이 많다=yağış miktarı fazla olmak;연평균 강수량=yıllık ortalama yağış miktarı
 지리적|coğrafi|지리적 특성=coğrafi özellik;지리적 위치=coğrafi konum
-천연자원|doğal kaynak|천연자원이 풍부하다=doğal kaynaklar zengin olmak;천연자원을 활용하다=doğal kaynakları kullanmak
+천연자원|doğal kaynak|천연자원이 풍부하다=doğal kaynakları zengin olmak;천연자원을 활용하다=doğal kaynakları kullanmak
 수질 오염|su kirliliği|수질 오염을 막다=su kirliliğini önlemek;수질 오염의 원인=su kirliliğinin nedeni
 토양 오염|toprak kirliliği|토양 오염 지역=kirlenmiş toprak bölgesi;토양 오염을 정화하다=toprak kirliliğini temizlemek
-폐기물|atık|산업 폐기물=sanayi atığı;폐기물을 처리하다=atıkları bertaraf etmek
+폐기물|atık|산업 폐기물=sanayi atığı;폐기물을 처리하다=atıkları işlemek/bertaraf etmek
 미세 플라스틱|mikroplastik|미세 플라스틱 오염=mikroplastik kirliliği;미세 플라스틱이 검출되다=mikroplastik tespit edilmek
-생태 관광|ekoturizm|생태 관광지=ekoturizm bölgesi;생태 관광을 즐기다=ekoturizm yapmak
+생태 관광|ekolojik turizm, ekoturizm|생태 관광지=ekoturizm bölgesi;생태 관광을 즐기다=ekoturizm yapmak
 보호 구역|koruma alanı|자연 보호 구역=doğal koruma alanı;보호 구역으로 지정하다=koruma alanı ilan etmek
 생물종|canlı türü|생물종이 사라지다=canlı türleri yok olmak;다양한 생물종=çeşitli canlı türleri
 서식지|yaşam alanı (hayvan)|서식지가 파괴되다=yaşam alanı yok edilmek;서식지를 보호하다=yaşam alanlarını korumak
@@ -853,23 +853,23 @@
 우회|dolambaçlı yol, güzergah değişikliği|우회하다=güzergah değiştirmek;우회 도로=alternatif yol
 경유|aktarma, üzerinden geçme|경유하다=aktarma yapmak, bir yer üzerinden geçmek;경유 항공편=aktarmalı uçuş
 명소|ünlü yer, turistik yer|관광 명소=turistik yer;명소를 둘러보다=ünlü yerleri gezmek
-기반 시설|altyapı|기반 시설을 갖추다=altyapıyı kurmak;기반 시설에 투자하다=altyapıya yatırım yapmak
-항구|liman|항구 도시=liman şehri;항구에 정박하다=limana demirlemek
+기반 시설|altyapı/ temel tesisler|기반 시설을 갖추다=altyapıyı kurmak;기반 시설에 투자하다=altyapıya yatırım yapmak
+항구|liman|항구 도시=liman şehri;항구에 정박하다=limanda demir atmak
 철도|demiryolu|철도를 놓다=demiryolu döşemek;고속 철도=hızlı tren hattı
 교통 체증|trafik sıkışıklığı|교통 체증이 심하다=trafik çok sıkışık olmak;교통 체증을 해소하다=trafik sıkışıklığını gidermek
 대중교통 이용|toplu taşıma kullanımı|대중교통 이용을 장려하다=toplu taşıma kullanımını teşvik etmek;대중교통 이용률=toplu taşıma kullanım oranı
-도시화|kentleşme|도시화가 진행되다=kentleşme ilerlemek;급속한 도시화=hızlı kentleşme
-지방 소멸|taşra nüfusunun tükenmesi|지방 소멸 위기=taşra bölgelerinin yok olma tehlikesi;지방 소멸을 막다=taşranın boşalmasını önlemek
-수도권 집중|başkent bölgesine yığılma|수도권 집중 현상=başkent bölgesine yığılma olgusu;수도권 집중을 완화하다=başkent yığılmasını azaltmak
-관광객|turist|관광객이 몰리다=turistler akın etmek;외국인 관광객=yabancı turist
+도시화|kentleşme/şehirleşme|도시화가 진행되다=şehirleşmenin artması;급속한 도시화=hızlı kentleşme
+지방 소멸|taşra nüfusunun tükenmesi|지방 소멸 위기=taşra bölgelerinin yok olma tehlikesi;지방 소멸을 막다=taşranın yok olmasını önlemek
+수도권 집중|başkent bölgesine yığılma (nüfus)|수도권 집중 현상=başkent bölgesine yığılma olgusu;수도권 집중을 완화하다=başkent yoğunlaşmasını azaltmak
+관광객|turist|관광객이 몰리다=turistlerin akın etmesi;외국인 관광객=yabancı turist
 과잉 관광|aşırı turizm|과잉 관광 문제=aşırı turizm sorunu;과잉 관광으로 피해를 입다=aşırı turizmden zarar görmek
-문화 유적지|kültürel miras alanı|문화 유적지를 방문하다=kültürel miras alanını ziyaret etmek;유명한 문화 유적지=ünlü tarihî alan
+문화 유적지|kültürel miras alanı|문화 유적지를 방문하다=kültürel miras alanını ziyaret etmek;유명한 문화 유적지=ünlü kültürel miras alanı
 지역 축제|yerel festival|지역 축제를 열다=yerel festival düzenlemek;지역 축제가 활성화되다=yerel festivaller canlanmak
 랜드마크|simge yapı|도시의 랜드마크=şehrin simgesi;새로운 랜드마크=yeni simge yapı
 도심|şehir merkezi|도심 한가운데=şehrin tam ortası;도심을 벗어나다=şehir merkezinden uzaklaşmak
-외곽|kenar, dış bölge|도시 외곽=şehrin dış mahalleleri;외곽으로 이사하다=şehir dışına taşınmak
+외곽|kent çeperi, şehir dışı/kent çevresi|도시 외곽=şehrin dış mahalleleri;외곽으로 이사하다=şehir dışına taşınmak
 재개발|kentsel dönüşüm|재개발 지역=kentsel dönüşüm bölgesi;재개발을 추진하다=kentsel dönüşüm yürütmek
-젠트리피케이션|soylulaştırma (gentrifikasyon)|젠트리피케이션 현상=soylulaştırma olgusu;젠트리피케이션으로 쫓겨나다=soylulaştırma yüzünden yerinden edilmek
+젠트리피케이션|soylulaştırma, mutenalaştırma|젠트리피케이션 현상=soylulaştırma olgusu;젠트리피케이션으로 쫓겨나다=soylulaştırma yüzünden yerinden edilmek
 #생각·개념 (düşünce ve kavramlar)
 개념|kavram|개념을 이해하다=kavramı anlamak;기본 개념=temel kavram
 개별|bireysel|개별 상담=bireysel görüşme;개별적으로=tek tek
@@ -964,53 +964,53 @@
 저하|düşüş, gerileme|성능 저하=performans düşüşü;집중력 저하=dikkat azalması
 관념|kavram, fikir|고정 관념=basmakalıp düşünce;추상적 관념=soyut kavram
 가치 판단|değer yargısı|가치 판단을 내리다=değer yargısında bulunmak;가치 판단의 기준=değer yargısının ölçütü
-통념|genel kanı|사회적 통념=toplumsal genel kanı;통념을 깨다=genel kanıyı yıkmak
-패러다임|paradigma|패러다임의 전환=paradigma değişimi;새로운 패러다임=yeni paradigma
+통념|genel kanı, yerleşik kabul düşünce|사회적 통념=toplumsal genel kanı;통념을 깨다=genel kanıyı yıkmak
+패러다임|paradigma, temel düşünce çerçevesi|패러다임의 전환=paradigma değişimi;새로운 패러다임=yeni paradigma
 담론|söylem|사회적 담론=toplumsal söylem;담론을 형성하다=söylem oluşturmak
 쟁점|tartışmalı konu, sorun noktası|핵심 쟁점=temel tartışma noktası;쟁점이 되다=tartışma konusu olmak
 논점|tartışma noktası|논점을 벗어나다=konudan sapmak;논점을 정리하다=tartışma noktalarını toparlamak
-전제|ön kabul, öncül|전제 조건=ön koşul;~을 전제로=-i varsayarak
-근거를 제시하다|dayanak göstermek|타당한 근거를 제시하다=geçerli dayanak sunmak;근거를 제시하지 못하다=kanıt gösterememek
+전제|ön kabul, öncül|전제 조건=ön koşul;~을 전제로=-yi varsayarak/temel alarak
+근거를 제시하다|kanıt/dayanak sunmak|타당한 근거를 제시하다=geçerli dayanak sunmak;근거를 제시하지 못하다=gerekçe gösterememek
 타당성|geçerlilik, makullük|타당성을 검토하다=geçerliliğini incelemek;타당성이 있다=makul olmak
-모순|çelişki|모순되다=çelişmek;모순을 지적하다=çelişkiye dikkat çekmek
-역설|paradoks|역설적이다=paradoksal olmak;역설적으로=paradoksal biçimde
-양면성|iki yönlülük|기술의 양면성=teknolojinin iki yüzü;양면성을 지니다=iki yönlü olmak
-상관관계|korelasyon, karşılıklı ilişki|상관관계가 있다=aralarında ilişki olmak;상관관계를 밝히다=ilişkiyi ortaya koymak
+모순|çelişki, tutarsızlık|모순되다=çelişmek;모순을 지적하다=çelişkiye dikkat çekmek
+역설|paradoks, çelişki|역설적이다=paradoksal olmak;역설적으로=paradoksal biçimde
+양면성|iki yönlülük (olumlu ve olumsuz)|기술의 양면성=teknolojinin iki yüzü;양면성을 지니다=iki yönlü olmak
+상관관계|korelasyon, karşılıklı ilişki|상관관계가 있다=aralarında ilişki olmak;상관관계를 밝히다=karşılıklı ilişkiyi ortaya koymak
 인과 관계|neden-sonuç ilişkisi|인과 관계를 파악하다=neden-sonuç ilişkisini kavramak;인과 관계가 분명하다=neden-sonuç ilişkisi açık olmak
 본질적|özsel, esaslı|본질적인 문제=temel sorun;본질적으로 다르다=özünde farklı olmak
-근원|kaynak, kök|문제의 근원=sorunun kökü;근원을 찾다=kaynağını bulmak
+근원|kaynak, kök|문제의 근원=sorunun kaynağı;근원을 찾다=kaynağını bulmak
 추상적|soyut|추상적인 개념=soyut kavram;추상적으로 설명하다=soyut biçimde anlatmak
 구체적|somut|구체적인 계획=somut plan;구체적으로 말하다=somut konuşmak
-보편적|evrensel, genel geçer|보편적 가치=evrensel değer;보편적으로 쓰이다=yaygın olarak kullanılmak
+보편적|evrensel, genel geçer|보편적 가치=evrensel değer;보편적으로 쓰이다=yaygın biçimde kullanılmak
 특수성|özgünlük, özellik|문화의 특수성=kültürün özgünlüğü;특수성을 인정하다=özgünlüğü kabul etmek
-상대적|göreli|상대적으로 적다=görece az olmak;상대적 박탈감=göreli yoksunluk
+상대적|göreceli, mutlak olmayan|상대적으로 적다=göreceli olarak az olmak;상대적 박탈감=göreceli yoksunluk
 절대적|mutlak|절대적인 기준=mutlak ölçüt;절대적으로 필요하다=kesinlikle gerekli olmak
-획일적|tek tip, standart|획일적인 교육=tek tip eğitim;획일적으로 적용하다=herkese aynı uygulamak
+획일적|tek tip, standart|획일적인 교육=tek tip eğitim;획일적으로 적용하다=herkese aynı şekilde uygulamak
 다양성|çeşitlilik|문화적 다양성=kültürel çeşitlilik;다양성을 존중하다=çeşitliliğe saygı göstermek
 통합적|bütüncül|통합적 사고=bütüncül düşünme;통합적으로 보다=bütüncül bakmak
 개별적|bireysel, ayrı ayrı|개별적으로 상담하다=bireysel görüşmek;개별적 특성=bireysel özellik
 독립적|bağımsız|독립적인 존재=bağımsız varlık;독립적으로 생활하다=bağımsız yaşamak
-자체|kendisi, bizzat|그 자체로=kendi başına;자체 개발=kendi geliştirdiği
+자체|kendi / öz / bizzat kendisi|그 자체로=kendi başına;자체 개발=öz geliştirme (şirket, kurum)
 개체|birey, birim (canlı)|개체 수=birey sayısı;독립된 개체=bağımsız birey
-분류하다|sınıflandırmak|종류별로 분류하다=türlerine göre sınıflandırmak;세 가지로 분류하다=üçe ayırmak
-범주|kategori|같은 범주=aynı kategori;범주에 속하다=kategoriye girmek
+분류하다|sınıflandırmak|종류별로 분류하다=türlerine göre sınıflandırmak;세 가지로 분류하다=üç kategoriye ayırmak
+범주|kategori, kapsam, sınıf|같은 범주=aynı kategori;범주에 속하다=kategoriye girmek
 비중|ağırlık, pay|비중이 크다=payı büyük olmak;비중을 두다=önem vermek
 동향|eğilim, gelişmeler|시장 동향=piyasa eğilimleri;최신 동향=son gelişmeler
-실태|gerçek durum|실태를 조사하다=gerçek durumu araştırmak;실태 파악=durum tespiti
+실태|gerçek durum|실태를 조사하다=gerçek durumu araştırmak;실태 파악=gerçek durum tespiti
 현황|mevcut durum|현황을 파악하다=mevcut durumu saptamak;운영 현황=işleyiş durumu
 대안|alternatif|대안을 찾다=alternatif bulmak;현실적인 대안=gerçekçi alternatif
 해법|çözüm yolu|해법을 찾다=çözüm yolu bulmak;새로운 해법=yeni çözüm
-부작용을 낳다|yan etki doğurmak|정책이 부작용을 낳다=politika yan etkiler doğurmak;예상치 못한 부작용을 낳다=beklenmedik sonuçlar doğurmak
+부작용을 낳다|(istenmeyen) yan etkilere yol açmak|정책이 부작용을 낳다=politika yan etkiler doğurmak;예상치 못한 부작용을 낳다=beklenmedik yan etkilere yol açmak
 시행착오|deneme yanılma|시행착오를 겪다=deneme yanılma yaşamak;시행착오 끝에=deneme yanılmanın sonunda
 전환점|dönüm noktası|인생의 전환점=hayatın dönüm noktası;전환점을 맞다=dönüm noktasına gelmek
-분기점|ayrım noktası|역사의 분기점=tarihin ayrım noktası;중요한 분기점=önemli kırılma noktası
-계층|sınıf, tabaka (toplum)|사회 계층=toplumsal sınıf;계층 간 갈등=sınıflar arası çatışma
+분기점|ayrım noktası|역사의 분기점=tarihin ayrım noktası;중요한 분기점=önemli dönüm noktası
+계층|sınıf, tabaka (toplum)|사회 계층=toplumsal sınıf;계층 간 갈등=sosyal tabakalar arası çatışma
 기득권|kazanılmış haklar, ayrıcalıklı kesim|기득권을 지키다=ayrıcalıklarını korumak;기득권층=ayrıcalıklı kesim
 공존|bir arada yaşama|평화로운 공존=barış içinde bir arada yaşama;공존을 모색하다=birlikte yaşamanın yolunu aramak
-상생|birlikte kazanma, karşılıklı yarar|상생 협력=karşılıklı yarara dayalı iş birliği;상생을 도모하다=karşılıklı kazancı hedeflemek
-균형을 잡다|denge kurmak|일과 삶의 균형을 잡다=iş ile yaşam arasında denge kurmak;균형을 잡기 어렵다=denge kurmak zor olmak
-불균형|dengesizlik|불균형이 심하다=dengesizlik derin olmak;수급 불균형=arz-talep dengesizliği
-발상|fikir, düşünce tarzı|발상의 전환=bakış açısını değiştirme;기발한 발상=parlak fikir
+상생|birlikte kazanma, karşılıklı yarar (ortak kazanç)|상생 협력=karşılıklı yarara dayalı iş birliği;상생을 도모하다=ortak kazancı hedeflemek
+균형을 잡다|dengeyi sağlamak / denge kurmak|일과 삶의 균형을 잡다=iş ile yaşam arasında denge kurmak;균형을 잡기 어렵다=dengeyi sağlamakta zorlanmak
+불균형|dengesizlik|불균형이 심하다=dengesizlik ciddi boyutta olmak;수급 불균형=arz-talep dengesizliği
+발상|fikir / düşünce / ortaya atılan özgün fikir|발상의 전환=bakış açısını değiştirme;기발한 발상=dahiyane fikir
 고정 관념을 깨다|kalıplaşmış düşünceyi yıkmak|성별 고정 관념을 깨다=cinsiyet kalıplarını yıkmak;고정 관념을 깨는 디자인=kalıpları kıran tasarım
 존엄성|onur, insan haysiyeti|인간의 존엄성=insan onuru;존엄성을 지키다=haysiyeti korumak
 위험성|tehlike, risk|위험성을 알리다=tehlikeye dikkat çekmek;위험성이 높다=riskli olmak

@@ -1681,6 +1681,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.73','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (4. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 4차 반영']}],
  ['9.72','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (3. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 3차 반영']}],
  ['9.71','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (2. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 2차 반영']}],
  ['9.70','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü uygulandı: 87 anlam ve eşdizim düzeltildi"],ko:['Aslı의 C1–C2 검수 반영: 뜻·짝꿍어휘 87개 수정']}],
