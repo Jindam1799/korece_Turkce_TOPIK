@@ -342,25 +342,29 @@ async function makeShareCard(kind){
   g.fillStyle='#1f4f8f';g.font=`900 66px ${F}`;g.fillText(`${PN()} · Lv.${S.level}`,W/2,py+104,pw-80);
   g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(growthName(),W/2,py+154,pw-80);
   const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#1f4f8f'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
-   [String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f'],[String(S.gqp||0),L2('günün sorusu ✓','오늘의 퀴즈 정답'),'#c4561a'],['Lv.'+S.level,L2('Deongi seviyesi','덩이 레벨'),'#3f8a5a']];
-  for(let i=0;i<6;i++){const t=T[i];await tile(col(i%3),py+196+Math.floor(i/3)*186,tw3,166,t[0],t[1],t[2],t[3])}
-  g.fillStyle='#8a97ab';g.font=`700 24px ${F}`;g.fillText(L2(`Gün ve süre kaydı: ${fmtDay(S.since)}'den beri`,`공부한 날·시간은 ${fmtDay(S.since)}부터 기록`),W/2,py+590,pw-80);
+   [String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f']];
+  // 4 kutu (2×2): seviye başlıkta yazıyor, günün sorusu sayılmıyor
+  const tw2=(pw-80-24)/2;for(let i=0;i<4;i++){const t=T[i];await tile(px+40+(i%2)*(tw2+24),py+186+Math.floor(i/2)*168,tw2,152,t[0],t[1],t[2],t[3])}
+  g.fillStyle='#a9b3c2';g.font=`700 19px ${F}`;g.fillText(L2(`* ${fmtDay(S.since)}'den beri kayıtlı`,`* ${fmtDay(S.since)}부터 기록`),W/2,py+542,pw-80);
   }else{
   g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(L2('Bugün · ','오늘 · ')+ds,W/2,py+78);
   const sd=shareData||{a:0,b:0,cards:false};
   g.fillStyle='#1f4f8f';g.font=`900 64px ${F}`;
   g.fillText(sd.cards?L2(`${sd.b} kartta ${sd.a} biliyorum`,`카드 ${sd.b}장 중 ${sd.a}장 알아요`):L2(`${sd.b} sorudan ${sd.a} doğru`,`${sd.b}문제 중 ${sd.a}개 정답`),W/2,py+158,pw-80);
   const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#1f4f8f'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],['Lv.'+S.level,PN(),'#3f8a5a']];
-  for(let i=0;i<3;i++){const t=T[i];await tile(col(i),py+196,tw3,170,t[0],t[1],t[2],t[3])}
+  for(let i=0;i<3;i++){const t=T[i];await tile(col(i),py+190,tw3,156,t[0],t[1],t[2],t[3])}
  }
- // QR: kartı gören kişi tarayıp Deongi'ye gelir (yayından sonra CARD_URL = Play Store adresi)
- const qs=kind==='me'?150:128,qx=px+pw-40-qs,qy=py+ph-36-qs;
- try{const Q=qrMatrix(CARD_URL);if(Q){const n=Q.length,u=qs/(n+2);g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=3;rrect(g,qx-6,qy-6,qs+12,qs+12,14);g.fill();g.stroke();
-  g.fillStyle='#1f2d4a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),Math.ceil(u),Math.ceil(u))}}catch(e){}
- const lx=px+48;g.textAlign='left';
- g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',lx,py+ph-100);
- g.fillStyle='#5b6b85';g.font=`800 30px ${F}`;g.fillText(L2('Korece Öğren & TOPIK','한국어 공부 & TOPIK'),lx,py+ph-58,qx-lx-24);
- g.fillStyle='#a4460f';g.font=`800 24px ${F}`;g.fillText(L2('📷 QR\'ı tara, sen de başla!','📷 QR을 찍고 같이 시작해요!'),lx,py+ph-24,qx-lx-24);g.textAlign='center';
+ // alt bant: solda Deongi yazısı, sağda QR — ikisi de bandın ortasına hizalı, QR modülleri tam piksel (kaymasın)
+ const fT=py+(kind==='me'?574:372),fB=py+ph-34,fH=fB-fT;
+ g.strokeStyle='#e8d9b4';g.lineWidth=3;g.setLineDash([10,9]);g.beginPath();g.moveTo(px+44,fT);g.lineTo(px+pw-44,fT);g.stroke();g.setLineDash([]);
+ let qx=px+pw-48,qs=0;
+ try{const Q=qrMatrix(CARD_URL);if(Q){const n=Q.length,u=Math.max(2,Math.floor((fH-22)/(n+2)));qs=u*(n+2);qx=Math.round(px+pw-48-qs);const qy=Math.round(fT+(fH-qs)/2);
+  g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=3;rrect(g,qx-5,qy-5,qs+10,qs+10,12);g.fill();g.stroke();
+  g.fillStyle='#1f2d4a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
+ const lx=px+48,mw2=qx-lx-28,cy=fT+fH/2;g.textAlign='left';
+ g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',lx,cy-14);
+ g.fillStyle='#5b6b85';g.font=`800 30px ${F}`;g.fillText(L2('Korece Öğren & TOPIK','한국어 공부 & TOPIK'),lx,cy+24,mw2);
+ g.fillStyle='#a4460f';g.font=`800 24px ${F}`;g.fillText(L2('📷 QR\'ı tara, sen de başla!','📷 QR을 찍고 같이 시작해요!'),lx,cy+58,mw2);g.textAlign='center';
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 let shBlob=null,shUrl='';
 async function openShare(kind){const m=$('shMsg');m.textContent='';m.className='hfb';
@@ -1669,6 +1673,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  return{open}})();
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.66','2026-12-05',{tr:['Paylaşım kartı: QR kodu ve alt bölüm düzgün hizalandı; seviye ve günün sorusu kutuları kaldırıldı (4 kutu), kayıt tarihi notu sadeleşti'],ko:['공유 카드: QR 코드와 아래 부분을 깔끔하게 정렬, 덩이 레벨·오늘의 퀴즈 정답 칸 삭제 (4칸), 기록 시작일 문구 간소화']}],
  ['9.65','2026-12-05',{tr:['Günlük hedef herkes için 20 soru olarak sabitlendi'],ko:['오늘의 목표를 모두 20문제로 통일']}],
  ['9.64','2026-12-05',{tr:["Aslı Hoca'nın kontrolü uygulandı: C1–C2'de 53 kelimenin anlamı ve eş kelimeleri iyileştirildi"],ko:['아슬르 선생님 검수 반영: C1–C2 단어 53개의 뜻과 짝꿍 표현 수정']}],
  ['9.63','2026-12-05',{tr:["C1–C2'ye 1024 ileri düzey kelime eklendi (toplam 1500): ekonomi, siyaset, bilim, iklim, tarih, iletişim, deyimler — haber ve akademik metinlerde sık geçen kelimeler; her birinde eş kelimeler"],ko:['C1–C2에 고급 어휘 1024개 추가 (총 1500개): 경제·정치·과학·기후·역사·의사소통·관용 표현 등 뉴스·학술 텍스트 핵심 어휘, 모두 짝꿍 표현 포함']}],
