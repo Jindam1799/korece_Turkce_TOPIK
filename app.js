@@ -1719,6 +1719,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.76','2026-12-08',{tr:['Kaydını Google hesabında sakla (isteğe bağlı): Ayarlar → Hesap → Google ile kaydet','Telefon değiştirsen de kaldığın yerden devam et'],ko:['Google 계정에 기록 저장 (선택): 설정 → 계정 → Google로 기록 저장','폰을 바꿔도 이어서 할 수 있어요']}],
  ['9.75','2026-12-07',{tr:["Yeni kelime sesleri: Sun-hi, Ji-min ve In-joon (yapay zekâ sesi). Ayarlar → Ses seçimi'nden seçebilirsin","Samsung telefonlarda kelime sesinin gelmemesi sorunu çözüldü"],ko:['새 단어 목소리: 선희·지민·인준 (AI 음성). 설정 → 목소리 선택에서 골라요','삼성폰에서 단어 소리가 안 나던 문제 해결']}],
  ['9.74','2026-12-07',{tr:["İlerleme kaydı artık daha güvenli: eski bir sekme yeni kaydı silemez, her gün otomatik yedek alınır"],ko:['기록 보호: 오래된 탭이 새 기록을 덮어쓰지 못하고, 매일 자동 백업해요']}],
  ['9.73','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (4. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 4차 반영']}],
@@ -2784,7 +2785,7 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  function put(p){const keep={};for(const k of[...LOC,...META])if(k in S)keep[k]=S[k];for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),p,keep);
   S.retry=(S.retry||[]).filter(id=>BYID.has(id));for(const k of['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.mem=S.mem||{};S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();S.level=Math.max(S.level||1,levelOf(S.xp))}
  let M=null,mod=null,busy=null,last=0,tm=null,err='',at=0;
- const load=()=>M||(M=import('./cloud.js?v=280').then(m=>mod=m).catch(e=>{M=null;throw e}));
+ const load=()=>M||(M=import('./cloud.js?v=281').then(m=>mod=m).catch(e=>{M=null;throw e}));
  // 게임 중에는 화면의 기록을 바꾸지 않는다 (저장만 하고, 홈에 돌아오면 받아 온다)
  const idle=()=>!$('home').hidden&&$('mLv').hidden;
  async function run(force){if(!on()||!signed()||navigator.onLine===false)return;const m=await load(),u=m.user();if(!u){mark(false);ui();return}
