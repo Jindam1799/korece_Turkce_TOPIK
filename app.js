@@ -2163,6 +2163,9 @@ function speak(text,force){
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
+ {id:'cloud-save',date:'2026-12-08',tag:'news',only:()=>!!(window.SITE_CONFIG&&SITE_CONFIG.cloudLive),
+  tr:{t:'Yeni: Kaydını Google hesabında sakla ☁️',b:`<p>Artık <b>Google hesabınla</b> giriş yapıp kaydını saklayabilirsin. Telefonunu değiştirsen ya da uygulamayı yeniden yüklesen de kaldığın yerden devam edersin.</p><p><b>Nasıl?</b> ⚙️ Ayarlar → Hesap → <b>☁️ Google ile kaydet</b></p><ul><li>Giriş yapmak <b>isteğe bağlıdır</b>; girmeden de her şeyi kullanabilirsin.</li><li>Telefonundaki kayıt silinmez, hesabınla birleşir.</li><li>Hesabını aynı menüden istediğin zaman silebilirsin.</li></ul><p><small>18 yaşından küçüksen önce velinden izin al. Ayrıntılar: <a href="privacy.html" target="_blank" rel="noopener">Gizlilik Politikası</a></small></p>`},
+  ko:{t:'새 기능: Google 계정에 기록 저장 ☁️',b:`<p>이제 <b>Google 계정</b>으로 로그인해서 기록을 저장할 수 있어요. 폰을 바꾸거나 앱을 다시 설치해도 이어서 할 수 있어요.</p><p><b>방법:</b> ⚙️ 설정 → 계정 → <b>☁️ Google로 기록 저장</b></p><ul><li>로그인은 <b>선택</b>이에요. 로그인하지 않아도 모든 기능을 쓸 수 있어요.</li><li>폰에 있던 기록은 지워지지 않고 계정 기록과 합쳐져요.</li><li>같은 메뉴에서 언제든지 계정을 삭제할 수 있어요.</li></ul><p><small>18세 미만이면 먼저 보호자에게 허락을 받아 주세요. 자세한 내용: <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></small></p>`}},
  {id:'dec7-voice',date:'2026-12-07',tag:'news',
   tr:{t:'Kelime sesleri yenilendi: Sun-hi, Ji-min, In-joon 🔊',b:`<p>Bazı Samsung telefonlarda kelimeler okunmuyordu. Bu yüzden kelime seslerini yeniledik. Artık telefonunun ses ayarına bağlı kalmadan daha doğal bir Korece duyacaksın.</p><ul><li><b>Sun-hi (선희)</b> · kadın</li><li><b>Ji-min (지민)</b> · kadın</li><li><b>In-joon (인준)</b> · erkek</li></ul><p><b>Sesi değiştirmek için:</b> ⚙️ Ayarlar → <b>Ses seçimi</b></p><p><b>Android ve bilgisayar:</b> Sun-hi otomatik olarak seçilidir. Eski ses seçenekleri kaldırıldı.<br><b>iPhone, iPad, Mac:</b> Alıştığın Apple sesi aynen devam eder; istersen yeni seslerden birini seçebilirsin.</p><p>Yeni sesler internetle çalışır. Bir kez dinlediğin kelime telefonuna kaydedilir. İnternet yoksa telefonunun kendi sesi okur.</p><p><small>Bu sesler gerçek kişi kaydı değil, yapay zekâ ile üretilmiş seslerdir (Microsoft Azure AI Speech). Yanlış bir okunuş duyarsan bize yaz!</small></p>`},
   ko:{t:'단어 목소리가 새로워졌어요: 선희·지민·인준 🔊',b:`<p>일부 삼성폰에서 단어 소리가 나지 않는 문제가 있어서 음성 서비스를 바꿨어요. 이제 휴대폰의 음성 설정과 상관없이 더 자연스러운 한국어를 들을 수 있어요.</p><ul><li><b>선희</b> · 여성</li><li><b>지민</b> · 여성</li><li><b>인준</b> · 남성</li></ul><p><b>목소리 바꾸기:</b> ⚙️ 설정 → <b>목소리 선택</b></p><p><b>안드로이드·컴퓨터:</b> 선희 목소리가 기본이에요. 예전 음성 선택지는 없어졌어요.<br><b>아이폰·아이패드·맥:</b> 쓰던 Apple 음성이 그대로 나와요. 원하면 새 목소리도 고를 수 있어요.</p><p>새 목소리는 인터넷이 필요해요. 한 번 들은 단어는 휴대폰에 저장되고, 인터넷이 없으면 휴대폰의 원래 음성으로 읽어요.</p><p><small>실제 사람의 녹음이 아니라 AI로 만든 음성이에요 (Microsoft Azure AI Speech). 발음이 이상한 단어가 있으면 알려 주세요!</small></p>`}},
@@ -2210,7 +2213,7 @@ function renderNotices(){try{const ko=S.lang==='ko',seen=ntcSeen(),list=NOTICES.
  $('ntc').hidden=!list.length;if(!list.length)return;
  $('ntc').innerHTML=`<h3>📢 ${ko?'공지 · 문제 해결':'Duyurular · Sorun çözümleri'}</h3><div class="nl">${list.map((n,i)=>{const L=n[ko?'ko':'tr']||n.tr,open=(n.hot&&n.hot())||(!seen.includes(n.id)&&i===0);
   return `<details${open?' open':''}><summary>${seen.includes(n.id)?'':'<i class="new"></i>'}<span class="tg${n.tag==='fix'?' fix':''}">${n.tag==='fix'?(ko?'해결법':'Çözüm'):(ko?'소식':'Haber')}</span><span>${esc(L.t)}</span></summary><span class="nd">${n.date}</span><div class="nb">${L.b}</div></details>`}).join('')}</div>`}catch(e){}}
-function markNotices(){const seen=ntcSeen();let ch=false;NOTICES.forEach(n=>{if(!seen.includes(n.id)){seen.push(n.id);ch=true}});if(ch)save();$('bMsg').classList.remove('dot')}
+function markNotices(){const seen=ntcSeen();let ch=false;NOTICES.filter(n=>!n.only||n.only()).forEach(n=>{if(!seen.includes(n.id)){seen.push(n.id);ch=true}});if(ch)save();$('bMsg').classList.remove('dot')}
 
 // ---------- uygulama içi tarayıcı → Chrome ----------
 const URL0='https://jindam1799.github.io/korece_Turkce_TOPIK/';
@@ -2727,7 +2730,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
 
 
 // Android geri tuşu: önce açık pencereyi kapat, sonra ana sayfaya dön; ana sayfada iki kez basınca çık
-{const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mCl','clClose'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
+{const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mCl','clClose'],['mAsk','caNo'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
  const SCR=[['result','rHome'],['hman','hmQuit'],['daily','dqQuit'],['review','rvQuit'],['prog','pQuit'],['cards','cQuit'],['yaz','yQuit'],['game','bQuit'],['hlesson','hlBack'],['hangul','hBack']];
  const vis=id=>{const e=$(id);return e&&!e.hidden};
  function backStep(){
@@ -2781,7 +2784,7 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  function put(p){const keep={};for(const k of[...LOC,...META])if(k in S)keep[k]=S[k];for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),p,keep);
   S.retry=(S.retry||[]).filter(id=>BYID.has(id));for(const k of['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.mem=S.mem||{};S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();S.level=Math.max(S.level||1,levelOf(S.xp))}
  let M=null,mod=null,busy=null,last=0,tm=null,err='',at=0;
- const load=()=>M||(M=import('./cloud.js?v=279').then(m=>mod=m).catch(e=>{M=null;throw e}));
+ const load=()=>M||(M=import('./cloud.js?v=280').then(m=>mod=m).catch(e=>{M=null;throw e}));
  // 게임 중에는 화면의 기록을 바꾸지 않는다 (저장만 하고, 홈에 돌아오면 받아 온다)
  const idle=()=>!$('home').hidden&&$('mLv').hidden;
  async function run(force){if(!on()||!signed()||navigator.onLine===false)return;const m=await load(),u=m.user();if(!u){mark(false);ui();return}
@@ -2822,6 +2825,16 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  $('clDel').onclick=()=>{if(!confirm(T('Hesabın ve buluttaki kaydın kalıcı olarak silinecek. Bu telefondaki kayıt kalır. Silinsin mi?','계정과 서버에 저장된 기록이 완전히 삭제돼요. 이 폰의 기록은 남아요. 삭제할까요?')))return;
   lock($('clDel'),async()=>{if(busy)await busy;mark(false);try{await mod.removeAccount()}catch(e){if(mod.user())mark(true);throw e}delete S.cu;delete S.cv;delete S.ch;save();at=0;msg(T('Hesabın ve buluttaki kaydın silindi.','계정과 저장된 기록을 삭제했어요.'))})};
  if(on()&&signed())setTimeout(()=>sync(),1500);
+ // 로그인 권유: 기록이 있는 사람은 앱을 열 때, 새 사용자는 첫 게임을 마치고 홈에 돌아왔을 때. 최대 2번(7일 간격), 언제든 건너뛸 수 있다
+ const AK=FL+'Ask',asked=()=>{try{return JSON.parse(lsGet(AK))||{n:0,t:0}}catch(e){return{n:0,t:0}}};
+ const canAsk=()=>{const a=asked();return on()&&!signed()&&!inApp&&navigator.onLine!==false&&has(S)&&a.n<2&&(!a.n||Date.now()-a.t>7*864e5)};
+ let arm=has(S),calm=0,wasRes=false;
+ setInterval(()=>{if(!$('result').hidden){wasRes=true;return}if(wasRes&&!$('home').hidden){wasRes=false;arm=true;calm=0}
+  if(!arm||document.hidden)return;if(!chReady()||(typeof chPending!=='undefined'&&chPending)){calm=0;return}if(++calm<3)return;arm=false;if(!canAsk())return;
+  const a=asked();try{localStorage.setItem(AK,JSON.stringify({n:a.n+1,t:Date.now()}))}catch(e){return}
+  $('caT').textContent=T('Kaydını güvene alalım mı?','기록을 안전하게 저장할까요?');$('caP').textContent=T('Telefon değiştirsen de kaldığın yerden devam edersin.','폰을 바꿔도 이어서 할 수 있어요.');
+  $('caGo').textContent=T('Google ile devam et','Google로 계속하기');$('caNo').textContent=T('Daha sonra','나중에 하기');$('caS').textContent=T('İstediğin zaman: Ayarlar → Hesap','언제든지 설정 → 계정에서 할 수 있어요');$('cheer').classList.remove('show');$('mAsk').hidden=false},1000);
+ $('caNo').onclick=()=>{$('mAsk').hidden=true};$('caGo').onclick=()=>{$('mAsk').hidden=true;open()};
  return{open,chip,sync,merge,on}})();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
