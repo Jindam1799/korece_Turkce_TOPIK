@@ -12,5 +12,7 @@ window.SITE_CONFIG = {
   instagram: 'turkce_gunlugum52',
   asliYoutube: 'https://www.youtube.com/@gumguri_korean',
   // Google Play'de herkese açık yayın başlayınca true yapın: Android'de web'den açanlara "Google Play'de indir" çubuğu görünür
-  playLive: false
+  playLive: false,
+  // AI 음성(선희·지민·인준) mp3 주소. 비워 두면 선택지가 보이지 않아요. 주소에 /audio/ 가 들어가야 해요
+  aiVoice: ''
 };

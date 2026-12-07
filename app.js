@@ -2068,10 +2068,11 @@ function voiceLabel(v){let n=v.name.replace(/^Microsoft\s+/,'').replace(/\s*\(.*
  return n+(v.localService===false&&!/google/i.test(v.name)?' · '+t('vOnline'):'')}
 function renderVoices(){const sel=$('voiceSel');if(!sel)return;
  const seen=new Set(),vs=[...KOV].sort((a,b)=>(/google/i.test(b.name)-/google/i.test(a.name))).filter(v=>{const k=voiceLabel(v);if(seen.has(k))return false;seen.add(k);return true});
- sel.innerHTML=`<option value="">${esc(t('vAuto'))}</option><option value="low1">${esc(t('vLow1'))}</option><option value="low2">${esc(t('vLow2'))}</option>`+(maleReal?`<option value="male">${esc(t('vMale'))}</option>`:'')+`<option value="gt">${esc(t('vGT'))}</option>`
+ const az=AZ.ready?AZV:[];
+ sel.innerHTML=`<option value="">${esc(t('vAuto'))}</option>${az.map(v=>`<option value="${v[0]}">${L2(v[2]+' · '+(v[3]==='k'?'kadın':'erkek')+' (yapay zekâ sesi)',v[1]+' · '+(v[3]==='k'?'여성':'남성')+' (AI 음성)')}</option>`).join('')}<option value="low1">${esc(t('vLow1'))}</option><option value="low2">${esc(t('vLow2'))}</option>`+(maleReal?`<option value="male">${esc(t('vMale'))}</option>`:'')+`<option value="gt">${esc(t('vGT'))}</option>`
   +vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(voiceLabel(v))}</option>`).join('');
  if(S.voice==='male'&&!maleReal)S.voice='low2';
- sel.value=(['gt','low1','low2'].includes(S.voice)||(S.voice==='male'&&maleReal)||vs.some(v=>v.voiceURI===S.voice))?S.voice:''}
+ sel.value=(['gt','low1','low2',...az.map(v=>v[0])].includes(S.voice)||(S.voice==='male'&&maleReal)||vs.some(v=>v.voiceURI===S.voice))?S.voice:''}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;setTimeout(pickVoice,800)}catch(e){}
 // Google Çeviri sesi (internet gerekir; olmazsa cihaz sesine döner)
 const GTA=new Audio();GTA.preload='auto';try{GTA.referrerPolicy='no-referrer';GTA.crossOrigin=null}catch(e){}
@@ -2083,7 +2084,7 @@ const gtSrc=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob
 // Windows'ta otomatik mod: Chrome'un çevrimiçi sesi bazen takılıp İngilizce sese düşer → doğrudan Google ses dosyası (daha kararlı)
 function weakAuto(){try{return !S.voice&&/Windows/i.test(navigator.userAgent)}catch(e){return false}}
 function noKoVoice(){try{return speechSynthesis.getVoices().length>0&&!KOV.length||!('speechSynthesis' in window)}catch(e){return true}}
-function gtPre(list,max){try{if((S.voice!=='gt'&&!noKoVoice()&&!weakAuto())||navigator.onLine===false)return;
+function gtPre(list,max){try{if(AZ.on()){AZ.pre(list,max);return}if((S.voice!=='gt'&&!noKoVoice()&&!weakAuto())||navigator.onLine===false)return;
  [...new Set((list||[]).filter(Boolean).map(String))].slice(0,max||14).forEach((t,i)=>{const src=gtSrc(t);if(GTC.has(src)){const a=GTC.get(src);GTC.delete(src);GTC.set(src,a);return}
   const a=new Audio();a.preload='auto';try{a.referrerPolicy='no-referrer'}catch(e){}GTC.set(src,a);setTimeout(()=>{if(GTC.get(src)!==a||a.src)return;a.src=src;try{a.load()}catch(e){}},i*140);
   while(GTC.size>90){const k=GTC.keys().next().value,o=GTC.get(k);if(o===GTcur)break;GTC.delete(k);try{o.removeAttribute('src');o.load()}catch(e){}}})}catch(e){}}
@@ -2122,9 +2123,32 @@ function speakGT(text){
  // önceden indirilmiş ses varsa onu çal (iOS engellerse normal yola dön)
  if(pre&&pre.readyState>=2&&!pre.error){playOn(pre,()=>{if(done)return;pre.onerror=null;GTA.src=src;playOn(GTA,fail)});return}
  if(GTA.src!==src||GTA.readyState<2)GTA.src=src;playOn(GTA,fail)}
+// ---------- AI sesleri (önceden üretilmiş Azure mp3'leri): 선희 · 지민 · 인준 ----------
+// config.js → aiVoice adresi boşsa seçenekler görünmez. Dosya yapısı: {adres}/{ses}/{00-ff}.bin + .json ({metin:[başlangıç,uzunluk]})
+// Adreste /audio/ geçmeli: sw.js bu yolu atlar (Range isteği bozulmasın).
+const AZV=[['az:sunhi','선희','Sun-hi','k'],['az:jimin','지민','Ji-min','k'],['az:injoon','인준','In-joon','e']];
+const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
+ const on=()=>!!base&&AZV.some(v=>v[0]===S.voice);
+ const hash=t=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;return((x^(x>>>8)^(x>>>16)^(x>>>24))&255).toString(16).padStart(2,'0')};
+ const idx=p=>{if(!IX.has(p)){const q=fetch(p+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});IX.set(p,q);q.catch(()=>IX.delete(p))}return IX.get(p)};
+ async function load(v,t){const p=base+'/'+v.slice(3)+'/'+hash(t),key=p+'.bin?t='+encodeURIComponent(t);let c=null;
+  try{c=await caches.open('deongi-voice-1');const m=await c.match(key);if(m)return await m.blob()}catch(e){}
+  const ix=await idx(p);if(!Object.prototype.hasOwnProperty.call(ix,t))throw 0;const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
+  let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(o,o+n);if(b.byteLength!==n)throw 0;b=new Blob([b],{type:'audio/mpeg'});
+  try{if(c)await c.put(key,new Response(b))}catch(e){}return b}
+ const get=t=>{const k=S.voice+'|'+t;if(!BL.has(k)){const q=load(S.voice,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
+ // ses yoksa ya da internet yoksa telefonun kendi sesi okur
+ function say(t){const me=++id;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}window.__utt=null;
+  const fail=()=>{if(me!==id)return;id++;BGM.duck(false);ttsWait(false);try{speakDevice(t,false)}catch(e){}};
+  ttsWait(true);const late=setTimeout(fail,5000);
+  get(t).then(b=>{clearTimeout(late);if(me!==id)return;ttsWait(false);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);GTcur=GTA;
+   GTA.onended=()=>BGM.duck(false);GTA.onerror=fail;GTA.src=url;try{GTA.preservesPitch=true;GTA.playbackRate=Math.max(.35,+S.rate||1)}catch(e){}
+   BGM.duck(true);const p=GTA.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;fail()})}).catch(()=>{clearTimeout(late);fail()})}
+ return{on,say,ready:!!base,stop:()=>{id++},pre:(l,m)=>{if(navigator.onLine!==false)[...new Set((l||[]).filter(Boolean).map(String))].slice(0,m||14).forEach(t=>get(t).catch(()=>{}))}}})();
 function speak(text,force){
  if(!S.auto&&!force)return;lastSpeak=performance.now();
  try{try{GTA.pause();if(GTcur!==GTA)GTcur.pause()}catch(e){}
+  AZ.stop();if(AZ.on()){AZ.say(String(text));return}
   // cihazda Korece ses yoksa (ör. Windows'ta Firefox) yabancı ses Hangıl'ı garip okur → Google sesine geç
   if((S.voice==='gt'||noKoVoice()||weakAuto())&&navigator.onLine!==false)speakGT(text);else speakDevice(text,S.voice==='male')}catch(e){}
 }
