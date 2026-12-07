@@ -144,11 +144,26 @@ ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면�
 };
 TX.ko.route=Object.fromEntries(Object.values(CH.GROWTH).flatMap(g=>g.routes.map(r=>[r.id,r.final])));
 let S={music:true,vol:45,lang:'tr',xp:0,level:1,name:'',pet:'',route:'',branch:'',mem:{},retry:[],lv:LEVELS[0].id,unit:'all',timer:true,size:10,auto:true,best:0,stache:true,voice:'',rate:1};
-try{Object.assign(S,JSON.parse(localStorage.getItem('deongeoriForestTR2')||'{}'))}catch(e){}
+const S_DEF=JSON.stringify(S),SK='deongeoriForestTR2',SK2=SK+'_yedek',SKR=SK+'_rev';
+// 기록 보호: 저장할 때마다 번호(rev)를 올린다. 오래된 탭은 새 기록을 덮어쓰지 못하고 새 기록을 받아 온다.
+// SK2 = 마지막 저장의 사본. 본 기록이 깨졌거나 옛 버전 탭이 덮어썼으면(번호가 더 낮으면) 사본을 쓴다.
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function readRec(){const p=k=>{try{const o=JSON.parse(lsGet(k)||'null');return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}};
+ const a=p(SK),b=p(SK2);return b&&(!a||(+b.rev||0)>(+a.rev||0))?b:a}
+Object.assign(S,readRec()||{});S.rev=+S.rev||0;
 if(S.size!==0&&S.size!==10)S.size=10;
 if(/^B[12]\.[12]$/.test(S.lv)){S.lv='B1-B2';S.unit='all'}
 S.retry=S.retry.filter(id=>BYID.has(id));if(!LEVELS.some(L=>L.id===S.lv))S.lv=LEVELS[0].id;
-const save=()=>{try{localStorage.setItem('deongeoriForestTR2',JSON.stringify(S))}catch(e){}};
+function writeRec(o){const js=JSON.stringify(o);localStorage.setItem(SK,js);try{localStorage.setItem(SKR,String(o.rev))}catch(e){}try{localStorage.setItem(SK2,js)}catch(e){try{localStorage.removeItem(SK2)}catch(_){}}}
+// 다른 탭/앱에서 더 새로운 기록이 저장됐으면 가져온다
+function syncRec(){if((+lsGet(SKR)||0)<=S.rev)return false;const o=readRec();if(!o||(+o.rev||0)<=S.rev)return false;
+ for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),o);S.retry=(S.retry||[]).filter(id=>BYID.has(id));
+ for(const k of ['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();
+ setTimeout(()=>{try{pickVoice();if(!$('home').hidden)renderHome()}catch(e){}},0);return true}
+const save=()=>{try{if(syncRec())return;S.rev++;writeRec(S)}catch(e){}};
+addEventListener('storage',e=>{if(e.key===SKR)syncRec()});addEventListener('pageshow',()=>syncRec());addEventListener('focus',()=>syncRec());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncRec()});
+document.addEventListener('pointerdown',()=>syncRec(),{capture:true});
 // karakterin adı: kullanıcı verdiyse o, yoksa 덩이
 const PN=()=>S.name||'덩이';
 function josa(n,a,b){const c=n.charCodeAt(n.length-1);if(c>=0xAC00&&c<=0xD7A3)return (c-0xAC00)%28?a:b;return /[aeıioöuüAEIİOÖUÜ]$/.test(n)?b:a}
@@ -1489,12 +1504,12 @@ $('rateChips').addEventListener('click',e=>{const b=e.target.closest('[data-rate
 $('nameSet').addEventListener('input',e=>{S.name=e.target.value.trim();S.named=true;save();renderHome();nameIntro=!!S.name});
 $('bSet').onclick=()=>{renderSettings();$('mSet').hidden=false};
 $('bSetOk').onclick=()=>{$('mSet').hidden=true;if(nameIntro)setTimeout(()=>cheer(),350)};
-let resetArm=false;
-$('bReset').onclick=()=>{if(!resetArm){resetArm=true;$('bReset').textContent=t('resetSure');setTimeout(()=>{resetArm=false;$('bReset').textContent=t('reset')},3000);return}
+$('bReset').onclick=()=>{
+ if(!confirm(L2('Tüm ilerlemen (seviye, kelimeler, besin) sıfırlanacak. Emin misin?','레벨, 단어, 양분 기록이 모두 초기화돼요. 정말 초기화할까요?')))return;DBK.put(true);
  Object.assign(S,{xp:0,level:1,pet:'',route:'',branch:'',mem:{},retry:[],best:0,
   // günün sorusu, 덩이맨, seri, günlük hedef, çalışma günleri/süresi ve tekrar takvimi de sıfırlanır (hedef ayarı korunur)
-  gq:null,gqn:0,gqp:0,hm:null,hmw:0,days:[],dd:{d:dayNo(),n:0},act:[],tsec:0,since:dayNo(),rq:{}});goalJust=false;
- save();resetArm=false;$('mSet').hidden=true;renderHome();try{CATS.mount($('scene'),2,$('mascot'))}catch(e){}};
+  gq:null,gqn:0,gqp:0,hm:null,hmw:0,days:[],dd:{d:dayNo(),n:0},act:[],tsec:0,since:dayNo(),rq:{},wiped:1});goalJust=false;
+ save();$('mSet').hidden=true;renderHome();try{CATS.mount($('scene'),2,$('mascot'))}catch(e){}};
 
 // ---------- iletişim bağlantıları ----------
 function chromeURL(u){return /Android/i.test(navigator.userAgent)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end':u}
@@ -1662,7 +1677,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  function apply(p){if(!p||p.app!=='deongi-tr'||!p.S||typeof p.S!=='object'){msg(T('Bu bir Deongi yedeği değil.','덩이 백업 파일이 아니에요.'));return}
   const L=p.S.level||1,nm=p.S.name||'Deongi',d=(p.date||'').slice(0,10);
   if(!confirm(T(`Yedek bulundu: ${nm} · Seviye ${L} (${d}).\nBu telefondaki ilerlemenin yerine geçsin mi?`,`백업을 찾았어요: ${nm} · 레벨 ${L} (${d}).\n지금 이 폰의 기록을 이 백업으로 바꿀까요?`)))return;
-  try{localStorage.setItem('deongeoriForestTR2',JSON.stringify(p.S));if(p.RV)localStorage.setItem('deongeoriReview',JSON.stringify(p.RV))}catch(e){msg(T('Kaydedilemedi.','저장하지 못했어요.'));return}
+  try{DBK.put(true);p.S.rev=Math.max(S.rev,+lsGet(SKR)||0,+p.S.rev||0)+1;writeRec(p.S);if(p.RV)localStorage.setItem('deongeoriReview',JSON.stringify(p.RV))}catch(e){msg(T('Kaydedilemedi.','저장하지 못했어요.'));return}
   msg(T('Yüklendi! Uygulama yeniden açılıyor…','불러왔어요! 앱을 다시 열어요…'),true);setTimeout(()=>location.reload(),900)}
  function open(){$('bkT').textContent=T('İlerleme yedeği','기록 백업');$('bkSub').textContent=T('Seviyen, Deongi, yıldızların ve yanlış kelimelerin başka bir telefona ya da Google Play uygulamasına taşınır.','레벨, 덩이, 별, 틀린 단어를 다른 폰이나 Google Play 앱으로 옮길 수 있어요.');
   $('bkOutH').textContent=T('1. Bu telefonda: yedeği al','1. 지금 폰에서: 백업하기');$('bkOutP').textContent=T('Dosyayı kendine gönder (WhatsApp, e-posta…) ya da kodu kopyala.','파일을 나에게 보내거나(카카오톡, WhatsApp, 메일…) 코드를 복사해요.');
@@ -1670,7 +1685,12 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
   $('bkInH').textContent=T('2. Yeni telefonda: yedeği yükle','2. 새 폰에서: 불러오기');$('bkInP').textContent=T('Yedek dosyasını seç ya da kodu buraya yapıştır.','백업 파일을 고르거나 코드를 붙여 넣어요.');
   $('bkFileL').textContent=T('📥 Dosyadan yükle','📥 파일에서 불러오기');$('bkCodeIn').placeholder=T('DEONGI1.… kodunu yapıştır','DEONGI1.… 코드 붙여 넣기');$('bkLoadCode').textContent=T('Kodla yükle','코드로 불러오기');$('bkClose').textContent=T('Kapat','닫기');
   $('bkCodeBox').hidden=true;$('bkMsg').textContent='';$('bkCodeIn').value='';$('mBak').hidden=false}
- $('bBackup').onclick=open;$('bkClose').onclick=()=>{$('mBak').hidden=true};
+ // 자동 백업 목록 (이 휴대폰에 저장된 이전 기록)
+ async function list(){const box=$('bkAuto');box.hidden=true;const a=await DBK.all();if(!a.length)return;
+  $('bkAutoH').textContent=T('Otomatik yedekler (bu telefonda)','자동 백업 (이 휴대폰)');$('bkAutoP').textContent=T('Kaydın kaybolduysa buradan geri yükleyebilirsin.','기록이 사라졌다면 여기서 되돌릴 수 있어요.');
+  $('bkAutoL').innerHTML=a.map((x,i)=>`<button class="chip" type="button" data-bk="${i}">↩ ${esc(new Date(x.t).toLocaleDateString(ko()?'ko-KR':'tr-TR',{month:'short',day:'numeric'}))} · Lv.${+x.level||1} · ${+x.xp||0} ${T('besin','양분')}</button>`).join('');
+  $('bkAutoL').onclick=e=>{const b=e.target.closest('[data-bk]');if(!b)return;const x=a[+b.dataset.bk];try{apply({app:'deongi-tr',date:new Date(x.t).toISOString(),S:JSON.parse(x.js)})}catch(err){msg(T('Yüklenemedi.','불러오지 못했어요.'))}};box.hidden=false}
+ $('bBackup').onclick=()=>{open();list()};$('bkClose').onclick=()=>{$('mBak').hidden=true};
  $('bkShare').onclick=async()=>{const js=JSON.stringify(payload()),f=new File([js],fname(),{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Deongi yedek'});return}catch(e){if(e&&e.name==='AbortError')return}}
   rvDownload(js,fname(),'application/json');msg(T('Dosya indirildi (İndirilenler klasörü).','파일을 내려받았어요 (다운로드 폴더).'),true)};
@@ -1678,9 +1698,27 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  $('bkCopy').onclick=async()=>{const v=$('bkCodeOut').value;try{await navigator.clipboard.writeText(v)}catch(e){$('bkCodeOut').select();try{document.execCommand('copy')}catch(_){}}msg(T('Kod kopyalandı! Kendine gönder.','코드를 복사했어요! 나에게 보내 두세요.'),true)};
  $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const t=await f.text();let p;try{p=JSON.parse(t)}catch(_){p=await fromCode(t)}apply(p)}catch(err){msg(T('Dosya okunamadı.','파일을 읽지 못했어요.'))}};
  $('bkLoadCode').onclick=async()=>{try{apply(await fromCode($('bkCodeIn').value))}catch(e){msg(T('Kod geçersiz. Tamamını kopyaladığından emin ol.','코드가 올바르지 않아요. 전체를 복사했는지 확인해 주세요.'))}};
- return{open}})();
+ return{open:()=>{open();list()}}})();
+// ---------- 날짜별 자동 백업 (IndexedDB, 최근 10개) ----------
+const DBK=(()=>{let dbp=null;
+ const db=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('deongiTR',1);r.onupgradeneeded=()=>r.result.createObjectStore('bk',{keyPath:'k'});r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>no(r.error)}));
+ const has=()=>S.xp>0||Object.keys(S.mem||{}).length>0;
+ const rd=d=>new Promise((ok,no)=>{const r=d.transaction('bk').objectStore('bk').getAll();r.onsuccess=()=>ok(r.result.sort((a,b)=>b.t-a.t));r.onerror=()=>no(r.error)});
+ // force: 초기화·불러오기 직전 기록은 따로 남긴다. 평소에는 하루 1개, 양분이 더 적은 기록으로는 바꾸지 않는다
+ async function put(force){try{if(!has())return;const now=Date.now(),x={k:force?'r'+now:'d'+dayNo(),t:now,level:S.level,xp:S.xp,js:JSON.stringify(S)};
+  const d=await db(),a=await rd(d),old=a.find(o=>o.k===x.k);if(old&&old.xp>x.xp)return;
+  const st=d.transaction('bk','readwrite').objectStore('bk');st.put(x);a.filter(o=>o.k!==x.k).slice(9).forEach(o=>st.delete(o.k))}catch(e){}}
+ async function all(){try{return await rd(await db())}catch(e){return[]}}
+ return{put,all,has}})();
+setTimeout(()=>DBK.put(),4000);document.addEventListener('visibilitychange',()=>{if(document.hidden)DBK.put()});
+// 브라우저가 저장 공간을 정리할 때 기록을 지우지 않도록 요청 (Chrome 계열은 묻지 않고 처리)
+document.addEventListener('click',()=>{try{if(!/Firefox/i.test(navigator.userAgent)&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}},{once:true});
+// 기록이 비어 있는데 자동 백업이 있으면 한 번 물어본다 (직접 초기화한 경우는 제외)
+async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a=await DBK.all();if(!a.length||DBK.has())return;S.noRest=1;save();
+ if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.74','2026-12-07',{tr:["İlerleme kaydı artık daha güvenli: eski bir sekme yeni kaydı silemez, her gün otomatik yedek alınır"],ko:['기록 보호: 오래된 탭이 새 기록을 덮어쓰지 못하고, 매일 자동 백업해요']}],
  ['9.73','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (4. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 4차 반영']}],
  ['9.72','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (3. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 3차 반영']}],
  ['9.71','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (2. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 2차 반영']}],
@@ -2096,6 +2134,9 @@ function speak(text,force){
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
+ {id:'dec7-fix',date:'2026-12-07',tag:'fix',
+  tr:{t:'Kaydın mı kayboldu?',b:`<p><b>💾 Kayıt:</b> Kaydın artık her gün bu telefonda otomatik yedeklenir: <b>⚙️ Ayarlar → 💾 Yedekle · Yükle</b>.</p><p><b>Samsung'da kaydın kaybolduysa:</b> Eski kaydın Samsung Internet'te duruyor olabilir. Samsung Internet'in verilerini silme!</p><ol><li><b>Samsung Internet</b>'i aç, adres çubuğuna yaz: jindam1799.github.io/korece_Turkce_TOPIK/</li><li>Eski seviyen görünüyorsa: ⚙️ Ayarlar → 💾 Yedekle · Yükle → <b>🔑 Kod göster → Kopyala</b></li><li>Deongi uygulamasında aynı menüde kodu yapıştır → <b>Kodla yükle</b></li></ol>`},
+  ko:{t:'기록이 사라졌나요?',b:`<p><b>💾 기록:</b> 이제 매일 이 휴대폰에 자동 백업돼요: <b>⚙️ 설정 → 💾 백업 · 불러오기</b></p><p><b>삼성폰에서 기록이 사라졌다면:</b> 예전 기록이 삼성 인터넷에 남아 있을 수 있어요. 삼성 인터넷 데이터를 지우지 마세요!</p><ol><li><b>삼성 인터넷</b> 주소창에 입력: jindam1799.github.io/korece_Turkce_TOPIK/</li><li>예전 레벨이 보이면 ⚙️ 설정 → 💾 백업 · 불러오기 → <b>🔑 코드 보기 → 복사</b></li><li>덩이 앱의 같은 메뉴에 붙여 넣고 <b>코드로 불러오기</b></li></ol>`}},
  {id:'dec4-app2',date:'2026-12-04',tag:'news',
   tr:{t:"Google Play uygulaması güncellendi: Samsung'da renkler artık doğru ☀️",b:`<p>Deongi'nin Google Play uygulamasının yeni sürümü geldi:</p><ul>
 <li><b>Samsung telefonlar:</b> Uygulama artık Samsung Internet yerine <b>Chrome</b> ile açılır, böylece karanlık mod Deongi'nin renklerini bozmaz. (Telefonda Chrome yoksa eskisi gibi açılır.)</li>
@@ -2342,7 +2383,7 @@ function stEnd(){if(!STR)return;clearInterval(stTy);stTy=null;const d=STR.done;S
 $('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}const l=e.target.closest('[data-sl]');if(l){stLang=l.dataset.sl;stApplyLang();stShow(STR.i,true);return}if(e.target.closest('#stGoB')){stEnd();return}stNext()});
 document.addEventListener('keydown',e=>{if(!STR||$('story').hidden)return;if(e.key==='Escape')stEnd();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();stNext()}});
 $('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null)},550)}
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null);offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
