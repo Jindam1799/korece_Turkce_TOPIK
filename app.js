@@ -2170,23 +2170,11 @@ const NOTICES=[
  {id:'dec7-voice',date:'2026-12-07',tag:'news',
   tr:{t:'Kelime sesleri yenilendi: Sun-hi, Ji-min, In-joon 🔊',b:`<p>Bazı Samsung telefonlarda kelimeler okunmuyordu. Bu yüzden kelime seslerini yeniledik. Artık telefonunun ses ayarına bağlı kalmadan daha doğal bir Korece duyacaksın.</p><ul><li><b>Sun-hi (선희)</b> · kadın</li><li><b>Ji-min (지민)</b> · kadın</li><li><b>In-joon (인준)</b> · erkek</li></ul><p><b>Sesi değiştirmek için:</b> ⚙️ Ayarlar → <b>Ses seçimi</b></p><p><b>Android ve bilgisayar:</b> Sun-hi otomatik olarak seçilidir. Eski ses seçenekleri kaldırıldı.<br><b>iPhone, iPad, Mac:</b> Alıştığın Apple sesi aynen devam eder; istersen yeni seslerden birini seçebilirsin.</p><p>Yeni sesler internetle çalışır. Bir kez dinlediğin kelime telefonuna kaydedilir. İnternet yoksa telefonunun kendi sesi okur.</p><p><small>Bu sesler gerçek kişi kaydı değil, yapay zekâ ile üretilmiş seslerdir (Microsoft Azure AI Speech). Yanlış bir okunuş duyarsan bize yaz!</small></p>`},
   ko:{t:'단어 목소리가 새로워졌어요: 선희·지민·인준 🔊',b:`<p>일부 삼성폰에서 단어 소리가 나지 않는 문제가 있어서 음성 서비스를 바꿨어요. 이제 휴대폰의 음성 설정과 상관없이 더 자연스러운 한국어를 들을 수 있어요.</p><ul><li><b>선희</b> · 여성</li><li><b>지민</b> · 여성</li><li><b>인준</b> · 남성</li></ul><p><b>목소리 바꾸기:</b> ⚙️ 설정 → <b>목소리 선택</b></p><p><b>안드로이드·컴퓨터:</b> 선희 목소리가 기본이에요. 예전 음성 선택지는 없어졌어요.<br><b>아이폰·아이패드·맥:</b> 쓰던 Apple 음성이 그대로 나와요. 원하면 새 목소리도 고를 수 있어요.</p><p>새 목소리는 인터넷이 필요해요. 한 번 들은 단어는 휴대폰에 저장되고, 인터넷이 없으면 휴대폰의 원래 음성으로 읽어요.</p><p><small>실제 사람의 녹음이 아니라 AI로 만든 음성이에요 (Microsoft Azure AI Speech). 발음이 이상한 단어가 있으면 알려 주세요!</small></p>`}},
- {id:'dec7-fix',date:'2026-12-07',tag:'fix',
-  tr:{t:'Kaydın mı kayboldu?',b:`<p><b>💾 Kayıt:</b> Kaydın artık her gün bu telefonda otomatik yedeklenir: <b>⚙️ Ayarlar → 💾 Yedekle · Yükle</b>.</p><p><b>Samsung'da kaydın kaybolduysa:</b> Eski kaydın Samsung Internet'te duruyor olabilir. Samsung Internet'in verilerini silme!</p><p>Aşağıdaki <b>E-mail</b> ya da <b>Instagram</b> düğmesinden bize yaz, eski kaydını bulmana yardım edelim 🌱</p>`},
-  ko:{t:'기록이 사라졌나요?',b:`<p><b>💾 기록:</b> 이제 매일 이 휴대폰에 자동 백업돼요: <b>⚙️ 설정 → 💾 백업 · 불러오기</b></p><p><b>삼성폰에서 기록이 사라졌다면:</b> 예전 기록이 삼성 인터넷에 남아 있을 수 있어요. 삼성 인터넷 데이터를 지우지 마세요!</p><p>아래 <b>E-mail</b>이나 <b>Instagram</b> 버튼으로 연락 주세요. 예전 기록을 찾도록 도와드릴게요 🌱</p>`}},
- {id:'dec4-app2',date:'2026-12-04',tag:'news',
-  tr:{t:"Google Play uygulaması güncellendi: Samsung'da renkler artık doğru ☀️",b:`<p>Deongi'nin Google Play uygulamasının yeni sürümü geldi:</p><ul>
-<li><b>Samsung telefonlar:</b> Uygulama artık Samsung Internet yerine <b>Chrome</b> ile açılır, böylece karanlık mod Deongi'nin renklerini bozmaz. (Telefonda Chrome yoksa eskisi gibi açılır.)</li>
-<li><b>İlerleme tablom:</b> Kelimeler iki sütunda ve daha büyük yazıyla. Bir üniteyi açınca diğerleri kendiliğinden kapanır.</li>
-</ul><p><b>Samsung'da güncellemeden önce:</b> Uygulama Chrome'a geçince eski kayıtların görünmez. Önce <b>⚙️ Ayarlar → 💾 Yedekle · Yükle → 🔑 Kod göster → Kopyala</b>, güncelledikten sonra aynı menüde <b>Kodla yükle</b>.</p><p>Güncellemek için: Play Store'da Deongi'yi aç → <b>Güncelle</b>.</p>`},
-  ko:{t:'구글 플레이 앱 업데이트: 삼성폰에서도 색이 제대로 ☀️',b:`<p>덩이 구글 플레이 앱의 새 버전이 나왔어요:</p><ul>
-<li><b>삼성폰:</b> 앱이 이제 삼성 인터넷 대신 <b>크롬</b>으로 열려서, 다크 모드가 덩이의 색을 바꾸지 않아요. (크롬이 없는 폰은 예전처럼 열려요.)</li>
-<li><b>진도표:</b> 단어가 2열로, 글씨는 더 크게. 한 단원을 열면 다른 단원은 자동으로 접혀요.</li>
-</ul><p><b>삼성폰에서 업데이트 전에:</b> 앱이 크롬으로 바뀌면 이전 기록이 보이지 않아요. 먼저 <b>⚙️ 설정 → 💾 백업 · 불러오기 → 🔑 코드 보기 → 복사</b>, 업데이트 후 같은 메뉴에서 <b>코드로 불러오기</b>를 해 주세요.</p><p>업데이트 방법: 플레이 스토어에서 덩이 → <b>업데이트</b>.</p>`}},
  {id:'dec4-new',date:'2026-12-04',tag:'news',
   tr:{t:"Yeni: Günün Quiz'i, Deongi'yi Kurtar ve daha fazlası 🎉",b:`<p>Deongi'ye bugün birçok yeni şey geldi:</p><ul>
 <li><b>📜 Günün Quiz'i</b> — Deongi'nin <b>sağındaki ruloya</b> dokun. Her gün herkese aynı 1 soru: Kore atasözü (boşluğu doldur, anlamını ve benzer Türk atasözünü öğren), dört heceli deyim (사자성어), Kore kültürü ya da Türkiye–Kore tarihi. Çözdükten sonra ruloyu açıp açıklamayı tekrar okuyabilirsin.</li>
 <li><b>🎈 Deongi'yi Kurtar</b> — Deongi'nin <b>solundaki balonlara</b> dokun. Günün kelimesini harf harf (ㄱ, ㅏ…) bul. Her yanlışta bir balon patlar, Deongi aşağı iner! Son balonda Türkçe ipucu gelir.</li>
-<li><b>🎯 Günlük hedef</b> — Sağ üstteki halka bugün ne kadar çalıştığını gösterir (test, kart, yazma, Hangıl). Halkaya dokunup hedefi 10 · 20 · 30 · 50 yapabilirsin.</li>
+<li><b>🎯 Günlük hedef</b> — Sağ üstteki halka bugün testte kaç soru çözdüğünü gösterir. Hedef: günde 20 soru.</li>
 <li><b>↺ Akıllı tekrar</b> — Yanlış kelimeler <b>Tekrar</b> listesine gider; yarın ve 3 gün sonra yeniden sorulur, 3 kez doğru bilince listeden çıkar. Zamanı gelen 1–2 kelime normal teste de karışır.</li>
 <li><b>⚔️ Meydan oku</b> — Testi <b>10/10</b> bitirirsen aynı 10 kelimeyi bağlantıyla arkadaşına gönder. Kim daha hızlı?</li>
 <li><b>🪪 Deongi kartım</b> — Ayarlar'dan ya da hedef halkasından: öğrendiğin kelimeler, çalıştığın günler ve süre tek kartta. Kartta <b>QR kodu</b> var; paylaşınca bağlantı da kopyalanır, Instagram hikâyesinde <b>Bağlantı çıkartmasına</b> yapıştırabilirsin.</li>
@@ -2195,24 +2183,18 @@ const NOTICES=[
   ko:{t:'새 기능: 오늘의 퀴즈, 덩이맨 그리고 더 많은 것 🎉',b:`<p>오늘 덩이에 새 기능이 많이 생겼어요:</p><ul>
 <li><b>📜 오늘의 퀴즈</b> — 덩이 <b>오른쪽 두루마리</b>를 눌러요. 매일 모두에게 같은 1문제: 속담 빈칸(뜻과 비슷한 튀르키예 속담까지), 사자성어, 한국 상식, 튀르키예–한국 역사. 푼 뒤에도 두루마리를 펼쳐 해설을 다시 볼 수 있어요.</li>
 <li><b>🎈 덩이맨</b> — 덩이 <b>왼쪽 풍선</b>을 눌러요. 오늘의 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 터지고 덩이가 내려가요! 마지막 풍선에서 튀르키예어 힌트가 나와요.</li>
-<li><b>🎯 오늘의 목표</b> — 오른쪽 위 고리가 오늘 공부량을 보여 줘요(퀴즈·카드·쓰기·한글). 눌러서 목표를 10 · 20 · 30 · 50으로 바꿀 수 있어요.</li>
+<li><b>🎯 오늘의 목표</b> — 오른쪽 위 동그라미가 오늘 퀴즈를 몇 문제 풀었는지 보여 줘요. 목표는 하루 20문제예요.</li>
 <li><b>↺ 똑똑한 복습</b> — 틀린 단어는 <b>복습</b> 목록으로 가고, 내일과 3일 뒤에 다시 나와요. 3번 맞히면 목록에서 빠져요. 때가 된 단어 1~2개는 일반 퀴즈에도 섞여요.</li>
 <li><b>⚔️ 도전장</b> — 퀴즈를 <b>10/10</b>으로 끝내면 같은 10문제를 링크로 친구에게 보내 승부해요.</li>
 <li><b>🪪 내 덩이 카드</b> — 설정이나 목표 고리에서: 익힌 단어, 공부한 날, 공부 시간을 한 장에. 카드에 <b>QR 코드</b>가 있고, 공유하면 링크도 복사돼서 인스타 스토리 <b>링크 스티커</b>에 붙일 수 있어요.</li>
 <li><b>💬 의견 보내기</b> — 설정에서 인스타그램이나 이메일로 보내요. 퀴즈에서 단어 오류를 보면 <b>⚑ 이 단어에 오류가 있나요?</b>로 알려 주세요.</li>
-</ul><p>오늘의 퀴즈와 덩이맨은 <b>보너스 게임</b>이라 양분과 목표에는 들어가지 않아요. 즐겁게만 해요! 😊</p>`}},
- {id:'backup',date:'2026-12-03',tag:'news',
-  tr:{t:'Yeni: İlerlemeni başka telefona taşı 💾',b:`<p>Deongi'yi tarayıcıda (Chrome, Safari…) kullandıysan ve şimdi <b>Google Play uygulamasına</b> ya da <b>yeni bir telefona</b> geçiyorsan, ilerlemeni kaybetme!</p><ol><li>Eski yerde: <b>⚙️ Ayarlar</b> → <b>💾 Yedekle · Yükle</b> → <b>📤 Yedek dosyası</b> ile dosyayı kendine gönder (WhatsApp, e-posta…) ya da <b>🔑 Kod göster</b> → <b>Kopyala</b></li><li>Yeni yerde: aynı menüde <b>📥 Dosyadan yükle</b> ya da kodu yapıştırıp <b>Kodla yükle</b></li></ol><p>Seviyen, Deongi, yıldızların ve yanlış kelimelerin aynen taşınır 🌱</p>`},
-  ko:{t:'새 기능: 기록을 다른 폰으로 옮기기 💾',b:`<p>브라우저(Chrome, Safari 등)로 덩이를 쓰다가 <b>Google Play 앱</b>이나 <b>새 폰</b>으로 옮긴다면 기록을 잃지 마세요!</p><ol><li>쓰던 곳에서: <b>⚙️ 설정</b> → <b>💾 백업 · 불러오기</b> → <b>📤 백업 파일</b>을 나에게 보내거나 <b>🔑 코드 보기</b> → <b>복사</b></li><li>새로운 곳에서: 같은 메뉴에서 <b>📥 파일에서 불러오기</b> 또는 코드를 붙여 넣고 <b>코드로 불러오기</b></li></ol><p>레벨, 덩이, 별, 틀린 단어가 그대로 옮겨져요 🌱</p>`}},
- {id:'samsung-dark',date:'2026-12-02',tag:'fix',hot:()=>IS_SAMSUNG,only:()=>IS_SAMSUNG,
-  tr:{t:'Samsung telefonda renkler koyu mu görünüyor?',b:`<p>Telefon <b>karanlık moddayken</b> Samsung Internet, Deongi'nin renklerini kendi kendine koyulaştırır. Sorun uygulamada değil; aşağıdakilerden <b>birini</b> yapman yeterli:</p><ol><li><b>Google Play uygulaması</b> kullanıyorsan: Play Store'dan Deongi'yi <b>güncelle</b> (yeni sürüm Chrome ile açılır)</li><li>Samsung Internet → <b>☰ menü</b> → <b>Karanlık mod</b>'u kapat</li><li>ya da ☰ → <b>Ayarlar</b> → <b>Labs</b> → <b>"Web sitesi koyu temasını kullan"</b> (<i>Use website dark theme</i>) seçeneğini aç</li><li>ya da telefon <b>Ayarlar</b> → <b>Uygulamalar</b> → <b>Varsayılan uygulamalar</b> → <b>Tarayıcı</b> → <b>Chrome</b></li></ol><p>Sonra Deongi'yi tamamen kapatıp yeniden aç ☀️ iPhone ve diğer Android telefonlarda bu sorun yok.</p>`},
-  ko:{t:'삼성폰에서 색이 어둡게 보이나요?',b:`<p>휴대폰이 <b>다크 모드</b>일 때 삼성 인터넷이 덩이의 색을 강제로 어둡게 바꿔요. 앱 문제가 아니라서 아래 중 <b>하나</b>만 하면 돼요:</p><ol><li><b>구글 플레이 앱</b>을 쓰고 있다면: 플레이 스토어에서 덩이 <b>업데이트</b> (새 버전은 크롬으로 열려요)</li><li>삼성 인터넷 → <b>☰ 메뉴</b> → <b>다크 모드</b> 끄기</li><li>또는 ☰ → <b>설정</b> → <b>Labs</b> → <b>"웹사이트 다크 테마 사용"</b> 켜기</li><li>또는 휴대폰 <b>설정</b> → <b>애플리케이션</b> → <b>기본 앱 선택</b> → <b>브라우저</b> → <b>Chrome</b></li></ol><p>그다음 덩이를 완전히 껐다가 다시 열어요 ☀️ 아이폰과 다른 Android 폰은 괜찮아요.</p>`}}
+</ul><p>오늘의 퀴즈와 덩이맨은 <b>보너스 게임</b>이라 양분과 목표에는 들어가지 않아요. 즐겁게만 해요! 😊</p>`}}
 ];
 function ntcSeen(){return S.ntcSeen||(S.ntcSeen=[])}
 function renderNotices(){try{const ko=S.lang==='ko',seen=ntcSeen(),list=NOTICES.filter(n=>!n.only||n.only());
  const unread=list.some(n=>!seen.includes(n.id));$('bMsg').classList.toggle('dot',unread);
  $('ntc').hidden=!list.length;if(!list.length)return;
- $('ntc').innerHTML=`<h3>📢 ${ko?'공지 · 문제 해결':'Duyurular · Sorun çözümleri'}</h3><div class="nl">${list.map((n,i)=>{const L=n[ko?'ko':'tr']||n.tr,open=(n.hot&&n.hot())||(!seen.includes(n.id)&&i===0);
+ $('ntc').innerHTML=`<h3>📢 ${ko?'공지':'Duyurular'}</h3><div class="nl">${list.map((n,i)=>{const L=n[ko?'ko':'tr']||n.tr,open=(n.hot&&n.hot())||(!seen.includes(n.id)&&i===0);
   return `<details${open?' open':''}><summary>${seen.includes(n.id)?'':'<i class="new"></i>'}<span class="tg${n.tag==='fix'?' fix':''}">${n.tag==='fix'?(ko?'해결법':'Çözüm'):(ko?'소식':'Haber')}</span><span>${esc(L.t)}</span></summary><span class="nd">${n.date}</span><div class="nb">${L.b}</div></details>`}).join('')}</div>`}catch(e){}}
 function markNotices(){const seen=ntcSeen();let ch=false;NOTICES.filter(n=>!n.only||n.only()).forEach(n=>{if(!seen.includes(n.id)){seen.push(n.id);ch=true}});if(ch)save();$('bMsg').classList.remove('dot')}
 
@@ -2785,7 +2767,7 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  function put(p){const keep={};for(const k of[...LOC,...META])if(k in S)keep[k]=S[k];for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),p,keep);
   S.retry=(S.retry||[]).filter(id=>BYID.has(id));for(const k of['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.mem=S.mem||{};S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();S.level=Math.max(S.level||1,levelOf(S.xp))}
  let M=null,mod=null,busy=null,last=0,tm=null,err='',at=0;
- const load=()=>M||(M=import('./cloud.js?v=281').then(m=>mod=m).catch(e=>{M=null;throw e}));
+ const load=()=>M||(M=import('./cloud.js?v=282').then(m=>mod=m).catch(e=>{M=null;throw e}));
  // 게임 중에는 화면의 기록을 바꾸지 않는다 (저장만 하고, 홈에 돌아오면 받아 온다)
  const idle=()=>!$('home').hidden&&$('mLv').hidden;
  async function run(force){if(!on()||!signed()||navigator.onLine===false)return;const m=await load(),u=m.user();if(!u){mark(false);ui();return}
