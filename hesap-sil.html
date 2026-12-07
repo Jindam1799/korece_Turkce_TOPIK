@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Deongi · Hesap silme</title>
+<style>body{margin:0;background:#fbf6e3;color:#1f2a44;font:16px/1.6 system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:28px 18px 60px}h1{font-size:24px}section{background:#fff;border:1px solid #e6dfc6;border-radius:16px;padding:16px 18px;margin:14px 0}h2{font-size:18px;margin:0 0 6px}button{font:700 16px system-ui,sans-serif;border:0;border-radius:12px;padding:13px 18px;background:#b3372a;color:#fff;width:100%;cursor:pointer}button:disabled{opacity:.5}#m{font-weight:700;min-height:1.6em}a{color:#245aa0}</style></head>
+<body><main><h1>Deongi: Korece Öğren &amp; TOPIK</h1><p>JINDAM LANGUAGE LAB (WONJU)</p>
+<section><button id="b" disabled>Google ile giriş yap ve hesabımı sil<br>Sign in with Google and delete my account<br>Google로 로그인하고 계정 삭제</button><p id="m" role="status"></p></section>
+<section lang="tr"><h2>Hesap silme</h2><p>Yukarıdaki düğmeyle Deongi hesabın (ad, e-posta, profil fotoğrafı bağlantısı) ve buluttaki öğrenme kaydın kalıcı olarak silinir. Uygulamadan da silebilirsin: Ayarlar → Google ile kaydet → Hesabı ve buluttaki kaydı sil. Telefonundaki kayıt, uygulama verilerini temizleyince silinir. Giriş yapamıyorsan <a href="mailto:wkim5298@gmail.com?subject=Deongi%20hesap%20silme">wkim5298@gmail.com</a> adresine hesabının e-postasından yaz; 30 gün içinde sileriz.</p></section>
+<section lang="en"><h2>Delete your account</h2><p>The button above permanently deletes your Deongi account (name, email, profile photo link) and your learning record in the cloud. You can also do this in the app: Settings → Save with Google → Delete account. The record on your phone is removed when you clear the app's data. If you can't sign in, email <a href="mailto:wkim5298@gmail.com?subject=Deongi%20account%20deletion">wkim5298@gmail.com</a> from your account's address and we will delete it within 30 days.</p></section>
+<section lang="ko"><h2>계정 삭제</h2><p>위 버튼을 누르면 덩이 계정(이름, 이메일, 프로필 사진 주소)과 서버에 저장된 학습 기록이 완전히 삭제됩니다. 앱의 설정 → Google로 기록 저장 → 계정과 저장된 기록 삭제에서도 할 수 있습니다. 휴대폰에 있는 기록은 앱 데이터를 지우면 삭제됩니다. 로그인할 수 없다면 계정 이메일로 <a href="mailto:wkim5298@gmail.com?subject=Deongi%20계정%20삭제">wkim5298@gmail.com</a>에 요청해 주세요. 30일 안에 삭제합니다.</p></section>
+<p><a href="privacy.html">Gizlilik Politikası · Privacy Policy · 개인정보처리방침</a></p></main>
+<script type="module">
+const b=document.getElementById('b'),m=document.getElementById('m');
+try{const C=await import('./cloud.js?v=279');b.disabled=false;
+ b.onclick=async()=>{b.disabled=true;m.textContent='…';try{const u=await C.signIn('tr');if(!confirm(u.email+'\n\nHesap kalıcı olarak silinsin mi? · Delete permanently? · 완전히 삭제할까요?')){m.textContent='';await C.signOut();return}
+  await C.removeAccount();try{localStorage.removeItem('deongiCloud')}catch(e){}m.textContent='✓ Silindi · Deleted · 삭제했어요'}catch(e){m.textContent='Olmadı, tekrar dene · Please try again · 다시 시도해 주세요 ('+(e.code||e.message)+')'}finally{b.disabled=false}}
+}catch(e){m.textContent='İnternet bağlantını kontrol et · Check your connection · 인터넷 연결을 확인해 주세요'}
+</script></body></html>

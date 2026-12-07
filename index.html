@@ -1147,6 +1147,7 @@ body.ywide .app{max-width:none}
   <h3 data-t="look"></h3><div class="chips"><button class="chip" id="bStache"></button></div>
   <h3 data-t="notesH"></h3><div class="chips"><button class="chip" id="bNotes" data-t="notesBtn"></button><button class="chip" id="bFb" type="button"></button><a class="chip" id="bPrivacy" href="privacy.html" target="_blank" rel="noopener" data-t="privacyBtn"></a></div>
   <div id="rvSet" hidden><h3 data-t="rvH"></h3><div class="chips"><button class="chip" id="bReview2" data-t="rvOpen"></button></div></div>
+  <div id="clSet" hidden><h3 id="clH"></h3><div class="chips"><button class="chip" id="bCloud" type="button"></button></div></div>
   <h3 id="bakH"></h3><div class="chips"><button class="chip" id="bBackup"></button></div>
   <h3 data-t="name"></h3><div class="field"><input id="nameSet" maxlength="14"></div>
   <div class="biz" id="bizBox"><b data-t="bizTitle"></b><br><span data-t="bizText"></span><div class="links" id="links"></div></div>
@@ -1156,6 +1157,16 @@ body.ywide .app{max-width:none}
  </div></div>
 </div>
 
+<div class="modal" id="mCl" hidden><div class="box bak">
+  <h2 id="clT"></h2>
+  <div class="bkcard" id="clOut"><p id="clP" style="margin:4px 0 8px;font-weight:700"></p><ul class="tiny" id="clL" style="padding-left:18px;margin:0 0 10px;line-height:1.55"></ul>
+   <button class="primary" id="clGo" type="button"></button><p class="tiny" style="text-align:center;margin:8px 0 0"><a id="clPriv" href="privacy.html" target="_blank" rel="noopener"></a></p></div>
+  <div class="bkcard" id="clIn" hidden><b id="clWho" style="overflow-wrap:anywhere"></b><p class="tiny" id="clAt"></p>
+   <div class="bkrow"><button class="primary" id="clNow" type="button"></button><button class="secondary" id="clBye" type="button"></button></div>
+   <button class="chip" id="clDel" type="button" style="margin-top:10px"></button></div>
+  <p class="hfb" id="clMsg" role="status"></p>
+  <button class="secondary" id="clClose" type="button" style="margin-top:8px"></button>
+ </div></div>
 <div class="modal" id="mBak" hidden><div class="box bak">
   <h2 id="bkT"></h2><p class="tiny" id="bkSub"></p>
   <div class="bkcard"><b id="bkOutH"></b><p class="tiny" id="bkOutP"></p>
@@ -1210,23 +1221,23 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=278"></script>
-<script src="char.js?v=278"></script>
-<script src="data/a12.js?v=278"></script>
-<script src="data/b11.js?v=278"></script>
-<script src="data/b12.js?v=278"></script>
-<script src="data/b21.js?v=278"></script>
-<script src="data/b22.js?v=278"></script>
-<script src="data/c12.js?v=278"></script>
-<script src="data/topik1.js?v=278"></script>
-<script src="data/topik2.js?v=278"></script>
-<script src="data/hanja.js?v=278"></script>
-<script src="data/new_words.js?v=278"></script>
-<script src="data/a0.js?v=278"></script>
-<script src="data/daily.js?v=278"></script>
-<script src="data/nouns.js?v=278"></script>
-<script src="scenes.js?v=278"></script>
-<script src="app.js?v=278"></script>
+<script src="config.js?v=279"></script>
+<script src="char.js?v=279"></script>
+<script src="data/a12.js?v=279"></script>
+<script src="data/b11.js?v=279"></script>
+<script src="data/b12.js?v=279"></script>
+<script src="data/b21.js?v=279"></script>
+<script src="data/b22.js?v=279"></script>
+<script src="data/c12.js?v=279"></script>
+<script src="data/topik1.js?v=279"></script>
+<script src="data/topik2.js?v=279"></script>
+<script src="data/hanja.js?v=279"></script>
+<script src="data/new_words.js?v=279"></script>
+<script src="data/a0.js?v=279"></script>
+<script src="data/daily.js?v=279"></script>
+<script src="data/nouns.js?v=279"></script>
+<script src="scenes.js?v=279"></script>
+<script src="app.js?v=279"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 본인만 자기 기록을 읽고, 쓰고, 지울 수 있다. 그 밖의 접근은 모두 막힌다.
+    match /users/{uid}/games/{game} {
+      function owner() { return request.auth != null && request.auth.uid == uid; }
+      function valid() {
+        let d = request.resource.data;
+        return game in ['tr', 'my', 'az']
+          && d.keys().hasOnly(['v', 'rev', 'xp', 'level', 'data', 'at'])
+          && d.v is int && d.xp is number && d.level is number
+          && d.data is string && d.data.size() < 900000
+          && d.at == request.time;
+      }
+      allow get, delete: if owner();
+      allow create, update: if owner() && valid();
+    }
+  }
+}

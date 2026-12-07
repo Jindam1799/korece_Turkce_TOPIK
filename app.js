@@ -160,7 +160,8 @@ function syncRec(){if((+lsGet(SKR)||0)<=S.rev)return false;const o=readRec();if(
  for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),o);S.retry=(S.retry||[]).filter(id=>BYID.has(id));
  for(const k of ['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();
  setTimeout(()=>{try{pickVoice();if(!$('home').hidden)renderHome()}catch(e){}},0);return true}
-const save=()=>{try{if(syncRec())return;S.rev++;writeRec(S)}catch(e){}};
+const save=()=>{try{if(syncRec())return;S.rev++;writeRec(S);CL_soon()}catch(e){}};
+let CL_soon=()=>{};// Google 계정 저장 예약 (아래 CL에서 연결)
 addEventListener('storage',e=>{if(e.key===SKR)syncRec()});addEventListener('pageshow',()=>syncRec());addEventListener('focus',()=>syncRec());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncRec()});
 document.addEventListener('pointerdown',()=>syncRec(),{capture:true});
@@ -1491,7 +1492,7 @@ function renderSettings(){renderGoalChips();fbLabels();$('bMe').textContent=meLa
  $('bStache').textContent=S.stache?t('stacheOn'):t('stacheOff');$('bStache').setAttribute('aria-pressed',S.stache);
  renderVoices();
  $('rateChips').innerHTML=RATES.map(([r,k])=>`<button class="chip" data-rate="${r}" aria-pressed="${S.rate==r}">${t(k)}</button>`).join('');
- $('nameSet').value=S.name;$('bReset').textContent=t('reset');$('bakH').textContent=S.lang==='ko'?'기록 백업':'İlerleme yedeği';$('bBackup').textContent=S.lang==='ko'?'💾 백업 · 불러오기':'💾 Yedekle · Yükle';
+ $('nameSet').value=S.name;$('bReset').textContent=t('reset');$('bakH').textContent=S.lang==='ko'?'기록 백업':'İlerleme yedeği';$('bBackup').textContent=S.lang==='ko'?'💾 백업 · 불러오기':'💾 Yedekle · Yükle';try{CL.chip()}catch(e){}
 }
 $('sizeChips').addEventListener('click',e=>{const b=e.target.closest('[data-size]');if(b){S.size=+b.dataset.size;save();renderSettings()}});
 $('bTimer').onclick=()=>{S.timer=!S.timer;save();renderSettings()};
@@ -1677,7 +1678,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  function apply(p){if(!p||p.app!=='deongi-tr'||!p.S||typeof p.S!=='object'){msg(T('Bu bir Deongi yedeği değil.','덩이 백업 파일이 아니에요.'));return}
   const L=p.S.level||1,nm=p.S.name||'Deongi',d=(p.date||'').slice(0,10);
   if(!confirm(T(`Yedek bulundu: ${nm} · Seviye ${L} (${d}).\nBu telefondaki ilerlemenin yerine geçsin mi?`,`백업을 찾았어요: ${nm} · 레벨 ${L} (${d}).\n지금 이 폰의 기록을 이 백업으로 바꿀까요?`)))return;
-  try{DBK.put(true);p.S.rev=Math.max(S.rev,+lsGet(SKR)||0,+p.S.rev||0)+1;writeRec(p.S);if(p.RV)localStorage.setItem('deongeoriReview',JSON.stringify(p.RV))}catch(e){msg(T('Kaydedilemedi.','저장하지 못했어요.'));return}
+  try{DBK.put(true);for(const k of ['cu','cv'])if(S[k]==null)delete p.S[k];else p.S[k]=S[k];p.S.ch='';p.S.rev=Math.max(S.rev,+lsGet(SKR)||0,+p.S.rev||0)+1;writeRec(p.S);if(p.RV)localStorage.setItem('deongeoriReview',JSON.stringify(p.RV))}catch(e){msg(T('Kaydedilemedi.','저장하지 못했어요.'));return}
   msg(T('Yüklendi! Uygulama yeniden açılıyor…','불러왔어요! 앱을 다시 열어요…'),true);setTimeout(()=>location.reload(),900)}
  function open(){$('bkT').textContent=T('İlerleme yedeği','기록 백업');$('bkSub').textContent=T('Seviyen, Deongi, yıldızların ve yanlış kelimelerin başka bir telefona ya da Google Play uygulamasına taşınır.','레벨, 덩이, 별, 틀린 단어를 다른 폰이나 Google Play 앱으로 옮길 수 있어요.');
   $('bkOutH').textContent=T('1. Bu telefonda: yedeği al','1. 지금 폰에서: 백업하기');$('bkOutP').textContent=T('Dosyayı kendine gönder (WhatsApp, e-posta…) ya da kodu kopyala.','파일을 나에게 보내거나(카카오톡, WhatsApp, 메일…) 코드를 복사해요.');
@@ -2726,7 +2727,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
 
 
 // Android geri tuşu: önce açık pencereyi kapat, sonra ana sayfaya dön; ana sayfada iki kez basınca çık
-{const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
+{const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mCl','clClose'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
  const SCR=[['result','rHome'],['hman','hmQuit'],['daily','dqQuit'],['review','rvQuit'],['prog','pQuit'],['cards','cQuit'],['yaz','yQuit'],['game','bQuit'],['hlesson','hlBack'],['hangul','hBack']];
  const vis=id=>{const e=$(id);return e&&!e.hidden};
  function backStep(){
@@ -2755,5 +2756,72 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
   const tt=document.createElement('div');tt.className='bktoast';tt.textContent=L2('Çıkmak için tekrar geri bas','한 번 더 누르면 종료돼요');document.body.appendChild(tt);
   armT=setTimeout(()=>{armT=null;tt.remove()},2000)});
 }
+// ---------- Google hesabı ile kayıt (isteğe bağlı) · Google 로그인 기록 저장 ----------
+// config.js → cloudLive:true olana kadar gizli. Denemek için adrese ?cloud=1 (kapatmak için ?cloud=0) eklenir; o tarayıcıda kalır.
+const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
+ try{const m=location.search.match(/[?&]cloud=([01])/);if(m)localStorage.setItem(FL+'Test',m[1])}catch(e){}
+ const on=()=>!!(window.SITE_CONFIG&&SITE_CONFIG.cloudLive)||lsGet(FL+'Test')==='1',signed=()=>lsGet(FL)==='1',mark=v=>{try{v?localStorage.setItem(FL,'1'):localStorage.removeItem(FL)}catch(e){}};
+ // cihaza özel ayarlar ve eşitleme bilgileri buluta karışmaz
+ const LOC=['voice','vol','music','rate','sfx','auto','lang','timer','size','lv','unit','gdMute','a0tab','gnMode','gnV','gnC','goal'],META=['rev','cu','cv','ch','noRest'];
+ const prog=o=>{const r={};for(const k of Object.keys(o).sort())if(!LOC.includes(k)&&!META.includes(k))r[k]=o[k];return r};
+ const sum=o=>{const t=JSON.stringify(prog(o));let x=2166136261,y=5381;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);x=Math.imul(x^c,16777619);y=Math.imul(y,33)+c|0}return(x>>>0).toString(36)+(y>>>0).toString(36)};
+ const has=o=>(+o.xp||0)>0||Object.keys(o.mem||{}).length>0||(o.retry||[]).length>0||Object.keys(o.a0||{}).length>0;
+ const b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t)},un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+ async function pack(o){const js=JSON.stringify(prog(o));if(typeof CompressionStream!=='undefined'&&typeof DecompressionStream!=='undefined')try{return'1'+b64(new Uint8Array(await new Response(new Blob([js]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()))}catch(e){}return'0'+js}
+ async function unpack(t){if(t[0]==='0')return JSON.parse(t.slice(1));if(typeof DecompressionStream==='undefined')throw new Error('old-browser');return JSON.parse(await new Response(new Blob([un(t.slice(1))]).stream().pipeThrough(new DecompressionStream('deflate'))).text())}
+ // iki cihazdaki kaydı birleştir: hiçbir ilerleme kaybolmaz, aynı kelime iki kez sayılmaz
+ function merge(a,b){const[x,y]=(+b.xp||0)>(+a.xp||0)?[b,a]:[a,b],r={...y,...x},mx=k=>{r[k]=Math.max(+x[k]||0,+y[k]||0)};
+  ['xp','level','tsec','best','gqn','gqp','hmw'].forEach(mx);r.level=Math.max(1,r.level);
+  r.mem={};for(const o of[y.mem||{},x.mem||{}])for(const k in o){const p=r.mem[k]||{c:0,w:0};r.mem[k]={...p,...o[k],c:Math.max(p.c||0,o[k].c||0),w:Math.max(p.w||0,o[k].w||0)}}
+  for(const n of['a0','sy'])if(x[n]||y[n]){const p=x[n],q=y[n];r[n]={...q,...p};for(const k in q||{})if(p&&typeof p[k]==='number'&&typeof q[k]==='number')r[n][k]=Math.max(p[k],q[k])}
+  for(const n of['days','act','ntcSeen','retry'])r[n]=[...new Set([...(x[n]||[]),...(y[n]||[])])];r.days.sort((p,q)=>p-q);r.act.sort((p,q)=>p-q);r.retry=r.retry.slice(-200);r.rq={...(y.rq||{}),...(x.rq||{})};
+  const late=n=>{const p=x[n],q=y[n];r[n]=!p?q:!q?p:(q.d||0)>(p.d||0)?q:p};['gq','hm','dd'].forEach(late);if(x.dd&&y.dd&&x.dd.d===y.dd.d)r.dd={d:x.dd.d,n:Math.max(x.dd.n,y.dd.n)};
+  if(x.hm&&y.hm&&x.hm.d===y.hm.d&&y.hm.done)r.hm=y.hm;r.since=Math.min(x.since||1e9,y.since||1e9);if(r.since===1e9)delete r.since;
+  for(const n of['name','pet','route','branch'])r[n]=x[n]||((n==='name'||!x.pet||x.pet===y.pet)?y[n]:'')||'';for(const n of['named','storySeen','guideSeen'])if(x[n]||y[n])r[n]=true;if(r.xp>0)delete r.wiped;return prog(r)}
+ function put(p){const keep={};for(const k of[...LOC,...META])if(k in S)keep[k]=S[k];for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),p,keep);
+  S.retry=(S.retry||[]).filter(id=>BYID.has(id));for(const k of['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.mem=S.mem||{};S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();S.level=Math.max(S.level||1,levelOf(S.xp))}
+ let M=null,mod=null,busy=null,last=0,tm=null,err='',at=0;
+ const load=()=>M||(M=import('./cloud.js?v=279').then(m=>mod=m).catch(e=>{M=null;throw e}));
+ // 게임 중에는 화면의 기록을 바꾸지 않는다 (저장만 하고, 홈에 돌아오면 받아 온다)
+ const idle=()=>!$('home').hidden&&$('mLv').hidden;
+ async function run(force){if(!on()||!signed()||navigator.onLine===false)return;const m=await load(),u=m.user();if(!u){mark(false);ui();return}
+  syncRec();
+  // 이 폰의 기록이 다른 계정 것이면 섞지 않는다
+  if(S.cu&&S.cu!==u.uid){let c=null;await m.tx(G,x=>{c=x;return null});if(has(S))await DBK.put(true);
+   const use=!c&&has(S)&&confirm(T('Bu telefondaki kayıt başka bir hesaba ait. Bu hesapta da aynı kayıtla devam edilsin mi?\n(İptal: sıfırdan başla)','이 폰의 기록은 다른 계정의 기록이에요. 이 계정에서도 이어서 쓸까요?\n(취소: 새로 시작)'));
+   if(!use)put({storySeen:true,guideSeen:true});S.cu=u.uid;S.cv=0;S.ch=use?'':sum(S);save()}
+  const free=idle();let snap,res,adopt=false;
+  const out=await m.tx(G,async c=>{snap=sum(S);adopt=false;res=null;const dirty=snap!==S.ch,v=c?+c.v||0:0;
+   if(c&&v!==(+S.cv||0)){if(!free&&!force)return null;const p=await unpack(c.data),use=dirty&&has(S);res=use?merge(prog(S),p):p;adopt=true;if(!use||sum(res)===sum(p))return null}
+   else if(!dirty&&c)return null;else{if(!c&&!has(S))return null;res=prog(S)}
+   return{v:v+1,rev:S.rev,xp:+res.xp||0,level:+res.level||1,data:await pack(res)}}).then(o=>o);
+  let v=out?out.v:null;if(v===null&&adopt){let c=null;await m.tx(G,x=>{c=x;return null});if(!c)return;v=c.v;res=await unpack(c.data)}
+  if(adopt){if(has(S)&&sum(S)!==sum(res))await DBK.put(true);const same=sum(S)===snap,h=sum(res);put(same?res:merge(prog(S),res));S.ch=h;S.cv=v;S.cu=u.uid;save();try{renderHome()}catch(e){}}
+  else if(out){S.ch=snap;S.cv=v;S.cu=u.uid;save()}
+  else if(!S.cu){S.cu=u.uid;save()}
+  at=Date.now();err=''}
+ function sync(force){if(busy)return busy;last=Date.now();clearTimeout(tm);tm=null;return busy=run(force).catch(e=>{err=String(e&&(e.code||e.message)||e)}).finally(()=>{busy=null;ui()})}
+ CL_soon=()=>{if(busy||tm||!on()||!signed())return;tm=setTimeout(()=>{tm=null;if(sum(S)!==S.ch)sync()},Math.max(15e3,last+3e5-Date.now()))};
+ document.addEventListener('visibilitychange',()=>{if(!on()||!signed())return;if(document.hidden){if(mod&&Date.now()-last>3e4&&sum(S)!==S.ch)sync()}else if(Date.now()-last>6e4)sync()});
+ addEventListener('online',()=>{if(signed())sync()});
+ const say=e=>{const c=String(e&&(e.code||e.message)||e);return/popup-closed|cancelled-popup|user-cancelled/.test(c)?T('Giriş tamamlanmadı.','로그인을 마치지 않았어요.'):/popup-blocked/.test(c)?T('Giriş penceresi engellendi. Tekrar dene.','로그인 창이 막혔어요. 다시 눌러 주세요.'):/network|fetch|import/i.test(c)?T('İnternet bağlantını kontrol et.','인터넷 연결을 확인해 주세요.'):T('Bir sorun oluştu: ','문제가 생겼어요: ')+c.slice(0,60)};
+ function chip(){$('clSet').hidden=!on();$('clH').textContent=T('Hesap','계정');$('bCloud').textContent=signed()?T('☁️ Google hesabına kaydediliyor','☁️ Google 계정에 저장 중'):T('☁️ Google ile kaydet','☁️ Google로 기록 저장')}
+ function ui(){chip();if($('mCl').hidden)return;const u=mod&&mod.user(),s=signed();
+  $('clT').textContent=T('Google ile kaydet','Google로 기록 저장');$('clOut').hidden=s;$('clIn').hidden=!s;
+  $('clP').innerHTML=T('Giriş yaparsan kaydın Google hesabına bağlanır. Telefon değiştirsen de kaldığın yerden devam edersin.','로그인하면 기록이 Google 계정에 저장돼요. 폰을 바꿔도 이어서 할 수 있어요.');
+  $('clL').innerHTML=T('<li>Bu telefondaki kaydın silinmez, hesabınla birleşir.</li><li>Google\'dan adın, e-postan ve profil fotoğrafı bağlantın alınır; yalnızca giriş için kullanılır.</li><li>Öğrenme kaydın <b>Almanya\'daki</b> Google Firebase sunucusunda saklanır.</li><li>İstediğin zaman hesabını ve kaydını silebilirsin.</li><li>18 yaşından küçüksen velinden izin al.</li>','<li>이 폰의 기록은 지워지지 않고 계정 기록과 합쳐져요.</li><li>Google에서 이름, 이메일, 프로필 사진 주소를 받고 로그인에만 써요.</li><li>학습 기록은 <b>독일에 있는</b> Google Firebase 서버에 저장돼요.</li><li>언제든지 계정과 기록을 지울 수 있어요.</li><li>18세 미만이면 보호자에게 허락을 받아 주세요.</li>');
+  $('clGo').textContent=T('Kabul ediyorum, Google ile devam et','동의하고 Google로 계속하기');$('clPriv').textContent=T('Gizlilik Politikası','개인정보처리방침');
+  $('clWho').textContent=u?u.email||'':'';$('clAt').textContent=err?T('Son kayıt başarısız. Tekrar denenecek.','마지막 저장에 실패했어요. 다시 시도할게요.')+' ('+err.slice(0,40)+')':at?T('Kaydedildi ✓ ','저장했어요 ✓ ')+new Date(at).toLocaleTimeString(S.lang==='ko'?'ko-KR':'tr-TR',{hour:'2-digit',minute:'2-digit'}):T('Kaydediliyor…','저장하는 중…');
+  $('clNow').textContent=T('Şimdi kaydet','지금 저장');$('clBye').textContent=T('Çıkış yap','로그아웃');$('clDel').textContent=T('Hesabı ve buluttaki kaydı sil','계정과 저장된 기록 삭제');$('clClose').textContent=T('Kapat','닫기')}
+ const msg=t=>{$('clMsg').textContent=t||''},lock=async(b,f)=>{if(b.disabled)return;b.disabled=true;msg('');try{await f()}catch(e){msg(say(e))}finally{b.disabled=!1;ui()}};
+ function open(){$('mCl').hidden=false;msg('');ui();$('clGo').disabled=!mod;load().then(()=>{$('clGo').disabled=false;if(signed())sync();ui()}).catch(e=>msg(say(e)))}
+ $('bCloud').onclick=open;$('clClose').onclick=()=>{$('mCl').hidden=true};
+ $('clGo').onclick=()=>lock($('clGo'),async()=>{const p=mod.signIn(S.lang);await p;mark(true);ui();await sync(true);renderHome();if(!err)msg(T('Hazır! Kaydın artık hesabında 🌱','완료! 이제 기록이 계정에 저장돼요 🌱'))});
+ $('clNow').onclick=()=>lock($('clNow'),()=>sync(true));
+ $('clBye').onclick=()=>lock($('clBye'),async()=>{await sync(true);if(err&&!confirm(T('Son ilerlemen hesaba kaydedilemedi. Yine de çıkılsın mı?','마지막 기록을 계정에 저장하지 못했어요. 그래도 로그아웃할까요?')))return;await mod.signOut();mark(false);at=0;msg(T('Çıkış yapıldı. Kaydın bu telefonda duruyor.','로그아웃했어요. 이 폰의 기록은 그대로 있어요.'))});
+ $('clDel').onclick=()=>{if(!confirm(T('Hesabın ve buluttaki kaydın kalıcı olarak silinecek. Bu telefondaki kayıt kalır. Silinsin mi?','계정과 서버에 저장된 기록이 완전히 삭제돼요. 이 폰의 기록은 남아요. 삭제할까요?')))return;
+  lock($('clDel'),async()=>{if(busy)await busy;mark(false);try{await mod.removeAccount()}catch(e){if(mod.user())mark(true);throw e}delete S.cu;delete S.cv;delete S.ch;save();at=0;msg(T('Hesabın ve buluttaki kaydın silindi.','계정과 저장된 기록을 삭제했어요.'))})};
+ if(on()&&signed())setTimeout(()=>sync(),1500);
+ return{open,chip,sync,merge,on}})();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
