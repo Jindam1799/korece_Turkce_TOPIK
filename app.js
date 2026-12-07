@@ -1718,6 +1718,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.75','2026-12-07',{tr:["Yeni kelime sesleri: Sun-hi, Ji-min ve In-joon (yapay zekâ sesi). Ayarlar → Ses seçimi'nden seçebilirsin","Samsung telefonlarda kelime sesinin gelmemesi sorunu çözüldü"],ko:['새 단어 목소리: 선희·지민·인준 (AI 음성). 설정 → 목소리 선택에서 골라요','삼성폰에서 단어 소리가 안 나던 문제 해결']}],
  ['9.74','2026-12-07',{tr:["İlerleme kaydı artık daha güvenli: eski bir sekme yeni kaydı silemez, her gün otomatik yedek alınır"],ko:['기록 보호: 오래된 탭이 새 기록을 덮어쓰지 못하고, 매일 자동 백업해요']}],
  ['9.73','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (4. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 4차 반영']}],
  ['9.72','2026-12-05',{tr:["Aslı'nın C1–C2 kontrolü (3. bölüm) uygulandı"],ko:['Aslı의 C1–C2 검수 3차 반영']}],
@@ -2057,7 +2058,8 @@ if(!RATES.some(([r])=>r===S.rate))S.rate=S.rate<.6?.4:S.rate<.8?.65:1;
 const GOODV=/google|online|natural|premium|enhanced|neural/i;
 const FEMALE=/yuna|sora|sunhi|heami|jimin|seoyeon|female|여성|google 한국의|standard-a|wavenet-a|neural2-a/i;
 const MALE=/injoon|minsu|hyunsu|bongjin|gookmin|\bmale\b|남성|standard-c|standard-d|wavenet-c|wavenet-d|neural2-c/i;
-function pickVoice(){try{KOV=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang));
+function pickVoice(){try{if(((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'')&&S.voice&&!/^az:/.test(S.voice))S.voice='';// eski ses seçenekleri kaldırıldı
+ KOV=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang));
  maleReal=KOV.find(v=>MALE.test(v.name))||null;
  const fem=KOV.find(v=>GOODV.test(v.name+' '+v.voiceURI)&&!MALE.test(v.name))||KOV.find(v=>FEMALE.test(v.name))||KOV.find(v=>!MALE.test(v.name))||KOV[0]||null;
  voice=S.voice==='male'?(maleReal||fem):(S.voice&&KOV.find(v=>v.voiceURI===S.voice||v.name===S.voice))||fem}catch(e){}
@@ -2068,11 +2070,11 @@ function voiceLabel(v){let n=v.name.replace(/^Microsoft\s+/,'').replace(/\s*\(.*
  return n+(v.localService===false&&!/google/i.test(v.name)?' · '+t('vOnline'):'')}
 function renderVoices(){const sel=$('voiceSel');if(!sel)return;
  const seen=new Set(),vs=[...KOV].sort((a,b)=>(/google/i.test(b.name)-/google/i.test(a.name))).filter(v=>{const k=voiceLabel(v);if(seen.has(k))return false;seen.add(k);return true});
- const az=AZ.ready?AZV:[];
- sel.innerHTML=`<option value="">${esc(t('vAuto'))}</option>${az.map(v=>`<option value="${v[0]}">${L2(v[2]+' · '+(v[3]==='k'?'kadın':'erkek')+' (yapay zekâ sesi)',v[1]+' · '+(v[3]==='k'?'여성':'남성')+' (AI 음성)')}</option>`).join('')}<option value="low1">${esc(t('vLow1'))}</option><option value="low2">${esc(t('vLow2'))}</option>`+(maleReal?`<option value="male">${esc(t('vMale'))}</option>`:'')+`<option value="gt">${esc(t('vGT'))}</option>`
+ if(AZ.ready){sel.innerHTML=(APPLE&&!noKoVoice()?`<option value="">${L2('Apple sesi (varsayılan)','Apple 음성 (기본)')}</option>`:'')+AZV.map(v=>`<option value="${v[0]}">${L2(v[2]+' · '+(v[3]==='k'?'kadın':'erkek')+' (yapay zekâ sesi)',v[1]+' · '+(v[3]==='k'?'여성':'남성')+' (AI 음성)')}</option>`).join('');sel.value=AZ.cur();return}
+ sel.innerHTML=`<option value="">${esc(t('vAuto'))}</option><option value="low1">${esc(t('vLow1'))}</option><option value="low2">${esc(t('vLow2'))}</option>`+(maleReal?`<option value="male">${esc(t('vMale'))}</option>`:'')+`<option value="gt">${esc(t('vGT'))}</option>`
   +vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(voiceLabel(v))}</option>`).join('');
  if(S.voice==='male'&&!maleReal)S.voice='low2';
- sel.value=(['gt','low1','low2',...az.map(v=>v[0])].includes(S.voice)||(S.voice==='male'&&maleReal)||vs.some(v=>v.voiceURI===S.voice))?S.voice:''}
+ sel.value=(['gt','low1','low2'].includes(S.voice)||(S.voice==='male'&&maleReal)||vs.some(v=>v.voiceURI===S.voice))?S.voice:''}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;setTimeout(pickVoice,800)}catch(e){}
 // Google Çeviri sesi (internet gerekir; olmazsa cihaz sesine döner)
 const GTA=new Audio();GTA.preload='auto';try{GTA.referrerPolicy='no-referrer';GTA.crossOrigin=null}catch(e){}
@@ -2103,14 +2105,14 @@ function sayOn(btn){if(sayBtn)sayBtn.classList.remove('on');sayBtn=btn;btn.class
  sayPoll=setInterval(()=>{const el=performance.now()-t0;if(el>8000||(el>700&&!voiceBusy())){clearInterval(sayPoll);btn.classList.remove('on');if(sayBtn===btn)sayBtn=null}},150)}
 document.addEventListener('click',e=>{const b=e.target.closest('.say,.hbigsay,.haud,.hmR');if(b&&!b.disabled)sayOn(b)},true);
 let ttsT=null;function ttsWait(on){clearTimeout(ttsT);document.body.classList.toggle('tts-wait',on);if(on)ttsT=setTimeout(()=>document.body.classList.remove('tts-wait'),2500)}
-function speakDevice(text,male){
+function speakDevice(text,male,noGT){
  const busy=speechSynthesis.speaking||speechSynthesis.pending;if(busy)speechSynthesis.cancel();try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';
  const v=male?(maleReal||voice):voice;if(v)u.voice=v;
  const r=+S.rate||1;u.rate=r;
  u.pitch=male?(maleReal?1:.65):S.voice==='low1'?.8:S.voice==='low2'?.62:(v&&FEMALE.test(v.name)||S.voice)?1:1.15;
  window.__utt=u;BGM.duck(true);ttsWait(true);let started=false;u.onstart=()=>{started=true;ttsWait(false)};
  // cihaz sesi hiç başlamazsa (ör. Korece ses verisi yüklü değil) Google sesine geç
- setTimeout(()=>{if(started||window.__utt!==u||navigator.onLine===false)return;try{speechSynthesis.cancel()}catch(e){}window.__utt=null;ttsWait(false);try{speakGT(text)}catch(e){}},1800);u.onend=u.onerror=()=>{if(window.__utt===u)window.__utt=null;ttsWait(false);BGM.duck(false)};
+ setTimeout(()=>{if(noGT||started||window.__utt!==u||navigator.onLine===false)return;try{speechSynthesis.cancel()}catch(e){}window.__utt=null;ttsWait(false);try{if(AZ.ready)AZ.say(String(text));else speakGT(text)}catch(e){}},1800);u.onend=u.onerror=()=>{if(window.__utt===u)window.__utt=null;ttsWait(false);BGM.duck(false)};
  if(busy)setTimeout(()=>{if(window.__utt===u)speechSynthesis.speak(u)},IOSA?150:60);else speechSynthesis.speak(u)}
 function speakGT(text){
  try{if(speechSynthesis.speaking)speechSynthesis.cancel()}catch(e){}
@@ -2127,8 +2129,10 @@ function speakGT(text){
 // config.js → aiVoice adresi boşsa seçenekler görünmez. Dosya yapısı: {adres}/{ses}/{00-ff}.bin + .json ({metin:[başlangıç,uzunluk]})
 // Adreste /audio/ geçmeli: sw.js bu yolu atlar (Range isteği bozulmasın).
 const AZV=[['az:sunhi','선희','Sun-hi','k'],['az:jimin','지민','Ji-min','k'],['az:injoon','인준','In-joon','e']];
+const APPLE=IOSA||/Macintosh/.test(navigator.userAgent);
 const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
- const on=()=>!!base&&AZV.some(v=>v[0]===S.voice);
+ // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
+ const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:APPLE&&!noKoVoice()?'':AZV[0][0],on=()=>!!cur();
  const hash=t=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;return((x^(x>>>8)^(x>>>16)^(x>>>24))&255).toString(16).padStart(2,'0')};
  const idx=p=>{if(!IX.has(p)){const q=fetch(p+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});IX.set(p,q);q.catch(()=>IX.delete(p))}return IX.get(p)};
  async function load(v,t){const p=base+'/'+v.slice(3)+'/'+hash(t),key=p+'.bin?t='+encodeURIComponent(t);let c=null;
@@ -2136,15 +2140,15 @@ const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replac
   const ix=await idx(p);if(!Object.prototype.hasOwnProperty.call(ix,t))throw 0;const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
   let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(o,o+n);if(b.byteLength!==n)throw 0;b=new Blob([b],{type:'audio/mpeg'});
   try{if(c)await c.put(key,new Response(b))}catch(e){}return b}
- const get=t=>{const k=S.voice+'|'+t;if(!BL.has(k)){const q=load(S.voice,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
+ const get=t=>{const v=cur()||AZV[0][0],k=v+'|'+t;if(!BL.has(k)){const q=load(v,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
  // ses yoksa ya da internet yoksa telefonun kendi sesi okur
  function say(t){const me=++id;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}window.__utt=null;
-  const fail=()=>{if(me!==id)return;id++;BGM.duck(false);ttsWait(false);try{speakDevice(t,false)}catch(e){}};
+  const fail=()=>{if(me!==id)return;id++;BGM.duck(false);ttsWait(false);try{speakDevice(t,false,true)}catch(e){}};
   ttsWait(true);const late=setTimeout(fail,5000);
   get(t).then(b=>{clearTimeout(late);if(me!==id)return;ttsWait(false);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);GTcur=GTA;
    GTA.onended=()=>BGM.duck(false);GTA.onerror=fail;GTA.src=url;try{GTA.preservesPitch=true;GTA.playbackRate=Math.max(.35,+S.rate||1)}catch(e){}
    BGM.duck(true);const p=GTA.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;fail()})}).catch(()=>{clearTimeout(late);fail()})}
- return{on,say,ready:!!base,stop:()=>{id++},pre:(l,m)=>{if(navigator.onLine!==false)[...new Set((l||[]).filter(Boolean).map(String))].slice(0,m||14).forEach(t=>get(t).catch(()=>{}))}}})();
+ return{on,cur,say,ready:!!base,stop:()=>{id++},pre:(l,m)=>{if(navigator.onLine!==false)[...new Set((l||[]).filter(Boolean).map(String))].slice(0,m||14).forEach(t=>get(t).catch(()=>{}))}}})();
 function speak(text,force){
  if(!S.auto&&!force)return;lastSpeak=performance.now();
  try{try{GTA.pause();if(GTcur!==GTA)GTcur.pause()}catch(e){}
@@ -2158,6 +2162,9 @@ function speak(text,force){
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
+ {id:'dec7-voice',date:'2026-12-07',tag:'news',
+  tr:{t:'Kelime sesleri yenilendi: Sun-hi, Ji-min, In-joon 🔊',b:`<p>Bazı Samsung telefonlarda kelimeler okunmuyordu. Bu yüzden kelime seslerini yeniledik. Artık telefonunun ses ayarına bağlı kalmadan daha doğal bir Korece duyacaksın.</p><ul><li><b>Sun-hi (선희)</b> · kadın</li><li><b>Ji-min (지민)</b> · kadın</li><li><b>In-joon (인준)</b> · erkek</li></ul><p><b>Sesi değiştirmek için:</b> ⚙️ Ayarlar → <b>Ses seçimi</b></p><p><b>Android ve bilgisayar:</b> Sun-hi otomatik olarak seçilidir. Eski ses seçenekleri kaldırıldı.<br><b>iPhone, iPad, Mac:</b> Alıştığın Apple sesi aynen devam eder; istersen yeni seslerden birini seçebilirsin.</p><p>Yeni sesler internetle çalışır. Bir kez dinlediğin kelime telefonuna kaydedilir. İnternet yoksa telefonunun kendi sesi okur.</p><p><small>Bu sesler gerçek kişi kaydı değil, yapay zekâ ile üretilmiş seslerdir (Microsoft Azure AI Speech). Yanlış bir okunuş duyarsan bize yaz!</small></p>`},
+  ko:{t:'단어 목소리가 새로워졌어요: 선희·지민·인준 🔊',b:`<p>일부 삼성폰에서 단어 소리가 나지 않는 문제가 있어서 음성 서비스를 바꿨어요. 이제 휴대폰의 음성 설정과 상관없이 더 자연스러운 한국어를 들을 수 있어요.</p><ul><li><b>선희</b> · 여성</li><li><b>지민</b> · 여성</li><li><b>인준</b> · 남성</li></ul><p><b>목소리 바꾸기:</b> ⚙️ 설정 → <b>목소리 선택</b></p><p><b>안드로이드·컴퓨터:</b> 선희 목소리가 기본이에요. 예전 음성 선택지는 없어졌어요.<br><b>아이폰·아이패드·맥:</b> 쓰던 Apple 음성이 그대로 나와요. 원하면 새 목소리도 고를 수 있어요.</p><p>새 목소리는 인터넷이 필요해요. 한 번 들은 단어는 휴대폰에 저장되고, 인터넷이 없으면 휴대폰의 원래 음성으로 읽어요.</p><p><small>실제 사람의 녹음이 아니라 AI로 만든 음성이에요 (Microsoft Azure AI Speech). 발음이 이상한 단어가 있으면 알려 주세요!</small></p>`}},
  {id:'dec7-fix',date:'2026-12-07',tag:'fix',
   tr:{t:'Kaydın mı kayboldu?',b:`<p><b>💾 Kayıt:</b> Kaydın artık her gün bu telefonda otomatik yedeklenir: <b>⚙️ Ayarlar → 💾 Yedekle · Yükle</b>.</p><p><b>Samsung'da kaydın kaybolduysa:</b> Eski kaydın Samsung Internet'te duruyor olabilir. Samsung Internet'in verilerini silme!</p><ol><li><b>Samsung Internet</b>'i aç, adres çubuğuna yaz: jindam1799.github.io/korece_Turkce_TOPIK/</li><li>Eski seviyen görünüyorsa: ⚙️ Ayarlar → 💾 Yedekle · Yükle → <b>🔑 Kod göster → Kopyala</b></li><li>Deongi uygulamasında aynı menüde kodu yapıştır → <b>Kodla yükle</b></li></ol>`},
   ko:{t:'기록이 사라졌나요?',b:`<p><b>💾 기록:</b> 이제 매일 이 휴대폰에 자동 백업돼요: <b>⚙️ 설정 → 💾 백업 · 불러오기</b></p><p><b>삼성폰에서 기록이 사라졌다면:</b> 예전 기록이 삼성 인터넷에 남아 있을 수 있어요. 삼성 인터넷 데이터를 지우지 마세요!</p><ol><li><b>삼성 인터넷</b> 주소창에 입력: jindam1799.github.io/korece_Turkce_TOPIK/</li><li>예전 레벨이 보이면 ⚙️ 설정 → 💾 백업 · 불러오기 → <b>🔑 코드 보기 → 복사</b></li><li>덩이 앱의 같은 메뉴에 붙여 넣고 <b>코드로 불러오기</b></li></ol>`}},
