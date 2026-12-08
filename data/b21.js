@@ -57,7 +57,7 @@
 집을 짓다|ev inşa etmek|내가 살 집을 짓다=kendi evini yapmak;시골에 집을 짓다=köyde ev yapmak
 내 집을 마련하다|ev sahibi olmak|서울에 내 집을 마련하다=Seul'de ev sahibi olmak;집 마련=ev edinme
 안정된 삶|istikrarlı hayat|안정된 삶을 원하다=istikrarlı bir hayat istemek;경제적 안정=ekonomik istikrar
-전기가 중단되다|elektrik kesilmek|정전으로 전기가 중단되다=elektrik kesintisi yaşanmak;공급이 중단되다=tedarikin durması
+전기가 중단되다|elektrik kesilmek|정전으로 전기가 중단되다=elektrik kesintisi yaşanmak;공급이 중단되다=tedariği durmak
 담장|bahçe duvarı|담장을 넘다=duvarı aşmak;낮은 담장=alçak bahçe duvarı
 대문|ana kapı (ev)|대문을 열다=ana kapıyı açmak;대문 앞=ana kapının önü
 마당|avlu, bahçe|마당에서 놀다=avluda oynamak;넓은 마당=geniş avlu
@@ -218,7 +218,7 @@
 장면|sahne|영화의 한 장면=filmden bir sahne;인상적인 장면=etkileyici sahne
 앨범이 나오다|albüm çıkmak|새 앨범이 나오다=yeni albüm çıkması;앨범을 발표하다=albüm yayımlamak
 콘서트가 열리다|konser düzenlenmek|서울에서 콘서트가 열리다=Seul'de konser düzenlenmek;단독 콘서트=solo konser
-영화가 개봉하다|film vizyona girmek|다음 주에 영화가 개봉하다=filmin gelecek hafta vizyona girmesi;개봉 첫날=vizyondaki ilk gün
+영화가 개봉하다|film vizyona girmek|다음 주에 영화가 개봉하다=gilmin gelecek hafta vizyona girmesi;개봉 첫날=vizyondaki ilk gün
 흥행에 성공하다|gişe başarısı elde etmek|영화가 흥행에 성공하다=film gişede başarılı olmak;흥행에 실패하다=gişede başarısız olmak
 수상자|ödül sahibi|수상자를 발표하다=ödül sahibini açıklamak;노벨상 수상자=Nobel ödüllü
 줄넘기를 하다|ip atlamak|운동장에서 줄넘기를 하다=bahçede ip atlamak;줄넘기 100번=yüz kez ip atlama
@@ -226,7 +226,7 @@
 동화책|masal kitabı|동화책을 읽어 주다=masal kitabı okumak;동화책 속 주인공=masal kahramanı
 교훈을 주다|ders vermek (ibret)|아이들에게 교훈을 주다=çocuklara ders vermek;교훈을 얻다=ders çıkarmak
 사회를 반영하다|toplumu yansıtmak|드라마가 사회를 반영하다=dizinin toplumu yansıtması;현실을 반영하다=gerçeği yansıtmak
-식상하다|sıkıcı, klişe, bayat, bıkkınlık veren olmak (argo: bayık)|이야기가 식상하다=hikâyenin klişe olması;식상한 내용=klişe içerik
+식상하다|sıkıcı, klişe olmak|이야기가 식상하다=hikâyenin klişe olması;식상한 내용=klişe içerik
 자극적이다|kışkırtıcı olmak|자극적인 내용=kışkırtıcı içerik;자극적인 음식=baharatlı yemek
 중독적이다|bağımlılık yapıcı olmak|멜로디가 중독적이다=melodisi bağımlılık yapmak;중독성이 강하다=bağımlılık etkisi güçlü olmak
 작품성|sanatsal değer|작품성이 뛰어나다=sanatsal değeri yüksek olmak;작품성을 인정받다=sanatsal değeri kabul görmek
@@ -397,7 +397,7 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 한눈에 보이다|bir bakışta görünmek|마을이 한눈에 보이다=köy bir bakışta görünmek;도시가 한눈에 보이는 곳=şehrin tamamen göründüğü yer
 산으로 둘러싸여 있다|dağlarla çevrili olmak|마을이 산으로 둘러싸여 있다=köy etrafı dağlarla çevrili olmak;바다로 둘러싸이다=denizle çevrilmek
 고층 빌딩이 늘어서 있다|gökdelenler sıralanmak|도심에 고층 빌딩이 늘어서 있다=şehir merkezinde yüksek binalar sıralanmış olmak;줄지어 서다=sıra hâlinde durmak
-골목이 이어져 있다|sokak araları birbirine bağlanmış olmak|좁은 골목이 이어져 있다=dar sokaklar birbirini takip etmekte;길이 이어지다=yolun devam etmesi
+골목이 이어져 있다|sokak araları birbirine bağlanmış olmak|좁은 골목이 이어져 있다=dar sokaklar birbirini takip etmekte;길이 이어지다=yolun devam etmektesi
 들이 펼쳐져 있다|ova uzanmak|푸른 들이 펼쳐져 있다=yeşil ovalar uzanmakta;눈앞에 펼쳐지다=gözler önüne serilmek
 골목|sokak arası|좁은 골목=dar sokak;골목을 걷다=ara sokakta yürümek
 공터|boş arsa|공터에서 놀다=boş arsada oynamak;넓은 공터=geniş boş arazi
@@ -500,7 +500,7 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 밟다|basmak|발을 밟다=ayağına basmak;잔디를 밟다=çimenlere basmak
 늘어서다|sıralanmak|가게들이 늘어서다=dükkânların sıralanması;줄을 지어 늘어서다=sıraya dizilmek
 이어지다|devam etmek, birbirine bağlanmak|대화가 이어지다=sohbetin sürmesi;길이 이어지다=yolun devam etmesi
-펼쳐지다|uzanmak, gözler önüne serilmek|바다가 펼쳐지다=denizin göz alabildiğine uzanması;멋진 경치가 펼쳐지다=muhteşem manzaraya açılmak
+펼쳐지다|uzanmak, gözler önüne serilmek|바다가 펼쳐지다=deniz göz alabildiğine uzanması;멋진 경치가 펼쳐지다=muhteşem manzaraya açılmak
 흐르다|akmak|강물이 흐르다=nehir akması;시간이 흐르다=zaman geçmesi
 젖다|ıslanmak|비에 젖다=yağmurda ıslanmak;옷이 젖다=kıyafeti ıslanmak
 소리를 지르다|bağırmak|무서워서 소리를 지르다=korkudan bağırmak;큰 소리를 지르다=yüksek sesle bağırmak
@@ -554,7 +554,7 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 펼치다|açmak, sergilemek|책을 펼치다=kitabı açmak;실력을 펼치다=yeteneğini sergilemek
 벗어나다|kurtulmak, çıkmak|위험에서 벗어나다=tehlikeden kurtulmak;도시를 벗어나다=şehirden çıkmak
 연결하다|bağlamak|전화를 연결하다=telefonu bağlamak;두 도시를 연결하다=iki şehri bağlamak
-취소되다|iptal edilmek|비행기가 취소되다=uçuşun iptal edilmesi;행사가 취소되다=etkinliğin iptal edilmesi
+취소되다|iptal edilmek|비행기가 취소되다=uçuş iptal edilmesi;행사가 취소되다=etkinlik iptal edilmesi
 무리하다|kendini zorlamak|무리하게 일하다=kendini zorlayarak çalışmak;무리하지 마세요=kendinizi yormayın
 부르다|çağırmak|택시를 부르다=taksi çağırmak;친구를 부르다=arkadaşını çağırmak
 외면을 받다|yüz çevrilmek|대중에게 외면을 받다=halk tarafından ilgi görmemek;외면하다=yüz çevirmek

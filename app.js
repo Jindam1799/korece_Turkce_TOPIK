@@ -1719,6 +1719,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.77','2026-12-09',{tr:["Aslı'nın kontrolleri uygulandı: C1–C2 ve diğer seviyelerde anlam ve eşdizim düzeltmeleri"],ko:['Aslı 검수 반영: C1–C2와 다른 단계의 뜻·짝꿍어휘 수정']}],
  ['9.76','2026-12-08',{tr:['Kaydını Google hesabında sakla (isteğe bağlı): Ayarlar → Hesap → Google ile kaydet','Telefon değiştirsen de kaldığın yerden devam et'],ko:['Google 계정에 기록 저장 (선택): 설정 → 계정 → Google로 기록 저장','폰을 바꿔도 이어서 할 수 있어요']}],
  ['9.75','2026-12-07',{tr:["Yeni kelime sesleri: Sun-hi, Ji-min ve In-joon (yapay zekâ sesi). Ayarlar → Ses seçimi'nden seçebilirsin"],ko:['새 단어 목소리: 선희·지민·인준 (AI 음성). 설정 → 목소리 선택에서 골라요']}],
  ['9.74','2026-12-07',{tr:["İlerleme kaydı artık daha güvenli: eski bir sekme yeni kaydı silemez, her gün otomatik yedek alınır"],ko:['기록 보호: 오래된 탭이 새 기록을 덮어쓰지 못하고, 매일 자동 백업해요']}],

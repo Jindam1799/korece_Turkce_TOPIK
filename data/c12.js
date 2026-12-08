@@ -6,12 +6,12 @@
 배려|başkalarını gözetme, karşısındakini düşünme, incelik|배려가 깊다=ince düşünceli olmak;배려심=başkasını gözetme duygusu
 신세|kişinin durumu, talihi; minnet (borcu)|신세를 지다=minnet borcu altına girmek;신세가 처량하다=hâli acınası olmak
 인연|kader bağı, kısmet, anlamlı karşılaşma, bağ|인연을 맺다=bağ kurmak;좋은 인연=güzel bir tanışıklık
-진취적|girişimci, ilerici, atılgan|진취적인 태도=atılgan tutum;진취적인 사람=girişken kişi
-덜렁대다|dalgın ve dikkatsiz davranmak, sakarlık etmek|덜렁대는 성격=dalgın/aceleci kişilik;덜렁대다가 넘어지다=dikkatsizce düşmek
+진취적|girişimci, ilerici, atılgan|진취적인 태도=girişimci tutum;진취적인 사람=girişken kişi
+덜렁대다|dalgın ve dikkatsiz davranmak, sakarlık etmek|덜렁대는 성격=dalgın/aceleci kişilik;덜렁대다가 넘어지다=sakarca hareket ederken düşmek
 세심하다|özenli, dikkatli, titiz olmak|세심한 배려=özenli ilgi;세심하게 살피다=titizlikle incelemek
-친근하다|samimi, sıcak, yakın hissettiren|친근한 얼굴=sıcak bir yüz;친근하게 느끼다=samimi bulmak
-사적|özel|사적인 이야기=özel konuşma;사적으로 만나다=özel olarak görüşmek
-수동적|pasif|수동적인 태도=pasif tutum;수동적으로 받아들이다=edilgen biçimde kabullenmek
+친근하다|samimi, cana yakın, sıcak olmak|친근한 얼굴=sıcak bir yüz;친근하게 느끼다=samimi bulmak
+사적|özel, şahsi, kişisel|사적인 이야기=özel konuşma;사적으로 만나다=özel olarak görüşmek
+수동적|pasif, edilgen|수동적인 태도=pasif tutum;수동적으로 받아들이다=pasif bir şekilde kabullenmek
 내향적|içe dönük, içine kapanık|내향적인 성격=içe dönük kişilik;내향적인 사람=içe dönük biri
 외향적|dışa dönük, sosyal, girişken|외향적인 성향=dışa dönük eğilim;외향적으로 바뀌다=dışa dönük hâle gelmek
 계획적|planlı, programlı, düzenli|계획적인 사람=planlı programlı kişi;계획적으로 움직이다=planlı hareket etmek
@@ -65,30 +65,30 @@
 사연|bir kişinin başından geçen olaylar, kişisel hikâyesi|사연을 듣다=hikâyesini dinlemek;슬픈 사연=hüzünlü hikâye
 해소|giderme, ortadan kaldırma, çözme (stres, sorun)|스트레스 해소=stres atma;갈등 해소=anlaşmazlığın giderilmesi
 의지|irade, istek|의지가 강하다=iradesi güçlü olmak;의지를 보이다=kararlılık göstermek
-각오|kararlılık, göze alma|각오를 하다=göze almak;굳은 각오=sağlam kararlılık
+각오|kararlılık, göze alma|각오를 하다=göze almak;굳은 각오=sarsılmaz kararlılık
 허전하다|boşluk hissetmek, eksik hissettirmek, boş, içi boş olmak|마음이 허전하다=içinde bir boşluk hissetmek;친구가 떠나서 허전하다=arkadaşı gidince boşluk hissetmek
-감상적|duygusal, romantik|감상적인 기분=duygusal ruh hâli;감상적으로=duygusalca
-감회|geçmişi hatırlayınca uyanan duygular, anıların verdiği his|감회가 새롭다=duyguları canlanmak;감회에 젖다=duygulara dalmak
-경각심|farkındalık, uyanıklık, tedbir bilinci|경각심을 일깨우다=farkındalık uyandırmak;경각심을 갖다=tetikte olmak
-연연하다|bağlı kalmak, kopamamak, vazgeçememek|과거에 연연하다=geçmişe takılı kalmak;결과에 연연하다=sonuca takılmak
-짜릿하다|heyecan verici, ürpertici, iç ürpertici|짜릿한 경험=heyecan verici deneyim;짜릿한 승리=tüyler ürperten zafer
-찡그리다|kaşlarını çatmak, yüzünü buruşturmak|얼굴을 찡그리다=yüzünü buruşturmak;눈살을 찡그리다=kaşlarını çatmak
--감|duygusu, hissi|책임감=sorumluluk duygusu;만족감=memnuniyet duygusu
-극복|üstesinden gelmek|어려움을 극복하다=zorlukların üstesinden gelmek;위기 극복=krizi aşma
-마음가짐|tutum|마음가짐을 새롭게 하다=tutumunu yenilemek;올바른 마음가짐=doğru tutum
+감상적|duygusal, romantik|감상적인 기분=duygusal ruh hâli;감상적으로=duygusal bir şekilde
+감회|geçmişi hatırlayınca uyanan duygular, anıların verdiği his|감회가 새롭다=geçmişi yeniden yaşar gibi olmak;감회에 젖다=duyguların etkisine kapılmak
+경각심|farkındalık, bilinçli dikkat, teyakkuz|경각심을 일깨우다=farkındalık uyandırmak;경각심을 갖다=tetikte olmak
+연연하다|takılıp kalmak, kendini kaptırmak, vazgeçememek|과거에 연연하다=geçmişe takılı kalmak;결과에 연연하다=sonuca takılı kalmak
+짜릿하다|heyecan verici, ürpertici derecede keyifli|짜릿한 경험=heyecan verici deneyim;짜릿한 승리=tüyler ürperten zafer
+찡그리다|yüzünü buruşturmak, kaşlarını çatmak|얼굴을 찡그리다=yüzünü buruşturmak;눈살을 찡그리다=kaşlarını çatmak
+-감|duygu, his, sezgi, içgüdü, beceri veya yetenek|책임감=sorumluluk duygusu;감을 잡다=kavramak, mantığını çözmek
+극복|üstesinden gelme, aşma, yenme|어려움을 극복하다=zorlukların üstesinden gelmek;위기 극복=krizi aşma
+마음가짐|zihniyet, bakış açısı, ruh hâli (düşünce, tutum)|마음가짐을 새롭게 하다=tutumunu yenilemek;올바른 마음가짐=doğru tutum
 실감|gerçeklik hissi, canlı/somut algı|실감이 나다=gerçekliğini hissetmek;실감하다=gerçek olduğunu hissetmek
-공감대|ortak duygu zemini, paylaşılan duygu|공감대를 형성하다=ortak zemin oluşturmak;공감대가 넓다=geniş kitlece paylaşılmak
-박탈감|yoksun bırakılmışlık duygusu|상대적 박탈감=göreli yoksunluk duygusu;박탈감을 느끼다=mahrumiyet hissetmek
+공감대|ortak anlayış, ortak duygu ve düşünce zemini|공감대를 형성하다=ortak anlayış oluşturmak;공감대가 넓다=ortak anlayışı genişletmek
+박탈감|mahrumiyet duygusu, yoksun bırakılma hissi|상대적 박탈감=göreli yoksunluk duygusu;박탈감을 느끼다=mahrumiyet hissetmek
 우려|endişe, kaygı|우려를 표하다=endişesini dile getirmek;우려가 커지다=endişe artmak
-위축되다|sinmek, daralmak|경기가 위축되다=ekonomi daralmak;마음이 위축되다=içine kapanmak
+위축되다|çekingenleşmek, içine kapanmak|경기가 위축되다=ekonomi daralmak;마음이 위축되다=içine kapanmak
 정서|duygu dünyası, ruh hâli|정서가 안정되다=duygusal olarak dengeli olmak;한국인의 정서=Korelilerin duyarlılığı
 허탈감|boşluk hissi, hayal kırıklığı|허탈감에 빠지다=boşluğa düşmek;허탈감을 느끼다=boşluk/anlamsız hissetmek
-자괴감|kendinden utanma|자괴감이 들다=kendinden utanmak;자괴감에 빠지다=kendini yerden yere vurmak (kendini küçümsemek)
-열등감|aşağılık duygusu|열등감을 느끼다=kendini aşağı görmek;열등감에 시달리다=aşağılık duygusuyla boğuşmak
-상실감|kayıp duygusu|상실감이 크다=büyük bir kayıp hissetmek;상실감을 극복하다=kayıp duygusunu atlatmak
-뿌듯함|gurur, içi dolu hissetme|뿌듯함을 느끼다=içi gururla dolmak;뿌듯한 마음=gururlu bir his
-서운함|kırgınlık|서운함을 느끼다=kırılmak, gücenmek;서운함을 털어놓다=kırgınlığını dile getirmek
-조바심|sabırsızlık, huzursuz bekleyiş|조바심이 나다=sabırsızlanmak;조바심을 내다=telaşlanmak (endişeyle acele etmek)
+자괴감|kendini küçümseme, özsaygı kaybı|자괴감이 들다=kendinden utanmak;자괴감에 빠지다=kendini küçümseme duygusuna kapılmak
+열등감|aşağılık duygusu, yetersizlik hissi|열등감을 느끼다=kendini yetersiz görmek;열등감에 시달리다=aşağılık duygusuyla boğuşmak
+상실감|kayıp duygusu, yitirme hissi|상실감이 크다=büyük bir kayıp hissetmek;상실감을 극복하다=kayıp duygusunu atlatmak
+뿌듯함|gurur, iç huzuru ve tatmin duygusu|뿌듯함을 느끼다=içi gururla dolmak;뿌듯한 마음=gururlu bir his
+서운함|kırgınlık, gücenme, incinmişlik|서운함을 느끼다=kırılmak, gücenmek;서운함을 털어놓다=kırgınlığını dile getirmek
+조바심|sabırsızlık, telaş, iç huzursuzluğu|조바심이 나다=sabırsızlanmak;조바심을 내다=telaşlanmak, sabırsız davranmak
 현타|gerçekle yüzleşme anı (argo)|현타가 오다=birden gerçeği fark edip boşluğa düşmek;현타를 느끼다=gerçeklik çarpması yaşamak
 불안감|kaygı, huzursuzluk duygusu|불안감을 느끼다=kaygı duymak;불안감이 커지다=kaygısı artmak
 안도감|iç rahatlığı, ferahlama duygusu|안도감을 느끼다=ferahlamak, iç rahatlığı hissetmek;안도감이 들다=içi rahatlamak
@@ -137,9 +137,9 @@
 무력감|güçsüzlük, çaresizlik duygusu|무력감을 느끼다=çaresiz hissetmek;무력감에 빠지다=çaresizlik hissine kapılmak
 위화감|yadırgama hissi, uyumsuzluk hissi|위화감을 주다=yabancılık hissettirmek;위화감이 들다=uyumsuzluk hissine kapılmak
 #가정·일상생활 (ev ve günlük yaşam)
-뒤척이다|dönüp durmak, yatakta kıvranmak|밤새 뒤척이다=bütün gece dönüp durmak;잠을 못 이루고 뒤척이다=uyuyamayıp dönmek
-가꾸다|bakımını yapmak, yetiştirmek, güzelleştirmek|정원을 가꾸다=bahçeye bakmak;꽃을 가꾸다=çiçek yetiştirmek
-가정부|ev hizmetçisi, ev yardımcısı|가정부를 두다=yardımcı tutmak;가정부로 일하다=yardımcı olarak çalışmak
+뒤척이다|(yatakta) dönüp durmak|밤새 뒤척이다=bütün gece dönüp durmak;잠을 못 이루고 뒤척이다=uyuyamayıp dönmek
+가꾸다|bakım yapmak, özenle yetiştirmek, güzelleştirmek|정원을 가꾸다=bahçeye bakmak;꽃을 가꾸다=çiçek yetiştirmek
+가정부|hizmetçi, ev yardımcısı|가정부를 두다=yardımcı tutmak;가정부로 일하다=yardımcı olarak çalışmak
 전세|depozitolu kiralama|전세를 얻다=kira depozitolu ev tutmak;전셋집=depozitolu kiralık ev
 정착|yerleşme, yerleşik hayata geçme|정착하다=yerleşmek;정착 생활=yerleşik yaşam
 가계부|ev bütçe defteri|가계부를 쓰다=bütçe defteri tutmak;가계부를 정리하다=ev bütçesini düzenlemek
@@ -167,13 +167,13 @@
 #건강·의료 (sağlık ve tıp)
 뱃속|karnın içi, (mecaz) içindeki niyet|뱃속이 편하다=midesi rahat olmak (mecazen içi rahat olmak);뱃속의 아기=karnındaki bebek
 시리다|sızlamak, üşümek, soğuktan acımak|이가 시리다=dişleri sızlamak;손이 시리다=elleri üşümek
-균|mikrop, bakteri|균이 번식하다=mikrop çoğalmak;균을 없애다=mikrobu yok etmek
+균|mikrop, bakteri|균이 번식하다=mikrop çoğalmak;균을 없애다=mikropları/bakterileri yok etmek
 진료|tıbbi muayene ve tedavi|진료를 받다=muayene olmak;진료 시간=muayene saatleri
 부작용|yan etki|부작용이 생기다=yan etki ortaya çıkmak;약의 부작용=ilacın yan etkisi
-체질|bünye, vücut yapısı|체질에 맞다=bünyesine uygun olmak;체질을 개선하다=bünyeyi güçlendirmek
-방지|önleme|사고 방지=kaza önleme;방지하다=önlemek
+체질|bünyesel yapı, fiziksel yatkınlık|체질에 맞다=bünyesine uygun olmak;체질을 개선하다=bünyeyi güçlendirmek
+방지|önleme, engelleme|사고 방지=kaza önleme;방지하다=önlemek
 확산|yayılma|감염 확산=enfeksiyonun yayılması;확산되다=yayılmak
-후유증|sekel, yan etki (sonradan)|후유증이 남다=kalıcı etki bırakmak;후유증에 시달리다=sonradan çıkan olumsuz etkilerden muzdarip olmak
+후유증|sekel, kalıcı/uzun süreli olumsuz etki|후유증이 남다=kalıcı etki bırakmak;후유증에 시달리다=sonradan çıkan olumsuz etkilerden muzdarip olmak
 처방|reçete|처방을 받다=reçete almak;처방전=reçete kâğıdı
 재활|rehabilitasyon|재활 치료=fizik tedavi;재활에 성공하다=rehabilitasyonu başarmak
 과로|aşırı çalışma, yorgunluk|과로로 쓰러지다=aşırı yorgunluktan yığılmak;과로를 피하다=kendini fazla yormamak
@@ -217,13 +217,13 @@
 재발하다|nüksetmek, tekrarlamak|병이 재발하다=hastalık nüksetmek;재발을 막다=nüksetmesini önlemek
 완화 치료|palyatif bakım|완화 치료를 받다=palyatif bakım almak;완화 치료 병동=palyatif bakım servisi
 #음식·요리 (yemek ve mutfak)
-산지|üretim bölgesi, yetiştirildiği yer|원산지=menşe ülke;산지 직송=üreticiden doğrudan gönderim
+산지|üretim yeri, menşei|원산지=menşe ülke;산지 직송=üreticiden doğrudan gönderim
 함량|içerik, içindeki madde miktarı|설탕 함량=şeker oranı;함량이 높다=içeriği yüksek olmak
 발효|fermantasyon|발효 식품=fermente gıda;발효시키다=mayalandırmak
-식감|ağızdaki doku, kıvam|식감이 쫄깃하다=sakız gibi esnek olmak;식감이 부드럽다=yumuşak dokulu olmak
+식감|ağızdaki doku ve his, kıvam, çiğneme hissi|식감이 쫄깃하다=sakız gibi esnek olmak;식감이 부드럽다=yumuşak dokulu olmak
 제철|mevsimi (meyve/sebze)|제철 과일=mevsim meyvesi;제철 음식을 먹다=mevsiminde yetişen ürün tüketmek
 감칠맛|kendine özgü tat, iştah açıcı lezzet|감칠맛이 나다=yoğun bir lezzet vermek;감칠맛을 더하다=lezzet katmak
-군침|ağız sulanması|군침이 돌다=ağzı sulanmak;군침을 삼키다=yutkunmak (iştahla)
+군침|ağız suyu, salya|군침이 돌다=ağzı sulanmak;군침을 삼키다=yutkunmak (iştahla)
 손맛|el lezzeti (yemek)|어머니의 손맛=annenin el lezzeti;손맛이 좋다=eli lezzetli olmak
 먹거리|yiyecek, gıda, besin|안전한 먹거리=güvenli gıda;먹거리 문화=yemek kültürü
 식문화|yemek kültürü|한국의 식문화=Kore yemek kültürü;식문화가 변하다=yemek kültürü değişmek
@@ -250,7 +250,7 @@
 #쇼핑·소비 (alışveriş ve tüketim)
 바가지|kazık (fahiş fiyat), kepçe, su tası|바가지를 쓰다=kazıklanmak;바가지를 씌우다=kazıklamak, fahiş fiyat uygulamak
 시중|piyasa|시중에 팔다=piyasaya sürmek, satışa sunmak;시중 가격=piyasa fiyatı
-충동구매|ani, dürtüsel alışveriş|충동구매를 하다=düşünmeden almak;충동구매를 줄이다=plansız alışverişi azaltmak
+충동구매|ani, düşünmeden, dürtüsel alışveriş|충동구매를 하다=düşünmeden almak;충동구매를 줄이다=plansız alışverişi azaltmak
 과소비|aşırı tüketim|과소비를 줄이다=aşırı tüketimi azaltmak;과소비 풍조=aşırı tüketim eğilimi
 가성비|fiyat/performans|가성비가 좋다=fiyat/performansı iyi olmak;가성비를 따지다=fiyat/performans değerlendirmesi yapmak
 소비 심리|tüketici eğilimi|소비 심리가 위축되다=tüketici güveni düşmek;소비 심리를 자극하다=tüketimi teşvik etmek
@@ -280,12 +280,12 @@
 제로 웨이스트|sıfır atık|제로 웨이스트 운동=sıfır atık hareketi;제로 웨이스트를 실천하다=sıfır atığı uygulamak
 #교육·학교 (eğitim ve okul)
 학문|ilim, bilim dalı, akademik bilgi|학문을 닦다=bilimsel bilgi edinmek;학문의 자유=akademik özgürlük
-소양|temel bilgi birikimi, kültürel altyapı|기본 소양=temel donanım;소양을 쌓다=birikim edinmek
-학업|öğrenim, eğitim hayatı|학업에 열중하다=derslerine odaklanmak;학업 성적=ders başarısı
+소양|bilgi birikimi, donanım, kültür|기본 소양=temel donanım;소양을 쌓다=bilgi ve kültür birikimini artırmak
+학업|öğrenim, eğitim hayatı|학업에 열중하다=öğrenime yoğunlaşmak;학업 성적=ders başarısı
 감상문|izlenim yazısı, bir eser hakkındaki duygu ve düşünceleri anlatan yazı|감상문을 쓰다=değerlendirme yazısı yazmak;독서 감상문=kitap değerlendirmesi
 심사|değerlendirme, inceleme (jüri)|서류 심사=evrak incelemesi;심사 위원=jüri üyesi
 -학|-bilim, bilim dalı (ör. 경제학)|경제학=iktisat;언어학=dilbilim
-깨우치다|kavratmak, idrak ettirmek|잘못을 깨우치다=yanlışını kavratmak;진리를 깨우치다=gerçeği idrak ettirmek
+깨우치다|farkına varmak, idrak etmek, kavramak|잘못을 깨우치다=hatasını idrak etmek;진리를 깨우치다=gerçeği idrak etmek
 진로|kariyer yolu, mesleki yönelim|진로를 정하다=kariyer yolunu belirlemek;진로 상담=kariyer danışmanlığı
 사교육|özel ders (okul dışı)|사교육비=özel ders masrafı;사교육에 의존하다=özel derse bağımlı olmak
 학점|ders kredisi, not (üniversite)|학점을 따다=ders kredisi almak;학점이 높다=notları yüksek olmak
@@ -325,20 +325,20 @@
 용건|iş, konu, mesele (görüşme veya gelme amacı)|용건을 말하다=ne için geldiğini söylemek;용건이 있다=işi olmak/söyleyecek bir şeyi olmak
 협조|iş birliği|협조를 구하다=iş birliği istemek;적극 협조하다=aktif olarak yardım etmek
 인재|yetenekli kişi, nitelikli insan|인재를 키우다=yetenek yetiştirmek;우수한 인재=nitelikli insan
-처리하다|halletmek, işleme koymak|일을 처리하다=işi halletmek;쓰레기를 처리하다=çöpü bertaraf etmek
+처리하다|işleme koymak, halletmek, çözmek|일을 처리하다=işi halletmek;쓰레기를 처리하다=çöpü bertaraf etmek
 제의|teklif, öneri|제의를 받다=teklif almak;제의를 거절하다=teklifi reddetmek
 노동|emek, iş gücü|노동 시간=çalışma saati;육체 노동=bedensel iş
 설립|kuruluş, kurma|회사 설립=şirket kuruluşu;설립하다=kurmak
 업계|sektör, iş dünyası|업계 1위=sektör lideri;업계 관계자=sektör yetkilisi
 중소기업|küçük ve orta ölçekli işletme (KOBİ)|중소기업에 다니다=KOBİ'de çalışmak;중소기업 지원=KOBİ desteği
 진출|(bir alana, piyasaya) açılma, girme|해외 진출=yurt dışına açılma;진출하다=ilerlemek, açılmak
-역량|yetkinlik, kapasite|역량을 키우다=yetkinliği geliştirmek;역량을 발휘하다=yeteneğini göstermek
+역량|yetkinlik, kapasite, yeterlilik|역량을 키우다=becerilerini geliştirmek;역량을 발휘하다=yeteneklerini ortaya koymak
 이직|iş değiştirme|이직하다=iş değiştirmek;이직률=işten ayrılma oranı
-인수인계|devir teslim|인수인계를 하다=işi devretmek;인수인계 기간=devir teslim süresi
+인수인계|devir teslim (iş, görev)|인수인계를 하다=işi devretmek;인수인계 기간=devir teslim süresi
 실적|performans, başarı (iş)|실적을 올리다=performansı artırmak;영업 실적=satış performansı
 워라밸|iş-özel hayat dengesi|워라밸을 중시하다=iş-yaşam dengesine önem vermek;워라밸이 좋다=iş-yaşam dengesi iyi olmak
 번아웃|tükenmişlik (burnout)|번아웃이 오다=tükenmişlik yaşamak;번아웃을 극복하다=tükenmişliği atlatmak
-사내 문화|şirket kültürü|수평적인 사내 문화=hiyerarşisiz şirket kültürü;사내 문화를 바꾸다=şirket kültürünü değiştirmek
+사내 문화|şirket içi kültür, kurum kültürü|수평적인 사내 문화=hiyerarşisiz şirket kültürü;사내 문화를 바꾸다=şirket kültürünü değiştirmek
 기업 경영|şirket/işletme yönetimi|기업 경영 전략=şirket yönetim stratejisi;기업 경영에 참여하다=şirket yönetimine katılmak
 생존 전략|hayatta kalma stratejisi|기업의 생존 전략=şirketin hayatta kalma stratejisi;생존 전략을 세우다=hayatta kalma stratejisi oluşturmak
 시장을 주도하다|piyasaya yön vermek|세계 시장을 주도하다=dünya piyasasına yön vermek;시장을 주도하는 기업=piyasaya yön veren şirket
@@ -379,33 +379,33 @@
 성과급|performans primi|성과급을 받다=prim almak;성과급 제도=performans primi sistemi
 #경제·금융 (ekonomi ve finans)
 대가|bedel, karşılık|대가를 치르다=bedelini ödemek, karşılığını vermek;노력의 대가=emeğin karşılığı
-량|miktar|생산량=üretim miktarı;사용량=kullanım miktarı
+량|miktar, ölçü, hacim|생산량=üretim miktarı;사용량=kullanım miktarı
 상승|yükseliş, artış|가격 상승=fiyat artışı;상승세=yükseliş eğilimi
-성장|büyüme, artış|경제 성장=ekonomik büyüme;성장 과정=büyüme süreci
-액수|miktar|큰 액수=büyük meblağ;액수가 적다=tutar az olmak
+성장|büyüme, gelişme (fiziksel, ekonomik vb.)|경제 성장=ekonomik büyüme;성장 과정=büyüme süreci
+액수|para miktarı, meblağ|큰 액수=büyük meblağ;액수가 적다=tutar az olmak
 이해관계|çıkar ilişkisi|이해관계가 얽히다=çıkar ilişkisinin birbirine girmesi;이해관계를 따지다=çıkar hesabı yapmak
-형편|koşul, durum|형편이 어렵다=maddi durumu kötü olmak;형편이 되다=imkânı olmak
+형편|koşul, durum, imkan (ekonomi, yaşam)|형편이 어렵다=maddi durumu kötü olmak;형편이 되다=imkânı olmak
 극대화|en üst düzeye çıkarma, maksimuma çıkarma|이익을 극대화하다=kârı en üst düzeye çıkarmak;효과 극대화=etkiyi en üst düzeye çıkarma
 가난에 찌들다|yoksulluk içinde perişan olmak|가난에 찌들어 살다=yoksulluk içinde yaşamak;가난에 찌든 얼굴=yoksulluktan yıpranmış yüz
-상승하다|yükselmek, artmak|기온이 상승하다=sıcaklık yükselmek;물가가 상승하다=fiyatlar artmak
--가량|yaklaşık|한 시간가량=yaklaşık bir saat;열 명가량=on kişi kadar
+상승하다|yükselmek, artmak (fiyat, oran vb.)|기온이 상승하다=sıcaklık yükselmek;물가가 상승하다=fiyatlar artmak
+-가량|yaklaşık, civarında, kadar (sayı, miktar)|한 시간가량=yaklaşık bir saat;열 명가량=on kişi kadar
 경쟁력|rekabet gücü|경쟁력을 높이다=rekabet gücünü artırmak;가격 경쟁력=fiyat rekabeti
 경제력|ekonomik güç|경제력이 있다=ekonomik gücü olmak;경제력을 키우다=ekonomik gücü artırmak
-공급|tedarik|수요와 공급=arz ve talep;공급이 부족하다=arz yetersiz olmak
+공급|arz, tedarik|수요와 공급=arz ve talep;공급이 부족하다=arz yetersiz olmak
 공업|sanayi, endüstri|공업 지역=sanayi bölgesi;공업 도시=sanayi şehri
-규모|ölçek|대규모 행사=büyük çaplı etkinlik;규모가 크다=ölçeği büyük olmak
+규모|ölçek, büyüklük, kapsam|대규모 행사=büyük çaplı etkinlik;규모가 크다=ölçeği büyük olmak
 급증|hızlı artış|사용자 급증=kullanıcı sayısında ani artış;급증하는 수요=hızla artan talep
 대량|büyük miktar, toplu|대량 생산=seri üretim;대량으로 구입하다=toplu satın almak
-부문|sektör|서비스 부문=hizmet sektörü;제조 부문=imalat sektörü
+부문|bölüm, alan, dal, sektör|서비스 부문=hizmet sektörü;제조 부문=imalat sektörü
 세계화|küreselleşme|세계화 시대=küreselleşme çağı;세계화되다=küreselleşmek
 수요|talep (ekonomi)|수요가 늘다=talep artmak;수요와 공급=arz ve talep
 -율|oran|합격률=başarı oranı;출생률=doğum oranı
-축소|azalma, azaltma|규모 축소=ölçeğin küçültülmesi;축소하다=küçültmek
-확대|genişleme|규모 확대=ölçeğin genişletilmesi;확대하다=genişletmek, büyütmek
+축소|küçülme, daralma (miktar, ölçek vb.)|규모 축소=ölçeğin küçültülmesi;축소하다=küçültmek
+확대|genişleme, büyütme|규모 확대=ölçeğin genişletilmesi;확대하다=genişletmek, büyütmek
 환율|döviz kuru|환율이 오르다=döviz kuru yükselmek;환율 변동=kur dalgalanması
 실업률|işsizlik oranı|실업률이 높다=işsizlik oranı yüksek olmak;실업률이 떨어지다=işsizlik oranı düşmek
 절감하다|azaltmak, tasarruf etmek|비용을 절감하다=maliyeti düşürmek;에너지 절감=enerji tasarrufu
-회복세|toparlanma eğilimi|회복세를 보이다=toparlanma göstermek;경기 회복세=ekonomik toparlanma
+회복세|toparlanma eğilimi, iyileşme süreci|회복세를 보이다=toparlanma göstermek;경기 회복세=ekonomik toparlanma
 불황|(ekonomik) durgunluk|불황이 계속되다=durgunluk sürmek;불황을 이겨 내다=durgunluğu atlatmak
 호황|(ekonomik) canlılık, refah|호황을 누리다=refah dönemi yaşamak;경제가 활성화되다=ekonomi canlı olmak
 인플레이션|enflasyon|인플레이션이 심하다=enflasyon yüksek olmak;인플레이션을 억제하다=enflasyonu baskılamak
@@ -478,11 +478,11 @@
 공공|kamusal, halk|공공 기관=kamu kurumu;공공요금=kamu hizmet bedeli (fatura)
 공동|ortak, birlikte|공동 작업=ortak çalışma;공동으로=ortaklaşa
 공적|kamusal, resmî|공적인 자리=resmî ortam;공적 업무=kamu görevi, resmi görev
-권력|güç, yetki|권력을 잡다=iktidarı ele geçirmek;권력을 남용하다=gücü kötüye kullanmak
-규정|kural|규정을 지키다=kurallara uymak;규정에 따라=yönetmeliğe göre
-논의|tartışma|논의하다=görüşmek, tartışmak;논의가 이루어지다=tartışma yapılmak
+권력|iktidar, güç, siyasi otorite|권력을 잡다=iktidarı ele geçirmek;권력을 남용하다=gücü kötüye kullanmak
+규정|kural, düzenleme, yönetmelik|규정을 지키다=kurallara uymak;규정에 따라=yönetmeliğe göre
+논의|tartışma, müzakere, değerlendirme|논의하다=görüşmek, tartışmak;논의가 이루어지다=tartışma yapılmak
 논쟁|tartışma, polemik|논쟁이 벌어지다=tartışma çıkmak;논쟁을 벌이다=tartışmaya girmek
-대립|çatışma|의견 대립=görüş ayrılığı;대립하다=karşı karşıya gelmek
+대립|karşıtlık, çatışma, zıtlaşma|의견 대립=görüş ayrılığı;대립하다=karşı karşıya gelmek
 대중|halk, kitle|대중 교통=toplu taşıma;대중의 관심=halkın ilgisi
 대책|önlem, tedbir|대책을 세우다=önlem almak;대책이 없다=çaresi olmamak
 명령|emir, komut|명령을 내리다=emir vermek;명령에 따르다=emre uymak
@@ -493,17 +493,17 @@
 신분|kimlik, statü|신분 제도=sınıf sistemi;신분을 밝히다=kimliğini açıklamak
 의논|danışma, fikir alışverişi|의논을 하다=danışmak, istişare etmek;부모님과 의논하다=anne babaya danışmak
 입장|konum, tutum, bakış açısı|입장을 밝히다=tutumunu açıklamak;상대방 입장=karşı tarafın bakış açısı
-정치적|siyasi|정치적 입장=siyasi tutum;정치적으로=siyasi olarak
+정치적|siyasi, politik|정치적 입장=siyasi tutum;정치적으로=siyasi olarak
 제도|sistem, düzen (kurumsal)|제도를 도입하다=sistem getirmek, uygulamaya koymak;교육 제도=eğitim sistemi
 제한|sınır, kısıtlama|나이 제한=yaş sınırı;제한하다=sınırlamak
 증거|kanıt, delil|증거를 찾다=kanıt bulmak;증거가 없다=delil yok
 지원|destek|지원을 받다=destek almak;정부 지원=devlet desteği
 지위|statü, durum|사회적 지위=toplumsal statü;지위가 높다=mevkii yüksek olmak
-질서|düzen, sıra|질서를 지키다=düzene uymak;사회 질서=toplumsal düzen
-합의|anlaşma, uzlaşma|합의에 이르다=uzlaşmaya varmak;합의를 보다=anlaşma sağlamak
-행정|yönetim, idare|행정 기관=idari kurum;행정 절차=idari işlem
-발급하다|düzenlemek, vermek (belge)|여권을 발급하다=pasaport düzenlemek;카드 발급=kart çıkarma
-저지르다|işlemek (suç), yapmak (kötü bir şey)|실수를 저지르다=hata yapmak;범죄를 저지르다=suç işlemek
+질서|düzen, nizam|질서를 지키다=düzene uymak;사회 질서=toplumsal düzen
+합의|uzlaşma, anlaşma, mutabakat|합의에 이르다=uzlaşmaya varmak;합의를 보다=anlaşmaya varma
+행정|idare, yönetim, kamu yönetimi|행정 기관=idari kurum;행정 절차=idari işlem
+발급하다|düzenlemek, vermek (belge)|여권을 발급하다=pasaport düzenlemek;카드 발급=kart çıkarmak
+저지르다|işlemek, yapmak (genellikle kötü, yanlış eylem)|실수를 저지르다=hata yapmak;범죄를 저지르다=suç işlemek
 허가|izin, müsaade|허가를 받다=izin almak;허가 없이=izinsiz
 기관|kurum, kuruluş|공공 기관=kamu kurumu;금융 기관=finans kuruluşu
 보수적|muhafazakâr, tutucu|보수적인 생각=muhafazakâr düşünce;보수적인 성향=tutucu eğilim
@@ -511,29 +511,29 @@
 취임|göreve başlama, makamı devralma|대통령 취임=cumhurbaşkanının göreve başlaması;취임식=göreve başlama töreni
 목격자|görgü tanığı|사건의 목격자=olayın görgü tanığı;목격자를 찾다=görgü tanığı aramak
 검찰|savcılık, savcılık teşkilatı|검찰 조사=savcılık soruşturması;검찰에 출석하다=savcılığa çıkmak
-시비를 가리다|kimin haklı kimin haksız olduğunu belirlemek|시비를 가려 주다=haklıyı haksızı ayırmak;법정에서 시비를 가리다=mahkemede hakkı aramak
+시비를 가리다|haklılık-haksızlık, doğru-yanlışı ayırt etmek|시비를 가려 주다=haklıyı haksızı ayırmak;법정에서 시비를 가리다=mahkemede haklıyı haksızı belirlemek
 각국|her ülke|각국 대표=ülkelerin temsilcileri;세계 각국=dünyanın her ülkesi
 간섭|müdahale, karışma|간섭하다=karışmak;간섭을 받다=müdahaleye maruz kalmak
-감시|gözetim, takip|감시 카메라=güvenlik kamerası;감시를 받다=gözetim altında olmak
+감시|gözetim, izleme, denetleme|감시 카메라=güvenlik kamerası;감시를 받다=gözetim altında olmak
 개혁|reform|교육 개혁=eğitim reformu;개혁을 추진하다=reformu yürütmek
-공동체|topluluk|마을 공동체=köy topluluğu;공동체 의식=topluluk bilinci
+공동체|topluluk, ortak yaşam topluluğu|마을 공동체=köy topluluğu;공동체 의식=topluluk bilinci
 구속|tutuklama, kısıtlama|구속을 받다=kısıtlanmak, tutuklanmak;구속에서 벗어나다=kısıtlamadan kurtulmak
 근대|modern çağ, yakın çağ|근대 사회=modern toplum;근대화=modernleşme
 단속|denetim, kontrol (kural ihlallerine karşı)|음주 단속=alkol denetimi;단속하다=denetlemek
 도입|getirme, uygulamaya koyma|제도 도입=sistemin getirilmesi, uygulamaya konulması;도입하다=uygulamaya koymak
-불이익|dezavantaj|불이익을 받다=haksızlığa uğramak;불이익을 주다=dezavantaj yaratmak
+불이익|dezavantaj, zarar, hak kaybı|불이익을 받다=haksızlığa uğramak;불이익을 주다=dezavantaj yaratmak
 수사|inceleme, soruşturma|경찰 수사=polis soruşturması;수사하다=soruşturmak
-수속|prosedür, işlem|입국 수속=giriş işlemleri;수속을 밟다=işlemleri yapmak
+수속|prosedür, işlem|입국 수속=ülkeye giriş işlemleri;수속을 밟다=işlemleri yapmak
 시행|uygulama, hayata geçirme|시행에 들어가다=yürürlüğe girmek;법 시행=yasanın uygulanması
 절차|prosedür, işlem|절차를 밟다=prosedürü izlemek;복잡한 절차=karmaşık süreç
 차별|ayrımcılık|성차별=cinsiyet ayrımcılığı;차별하다=ayrımcılık yapmak
 소외|dışlanma, yabancılaşma|소외 계층=dezavantajlı kesim;소외감을 느끼다=dışlanmış hissetmek
 양극화|kutuplaşma|소득 양극화=gelir kutuplaşması;양극화가 심해지다=kutuplaşma derinleşmek
-허용하다|izin vermek|변경을 허용하다=değişikliğe izin vermek;허용 범위=izin verilen sınır
+허용하다|izin vermek, müsaade etmek|변경을 허용하다=değişikliğe izin vermek;허용 범위=izin verilen sınır
 고령화|yaşlanma (toplum)|고령화 사회=yaşlanan toplum;고령화가 진행되다=nüfus yaşlanması
 초고령 사회|süper yaşlı toplum|초고령 사회에 진입하다=süper yaşlı topluma girmek;초고령 사회 대비=yaşlı topluma hazırlık
 인구 절벽|nüfus uçurumu|인구 절벽에 직면하다=nüfus uçurumuyla karşılaşmak;인구 절벽 위기=nüfus düşüşü krizi
-기본 소득|temel gelir|기본 소득을 도입하다=temel gelir uygulamak;기본 소득 제도=temel gelir sistemi
+기본 소득|temel gelir|기본 소득을 도입하다=temel geliri uygulamaya koymak;기본 소득 제도=temel gelir sistemi
 투표권|oy hakkı|투표권을 행사하다=oy hakkını kullanmak;투표권이 있다=oy hakkı olmak
 유권자|seçmen|유권자의 선택=seçmenin tercihi;젊은 유권자=genç seçmen
 공약|seçim vaadi|공약을 내걸다=vaat vermek;공약을 지키다=vaadini tutmak
@@ -628,7 +628,7 @@
 창작|yaratma (sanatsal eser)|창작 활동=yaratıcı faaliyet;창작 동화=özgün masal
 창조|yaratma (yoktan var etme)|창조적=yaratıcı;창조하다=yaratmak
 전시하다|sergilemek|작품을 전시하다=eser sergilemek;전시회=sergi
-시사회|ön gösterim, gala gösterimi|영화 시사회=film ön gösterimi;시사회에 가다=galaya gitmek
+시사회|film galası, ön gösterim|영화 시사회=film ön gösterimi;시사회에 가다=galaya gitmek
 감독|yönetmen; teknik direktör; denetim|영화 감독=film yönetmeni;축구 감독=futbol teknik direktörü
 감상|(sanat eserini) beğeniyle izleme, dinleme|음악 감상=müzik dinleme;감상을 나누다=izlenimlerini paylaşmak
 무늬|desen|꽃무늬=çiçek deseni;무늬가 있다=desenli olmak
@@ -673,12 +673,12 @@
 귀추|gidişat, olayın sonucu|귀추가 주목되다=gidişatı merakla izlenmek;사태의 귀추=olayın gidişatı
 여론|kamuoyu|여론 조사=kamuoyu yoklaması;여론을 수렴하다=kamuoyunun görüşünü toplamak
 언론|basın|언론의 자유=basın özgürlüğü;언론에 보도되다=basında yer almak
-가짜 뉴스|yalan haber|가짜 뉴스를 퍼뜨리다=yalan haber yaymak;가짜 뉴스를 가려내다=sahte haberi ayıklamak
-특종|özel haber, atlatma|특종을 터뜨리다=özel haberi patlatmak;특종 보도=özel haber yayını
+가짜 뉴스|yalan haber|가짜 뉴스를 퍼뜨리다=yalan haber yaymak;가짜 뉴스를 가려내다=sahte haberleri ayırt etmek
+특종|özel haber, sansasyonel haber|특종을 터뜨리다=özel haberi patlatmak;특종 보도=özel haber yayını
 오보|yanlış haber|오보를 내다=yanlış haber vermek;오보를 정정하다=yanlış haberi düzeltmek
-악플|kötü yorum (internet)|악플을 달다=kötü yorum yazmak;악플에 시달리다=kötü yorumlardan bunalmak
+악플|kötü niyetli yorum (internet)|악플을 달다=kötü/hakaret içeren yorum yazmak;악플에 시달리다=kötü yorumlardan sıkıntı çekmek
 알권리|bilgi edinme hakkı|국민의 알권리=halkın bilgi edinme hakkı;알권리를 보장하다=bilgi edinme hakkını güvence altına almak
-편파 보도|taraflı haber|편파 보도를 하다=taraflı haber yapmak;편파 보도 논란=taraflı haber tartışması
+편파 보도|taraflı haber, yanlı habercilik|편파 보도를 하다=taraflı haber yapmak;편파 보도 논란=taraflı haber tartışması
 보도하다|haber yapmak, bildirmek|사건을 보도하다=olayı haber yapmak;단독 보도하다=özel haber olarak vermek
 취재하다|haber toplamak, röportaj yapmak|현장을 취재하다=olay yerinde haber toplamak;취재 기자=muhabir
 언론사|basın kuruluşu|주요 언론사=büyük basın kuruluşları;언론사에 제보하다=basına bilgi ulaştırmak
@@ -702,17 +702,17 @@
 논란|tartışma, polemik|논란이 되다=tartışma konusu olmak;논란을 빚다=tartışma yaratmak
 파장|dalga etkisi, yankı/etki alanı|파장이 크다=yankısı büyük olmak;파장을 일으키다=yankı uyandırmak
 #과학·기술 (bilim ve teknoloji)
-관찰|gözlem|관찰하다=gözlemlemek;관찰 일기=gözlem günlüğü
+관찰|gözlem, gözlemleme,|관찰하다=gözlemlemek;관찰 일기=gözlem günlüğü
 분석|analiz, çözümleme|자료 분석=veri analizi;분석하다=analiz etmek
 이론|kuram, teori|이론과 실제=teori ve pratik;이론적으로=teorik olarak
 작동|çalışma (makine), işleme|작동 방법=çalıştırma yöntemi;작동이 멈추다=çalışmayı durdurmak
 작용|etki, işlev|부작용=yan etki;작용하다=etki etmek
 접속|bağlantı, bağlanma (internet)|인터넷 접속=internet bağlantısı;접속하다=bağlanmak
 조절|ayarlama, düzenleme|온도 조절=sıcaklık ayarı;조절하다=ayarlamak
-체계|sistem|체계적=sistematik;체계를 세우다=sistem kurmak
+체계|sistem, düzen, sistematik yapı|체계적=sistematik;체계를 세우다=sistem kurmak
 발달|gelişme|과학 발달=bilimin gelişmesi;발달하다=gelişmek
 혁신|inovasyon, yenilik|기술 혁신=teknolojik yenilik;혁신을 이루다=yenilik gerçekleştirmek
-보안|güvenlik (bilişim)|보안을 강화하다=güvenliği sıkılaştırmak;보안 프로그램=güvenlik yazılımı
+보안|güvenlik, emniyet (bilişim)|보안을 강화하다=güvenliği sıkılaştırmak;보안 프로그램=güvenlik yazılımı
 발명|icat|발명하다=icat etmek;위대한 발명=büyük icat, buluş
 알고리즘|algoritma|추천 알고리즘=öneri algoritması;알고리즘을 설계하다=algoritma tasarlamak
 검증|doğrulama, denetleme, teyit|검증을 거치다=doğrulamadan geçmek (denetim);사실 검증=olgu/gerçeklik doğrulama
@@ -781,7 +781,7 @@
 #환경·자연·날씨 (çevre, doğa, hava)
 대기|atmosfer, hava; bekleme|대기 오염=hava kirliliği;대기 중의 먼지=havadaki toz
 지형|arazi yapısı, coğrafi şekil|지형이 험하다=arazi engebeli olmak;지형을 이용하다=araziden yararlanmak
-환절기|mevsim geçişi|환절기 감기=mevsim geçişi soğuk algınlığı;환절기에 조심하다=mevsim geçişinde dikkat etmek
+환절기|mevsim geçiş dönemi|환절기 감기=mevsim geçişi soğuk algınlığı;환절기에 조심하다=mevsim geçişinde dikkat etmek
 가뭄이 들다|kuraklık başlamak, kuraklık yaşanmak|가뭄이 들어 농사를 망치다=kuraklık yüzünden ürün mahvolmak;심한 가뭄이 들다=şiddetli kuraklık olmak
 쬐다|güneşlenmek, ışık veya ısı almak|햇볕을 쬐다=güneşlenmek;불을 쬐다=ateşte ısınmak
 공해|çevre kirliliği|소음 공해=gürültü kirliliği;공해를 줄이다=kirliliği azaltmak
@@ -790,12 +790,12 @@
 오염|kirlenme, kirlilik|환경 오염=çevre kirliliği;오염이 심하다=kirlilik ciddi olmak
 자연적|doğal|자연적인 현상=doğal olay;자연적으로=doğal olarak
 자원|kaynak|천연 자원=doğal kaynak;자원을 아끼다=kaynakları tasarruflu kullanmak
-파괴|yıkım|환경 파괴=çevre tahribatı;파괴하다=yıkmak
+파괴|yıkım, tahribat|환경 파괴=çevre tahribatı;파괴하다=yıkmak
 지속 가능하다|sürdürülebilir olmak|지속 가능한 발전=sürdürülebilir kalkınma;지속 가능한 사회=sürdürülebilir toplum
 탄소|karbon|탄소 배출=karbon salımı;탄소 중립=karbon nötrlüğü (karbon salınım sıfırlanması)
 멸종|nesli tükenme|멸종 위기=nesli tükenme tehlikesi;멸종되다=nesli tükenmek
 폭염|sıcak hava dalgası|폭염 경보=aşırı sıcak uyarısı;폭염이 계속되다=sıcak hava dalgası sürmek
-미세 먼지|ince toz (hava kirliliği)|미세 먼지 농도=ince toz yoğunluğu;미세 먼지가 심하다=hava kirliliği yoğun olmak
+미세 먼지|ince toz kirliliği (hava)|미세 먼지 농도=ince toz yoğunluğu;미세 먼지가 심하다=ince toz kirliliği yoğun olmak
 생물 다양성|biyolojik çeşitlilik|생물 다양성을 보전하다=biyoçeşitliliği korumak;생물 다양성 감소=biyoçeşitliliğin azalması
 기후 위기|iklim krizi|기후 위기에 대응하다=iklim krizine karşı önlem almak;기후 위기 극복=iklim krizini aşma
 지구 온난화|küresel ısınma|지구 온난화가 가속화되다=küresel ısınma hızlanmak;지구 온난화를 막다=küresel ısınmayı önlemek
@@ -849,7 +849,7 @@
 길을 가로막다|yolu kapatmak, yolu kesmek|차가 길을 가로막다=araba yolu kapatmak;눈이 길을 가로막다=kar yolu kapatmak
 수도권|başkent bölgesi (Seul ve çevresi)|수도권 지역=başkent bölgesi;수도권 인구=başkent bölgesi nüfusu
 운행|(araç) sefer, işleme|버스 운행=otobüs seferi;운행을 중단하다=seferi durdurmak
-정체|trafik sıkışıklığı|교통 정체=trafik sıkışıklığı;정체가 풀리다=trafik açılmak
+정체|durgunluk, tıkanıklık (trafik, ekonomi vb.)|교통 정체=trafik sıkışıklığı;정체가 풀리다=trafik sıkışıklığı açılmak
 우회|dolambaçlı yol, güzergah değişikliği|우회하다=güzergah değiştirmek;우회 도로=alternatif yol
 경유|aktarma, üzerinden geçme|경유하다=aktarma yapmak, bir yer üzerinden geçmek;경유 항공편=aktarmalı uçuş
 명소|ünlü yer, turistik yer|관광 명소=turistik yer;명소를 둘러보다=ünlü yerleri gezmek
@@ -872,33 +872,33 @@
 젠트리피케이션|soylulaştırma, mutenalaştırma|젠트리피케이션 현상=soylulaştırma olgusu;젠트리피케이션으로 쫓겨나다=soylulaştırma yüzünden yerinden edilmek
 #생각·개념 (düşünce ve kavramlar)
 개념|kavram|개념을 이해하다=kavramı anlamak;기본 개념=temel kavram
-개별|bireysel|개별 상담=bireysel görüşme;개별적으로=tek tek
-개선|iyileşme, gelişme|개선 방안=iyileştirme yolu;품질 개선=kalite iyileştirmesi
-견해|görüş, bakış açısı, kanaat, fikir|견해 차이=görüş ayrılığı;견해를 밝히다=görüşünü açıklamak
+개별|bireysel|개별 상담=bireysel görüşme;개별적으로=bireysel olarak, ayrı ayrı
+개선|iyileşme, gelişme|개선 방안=iyileştirme önerisi;품질 개선=kalite iyileştirmesi
+견해|görüş, bakış açısı, kanaat|견해 차이=görüş ayrılığı;견해를 밝히다=fikrini açıklamak
 경향|eğilim, trend|경향이 있다=eğilimi olmak;최근 경향=son eğilim
 계기|vesile, dönüm noktası|계기가 되다=vesile olmak;이를 계기로=bunu fırsat bilerek
 고려|değerlendirme, dikkate alma|고려하다=göz önünde bulundurmak;고려 대상=dikkate alınacak konu
-공통|yaygın, ortak|공통점=ortak nokta;공통된 의견=ortak görüş
+공통|ortak, müşterek|공통점=ortak nokta;공통된 의견=ortak görüş
 근거|kanıt, delil, temel, dayanak|근거가 없다=dayanağı olmamak;근거를 대다=gerekçe göstermek
-근본|temel, dayanak|근본적인 원인=temel neden;근본적으로=temelde
+근본|temel, köken, esas|근본적인 원인=temel neden;근본적으로=temelden, esasen
 기본적|temel|기본적인 지식=temel bilgi;기본적으로=esasen
 기원|köken; dilek|기원을 찾다=kökenini araştırmak;기원전=milattan önce
-까닭|neden, gerekçe|까닭을 묻다=sebebini sormak;그런 까닭에=bu sebeple
+까닭|sebep, neden, gerekçe|까닭을 묻다=sebebini sormak;그런 까닭에=bu sebeple
 달성|elde etme, ulaşma (hedefe)|목표 달성=hedefe ulaşma;달성하다=başarmak, ulaşmak
 대응|karşılık verme, müdahale|대응 방안=müdahale yöntemi;신속한 대응=hızlı müdahale
-대조|karşılaştırma, karşıtlık|대조적=zıt, karşıt;대조하다=karşılaştırmak
+대조|karşılaştırma, karşıtlık|대조적=karşılaştırmalı;대조하다=karşılaştırmak
 바|yol, yöntem, şey, husus|말한 바=söylendiği gibi;어찌할 바를 모르다=ne yapacağını bilmemek
 바탕|temel, dayanak|경험을 바탕으로=deneyime dayanarak;바탕이 되다=temel olmak
 방식|yöntem, biçim|생활 방식=yaşam tarzı;새로운 방식=yeni yöntem
 변경|değiştirme (plan, kural)|일정 변경=program değişikliği;변경하다=değiştirmek
 본질|öz, asıl nitelik|문제의 본질=sorunun özü;본질을 파악하다=özünü kavramak
-분량|miktar|분량이 많다=miktarı çok olmak;원고 분량=metin uzunluğu
+분량|miktar, hacim|분량이 많다=miktarı çok olmak;원고 분량=metin uzunluğu
 수단|yol, yöntem|교통 수단=ulaşım aracı;수단과 방법=araç ve yöntem
 수용|kabul etme, barındırma|의견을 수용하다=görüşü kabul etmek;수용 인원=kişi kapasitesi
 실천|uygulama, eyleme geçirme|실천에 옮기다=uygulamaya geçirmek;실천이 중요하다=uygulama önemlidir
-영역|alan, bölge|활동 영역=faaliyet alanı;영역을 넓히다=alanını genişletmek
-영향력|etki|영향력이 크다=etkisi büyük olmak;영향력 있는 인물=nüfuzlu kişi
-원칙|kural|원칙을 지키다=ilkeye bağlı kalmak;원칙적으로=prensipte
+영역|alan, saha, bölge, kapsam|활동 영역=faaliyet alanı;영역을 넓히다=alanını genişletmek
+영향력|etki, nüfuz, etki gücü|영향력이 크다=etkisi büyük olmak;영향력 있는 인물=nüfuzlu kişi
+원칙|ilke, prensip, temel kural|원칙을 지키다=ilkeye bağlı kalmak;원칙적으로=ilke olarak, prensip gereği
 이성|akıl, mantık, karşı cins|이성적으로=mantıklı biçimde;이성에게 관심이 있다=karşı cinse ilgi duymak
 인식|algı, farkındalık|인식이 바뀌다=bakış açısı değişmek;인식을 개선하다=farkındalığı artırmak
 일반적|genel, yaygın|일반적인 생각=genel düşünce;일반적으로=genellikle
@@ -910,32 +910,32 @@
 주장|iddia, görüş|주장을 하다=iddia etmek;자기 주장이 강하다=fikirlerinde ısrarcı olmak
 중요성|önem|중요성을 강조하다=önemini vurgulamak;중요성을 깨닫다=önemini anlamak
 진행|ilerleme, yürütme|회의를 진행하다=toplantıyı yürütmek;진행 중=devam ediyor
-차원|düzey, seviye|다른 차원=farklı boyut;차원이 다르다=bambaşka düzeyde olmak
-특정|belirli, özgül|특정 지역=belirli bölge;특정한 사람=belirli bir kişi
+차원|boyut, düzey, açı, perspektif|다른 차원=farklı boyut;차원이 다르다=farklı bir boyutta olmak
+특정|belirli, belli, özel|특정 지역=özel bölge;특정한 사람=belirli bir kişi
 표준|standart|표준 발음=standart telaffuz;표준에 맞다=standarda uymak
 필수적|gerekli|필수적인 요소=vazgeçilmez öge;필수적으로=mutlaka
-필요성|ihtiyaç|필요성을 느끼다=gerekliliğini hissetmek;필요성이 크다=çok gerekli olmak
-해결책|çözüm|해결책을 찾다=çözüm bulmak;해결책을 제시하다=çözüm önermek
+필요성|ihtiyaç, gereklilik|필요성을 느끼다=gereklilik hissetmek;필요성이 크다=gerekliliği büyük olmak
+해결책|çözüm, çözüm yolu|해결책을 찾다=çözüm bulmak;해결책을 제시하다=çözüm sunmak
 향상|iyileşme, gelişme|실력 향상=becerinin gelişmesi;향상되다=gelişmek, ilerlemek
 현상|olgu, fenomen|사회 현상=toplumsal olgu;자연 현상=doğa olayı
 형식|biçim, şekil|형식을 갖추다=biçime uymak;형식적인 인사=formalite selamlaşma
 효과|etki, fayda|효과가 있다=etkili olmak;효과를 보다=fayda görmek
 논리|mantık|논리적=mantıklı;논리가 부족하다=mantığı zayıf olmak
-주시|yakından gözlemleme, dikkatle izleme|주시하다=yakından izlemek;사태를 주시하다=durumu yakından takip etmek
-구조|yapı, yapılandırma|사회 구조=toplumsal yapı;인명 구조=insan kurtarma
+주시|yakından gözlemleme, dikkatle izleme|주시하다=yakından izlemek;사태를 주시하다=durumu dikkatle izlemek
+구조|yapı, düzen, sistem, kurtarmak (구조하다)|사회 구조=toplumsal yapı;인명 구조=insan kurtarma
 의식|bilinç, farkındalık|의식이 바뀌다=bilinç değişmek;환경 의식=çevre bilinci
-만하다|değer olmak, yapmaya değmek|볼 만하다=görmeye değer olmak;먹을 만하다=yenecek gibi olmak
+만하다|değer olmak, yapmaya değmek|볼 만하다=görmeye değer olmak;먹을 만하다=yemeye değer olmak
 단계|aşama, evre, adım|단계를 거치다=aşamalardan geçmek;첫 단계=ilk aşama
-현실|gerçeklik, gerçek yaşam|현실적=gerçekçi;현실이 되다=gerçek olmak
-가치관|değer yargıları, değerler sistemi, değerler|가치관이 다르다=değer yargıları farklı olmak;가치관이 바뀌다=değer yargıları değişmek
+현실|gerçeklik, gerçek hayat, mevcut durum|현실적=gerçekçi;현실이 되다=gerçek olmak
+가치관|değer yargıları, dünya görüşü|가치관이 다르다=değer yargıları farklı olmak;가치관이 바뀌다=değer yargıları değişmek
 간접적|dolaylı|간접적으로=dolaylı olarak;간접 경험=dolaylı deneyim
-강조|vurgu|강조를 하다=vurgulamak;중요성 강조=önemin vurgulanması
+강조|vurgu, önemle belirtme|강조를 하다=vurgulamak;중요성 강조=önemini belirtme
 검토|inceleme, gözden geçirme|검토하다=gözden geçirmek;서류를 검토하다=belgeleri incelemek
-관점|bakış açısı|다른 관점=farklı bakış açısı;관점을 바꾸다=bakış açısını değiştirmek
+관점|bakış açısı, perspektif|다른 관점=farklı bakış açısı;관점을 바꾸다=bakış açısını değiştirmek
 구성|oluşum, yapı, bileşim|구성하다=oluşturmak;구성원=üye
 발생|meydana gelme|사고 발생=kazanın meydana gelmesi;발생하다=meydana gelmek
-범위|aralık, kapsam|범위가 넓다=kapsamı geniş olmak;시험 범위=sınav konuları
-불리|dezavantaj|불리하다=dezavantajlı olmak;불리한 조건=elverişsiz koşul
+범위|kapsam, sınır, alan|범위가 넓다=kapsamı geniş olmak;시험 범위=sınav konuları
+불리|dezavantajlı, elverişsiz|불리하다=dezavantajlı olmak;불리한 조건=elverişsiz koşul
 불확실|belirsizlik|불확실하다=belirsiz olmak;불확실한 미래=belirsiz gelecek
 소요|gereken (zaman, masraf)|시간이 소요되다=zaman almak;소요 시간=gereken süre
 시각|bakış açısı, an, saat|다른 시각=farklı bakış açısı;출발 시각=hareket saati
@@ -949,19 +949,19 @@
 제시|sunma, öne sürme|의견을 제시하다=görüş öne sürmek;방안을 제시하다=çözüm önermek
 조정|ayarlama, düzenleme|일정을 조정하다=programı ayarlamak;조정이 필요하다=düzenleme gerekmek
 직접적|doğrudan|직접적인 원인=doğrudan neden;직접적으로=doğrudan
-특성|nitelik, özellik|특성을 살리다=özelliğini öne çıkarmak;지역 특성=bölge özelliği
-판단|yargı, değerlendirme|판단을 내리다=karar vermek;판단이 옳다=yargısı doğru olmak
+특성|nitelik, özellik|특성을 살리다=özelliğini öne plana çıkarmak;지역 특성=bölge özelliği
+판단|karar, yargı, değerlendirme|판단을 내리다=karar vermek;판단이 옳다=yargısı doğru olmak
 편견|önyargı|편견을 갖다=önyargılı olmak;편견을 버리다=önyargıdan kurtulmak
 평가|değerlendirme|평가를 받다=değerlendirilmek;높은 평가=yüksek değerlendirme
 현대|günümüz, modern çağ|현대 사회=modern toplum;현대 미술=çağdaş sanat
-형성|oluşum|여론 형성=kamuoyu oluşumu;형성되다=oluşmak
-방안|çözüm yolu, önlem, yöntem|해결 방안=çözüm yolu;방안을 마련하다=plan hazırlamak
-고정관념|basmakalıp düşünce, önyargı|고정관념을 깨다=kalıpları yıkmak;고정관념에 사로잡히다=önyargılara kapılmak
-난관|engel, çıkmaz|난관에 부딪히다=engelle karşılaşmak;난관을 극복하다=engeli aşmak
-상호|karşılıklı|상호 이해=karşılıklı anlayış;상호 작용=etkileşim
-선입견|önyargı|선입견을 버리다=önyargıyı bırakmak;선입견을 가지다=önyargılı olmak
-일환|bir parçası, kapsamında|정책의 일환으로=politika kapsamında;행사의 일환=etkinliğin bir parçası
-저하|düşüş, gerileme|성능 저하=performans düşüşü;집중력 저하=dikkat azalması
+형성|oluşum, oluşma, şekillenme|여론 형성=kamuoyu oluşumu;형성되다=oluşmak
+방안|çözüm yolu, öneri, tedbir, plan|해결 방안=çözüm yolu;방안을 마련하다=önlem/plan oluşturmak
+고정관념|kalıplaşmış düşünce, önyargı|고정관념을 깨다=önyargıları kırmak;고정관념에 사로잡히다=önyargılara kapılmak
+난관|zorluk, engel|난관에 부딪히다=engelle karşılaşmak;난관을 극복하다=engeli aşmak
+상호|karşılıklı, birbirine yönelik|상호 이해=karşılıklı anlayış;상호 작용=karşılıklı etkileşim
+선입견|ön yargı, peşin hüküm|선입견을 버리다=önyargıyı bırakmak;선입견을 가지다=önyargılı olmak
+일환|bir parçası, bir unsuru|정책의 일환으로=politika kapsamında;행사의 일환=etkinliğin bir parçası
+저하|düşüş, azalma, gerileme|성능 저하=performans düşüşü;집중력 저하=dikkat azalması
 관념|kavram, fikir|고정 관념=basmakalıp düşünce;추상적 관념=soyut kavram
 가치 판단|değer yargısı|가치 판단을 내리다=değer yargısında bulunmak;가치 판단의 기준=değer yargısının ölçütü
 통념|genel kanı, yerleşik kabul düşünce|사회적 통념=toplumsal genel kanı;통념을 깨다=genel kanıyı yıkmak
@@ -1011,114 +1011,114 @@
 균형을 잡다|dengeyi sağlamak / denge kurmak|일과 삶의 균형을 잡다=iş ile yaşam arasında denge kurmak;균형을 잡기 어렵다=dengeyi sağlamakta zorlanmak
 불균형|dengesizlik|불균형이 심하다=dengesizlik ciddi boyutta olmak;수급 불균형=arz-talep dengesizliği
 발상|fikir / düşünce / ortaya atılan özgün fikir|발상의 전환=bakış açısını değiştirme;기발한 발상=dahiyane fikir
-고정 관념을 깨다|kalıplaşmış düşünceyi yıkmak|성별 고정 관념을 깨다=cinsiyet kalıplarını yıkmak;고정 관념을 깨는 디자인=kalıpları kıran tasarım
+고정 관념을 깨다|kalıplaşmış düşünceyi yıkmak|성별 고정 관념을 깨다=cinsiyet kalıplarını yıkmak;고정 관념을 깨는 디자인=kalıpların dışına çıkan tasarım
 존엄성|onur, insan haysiyeti|인간의 존엄성=insan onuru;존엄성을 지키다=haysiyeti korumak
-위험성|tehlike, risk|위험성을 알리다=tehlikeye dikkat çekmek;위험성이 높다=riskli olmak
-가능성을 열다|olasılık kapısını aralamak|새로운 가능성을 열다=yeni olasılıklara kapı açmak;가능성을 열어 두다=olasılığı açık bırakmak
-실용적|pratik, kullanışlı|실용적인 물건=kullanışlı eşya;실용적인 지식=pratik bilgi
-전형적|tipik|전형적인 예=tipik örnek;전형적인 한국 음식=tipik Kore yemeği
-독자성|özgünlük, bağımsızlık|문화의 독자성=kültürün özgünlüğü;독자성을 유지하다=bağımsızlığını korumak
-정체성을 확립하다|kimliğini oturtmak|민족 정체성을 확립하다=ulusal kimliği pekiştirmek;자기 정체성을 확립하다=benliğini bulmak
-주도권|inisiyatif, liderlik|주도권을 잡다=inisiyatifi ele almak;주도권 다툼=liderlik mücadelesi
+위험성|tehlike, risk|위험성을 알리다=tehlikeye dikkat çekmek;위험성이 높다=risk düzeyi yüksek olmak
+가능성을 열다|olanak yaratmak / yeni ihtimallerin önünü açmak|새로운 가능성을 열다=yeni olasılıklara kapı açmak;가능성을 열어 두다=ihtimale kapıyı açık bırakmak
+실용적|pratik, kullanışlı, işlevsel|실용적인 물건=kullanışlı eşya;실용적인 지식=pratik bilgi
+전형적|tipik, karakteristik|전형적인 예=tipik örnek;전형적인 한국 음식=tipik Kore yemeği
+독자성|özgünlük, bağımsız nitelik|문화의 독자성=kültürün özgünlüğü;독자성을 유지하다=bağımsızlığını korumak
+정체성을 확립하다|kimliğini oluşturmak / kimliğini sağlamlaştırmak|민족 정체성을 확립하다=ulusal kimliği oluşturmak;자기 정체성을 확립하다=kendi benliğini bulmak
+주도권|inisiyatif, liderlik / yönetimi ele alma gücü|주도권을 잡다=inisiyatifi ele almak;주도권 다툼=liderlik mücadelesi
 영토|toprak (ülke)|영토를 넓히다=topraklarını genişletmek;영토 분쟁=toprak anlaşmazlığı
-지배|hâkimiyet, yönetim|지배를 받다=yönetim altında olmak;지배 계층=yönetici sınıf
-공동체 의식|topluluk bilinci|공동체 의식을 기르다=topluluk bilincini geliştirmek;공동체 의식이 약해지다=topluluk bilinci zayıflamak
+지배|hâkimiyet, yönetim|지배를 받다=hâkimiyetine girmek;지배 계층=yönetici sınıf
+공동체 의식|topluluk bilinci, aidiyet duygusu|공동체 의식을 기르다=topluluk bilincini geliştirmek;공동체 의식이 약해지다=topluluk bilinci zayıflamak
 개인주의|bireycilik|개인주의 성향=bireyci eğilim;개인주의가 확산되다=bireycilik yaygınlaşmak
 집단주의|kolektivizm|집단주의 문화=kolektivist kültür;집단주의적 사고=topluluk odaklı düşünce
-물질주의|materyalizm, maddecilik|물질주의 사회=maddeci toplum;물질주의에 물들다=maddeciliğe kapılmak
+물질주의|materyalizm / maddiyatçılık|물질주의 사회=maddiyatçı toplum;물질주의에 물들다=maddiyatçılığa kapılmak
 세계관|dünya görüşü|세계관이 넓다=dünya görüşü geniş olmak;세계관을 형성하다=dünya görüşü oluşturmak
 인생관|hayat görüşü|확고한 인생관=sağlam bir hayat görüşü;인생관이 바뀌다=hayata bakışı değişmek
-신념|inanç, kanaat|신념을 지키다=inancına sadık kalmak;강한 신념=güçlü bir inanç
-가치를 두다|değer vermek|돈보다 행복에 가치를 두다=paradan çok mutluluğa değer vermek;경험에 가치를 두다=deneyime önem vermek
-관점의 차이|bakış açısı farkı|관점의 차이를 인정하다=bakış açısı farkını kabul etmek;관점의 차이에서 오는 갈등=bakış farkından doğan çatışma
+신념|inanç, kanaat, ilke|신념을 지키다=inancına sadık kalmak;강한 신념=güçlü bir inanç
+가치를 두다|değer vermek / önem atfetmek|돈보다 행복에 가치를 두다=paradan çok mutluluğa değer vermek;경험에 가치를 두다=deneyime önem vermek
+관점의 차이|bakış açısı farklılığı / görüş farklılığı|관점의 차이를 인정하다=bakış açısı farklılığını kabul etmek;관점의 차이에서 오는 갈등=bakış farkından doğan çatışma
 본보기로 삼다|örnek almak|선배를 본보기로 삼다=kıdemlisini örnek almak;실패를 본보기로 삼다=başarısızlıktan ders almak
-교훈|ders, öğüt|교훈을 얻다=ders çıkarmak;역사의 교훈=tarihin dersi
-통찰|derin kavrayış, sezgi|통찰력=sezgi gücü;깊은 통찰=derin kavrayış
-성찰|öz eleştiri, iç gözlem|자기 성찰=öz eleştiri;성찰의 시간=düşünme zamanı
+교훈|ders, öğüt|교훈을 얻다=ders çıkarmak;역사의 교훈=tarihten çıkarılan ders
+통찰|kavrayış gücü, derin anlayış, iç görü|통찰력을 기르다=öngörü geliştirmek;깊은 통찰=derin kavrayış
+성찰|öz eleştiri, iç gözlem|자기 성찰=öz eleştiri;성찰의 시간=iç muhasebe yapma zamanı
 직관|sezgi|직관에 의존하다=sezgiye dayanmak;직관적으로 알다=sezgiyle bilmek
-추론하다|çıkarım yapmak|원인을 추론하다=nedenini çıkarsamak;논리적으로 추론하다=mantıksal çıkarım yapmak
-가정하다|varsaymak|최악의 상황을 가정하다=en kötü durumu varsaymak;가정해 보다=farz etmek
-정의하다|tanımlamak|용어를 정의하다=terimi tanımlamak;행복을 정의하다=mutluluğu tanımlamak
-상징하다|simgelemek|평화를 상징하다=barışı simgelemek;상징적인 의미=sembolik anlam
-함축하다|içermek, ima etmek|의미를 함축하다=anlam barındırmak;함축적인 표현=imalı ifade
-내포하다|içinde barındırmak|위험을 내포하다=risk barındırmak;모순을 내포하다=çelişki içermek
-양날의 검|iki ucu keskin kılıç|기술은 양날의 검이다=teknoloji iki ucu keskin kılıçtır;양날의 검이 되다=hem yararlı hem zararlı olmak
+추론하다|çıkarım yapmak, akıl yürütmek|원인을 추론하다=nedenini çıkarsamak;논리적으로 추론하다=mantıksal çıkarım yapmak
+가정하다|varsaymak, farz etme|최악의 상황을 가정하다=en kötü durumu varsaymak;가정해 보다=farz etmek
+정의하다|tanımlamak, tarif etmek (kavram)|용어를 정의하다=terimi tanımlamak;행복을 정의하다=mutluluğu tanımlamak
+상징하다|simgelemek, sembolize etmek|평화를 상징하다=barışı simgelemek;상징적인 의미=sembolik anlam
+함축하다|ima etmek, içinde gizli bir anlam barındırmak|의미를 함축하다=anlam barındırmak;함축적인 표현=imalı ifade
+내포하다|içermek, bünyesinde barındırmak, içinde anlam taşımak|위험을 내포하다=risk barındırmak;모순을 내포하다=çelişki içermek
+양날의 검|iki ucu keskin kılıç (olumlu ve olumsuz sonucu olmak)|기술은 양날의 검이다=teknoloji iki ucu keskin kılıçtır;양날의 검이 되다=hem yararlı hem zararlı olmak
 과도기|geçiş dönemi|과도기를 겪다=geçiş dönemi yaşamak;과도기적 현상=geçiş dönemine özgü olgu
-정점|zirve, doruk|정점에 이르다=doruğa ulaşmak;인기의 정점=popülerliğin zirvesi
+정점|zirve, doruk|정점에 이르다=zirveye ulaşmak;인기의 정점=popülerliğin zirvesi
 여파|ardından gelen etki, artçı|위기의 여파=krizin etkileri;여파가 이어지다=etkileri sürmek
-시발점|başlangıç noktası|변화의 시발점=değişimin başlangıç noktası;시발점이 되다=çıkış noktası olmak
-초석|temel taşı|발전의 초석=gelişmenin temel taşı;초석을 다지다=temel atmak
+시발점|başlangıç noktası, çıkış noktası|변화의 시발점=değişimin başlangıç noktası;시발점이 되다=başlangıç noktası olmak
+초석|temel taşı, köşe taşı|발전의 초석=gelişmenin temel taşı;초석을 다지다=temel atmak
 딜레마|ikilem|딜레마에 빠지다=ikileme düşmek;도덕적 딜레마=ahlaki ikilem
-아이러니|ironi|아이러니하게도=ironik biçimde;역사의 아이러니=tarihin ironisi
+아이러니|ironi, terslik|아이러니하게도=ironik biçimde;역사의 아이러니=tarihin ironisi/cilvesi
 #역사·전통 (tarih ve gelenek)
-일제 강점기|Japon sömürge dönemi (1910–1945)|일제 강점기를 거치다=Japon işgali dönemini yaşamak;일제 강점기의 역사=sömürge döneminin tarihi
+일제 강점기|Japon işgal/sömürge dönemi (1910–1945)|일제 강점기를 거치다=Japon işgali dönemini yaşamak;일제 강점기의 역사=Japon işgali dönemi tarihi
 한국 전쟁|Kore Savaşı|한국 전쟁 당시=Kore Savaşı sırasında;한국 전쟁 이후=Kore Savaşı'ndan sonra
 이산가족|savaşla ayrılmış aileler|이산가족이 상봉하다=ayrılmış aileler yeniden kavuşmak;이산가족 찾기=ayrılmış aileleri bulma
-상봉하다|yeniden kavuşmak|가족과 상봉하다=ailesiyle kavuşmak;극적으로 상봉하다=dramatik biçimde kavuşmak
-분단|bölünmüşlük (ülkenin)|남북 분단=Kuzey-Güney bölünmüşlüğü;분단의 아픔=bölünmenin acısı
-통일|birleşme (ülkenin)|남북통일=Kore'nin birleşmesi;통일을 이루다=birleşmeyi sağlamak
-독립운동|bağımsızlık hareketi|독립운동가=bağımsızlık savaşçısı;독립운동에 참여하다=bağımsızlık hareketine katılmak
-광복|ulusal kurtuluş (1945)|광복을 맞이하다=kurtuluşa kavuşmak;광복절=Kurtuluş Günü
+상봉하다|yeniden buluşmak, kavuşmak|가족과 상봉하다=ailesiyle kavuşmak;극적으로 상봉하다=dramatik biçimde kavuşmak
+분단|bölünme, parçalanma (ülke, toplum)|남북 분단=Kuzey-Güney bölünmüşlüğü;분단의 아픔=bölünmenin acısı
+통일|birleşme, birlik (ülke, halk)|남북통일=Kore'nin birleşmesi;통일을 이루다=birleşmeyi sağlamak
+독립운동|bağımsızlık hareketi/mücadelesi|독립운동가=bağımsızlık savaşçısı;독립운동에 참여하다=bağımsızlık hareketine katılmak
+광복|ulusal kurtuluş (1945)|광복을 맞이하다=ulusal kurtuluşa ermek;광복절=Kurtuluş Günü
 식민지|sömürge|식민지 지배=sömürge yönetimi;식민지가 되다=sömürge olmak
-침략하다|istila etmek|나라를 침략하다=ülkeyi istila etmek;침략에 맞서다=istilaya karşı koymak
+침략하다|istila etmek, işgal etmek|나라를 침략하다=ülkeyi istila etmek;침략에 맞서다=istilaya karşı koymak
 혁명|devrim|혁명을 일으키다=devrim yapmak;산업 혁명=sanayi devrimi
 건국하다|devlet kurmak|나라를 건국하다=ülke kurmak;건국 신화=kuruluş efsanesi
-문헌|yazılı kaynak, belge|옛 문헌=eski yazılı kaynaklar;문헌에 기록되다=kaynaklarda geçmek
-사료|tarihî belge|사료를 분석하다=tarihî belgeleri incelemek;사료에 따르면=tarihî belgelere göre
-개항|limanların dış ticarete açılması|개항 이후=limanlar açıldıktan sonra;개항을 요구하다=limanların açılmasını istemek
-근대화|modernleşme|근대화 과정=modernleşme süreci;근대화를 추진하다=modernleşmeyi yürütmek
+문헌|yazılı kaynak, belge|옛 문헌=eski yazılı kaynaklar;문헌에 기록되다=yazılı kaynaklarda geçmek
+사료|tarihî belge, tarihi kaynak|사료를 분석하다=tarihî belgeleri incelemek;사료에 따르면=tarihî belgelere göre
+개항|limanların dışa açılması (dış ticaret)|개항 이후=limanlar açıldıktan sonra (dış ticaret);개항을 요구하다=limanların dış ticarete açılmasını istemek
+근대화|modernleşme, çağdaşlaşma|근대화 과정=modernleşme süreci;근대화를 추진하다=modernleşmeyi yürütmek
 산업화|sanayileşme|산업화 시대=sanayileşme çağı;급속한 산업화=hızlı sanayileşme
-참상|vahşet, korkunç manzara|전쟁의 참상=savaşın vahşeti;참상을 고발하다=vahşeti gözler önüne sermek
-비극|trajedi|역사의 비극=tarihin trajedisi;비극적인 사건=trajik olay
-업적을 기리다|başarılarını anmak, onurlandırmak|위인의 업적을 기리다=büyük insanın başarılarını anmak;업적을 기리는 행사=onuruna düzenlenen tören
-후손|torunlar, gelecek nesiller|후손에게 물려주다=gelecek nesillere bırakmak;왕족의 후손=hanedan soyundan gelen
+참상|vahşet, katliam, korkunç manzara|전쟁의 참상=savaşın vahşeti;참상을 고발하다=vahşeti gözler önüne sermek
+비극|trajedi, büyük acı, felaket|역사의 비극=tarihin trajedisi;비극적인 사건=trajik olay
+업적을 기리다|başarılarını anmak, onurlandırmak|위인의 업적을 기리다=büyük bir şahsiyetin başarılarını anmak;업적을 기리는 행사=onuruna düzenlenen etkinlik
+후손|soyundan gelen kişi (nesil, torun)|후손에게 물려주다=gelecek nesillere bırakmak;왕족의 후손=hanedan soyundan gelen
 조상|ata, ecdat|조상을 모시다=atalara saygı göstermek;조상의 지혜=ataların bilgeliği
-풍속|töre, gelenek görenek|옛 풍속=eski töreler;풍속이 바뀌다=gelenekler değişmek
+풍속|örf ve adet, gelenek|옛 풍속=eski töreler;풍속이 바뀌다=gelenekler değişmek
 관습|âdet, gelenek|관습을 따르다=âdetlere uymak;오래된 관습=köklü âdet
-제사|ata anma töreni|제사를 지내다=ata anma töreni yapmak;제사 음식=anma töreni yemekleri
-한옥|geleneksel Kore evi (hanok)|한옥 마을=hanok köyü;한옥을 보존하다=geleneksel evleri korumak
+제사|ataları anma töreni|제사를 지내다=ata anma töreni yapmak;제사 음식=ataları anma töreni yemeği
+한옥|geleneksel Kore evi (hanok)|한옥 마을=hanok köyü;한옥을 보존하다=geleneksel Kore evlerini korumak
 온돌|ondol (yerden ısıtma)|온돌방=yerden ısıtmalı oda;온돌 문화=yerden ısıtma kültürü
-아랫목|odanın ateşe yakın sıcak kısmı|아랫목에 앉다=odanın sıcak köşesine oturmak;아랫목을 내주다=en sıcak yeri vermek
-윗목|odanın ateşten uzak serin kısmı|윗목은 차갑다=odanın üst tarafı soğuk olmak;윗목에 두다=serin tarafa koymak
-아궁이|ocak ağzı (ondol için)|아궁이에 불을 때다=ocağa ateş yakmak;아궁이 앞=ocak başı
-처마|saçak|처마 끝=saçak ucu;처마 밑=saçak altı
-의식주|giyim, yemek ve barınma (temel ihtiyaçlar)|의식주 문화=temel yaşam kültürü;의식주를 해결하다=temel ihtiyaçları karşılamak
+아랫목|evin en sıcak köşesi (ısıtma)|아랫목에 앉다=odanın sıcak köşesine oturmak;아랫목을 내주다=en sıcak yeri vermek
+윗목|evin serin köşesi (ısı)|윗목은 차갑다=evin serin köşesi soğuk olmak;윗목에 두다=serin tarafa koymak
+아궁이|ocak (yemek pişirmek, ondol'u ısıtmak için ateş yakılan yer)|아궁이에 불을 때다=ocakta ateş yakmak;아궁이 앞=ocağın önü
+처마|saçak (ev)|처마 끝=saçak ucu;처마 밑=saçak altı
+의식주|giyim, beslenme ve barınma (temel ihtiyaçlar)|의식주 문화=temel yaşam kültürü;의식주를 해결하다=temel ihtiyaçları karşılamak
 단군 신화|Dangun efsanesi (Kore'nin kuruluş miti)|단군 신화에 따르면=Dangun efsanesine göre;단군 신화의 의미=Dangun efsanesinin anlamı
-고조선|Gojoseon (ilk Kore devleti)|고조선의 건국=Gojoseon'un kuruluşu;고조선 시대=Gojoseon dönemi
+고조선|Eski Joseon (ilk Kore devleti)|고조선의 건국=Eski Joseon'un kuruluşu;고조선 시대=Eski Joseon dönemi
 삼국 시대|Üç Krallık dönemi|삼국 시대의 문화=Üç Krallık dönemi kültürü;삼국 시대에=Üç Krallık döneminde
-설화|halk anlatısı, efsane|민간 설화=halk masalı;설화가 전해지다=efsane anlatıla gelmek
-전설|efsane|전설이 내려오다=efsane kuşaktan kuşağa aktarılmak;전설 속 인물=efsanevi kişi
+설화|halk anlatısı, efsane|민간 설화=halk masalı;설화가 전해지다=efsane aktarılmak
+전설|efsane|전설이 내려오다=efsane nesilden nesile aktarılmak;전설 속 인물=efsanevi kişi
 민속|halk kültürü, folklor|민속놀이=geleneksel halk oyunu;민속 마을=folklor köyü
-세시 풍속|mevsimlik gelenekler|세시 풍속을 지키다=mevsimlik geleneklere uymak;설날의 세시 풍속=Yeni Yıl gelenekleri
+세시 풍속|mevsimlik örf ve adetler (yılın belirli günü)|세시 풍속을 지키다=mevsimlik geleneklere uymak;설날의 세시 풍속=Yeni Yıl gelenekleri
 명절 풍습|bayram gelenekleri|명절 풍습이 바뀌다=bayram gelenekleri değişmek;지역별 명절 풍습=yöresel bayram gelenekleri
 궁합|(evlilikte) yıldız/kader uyumu|궁합을 보다=kader uyumuna baktırmak;궁합이 잘 맞다=birbirine uygun olmak
-사주|doğum zamanına göre fal (saju)|사주를 보다=saju falına baktırmak;사주팔자=kader, alın yazısı
-관상|yüz okuma (fizyonomi)|관상을 보다=yüz okumaya baktırmak;관상이 좋다=yüz hatları uğurlu olmak
+사주|doğum zamanına göre kader falı (saju)|사주를 보다=saju falına baktırmak;사주팔자=doğum tarihine göre belirlenen kader
+관상|yüz okuma falı (fizyonomi)|관상을 보다=yüz falı baktırmak;관상이 좋다=yüz hatları uğurlu olmak
 운명|kader|운명을 믿다=kadere inanmak;운명적인 만남=kaderin getirdiği karşılaşma
-선비|Joseon dönemi âlimi|선비 정신=âlim ruhu (dürüstlük, ilke);조선의 선비=Joseon âlimi
-양반|Joseon soylu sınıfı (yangban)|양반 문화=yangban kültürü;양반과 평민=soylular ve halk
+선비|erdemli, bilgin (Joseon dönemi)|선비 정신=âlim ruhu (dürüstlük, ilke);조선의 선비=Joseon âlimi
+양반|soylu sınıf, aristokrat (Joseon)|양반 문화=yangban kültürü;양반과 평민=soylular ve halk
 유교|Konfüçyüsçülük|유교 문화=Konfüçyüsçü kültür;유교적 가치관=Konfüçyüsçü değerler
 도자기|seramik, çini|도자기를 굽다=seramik pişirmek;전통 도자기=geleneksel seramik
 청자|seladon (yeşil sırlı seramik)|고려청자=Goryeo seladonu;청자의 빛깔=seladonun rengi
 백자|beyaz porselen|조선 백자=Joseon beyaz porseleni;백자 항아리=beyaz porselen küp
-훈민정음|Hunminjeongeum (Hangıl'ın ilk adı)|훈민정음 창제=Hangıl'ın yaratılışı;훈민정음 해례본=Hunminjeongeum açıklamalı metni
-창제하다|yaratmak, icat etmek (yazı)|한글을 창제하다=Hangıl'ı yaratmak;문자를 창제하다=alfabe icat etmek
-집현전|Jiphyeonjeon (Joseon akademisi)|집현전 학자=Jiphyeonjeon âlimi;집현전을 설치하다=akademi kurmak
-계승되다|sürdürülmek, nesilden nesile aktarılmak|전통이 계승되다=gelenek sürdürülmek;정신이 계승되다=ruh aktarılmak
-전승되다|kuşaktan kuşağa aktarılmak|구전으로 전승되다=sözlü olarak aktarılmak;민요가 전승되다=türküler aktarılmak
+훈민정음|Halkı eğitmek için oluşturulmuş doğru sesler (Hangıl)|훈민정음 창제=Hangıl'ın yaratılışı;훈민정음 해례본=Hangıl açıklamalı metni
+창제하다|oluşturmak, yaratmak, icat etmek (yazı)|한글을 창제하다=Hangıl'ı yaratmak;문자를 창제하다=alfabe icat etmek
+집현전|kraliyet Akademisi (Joseon)|집현전 학자=kraliyet akademisi âlimi;집현전을 설치하다=kraliyet akademisi kurmak
+계승되다|sürdürülmek, nesilden nesile aktarılmak|전통이 계승되다=gelenek sürdürülmek;정신이 계승되다=ruhu/değerleri nesilden nesile sürdürmek
+전승되다|nesilden nesile aktarılmak|구전으로 전승되다=sözlü olarak aktarılmak;민요가 전승되다=türküler aktarılmak
 #의사소통·언어 (iletişim ve dil)
 맥락|bağlam|맥락을 파악하다=bağlamı kavramak;맥락에 따라=bağlama göre
-고맥락 문화|yüksek bağlamlı kültür|고맥락 문화에서는=yüksek bağlamlı kültürde;고맥락 문화의 특징=yüksek bağlamlı kültürün özellikleri
-명료하다|açık ve net olmak|명료한 설명=açık bir açıklama;명료하게 말하다=net konuşmak
+고맥락 문화|yüksek bağlamlı kültür (anlamın büyük ölçüde bağlamdan çıkarılması)|고맥락 문화에서는=yüksek bağlamlı kültürde;고맥락 문화의 특징=yüksek bağlamlı kültürün özellikleri
+명료하다|açık ve net olmak|명료한 설명=net açıklama;명료하게 말하다=net konuşmak
 애매하다|belirsiz, muğlak olmak|애매한 표현=muğlak ifade;태도가 애매하다=tavrı belirsiz olmak
-완곡하다|dolaylı, kibar (ifade) olmak|완곡하게 거절하다=kibarca reddetmek;완곡한 표현=dolaylı ifade
+완곡하다|dolaylı olmak, kibar (ifade) olmak|완곡하게 거절하다=kibarca reddetmek;완곡한 표현=dolaylı ifade
 돌려서 말하다|lafı dolandırmak, dolaylı söylemek|돌려서 말하지 말다=lafı dolandırmamak;돌려서 말하는 습관=dolaylı konuşma alışkanlığı
 눈치|sezgi, ortamı okuma|눈치가 빠르다=sezgisi kuvvetli olmak;눈치를 보다=başkalarının tepkisini kollamak
-분위기를 파악하다|ortamın havasını okumak|분위기를 파악하지 못하다=ortamı okuyamamak;빨리 분위기를 파악하다=havayı çabuk sezmek
+분위기를 파악하다|ortamın havasını okumak|분위기를 파악하지 못하다=ortamın havasını kavrayamamak;빨리 분위기를 파악하다=ortamın havasını hızlıca anlamak
 의사소통|iletişim|원활한 의사소통=sorunsuz iletişim;의사소통 능력=iletişim becerisi
 소통하다|iletişim kurmak|국민과 소통하다=halkla iletişim kurmak;자유롭게 소통하다=özgürce iletişim kurmak
 경청하다|dikkatle dinlemek|상대의 말을 경청하다=karşısındakini dikkatle dinlemek;경청하는 자세=dinleme tutumu
-반박하다|çürütmek, karşı çıkmak|주장을 반박하다=iddiayı çürütmek;조목조목 반박하다=madde madde karşı çıkmak
+반박하다|çürütmek, karşı çıkmak|주장을 반박하다=iddiayı çürütmek;조목조목 반박하다=madde madde çürütmek
 설득하다|ikna etmek|상대를 설득하다=karşı tarafı ikna etmek;설득력 있는 주장=ikna edici iddia
 설득력|ikna gücü|설득력이 있다=ikna edici olmak;설득력이 떨어지다=ikna gücü zayıf olmak
 논리적|mantıklı, mantıksal|논리적으로 설명하다=mantıklı biçimde açıklamak;논리적인 근거=mantıksal dayanak
@@ -1127,51 +1127,51 @@
 신조어|yeni türetilmiş kelime|신조어를 만들다=yeni kelime türetmek;젊은 층의 신조어=gençlerin yeni sözcükleri
 외래어|yabancı kökenli kelime|외래어 표기=yabancı kelimelerin yazımı;외래어를 남용하다=yabancı kelimeleri aşırı kullanmak
 방언|lehçe, ağız|지역 방언=bölgesel ağız;방언을 쓰다=yerel ağızla konuşmak
-비언어적|sözsüz, sözel olmayan|비언어적 표현=sözsüz ifade;비언어적 의사소통=beden dili iletişimi
+비언어적|sözsüz, sözel olmayan (beden dili)|비언어적 표현=sözsüz ifade;비언어적 의사소통=beden dili iletişimi
 오해를 사다|yanlış anlaşılmak|말 한마디로 오해를 사다=tek bir sözle yanlış anlaşılmak;오해를 살 만한 행동=yanlış anlaşılabilecek davranış
-속담|atasözü|속담을 인용하다=atasözü aktarmak;속담에 이르기를=atasözünde dendiği gibi
+속담|atasözü|속담을 인용하다=atasözü alıntılamak;속담에 이르기를=atasözünde denildiği gibi
 관용어|deyim|관용어를 익히다=deyimleri öğrenmek;관용어로 표현하다=deyimle ifade etmek
-사자성어|dört heceli Çince deyim|사자성어를 쓰다=dört heceli deyim kullanmak;사자성어의 뜻=deyimin anlamı
+사자성어|dört heceli Çince deyim|사자성어를 쓰다=dört heceli deyim kullanmak;사자성어의 뜻=dört heceli deyimin anlamı
 비유|benzetme, mecaz|비유적 표현=mecazi ifade;비유를 들다=benzetme yapmak
-의성어|yansıma ses sözcüğü|의성어를 사용하다=yansıma ses kelimesi kullanmak;동물 소리 의성어=hayvan sesi yansımaları
-의태어|hareket/görünüş taklidi sözcüğü|의태어의 특징=taklit sözcüklerin özelliği;의태어가 발달하다=taklit sözcükleri zengin olmak
+의성어|yansıma sözcük (miyav, şangır vb.)|의성어를 사용하다=yansıma sözcük kullanmak;동물 소리 의성어=hayvan sesi yansıma sözcükleri
+의태어|durum/hareket taklit sözcüğü (pırıl pırıl vb.)|의태어의 특징=taklit sözcüklerin özelliği;의태어가 발달하다=taklit sözcükleri zengin olmak
 높임법|saygı dili sistemi|높임법을 익히다=saygı dilini öğrenmek;높임법을 잘못 쓰다=saygı dilini yanlış kullanmak
-존댓말|saygılı konuşma dili|존댓말을 쓰다=saygı diliyle konuşmak;존댓말과 반말=saygılı ve samimi konuşma
-반말|samimi (alçak) konuşma dili|반말을 하다=samimi dille konuşmak;반말로 바꾸다=samimi konuşmaya geçmek
+존댓말|saygılı konuşma biçimi|존댓말을 쓰다=saygı diliyle konuşmak;존댓말과 반말=saygılı ve samimi konuşma
+반말|samimi konuşma dili (yakın arkadaş ile vb.)|반말을 하다=samimi dille konuşmak;반말로 바꾸다=samimi konuşmaya geçmek
 격식|resmiyet, protokol|격식을 차리다=resmiyete uymak;격식 없는 자리=resmî olmayan ortam
-화법|konuşma tarzı, söyleyiş|직설적 화법=dobra konuşma tarzı;화법을 바꾸다=konuşma üslubunu değiştirmek
-직설적|dolaysız, dobra|직설적으로 말하다=dobra dobra söylemek;직설적인 표현=dolaysız ifade
+화법|konuşma tarzı, üslubu|직설적 화법=dobra konuşma tarzı;화법을 바꾸다=konuşma üslubunu değiştirmek
+직설적|dolaysız, doğrudan, dobra|직설적으로 말하다=doğrudan söylemek;직설적인 표현=dolaysız ifade
 기행문|gezi yazısı|기행문을 쓰다=gezi yazısı yazmak;기행문의 특징=gezi yazısının özellikleri
-설명문|açıklayıcı metin|설명문을 읽다=açıklayıcı metin okumak;설명문의 구조=açıklayıcı metnin yapısı
-논설문|makale (görüş bildiren)|논설문을 쓰다=görüş yazısı yazmak;논설문의 주장=makalenin iddiası
+설명문|açıklama metni|설명문을 읽다=açıklama metni okumak;설명문의 구조=açıklama metninin yapısı
+논설문|görüş yazısı (makale)|논설문을 쓰다=görüş yazısı yazmak;논설문의 주장=makalenin iddiası
 수필|deneme (edebî tür)|수필을 쓰다=deneme yazmak;수필집=deneme kitabı
 글쓴이|yazar (metni yazan)|글쓴이의 의도=yazarın amacı;글쓴이의 주장=yazarın iddiası
 문체|üslup (yazı)|간결한 문체=yalın üslup;문체가 독특하다=üslubu özgün olmak
 #관용 표현 (deyimler)
-발을 동동 구르다|ayaklarını yere vurarak çaresizce telaşlanmak|발을 동동 구르며 기다리다=telaş içinde beklemek;어쩔 줄 몰라 발을 동동 구르다=ne yapacağını bilemeyip çırpınmak
-속이 터지다|içi içini yemek, çıldırmak (sıkıntıdan)|답답해서 속이 터지다=sıkıntıdan çıldırmak;속이 터질 노릇이다=insanı deli eden bir durum
+발을 동동 구르다|ayağını telaşla yere vurmak (çaresizlik)|발을 동동 구르며 기다리다=telaş içinde beklemek;어쩔 줄 몰라 발을 동동 구르다=ne yapacağını bilemeyip çırpınmak
+속이 터지다|içi içini yemek, içi patlamak (sıkıntıdan)|답답해서 속이 터지다=sıkıntıdan çıldırmak;속이 터질 노릇이다=canına tak eden bir durum olmak
 눈코 뜰 새 없다|başını kaşıyacak vakti olmamak|눈코 뜰 새 없이 바쁘다=başını kaşıyacak vakti olmamak;요즘 눈코 뜰 새 없다=bu aralar çok yoğun olmak
-손을 떼다|elini çekmek, vazgeçmek|사업에서 손을 떼다=işten elini çekmek;일에서 손을 떼다=işi bırakmak
-발이 넓다|çevresi geniş olmak|그는 발이 넓다=onun çevresi çok geniş;발이 넓은 사람=tanıdığı çok biri
-귀가 얇다|her söylenene inanmak|귀가 얇아서 잘 속다=saf olduğu için kolay kanmak;귀가 얇은 사람=her söze kanan biri
+손을 떼다|elini çekmek, vazgeçmek (bir işten)|사업에서 손을 떼다=işten elini çekmek;일에서 손을 떼다=işi bırakmak
+발이 넓다|çevresi geniş olmak (tanıdığı çok olmak)|그는 발이 넓다=onun çevresi çok geniş;발이 넓은 사람=çevresi geniş biri
+귀가 얇다|çabuk etkilenmek (başkalarının sözünden)|귀가 얇아서 잘 속다=çabuk kanıp kolay aldanmak;귀가 얇은 사람=kolay etkilenen kişi
 입이 무겁다|ağzı sıkı olmak, sır tutmak|입이 무거운 친구=sır tutan arkadaş;입이 무거워서 믿을 만하다=ağzı sıkı olduğu için güvenilir olmak
 눈에 밟히다|gözünün önünden gitmemek (özlem)|두고 온 아이가 눈에 밟히다=geride bıraktığı çocuk gözünün önünden gitmemek;고향이 눈에 밟히다=memleketini özlemek
 코가 납작해지다|burnu sürtülmek, mahcup olmak|자랑하다가 코가 납작해지다=övünürken mahcup olmak;코를 납작하게 만들다=burnunu sürtmek
-등을 돌리다|sırt çevirmek|친구에게 등을 돌리다=arkadaşına sırt çevirmek;국민이 등을 돌리다=halk sırt çevirmek
-머리를 맞대다|kafa kafaya vermek|머리를 맞대고 의논하다=kafa kafaya verip görüşmek;해결책을 찾으려 머리를 맞대다=çözüm için kafa yormak
-바가지를 긁다|dırdır etmek (eşine)|아내가 바가지를 긁다=karısı dırdır etmek;바가지를 긁지 마=dırdır etme
-가슴이 철렁하다|yüreği ağzına gelmek|소식을 듣고 가슴이 철렁하다=haberi duyunca yüreği ağzına gelmek;가슴이 철렁 내려앉다=ödü kopmak
-간이 콩알만 해지다|ödü kopmak|무서워서 간이 콩알만 해지다=korkudan ödü kopmak;간이 콩알만 해진 표정=korkmuş bir yüz
+등을 돌리다|sırt çevirmek|친구에게 등을 돌리다=arkadaşına sırt çevirmek;국민이 등을 돌리다=halkın sırt çevirmesi/desteğini çekmesi
+머리를 맞대다|kafa kafaya vermek|머리를 맞대고 의논하다=kafa kafaya verip görüşmek;해결책을 찾으려 머리를 맞대다=çözüm için kafa kafaya vermek
+바가지를 긁다|dırdır etmek, sürekli söylenmek|아내가 바가지를 긁다=karısı dırdır etmek;바가지를 긁지 마=dırdır etme
+가슴이 철렁하다|yüreği ağzına gelmek|소식을 듣고 가슴이 철렁하다=haberi duyunca yüreği ağzına gelmek;가슴이 철렁 내려앉다=yüreği ağzına gelmek
+간이 콩알만 해지다|ödü patlamak (korkudan)|무서워서 간이 콩알만 해지다=korkudan ödü kopmak;간이 콩알만 해진 표정=ödü patlamış bir yüz ifadesi
 낯이 뜨겁다|yüzü kızarmak, utanmak|낯이 뜨거워서 고개를 숙이다=utancından başını eğmek;낯 뜨거운 장면=utandırıcı sahne
 한술 더 뜨다|bir adım daha ileri gitmek (kötü yönde)|그는 한술 더 떠서 화를 냈다=üstüne bir de kızdı;한술 더 뜨는 행동=işi daha da ileri götüren davranış
-뒷짐을 지다|seyirci kalmak|문제를 두고 뒷짐을 지다=soruna seyirci kalmak;뒷짐만 지고 있다=elini kolunu bağlayıp durmak
-꼬리를 물다|birbirini izlemek, ardı arkası kesilmemek|사건이 꼬리를 물다=olaylar art arda gelmek;질문이 꼬리를 물다=sorular birbirini izlemek
+뒷짐을 지다|ellerini arkada bağlamak (seyirci kalmak)|문제를 두고 뒷짐을 지다=soruna seyirci kalmak;뒷짐만 지고 있다=hiçbir şey yapmadan izlemek
+꼬리를 물다|peş peşe gelmek, ardı arkası kesilmemek|사건이 꼬리를 물다=olaylar art arda gelmek;질문이 꼬리를 물다=sorular peş peşe gelmek
 물거품이 되다|suya düşmek, boşa gitmek|노력이 물거품이 되다=emekler boşa gitmek;계획이 물거품이 되다=plan suya düşmek
-빛을 보다|gün yüzüne çıkmak, değer görmek|노력이 빛을 보다=emek karşılığını bulmak;오랜 연구가 빛을 보다=uzun araştırma meyvesini vermek
-고배를 마시다|yenilgiyi tatmak|결승에서 고배를 마시다=finalde yenilmek;선거에서 고배를 마시다=seçimde kaybetmek
-첫발을 내딛다|ilk adımı atmak|사회에 첫발을 내딛다=hayata atılmak;새로운 분야에 첫발을 내딛다=yeni bir alana adım atmak
+빛을 보다|gün yüzüne çıkmak, ortaya çıkmak, değer görmek|노력이 빛을 보다=emek karşılığını bulmak;오랜 연구가 빛을 보다=uzun araştırma meyvesini vermek
+고배를 마시다|yenilgiyi tatmak|결승에서 고배를 마시다=finalde yenilmek;선거에서 고배를 마시다=seçimde yenilmek
+첫발을 내딛다|ilk adımı atmak, bir şeye başlamak|사회에 첫발을 내딛다=hayata atılmak;새로운 분야에 첫발을 내딛다=yeni bir alana adım atmak
 막을 내리다|perdeyi kapatmak, sona ermek|축제가 막을 내리다=festival sona ermek;한 시대가 막을 내리다=bir dönem kapanmak
-불을 보듯 뻔하다|gün gibi açık olmak|결과가 불을 보듯 뻔하다=sonuç gün gibi ortada;실패할 것이 불을 보듯 뻔하다=başarısız olacağı belli olmak
+불을 보듯 뻔하다|gün gibi ortada olmak, apaçık olmak|결과가 불을 보듯 뻔하다=sonuç gün gibi ortada;실패할 것이 불을 보듯 뻔하다=başarısız olacağı belli olmak
 #자주 쓰는 동사 (sık kullanılan fiiller)
 거들다|yardım etmek, destek olmak|일을 거들다=işe yardım etmek;집안일을 거들다=ev işlerine yardım etmek
 겪다|yaşamak, tecrübe etmek (zorluk vb.)|어려움을 겪다=zorluk yaşamak;경험을 겪다=deneyim yaşamak
@@ -1179,79 +1179,79 @@
 미치다|ulaşmak, erişmek, yetişmek, aklını kaçırmak|영향을 미치다=etki etmek;기준에 못 미치다=ölçüt/standartları karşılayamamak
 받아들이다|kabul etmek|제안을 받아들이다=teklifi kabul etmek;현실을 받아들이다=gerçeği kabullenmek
 솟다|fışkırmak, yükselmek, yukarı doğru çıkmak|해가 솟다=güneş doğmak;힘이 솟다=güç gelmek, coşmak
-요구하다|talep etmek|사과를 요구하다=özür istemek;임금 인상을 요구하다=maaş artışı talep etmek
+요구하다|talep etmek|사과를 요구하다=özür talep etmek;임금 인상을 요구하다=maaş artışı talep etmek
 건드리다|dokunmak, rahatsız etmek|물건을 건드리다=eşyaya dokunmak;신경을 건드리다=sinirine dokunmak
 전망하다|öngörmek, tahmin etmek|경제를 전망하다=ekonomiyi öngörmek;밝게 전망하다=iyimser tahmin etmek
-개방하다|açmak, kullanıma açmak|시장을 개방하다=pazarı dışa açmak;시민에게 개방하다=halka açmak
-판단하다|yargılamak, değerlendirmek|상황을 판단하다=durumu değerlendirmek;옳다고 판단하다=doğru olduğuna karar vermek
-다듬다|düzeltmek, düzenlemek, budamak|문장을 다듬다=cümleyi düzeltmek;머리를 다듬다=saçı düzeltmek
+개방하다|açmak, erişime sunmak, dışa açmak|시장을 개방하다=pazarı dışa açmak;시민에게 개방하다=halka açmak
+판단하다|karar vermek, yargılamak, değerlendirmek|상황을 판단하다=durumu değerlendirmek;옳다고 판단하다=doğru olduğuna karar vermek
+다듬다|düzeltmek, düzenlemek, özenle biçimlendirmek|문장을 다듬다=cümleyi düzeltmek;머리를 다듬다=saçı düzeltmek
 비하다|kıyaslamak, karşılaştırmak|~에 비해=-e kıyasla;나이에 비해=yaşına göre
 지니다|sahip olmak, taşımak|추억을 지니다=anıları taşımak;장점을 지니다=avantajlara sahip olmak
-처지다|sarkmak, düşmek, geride kalmak|어깨가 처지다=omuzları düşmek;뒤로 처지다=geride kalmak
+처지다|sarkmak, düşmek, geride kalmak (moral/fiziksel)|어깨가 처지다=omuzları düşmek;뒤로 처지다=geride kalmak
 일깨우다|farkına vardırmak, bilinçlendirmek, uyandırmak|중요성을 일깨우다=önemini hatırlatmak;잠든 감성을 일깨우다=uyuyan duyguları uyandırmak
 가라앉다|batmak, dibe çökmek, yatışmak, sakinleşmek|배가 가라앉다=gemi batmak;마음이 가라앉다=içi sakinleşmek
 가로막다|önünü kesmek, engellemek|앞을 가로막다=önünü kesmek;시야를 가로막다=görüşü engellemek
-적용하다|uygulamak, tatbik etmek|규칙을 적용하다=kuralı uygulamak;이론을 적용하다=teoriyi uygulamak
-반복되다|tekrarlanmak|실수가 반복되다=hata tekrarlanmak;역사가 반복되다=tarih tekerrür etmek
-갇히다|hapsedilmek, kapatılmak|방에 갇히다=odaya kapanıp kalmak;엘리베이터에 갇히다=asansörde mahsur kalmak
+적용하다|uygulamak, yürürlüğe koymak, tatbik etmek|규칙을 적용하다=kuralı uygulamak;이론을 적용하다=teoriyi uygulamak
+반복되다|tekrarlanmak, yinelenmek|실수가 반복되다=hata tekrarlanmak;역사가 반복되다=tarih tekerrür etmek
+갇히다|hapsedilmek, kapalı kalmak, mahsur kalmak|방에 갇히다=odaya kapanıp kalmak;엘리베이터에 갇히다=asansörde mahsur kalmak
 갈다|değiştirmek, yenilemek|전구를 갈다=ampulü değiştirmek;물을 갈다=suyu değiştirmek
-갈라지다|çatlamak|땅이 갈라지다=toprak çatlamak;의견이 갈라지다=görüşler ayrılmak
-감싸다|örtmek, sarmak|두 손으로 감싸다=iki eliyle sarmak;아이를 감싸다=çocuğu korumak
-갖추다|hazırlamak, sahip olmak, donatmak, tamamlamak|조건을 갖추다=şartları taşımak;시설을 갖추다=tesislerle donatmak
+갈라지다|ayrılmak, bölünmek, çatlamak|땅이 갈라지다=toprak çatlamak;의견이 갈라지다=görüşler ayrılmak
+감싸다|sarmak, sarıp kaplamak, koruyup kollamak|두 손으로 감싸다=iki eliyle sarmak;아이를 감싸다=çocuğu korumak
+갖추다|sahip olmak, donanımlı olmak|조건을 갖추다=şartları sağlamak;시설을 갖추다=tesislere sahip olmak
 나아가다|ilerlemek|앞으로 나아가다=ileri gitmek;세계로 나아가다=dünyaya açılmak
 나타내다|ifade etmek, göstermek|감정을 나타내다=duygularını göstermek;그래프로 나타내다=grafikle göstermek
 내주다|vermek, teslim etmek|자리를 내주다=yerini vermek;방을 내주다=odayı vermek
 뒤떨어지다|geride kalmak|유행에 뒤떨어지다=modanın gerisinde kalmak;실력이 뒤떨어지다=becerisi geride kalmak
-드러내다|ortaya çıkarmak, göstermek|감정을 드러내다=duygularını belli etmek;본색을 드러내다=gerçek yüzünü göstermek
+드러내다|açığa çıkarmak, göstermek|감정을 드러내다=duygularını belli etmek;본색을 드러내다=gerçek yüzünü göstermek
 들어서다|içeri girmek, bir aşamaya geçmek, ilerlemek (dönem)|길에 들어서다=bir yola girmek;방에 들어서다=odaya girmek
-따지다|ileri sürmek, sorgulamak, hesaplamak, itiraz etmek|잘잘못을 따지다=kimin haklı olduğunu sorgulamak;조건을 따지다=koşulları hesaba katmak
+따지다|sorgulamak, irdelemek, ayrıntılı incelemek|잘잘못을 따지다=doğruyu yanlışı sorgulamak;조건을 따지다=koşulları hesaba katmak
 물러나다|geri çekilmek; görevden ayrılmak|자리에서 물러나다=görevden çekilmek;뒤로 물러나다=geri çekilmek
 물러서다|geri çekilmek, geri durmak|한 발 물러서다=bir adım geri çekilmek;물러서지 않다=geri adım atmamak
 바치다|sunmak, adamak|목숨을 바치다=canını feda etmek;인생을 바치다=hayatını adamak
 벌리다|açmak, aralamak|입을 벌리다=ağzını açmak;팔을 벌리다=kollarını açmak
-벌어지다|gerçekleşmek, meydana gelmek|싸움이 벌어지다=kavga çıkmak;차이가 벌어지다=fark açılmak
-비롯하다|başlamak, kapsamak, -den kaynaklanmak|서울을 비롯한 대도시=Seul başta olmak üzere büyük şehirler;나를 비롯해서=ben dahil
+벌어지다|gerçekleşmek, meydana gelmek, açılmak (aralık)|싸움이 벌어지다=kavga çıkmak;차이가 벌어지다=fark açılmak
+비롯하다|başta olmak üzere, dahil, yanı sıra|서울을 비롯한 대도시=Seul başta olmak üzere büyük şehirler;나를 비롯해서=ben dahil
 빠뜨리다|atlamak, gözden kaçırmak, sıvı içine düşürmek|중요한 것을 빠뜨리다=önemli bir şeyi atlamak;물에 빠뜨리다=suya düşürmek
 빠트리다|unutmak, gözden kaçırmak, bir yere düşürmek|중요한 내용을 빠트리다=önemli bir içeriği atlamak;물에 빠트리다=suya düşürmek
 앞장서다|öncülük etmek, başı çekmek|환경 보호에 앞장서다=çevre korumaya öncülük etmek;일을 앞장서서 하다=bir işte öncülük etmek
 여기다|saymak, gibi görmek|소중하게 여기다=değerli saymak;가족처럼 여기다=aileden biri gibi görmek
 올라서다|üzerine çıkmak; yükselmek|의자에 올라서다=sandalyeye çıkmak;정상에 올라서다=zirveye çıkmak
 이끌다|yönetmek, liderlik etmek, sürüklemek|팀을 이끌다=takımı yönetmek;회의를 이끌다=toplantıyı yönetmek
-이룩하다|başarmak|발전을 이룩하다=kalkınmayı başarmak;성과를 이룩하다=başarı elde etmek
+이룩하다|gerçekleştirmek, başarmak, elde etmek|발전을 이룩하다=ilerleme sağlamak;성과를 이룩하다=başarı elde etmek
 접하다|karşılaşmak, temas etmek (haber vb.)|소식을 접하다=haberi almak;문화를 접하다=bir kültürle tanışmak
-씌우다|örtmek, üzerine geçirmek|모자를 씌우다=şapka giydirmek;누명을 씌우다=suç yüklemek
-발휘하다|sergilemek, ortaya koymak|실력을 발휘하다=becerisini göstermek;능력을 발휘하다=yeteneğini ortaya koymak
-거두다|hasat etmek, toplamak, elde etmek|성과를 거두다=başarı elde etmek;승리를 거두다=zafer kazanmak
-육성하다|geliştirmek, yetiştirmek, destekleyerek büyütmek|산업을 육성하다=sanayiyi geliştirmek;선수를 육성하다=sporcu yetiştirmek
-당면하다|karşı karşıya olmak, önünde durmak|당면한 과제=önümüzdeki görev;당면한 문제=acil sorun
-도모하다|amaçlamak, gözetmek|발전을 도모하다=kalkınmayı amaçlamak;친목을 도모하다=dostluğu pekiştirmek
-모색하다|(yol, çare) aramak|방안을 모색하다=çözüm yolu aramak;대책을 모색하다=önlem aramak
+씌우다|örtmek, giydirmek, (birine) suç yüklemek, iftira atmak|모자를 씌우다=şapka giydirmek;누명을 씌우다=suç yüklemek
+발휘하다|sergilemek, ortaya koymak|실력을 발휘하다=becerisini sergilemek;능력을 발휘하다=yeteneğini ortaya koymak
+거두다|toplamak, kaldırmak, elde etmek, kazanmak|성과를 거두다=başarı elde etmek;승리를 거두다=zafer kazanmak
+육성하다|geliştirmek, yetiştirmek, destekleyerek büyütmek|산업을 육성하다=sektörü geliştirmek;선수를 육성하다=sporcu yetiştirmek
+당면하다|karşı karşıya olunan, mevcut, baş gösteren|당면한 과제=önümüzdeki görev;당면한 문제=karşı karşıya olunan sorun
+도모하다|amaçlamak, hedeflemek, gerçekleştirmeye çalışmak|발전을 도모하다=kalkınmayı amaçlamak;친목을 도모하다=dostluk ilişkilerini geliştirmek
+모색하다|araştırmak, çözüm veya yöntem aramak|방안을 모색하다=çözüm yolu aramak;대책을 모색하다=önlem aramak
 배제하다|dışlamak, hariç tutmak|가능성을 배제하다=olasılığı dışlamak;감정을 배제하다=duyguyu bir kenara bırakmak
-부각되다|öne çıkmak, dikkat çekmek|문제가 부각되다=sorun gün yüzüne çıkmak;장점이 부각되다=avantajı öne çıkmak
+부각되다|öne çıkmak, dikkat çekmek|문제가 부각되다=sorun gün yüzüne çıkmak;장점이 부각되다=avantajları ön plana çıkmak
 수반하다|beraberinde getirmek, eşlik etmek|위험을 수반하다=risk taşımak;고통이 수반되다=acı eşlik etmek
 유발하다|tetiklemek, yol açmak|사고를 유발하다=kazaya yol açmak;흥미를 유발하다=ilgi uyandırmak
-이바지하다|katkıda bulunmak|사회에 이바지하다=topluma katkıda bulunmak;발전에 이바지하다=kalkınmaya katkı sağlamak
-입증하다|kanıtlamak|사실을 입증하다=gerçeği kanıtlamak;효과가 입증되다=etkisi kanıtlanmak
-조성하다|oluşturmak, yaratmak|분위기를 조성하다=ortam yaratmak;공원을 조성하다=park yapmak
-직면하다|yüz yüze gelmek, karşılaşmak|위기에 직면하다=krizle yüzleşmek;현실에 직면하다=gerçekle yüzleşmek
-초래하다|yol açmak, sebep olmak|혼란을 초래하다=karışıklığa yol açmak;결과를 초래하다=sonuç doğurmak
-확보하다|güvence altına almak, sağlamak|예산을 확보하다=bütçe sağlamak;자리를 확보하다=yer ayırtmak
-대처하다|başa çıkmak, karşılık vermek|위기에 대처하다=krizle başa çıkmak;신속하게 대처하다=hızla müdahale etmek
-닥치다|başa gelmek, yaklaşmak|위기가 닥치다=kriz kapıya dayanmak;닥쳐오다=yaklaşıp gelmek
+이바지하다|katkıda bulunmak, fayda sağlamak|사회에 이바지하다=topluma katkıda bulunmak;발전에 이바지하다=kalkınmaya katkı sağlamak
+입증하다|kanıtlamak, ispatlamak|사실을 입증하다=gerçeği kanıtlamak;효과가 입증되다=etkisi kanıtlanmak
+조성하다|oluşturmak, meydana getirmek (ortam, koşul)|분위기를 조성하다=ortam yaratmak;공원을 조성하다=park oluşturmak
+직면하다|yüzleşmek, karşı karşıya kalmak|위기에 직면하다=krizle yüzleşmek;현실에 직면하다=gerçekle yüzleşmek
+초래하다|yol açmak, sebep olmak|혼란을 초래하다=karışıklığa yol açmak;결과를 초래하다=sonuca yol açmak
+확보하다|güvence altına almak, sağlamak, temin etmek|예산을 확보하다=bütçe sağlamak;자리를 확보하다=yer sağlamak
+대처하다|başa çıkmak, karşılık vermek, durumu yönetmek|위기에 대처하다=krizle başa çıkmak;신속하게 대처하다=hızla müdahale etmek
+닥치다|gelip çatmak, yaklaşmak|위기가 닥치다=kriz kapıya dayanmak;닥쳐오다=yaklaşmak (kriz, tehlike vb.)
 지향하다|yönelmek, hedeflemek|평화를 지향하다=barışı hedeflemek;완벽을 지향하다=mükemmeli hedeflemek
-추구하다|peşinden gitmek, amaçlamak|행복을 추구하다=mutluluğun peşinden gitmek;이익을 추구하다=kâr amaçlamak
+추구하다|peşinden gitmek, amaçlamak|행복을 추구하다=mutluluğun peşinden gitmek;이익을 추구하다=kâr/çıkar peşinde olmak
 도출하다|çıkarmak (sonuç)|결론을 도출하다=sonuç çıkarmak;합의를 도출하다=uzlaşmaya varmak
 제기하다|ortaya atmak, gündeme getirmek|문제를 제기하다=sorunu gündeme getirmek;의혹을 제기하다=şüphe dile getirmek
-간과하다|göz ardı etmek|문제를 간과하다=sorunu göz ardı etmek;간과할 수 없다=göz ardı edilemez
-시사하다|işaret etmek, ima etmek|결과가 시사하는 바=sonucun işaret ettiği şey;많은 것을 시사하다=çok şey anlatmak
+간과하다|gözden kaçırmak|문제를 간과하다=sorunu gözden kaçırmak;간과할 수 없다=göz ardı edilemez
+시사하다|işaret etmek, ima etmek|결과가 시사하는 바=sonucun işaret ettiği şey;많은 것을 시사하다=çok şey işaret etmek
 귀결되다|sonuçlanmak|결국 같은 결론으로 귀결되다=sonunda aynı sonuca varmak;실패로 귀결되다=başarısızlıkla sonuçlanmak
 비롯되다|kaynaklanmak|오해에서 비롯되다=yanlış anlamadan kaynaklanmak;문제가 비롯되다=sorun kaynaklanmak
-기인하다|-den ileri gelmek|부주의에 기인하다=dikkatsizlikten kaynaklanmak;원인에 기인하다=bir nedene dayanmak
-수렴하다|toplamak (görüş), yakınsamak|의견을 수렴하다=görüş toplamak;하나로 수렴하다=tek noktada birleşmek
-반영하다|yansıtmak|의견을 반영하다=görüşü dikkate almak;현실을 반영하다=gerçeği yansıtmak
+기인하다|-den ileri gelmek/kaynaklanmak|부주의에 기인하다=dikkatsizlikten kaynaklanmak;원인에 기인하다=bir nedenden kaynaklanmak
+수렴하다|birleşmek (görüş), ortak sonuca ulaşmak|의견을 수렴하다=görüş toplamak;하나로 수렴하다=tek noktada birleşmek
+반영하다|yansıtmak, dikkate almak|의견을 반영하다=görüşü dikkate almak;현실을 반영하다=gerçeği yansıtmak
 반영되다|yansımak|문화가 언어에 반영되다=kültür dile yansımak;의견이 반영되다=görüş dikkate alınmak
 강화하다|güçlendirmek|규제를 강화하다=kuralları sıkılaştırmak;면역력을 강화하다=bağışıklığı güçlendirmek
-약화되다|zayıflamak|영향력이 약화되다=etkisi zayıflamak;기능이 약화되다=işlevi zayıflamak
+약화되다|zayıflamak, güç kaybetmek (somut, soyut)|영향력이 약화되다=etkisi zayıflamak;기능이 약화되다=işlevi zayıflamak
 심화되다|derinleşmek|갈등이 심화되다=çatışma derinleşmek;양극화가 심화되다=kutuplaşma derinleşmek
 완화되다|hafiflemek|증상이 완화되다=belirtiler hafiflemek;규제가 완화되다=kısıtlamalar gevşemek
 악화되다|kötüleşmek|상황이 악화되다=durum kötüleşmek;건강이 악화되다=sağlığı bozulmak
@@ -1262,32 +1262,32 @@
 정착되다|yerleşmek, oturmak (sistem)|제도가 정착되다=sistem oturmak;문화가 정착되다=kültür yerleşmek
 대두되다|gündeme gelmek, öne çıkmak|문제가 대두되다=sorun gündeme gelmek;새로운 세력이 대두되다=yeni güç ortaya çıkmak
 제고하다|yükseltmek, artırmak (değer, bilinç)|인식을 제고하다=farkındalığı artırmak;경쟁력을 제고하다=rekabet gücünü yükseltmek
-도입되다|uygulamaya girmek|제도가 도입되다=sistem uygulamaya girmek;새 기술이 도입되다=yeni teknoloji kullanılmaya başlanmak
-시행되다|yürürlüğe girmek|법이 시행되다=yasa yürürlüğe girmek;정책이 시행되다=politika uygulanmak
+도입되다|uygulamaya konulmak|제도가 도입되다=sistem uygulamaya konulmak;새 기술이 도입되다=yeni teknoloji uygulamaya alınmak
+시행되다|yürürlüğe girmek/uygulanmak|법이 시행되다=yasa yürürlüğe girmek;정책이 시행되다=politika uygulanmak
 폐지하다|kaldırmak, yürürlükten kaldırmak|제도를 폐지하다=sistemi kaldırmak;사형제를 폐지하다=idam cezasını kaldırmak
 추진하다|yürütmek, ilerletmek (proje)|사업을 추진하다=projeyi yürütmek;개혁을 추진하다=reformu ilerletmek
 주도하다|öncülük etmek, yönlendirmek|변화를 주도하다=değişime öncülük etmek;국가 주도로=devlet öncülüğünde
 감수하다|katlanmak, göze almak|위험을 감수하다=riski göze almak;손해를 감수하다=zarara katlanmak
 꾀하다|amaçlamak, plan kurmak|변화를 꾀하다=değişim amaçlamak;성장을 꾀하다=büyümeyi hedeflemek
-견제하다|dengelemek, frenlemek (rakip)|권력을 견제하다=gücü dengelemek;상대를 견제하다=rakibi frenlemek
+견제하다|dengelemek, aşırı güçlenmesini önlemek|권력을 견제하다=gücü dengelemek;상대를 견제하다=rakibi frenlemek
 옹호하다|savunmak, desteklemek|인권을 옹호하다=insan haklarını savunmak;입장을 옹호하다=tutumu desteklemek
 비판하다|eleştirmek|정부를 비판하다=hükümeti eleştirmek;날카롭게 비판하다=sert biçimde eleştirmek
 규명하다|aydınlatmak, ortaya çıkarmak (gerçeği)|진상을 규명하다=gerçeği ortaya çıkarmak;원인을 규명하다=nedenini aydınlatmak
 은폐하다|örtbas etmek|사실을 은폐하다=gerçeği örtbas etmek;증거를 은폐하다=kanıtı gizlemek
-폭로하다|ifşa etmek|비리를 폭로하다=usulsüzlüğü ifşa etmek;진실을 폭로하다=gerçeği açığa çıkarmak
-표명하다|açıklamak, beyan etmek (tutum)|입장을 표명하다=tutumunu açıklamak;유감을 표명하다=üzüntüsünü bildirmek
-천명하다|ilan etmek|원칙을 천명하다=ilkeyi ilan etmek;의지를 천명하다=kararlılığını açıklamak
+폭로하다|ifşa etmek, ortaya sermek|비리를 폭로하다=usulsüzlüğü ifşa etmek;진실을 폭로하다=gerçeği açığa çıkarmak
+표명하다|açıklamak, belirtmek|입장을 표명하다=tutumunu açıklamak;유감을 표명하다=üzüntüsünü dile getirmek
+천명하다|açıkça ilan etmek|원칙을 천명하다=ilkeyi ilan etmek;의지를 천명하다=kararlılığını açıklamak
 촉구하다|çağrıda bulunmak, ısrarla istemek|대책을 촉구하다=önlem alınmasını istemek;사과를 촉구하다=özür dilenmesini istemek
-호소하다|yakarmak, çağrıda bulunmak|도움을 호소하다=yardım çağrısı yapmak;고통을 호소하다=acısını dile getirmek
+호소하다|duygulara seslenmek, yardım veya destek istemek|도움을 호소하다=yardım çağrısı yapmak;고통을 호소하다=acısını dile getirmek
 경고하다|uyarmak|위험을 경고하다=tehlikeye karşı uyarmak;강력히 경고하다=sert biçimde uyarmak
-예측하다|tahmin etmek, öngörmek|미래를 예측하다=geleceği tahmin etmek;결과를 예측하다=sonucu öngörmek
+예측하다|tahmin etmek, öngörmek (veri, analizle öngörmek)|미래를 예측하다=geleceği tahmin etmek;결과를 예측하다=sonucu öngörmek
 조명하다|ışık tutmak, ele almak|역사를 조명하다=tarihe ışık tutmak;새롭게 조명하다=yeniden ele almak
-재조명되다|yeniden gündeme gelmek, yeniden değerlendirilmek|업적이 재조명되다=başarıları yeniden değerlendirilmek;가치가 재조명되다=değeri yeniden fark edilmek
+재조명되다|yeniden gündeme gelmek, yeniden ele alınmak|업적이 재조명되다=başarıları yeniden değerlendirilmek;가치가 재조명되다=değeri yeniden fark edilmek
 부상하다|yükselmek, öne çıkmak|강자로 부상하다=güçlü bir aktör olarak yükselmek;새로운 산업으로 부상하다=yeni bir sektör olarak öne çıkmak
 몰락하다|çöküşe geçmek, yıkılmak|제국이 몰락하다=imparatorluk çökmek;기업이 몰락하다=şirket batmak
 쇠퇴하다|gerilemek, çökmek|산업이 쇠퇴하다=sanayi gerilemek;문명이 쇠퇴하다=medeniyet çökmek
-번성하다|gelişip serpilmek, refaha ermek|문화가 번성하다=kültür gelişmek;번성하던 도시=bir zamanlar parlayan şehir
-부흥하다|yeniden canlanmak|경제가 부흥하다=ekonomi yeniden canlanmak;문예 부흥=Rönesans
+번성하다|gelişip büyümek, refaha ermek|문화가 번성하다=kültür gelişmek;번성하던 도시=bir zamanlar gelişmiş şehir
+부흥하다|yeniden canlanmak|경제가 부흥하다=ekonomi yeniden canlanmak;문예 부흥=kültürel rönesans
 유지되다|sürdürülmek, korunmak|관계가 유지되다=ilişki sürmek;질서가 유지되다=düzen korunmak
 지속되다|sürmek, devam etmek|불황이 지속되다=durgunluk sürmek;오래 지속되다=uzun sürmek
 초월하다|aşmak (sınır)|국경을 초월하다=sınırları aşmak;시대를 초월하다=zamanı aşmak
@@ -1295,84 +1295,84 @@
 활성화하다|canlandırmak|경제를 활성화하다=ekonomiyi canlandırmak;지역을 활성화하다=bölgeyi canlandırmak
 다각화하다|çeşitlendirmek|사업을 다각화하다=iş alanlarını çeşitlendirmek;수출을 다각화하다=ihracatı çeşitlendirmek
 차별화하다|farklılaştırmak|제품을 차별화하다=ürünü farklılaştırmak;차별화된 전략=farklılaştırılmış strateji
-특화하다|uzmanlaştırmak, özelleştirmek|지역 특화 산업=bölgeye özgü sanayi;서비스를 특화하다=hizmeti özelleştirmek
+특화하다|uzmanlaştırmak, özelleştirmek|지역 특화 산업=bölgeye özgü sektör;서비스를 특화하다=hizmeti özelleştirmek
 구축하다|kurmak, inşa etmek (sistem)|체계를 구축하다=sistem kurmak;네트워크를 구축하다=ağ kurmak
 창출하다|yaratmak, ortaya çıkarmak|일자리를 창출하다=istihdam yaratmak;가치를 창출하다=değer yaratmak
-배출하다|salmak; yetiştirmek (insan)|탄소를 배출하다=karbon salmak;인재를 배출하다=yetenekli insanlar yetiştirmek
-흡수하다|emmek, soğurmak|충격을 흡수하다=darbeyi emmek;이산화탄소를 흡수하다=karbondioksiti emmek
-전환하다|dönüştürmek, geçmek|에너지를 전환하다=enerjiye dönüştürmek;생각을 전환하다=düşünceyi değiştirmek
+배출하다|dışarı salmak, yetiştirip ortaya çıkarmak (insan)|탄소를 배출하다=karbon salmak;인재를 배출하다=yetenekli insanlar yetiştirmek
+흡수하다|emmek, soğurmak, özümsemek (mecaz)|문화를 흡수하다=kültürü benimsemek;이산화탄소를 흡수하다=karbondioksiti emmek
+전환하다|dönüştürmek, geçmek, değiştirmek|에너지를 전환하다=enerjiye dönüştürmek;생각을 전환하다=düşünceyi değiştirmek
 변모하다|biçim değiştirmek, dönüşmek|도시가 변모하다=şehir dönüşmek;새롭게 변모하다=yeni bir çehreye bürünmek
 진화하다|evrimleşmek, gelişmek|기술이 진화하다=teknoloji gelişmek;생물이 진화하다=canlılar evrimleşmek
 퇴보하다|gerilemek, geriye gitmek|민주주의가 퇴보하다=demokrasi gerilemek;기술이 퇴보하다=teknoloji gerilemek
-방치하다|başıboş bırakmak, ihmal etmek|문제를 방치하다=sorunu kendi hâline bırakmak;쓰레기를 방치하다=çöpleri öylece bırakmak
+방치하다|kendi haline bırakmak, ihmal etmek|문제를 방치하다=sorunu kendi hâline bırakmak;쓰레기를 방치하다=çöpleri öylece bırakmak
 묵인하다|göz yummak|불법을 묵인하다=yasadışılığa göz yummak;잘못을 묵인하다=hataya göz yummak
-조장하다|körüklemek, teşvik etmek (olumsuz)|갈등을 조장하다=çatışmayı körüklemek;불안을 조장하다=kaygıyı körüklemek
-부추기다|kışkırtmak|소비를 부추기다=tüketimi kışkırtmak;싸움을 부추기다=kavgayı kışkırtmak
+조장하다|körüklemek, teşvik etmek (olumsuz)(resmi)|갈등을 조장하다=çatışmayı körüklemek;불안을 조장하다=kaygıyı körüklemek
+부추기다|kışkırtmak, körüklemek (günlük dil)|소비를 부추기다=tüketimi kışkırtmak;싸움을 부추기다=kavgayı kışkırtmak
 억압하다|baskı altına almak|자유를 억압하다=özgürlüğü bastırmak;억압된 감정=bastırılmış duygular
 해방되다|özgürlüğe kavuşmak|억압에서 해방되다=baskıdan kurtulmak;해방된 나라=kurtuluşa ermiş ülke
-헌신하다|kendini adamak|사회에 헌신하다=kendini topluma adamak;가족을 위해 헌신하다=ailesi için fedakârlık etmek
+헌신하다|kendini adamak|사회에 헌신하다=kendini topluma adamak;가족을 위해 헌신하다=ailesi için fedakârlık yapmak
 도약하다|sıçrama yapmak, atılım yapmak|선진국으로 도약하다=gelişmiş ülkeler arasına sıçramak;한 단계 도약하다=bir üst seviyeye sıçramak
-정체되다|durgunlaşmak, tıkanmak|성장이 정체되다=büyüme durmak;인구가 정체되다=nüfus durağanlaşmak
+정체되다|durgunlaşmak, tıkanmak, duraklamak|성장이 정체되다=büyüme duraklamak;인구가 정체되다=nüfus durağanlaşmak
 고착되다|kalıcılaşmak, kemikleşmek|구조가 고착되다=yapı kemikleşmek;편견이 고착되다=önyargı yerleşmek
-얽히다|birbirine dolanmak, karışmak|이해관계가 얽히다=çıkarlar birbirine girmek;복잡하게 얽히다=karmaşık biçimde iç içe geçmek
-맞물리다|iç içe geçmek, denk gelmek|여러 요인이 맞물리다=birçok etken bir araya gelmek;시기가 맞물리다=zamanlar çakışmak
-수반되다|eşlik etmek, birlikte gelmek|위험이 수반되다=risk de beraberinde gelmek;비용이 수반되다=masraf gerektirmek
+얽히다|birbirine dolanmak, karışmak, iç içe geçmek|이해관계가 얽히다=çıkar ilişkileri iç içe geçmek;복잡하게 얽히다=karmaşık biçimde iç içe geçmek
+맞물리다|iç içe geçmek, denk gelmek, birbirine bağlı olmak|여러 요인이 맞물리다=birçok etken birbiriyle bağlantılı olmak;시기가 맞물리다=aynı zamana denk gelmek/çakışmak
+수반되다|beraberinde gelmek, eşlik etmek|위험이 수반되다=risk de beraberinde gelmek;비용이 수반되다=masraf gerektirmek
 벌어들이다|kazanmak (para)|외화를 벌어들이다=döviz kazanmak;막대한 수익을 벌어들이다=büyük gelir elde etmek
-거치다|-den geçmek, aşamalardan geçmek|여러 단계를 거치다=birçok aşamadan geçmek;전쟁을 거치다=savaştan geçmek
+거치다|-den geçmek, bir süreçten geçmek|여러 단계를 거치다=birçok aşamadan geçmek;전쟁을 거치다=savaştan geçmek
 이르다|varmak, ulaşmak|결론에 이르다=sonuca varmak;천만 명에 이르다=on milyona ulaşmak
 달하다|ulaşmak (sayı)|피해액이 억 원에 달하다=zarar yüz milyon wona ulaşmak;절정에 달하다=doruğa ulaşmak
-처하다|(bir durumla) karşı karşıya olmak|위기에 처하다=krizle karşı karşıya olmak;어려운 상황에 처하다=zor durumda kalmak
-시달리다|eziyet çekmek, boğuşmak|생활고에 시달리다=geçim sıkıntısıyla boğuşmak;소음에 시달리다=gürültüden bıkmak
+처하다|(bir durumla) karşı karşıya kalmak|위기에 처하다=krizle karşı karşıya kalmak;어려운 상황에 처하다=zor durumda kalmak
+시달리다|muzdarip olmak (sıkıntı vb.)|생활고에 시달리다=geçim sıkıntısıyla boğuşmak;소음에 시달리다=gürültüden muzdarip olmak
 부합하다|uymak, örtüşmek|기준에 부합하다=ölçütlere uymak;기대에 부합하다=beklentiyi karşılamak
-상충하다|çatışmak (çıkar)|이해가 상충하다=çıkarlar çatışmak;원칙이 상충하다=ilkeler birbiriyle çelişmek
-병행하다|paralel yürütmek|일과 공부를 병행하다=iş ile okulu birlikte yürütmek;치료를 병행하다=tedaviyi eş zamanlı sürdürmek
+상충하다|çatışmak, çelişmek, bir birine ters düşmek|이해가 상충하다=çıkarlar çatışmak;원칙이 상충하다=ilkeler birbiriyle çelişmek
+병행하다|paralel yürütmek, birlikte yürütmek|일과 공부를 병행하다=iş ile okulu birlikte yürütmek;치료를 병행하다=tedaviyi eş zamanlı sürdürmek
 연계하다|bağlantı kurmak, entegre etmek|교육과 산업을 연계하다=eğitim ile sanayiyi ilişkilendirmek;연계 프로그램=bağlantılı program
-종사하다|(bir işte) çalışmak|농업에 종사하다=tarımla uğraşmak;의료업에 종사하다=sağlık alanında çalışmak
+종사하다|çalışmak (meslek, alan)|농업에 종사하다=tarımla uğraşmak;의료업에 종사하다=sağlık alanında çalışmak
 장려하다|teşvik etmek|출산을 장려하다=doğumu teşvik etmek;운동을 장려하다=sporu teşvik etmek
-제정하다|yürürlüğe koymak, belirlemek|법을 제정하다=yasa çıkarmak;기념일을 제정하다=anma günü ilan etmek
+제정하다|çıkarmak (kanun, yasa, kural)|법을 제정하다=yasa çıkarmak;기념일을 제정하다=anma günü ilan etmek
 행사하다|kullanmak (hak, yetki)|권리를 행사하다=hakkını kullanmak;영향력을 행사하다=nüfuzunu kullanmak
 대항하다|karşı koymak|권력에 대항하다=iktidara karşı koymak;대항하여 싸우다=karşı koyarak mücadele etmek
 공존하다|bir arada var olmak|전통과 현대가 공존하다=gelenek ve modernlik bir arada var olmak;평화롭게 공존하다=barış içinde yaşamak
 거주하다|ikamet etmek|해외에 거주하다=yurt dışında yaşamak;거주하는 지역=ikamet edilen bölge
-막론하다|ayırt etmeksizin (-i ~하고)|남녀노소를 막론하고=kadın erkek, yaşlı genç ayırt etmeksizin;이유를 막론하고=sebep ne olursa olsun
-불문하다|bakılmaksızın|나이를 불문하고=yaşa bakılmaksızın;국적을 불문하다=uyruk fark etmemek
-즐비하다|sıra sıra dizilmek|상점이 즐비하다=dükkânlar sıra sıra dizilmek;고층 건물이 즐비하다=gökdelenler sıralanmak
-열중하다|kendini kaptırmak|일에 열중하다=işe kendini kaptırmak;게임에 열중하다=oyuna dalmak
+막론하다|ayırmamak, fark gözetmemek (-하고 fark etmeksizin)|남녀노소를 막론하고=kadın erkek, yaşlı genç ayırt etmeksizin;이유를 막론하고=sebep ne olursa olsun
+불문하다|ayırmamak, dikkate almamak (-하고 bakılmaksızın)|나이를 불문하고=yaşa bakılmaksızın;국적을 불문하다=uyruk fark etmemek
+즐비하다|sıra sıra dizilmek, sıralanmış olmak|상점이 즐비하다=dükkânlar sıra sıra dizilmek;고층 건물이 즐비하다=gökdelenler sıralanmak
+열중하다|kendini vermek, kendini kaptırmak|일에 열중하다=işe kendini kaptırmak;게임에 열중하다=oyuna dalmak
 개설하다|açmak (hesap, kurs)|계좌를 개설하다=hesap açmak;강좌를 개설하다=kurs açmak
 입상하다|derece almak (yarışmada)|대회에서 입상하다=yarışmada derece almak;입상 작품=ödül alan eser
-지휘하다|yönetmek (orkestra, operasyon)|오케스트라를 지휘하다=orkestrayı yönetmek;작전을 지휘하다=operasyonu yönetmek
-복원하다|restore etmek|문화재를 복원하다=kültürel mirası restore etmek;데이터를 복원하다=verileri kurtarmak
+지휘하다|yönetmek (orkestra, operasyon, ekip)|오케스트라를 지휘하다=orkestrayı yönetmek;작전을 지휘하다=operasyonu yönetmek
+복원하다|restore etmek, eski haline getirmek|문화재를 복원하다=kültürel mirası restore etmek;데이터를 복원하다=verileri kurtarmak
 훼손하다|zarar vermek, tahrip etmek|자연을 훼손하다=doğaya zarar vermek;명예를 훼손하다=itibarı zedelemek
-계몽하다|aydınlatmak (halkı)|국민을 계몽하다=halkı aydınlatmak;계몽 운동=aydınlanma hareketi
-고취하다|aşılamak (duygu, bilinç)|애국심을 고취하다=vatanseverlik aşılamak;사기를 고취하다=moral yükseltmek
-상쇄하다|dengelemek, telafi etmek|손실을 상쇄하다=kaybı telafi etmek;효과가 상쇄되다=etki birbirini götürmek
+계몽하다|bilinçlendirmek (bilgi, farkındalık)|국민을 계몽하다=halkı aydınlatmak;계몽 운동=aydınlanma hareketi
+고취하다|aşılamak, teşvik edip yükseltmek (duygu, motivasyon)|애국심을 고취하다=vatanseverlik aşılamak;사기를 고취하다=moral yükseltmek
+상쇄하다|dengelemek, telafi etmek, etkisini ortadan kaldırmak|손실을 상쇄하다=kaybı telafi etmek;효과가 상쇄되다=etkinin ortadan kalkması
 보완하다|tamamlamak, eksikleri gidermek|단점을 보완하다=eksiklikleri gidermek;서로 보완하다=birbirini tamamlamak
 점검하다|kontrol etmek, gözden geçirmek|안전을 점검하다=güvenliği kontrol etmek;수시로 점검하다=sık sık kontrol etmek
-위탁하다|emanet etmek, devretmek|업무를 위탁하다=işi dışarıya vermek;관리를 위탁하다=yönetimini devretmek
-양도하다|devretmek|권리를 양도하다=hakkı devretmek;재산을 양도하다=malı devretmek
-상속하다|miras bırakmak/almak|재산을 상속하다=mal mirası almak;상속을 받다=miras almak
-증여하다|bağışlamak (mal)|재산을 증여하다=mal bağışlamak;자녀에게 증여하다=çocuğuna bağışlamak
+위탁하다|emanet etmek, devretmek (kişi, kurum)|업무를 위탁하다=işi dışarıya vermek;관리를 위탁하다=yönetimini devretmek
+양도하다|devretmek, transfer etmek (mülkiyet)|권리를 양도하다=hakkı devretmek;재산을 양도하다=malı devretmek
+상속하다|miras almak / miras yoluyla devralmak|재산을 상속하다=mal mirası almak;상속을 받다=miras almak
+증여하다|bağışlamak (mal, mülk)|재산을 증여하다=mal bağışlamak;자녀에게 증여하다=çocuğuna bağışlamak
 후원하다|sponsor olmak, desteklemek|행사를 후원하다=etkinliğe sponsor olmak;아이를 후원하다=bir çocuğa destek olmak
-모금하다|para toplamak (yardım)|성금을 모금하다=yardım parası toplamak;모금 운동=bağış kampanyası
+모금하다|bağış/para toplamak (yardım)|성금을 모금하다=yardım parası toplamak;모금 운동=bağış toplama kampanyası
 봉사하다|gönüllü hizmet etmek|지역 사회에 봉사하다=topluma gönüllü hizmet etmek;봉사 활동=gönüllü çalışma
-연대하다|dayanışma göstermek|시민들과 연대하다=vatandaşlarla dayanışmak;국제적으로 연대하다=uluslararası dayanışma içinde olmak
-결집하다|bir araya toplamak|힘을 결집하다=güçleri birleştirmek;의견을 결집하다=görüşleri bir araya getirmek
-분열되다|bölünmek|사회가 분열되다=toplum bölünmek;여론이 분열되다=kamuoyu ikiye bölünmek
+연대하다|dayanışma içinde olmak, güç birliği yapmak|시민들과 연대하다=vatandaşlarla dayanışmak;국제적으로 연대하다=uluslararası dayanışma içinde olmak
+결집하다|bir araya gelmek, birleşmek|힘을 결집하다=güçleri birleştirmek;의견을 결집하다=görüşleri bir araya getirmek
+분열되다|bölünmek, parçalanmak, ayrışmak|사회가 분열되다=toplum bölünmek;여론이 분열되다=kamuoyu ikiye bölünmek
 #자주 쓰는 형용사 (sık kullanılan sıfatlar)
 독하다|sert, etkisi güçlü, acımasız, sert mizaçlı|독한 술=sert içki;독한 사람=sert mizaçlı kişi
 든든하다|güven vermek, iç rahatlatmak, tok, doyurucu olmak|마음이 든든하다=içi rahat olmak;든든하게 먹다=karnını iyice doyurmak
-명확하다|açık, net, belirgin olmak|명확한 답=net cevap;명확하게 설명하다=açıkça açıklamak
-심각하다|ciddi|문제가 심각하다=sorun ciddi olmak;심각한 표정=ciddi yüz ifadesi
+명확하다|açık, net, belirgin, kesin olmak|명확한 답=net cevap;명확하게 설명하다=açıkça açıklamak
+심각하다|ciddi, vahim olmak|문제가 심각하다=sorun ciddi olmak;심각한 표정=ciddi yüz ifadesi
 엄숙하다|ciddi, ağırbaşlı olmak|엄숙한 분위기=ciddi/resmi atmosfer;엄숙하게=ciddiyetle
 효과적|etkili|효과적인 방법=etkili yöntem;효과적으로 공부하다=etkili şekilde çalışmak
-효율적|verimli|효율적인 방법=verimli yöntem;효율적으로=verimli şekilde
-당당하다|kendinden emin olmak, özgüvenli olmak|당당한 태도=kendinden emin tavır;당당하게 말하다=dimdik konuşmak
-넉넉하다|yeterli olmak, bol olmak|시간이 넉넉하다=vakit bol olmak;형편이 넉넉하다=maddi durumu rahat olmak
+효율적|verimli, etkin, etkili|효율적인 방법=verimli yöntem;효율적으로=verimli şekilde
+당당하다|kendinden emin olmak, özgüvenli olmak|당당한 태도=kendinden emin tavır;당당하게 말하다=kendinden emin konuşmak
+넉넉하다|bol, yeterli, geniş olmak|시간이 넉넉하다=vakit bol olmak;형편이 넉넉하다=maddi durumu rahat olmak
 다급하다|acil olmak, telaşlı olmak|다급한 목소리=telaşlı ses;상황이 다급하다=durum acil olmak
 무심하다|ilgisiz, kayıtsız olmak|무심한 표정=kayıtsız yüz ifadesi;무심하게 지나가다=umursamadan geçmek
-유리하다|avantajlı olmak, lehine olmak|유리한 조건=avantajlı koşul;우리에게 유리하다=bizim lehimize olmak
-간결하다|özlü, kısa ve açık olmak|간결한 문장=özlü cümle;간결하게 말하다=kısa ve öz konuşmak
-건전하다|sağlıklı, sağlam, makul olmak|건전한 생각=sağlıklı düşünce;건전한 생활=düzgün yaşam
+유리하다|avantajlı, elverişli, lehine olmak|유리한 조건=avantajlı koşul;우리에게 유리하다=bizim lehimize olmak
+간결하다|kısa ve öz, özlü, sade olmak|간결한 문장=özlü cümle;간결하게 말하다=kısa ve öz konuşmak
+건전하다|sağlıklı, sağlam, düzgün (ahlaki)|건전한 생각=sağlıklı düşünce;건전한 생활=düzgün yaşam
 회의적|şüpheci, kuşkucu|회의적인 시각=şüpheci bakış;회의적으로 보다=kuşkuyla bakmak
 비관적|kötümser, karamsar|비관적인 생각=karamsar düşünce;비관적으로 보다=karamsar bakmak
 활기차다|canlı, enerjik, hayat dolu olmak|활기찬 분위기=canlı atmosfer;활기차게 일하다=enerjik çalışmak
@@ -1385,103 +1385,103 @@
 만만하다|kolay görünmek, hafife alınabilir olmak|만만한 상대=hafife alınacak rakip;일이 만만하지 않다=iş kolay olmamak
 현대적|modern|현대적인 건물=modern bina;현대적 감각=modern zevk
 낙관적|iyimser|낙관적인 전망=iyimser öngörü;낙관적으로 보다=iyimser bakmak
-무분별하다|düşüncesiz, ölçüsüz|무분별한 개발=plansız yapılaşma;무분별하게 사용하다=ölçüsüzce kullanmak
+무분별하다|bilinçsiz, düşüncesiz, ölçüsüz|무분별한 개발=plansız yapılaşma;무분별하게 사용하다=ölçüsüzce kullanmak
 미흡하다|yetersiz, eksik|준비가 미흡하다=hazırlık yetersiz olmak;미흡한 점=eksik yönler
-불가피하다|kaçınılmaz|불가피한 선택=kaçınılmaz seçim;변화가 불가피하다=değişim kaçınılmaz olmak
-시급하다|acil|시급한 문제=acil sorun;대책이 시급하다=önlem acilen gerekmek
-취약하다|kırılgan, savunmasız|재해에 취약하다=afetlere karşı savunmasız olmak;취약 계층=hassas kesim
-타당하다|geçerli, makul|타당한 이유=geçerli neden;타당성을 검토하다=uygulanabilirliğini incelemek
-편향되다|taraflı olmak, tek yanlı olmak|편향된 시각=taraflı bakış;정보가 편향되다=bilgi tek yanlı olmak
+불가피하다|kaçınılmaz, önlenemez, mecburi|불가피한 선택=kaçınılmaz seçim;변화가 불가피하다=değişim kaçınılmaz olmak
+시급하다|acil, ivedi olmak|시급한 문제=acil sorun;대책이 시급하다=acilen önlem gerekmek
+취약하다|savunmasız, hassas, zayıf|재해에 취약하다=afetlere karşı savunmasız olmak;취약 계층=korunmaya muhtaç kesim
+타당하다|makul, mantıklı, geçerli|타당한 이유=geçerli neden;타당성을 검토하다=geçerliliğini değerlendirmek
+편향되다|taraflı olmak, yanlı olmak|편향된 시각=taraflı bakış;정보가 편향되다=bilgi tek yanlı olmak
 포괄적|kapsamlı|포괄적인 내용=kapsamlı içerik;포괄적으로 다루다=kapsamlı ele almak
-막대하다|muazzam, çok büyük olmak|막대한 피해=muazzam zarar;막대한 비용=çok büyük maliyet
-방대하다|kapsamlı, devasa olmak|방대한 자료=devasa veri;방대한 양=çok büyük miktar
-극심하다|son derece şiddetli olmak|극심한 가뭄=şiddetli kuraklık;극심한 고통=dayanılmaz acı
-치열하다|kıyasıya, çetin olmak|치열한 경쟁=kıyasıya rekabet;치열하게 싸우다=çetin mücadele etmek
-현저하다|belirgin, göze çarpan olmak|현저한 차이=belirgin fark;현저하게 줄다=gözle görülür biçimde azalmak
-미미하다|önemsiz, çok küçük olmak|효과가 미미하다=etkisi çok az olmak;미미한 차이=önemsiz fark
-상당하다|epey, kayda değer olmak|상당한 시간=epey zaman;상당한 수준=oldukça yüksek düzey
+막대하다|muazzam, devasa, çok büyük (miktarda / ölçüde)|막대한 피해=muazzam zarar;막대한 비용=çok büyük maliyet
+방대하다|çok geniş, kapsamlı, engin, (bilgi, veri)|방대한 자료=devasa veri;방대한 양=çok büyük miktar
+극심하다|aşırı derecede şiddetli, çok yoğun|극심한 가뭄=şiddetli kuraklık;극심한 고통=dayanılmaz acı
+치열하다|çetin, yoğun, kıyasıya (rekabet, mücadele vb.)|치열한 경쟁=kıyasıya rekabet;치열하게 싸우다=yoğun mücadele etmek
+현저하다|belirgin, bariz, göze çarpan olmak|현저한 차이=belirgin fark;현저하게 줄다=gözle görülür biçimde azalmak
+미미하다|çok az, önemsiz, ihmal edilebilir düzeyde olmak|효과가 미미하다=etkisi çok az olmak;미미한 차이=önemsiz fark
+상당하다|oldukça fazla, kayda değer, önemli olmak|상당한 시간=epey zaman;상당한 수준=oldukça yüksek düzey
 열악하다|kötü, elverişsiz olmak|열악한 환경=kötü koşullar;근무 여건이 열악하다=çalışma koşulları kötü olmak
-원활하다|sorunsuz, akıcı olmak|원활한 소통=sorunsuz iletişim;교통이 원활하다=trafik akıcı olmak
-신속하다|hızlı, çabuk olmak|신속한 대응=hızlı müdahale;신속하게 처리하다=çabucak halletmek
-적극적|etkin, aktif|적극적인 태도=aktif tutum;적극적으로 참여하다=etkin şekilde katılmak
+원활하다|sorunsuz, düzgün, akıcı olmak (iş, süreç)|원활한 소통=sorunsuz iletişim;교통이 원활하다=trafik akıcı olmak
+신속하다|hızlı, çabuk, süratli olmak|신속한 대응=hızlı müdahale;신속하게 처리하다=çabucak halletmek
+적극적|aktif, girişken, etkin|적극적인 태도=aktif tutum;적극적으로 참여하다=etkin şekilde katılmak
 지대하다|çok büyük olmak (etki)|지대한 영향=çok büyük etki;지대한 관심=yoğun ilgi
-긴밀하다|sıkı, yakın olmak (ilişki)|긴밀한 협력=sıkı iş birliği;긴밀하게 연결되다=sıkıca bağlantılı olmak
-밀접하다|yakından ilişkili olmak|밀접한 관계=yakın ilişki;밀접하게 연관되다=sıkı biçimde bağlantılı olmak
-무관하다|ilgisiz olmak|사건과 무관하다=olayla ilgisi olmamak;나이와 무관하게=yaştan bağımsız olarak
+긴밀하다|yakın, sıkı, güçlü olmak (ilişki, işbirliği)|긴밀한 협력=sıkı iş birliği;긴밀하게 연결되다=sıkıca bağlantılı olmak
+밀접하다|yakın, sıkı bağlantılı, doğrudan ilişkili olmak|밀접한 관계=yakın ilişki;밀접하게 연관되다=sıkı biçimde bağlantılı olmak
+무관하다|ilgisiz olmak, bağlantısı bulunmamak, alakasız olmak|사건과 무관하다=olayla ilgisi olmamak;나이와 무관하게=yaştan bağımsız olarak
 막강하다|çok güçlü olmak|막강한 권력=çok büyük güç;막강한 영향력=güçlü nüfuz
-허술하다|gevşek, özensiz olmak|관리가 허술하다=denetim gevşek olmak;허술한 대책=yetersiz önlem
-엄격하다|katı, sıkı olmak|엄격한 규칙=katı kurallar;엄격하게 관리하다=sıkı denetlemek
-모호하다|belirsiz, bulanık olmak|모호한 태도=belirsiz tavır;기준이 모호하다=ölçüt belirsiz olmak
-생소하다|yabancı, alışılmamış olmak|생소한 단어=yabancı kelime;생소한 분야=hiç bilinmeyen alan
-친숙하다|tanıdık olmak|친숙한 얼굴=tanıdık yüz;친숙하게 느껴지다=tanıdık gelmek
-참신하다|taze, yenilikçi olmak|참신한 아이디어=taze fikir;참신한 시도=yenilikçi deneme
-진부하다|basmakalıp, bayat olmak|진부한 표현=klişe ifade;내용이 진부하다=içerik bayat olmak
-독창적|özgün, yaratıcı|독창적인 작품=özgün eser;독창적으로 표현하다=özgün biçimde ifade etmek
-획기적|çığır açan|획기적인 발명=çığır açan icat;획기적으로 바뀌다=köklü biçimde değişmek
-혁신적|yenilikçi|혁신적인 기술=yenilikçi teknoloji;혁신적인 변화=köklü yenilik
+허술하다|özensiz, yetersiz, gevşek olmak|관리가 허술하다=denetim gevşek olmak;허술한 대책=yetersiz önlem
+엄격하다|katı, sıkı, sert olmak (kural, disiplin)|엄격한 규칙=katı kurallar;엄격하게 관리하다=sıkı denetlemek
+모호하다|belirsiz, muğlak, net olmamak|모호한 태도=belirsiz tavır;기준이 모호하다=ölçüt belirsiz olmak
+생소하다|yabancı, alışılmadık olmak|생소한 단어=yabancı kelime;생소한 분야=hiç bilinmeyen alan
+친숙하다|tanıdık, aşina olmak|친숙한 얼굴=tanıdık yüz;친숙하게 느껴지다=tanıdık gelmek
+참신하다|özgün, yenilikçi, yaratıcı olmak|참신한 아이디어=taze fikir;참신한 시도=yenilikçi deneme
+진부하다|klişe, basmakalıp, sıradan olmak|진부한 표현=klişe ifade;내용이 진부하다=içerik sıradan olmak
+독창적|özgün, orijinal, yaratıcı|독창적인 작품=özgün eser;독창적으로 표현하다=özgün biçimde ifade etmek
+획기적|çığır açıcı, devrim niteliğinde|획기적인 발명=çığır açan icat;획기적으로 바뀌다=köklü bir şekilde değişmek
+혁신적|yenilikçi, inovatif|혁신적인 기술=yenilikçi teknoloji;혁신적인 변화=köklü değişim
 점진적|kademeli, aşamalı|점진적인 변화=kademeli değişim;점진적으로 늘리다=aşamalı olarak artırmak
 급격하다|ani ve hızlı olmak|급격한 변화=ani değişim;급격하게 늘다=hızla artmak
-일시적|geçici|일시적인 현상=geçici olgu;일시적으로 중단하다=geçici olarak durdurmak
-지속적|sürekli, kalıcı|지속적인 노력=sürekli çaba;지속적으로 관리하다=sürekli takip etmek
+일시적|geçici, kısa süreli, anlık|일시적인 현상=geçici olgu;일시적으로 중단하다=geçici olarak durdurmak
+지속적|sürekli, devamlı, uzun süre devam eden|지속적인 노력=sürekli çaba;지속적으로 관리하다=sürekli takip etmek
 잠재적|potansiyel, gizli|잠재적 위험=potansiyel tehlike;잠재적 고객=potansiyel müşteri
-실질적|gerçek, somut|실질적인 도움=gerçek bir yardım;실질적으로 바뀌다=fiilen değişmek
-형식적|biçimsel, göstermelik|형식적인 절차=göstermelik prosedür;형식적으로 하다=lafta yapmak
-합리적|akılcı, makul|합리적인 판단=akılcı karar;합리적인 가격=makul fiyat
-비합리적|akıldışı|비합리적인 결정=akıldışı karar;비합리적인 소비=mantıksız tüketim
+실질적|somut, fiilî, gerçek anlamda|실질적인 도움=gerçek bir yardım;실질적으로 바뀌다=fiilen değişmek
+형식적|biçimsel, şekilsel, göstermelik|형식적인 절차=göstermelik prosedür;형식적으로 하다=lafta yapmak
+합리적|mantıklı, akılcı, makul|합리적인 판단=akılcı karar;합리적인 가격=makul fiyat
+비합리적|mantıksız, akıl dışı, makul olmayan|비합리적인 결정=mantıksız karar;비합리적인 소비=mantıksız tüketim
 윤리적|etik, ahlaki|윤리적 문제=etik sorun;윤리적으로 행동하다=etik davranmak
 인위적|yapay, insan eliyle yapılmış|인위적으로 만들다=yapay olarak üretmek;인위적인 개입=dışarıdan müdahale
-자발적|gönüllü, kendiliğinden|자발적인 참여=gönüllü katılım;자발적으로 나서다=kendiliğinden öne çıkmak
-능동적|etkin, aktif|능동적인 학습=aktif öğrenme;능동적으로 대처하다=etkin biçimde başa çıkmak
-비판적|eleştirel|비판적 사고=eleştirel düşünme;비판적으로 보다=eleştirel bakmak
-회의적이다|kuşkucu olmak|결과에 회의적이다=sonuç konusunda kuşkulu olmak;회의적인 시각=kuşkucu bakış
-불투명하다|belirsiz, bulanık olmak (gelecek)|전망이 불투명하다=gelecek belirsiz olmak;불투명한 미래=belirsiz gelecek
-절실하다|acil ve hayati olmak|도움이 절실하다=yardıma şiddetle ihtiyaç olmak;절실한 마음=içten gelen yakarış
-애절하다|yürek burkan, hüzünlü olmak|애절한 노래=yürek burkan şarkı;애절한 사연=hüzünlü hikâye
-처참하다|korkunç, vahşet dolu olmak|처참한 광경=korkunç manzara;처참하게 무너지다=feci şekilde çökmek
-숙연하다|ağırbaşlı, saygılı sessizlik içinde olmak|분위기가 숙연하다=ortam ağırbaşlı olmak;숙연한 마음=saygı dolu duygular
-묵직하다|ağır, derin olmak|묵직한 메시지=derin bir mesaj;묵직한 감동=derin bir duygulanma
-눈부시다|göz kamaştırıcı olmak|눈부신 성장=göz kamaştırıcı büyüme;눈부신 발전=parlak gelişme
+자발적|gönüllü, isteğe bağlı|자발적인 참여=gönüllü katılım;자발적으로 나서다=kendiliğinden öne çıkmak
+능동적|aktif, etkin, inisiyatif alan|능동적인 학습=aktif öğrenme;능동적으로 대처하다=etkin biçimde başa çıkmak
+비판적|eleştirel, sorgulayıcı|비판적 사고=eleştirel düşünme;비판적으로 보다=eleştirel bakmak
+회의적이다|şüpheci olmak, kuşkuyla yaklaşmak|결과에 회의적이다=sonuç konusunda kuşkulu olmak;회의적인 시각=kuşkucu bakış
+불투명하다|belirsiz, net olmayan (gelecek)|전망이 불투명하다=gelecek belirsiz olmak;불투명한 미래=belirsiz gelecek
+절실하다|elzem, acil ve hayati olmak|도움이 절실하다=yardıma çok ihtiyaç duymak;절실한 마음=içten gelen yakarış
+애절하다|dokunaklı, hüzünlü, yürek burkan|애절한 노래=yürek burkan şarkı;애절한 사연=hüzünlü hikâye
+처참하다|korkunç, dehşet verici, perişan|처참한 광경=korkunç manzara;처참하게 무너지다=feci şekilde çökmek
+숙연하다|ağırbaşlı ve sessiz bir hâle bürünmek (hüzün, saygı)|분위기가 숙연하다=ortam ağırbaşlı olmak;숙연한 마음=derin saygı ve hüzünle dolu bir ruh hâli
+묵직하다|ağır, tok, derin ve etkileyici olmak|묵직한 메시지=derin bir mesaj;묵직한 감동=derin bir duygulanma
+눈부시다|göz kamaştırıcı, parlak olmak|눈부신 성장=göz kamaştırıcı büyüme;눈부신 발전=parlak gelişme
 빼곡하다|sık, tıka basa dolu olmak|글씨가 빼곡하다=yazı sık sık dizilmiş olmak;빼곡하게 적다=boşluk bırakmadan yazmak
 고스란히|olduğu gibi, eksiksiz|고스란히 남다=olduğu gibi kalmak;고스란히 전해지다=eksiksiz aktarılmak
-유연하다|esnek olmak|유연한 사고=esnek düşünce;유연하게 대처하다=esneklikle başa çıkmak
-경직되다|katılaşmak|분위기가 경직되다=ortam gerilmek;경직된 조직=katı yapılı kurum
-과도하다|aşırı olmak|과도한 경쟁=aşırı rekabet;과도하게 사용하다=aşırı kullanmak
+유연하다|esnek, uyum sağlayabilen olmak|유연한 사고=esnek düşünce;유연하게 대처하다=esneklikle başa çıkmak
+경직되다|katılaşmak, sertleşmek (düşünce, tutum)|분위기가 경직되다=ortam gerilmek;경직된 조직=katı yapılı kurum
+과도하다|aşırı, haddinden fazla, ölçüsüz olmak|과도한 경쟁=aşırı rekabet;과도하게 사용하다=aşırı kullanmak
 적정하다|uygun, makul düzeyde olmak|적정 온도=uygun sıcaklık;적정한 가격=makul fiyat
 무궁무진하다|tükenmez, sınırsız olmak|가능성이 무궁무진하다=olanaklar sınırsız olmak;무궁무진한 자원=tükenmez kaynak
-다채롭다|rengârenk, çeşitli olmak|다채로운 행사=çeşitli etkinlikler;다채롭게 꾸미다=renkli biçimde süslemek
+다채롭다|renkli, çeşitli, çok yönlü olmak|다채로운 행사=çeşitli etkinlikler;다채롭게 꾸미다=renkli biçimde süslemek
 정교하다|ince işçilikli, ayrıntılı olmak|정교한 기술=ince işçilik;정교하게 만들다=özenle yapmak
 견고하다|sağlam, dayanıklı olmak|견고한 건물=sağlam bina;견고하게 짓다=sağlam inşa etmek
-열렬하다|ateşli, coşkulu olmak|열렬한 지지=coşkulu destek;열렬히 환영하다=coşkuyla karşılamak
+열렬하다|coşkulu, ateşli, tutkulu olmak|열렬한 지지=coşkulu destek;열렬히 환영하다=coşkuyla karşılamak
 담담하다|sakin, soğukkanlı olmak|담담하게 말하다=sakince anlatmak;담담한 표정=duygusuz, sakin bir yüz
-처연하다|hüzünlü, kederli olmak|처연한 모습=hüzünlü görünüş;처연한 눈빛=kederli bakış
-의연하다|metanetli olmak|의연하게 대처하다=metanetle karşılamak;의연한 태도=metin tavır
-시의적절하다|zamanlaması yerinde olmak|시의적절한 조치=zamanında alınmış önlem;시의적절한 판단=yerinde karar
-현명하다|bilge, akıllıca olmak|현명한 선택=akıllıca seçim;현명하게 대처하다=akıllıca davranmak
+처연하다|hazin, dokunaklı, kederli olmak|처연한 모습=hüzünlü görünüş;처연한 눈빛=kederli bakış
+의연하다|metanetli olmak|의연하게 대처하다=metanetle karşılamak;의연한 태도=metanetli tavır
+시의적절하다|tam zamanında, yerinde olmak|시의적절한 조치=zamanında alınmış önlem;시의적절한 판단=yerinde karar
+현명하다|bilge, akıllıca davranan olmak|현명한 선택=akıllıca seçim;현명하게 대처하다=akıllıca davranmak
 신랄하다|sert, iğneleyici olmak|신랄한 비판=sert eleştiri;신랄하게 꼬집다=iğneleyici biçimde eleştirmek
-노골적|açıkça, pervasızca|노골적인 차별=açık ayrımcılık;노골적으로 드러내다=açıkça belli etmek
-암묵적|örtük, sözsüz|암묵적인 합의=örtük uzlaşma;암묵적으로 동의하다=zımnen kabul etmek
+노골적|aleni, apaçık|노골적인 차별=aleni ayrımcılık;노골적으로 드러내다=açıkça belli etmek
+암묵적|örtük, üstü kapalı|암묵적인 합의=örtük uzlaşma;암묵적으로 동의하다=zımnen kabul etmek
 명시적|açık, yazılı (belirtilmiş)|명시적인 규정=açık kural;명시적으로 밝히다=açıkça belirtmek
 포괄적이다|kapsamlı olmak|포괄적인 대책=kapsamlı önlem;포괄적으로 다루다=kapsamlı biçimde ele almak
-첨예하다|keskin, sivri olmak (çatışma)|첨예한 대립=keskin karşıtlık;의견이 첨예하게 갈리다=görüşler keskin biçimde ayrışmak
+첨예하다|keskin, şiddetli, sivri olmak (çatışma)|첨예한 대립=keskin görüş ayrılığı;의견이 첨예하게 갈리다=görüşler keskin biçimde ayrışmak
 #부사·접속 표현 (zarflar ve bağlaçlar)
 문득|aniden, birdenbire, ansızın|문득 생각나다=birden aklına gelmek;문득 깨닫다=birden fark etmek
 여간|azımsanmayacak derecede (kolay olmayan)|여간 어렵지 않다=hiç de kolay olmamak;여간 아니다=hiç de az/hafif olmamak
-한결|daha da, eskisinden daha|한결 나아지다=çok daha iyi olmak;한결 가벼워지다=epey hafiflemek
-기필코|mutlaka, kesinlikle|기필코 이기다=mutlaka kazanmak;기필코 해내다=ne olursa olsun başarmak
+한결|çok daha, eskisinden daha|한결 나아지다=çok daha iyi olmak;한결 가벼워지다=epey hafiflemek
+기필코|mutlaka, kesinlikle, ne olursa olsun|기필코 이기다=mutlaka kazanmak;기필코 해내다=ne olursa olsun başarmak
 어차피|nasıl olsa, zaten|어차피 늦었다=zaten geç kaldık;어차피 할 일=nasıl olsa yapılacak iş
-모락모락|tüterek, duman duman (yükselmek)|김이 모락모락 나다=buharı tüte tüte çıkmak;연기가 모락모락=duman tüterek
+모락모락|tüte tüte, içten içe kabarmak (mecaz)|김이 모락모락 나다=buharı tüte tüte çıkmak;화가 모락모락 나다=öfkenin içten içe yükselmesi
 사뿐사뿐|hafifçe, sessiz ve hafif adımlarla|사뿐사뿐 걷다=hafif adımlarla yürümek;사뿐사뿐 다가오다=sessizce yaklaşmak
-아예|baştan hiç, tamamen|아예 안 하다=hiç yapmamak;아예 포기하다=tamamen vazgeçmek
-다닥다닥|sıkı sıkıya, bitişik bir şekilde|다닥다닥 붙다=sıkış tıkış yapışık olmak;집들이 다닥다닥=evler bitişik nizam
-아슬아슬|kıl payı, tehlikeli bir şekilde|아슬아슬하게 이기다=kıl payı kazanmak;아슬아슬한 장면=heyecanlı/tehlikeli sahne
+아예|baştan, hiç, tamamen|아예 안 하다=hiç yapmamak;아예 포기하다=tamamen vazgeçmek
+다닥다닥|sıkı sıkıya, dip dibe|다닥다닥 붙다=dip dibe yapışık olmak;집들이 다닥다닥=evler dip dibe
+아슬아슬|kıl payı, zar zor, güç bela, kritik/tehlikeli durum|아슬아슬하게 이기다=kıl payı kazanmak;아슬아슬한 장면=nefes kesen sahne
 듬성듬성|seyrek seyrek, aralıklı|듬성듬성 나다=seyrek çıkmak;듬성듬성 심다=aralıklı dikmek
 머뭇머뭇|tereddüt ederek, duraksayarak|머뭇머뭇하다=tereddüt etmek;머뭇머뭇 말하다=duraksayarak konuşmak
 간혹|ara sıra, zaman zaman, bazen|간혹 있다=ara sıra olur;간혹 만나다=bazen görüşmek
 부쩍|belirgin şekilde, birdenbire artarak|부쩍 크다=birden çok büyümek;부쩍 늘다=gözle görülür şekilde artmak
-듯|gibi, sanki, izlenimi|올 듯 말 듯=gelecek gibi olup gelmemek;비가 올 듯하다=yağmur yağacak gibi
+듯|gibi, sanki, izlenimi|올 듯 말 듯=gelecek gibi ama gelmeyecek gibi;비가 올 듯하다=yağmur yağacak gibi
 듯하다|gibi görünmek, öyle olmak izlenimi vermek|비가 올 듯하다=yağmur yağacak gibi olmak;피곤한 듯하다=yorgun görünmek
 막상|iş başa gelince, gerçekte|막상 해 보니=gerçekten yapınca;막상 가 보니=gidip görünce
-무려|tam (şaşırtıcı miktar)|무려 10배=tam on kat;무려 78%=tam yüzde 78
+무려|tamı tamına (miktar)|무려 10배=tam on kat;무려 78%=tam yüzde 78
 그야말로|tam anlamıyla, gerçekten de|그야말로 기적=tam anlamıyla mucize;그야말로 대단하다=gerçekten de muhteşem
 애초에|en başta, baştan beri|애초에 계획하다=en başta planlamak;애초에 불가능하다=baştan imkânsız olmak
 본격적으로|tam anlamıyla, ciddi biçimde|본격적으로 시작하다=resmen başlamak;본격적으로 대중화되다=gerçekten yaygınlaşmak
@@ -1490,37 +1490,37 @@
 최종적으로|son olarak, nihai olarak|최종적으로 결정하다=nihai kararı vermek;최종적으로 확인하다=son kez kontrol etmek
 불과|yalnızca, sadece (az miktar)|불과 몇 년 전=sadece birkaç yıl önce;불과 하루 만에=yalnızca bir günde
 가령|örneğin, diyelim ki|가령 이런 경우=örneğin böyle bir durumda;가령 실패한다면=diyelim ki başarısız olursa
-이를테면|örneğin, yani|이를테면 이런 것=örneğin şunun gibi;이를테면 책 같은=mesela kitap gibi
-더군다나|üstelik|더군다나 비까지 오다=üstelik yağmur da yağmak;더군다나 그는 처음이다=üstelik ilk kez yapıyor
-게다가|üstelik, ayrıca|게다가 값도 싸다=üstelik ucuz da;게다가 친절하다=ayrıca nazik
-그럼에도 불구하고|buna rağmen|그럼에도 불구하고 성공하다=buna rağmen başarmak;어려움에도 불구하고=zorluklara rağmen
-이와 같이|bu şekilde|이와 같이 정리하다=bu şekilde toparlamak;이와 같이 하면=böyle yapılırsa
-요컨대|kısacası|요컨대 문제는 돈이다=kısacası sorun para;요컨대 이렇다=özetle şöyle
+이를테면|örneğin, yani, söz gelimi|이를테면 이런 것=örneğin şunun gibi;이를테면 책 같은=mesela kitap gibi
+더군다나|üstelik, dahası (daha güçlü vurgu)|더군다나 비까지 오다=üstelik yağmur da yağmak;더군다나 그는 처음이다=üstelik ilk kez yapıyor
+게다가|ayrıca, bunun yanında (nötr)|게다가 값도 싸다=üstelik ucuz da;게다가 친절하다=ayrıca nazik
+그럼에도 불구하고|buna rağmen, yine de|그럼에도 불구하고 성공하다=buna rağmen başarmak;어려움에도 불구하고=zorluklara rağmen
+이와 같이|bu şekilde, bunun gibi|이와 같이 정리하다=bu şekilde toparlamak;이와 같이 하면=böyle yapılırsa
+요컨대|kısacası, özetle|요컨대 문제는 돈이다=kısacası sorun para;요컨대 이렇다=özetle şöyle
 일단|önce, bir kere|일단 해 보다=önce bir denemek;일단 시작하면=bir kez başlayınca
 이른바|sözde, deyim yerindeyse|이른바 엘리트=sözde seçkinler;이른바 MZ 세대=MZ kuşağı denen grup
 비단|yalnız, sadece (olumsuzla)|비단 한국만의 문제가 아니다=yalnızca Kore'nin sorunu değil;비단 돈뿐만 아니라=sadece para değil
-오로지|yalnızca, sırf|오로지 공부만 하다=yalnızca ders çalışmak;오로지 너를 위해=sırf senin için
-도리어|tam tersine|도리어 화를 내다=tam tersine kızmak;도리어 손해를 보다=tersine zarar etmek
-하물며|hele ki, kaldı ki|하물며 어린아이는=hele ki küçük çocuk;하물며 너까지=hele sen bile
-비로소|ancak (o zaman), nihayet|그때서야 비로소=ancak o zaman;비로소 깨닫다=nihayet anlamak
+오로지|yalnızca, sırf (tek bir şey odaklı)|오로지 공부만 하다=yalnızca ders çalışmak;오로지 너를 위해=sırf senin için
+도리어|tam tersine, aksine|도리어 화를 내다=tam tersine kızmak;도리어 손해를 보다=aksine zarar etmek
+하물며|bırak ki, kaldı ki, hele|하물며 어린아이는=kaldı ki küçük çocuk;하물며 너까지=kaldı ki sen bile
+비로소|ancak (o zaman), nihayet|그때서야 비로소=işte ancak o zaman;비로소 깨닫다=ancak o zaman fark etmek
 번번이|her seferinde|번번이 실패하다=her seferinde başarısız olmak;번번이 늦다=her defasında geç kalmak
-잇따라|art arda|잇따라 발생하다=art arda meydana gelmek;잇따라 출시되다=peş peşe piyasaya çıkmak
-점차|giderek, yavaş yavaş|점차 늘어나다=giderek artmak;점차 나아지다=yavaş yavaş iyileşmek
-서서히|yavaş yavaş, ağır ağır|서서히 변하다=yavaş yavaş değişmek;서서히 사라지다=yavaşça yok olmak
+잇따라|art arda, peş peşe|잇따라 발생하다=art arda meydana gelmek;잇따라 출시되다=peş peşe piyasaya çıkmak
+점차|giderek, aşamalı olarak|점차 늘어나다=giderek artmak;점차 나아지다=yavaş yavaş iyileşmek
+서서히|yavaş yavaş, ağır ağır (değişim hızı odaklı)|서서히 변하다=yavaş yavaş değişmek;서서히 사라지다=yavaşça yok olmak
 급속히|hızla|급속히 퍼지다=hızla yayılmak;급속히 성장하다=hızla büyümek
 대폭|büyük ölçüde|대폭 늘리다=büyük ölçüde artırmak;대폭 감소하다=ciddi biçimde azalmak
-대체로|genellikle, büyük ölçüde|대체로 만족하다=genelde memnun olmak;대체로 비슷하다=büyük ölçüde benzer olmak
+대체로|genel olarak, çoğunlukla|대체로 만족하다=genelde memnun olmak;대체로 비슷하다=çoğunlukla benzer olmak
 의외로|beklenmedik şekilde|의외로 쉽다=beklenmedik şekilde kolay olmak;의외로 많다=sanıldığından fazla olmak
-엄연히|açıkça, inkâr edilemez şekilde|엄연히 다르다=açıkça farklı olmak;엄연한 사실=inkâr edilemez gerçek
-막연히|belirsizce, kafada net olmadan|막연히 기대하다=belirsizce ummak;막연한 불안=sebepsiz kaygı
-나아가|dahası, üstelik|나아가 세계로=dahası dünyaya;나아가 사회 전체에=üstelik tüm topluma
+엄연히|açıkça, bariz şekilde|엄연히 다르다=açıkça farklı olmak;엄연한 사실=bariz gerçek
+막연히|belirsiz şekilde, muğlak biçimde|막연히 기대하다=belirsizce ummak;막연한 불안=belirsiz kaygı
+나아가|dahası, bir adım ileri giderek|나아가 세계로=dahası dünyaya;나아가 사회 전체에=üstelik tüm topluma
 아울러|ayrıca, bununla birlikte|아울러 말씀드리다=ayrıca belirtmek;건강과 아울러=sağlıkla birlikte
-한편|öte yandan|한편으로는=bir yandan;한편 정부는=öte yandan hükümet
+한편|öte yandan, bir yandan|한편으로는=bir yandan;한편 정부는=öte yandan hükümet
 즉|yani|즉 다시 말해=yani başka bir deyişle;즉 결론은=yani sonuç
-이에 따라|buna göre, bunun sonucunda|이에 따라 증가하다=bunun sonucunda artmak;이에 따라 결정하다=buna göre karar vermek
+이에 따라|buna göre, buna bağlı olarak|이에 따라 증가하다=bunun sonucunda artmak;이에 따라 결정하다=buna göre karar vermek
 결과적으로|sonuç olarak|결과적으로 실패하다=sonuçta başarısız olmak;결과적으로 이득이다=sonuç itibarıyla kârlı olmak
-상대적으로|görece|상대적으로 적다=görece az olmak;상대적으로 쉽다=nispeten kolay olmak
-필연적으로|kaçınılmaz olarak|필연적으로 발생하다=kaçınılmaz olarak meydana gelmek;필연적으로 따르다=zorunlu olarak gelmek
+상대적으로|göreceli olarak, nispeten|상대적으로 적다=görece az olmak;상대적으로 쉽다=nispeten kolay olmak
+필연적으로|kaçınılmaz olarak|필연적으로 발생하다=kaçınılmaz olarak meydana gelmek;필연적으로 따르다=kaçınılmaz olarak eşlik etmek
 부득이하게|zorunlu olarak, mecburen|부득이하게 취소하다=mecburen iptal etmek;부득이한 사정=kaçınılmaz durum
 가급적|mümkün olduğunca|가급적 빨리=mümkün olduğunca çabuk;가급적 피하다=elden geldiğince kaçınmak
 `});

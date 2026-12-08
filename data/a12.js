@@ -1,6 +1,6 @@
 /* © 2026 JINDAM LANGUAGE LAB (WONJU) · Kelime verisi: Aslıhan Erdoğan · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* A1–A2 · Kaynak: Aslıhan Erdoğan, KOREAN VOCAB (Sejong) · 짝꿍어휘: Wonju
- * Satır biçimi:  kelime | Türkçe anlam | eş kelime=anlam ; eş kelime=anlam
+ * Satır biçimi:  kelime |Türkçe anlam| eş kelime=anlam ; eş kelime=anlam
  * "#" ile başlayan satır yeni bir bölüm (단원) başlatır.
  */
 (window.LEVELS=window.LEVELS||[]).push({id:'A1-A2',name:'A1–A2',text:`
@@ -959,7 +959,7 @@
 낮다|alçak, düşük olmak|천장이 낮다=tavan alçak;온도가 낮다=sıcaklık düşük
 길다|uzun olmak|머리가 길다=saçı uzun;긴 바지=uzun pantolon
 짧다|kısa olmak|머리가 짧다=saçı kısa;시간이 짧다=süre kısa
-불편하다|rahatsız, rahatsız edici olmak|의자가 불편하다=sandalye rahatsız;교통이 불편하다=ulaşımı zahmetli olması
+불편하다|rahatsız, rahatsız edici olmak|의자가 불편하다=sandalye rahatsız;교통이 불편하다=ulaşımı zahmetli olmam
 새롭다|yeni olmak|새로운 경험=yeni bir deneyim;새로운 친구=yeni arkadaş
 유명하다|ünlü olmak|유명한 가수=ünlü şarkıcı;음식으로 유명하다=yemekleriyle ünlü olmak
 새|yeni|새 옷=yeni kıyafet;새 차=yeni araba
@@ -972,7 +972,7 @@
 지저분하다|dağınık, pis olmak|방이 지저분하다=oda dağınık;책상이 지저분하다=masa dağınık
 단순하다|sade, basit olmak|디자인이 단순하다=tasarımı sade olmak;단순한 생각=basit düşünce
 적당하다|uygun olmak|가격이 적당하다=fiyatı uygun olmak;적당한 운동=ölçülü egzersiz
-비슷하다|benzer olmak|성격이 비슷하다=karakterleri benzer olmak;비슷한 색=benzer renk
+비슷하다|benzer olmak|성격이 비슷하다=karakterleri benzer olmam;비슷한 색=benzer renk
 최고|en iyi|최고의 선물=en iyi hediye;기분이 최고다=keyfi yerinde olmak
 부족하다|yetersiz olmak|시간이 부족하다=zaman yetersiz olmak;잠이 부족하다=uykusuz kalmak
 좋다|iyi, güzel olmak|날씨가 좋다=hava güzel;기분이 좋다=keyfi yerinde olmak

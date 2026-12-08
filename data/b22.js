@@ -4,7 +4,7 @@
 #사람·관계·성격 (insanlar, ilişkiler, kişilik)
 외향적이다|dışa dönük olmak|외향적인 성격=dışa dönük kişilik;외향적인 사람=sosyal biri
 내성적이다|içe dönük olmak|내성적인 성격=içe dönük kişilik;내성적이라 말이 적다=içe dönük olduğu için az konuşmak
-적극적이다|aktif, girişken olmak|적극적으로 참여하다=aktif katılmak;적극적인 자세=istekli / girişken tutum
+적극적이다|aktif, girişken olmak|적극적으로 참여하다=aktif katılmak;적극적인 자세=istekli/ girişken tutum
 소극적이다|pasif olmak|소극적인 태도=pasif tutum;소극적으로 행동하다=çekingen davranmak
 자신감이 있다|özgüvenli olmak|자신감이 있는 목소리=kendinden emin ses;발표에 자신감이 있다=sunumda özgüvenli olmak
 자신감이 없다|özgüvensiz olmak|자신감이 없어 보이다=özgüvensiz görünmek;자신감을 잃다=özgüvenini kaybetmek
@@ -12,13 +12,13 @@
 불성실하다|özensiz, sorumsuz olmak|불성실한 태도=özensiz tutum;불성실하게 일하다=baştan savma çalışmak
 책임감이 있다|sorumluluk sahibi olmak|책임감이 있는 사람=sorumluluk sahibi kişi;책임감이 강하다=sorumluluk duygusu güçlü olmak
 책임감이 없다|sorumsuz olmak|책임감이 없는 행동=sorumsuz davranış;책임을 지지 않다=sorumluluk almamak
-급하다|aceleci/sabırsız olmak|성격이 급하다=sabırsız olmak;급하게 먹다=aceleyle yemek
+급하다|aceleci/sabırsız olmak|성격이 급하다=Sabırsız olmak;급하게 먹다=aceleyle yemek
 느긋하다|rahat, ağırkanlı, telaşsız olmak|느긋한 성격=telaşsız kişilik;느긋하게 기다리다=sakin sakin beklemek
 유머 감각이 있다|espri anlayışı olmak|유머 감각이 있는 친구=esprili arkadaş;유머 감각이 뛰어나다=mizah anlayışı üstün olmak
 유머 감각이 없다|espri anlayışı olmamak|유머 감각이 없어서 재미없다=espri anlayışı olmadığı için sıkıcı olmak;농담을 못 알아듣다=şakadan anlamamak
 성격이 활발하다|hayat dolu olmak|성격이 활발한 아이=hayat dolu çocuk;활발하게 웃다=neşeyle gülmek
 배려심이 많다|düşünceli olmak|배려심이 많은 사람=düşünceli insan;남을 배려하다=başkalarını düşünmek
-밝다|neşeli olmak (kişilik)|성격이 밝다=kişiliği neşeli ve pozitif olmak;밝게 웃다=içten gülmek
+밝다|neşeli olmak (kişilik)|성격이 밝다=Kişiliği neşeli ve pozitif olmak;밝게 웃다=içten gülmek
 얌전하다|uslu, sakin olmak|얌전한 아이=uslu çocuk;얌전하게 앉다=uslu uslu oturmak
 날카롭다|keskin, sert olmak|말투가 날카롭다=konuşması keskin olmak;날카로운 질문=keskin soru
 낯을 가리다|yabancılardan çekinmek|낯을 많이 가리다=yabancılara karşı çekingen olmak;아이가 낯을 가리다=çocuğun yabancılara karşı çekingen olması
@@ -90,7 +90,7 @@
 허무하다|anlamsız, boş gelmek|인생이 허무하다=hayat anlamsız gelmek;허무한 결말=boş, hüzünlü bir son
 들뜨다|heyecanlanmak, içi kıpır kıpır olmak|마음이 들뜨다=içi kıpır kıpır olmak;여행 생각에 들뜨다=yolculuk düşüncesiyle heyecanlanmak
 #가정·일상생활 (ev ve günlük yaşam)
-집값이 저렴하다|ev fiyatları ucuz olmak|이 동네는 집값이 저렴하다=bu mahallede ev fiyatları ucuz olmak;집값이 오르다=ev fiyatları yükselmek
+집값이 저렴하다|ev fiyatları ucuz olmak|이 동네는 집값이 저렴하다=bu mahallede evle fiyatları ucuz olmak;집값이 오르다=ev fiyatları yükselmek
 독립하다|bağımsız olmak (evden ayrılmak)|부모님에게서 독립하다=anne babadan ayrı yaşamaya başlamak;경제적으로 독립하다=maddi bağımsızlık kazanmak
 가정을 이루다|yuva kurmak|결혼해서 가정을 이루다=evlenip yuva kurmak;행복한 가정=mutlu yuva
 출산하다|doğum yapmak|아이를 출산하다=çocuk doğurmak;출산 휴가=doğum izni
@@ -257,7 +257,7 @@
 증가하다|artmak|인구가 증가하다=nüfusu artmak;크게 증가하다=büyük ölçüde artmak
 감소하다|azalmak|출생률이 감소하다=doğum oranı azalmak;점차 감소하다=giderek azalmak
 변화하다|değişmek|사회가 변화하다=toplumun değişmesi;빠르게 변화하다=hızla değişmek
-찬성하다|desteklemek, onaylamak|의견에 찬성하다=görüşü desteklemek;찬성과 반대=destek ve karşı çıkma
+찬성하다|desteklemek, onaylamak|의견에 찬성하다=görüşü desteklemek;찬성과 반대=Destek ve karşı çıkma
 동의하다|katılmak, onaylamak|제안에 동의하다=öneriye katılmak;전적으로 동의하다=tamamen katılmak
 먹이다|yedirmek|아이에게 밥을 먹이다=çocuğa yemek yedirmek;약을 먹이다=ilaç içirmek
 잃다|kaybetmek|지갑을 잃다=cüzdanı kaybetmek;희망을 잃다=umudunu kaybetmek

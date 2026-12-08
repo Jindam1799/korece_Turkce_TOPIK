@@ -4,7 +4,7 @@
 #사람·관계·성격 (insanlar, ilişkiler, kişilik)
 오랜만이야|uzun zaman oldu (samimi)|정말 오랜만이야=gerçekten uzun zaman oldu;오랜만에 만나다=uzun zaman sonra buluşmak
 웬일이야|ne oldu, hayırdır|여기 웬일이야?=Hayırdır, burada ne işin var?;웬일로 전화했어?=Hayırdır, neden aradın?
-이게 얼마 만이야|görüşmeyeli ne kadar oldu, bu ne sürpriz|이게 몇 년 만이야?=Kaç yıl oldu görüşmeyeli?;10년 만에 만나다=on yıl sonra buluşmak
+이게 얼마 만이야|Görüşmeyeli ne kadar oldu, bu ne sürpriz|이게 몇 년 만이야?=Kaç yıl oldu görüşmeyeli?;10년 만에 만나다=on yıl sonra buluşmak
 이런저런 이야기를 하다|şundan bundan konuşmak|친구와 이런저런 이야기를 하다=arkadaşla şundan bundan konuşmak;이런저런 생각을 하다=şunu bunu düşünmek
 청혼하다|evlenme teklif etmek|청혼을 받다=evlenme teklifi almak;반지를 주며 청혼하다=yüzük vererek evlenme teklifi etmek
 급하다|acil olmak|급한 일=acil iş;성격이 급하다=aceleci kişiliği olmak
@@ -21,7 +21,7 @@
 마음이 편안하다|içi rahat olmak|자연 속에서 마음이 편안하다=doğada içi rahatlamak;편안한 분위기=rahat bir ortam
 마음이 가볍다|içi hafiflemek (rahatlamak)|시험이 끝나서 마음이 가볍다=sınav bittiği için içi rahat olmak;가벼운 마음으로=hafif (rahat) bir yürekle
 기분이 가라앉다|morali bozulmak|비가 오면 기분이 가라앉다=yağmur yağınca morali bozulmak;가라앉은 분위기=durgun atmosfer
-기분이 꿀꿀하다|canı sıkkın olmak (günlük dil)|비가 와서 기분이 꿀꿀하다=yağmurdan canı sıkkın olmak;꿀꿀한 날=kasvetli gün
+기분이 꿀꿀하다|Canı sıkkın olmak (günlük dil)|비가 와서 기분이 꿀꿀하다=yağmurdan canı sıkkın olmak;꿀꿀한 날=kasvetli gün
 스트레스가 풀리다|stres atılmak|운동하면 스트레스가 풀리다=spor yapınca stres atılır;노래를 부르면 스트레스가 풀리다=şarkı söyleyince stres atılır
 뿌듯한 기분이 들다|gurur ve tatmin hissetmek|봉사 후에 뿌듯한 기분이 들다=gönüllülükten sonra gurur duymak;뿌듯하다=içi gururla dolmak
 생활에 활기가 생기다|hayata canlılık gelmek|취미 덕분에 생활에 활기가 생기다=hobi sayesinde hayatı canlanmak;활기찬 하루=canlı bir gün
@@ -44,7 +44,7 @@
 격려하다|cesaret vermek|친구를 격려하다=arkadaşına cesaret vermek;격려의 말=yüreklendirici söz
 #가정·일상생활 (ev ve günlük yaşam)
 한가하게 지내다|boş, rahat vakit geçirmek|요즘 한가하게 지내요=bugünlerde rahat vakit geçiriyorum;주말을 한가하게 보내다=hafta sonunu rahat geçirmek
-특별한 일 없이 지내다|sıradan/olağan bir şekilde vakit geçirmek|특별한 일 없이 잘 지내요=özel bir şey yok, iyiyim;특별한 일이 있다=özel bir durum olmak
+특별한 일 없이 지내다|Sıradan/olağan bir şekilde vakit geçirmek|특별한 일 없이 잘 지내요=özel bir şey yok, iyiyim;특별한 일이 있다=özel bir durum olmak
 정신없이 지내다|çok yoğun, telaşlı vakit geçirmek|요즘 정신없이 바빠요=bugünlerde çok yoğunum;정신없이 일하다=durmadan çalışmak
 그저 그렇게 지내다|şöyle böyle idare etmek (ne iyi ne kötü)|그냥 그저 그렇게 지내요=şöyle böyle idare ediyorum;그저 그렇다=idare eder
 아이를 낳다|çocuk doğurmak|첫 아이를 낳다=ilk çocuğunu doğurmak;쌍둥이를 낳다=ikiz doğurmak
@@ -107,7 +107,7 @@
 수리하다|onarmak|집을 수리하다=evi onarmak;무료로 수리하다=ücretsiz onarmak
 서비스 센터|servis merkezi|서비스 센터에 가다=servis merkezine gitmek;서비스 센터에 전화하다=servisi aramak
 소리가 안 나오다|ses gelmemek|스피커에서 소리가 안 나오다=hoparlörden ses gelmemek;소리를 키우다=sesi açmak
-전원이 안 켜지다|cihazın açılmaması (güç gelmemek)|노트북 전원이 안 켜지다=dizüstü bilgisayarın açılmaması;갑자기 전원이 꺼지다=birden kapanmak
+전원이 안 켜지다|Cihazın açılmaması (güç gelmemek)|노트북 전원이 안 켜지다=dizüstü bilgisayarın açılmaması;갑자기 전원이 꺼지다=birden kapanmak
 플러그를 꽂다|fişi takmak|콘센트에 플러그를 꽂다=fişi prize takmak;충전기를 꽂다=şarj aletini takmak
 플러그를 빼다|fişi çekmek|사용 후 플러그를 빼다=kullandıktan sonra fişi çekmek;충전기를 빼다=şarj aletini çıkarmak
 껐다 켜다|kapatıp açmak|컴퓨터를 껐다 켜다=bilgisayarı kapatıp açmak;휴대폰을 껐다 켜 보세요=telefonu kapatıp açmayı deneyin
@@ -146,8 +146,8 @@
 콧물을 닦다|burnunu silmek|휴지로 콧물을 닦다=mendille burnunu silmek;콧물이 흐르다=burnu akmak
 혈액|kan|혈액 검사=kan tahlili;혈액형=kan grubu
 불면증|uykusuzluk|불면증에 시달리다=uykusuzluk çekmek;불면증이 생기다=uykusuzluk çekmeye başlamak
-눈병|göz rahatsızlığı|눈병에 걸리다=göz hastalığına yakalanmak;눈병이 유행하다=göz hastalığı salgını yayılmak
-보약|takviye ilacı (bitkisel)|보약을 먹다=takviye ilacı içmek;보약을 지어 드리다=bitkisel ilaç hazırlatıp vermek
+눈병|göz hastalığı|눈병에 걸리다=göz hastalığına yakalanmak;눈병이 유행하다=göz hastalığı salgını yayılmak
+보약|Takviye ilacı (bitkisel)|보약을 먹다=takviye ilacı içmek;보약을 지어 드리다=Bitkisel ilaç hazırlatıp vermek
 피로|yorgunluk|피로가 쌓이다=yorgunluk birikmesi;피로를 풀다=yorgunluk atmak
 면역력|bağışıklık|면역력을 높이다=bağışıklığı güçlendirmek;면역력이 약하다=bağışıklığı zayıf olmak
 #음식·요리 (yemek ve mutfak)
@@ -172,7 +172,7 @@
 할인하다|indirim yapmak|30% 할인하다=yüzde otuz indirim yapmak;할인 행사=indirim kampanyası
 카드로 계산하다|kartla ödemek|카드로 계산할게요=kartla ödeyeceğim;할부로 계산하다=taksitle ödemek
 현금으로 계산하다|nakit ödemek|현금으로 계산하면 할인되다=nakit ödenirse indirim olur;현금 영수증=nakit fişi
-안 어울리다|yakışmamak|색깔이 안 어울리다=rengi uymamak (yakışmamak);나한테 안 어울리다=bana uymamak (yakışmamak)
+안 어울리다|yakışmamak|색깔이 안 어울리다=rengi uymamak(yakışmamak);나한테 안 어울리다=bana uymamak(yakışmamak)
 끈이 떨어지다|askısı kopmak|가방 끈이 떨어지다=çantanın askısı kopmak;신발 끈이 풀리다=ayakkabı bağcığı çözülmek
 장식이 떨어지다|süsü düşmek|단추 장식이 떨어지다=düğme süsü düşmek (kopmak);장식이 많다=süsü çok olmak
 환불하다|para iadesi yapmak|전액 환불하다=tam iade yapmak;환불을 받다=parasını geri almak

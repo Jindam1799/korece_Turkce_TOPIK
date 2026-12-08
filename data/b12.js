@@ -9,7 +9,7 @@
 사과하다|özür dilemek|진심으로 사과하다=içtenlikle özür dilemek;사과를 받다=özrü kabul etmek
 용서하다|affetmek|친구를 용서하다=arkadaşını affetmek;용서를 빌다=af dilemek
 화해하다|barışmak|친구와 화해하다=arkadaşıyla barışmak;화해의 손을 내밀다=barış elini uzatmak
-오해를 풀다|yanlış anlaşılmayı gidermek|대화로 오해를 풀다=konuşarak yanlış anlamayı gidermek;오해가 풀리다=yanlış anlaşılmanın düzelmesi
+오해를 풀다|yanlış anlaşılmayı gidermek|대화로 오해를 풀다=konuşarak yanlış anlamayı gidermek;오해가 풀리다=yanlış anlamayı düzelmek
 죄송합니다|özür dilerim (resmî)|늦어서 죄송합니다=geç kaldığım için özür dilerim;정말 죄송합니다=gerçekten özür dilerim
 괜찮아요|sorun değil|정말 괜찮아요=gerçekten sorun değil;괜찮아요?=İyi misiniz?
 그럴 수도 있죠|olabilir öyle şeyler|실수는 그럴 수도 있죠=hata olur, olabilir;누구나 그럴 수도 있죠=herkesin başına gelebilir
@@ -51,7 +51,7 @@
 웨딩홀|düğün salonu|웨딩홀을 빌리다=düğün salonu kiralamak;웨딩홀 비용=düğün salonu ücreti
 장가가다|evlenmek (erkek)|아들이 장가가다=oğlu evlenmek;장가를 보내다=oğlunu evlendirmek
 시집가다|evlenmek (kadın)|딸이 시집가다=kızı evlenmek;시집을 보내다=kızını evlendirmek
-상견례를 하다|ailelerin tanışma görüşmesini yapmak|양가 부모님이 상견례를 하다=iki ailenin tanışma yemeği yapması;상견례 자리=aile tanışma yemeği
+상견례를 하다|ailelerin tanışma görüşmesini yapmak|양가 부모님이 상견례를 하다=iki ailenin tanışmak yapması;상견례 자리=aile tanışma yemeği
 프러포즈를 하다|evlenme teklif etmek|반지를 주며 프러포즈를 하다=yüzükle evlenme teklif etmek;깜짝 프러포즈=sürpriz evlenme teklifi
 외모|dış görünüş|외모가 멋지다=dış görünüşü havalı olmak;외모보다 성격=görünüşten çok karakter
 선배|kıdemli (okulda, işte)|대학 선배=üniversiteden üst sınıf;선배에게 조언을 구하다=kıdemliden tavsiye istemek
@@ -618,7 +618,7 @@
 실제로|gerçekte|실제로 보면=gerçekte görünce;실제로 일어난 일=gerçekten yaşanmış olay
 꽤|epey|꽤 어렵다=epey zor;꽤 오래=epey uzun süre
 덕분에|sayesinde|덕분에 잘 지내요=sayenizde iyiyim;선생님 덕분에=öğretmen sayesinde
-반드시|mutlaka|반드시 지키다=mutlaka uymak / yerine getirmek;반드시 성공하다=mutlaka başarmak
+반드시|mutlaka|반드시 지키다=mutlaka uymak/ yerine getirmek;반드시 성공하다=mutlaka başarmak
 물론|elbette|물론이죠=elbette;물론 가능하다=tabii ki mümkün olmak
 오히려|aksine|오히려 좋다=aksine iyi olmak;오히려 더 힘들다=aksine daha zor olmak
 안전하게|güvenli şekilde|안전하게 운전하다=güvenli araba kullanmak;안전하게 도착하다=sağ salim varmak
