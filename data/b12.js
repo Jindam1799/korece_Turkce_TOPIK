@@ -4,7 +4,7 @@
 #사람·관계·성격 (insanlar, ilişkiler, kişilik)
 비밀|sır|비밀을 지키다=sır saklamak;비밀로 하다=gizli tutmak
 장난을 치다|şaka yapmak, yaramazlık yapmak|친구에게 장난을 치다=arkadaşına şaka yapmak;장난치지 마=yaramazlık yapma!
-말실수하다|ağzından yanlış söz kaçırmak|회의에서 말실수하다=toplantıda yanlış bir şey söylemek;말실수를 사과하다=sözü için özür dilemek
+말실수하다|ağzından yanlış söz kaçırmak|회의에서 말실수하다=toplantıda yanlış bir şey söylemek;말실수를 사과하다=sözlü hatası için özür dilemek
 변명하다|bahane uydurmak|늦은 이유를 변명하다=geç kalmasına bahane uydurmak;변명하지 마=bahane bulma!
 사과하다|özür dilemek|진심으로 사과하다=içtenlikle özür dilemek;사과를 받다=özrü kabul etmek
 용서하다|affetmek|친구를 용서하다=arkadaşını affetmek;용서를 빌다=af dilemek
@@ -12,17 +12,17 @@
 오해를 풀다|yanlış anlaşılmayı gidermek|대화로 오해를 풀다=konuşarak yanlış anlamayı gidermek;오해가 풀리다=yanlış anlamayı düzelmek
 죄송합니다|özür dilerim (resmî)|늦어서 죄송합니다=geç kaldığım için özür dilerim;정말 죄송합니다=gerçekten özür dilerim
 괜찮아요|sorun değil|정말 괜찮아요=gerçekten sorun değil;괜찮아요?=İyi misiniz?
-그럴 수도 있죠|olabilir öyle şeyler|실수는 그럴 수도 있죠=hata olur, olabilir;누구나 그럴 수도 있죠=herkesin başına gelebilir
+그럴 수도 있죠|böyle şeyler olabilir|실수는 그럴 수도 있죠=hata olur, olabilir;누구나 그럴 수도 있죠=herkesin başına gelebilir
 불편을 드려 죄송합니다|verdiğimiz rahatsızlık için özür dileriz|공사로 불편을 드려 죄송합니다=inşaat nedeniyle rahatsızlık için özür dileriz;이용에 불편을 드려 죄송합니다=hizmette yaşanan aksaklık için özür dileriz
-신경 쓰지 마세요|kafana takma|저는 신경 쓰지 마세요=beni dert etmeyin;그런 말은 신경 쓰지 마세요=öyle sözlere aldırmayın
+신경 쓰지 마세요|aldırmayın, kafanıza takmayın|저는 신경 쓰지 마세요=beni dert etmeyin;그런 말은 신경 쓰지 마세요=öyle sözlere aldırmayın
 대단히 죄송합니다|çok özür dilerim|기다리게 해서 대단히 죄송합니다=beklettiğim için çok özür dilerim;불편을 끼쳐 대단히 죄송합니다=rahatsızlık için çok özür dilerim
-일부러 그런 게 아니다|bilerek yapmamak|일부러 그런 게 아니에요=bilerek yapmadım;일부러=kasten
+일부러 그런 게 아니다|bilerek yapmamak|일부러 그런 게 아니에요=bilerek yapmadım;일부러=kasten/bilerek
 실례가 많았습니다|çok rahatsız ettim|오늘 실례가 많았습니다=bugün çok rahatsız ettim;실례합니다=affedersiniz
-앞으로 주의하겠습니다|bundan sonra dikkat edeceğim|다음부터 주의하겠습니다=bir dahakine dikkat edeceğim;주의를 기울이다=dikkat göstermek
+앞으로 주의하겠습니다|bundan sonra dikkat edeceğim|다음부터 주의하겠습니다=bir dahakine dikkat edeceğim;더욱 주의하겠습니다=daha dikkatli olacağım
 높임말|saygı dili|높임말을 쓰다=saygı dili kullanmak;높임말과 반말=saygı dili ve samimi dil
-말다툼|ağız kavgası|말다툼을 하다=ağız kavgası yapmak;사소한 말다툼=küçük tartışma
+말다툼|sözlü tartışma, ağız dalaşı, atışma|말다툼을 하다=ağız dalaşı yapmak;사소한 말다툼=küçük bir ağız dalaşı
 관계|ilişki|관계가 좋다=ilişkileri iyi;인간관계=insan ilişkileri
-입이 가볍다|ağzı gevşek olmak|입이 가벼운 사람=ağzı gevşek biri;입이 무겁다=ağzı sıkı olmak
+입이 가볍다|ağzı gevşek olmak|입이 가벼운 사람=ağzı gevşek kişi;입이 가벼우면 안 된다=ağzı gevşek olmamak gerekir
 다투다|tartışmak|친구와 다투다=arkadaşıyla tartışmak;사소한 일로 다투다=küçük şeyler yüzünden tartışmak
 모임을 하다|toplantı yapmak|한 달에 한 번 모임을 하다=ayda bir toplanmak;정기 모임=düzenli toplantı
 인맥을 쌓다|çevre edinmek|동호회에서 인맥을 쌓다=kulüpte çevre edinmek;인맥이 넓다=çevresi geniş olmak
@@ -38,16 +38,16 @@
 신랑|damat|신랑 입장=damadın girişi;멋진 신랑=yakışıklı damat
 신부|gelin|신부 입장=gelinin girişi;아름다운 신부=güzel gelin
 축의금|düğün parası (hediye)|축의금을 내다=düğün parası vermek;축의금 봉투=düğün parası zarfı
-주례|nikâh memuru (törende konuşan kişi)|주례를 서다=düğünde nikâh konuşması yapmak;주례 선생님=nikâhı kıyan hoca
+주례|nikâh memuru (tören yöneticisi)|주례를 서다=düğünde nikâh konuşması yapmak;주례 선생님=nikâhı kıyan hoca
 주례사|nikâh konuşması|주례사를 하다=nikâh konuşması yapmak;감동적인 주례사=dokunaklı nikâh konuşması
 혼인 서약을 하다|evlilik yemini etmek|신랑 신부가 혼인 서약을 하다=gelin ve damat evlilik yemini etmek;혼인 서약서=evlilik yemini metni
 축가를 부르다|düğün şarkısı söylemek|친구 결혼식에서 축가를 부르다=arkadaşının düğününde şarkı söylemek;축가를 준비하다=düğün şarkısı hazırlamak
 피로연|düğün yemeği|피로연에 참석하다=düğün yemeğine katılmak;피로연 음식=düğün yemeği menüsü
 신혼여행|balayı|신혼여행을 가다=balayına gitmek;신혼여행지=balayı yeri
-식순|tören programı|결혼식 식순=düğün programı;식순에 따라=programa göre
+식순|tören/etkinlik programı|결혼식 식순=düğün programı;식순에 따라=tören programına göre
 사회를 보다|sunuculuk yapmak|결혼식 사회를 보다=düğünde sunuculuk yapmak;행사 사회자=etkinlik sunucusu
 따님|kızınız (saygı)|따님이 몇 살이에요?=Kızınız kaç yaşında?;예쁜 따님=güzel kız (çocuk)
-하객|düğün misafiri|하객이 많다=düğün misafiri çok olmak;하객을 맞이하다=misafirleri karşılamak
+하객|düğün misafiri/konuk|하객이 많다=düğün misafiri çok olmak;하객을 맞이하다=düğün konuklarını karşılamak
 웨딩홀|düğün salonu|웨딩홀을 빌리다=düğün salonu kiralamak;웨딩홀 비용=düğün salonu ücreti
 장가가다|evlenmek (erkek)|아들이 장가가다=oğlu evlenmek;장가를 보내다=oğlunu evlendirmek
 시집가다|evlenmek (kadın)|딸이 시집가다=kızı evlenmek;시집을 보내다=kızını evlendirmek
@@ -68,27 +68,27 @@
 어른|yetişkin, büyük|어른이 되다=büyümek;어른을 공경하다=büyüklere saygı göstermek
 애인|sevgili|애인이 있다=sevgilisi olmak;애인과 헤어지다=sevgilisinden ayrılmak
 표정|yüz ifadesi|표정이 밝다=yüz ifadesi neşeli;표정을 짓다=yüz ifadesi takınmak
-진지하다|ciddi olmak|진지한 대화=ciddi konuşma;진지하게 생각하다=ciddi düşünmek
+진지하다|ciddi, samimi, içten, ağırbaşlı|진지한 대화=ciddi konuşma;진지하게 생각하다=ciddi düşünmek
 사람들과 어울리다|insanlarla kaynaşmak|새로운 사람들과 어울리다=yeni insanlarla kaynaşmak;잘 어울리다=iyi kaynaşmak
-개인|birey|개인 정보=kişisel bilgi;개인적으로=şahsen
+개인|birey, kişi, şahsi, kişisel|개인 정보=kişisel bilgi;개인적으로=şahsen
 꼼꼼하다|titiz olmak|꼼꼼한 성격=titiz kişilik;꼼꼼하게 확인하다=titizlikle kontrol etmek
 #감정·심리 (duygular ve psikoloji)
 보람을 느끼다|tatmin olmak, emeğinin karşılığını hissetmek|봉사하면서 보람을 느끼다=gönüllü işle tatmin olmak;보람 있는 일=anlamlı iş
 열광적이다|coşkulu olmak|열광적인 반응=coşkulu tepki;열광적인 팬=ateşli hayran
-딴생각을 하다|başka şey düşünmek, dalgın olmak|수업 시간에 딴생각을 하다=derste başka şeyler düşünmek;딴생각하다가 실수하다=dalgınlıkla hata yapmak
+딴생각을 하다|dalıp gitmek, aklı başka yerde olmak|수업 시간에 딴생각을 하다=derste başka şeyler düşünmek;딴생각하다가 실수하다=dalgınlıkla hata yapmak
 후회하다|pişman olmak|선택을 후회하다=seçiminden pişman olmak;후회하지 않다=pişman olmamak
 어려워하다|zorlanmak, çekinmek|수학을 어려워하다=matematikte zorlanmak;선생님을 어려워하다=öğretmenden çekinmek
-재충전을 하다|enerji toplamak|휴가로 재충전을 하다=tatille enerji toplamak;재충전의 시간=yenilenme zamanı
+재충전을 하다|enerji toplamak, yenilenme|휴가로 재충전을 하다=tatille enerji toplamak;재충전의 시간=yenilenme zamanı
 여유를 즐기다|rahatın tadını çıkarmak (serbest zaman)|휴가 때 여유를 즐기다=tatilde keyfini çıkarmak;여유가 있다=vakti/rahatı olmak
 기대|beklenti|기대가 크다=beklentisi büyük olmak;기대가 되다=heyecanla beklemek
-화가 풀리다|öfkesi geçmek|사과를 받고 화가 풀리다=özür duyunca öfkesi geçmek;화가 다 풀렸어요=öfkem geçti
+화가 풀리다|öfkesi geçmek|사과를 받고 화가 풀리다=özür duyunca öfkesi geçmek;화가 다 풀렸어요=bütün öfkem geçti
 소원을 빌다|dilek tutmak|보름달에 소원을 빌다=dolunayda dilek tutmak;소원이 이루어지다=dileği gerçekleşmek
 기원하다|dilemek, dua etmek|풍년을 기원하다=bereketli yıl dilemek;건강을 기원하다=sağlık dilemek
 긴장되다|gergin olmak|면접 전에 긴장되다=mülakattan önce gerilmek;너무 긴장돼요=çok gerginim
 뿌듯하다|gurur ve tatmin duymak|일을 끝내서 뿌듯하다=işi bitirdiği için gurur duymak;뿌듯한 마음=gururlu yürek
 명상|meditasyon|명상을 하다=meditasyon yapmak;아침 명상=sabah meditasyonu
 느낌|his, izlenim|좋은 느낌=iyi his;느낌이 이상하다=izlenimi (his) tuhaf olmak
-소감|duygu ve düşünceler (izlenim)|소감을 말하다=duygularını anlatmak;수상 소감=ödül konuşması
+소감|duygu ve düşünceler (izlenim)|소감을 말하다=duygularını anlatmak;수상 소감=ödül kabul konuşması
 기대되다|heyecanla beklenmek|내일이 기대되다=yarını heyecanla beklemek;결과가 기대되다=sonucu merak etmek
 꿈인지 생시인지 모르겠다|rüya mı gerçek mi bilmiyorum|합격해서 꿈인지 생시인지 모르겠다=sınavı geçtim, rüya mı gerçek mi bilmiyorum;꿈만 같다=rüya gibi
 부럽다|imrenmek|친구가 부럽다=arkadaşına imrenmek;정말 부러워요=çok kıskandım (imrendim)

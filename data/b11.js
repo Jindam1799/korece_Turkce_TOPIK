@@ -17,12 +17,12 @@
 바라다|dilemek, ummak|행복을 바라다=mutluluk dilemek;합격을 바라다=başarı ummak
 우울하다|depresif, hüzünlü olmak|기분이 우울하다=morali bozuk olmak;우울한 날=hüzünlü bir gün
 짜증 나다|sinir bozucu olmak|더워서 짜증 나다=sıcaktan siniri bozulmak;짜증 나는 일=sinir bozucu şey
-답답하다|bunaltıcı, sıkıntılı olmak|공기가 답답하다=hava boğucu olmak;마음이 답답하다=içim sıkılmak
+답답하다|bunaltıcı, sıkıntılı olmak|공기가 답답하다=hava boğucu olmak;마음이 답답하다=içi sıkılmak
 마음이 편안하다|içi rahat olmak|자연 속에서 마음이 편안하다=doğada içi rahatlamak;편안한 분위기=rahat bir ortam
 마음이 가볍다|içi hafiflemek (rahatlamak)|시험이 끝나서 마음이 가볍다=sınav bittiği için içi rahat olmak;가벼운 마음으로=hafif (rahat) bir yürekle
 기분이 가라앉다|morali bozulmak|비가 오면 기분이 가라앉다=yağmur yağınca morali bozulmak;가라앉은 분위기=durgun atmosfer
-기분이 꿀꿀하다|Canı sıkkın olmak (günlük dil)|비가 와서 기분이 꿀꿀하다=yağmurdan canı sıkkın olmak;꿀꿀한 날=kasvetli gün
-스트레스가 풀리다|stres atılmak|운동하면 스트레스가 풀리다=spor yapınca stres atılır;노래를 부르면 스트레스가 풀리다=şarkı söyleyince stres atılır
+기분이 꿀꿀하다|canı sıkkın olmak (günlük dil)|비가 와서 기분이 꿀꿀하다=yağmurdan canı sıkkın olmak;꿀꿀한 날=can sıkıcı gün
+스트레스가 풀리다|stresin azalması/çözülmesi|운동하면 스트레스가 풀리다=spor yapınca stres atılır;노래를 부르면 스트레스가 풀리다=şarkı söyleyince stres atılır
 뿌듯한 기분이 들다|gurur ve tatmin hissetmek|봉사 후에 뿌듯한 기분이 들다=gönüllülükten sonra gurur duymak;뿌듯하다=içi gururla dolmak
 생활에 활기가 생기다|hayata canlılık gelmek|취미 덕분에 생활에 활기가 생기다=hobi sayesinde hayatı canlanmak;활기찬 하루=canlı bir gün
 쓸데없는 생각이 사라지다|gereksiz düşünceler kaybolmak|운동하면 쓸데없는 생각이 사라지다=spor yapınca gereksiz düşünceler gider;쓸데없는 걱정=gereksiz endişe
@@ -39,7 +39,7 @@
 흥분되다|heyecanlanmak|경기를 보며 흥분되다=maçı izlerken heyecanlanmak;흥분된 목소리=heyecanlı ses
 향수병|sıla hasreti|향수병에 걸리다=sıla hasreti çekmek;향수병을 이기다=sıla hasretini yenmek
 꿈꾸다|hayal etmek|미래를 꿈꾸다=geleceği hayal etmek;꿈꾸던 일=hayal ettiği iş
-감동|duygulanma, etkilenme|감동을 받다=etkilenmek;감동을 주다=etkilemek
+감동|duygulanma, etkilenme|감동을 받다=derinden etkilenmek;감동을 주다=duygulandırmak
 긴장하다|gerilmek|시험 전에 긴장하다=sınavdan önce gerilmek;긴장을 풀다=gerginliği atmak
 격려하다|cesaret vermek|친구를 격려하다=arkadaşına cesaret vermek;격려의 말=yüreklendirici söz
 #가정·일상생활 (ev ve günlük yaşam)

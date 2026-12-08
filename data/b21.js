@@ -5,34 +5,34 @@
 비밀을 지켜 주다|sırrı saklamak|영원히 비밀을 지켜 주다=sırrı sonsuza dek saklamak;비밀을 털어놓다=sırrını açmak
 은혜를 잊지 않다|iyiliği unutmamak|그 은혜를 절대 잊지 않다=o iyiliği asla unutmamak;은혜를 갚다=iyiliğin karşılığını vermek
 현대인|modern insan|바쁜 현대인=meşgul modern insan;현대인의 건강=günümüz insanının sağlığı
-예의가 없다|terbiyesiz olmak|예의가 없는 행동=terbiyesiz davranış;예의를 지키다=nezaket kurallarına uymak
+예의가 없다|kaba, görgüsüz, nezaketsiz olmak|예의가 없는 행동=terbiyesiz davranış;예의를 지키다=nezaket kurallarına uymak
 경쟁자|rakip|경쟁자를 이기다=rakibi yenmek;강력한 경쟁자=güçlü rakip
 순수하다|saf olmak|순수한 마음=saf kalp;순수한 사랑=saf aşk
-헤어지다|ayrılmak (biriyle)|애인과 헤어지다=sevgilisinden ayrılmak;친구와 헤어지다=arkadaşla vedalaşmak
+헤어지다|ayrılmak (biriyle)|애인과 헤어지다=sevgilisinden ayrılmak;서로 헤어지다=birbirinden ayrılmak
 책임감|sorumluluk duygusu|책임감이 강하다=sorumluluk duygusu güçlü olmak;책임감을 느끼다=sorumluluk hissetmek
 나이가 들다|yaşlanmak|나이가 들면서=yaşlandıkça;나이가 든 사람=yaşlı biri
-약속을 지키다|sözünü tutmak|끝까지 약속을 지키다=sonuna kadar sözünü tutmak;약속을 어기다=sözünü bozmak
+약속을 지키다|sözünü tutmak|끝까지 약속을 지키다=sonuna kadar sözünü tutmak;서로의 약속을 지키다=birbirine verilen sözleri tutmak
 연인|sevgililer, çift|연인 사이=sevgili ilişkisi;연인과 데이트하다=sevgiliyle buluşmak
-청소년|genç (ergen)|청소년 요금=genç bileti;청소년 문제=gençlik sorunları
+청소년|genç (ergen)|청소년 요금=genç tarifesi;청소년 문제=gençlik sorunları
 어린이|çocuk|어린이 요금=çocuk bileti;어린이 공원=çocuk parkı
-장난|şaka, yaramazlık|장난이 심하다=şakası ağır olmak;장난감=oyuncak
+장난|şaka, oyun, muziplik, yaramazlık|장난이 심하다=şakası ağır olmak;장난감=oyuncak
 비난을 받다|eleştirilmek, kınanmak|행동으로 비난을 받다=davranışı yüzünden eleştirilmek;심한 비난=sert eleştiri
 비난하다|kınamak, eleştirmek|남을 비난하다=başkasını kınamak;공개적으로 비난하다=açıkça eleştirmek
 몸동작|beden hareketi, beden dili|몸동작이 크다=jest ve mimikleri abartılı olmak;몸동작으로 표현하다=beden diliyle ifade etmek
 고개를 젓다|başını sallamak (hayır)|싫다고 고개를 젓다=istemediğini başıyla belirtmek;고개를 끄덕이다=başını sallamak (evet)
 얼굴을 찡그리다|yüzünü buruşturmak|아파서 얼굴을 찡그리다=acıdan yüzünü buruşturmak;냄새에 얼굴을 찡그리다=kokudan yüzünü buruşturmak
 눈이 동그래지다|gözleri fal taşı gibi açılmak|놀라서 눈이 동그래지다=şaşkınlıktan gözleri büyümek;눈을 크게 뜨다=gözlerini kocaman açmak
-다리를 떨다|bacağını sallamak|긴장해서 다리를 떨다=gerginlikten bacak sallamak;손을 떨다=elleri titremek
-고개를 갸우뚱거리다|başını yana eğmek (tereddüt)|이해가 안 돼서 고개를 갸우뚱거리다=anlamadığı için başını yana eğmek;의아해하다=şaşırmak
+다리를 떨다|bacağını sallamak|긴장해서 다리를 떨다=gerginlikten bacak sallamak;다리를 떨지 마세요=bacağınızı sallamayın
+고개를 갸우뚱거리다|başını yana eğmek (şaşkınlık, şüphe)|이해가 안 돼서 고개를 갸우뚱거리다=anlamadığı için başını yana eğmek;고개를 갸우뚱하는 모습=başını yana eğmiş hâl / şaşkın ifade
 어깨를 들썩이다|omuz silkmek|모른다고 어깨를 들썩이다=bilmediğini omuz silkerek göstermek;신나서 어깨를 들썩이다=coşkuyla omuzlarını oynatmak
 #감정·심리 (duygular ve psikoloji)
 소원을 빌다|dilek tutmak|별을 보며 소원을 빌다=yıldızlara bakıp dilek tutmak;간절히 소원을 빌다=içtenlikle dilek tutmak
-간절하다|içten, yakıcı (istek)|간절한 소원=yürekten dilek;간절히 바라다=yürekten istemek
-창피하다|utanmak (rezil olmak)|사람들 앞에서 창피하다=insanların önünde rezil olmak;창피를 당하다=rezil olmak
-얼굴을 들 수가 없다|yüzü kızarmak (utançtan başını kaldıramamak)|너무 창피해서 얼굴을 들 수가 없다=utançtan başımı kaldıramamak;고개를 들다=başını kaldırmak
+간절하다|çok içten, yürekten (istek)|간절한 소원=yürekten dilek;간절히 바라다=yürekten istemek
+창피하다|utanmak, mahcup olmak|사람들 앞에서 창피하다=insanların önünde rezil olmak;창피를 당하다=rezil olmak
+얼굴을 들 수가 없다|yüzü kızarmak (utançtan başını kaldıramamak)|너무 창피해서 얼굴을 들 수가 없다=utançtan başımı kaldıramamak;부모님께 얼굴을 들 수가 없다=anne babamın yüzüne bakacak hâlim yok
 떨리다|titremek, heyecanlanmak|목소리가 떨리다=sesi titremek;손이 떨리다=elleri titremek
 자랑스럽다|gurur verici olmak|자랑스러운 아들=gurur duyulan oğul;자랑스럽게 생각하다=gurur duymak
-당황스럽다|şaşkına dönmek|갑작스러운 질문이 당황스럽다=beklenmedik soruya şaşırıp kalmak;당황하다=afallamak
+당황스럽다|şaşkına dönmek, afallamak|갑작스러운 질문이 당황스럽다=beklenmedik soruya şaşırıp kalmak;당황하다=afallamak
 깜짝 놀라다|çok şaşırmak|소식을 듣고 깜짝 놀라다=haberi duyunca çok şaşırmak;깜짝 놀랄 일=şaşırtıcı olay
 가슴이 두근거리다|kalbi küt küt atmak|발표 전에 가슴이 두근거리다=sunumdan önce kalbi küt küt atmak;설레서 두근거리다=heyecandan kalbi çarpmak
 얼굴이 하얘지다|yüzü bembeyaz olmak|놀라서 얼굴이 하얘지다=korkudan bembeyaz kesilmek;얼굴이 창백하다=yüzü solgun olmak
@@ -49,7 +49,7 @@
 추억을 쌓다|anı biriktirmek|친구들과 추억을 쌓다=arkadaşlarla anı biriktirmek;좋은 추억=güzel anılar
 고민하다|kafa yormak, dertlenmek|진로를 고민하다=kariyer üzerine düşünmek;오래 고민하다=uzun uzun düşünmek
 기대되다|merakla beklenmek|다음 편이 기대되다=sonraki bölümü merakla beklemek;결과가 기대되다=sonucu merakla beklemek
-정신|zihin, ruh|정신을 차리다=kendine gelmek;정신 건강=ruh sağlığı
+정신|zihin, ruh|정신을 차리다=aklını başına toplamak;정신 건강=ruh sağlığı
 반성하다|kendini sorgulamak, pişmanlık duymak|잘못을 반성하다=hatasını sorgulamak;반성문=özür mektubu
 만족하다|memnun olmak|결과에 만족하다=sonuçtan memnun olmak;서비스에 만족하다=hizmetten memnun olmak
 눈물을 글썽거리다|gözleri dolmak|감동해서 눈물을 글썽거리다=duygulanıp gözleri dolmak;눈물이 맺히다=gözyaşı birikmek

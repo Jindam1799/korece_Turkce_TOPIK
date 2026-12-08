@@ -1,0 +1,188 @@
+{
+ "A1-A2:퇴근": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "퇴근",
+  "otr": "işten çıkış"
+ },
+ "A1-A2:출근하다": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "출근하다",
+  "otr": "işe gitmek"
+ },
+ "A1-A2:퇴근하다": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "퇴근하다",
+  "otr": "işten çıkmak"
+ },
+ "A1-A2:출퇴근하다": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "출퇴근하다",
+  "otr": "işe gidip gelmek"
+ },
+ "A1-A2:취직하다": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "취직하다",
+  "otr": "işe girmek"
+ },
+ "A1-A2:그만두다": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "그만두다",
+  "otr": "bırakmak (işi vb.)"
+ },
+ "A1-A2:쌀쌀하다": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "쌀쌀하다",
+  "otr": "serin, soğukça olmak"
+ },
+ "A1-A2:멀리": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "멀리",
+  "otr": "uzağa, uzakta"
+ },
+ "A1-A2:호텔": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "호텔",
+  "otr": "otel"
+ },
+ "A1-A2:휴가": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "휴가",
+  "otr": "izin, tatil"
+ },
+ "A1-A2:독일": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "독일",
+  "otr": "Almanya"
+ },
+ "A1-A2:역사": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "역사",
+  "otr": "tarih (geçmiş)"
+ },
+ "A1-A2:창문": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "창문",
+  "otr": "pencere"
+ },
+ "A1-A2:거실": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "거실",
+  "otr": "oturma odası"
+ },
+ "A1-A2:벽": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "벽",
+  "otr": "duvar"
+ },
+ "A1-A2:빌리다": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "빌리다",
+  "otr": "ödünç almak"
+ },
+ "A1-A2:규칙": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "규칙",
+  "otr": "kural"
+ },
+ "A1-A2:분위기": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "분위기",
+  "otr": "atmosfer, hava"
+ },
+ "A1-A2:추억": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "추억",
+  "otr": "anı, hatıra"
+ },
+ "A1-A2:전화번호": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "전화번호",
+  "otr": "telefon numarası"
+ },
+ "A1-A2:까치": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "까치",
+  "otr": "saksağan"
+ },
+ "A1-A2:소고기": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "소고기",
+  "otr": "dana eti"
+ },
+ "A1-A2:달팽이": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "달팽이",
+  "otr": "salyangoz"
+ },
+ "A1-A2:생쥐": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "생쥐",
+  "otr": "fare (küçük)"
+ },
+ "A1-A2:이유": {
+  "st": "del",
+  "lv": "A1-A2",
+  "ko": "이유",
+  "otr": "sebep"
+ },
+ "B1.2:괜찮아요": {
+  "st": "del",
+  "lv": "B1.2",
+  "ko": "괜찮아요",
+  "otr": "sorun değil"
+ },
+ "B1.2:결혼하다": {
+  "st": "del",
+  "lv": "B1.2",
+  "ko": "결혼하다",
+  "otr": "evlenmek"
+ },
+ "B1.2:따님": {
+  "st": "del",
+  "lv": "B1.2",
+  "ko": "따님",
+  "otr": "kızınız (saygı)"
+ },
+ "B1.2:한국인": {
+  "st": "del",
+  "lv": "B1.2",
+  "ko": "한국인",
+  "otr": "Koreli"
+ },
+ "B1.2:어른": {
+  "st": "del",
+  "lv": "B1.2",
+  "ko": "어른",
+  "otr": "yetişkin, büyük"
+ },
+ "B2.1:어린이": {
+  "st": "del",
+  "lv": "B2.1",
+  "ko": "어린이",
+  "otr": "çocuk"
+ }
+}

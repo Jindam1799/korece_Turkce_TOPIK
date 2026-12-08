@@ -2,7 +2,7 @@
 /* B2.2 · Kaynak: Aslıhan Erdoğan, KOREAN VOCAB (Sejong) · 짝꿍어휘: Wonju */
 (window.LEVELS=window.LEVELS||[]).push({id:'B2.2',name:'B2.2',text:`
 #사람·관계·성격 (insanlar, ilişkiler, kişilik)
-외향적이다|dışa dönük olmak|외향적인 성격=dışa dönük kişilik;외향적인 사람=sosyal biri
+외향적이다|dışa dönük olmak|외향적인 성격=dışa dönük kişilik;외향적인 사람=dışa dönük kişi
 내성적이다|içe dönük olmak|내성적인 성격=içe dönük kişilik;내성적이라 말이 적다=içe dönük olduğu için az konuşmak
 적극적이다|aktif, girişken olmak|적극적으로 참여하다=aktif katılmak;적극적인 자세=istekli/ girişken tutum
 소극적이다|pasif olmak|소극적인 태도=pasif tutum;소극적으로 행동하다=çekingen davranmak
@@ -13,23 +13,23 @@
 책임감이 있다|sorumluluk sahibi olmak|책임감이 있는 사람=sorumluluk sahibi kişi;책임감이 강하다=sorumluluk duygusu güçlü olmak
 책임감이 없다|sorumsuz olmak|책임감이 없는 행동=sorumsuz davranış;책임을 지지 않다=sorumluluk almamak
 급하다|aceleci/sabırsız olmak|성격이 급하다=Sabırsız olmak;급하게 먹다=aceleyle yemek
-느긋하다|rahat, ağırkanlı, telaşsız olmak|느긋한 성격=telaşsız kişilik;느긋하게 기다리다=sakin sakin beklemek
+느긋하다|rahat, sakin, telaşsız olmak|느긋한 성격=telaşsız kişilik;느긋하게 기다리다=sakin sakin beklemek
 유머 감각이 있다|espri anlayışı olmak|유머 감각이 있는 친구=esprili arkadaş;유머 감각이 뛰어나다=mizah anlayışı üstün olmak
 유머 감각이 없다|espri anlayışı olmamak|유머 감각이 없어서 재미없다=espri anlayışı olmadığı için sıkıcı olmak;농담을 못 알아듣다=şakadan anlamamak
-성격이 활발하다|hayat dolu olmak|성격이 활발한 아이=hayat dolu çocuk;활발하게 웃다=neşeyle gülmek
+성격이 활발하다|hayat dolu, canlı ve neşeli olmak|성격이 활발한 아이=hayat dolu çocuk;활발하게 웃다=neşeyle gülmek
 배려심이 많다|düşünceli olmak|배려심이 많은 사람=düşünceli insan;남을 배려하다=başkalarını düşünmek
 밝다|neşeli olmak (kişilik)|성격이 밝다=Kişiliği neşeli ve pozitif olmak;밝게 웃다=içten gülmek
 얌전하다|uslu, sakin olmak|얌전한 아이=uslu çocuk;얌전하게 앉다=uslu uslu oturmak
 날카롭다|keskin, sert olmak|말투가 날카롭다=konuşması keskin olmak;날카로운 질문=keskin soru
 낯을 가리다|yabancılardan çekinmek|낯을 많이 가리다=yabancılara karşı çekingen olmak;아이가 낯을 가리다=çocuğun yabancılara karşı çekingen olması
 고집이 세다|inatçı olmak|고집이 센 사람=inatçı biri;고집을 부리다=inat etmek
-자신감이 넘치다|özgüveni taşmak|자신감이 넘치는 목소리=özgüven dolu ses;자신감이 넘치는 태도=kendinden emin tavır
+자신감이 넘치다|özgüvenle dolu olmak, kendine çok güvenmek|자신감이 넘치는 목소리=özgüven dolu ses;자신감이 넘치는 태도=kendinden emin tavır
 사교적이다|sosyal olmak|사교적인 성격=sosyal kişilik;사교적으로 지내다=insanlarla iyi geçinmek
 표정이 어둡다|yüzü asık olmak|오늘 표정이 어둡다=bugün yüzü asık olmak;어두운 얼굴=asık surat
 표정이 밝다|yüzü güleç olmak|항상 표정이 밝다=her zaman güler yüzlü;밝은 얼굴=güleç yüz
-인간관계가 어렵다|insan ilişkileri zor gelmek|직장에서 인간관계가 어렵다=iş yerinde insan ilişkileri zor olmak;인간관계를 맺다=ilişki kurmak
+인간관계가 어렵다|insan ilişkileri zor gelmek|직장에서 인간관계가 어렵다=iş yerinde insan ilişkileri zor olmak;인간관계에 어려움을 느끼다=insan ilişkilerinde zorluk yaşamak
 연애를 하고 싶다|bir ilişki yaşamak istemek|외로워서 연애를 하고 싶다=yalnız olduğu için sevgili istemek;연애 상담=ilişki danışmanlığı
-부탁을 거절하지 못하다|ricayı geri çevirememek|친구의 부탁을 거절하지 못하다=arkadaşın ricasını reddedememek;정중하게 거절하다=kibarca reddetmek
+부탁을 거절하지 못하다|ricayı geri çevirememek|친구의 부탁을 거절하지 못하다=arkadaşın ricasını reddedememek;부탁을 정중하게 거절하다=ricayı kibarca geri çevirmek
 상처를 주다|kalbini kırmak|말로 상처를 주다=sözle kalbini kırmak;상처를 받다=kırılmak
 잘해 주다|iyi davranmak|부모님께 잘해 드리다=anne babaya iyi davranmak;친구에게 잘해 주다=arkadaşına iyi davranmak
 아동|çocuk (resmî)|아동 교육=çocuk eğitimi;아동 보호=çocuk koruma
@@ -44,11 +44,11 @@
 거짓말|yalan|거짓말을 하다=yalan söylemek;거짓말쟁이=yalancı
 우정|dostluk|우정을 나누다=dostluğu paylaşmak;변함없는 우정=değişmeyen dostluk
 고백하다|itiraf etmek|사랑을 고백하다=aşkını itiraf etmek;잘못을 고백하다=hatasını itiraf etmek
-불친절하다|nezaketsiz olmak|직원이 불친절하다=çalışan kaba olmak;불친절한 서비스=kaba hizmet
+불친절하다|kaba, nezaketsiz, ilgisiz|직원이 불친절하다=çalışan kaba olmak;불친절한 서비스=kaba hizmet
 부탁|rica, istek|부탁을 하다=rica etmek;부탁을 들어주다=ricayı kabul etmek
 존경|saygı|존경을 받다=saygı görmek;존경하는 사람=saygı duyduğu kişi
 웃어른|büyük, yaşça üstün kişi|웃어른을 공경하다=büyüklere saygı göstermek;웃어른께 인사하다=büyükleri selamlamak
-거절|reddetme|거절을 당하다=reddedilmek;부탁을 거절하다=ricayı geri çevirmek
+거절|ret, reddetme, geri çevirme|거절을 당하다=reddedilmek;부탁을 거절하다=ricayı geri çevirmek
 화해|barışma, uzlaşma|친구와 화해하다=arkadaşıyla barışmak;화해를 청하다=barışmayı teklif etmek
 초대|davet|초대를 받다=davet almak;초대장=davetiye
 환영|karşılama|환영을 받다=sıcak karşılanmak;환영 파티=karşılama partisi
@@ -61,19 +61,19 @@
 털털하다|rahat, tasasız ve samimi olmak|털털한 성격=rahat, samimi kişilik;털털하게 웃다=içtenlikle gülmek
 #감정·심리 (duygular ve psikoloji)
 미래가 불안하다|gelecek belirsiz ve kaygı verici olmak|취업을 못 해서 미래가 불안하다=iş bulamadığı için gelecekten kaygılanmak;불안한 마음=huzursuzluk
-쉽게 포기하다|kolayca pes etmek|너무 쉽게 포기하다=çok kolay vazgeçmek;포기하지 않다=pes etmemek
+쉽게 포기하다|kolayca pes etmek|너무 쉽게 포기하다=çok kolay vazgeçmek;도전을 쉽게 포기하다=bir mücadeleden kolayca vazgeçmek
 화를 참지 못하다|öfkesini tutamamak|화를 참지 못하고 소리치다=öfkesini tutamayıp bağırmak;화를 참다=öfkesini tutmak
-시선을 신경 쓰다|başkalarının bakışını dert etmek|남의 시선을 너무 신경 쓰다=başkalarının ne düşündüğünü çok dert etmek;시선을 느끼다=bakışları hissetmek
+시선을 신경 쓰다|başkalarının bakışını dert etmek|남의 시선을 너무 신경 쓰다=başkalarının ne düşündüğünü çok dert etmek;주변의 시선을 신경 쓰다=çevrenin bakışlarını önemsemek
 믿기지 않다|inanılmaz gelmek|합격했다는 게 믿기지 않다=sınavı geçtiğine inanamamak;믿기지 않는 일=inanılmaz olay
 그립다|özlemek|고향이 그립다=memleketi özlemek;그리운 사람=özlenen kişi
 홀가분하다|ferahlamak, yükten kurtulmak|시험이 끝나서 홀가분하다=sınav bittiği için rahatlamak;홀가분한 마음=rahatlamış gönül
-시원섭섭하다|hem rahatlamış hem hüzünlü olmak|졸업해서 시원섭섭하다=mezun olunca hem sevinçli hem hüzünlü olmak;이사 가서 시원섭섭하다=taşınınca buruk hissetmek
-눈물이 앞을 가리다|gözyaşları gözünü perdelemek|이별에 눈물이 앞을 가리다=ayrılıkta gözyaşlarına boğulmak;눈물을 흘리다=gözyaşı dökmek
+시원섭섭하다|hem rahatlamış hem hüzünlü olmak|졸업해서 시원섭섭하다=mezun olunca hem sevinçli hem hüzünlü olmak;이사 가서 시원섭섭하다=taşınınca buruk bir mutluluk yaşamak
+눈물이 앞을 가리다|gözleri yaşlarla dolmak|이별에 눈물이 앞을 가리다=ayrılıkta gözyaşlarına boğulmak;슬픔에 눈물이 앞을 가리다=üzüntüden gözyaşlarına boğulmak
 꿈만 같다|rüya gibi olmak|합격이 꿈만 같다=sınavı kazanmak rüya gibi;꿈만 같은 시간=rüya gibi zaman
 마음이 설레다|heyecanlanmak (tatlı heyecan)|여행을 앞두고 마음이 설레다=seyahat öncesi heyecanlanmak;설레는 첫 만남=heyecanlı ilk buluşma
 몸 둘 바를 모르다|ne yapacağını bilememek (mahcubiyetten)|칭찬을 받아서 몸 둘 바를 모르다=övgüden mahcup olmak;너무 감사해서 몸 둘 바를 모르겠다=öyle minnettarım ki ne diyeceğimi bilemiyorum
 걱정이 앞서다|endişeye kapılmak|새 일을 시작하니 걱정이 앞서다=yeni bir işe başlarken endişeye kapılmak;기대보다 걱정이 앞서다=heyecandan çok endişe duymak
-부담스럽다|yük gibi gelmek, rahatsızlık vermek|기대가 부담스럽다=beklentilerin baskı yapması
+부담스럽다|yük gibi gelmek, rahatsızlık vermek|기대가 부담스럽다=beklentilerin baskı yapması;책임이 부담스럽다=sorumluluk ağır gelmek
 마음이 따뜻해지다|içi ısınmak|이야기를 듣고 마음이 따뜻해지다=hikâyeyi dinleyince içi ısınmak;따뜻한 위로=sıcak teselli
 결심|karar, azim|결심을 하다=karar vermek;굳은 결심=kesin karar
 슬프다|üzgün olmak|마음이 슬프다=içi hüzünlü olmak;슬픈 영화=hüzünlü film
@@ -85,7 +85,7 @@
 감정|duygu|감정을 표현하다=duygularını ifade etmek;감정이 풍부하다=duygusal olmak
 감정적|duygusal|감정적으로 대하다=duygusal davranmak;감정적인 반응=duygusal tepki
 무관심|ilgisizlik|정치에 무관심하다=siyasete ilgisiz olmak;무관심한 태도=ilgisiz tavır
-불행|mutsuzluk|불행한 사고=talihsiz kaza;불행 중 다행=kötünün iyisi
+불행|mutsuzluk, talihsizlik, bahtsızlık|불행을 겪다=talihsizlik yaşamak;불행 중 다행=kötünün iyisi
 서운하다|kırılmak, gücenmek|친구에게 서운하다=arkadaşına kırılmak;서운한 마음=kırgın bir his
 허무하다|anlamsız, boş gelmek|인생이 허무하다=hayat anlamsız gelmek;허무한 결말=boş, hüzünlü bir son
 들뜨다|heyecanlanmak, içi kıpır kıpır olmak|마음이 들뜨다=içi kıpır kıpır olmak;여행 생각에 들뜨다=yolculuk düşüncesiyle heyecanlanmak
