@@ -1127,7 +1127,7 @@ function renderQuestionText(){
  else if(state.kind==='ch'){k.textContent=L2('⚔️ Meydan okuma','⚔️ 도전장')+' · '+lvName;k.className='qkind'}
  else{k.textContent=(m?t('kBase'):t('kNew'))+' · '+lvName;k.className='qkind'}
  $('qIns').textContent=e.parent?t('qPair'):e.hanja?t('qHanja'):t('qWord');
- $('qWord').textContent=e.ko;if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
+ {const qp=$('qPic'),pc=!e.parent&&typeof SOKPIC!=='undefined'&&SOKPIC[e.ko];if(qp){qp.innerHTML=pc||'';qp.hidden=!pc}}$('qWord').textContent=e.ko;if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
 }
 function tick(){
  if(!state||state.phase!=='q'||!$('mLv').hidden)return;
@@ -1203,7 +1203,7 @@ function renderCard(){
  $('cProg').style.width=(deck.i/deck.list.length*100)+'%';
  const base=w.parent||w;
  $('cUnit').textContent=w.parent?t('kPairRev'):`${lvById(base.grp).name} · ${t('unitN',base.unit)}`;
- $('cFront').textContent=w.ko;if(w.hz)$('cFront').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);$('cFront').classList.toggle('long',w.ko.length>6);
+ $('cFront').textContent=w.ko;if(typeof SOKPIC!=='undefined'&&SOKPIC[w.ko])$('cFront').insertAdjacentHTML('afterbegin',`<span class="qpic cpic">${SOKPIC[w.ko]}</span>`);if(w.hz)$('cFront').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);$('cFront').classList.toggle('long',w.ko.length>6);
  $('cBackKo').innerHTML=`<span>${esc(w.ko)}</span><button class="say sm" data-say="${esc(w.id)}" aria-label="${esc(t('listen'))}">${SPK}</button>`;
  $('cBackTr').textContent=w.tr;
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
@@ -1433,6 +1433,81 @@ return{
  ${cat(238,178,1.15)}
  <text x="160" y="128" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="30" fill="#e8453c">≠</text>
  <g transform="translate(112 104)"><path d="M0 0 q4 6 0 12 q-6 -2 -4 -8Z" fill="#7ac2f0" stroke="${O}" stroke-width="1.4"/></g>`)
+}})();
+// 속담 resimleri (kendi çizimimiz, SVG 320×200) — kahraman: Deongi
+const SOKPIC=(()=>{const O='#4a3220',S=(id,b)=>`<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><defs>
+<radialGradient id="${id}s" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#e2bd86"/><stop offset=".6" stop-color="#b98b55"/><stop offset="1" stop-color="#8f6638"/></radialGradient>
+<linearGradient id="${id}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcf7"/><stop offset="1" stop-color="#eaf7ff"/></linearGradient>
+<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd36f"/><stop offset="1" stop-color="#6fae4a"/></linearGradient>
+<radialGradient id="${id}c" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffc27a"/><stop offset="1" stop-color="#e9883a"/></radialGradient></defs><clipPath id="${id}r"><rect width="320" height="200" rx="16"/></clipPath><g clip-path="url(#${id}r)">${b}</g></svg>`,
+ // Deongi: (x,y)=ayak ortası, s=ölçek, e=ifade
+ D=(id,x,y,s,e,extra='')=>{const eye={happy:`<path d="M-12 -31 q4 -5 8 0 M4 -31 q4 -5 8 0" stroke="#2b2018" stroke-width="2.6" fill="none"/>`,
+   tired:`<path d="M-12 -30 h8 M4 -30 h8" stroke="#2b2018" stroke-width="2.6"/><path d="M-12 -33 q4 -2 8 0 M4 -33 q4 -2 8 0" stroke="#2b2018" stroke-width="1.6" fill="none" opacity=".6"/>`,
+   sleep:`<path d="M-12 -30 q4 3 8 0 M4 -30 q4 3 8 0" stroke="#2b2018" stroke-width="2.4" fill="none"/>`,
+   ask:`<ellipse cx="-8" cy="-31" rx="2.6" ry="3.4" fill="#2b2018"/><ellipse cx="8" cy="-31" rx="2.6" ry="3.4" fill="#2b2018"/><circle cx="-7" cy="-32.5" r="1" fill="#fff"/><circle cx="9" cy="-32.5" r="1" fill="#fff"/>`,
+   norm:`<circle cx="-8" cy="-31" r="2.8" fill="#2b2018"/><circle cx="8" cy="-31" r="2.8" fill="#2b2018"/><circle cx="-7" cy="-32.2" r="1" fill="#fff"/><circle cx="9" cy="-32.2" r="1" fill="#fff"/>`}[e]||'';
+  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="1" rx="24" ry="4.5" fill="#000" opacity=".15"/>${extra.split('|')[0]||''}
+  <path d="M0 -60 C22 -60 30 -32 28 -19 C26 -5 15 0 0 0 C-15 0 -26 -5 -28 -19 C-30 -32 -22 -60 0 -60Z" fill="url(#${id}s)" stroke="${O}" stroke-width="2.6"/>
+  <path d="M-3 -56 Q-17 -32 -6 -5" stroke="#f1dcb2" stroke-width="4.2" fill="none" opacity=".75"/>${eye}
+  <ellipse cx="-17" cy="-23" rx="4.6" ry="2.6" fill="#f08f80" opacity=".55"/><ellipse cx="17" cy="-23" rx="4.6" ry="2.6" fill="#f08f80" opacity=".55"/>
+  <path d="M0 -23 C-6 -29 -16 -28 -21 -21 C-23 -17 -19 -14 -17 -18 C-13 -23 -6 -21 0 -19 C6 -21 13 -23 17 -18 C19 -14 23 -17 21 -21 C16 -28 6 -29 0 -23Z" fill="#3a2416"/>${extra.split('|')[1]||''}</g>`},
+ cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".95"><circle cx="0" cy="0" r="12"/><circle cx="14" cy="-6" r="15"/><circle cx="30" cy="0" r="11"/><rect x="0" y="0" width="30" height="11" rx="5"/></g>`,
+ star=(x,y,s,c='#ffd54a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -9 L2.6 -2.8 L9 -2.4 L4 1.9 L5.6 8.6 L0 5 L-5.6 8.6 L-4 1.9 L-9 -2.4 L-2.6 -2.8Z" fill="${c}" stroke="${O}" stroke-width="1.4"/>`,
+ bird=(x,y,c,c2,flip)=>`<g transform="translate(${x} ${y})${flip?' scale(-1 1)':''}"><path d="M-17 2 Q-30 -4 -29 -14 Q-20 -10 -12 -4Z" fill="${c2}" stroke="${O}" stroke-width="2"/>
+  <ellipse cx="0" cy="0" rx="18" ry="15" fill="${c}" stroke="${O}" stroke-width="2.4"/><ellipse cx="3" cy="5" rx="10" ry="7.5" fill="#fff7e8"/><path d="M-10 -2 Q-4 8 6 2 Q-2 -6 -10 -2Z" fill="${c2}" stroke="${O}" stroke-width="1.8"/>
+  <path d="M15 -5 L27 -2 L15 2Z" fill="#f6a623" stroke="${O}" stroke-width="1.8"/><path d="M4 -9 l6 6 M10 -9 l-6 6" stroke="#2b2018" stroke-width="2.2"/><ellipse cx="11" cy="1" rx="3" ry="2" fill="#f08f80" opacity=".6"/>
+  <path d="M-5 14 v6 m-3 0 h6 M5 14 v6 m-3 0 h6" stroke="#f6a623" stroke-width="2"/></g>`,
+ cat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="1" rx="26" ry="4.5" fill="#000" opacity=".15"/>
+  <path d="M18 -6 Q44 -10 40 -34 Q38 -44 30 -40 Q36 -24 16 -18Z" fill="url(#__c)" stroke="${O}" stroke-width="2.2"/>
+  <path d="M-22 0 Q-26 -36 0 -40 Q26 -36 22 0Z" fill="url(#__c)" stroke="${O}" stroke-width="2.4"/><path d="M-8 -2 Q0 -24 8 -2Z" fill="#fff3e0"/>
+  <path d="M-21 -54 L-18 -80 L-2 -66Z M21 -54 L18 -80 L2 -66Z" fill="url(#__c)" stroke="${O}" stroke-width="2.4"/><path d="M-17 -60 L-16 -73 L-8 -66Z M17 -60 L16 -73 L8 -66Z" fill="#f7b8ae"/>
+  <ellipse cx="0" cy="-50" rx="26" ry="22" fill="url(#__c)" stroke="${O}" stroke-width="2.4"/><path d="M-6 -71 q2 6 0 10 M0 -72 v10 M6 -71 q-2 6 0 10" stroke="#c96a26" stroke-width="2.6" fill="none"/>
+  <path d="M-15 -52 q4 -5 8 0 M7 -52 q4 -5 8 0" stroke="#2b2018" stroke-width="2.6" fill="none"/><path d="M-3 -44 h6 l-3 3.4Z" fill="#e0707a"/><path d="M0 -40.6 q-4 4 -8 2 M0 -40.6 q4 4 8 2" stroke="#2b2018" stroke-width="1.8" fill="none"/>
+  <path d="M-30 -46 l12 2 M-30 -40 l12 0 M30 -46 l-12 2 M30 -40 l-12 0" stroke="${O}" stroke-width="1.4" opacity=".6"/><ellipse cx="-15" cy="-41" rx="4" ry="2.4" fill="#f08f80" opacity=".6"/><ellipse cx="15" cy="-41" rx="4" ry="2.4" fill="#f08f80" opacity=".6"/>
+  <path d="M-14 0 v-10 M14 0 v-10" stroke="${O}" stroke-width="2"/></g>`,
+ bubble=(x,y,w,h,tx,ty,body)=>`<g><path d="M${x+12} ${y} H${x+w-12} Q${x+w} ${y} ${x+w} ${y+12} V${y+h-12} Q${x+w} ${y+h} ${x+w-12} ${y+h} H${tx+10} L${tx} ${ty} L${tx-6} ${y+h} H${x+12} Q${x} ${y+h} ${x} ${y+h-12} V${y+12} Q${x} ${y} ${x+12} ${y}Z" fill="#fff" stroke="${O}" stroke-width="2.4"/>${body}</g>`;
+return{
+'가는 말이 고와야 오는 말이 곱다':S('pa',`<defs><radialGradient id="__c" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffc27a"/><stop offset="1" stop-color="#e9883a"/></radialGradient></defs>
+ <rect width="320" height="200" fill="#fdeef2"/><path d="M0 156 H320 V200 H0Z" fill="#f4d6a8"/><path d="M0 156 H320" stroke="#d8b37c" stroke-width="2"/>
+ ${[[30,30],[290,24],[160,18]].map(([x,y])=>`<path transform="translate(${x} ${y}) scale(.6)" d="M0 6 C-10 -4 -16 6 0 16 C16 6 10 -4 0 6Z" fill="#f7a8bd"/>`).join('')}
+ ${bubble(14,22,120,56,74,90,`<g transform="translate(46 50)"><path d="M0 -2 l-6 18 M0 -2 l6 18" stroke="#5e9a3c" stroke-width="2.4"/>${[0,72,144,216,288].map(a=>`<ellipse cx="${(Math.cos(a*Math.PI/180)*7).toFixed(1)}" cy="${(-6+Math.sin(a*Math.PI/180)*7).toFixed(1)}" rx="6" ry="6" fill="#f6b7c8" stroke="${O}" stroke-width="1.4"/>`).join('')}<circle cy="-6" r="4" fill="#ffd54a" stroke="${O}" stroke-width="1.4"/></g><text x="98" y="60" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="22" fill="#e8607a">♪</text>`)}
+ ${bubble(186,22,120,56,246,90,`<g transform="translate(228 52)"><path d="M0 8 C-16 -6 -24 8 0 22 C24 8 16 -6 0 8Z" transform="translate(0 -12)" fill="#e8453c" stroke="${O}" stroke-width="2"/></g><g transform="translate(268 48)"><path d="M0 8 C-10 -2 -15 6 0 15 C15 6 10 -2 0 8Z" transform="translate(0 -6)" fill="#f7a8bd" stroke="${O}" stroke-width="1.6"/></g>`)}
+ ${D('pa',84,180,1.15,'happy',`|<path d="M24 -30 Q38 -36 44 -46" stroke="${O}" stroke-width="5"/><circle cx="45" cy="-48" r="5" fill="#e2bd86" stroke="${O}" stroke-width="2"/><path d="M-5 -12 q5 4 10 0" stroke="#2b2018" stroke-width="2" fill="none"/>`)}
+ ${cat(240,180,1.1)}<path d="M150 120 q10 -8 20 0" stroke="#e8607a" stroke-width="2.6" fill="none"/><path d="M146 134 q14 -10 28 0" stroke="#e8607a" stroke-width="2.6" fill="none" opacity=".6"/>`),
+'금강산도 식후경':S('pb',`<rect width="320" height="200" fill="url(#pbk)"/>
+ <path d="M0 120 L40 70 L62 96 L96 40 L126 84 L150 58 L190 112 L220 64 L252 100 L286 52 L320 98 V200 H0Z" fill="#8fb4d6"/><path d="M0 140 L50 100 L84 124 L124 86 L164 128 L206 92 L250 130 L290 96 L320 120 V200 H0Z" fill="#6f9fc8"/>
+ <path d="M90 46 l6 -6 l6 6 M216 70 l4 -6 l4 6 M280 58 l5 -6 l5 6" stroke="#fff" stroke-width="3" fill="none"/>
+ <path d="M0 160 Q160 146 320 160 V200 H0Z" fill="url(#pbg)"/>
+ <g transform="translate(222 170)"><ellipse cx="0" cy="6" rx="40" ry="6" fill="#000" opacity=".12"/><path d="M-36 -10 H36 L30 8 Q0 16 -30 8Z" fill="#fff" stroke="${O}" stroke-width="2.4"/><path d="M-36 -10 Q0 -22 36 -10" fill="#fff" stroke="${O}" stroke-width="2.4"/><path d="M-28 -12 Q0 -30 28 -12Z" fill="#fffdf6" stroke="${O}" stroke-width="2"/><path d="M-30 0 H30" stroke="#3f6fa8" stroke-width="3"/><path d="M-6 -30 q-4 -10 2 -18 M6 -30 q-4 -10 2 -18" stroke="#c3cad6" stroke-width="2.4" fill="none"/></g>
+ <g transform="translate(250 154) rotate(-70)"><rect x="-2" y="-34" width="4" height="44" rx="2" fill="#a8693a" stroke="${O}" stroke-width="1"/><rect x="5" y="-34" width="4" height="44" rx="2" fill="#a8693a" stroke="${O}" stroke-width="1"/></g>
+ ${D('pb',120,182,1.15,'ask',`|<path d="M24 -26 Q44 -26 62 -30" stroke="${O}" stroke-width="5"/><circle cx="64" cy="-31" r="5" fill="#e2bd86" stroke="${O}" stroke-width="2"/><path d="M-5 -12 q5 5 10 0 Z" fill="#c0504a"/>`)}
+ <g font-family="sans-serif" font-weight="900" fill="#c9653a"><text x="16" y="122" font-size="14">꼬르륵</text></g><path d="M40 130 q8 6 0 12 q8 6 0 12" stroke="#c9653a" stroke-width="2" fill="none"/>`).replace('<defs>','<defs><linearGradient id="pbk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#fff3df"/></linearGradient><linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd36f"/><stop offset="1" stop-color="#6fae4a"/></linearGradient>'),
+'시작이 반이다':S('pc',`<rect width="320" height="200" fill="url(#pck)"/>${cloud(40,36,.9)}${cloud(220,28,.75)}
+ <path d="M0 150 H320 V200 H0Z" fill="#d9a76a"/><path d="M0 150 H320" stroke="${O}" stroke-width="2"/>
+ ${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*40+6}" y="168" width="22" height="5" rx="2.5" fill="#fff" opacity=".7"/>`).join('')}
+ <g transform="translate(70 150)"><rect x="-3" y="-60" width="6" height="60" fill="#8a96a8" stroke="${O}" stroke-width="1.6"/><rect x="3" y="-60" width="56" height="20" fill="#fff" stroke="${O}" stroke-width="2"/><text x="31" y="-45" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="12" fill="#e8453c">START</text></g>
+ <g transform="translate(292 150)"><rect x="-2.5" y="-88" width="5" height="88" fill="#8a96a8" stroke="${O}" stroke-width="1.4"/><path d="M2.5 -88 h22 v14 h-22Z" fill="#3f8a5a" stroke="${O}" stroke-width="1.6"/>${[0,1,2].map(i=>`<rect x="${2.5+i*7.3}" y="-88" width="3.7" height="7" fill="#fff"/>`).join('')}</g>
+ <g transform="translate(110 22)"><rect x="0" y="0" width="150" height="22" rx="11" fill="#fff" stroke="${O}" stroke-width="2.2"/><rect x="3" y="3" width="72" height="16" rx="8" fill="#ffd54a"/><text x="75" y="16" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="13" fill="${O}">50%</text></g>
+ <path d="M150 50 v10 m-5 -5 l5 5 l5 -5" stroke="${O}" stroke-width="2" fill="none" opacity=".6"/>
+ ${D('pc',118,176,1.1,'happy',`<path d="M-10 -2 L-26 10 M10 -2 L22 12" stroke="${O}" stroke-width="5"/>|<path d="M-24 -30 Q-38 -40 -44 -30" stroke="${O}" stroke-width="5"/><path d="M24 -30 Q38 -20 46 -28" stroke="${O}" stroke-width="5"/><path d="M-5 -12 q5 4 10 0" stroke="#2b2018" stroke-width="2" fill="none"/>`)}
+ <path d="M76 130 h-20 M80 144 h-26 M78 116 h-14" stroke="#fff" stroke-width="3"/>`).replace('<defs>','<defs><linearGradient id="pck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcf7"/><stop offset="1" stop-color="#eaf7ff"/></linearGradient>'),
+'티끌 모아 태산':S('pd',`<rect width="320" height="200" fill="#fff4dc"/>
+ ${[[260,40],[230,60],[290,70]].map(([x,y])=>star(x,y,.6,'#ffe7a0')).join('')}
+ <path d="M0 170 H320 V200 H0Z" fill="#e6cb98"/>
+ <g transform="translate(212 170)">${(()=>{let o='';const rows=[9,8,7,6,5,4,3,2,1];rows.forEach((n,r)=>{for(let k=0;k<n;k++){const x=(k-(n-1)/2)*17,y=-r*11;o+=`<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="${(k+r)%3?'#f5c542':'#e9ac2c'}" stroke="${O}" stroke-width="1.6"/>`}});return o})()}</g>
+ <g transform="translate(209 82)"><path d="M3 0 v-22" stroke="${O}" stroke-width="1.6"/><path d="M3 -22 l14 5 l-14 5Z" fill="#e8453c" stroke="${O}" stroke-width="1.4"/><path d="M0 0 l0 0" fill="#e8453c" stroke="${O}" stroke-width="1.4"/><path d="M-4 0 h16" stroke="${O}" stroke-width="1.4"/></g>
+ <g transform="translate(160 62)"><ellipse rx="9" ry="9" fill="#f5c542" stroke="${O}" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="10" fill="${O}">₩</text></g><path d="M172 54 l6 -4 M174 62 h7 M172 70 l6 4" stroke="#e9ac2c" stroke-width="2"/>
+ ${D('pd',92,182,1.15,'happy',`|<path d="M24 -34 Q44 -56 52 -96" stroke="${O}" stroke-width="5"/><circle cx="53" cy="-99" r="5" fill="#e2bd86" stroke="${O}" stroke-width="2"/><path d="M-5 -12 q5 4 10 0" stroke="#2b2018" stroke-width="2" fill="none"/>`)}
+ <g transform="translate(36 182)"><ellipse cx="0" cy="-12" rx="20" ry="15" fill="#f7a8bd" stroke="${O}" stroke-width="2.2"/><rect x="-5" y="-29" width="10" height="3" rx="1.5" fill="${O}"/><circle cx="12" cy="-15" r="1.8" fill="${O}"/><ellipse cx="19" cy="-11" rx="4" ry="3.4" fill="#f48ba6" stroke="${O}" stroke-width="1.6"/><path d="M-12 1 v-4 M10 1 v-4" stroke="${O}" stroke-width="3"/></g>`),
+'누워서 떡 먹기':S('pe',`<rect width="320" height="200" fill="#e9f4fb"/><circle cx="272" cy="40" r="20" fill="#ffe08a"/>${cloud(50,40,.9)}
+ <path d="M0 150 Q160 138 320 150 V200 H0Z" fill="#9fd36f"/>
+ <g transform="translate(160 168)"><path d="M-120 0 H120 L110 14 H-110Z" fill="#e8705a" stroke="${O}" stroke-width="2.4"/><path d="M-100 0 v14 M-60 0 v14 M-20 0 v14 M20 0 v14 M60 0 v14 M100 0 v14" stroke="#fff" stroke-width="3" opacity=".6"/></g>
+ <g transform="translate(250 162)"><ellipse rx="22" ry="10" fill="#f5e6c8" stroke="${O}" stroke-width="2"/><path d="M-14 -4 q14 -10 28 0" fill="#fff" stroke="${O}" stroke-width="1.6"/></g>
+ <g transform="translate(92 154)"><ellipse rx="26" ry="12" fill="#fff" stroke="${O}" stroke-width="2.2"/><path d="M-18 -2 h36" stroke="#e3e8ef" stroke-width="2"/></g>
+ <g transform="translate(130 170) rotate(-24)">${D('pe',0,0,1.12,'happy',`|<path d="M-5 -12 q5 5 10 0Z" fill="#c0504a"/>`)}</g>
+ <path d="M152 140 Q176 124 190 100" stroke="${O}" stroke-width="5" fill="none"/><circle cx="191" cy="98" r="5" fill="#e2bd86" stroke="${O}" stroke-width="2"/>
+ <g transform="translate(196 74) rotate(30)"><rect x="-1.5" y="-26" width="3" height="40" fill="#a8693a"/><ellipse cy="-20" rx="9" ry="6" fill="#fff" stroke="${O}" stroke-width="1.8"/><ellipse cy="-8" rx="9" ry="6" fill="#f6b7c8" stroke="${O}" stroke-width="1.8"/><ellipse cy="4" rx="9" ry="6" fill="#a8d98a" stroke="${O}" stroke-width="1.8"/></g>
+ <g font-family="sans-serif" font-weight="900" fill="#3f6fa8"><text x="224" y="96" font-size="14">♪</text><text x="238" y="80" font-size="18">♫</text></g>`)
 }})();
 // Premium yazma konuları: şimdilik yalnızca ücretsiz deneme (3 deyim), gerisi kilitli
 const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]}];
@@ -1841,7 +1916,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.87','2026-12-10',{tr:['Atasözleri yenilendi: 5 ücretsiz atasözü, örnek cümlelerle (tam pakette 142)'],ko:['속담 개편: 무료 5개와 예문 (전체 버전 142개)']}],
+ ['9.87','2026-12-10',{tr:['Atasözleri yenilendi: 5 ücretsiz atasözü, Deongi resimleri ve örnek cümlelerle (tam pakette 142)'],ko:['속담 개편: 무료 5개, 덩이 그림과 예문 (전체 버전 142개)']}],
  ['9.86','2026-12-10',{tr:['Yeni görünüm: alt sekmeler düzenlendi, deyim resimleri yenilendi (Deongi ile), yazma ekranı sadeleşti'],ko:['화면 정리: 하단 탭 다듬기, 사자성어 그림 새로 그림(덩이 등장), 쓰기 화면 깔끔하게']}],
  ['9.85','2026-12-09',{tr:['Yeni düzen: alt sekmeler (Ana sayfa · Kelime · Yazma · Dilbilgisi · Daha fazla). Deongi ana sayfada büyük kaldı, dilbilgisi paketleri yakında'],ko:['새 화면 구성: 하단 탭 (홈 · 단어 · 쓰기 · 문법 · 더보기). 홈은 덩이 화면을 크게, 문법 팩은 곧 공개']}],
  ['9.84','2026-12-09',{tr:["Yazma: Ücretsiz / Premium sekmeleri. Premium'da deyim (사자성어) yazma — 3 ücretsiz deneme, resimli"],ko:['쓰기: 무료/프리미엄 탭. 프리미엄에 그림과 함께 사자성어 쓰기 무료 체험 3개']}],
