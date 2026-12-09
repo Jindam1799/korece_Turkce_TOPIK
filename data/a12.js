@@ -480,7 +480,7 @@ KTX|Kore hızlı treni|KTX를 타다=KTX’ye binmek;KTX로 부산에 가다=KTX
 관광버스|tur otobüsü|관광버스를 타다=tur otobüsüne binmek;관광버스 기사=tur otobüsü şoförü
 시외버스|şehirlerarası otobüs|시외버스를 타다=şehirlerarası otobüse binmek;시외버스 터미널=şehirlerarası otobüs terminali
 시내버스|şehir içi otobüs|시내버스를 타다=şehir içi otobüse binmek;시내버스 노선=şehir içi otobüs hattı
-모노레일|monoray|모노레일을 타다=monoraya binmek;모노레일 역=monoray istasyonu
+모노레일|monoray (tek raylı tren)|모노레일을 타다=monoraya binmek;모노레일 역=monoray istasyonu
 케이블카|teleferik|케이블카를 타다=teleferiğe binmek;케이블카에서 보는 경치=teleferikten görülen manzara
 페리|feribot|페리를 타다=feribota binmek;페리로 섬에 가다=feribotla adaya gitmek
 헬리콥터|helikopter|헬리콥터를 타다=helikoptere binmek;구조 헬리콥터=kurtarma helikopteri
@@ -553,7 +553,7 @@ KTX|Kore hızlı treni|KTX를 타다=KTX’ye binmek;KTX로 부산에 가다=KTX
 사찰|Budist manastırı, tapınak|사찰을 방문하다=tapınağı ziyaret etmek;오래된 사찰=eski tapınak
 미용실|kuaför salonu|미용실에 가다=kuaföre gitmek;미용실에서 머리를 자르다=kuaförde saç kestirmek
 세탁소|kuru temizleme|세탁소에 맡기다=kuru temizlemeciye vermek;세탁소에서 찾다=kuru temizlemeciden almak
-꽃집|çiçekçi|꽃집에서 꽃을 사다=çiçekçiden çiçek almak;꽃집 주인=çiçekçi
+꽃집|çiçekçi|꽃집에서 꽃을 사다=çiçekçiden çiçek almak;꽃집 주인=çiçekçi dükkanı sahibi
 서점|kitabevi|서점에서 책을 사다=kitapçıdan kitap almak;온라인 서점=çevrimiçi kitapçı
 문구점|kırtasiye|문구점에서 공책을 사다=kırtasiyeden defter almak;학교 앞 문구점=okulun önündeki kırtasiye
 PC방|internet kafe|PC방에 가다=internet kafeye gitmek;PC방에서 게임하다=internet kafede oyun oynamak
@@ -684,7 +684,7 @@ PC방|internet kafe|PC방에 가다=internet kafeye gitmek;PC방에서 게임하
 맛|tat|맛이 있다=lezzetli olmak;맛을 보다=tadına bakmak
 사이다|gazoz|사이다를 마시다=gazoz içmek;시원한 사이다=soğuk gazoz
 간장|soya sosu|간장을 넣다=soya sosu koymak;간장 치킨=soya soslu tavuk
-고추장|acı biber salçası|고추장을 넣다=biber salçası koymak;고추장 볶음=salçalı kavurma
+고추장|acı biber salçası|고추장을 넣다=biber salçası koymak;고추장 볶음=biber salçalı kavurma
 된장|soya fasulyesi ezmesi|된장을 넣다=soya ezmesi koymak;된장 냄새=soya ezmesi kokusu
 후추|karabiber|후추를 뿌리다=karabiber serpmek;소금과 후추=tuz ve karabiber
 김치찌개|kimçi güveci|김치찌개를 끓이다=kimçi güveci pişirmek;매운 김치찌개=acılı kimçi güveci
@@ -932,7 +932,7 @@ PC방|internet kafe|PC방에 가다=internet kafeye gitmek;PC방에서 게임하
 해변|sahil|해변을 걷다=sahilde yürümek;해변에서 놀다=sahilde eğlenmek
 바다|deniz|바다에서 수영하다=denizde yüzmek;바다가 보이다=deniz görünmek
 피아노|piyano|피아노를 치다=piyano çalmak;피아노 학원=piyano kursu
-기타|gitar|기타를 치다=gitar çalmak;기타 등등=ve benzerleri
+기타|gitar|기타를 치다=gitar çalmak;기타를 사다=gitar satın almak
 바이올린|keman|바이올린을 켜다=keman çalmak;바이올린 연주=keman dinletisi
 #문화와 공연 (kültür ve gösteri)
 문화|kültür|한국 문화=Kore kültürü;문화 차이=kültür farkı

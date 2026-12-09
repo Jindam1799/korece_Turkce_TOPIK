@@ -1,90 +1,12 @@
 # 검수 반영 보고서 (2026-12-09)
 
-파일: /tmp/m3.json
-맞음 0 · 고침 80 · 뺌 2
+파일: /tmp/m4.json
+맞음 0 · 고침 4 · 뺌 0
 
 
 ## A1-A2
 
-- ✏️ **유아**: küçük çocuk → küçük çocuk (okul öncesi)
-- ✏️ **형제자매**: kardeşler → kardeşler (erkek ve kız)
-- ✏️ **대화**: sohbet, konuşma → sohbet, konuşma
-- ✏️ **오답**: yanlış cevap → yanlış cevap
-- ✏️ **방학**: tatil → tatil (okul)
-- ✏️ **추석**: Kore hasat bayramı → Kore hasat bayramı (Chuseok)
-- ✏️ **앞으로**: ileriye → bundan sonra, gelecekte, ileride
-- ✏️ **승차권**: biniş bileti → biniş bileti (ulaşım)
-- ✏️ **버스 터미널**: otobüs terminali → otobüs terminali
-- ✏️ **인도**: kaldırım → kaldırım, yaya yolu
-- ✏️ **시내**: şehir merkezi → şehir merkezi
-- ✏️ **상점**: mağaza → mağaza, satış yeri
-- ✏️ **경찰서**: polis merkezi → polis merkezi, karakol
-- ✏️ **음식점**: yemek yeri → yemek yeri, lokanta
-- ✏️ **빌라**: apartman tipi konut → birkaç katlı, müstakil veya az daireli konut tipi
-- ✏️ **펜션**: tatil evi → tatil evi, pansiyon
-- ✏️ **차**: çay → çay
-- ✏️ **포장**: paketleme → paketleme, ambalaj, paket
-- ✏️ **신어 보다**: denemek (ayakkabı) → denemek (ayakkabı vb.)
-- ✏️ **입어 보다**: denemek (kıyafet) → denemek (kıyafet)
-- ✏️ **휴지통**: çöp kovası → çöp kovası
-- ✏️ **코트**: kaban → kaban, palto
-- ✏️ **잠옷**: pijama → pijama
-- ✏️ **반지**: yüzük → yüzük
-- ✏️ **팔찌**: bileklik → bileklik, bilezik
-- ✏️ **열**: ateş → ateş
-- ✏️ **상처**: yara → yara, yaralanma
-- ✏️ **검사**: test, muayene → test, muayene
-- ✏️ **통증**: ağrı → ağrı, acı hiddi
-- ✏️ **운동**: egzersiz, spor → egzersiz, spor
-- ✏️ **작품**: eser → eser
-- ✏️ **기분이 풀리다**: sakinleşmek, morali düzelmek → sakinleşmek, morali düzelmek
-- ✏️ **계산하다**: hesap ödemek → hesap yapmak, ödeme yapmak
-- ✏️ **꾸미다**: süslenmek → süslemek, dekore etmek
-- ✏️ **운동하다**: egzersiz yapmak → egzersiz yapmak
-- ✏️ **불편하다**: rahatsız hissetmek → rahatsız hissetmek
-- ✏️ **비슷하다**: benzer olmak → benzer olmak
-- ✏️ **불친절하다**: kaba → kaba, nezaketsiz olmak
-- ✏️ **맵다**: acı (biberli) → acı (baharatlı)
-- ✏️ **쓰다**: acı (tat) → acı (tat)
-- ✏️ **뜨겁다**: sıcak → sıcak
-- ✏️ **뚱뚱하다**: şişman → şişman, kilolu olmak
-- ✏️ **건강하다**: sağlıklı → sağlıklı
-- ✏️ **단정하다**: düzenli, bakımlı → düzenli, bakımlı
-- ✏️ **불행하다**: mutsuz → mutsuz, talihsiz, bahtsız olmak
-- ✏️ **불안하다**: huzursuz → huzursuz, endişeli, kaygılı
-- ✏️ **매우**: çok → çok, oldukça
-- ✏️ **그래도**: yine de → yine de
-- ✏️ **안녕히 가세요**: hoşça kalın (giden kişiye) → hoşça kalın (giden kişiye)
-- ✏️ **안녕히 계세요**: hoşça kalın (kalan kişiye) → hoşça kalın (kalan kişiye)
-- ✏️ **죄송합니다**: özür dilerim → özür dilerim
-- ✏️ **괜찮아요**: sorun değil, iyiyim → sorun değil, iyiyim
-- ✏️ **네, 맞아요**: evet, doğru → evet, doğru
-- ✏️ **아니요, 아니에요**: hayır, değil → hayır, değil
-- ✏️ **잘 모르겠어요**: pek bilmiyorum → pek bilmiyorum
-- ✏️ **알겠어요**: anladım → anladım
-- ✏️ **이해했어요**: anladım → anladım
-- ✏️ **다시 말해 주세요**: tekrar söyler misiniz? → tekrar söyler misiniz?
-- ✏️ **천천히 말해 주세요**: yavaş konuşur musunuz? → yavaş konuşur musunuz?
-- ✏️ **무슨 뜻이에요?**: ne demek? → ne demek?
-- ✏️ **어떻게 해요?**: nasıl yapılıyor? → nasıl yapılıyor?
-- ✏️ **어떻게 생각해요?**: ne düşünüyorsunuz? → ne düşünüyorsunuz?
-- ✏️ **왜 그래요?**: neden öyle?, ne oldu? → Neden böyle?, Neyiniz var?
-- ✏️ **무슨 일이에요?**: ne oldu? → ne oldu?
-- ✏️ **뭐 하고 있어요?**: ne yapıyorsunuz? → ne yapıyorsunuz?
-- ✏️ **어디에 있어요?**: nerede? → nerede?
-- ✏️ **어디에 가요?**: nereye gidiyorsunuz? → nereye gidiyorsunuz?
-- 🗑 **언제 만나요?** (ne zaman buluşuyoruz?)
-- ✏️ **얼마예요?**: ne kadar? → ne kadar?
-- ✏️ **몇 시예요?**: saat kaç? → saat kaç?
-- ✏️ **누구예요?**: kim? → kim?
-- ✏️ **뭐예요?**: ne? → ne?
-- 🗑 **괜찮으세요?** (iyi misiniz?)
-- ✏️ **잠깐만요**: bir dakika → bir dakika
-- ✏️ **잠시만 기다려 주세요**: biraz bekler misiniz? → biraz bekler misiniz?
-- ✏️ **조심하세요**: dikkat edin → dikkat edin
-- ✏️ **잘 부탁드립니다**: yardımınızı, desteğinizi rica ederim → yardımınızı, desteğinizi rica ederim
-- ✏️ **오랜만이에요**: uzun zaman oldu → uzun zaman oldu
-- ✏️ **잘 지냈어요?**: iyi miydiniz? → iyi miydiniz?
-- ✏️ **잘 먹겠습니다**: yemeğe başlamadan önce söylenir → iyi yiyeceğim (yemek öncesi söylenir)
-- ✏️ **수고하세요**: kolay gelsin → kolay gelsin
-- ✏️ **또 만나요**: tekrar görüşelim → tekrar görüşelim
+- ✏️ **모노레일**: monoray → monoray (tek raylı tren)
+- ✏️ **꽃집**: çiçekçi → çiçekçi
+- ✏️ **고추장**: acı biber salçası → acı biber salçası
+- ✏️ **기타**: gitar → gitar
