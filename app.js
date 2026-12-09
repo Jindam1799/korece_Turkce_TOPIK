@@ -1719,6 +1719,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.80','2026-12-09',{tr:["A1–A2'deki yeni kelimelere eşdizimler (bonus) eklendi; Aslı kontrol modunda doğruluyor"],ko:['A1–A2 새 단어에 짝꿍어휘(보너스) 추가, Aslı가 kontrol에서 검수 예정']}],
  ['9.79','2026-12-09',{tr:["A1–A2 yeniden düzenlendi (Aslı): 23 kategori, 1428 kelime. Fiiller, sıfatlar ve zarflar-bağlaçlar-ifadeler ayrı kategorilerde; B1–B2'deki tekrarlar kaldırıldı"],ko:['A1–A2 재분류(Aslı): 23개 분류, 1428개. 동사·형용사·부사/접속사/표현은 따로 모음, B1–B2 중복 정리']}],
  ['9.78','2026-12-09',{tr:["Aslı'nın B1–B2 kontrolü uygulandı"],ko:['Aslı의 B1–B2 검수 반영']}],
  ['9.77','2026-12-09',{tr:["Aslı'nın kontrolleri uygulandı: C1–C2 ve diğer seviyelerde anlam ve eşdizim düzeltmeleri"],ko:['Aslı 검수 반영: C1–C2와 다른 단계의 뜻·짝꿍어휘 수정']}],
