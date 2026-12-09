@@ -143,7 +143,7 @@ ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면�
  way:'갈래'}
 };
 TX.ko.route=Object.fromEntries(Object.values(CH.GROWTH).flatMap(g=>g.routes.map(r=>[r.id,r.final])));
-let S={music:true,vol:45,lang:'tr',xp:0,level:1,name:'',pet:'',route:'',branch:'',mem:{},retry:[],lv:LEVELS[0].id,unit:'all',timer:true,size:10,auto:true,best:0,stache:true,voice:'',rate:1};
+let S={music:true,vol:45,lang:'tr',xp:0,level:1,name:'',pet:'',route:'',branch:'',mem:{},retry:[],lv:LEVELS[0].id,unit:'all',timer:true,size:10,auto:false,best:0,stache:true,voice:'',rate:1};
 const S_DEF=JSON.stringify(S),SK='deongeoriForestTR2',SK2=SK+'_yedek',SKR=SK+'_rev';
 // 기록 보호: 저장할 때마다 번호(rev)를 올린다. 오래된 탭은 새 기록을 덮어쓰지 못하고 새 기록을 받아 온다.
 // SK2 = 마지막 저장의 사본. 본 기록이 깨졌거나 옛 버전 탭이 덮어썼으면(번호가 더 낮으면) 사본을 쓴다.
@@ -152,12 +152,13 @@ function readRec(){const p=k=>{try{const o=JSON.parse(lsGet(k)||'null');return o
  const a=p(SK),b=p(SK2);return b&&(!a||(+b.rev||0)>(+a.rev||0))?b:a}
 Object.assign(S,readRec()||{});S.rev=+S.rev||0;
 if(S.size!==0&&S.size!==10)S.size=10;
+if(!S.autoMig){S.auto=false;S.autoMig=1} // 2026-12-10: oyunda ses yalnızca 🔊 düğmesiyle (Ayarlar'dan yeniden açılabilir)
 if(/^B[12]\.[12]$/.test(S.lv)){S.lv='B1-B2';S.unit='all'}
 S.retry=S.retry.filter(id=>BYID.has(id));if(!LEVELS.some(L=>L.id===S.lv))S.lv=LEVELS[0].id;
 function writeRec(o){const js=JSON.stringify(o);localStorage.setItem(SK,js);try{localStorage.setItem(SKR,String(o.rev))}catch(e){}try{localStorage.setItem(SK2,js)}catch(e){try{localStorage.removeItem(SK2)}catch(_){}}}
 // 다른 탭/앱에서 더 새로운 기록이 저장됐으면 가져온다
 function syncRec(){if((+lsGet(SKR)||0)<=S.rev)return false;const o=readRec();if(!o||(+o.rev||0)<=S.rev)return false;
- for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),o);S.retry=(S.retry||[]).filter(id=>BYID.has(id));
+ for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),o);if(!S.autoMig){S.auto=false;S.autoMig=1}S.retry=(S.retry||[]).filter(id=>BYID.has(id));
  for(const k of ['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();
  setTimeout(()=>{try{pickVoice();if(!$('home').hidden)renderHome()}catch(e){}},0);return true}
 const save=()=>{try{if(syncRec())return;S.rev++;writeRec(S);CL_soon()}catch(e){}};
@@ -2035,6 +2036,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.89','2026-12-10',{tr:['Testte kelime artık kendiliğinden okunmuyor; dinlemek için 🔊 düğmesine dokun (istersen Ayarlar → Kelimeyi otomatik oku)'],ko:['퀴즈에서 단어를 자동으로 읽지 않아요. 🔊 버튼을 눌러 들어요 (설정 → 단어 자동 읽기에서 다시 켤 수 있어요)']}],
  ['9.88','2026-12-10',{tr:['Dilbilgisi sekmesi açıldı: ilk 3 yapı ücretsiz (이에요/예요 · 은/는 · 이/가)','Her konu için kısa açıklama ve 4 oyun: ⚡ Hızlı tur, 🧩 Boşluğu doldur, 🧱 Cümle kur, ⭕ Doğru mu?','Karışık 10 soruda yıldız topla; tam paket (234 yapı) yakında'],ko:['문법 탭 오픈: 처음 3개 무료 (이에요/예요 · 은/는 · 이/가)','문법마다 짧은 설명과 게임 4종: ⚡ 스피드, 🧩 빈칸 채우기, 🧱 문장 만들기, ⭕ OX','섞어서 10문제로 별 모으기, 전체 팩(234개)은 곧 공개']}],
  ['9.87','2026-12-10',{tr:['Atasözleri yenilendi: 5 ücretsiz atasözü, Deongi resimleri ve örnek cümlelerle (tam pakette 142)'],ko:['속담 개편: 무료 5개, 덩이 그림과 예문 (전체 버전 142개)']}],
  ['9.86','2026-12-10',{tr:['Yeni görünüm: alt sekmeler düzenlendi, deyim resimleri yenilendi (Deongi ile), yazma ekranı sadeleşti'],ko:['화면 정리: 하단 탭 다듬기, 사자성어 그림 새로 그림(덩이 등장), 쓰기 화면 깔끔하게']}],
@@ -3109,7 +3111,7 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
   const late=n=>{const p=x[n],q=y[n];r[n]=!p?q:!q?p:(q.d||0)>(p.d||0)?q:p};['gq','hm','dd'].forEach(late);if(x.dd&&y.dd&&x.dd.d===y.dd.d)r.dd={d:x.dd.d,n:Math.max(x.dd.n,y.dd.n)};
   if(x.hm&&y.hm&&x.hm.d===y.hm.d&&y.hm.done)r.hm=y.hm;r.since=Math.min(x.since||1e9,y.since||1e9);if(r.since===1e9)delete r.since;
   for(const n of['name','pet','route','branch'])r[n]=x[n]||((n==='name'||!x.pet||x.pet===y.pet)?y[n]:'')||'';for(const n of['named','storySeen','guideSeen'])if(x[n]||y[n])r[n]=true;if(r.xp>0)delete r.wiped;return prog(r)}
- function put(p){const keep={};for(const k of[...LOC,...META])if(k in S)keep[k]=S[k];for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),p,keep);
+ function put(p){const keep={};for(const k of[...LOC,...META])if(k in S)keep[k]=S[k];for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),p,keep);if(!S.autoMig){S.auto=false;S.autoMig=1}
   S.retry=(S.retry||[]).filter(id=>BYID.has(id));for(const k of['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.mem=S.mem||{};S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();S.level=Math.max(S.level||1,levelOf(S.xp))}
  let M=null,mod=null,busy=null,last=0,tm=null,err='',at=0;
  const load=()=>M||(M=import('./cloud.js?v=283').then(m=>mod=m).catch(e=>{M=null;throw e}));
