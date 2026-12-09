@@ -264,7 +264,6 @@
 왕|kral|왕이 되다=kral olmak;세종 대왕=Kral Sejong
 무덤|mezar|왕의 무덤=kral mezarı;무덤에 꽃을 놓다=mezara çiçek koymak
 궁궐|saray|궁궐을 구경하다=sarayı gezmek;경복궁 궁궐=Gyeongbokgung Sarayı
-절|Budist tapınağı|절에 가다=tapınağa gitmek;오래된 절=eski tapınak
 탑|kule, pagoda|돌탑=taş pagoda;탑을 쌓다=kule yapmak
 #언론·미디어 (basın ve medya)
 개인 방송 채널|kişisel yayın kanalı|개인 방송 채널을 만들다=kişisel kanal açmak;채널을 구독하다=kanala abone olmak
@@ -360,7 +359,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 역사를 느낄 수 있다|tarihi hissedebilmek|골목에서 역사를 느낄 수 있다=sokaklarda tarihi hissedebilmek;과거를 느끼다=geçmişi hissetmek
 위치하다|konumlanmak|도시 중심에 위치하다=şehir merkezinde yer almak;바닷가에 위치하다=sahilde bulunmak
 잔디밭|çimenlik|잔디밭에 앉다=çimenlere oturmak;잔디밭을 걷다=çimenlerde yürümek
-케이블카|teleferik|케이블카를 타다=teleferiğe binmek;케이블카에서 보는 경치=teleferikten görülen manzara
 기억에 남다|akılda kalmak|가장 기억에 남는 여행=en akılda kalan seyahat;오래 기억에 남다=uzun süre akılda kalmak
 관람 시간|ziyaret saatleri|관람 시간을 확인하다=ziyaret saatlerini kontrol etmek;관람 시간이 끝나다=ziyaret saati bitmek
 휴무일|kapalı olduğu gün|매주 월요일 휴무일=her pazartesi kapalı;휴무일을 확인하다=kapalı günleri kontrol etmek

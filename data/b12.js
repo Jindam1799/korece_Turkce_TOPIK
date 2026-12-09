@@ -128,7 +128,6 @@
 반죽하다|hamur yoğurmak|밀가루를 반죽하다=unu yoğurmak;반죽을 빚다=hamura şekil vermek
 밤|kestane|군밤=közlenmiş kestane;밤을 까다=kestane soymak
 곡물|tahıl|곡물을 수확하다=tahıl hasat etmek;곡물 가격=tahıl fiyatı
-쌀|pirinç (çiğ)|쌀을 씻다=pirinci yıkamak;쌀 한 포대=bir çuval pirinç
 보리|arpa|보리밥=arpa pilavı;보리차=arpa çayı
 부식|yan yemek, meze vb|주식과 부식=ana yemek ve yan yemek;부식을 준비하다=yan yemekleri hazırlamak
 수저|kaşık ve çubuk|수저를 놓다=kaşık-çubukları koymak;수저 세트=kaşık-çubuk takımı
@@ -157,14 +156,10 @@
 식초|sirke|식초를 넣다=sirke koymak;사과 식초=elma sirkesi
 비벼 먹다|karıştırarak yemek|비빔밥을 비벼 먹다=bibimbap'ı karıştırıp yemek;밥에 비벼 먹다=pilavla karıştırıp yemek
 볶아 먹다|kavurup yemek|김치를 볶아 먹다=kimçiyi kavurup yemek;버섯을 볶아 먹다=mantarı kavurup yemek
-고추장|acı biber salçası|고추장을 넣다=biber salçası koymak;고추장 볶음=biber salçalı kavurma
 인삼|ginseng|인삼차=ginseng çayı;인삼을 먹다=ginseng yemek
 피망|dolmalık biber|피망을 볶다=dolmalık biber kavurmak;빨간 피망=kırmızı dolmalık biber
 시금치|ıspanak|시금치나물=ıspanak salatası;시금치를 데치다=ıspanağı haşlamak
-간장|soya sosu|간장을 넣다=soya sosu koymak;간장 치킨=soya soslu tavuk
 해물|deniz mahsulleri|해물탕=deniz mahsullü çorba;해물 파전=deniz mahsullü krep
-설탕|şeker|설탕을 넣다=şeker koymak;설탕을 줄이다=şekeri azaltmak
-소금|tuz|소금을 치다=tuz atmak;소금이 부족하다=tuzu az olmak
 삼겹살|domuz pastırması (ızgara)|삼겹살을 굽다=samgyeopsal pişirmek;삼겹살 파티=samgyeopsal partisi
 양고기|kuzu eti|양고기 꼬치=kuzu şiş;양고기를 굽다=kuzu eti pişirmek
 프라이드치킨|kızarmış tavuk|프라이드치킨을 시키다=kızarmış tavuk sipariş etmek;치킨과 맥주=tavuk ve bira
@@ -172,13 +167,11 @@
 해산물|deniz ürünleri|신선한 해산물=taze deniz ürünleri;해산물 요리=deniz ürünleri yemeği
 미역|deniz yosunu (miyeok)|미역국=yosun çorbası;미역을 불리다=yosunu suda bekletmek
 김|kurutulmuş yosun (gim)|김밥=gimbap;김을 굽다=yosun kızartmak
-맥주|bira|맥주를 마시다=bira içmek;시원한 맥주=soğuk bira
 양주|sert içki (viski vb.)|양주 한 병=bir şişe sert içki;양주를 마시다=sert içki içmek
 보드카|votka|보드카 한 잔=bir kadeh votka;보드카를 섞다=votka karıştırmak
 소주|soju|소주 한 잔=bir kadeh soju;소주를 마시다=soju içmek
 위스키|viski|위스키 한 잔=bir kadeh viski;위스키를 마시다=viski içmek
 포도주|şarap|포도주를 마시다=şarap içmek;포도주 한 병=bir şişe şarap
-반찬|yan yemek (banchan)|반찬을 만들다=yan yemek (meze) yapmak;반찬이 많다=yan yemek (meze) çok olmak
 술|içki|술을 마시다=içki içmek;술에 취하다=sarhoş olmak
 껍질|kabuk|껍질을 까다=kabuğunu soymak;사과 껍질=elma kabuğu
 밀가루|un|밀가루 반죽=un hamuru;밀가루 음식=hamur işi
@@ -190,7 +183,6 @@
 신제품|yeni ürün|신제품이 나오다=yeni ürün çıkmak;신제품을 출시하다=yeni ürün piyasaya sürmek
 이용료|kullanım ücreti|이용료를 내다=kullanım ücreti ödemek;시설 이용료=tesis kullanım ücreti
 판매하다|satmak|물건을 판매하다=ürün satmak;온라인으로 판매하다=online satmak
-봉투|zarf, poşet|비닐봉투=naylon poşet;돈 봉투=para zarfı
 #교육·학교 (eğitim ve okul)
 어학연수를 하다|yurt dışında dil eğitimi almak|미국에서 어학연수를 하다=Amerika'da dil eğitimi almak;어학연수를 떠나다=yurtdışı dil eğitimine gitmek
 시험을 준비하다|sınava hazırlanmak|자격증 시험을 준비하다=sertifika sınavına hazırlanmak;토픽 시험을 준비하다=TOPIK sınavına hazırlanmak
@@ -229,7 +221,6 @@
 인턴십을 하다|staj yapmak|방학 동안 인턴십을 하다=tatilde staj yapmak;인턴십 프로그램=staj programı
 경력을 쌓다|deneyim kazanmak|해외에서 경력을 쌓다=yurt dışında deneyim kazanmak;경력이 많다=deneyimi çok olmak
 야근하다|mesai yapmak (gece)|매일 야근하다=her gün fazla mesai yapmak;야근 수당=fazla mesai ücreti
-직원|çalışan|직원을 뽑다=çalışan almak;직원 교육=personel eğitimi
 팀장|takım lideri|팀장님께 보고하다=takım liderine rapor vermek;팀장을 맡다=takım liderliğini üstlenmek
 고객|müşteri|고객을 맞이하다=müşteriyi karşılamak;고객 센터=müşteri hizmetleri
 대기실|bekleme odası|대기실에서 기다리다=bekleme odasında beklemek;면접 대기실=mülakat bekleme odası
@@ -311,7 +302,6 @@
 성경|İncil|성경을 읽다=İncil okumak;성경 구절=İncil ayeti
 신약 성경|Yeni Ahit|신약 성경을 공부하다=Yeni Ahit'i incelemek;신약과 구약=Yeni ve Eski Ahit
 구약 성경|Eski Ahit|구약 성경 이야기=Eski Ahit hikâyesi;구약 성경을 읽다=Eski Ahit'i okumak
-교회|kilise|교회에 다니다=kiliseye gidip gelmek;교회 예배=kilise ayini
 회교|İslam|회교 사원=cami;회교도=Müslüman
 종교|din|종교를 믿다=bir dine inanmak;종교의 자유=din özgürlüğü
 코란|Kuran|코란을 읽다=Kuran okumak;코란의 가르침=Kuran'ın öğretisi
@@ -528,12 +518,10 @@
 활짝|ardına kadar, kocaman|활짝 웃다=kocaman gülümsemek;꽃이 활짝 피다=çiçek tamamen açmak
 무엇이든|her ne olursa|무엇이든 물어보세요=her ne olursa sorabilirsiniz;무엇이든 할 수 있다=her şeyi yapabilir
 아무리|ne kadar ... olsa da|아무리 바빠도=ne kadar meşgul olsa da;아무리 생각해도=ne kadar düşünsem de
-예를 들어|örneğin|예를 들어 설명하다=örnek vererek açıklamak;예를 들면=örneğin
 실제로|gerçekte|실제로 보면=gerçekte görünce;실제로 일어난 일=gerçekten yaşanmış olay
 꽤|epey|꽤 어렵다=epey zor;꽤 오래=epey uzun süre
 덕분에|sayesinde|덕분에 잘 지내요=sayenizde iyiyim;선생님 덕분에=öğretmen sayesinde
 반드시|mutlaka|반드시 지키다=mutlaka uymak/ yerine getirmek;반드시 성공하다=mutlaka başarmak
-물론|elbette|물론이죠=elbette;물론 가능하다=tabii ki mümkün olmak
 오히려|aksine|오히려 좋다=aksine iyi olmak;오히려 더 힘들다=aksine daha zor olmak
 안전하게|güvenli şekilde|안전하게 운전하다=güvenli araba kullanmak;안전하게 도착하다=sağ salim varmak
 그러던 어느 날|derken bir gün|그러던 어느 날 편지가 왔다=derken bir gün mektup geldi;어느 날 갑자기=bir gün aniden

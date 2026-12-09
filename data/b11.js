@@ -201,7 +201,6 @@
 부동산|emlakçı|부동산에 가다=emlakçıya gitmek;부동산 가격=emlak fiyatı
 계약|sözleşme|계약을 맺다=sözleşme yapmak;계약 기간=sözleşme süresi
 부자|zengin|부자가 되다=zengin olmak;부자 동네=zengin mahalle
-달러|dolar|달러로 바꾸다=dolara çevirmek;100달러=yüz dolar
 #사회·정치·법 (toplum, siyaset, hukuk)
 신분증|kimlik kartı|신분증을 보여 주다=kimliğini göstermek;신분증을 챙기다=kimliğini yanına almak
 #문화·예술·여가 (kültür, sanat, boş zaman)
@@ -399,7 +398,6 @@
 방금|az önce|방금 도착했어요=az önce vardım;방금 전=hemen önce
 모두|hepsi|모두 모이다=hep birlikte toplanmak;모두 함께=hep beraber
 어서|çabuk, buyurun|어서 오세요=hoş geldiniz;어서 먹어=buyur ye
-요즘|bugünlerde|요즘 바빠요=bugünlerde meşgulüm;요즘 유행=bugünlerin modası
 조용히|sessizce|조용히 하세요=sessiz olun;조용히 듣다=sessizce dinlemek
 크게|yüksek sesle, büyük ölçüde|크게 말하다=yüksek sesle konuşmak;크게 다치다=ağır yaralanmak
 반면에|öte yandan|반면에 단점도 있다=öte yandan dezavantajı da var;장점이 있는 반면에=avantajı olmasına karşın
@@ -407,7 +405,6 @@
 첫째로|ilk olarak|첫째로 건강이 중요하다=ilk olarak sağlık önemlidir;첫째로 말하자면=ilk önce söylemek gerekirse
 자세히|ayrıntılı olarak|자세히 설명하다=ayrıntılı açıklamak;자세히 보다=dikkatle bakmak
 꼼꼼히|titizlikle|꼼꼼히 확인하다=titizlikle kontrol etmek;꼼꼼히 읽다=dikkatle okumak
-마지막으로|son olarak|마지막으로 한 번 더=son bir kez daha;마지막으로 인사하다=son olarak veda etmek
 각각|her biri|각각 다르다=her biri farklı olmak;각각 한 개씩=her birine birer tane
 각자|herkes kendi|각자 계산하다=herkes kendi hesabını ödemek;각자의 의견=herkesin kendi fikri
 더욱|daha da|더욱 좋아지다=daha da iyileşmek;더욱 노력하다=daha da çaba göstermek

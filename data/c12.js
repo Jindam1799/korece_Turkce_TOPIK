@@ -107,7 +107,6 @@
 절망|umutsuzluk|절망에 빠지다=umutsuzluğa düşmek;절망적인 상황=umutsuz durum
 분노|öfke|분노를 느끼다=öfke duymak;분노가 폭발하다=öfkeye kapılıp patlamak
 증오|nefret|증오심=nefret duygusu;증오를 품다=nefret beslemek
-질투|kıskançlık|질투를 느끼다=kıskançlık duymak;질투가 나다=kıskanmak
 동정|acıma, merhamet|동정을 받다=acınmak;동정심을 느끼다=merhamet duymak
 연민|şefkat, acıma|연민을 느끼다=şefkat duymak;자기 연민=kendine acıma
 경외감|hayranlıkla karışık saygı|자연에 대한 경외감=doğaya karşı saygı ve hayranlık;경외감을 느끼다=derin bir saygı ve hayranlık hissetmek
@@ -1523,4 +1522,5 @@
 필연적으로|kaçınılmaz olarak|필연적으로 발생하다=kaçınılmaz olarak meydana gelmek;필연적으로 따르다=kaçınılmaz olarak eşlik etmek
 부득이하게|zorunlu olarak, mecburen|부득이하게 취소하다=mecburen iptal etmek;부득이한 사정=kaçınılmaz durum
 가급적|mümkün olduğunca|가급적 빨리=mümkün olduğunca çabuk;가급적 피하다=elden geldiğince kaçınmak
+자격지심|aşağılık duygusu, kendini yetersiz görme|자격지심이 있다=kendini yetersiz hissetmek;자격지심에 빠지다=aşağılık duygusuna kapılmak
 `});
