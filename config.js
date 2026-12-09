@@ -19,6 +19,6 @@ window.SITE_CONFIG = {
   cloudLive: true,
   // 광고: live:true로 바꾸기 전에는 아무것도 안 보여요. 켤 때는 Play Console '광고 포함'도 '예'로 바꾸세요
   //  provider: 'h5'(웹·지금 Play 앱, AdSense client 필요) 또는 'admob'(Capacitor 앱, 광고 단위 ID 필요)
-  //  every: 몇 판마다 1번 · dailyCap: 하루 최대 · graceDays: 처음 며칠은 없음 · minGapSec: 최소 간격(초) · testMode: 시험 광고
-  ads: { live: false, provider: 'h5', client: '', admob: { interstitial: '', rewarded: '' }, every: 3, dailyCap: 4, graceDays: 3, minGapSec: 90, testMode: true }
+  //  every: 몇 판마다 1번(1=매판) · dailyCap: 하루 최대(0=제한 없음) · graceDays: 처음 며칠은 없음 · minGapSec: 최소 간격(초) · testMode: 시험 광고
+  ads: { live: false, provider: 'h5', client: '', admob: { interstitial: '', rewarded: '' }, every: 1, dailyCap: 0, graceDays: 0, minGapSec: 0, testMode: true }
 };

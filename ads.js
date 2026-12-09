@@ -3,7 +3,7 @@
  * 시험: 주소 끝에 ?ads=test 를 붙이면 가짜 광고 화면으로 흐름을 확인할 수 있어요.
  *
  * 규칙(config.js ads에서 조절):
- *  - 전면 광고: 퀴즈·카드 결과 화면에서만, every판마다 1번, 하루 dailyCap번까지, 설치 후 graceDays일 동안은 없음, 최소 minGapSec초 간격
+ *  - 전면 광고: 퀴즈·카드 결과 화면에서만 (지금 설정: 매 판마다)
  *  - 보상형 광고: 사용자가 버튼을 눌렀을 때만 (덩이맨 "한 번 더")
  *  - 광고 제거(S.adFree)를 산 사람은 전면 광고 없음. 보상형은 원하는 사람만 보니까 그대로
  *  - 공부 중(문제 풀이, 카드, 쓰기, 한글 수업)에는 절대 나오지 않아요
@@ -74,8 +74,8 @@
   // 퀴즈·카드 한 판이 끝난 뒤에 부르기. 조건이 맞을 때만 광고가 나와요
   async afterRound(name){if(!this.enabled())return false;const S=getS();if(S.adFree)return false;
    rounds++;if(rounds%Math.max(1,C.every))return false;
-   if(!force&&inGrace())return false;
-   const c=counts();if(c.n>=C.dailyCap)return false;
+   if(!force&&C.graceDays>0&&inGrace())return false;
+   const c=counts();if(C.dailyCap>0&&c.n>=C.dailyCap)return false;
    if(Date.now()-lastAt<C.minGapSec*1000)return false;
    if(!await boot())return false;
    const ok=await prov.show('next',name||'result');if(ok){c.n++;lastAt=Date.now();save()}return ok},
