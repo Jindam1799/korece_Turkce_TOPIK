@@ -1409,13 +1409,14 @@ const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아�
  {id:'school',pic:'#school',ko:'학교',tr:'Okul',w:[['학교','okul'],['선생님','öğretmen'],['학생','öğrenci'],['친구','arkadaş'],['교실','sınıf'],['수업','ders'],['책','kitap'],['공책','defter'],['연필','kurşun kalem'],['볼펜','tükenmez kalem'],['지우개','silgi'],['가방','çanta'],['숙제','ödev'],['시험','sınav'],['사전','sözlük'],['칠판','yazı tahtası'],['질문','soru'],['대답','cevap'],['한국어','Korece'],['도서관','kütüphane']]},
  {id:'nature',pic:'#nature',ko:'날씨·자연',tr:'Hava ve Doğa',w:[['날씨','hava durumu'],['해','güneş'],['달','ay'],['별','yıldız'],['하늘','gökyüzü'],['구름','bulut'],['비','yağmur'],['눈','kar'],['바람','rüzgâr'],['무지개','gökkuşağı'],['산','dağ'],['바다','deniz'],['강','nehir'],['나무','ağaç'],['꽃','çiçek'],['돌','taş'],['봄','ilkbahar'],['여름','yaz'],['가을','sonbahar'],['겨울','kış']]}];
 function startYaz(){YZ=null;show('yaz');$('yBody').hidden=true;$('yEnd').hidden=false;$('yCount').textContent='';$('yProg').style.width='0%';yzTopics($('yEnd'),startYaz)}
-function yzTopics(el,again){const ko=S.lang==='ko';
- el.innerHTML=`<div class="hcard ytopics"><h3>${ko?'주제 고르기':'Konu seç'}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써요 ✍️':'Kelimeyi gri harflerin üzerinden yaz ✍️'}</p>
+function yzTopics(el,again){const ko=S.lang==='ko',tab=el.id==='tabWrite';
+ el.innerHTML=`<div class="hcard ytopics${tab?' ytab':''}"><h3${tab?' class="hph"':''}>${tab?(ko?'쓰기':'Yazma'):(ko?'주제 고르기':'Konu seç')}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써요 ✍️':'Kelimeyi gri harflerin üzerinden yaz ✍️'}</p>
   <p class="ytip">${standalone?(ko?'✍️ 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'✍️ Tablet ve kalemle daha rahat yazarsın'):(ko?'📱↔️ 폰을 가로로 돌리거나 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'📱↔️ Telefonu yan çevirirsen ya da tablet ve kalem kullanırsan daha rahat yazarsın')}</p>
   <div class="ytabs"><button type="button" data-ytab="free" class="${YZTAB==='free'?'on':''}">${ko?'무료':'Ücretsiz'}</button><button type="button" data-ytab="prem" class="${YZTAB==='prem'?'on':''}">⭐ ${ko?'프리미엄':'Premium'}</button></div>
   ${YZTAB==='free'?`<div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
   :`<div class="ytgrid">${YZT_P.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">四</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>🆓 ${ko?`무료 체험 ${tp.trial}개`:`Ücretsiz deneme · ${tp.trial}`}</small></button>`).join('')}
-   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm deyimler'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
+   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm deyimler'}</b><small>${ko?'곧 공개':'Yakında'}</small></div>
+   <div class="ytbtn ylock"><span class="yti ytsj">👩‍🏫</span><b>${ko?'선생님 첨삭':'Öğretmen düzeltmesi'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
    <p class="ysub" style="margin-top:8px">${ko?'그림을 보며 사자성어의 뜻을 익히고 따라 써요 ✍️':'Resme bakarak deyimin anlamını öğren ve yaz ✍️'}</p>`}</div>`;
  el.querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;again()});
  el.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt))}
