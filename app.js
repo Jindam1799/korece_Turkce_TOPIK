@@ -583,7 +583,7 @@ function renderTab(t){const ko=S.lang==='ko';
    ${it('daily','📜',L2('Günün sorusu','오늘의 퀴즈'),L2('Her gün yeni bir soru','매일 새 문제'))}</div>
    <p class="msec">${L2('Özel bölümler','특별 코너')}</p><div class="mlist">
    ${it('a0','ㄱ',L2('Hangıl (alfabe)','한글 (자음·모음)'),L2('Harfler ve sesler','글자와 소리'))}
-   ${it('HANJA','漢',L2('Hanca','한자'),L2('400 Hanca','한자 400자'))}
+   ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz · tam pakette 400','무료 10자 · 전체 400자'),'🆓 '+L2('Deneme','체험'))}
    ${it('SAJA','四',L2('Deyimler (사자성어)','사자성어'),L2('Dört heceli deyimler','네 글자 사자성어'),'🆓 '+L2('Deneme','체험'))}
    ${it('SOKDAM','💬',L2('Atasözleri (속담)','속담'),L2('Kore atasözleri','한국 속담'),'🆓 '+L2('Deneme','체험'))}</div>
    <p class="msec">${L2('Diğer','기타')}</p><div class="mlist">
@@ -614,7 +614,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}${curLevel().full?` · +${curLevel().full-curLevel().words.length}`:''}</option>`:'');
  {const g=$('lvGrid');if(g){const ko=S.lang==='ko',tag={SAJA:'🆓',SOKDAM:'🆓'};
   g.innerHTML=`<button class="lvc" type="button" data-lvc="__A0"><b>${ko?'A0 · 한글':'A0 · Hangıl'}</b><small>${ko?'자음·모음':'alfabe'}</small><i><u style="width:0"></u></i></button>`+LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
-   const sn=L.trial?(L.id==='SAJA'?(ko?'사자성어':'Deyimler'):(ko?'속담':'Atasözleri')):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
+   const sn=L.trial?({SAJA:ko?'사자성어':'Deyimler',SOKDAM:ko?'속담':'Atasözleri',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
   g.querySelectorAll('[data-lvc]').forEach(b=>b.onclick=()=>{const v=b.dataset.lvc;if(v==='__A0'){openHangul();return}S.lv=v;S.unit='all';save();renderHome()})}}
  {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. Tam paket yakında 🔒`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 전체 버전은 곧 공개 🔒`):''}}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
@@ -2036,7 +2036,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.89','2026-12-10',{tr:['Tekrar kelimeleri artık yalnızca kendi bölümünün testine karışıyor (ör. Atasözleri testinde Hanca çıkmaz)','Testte kelime artık kendiliğinden okunmuyor; dinlemek için 🔊 düğmesine dokun (istersen Ayarlar → Kelimeyi otomatik oku)'],ko:['복습 단어는 같은 단계 퀴즈에만 섞여요 (예: 속담 퀴즈에 한자가 나오지 않아요)','퀴즈에서 단어를 자동으로 읽지 않아요. 🔊 버튼을 눌러 들어요 (설정 → 단어 자동 읽기에서 다시 켤 수 있어요)']}],
+ ['9.89','2026-12-10',{tr:['TOPIK Ⅱ ve Hanca artık ücretsiz deneme: her birinde 10 kelime (tam paketler yakında)','Tekrar kelimeleri artık yalnızca kendi bölümünün testine karışıyor (ör. Atasözleri testinde Hanca çıkmaz)','Testte kelime artık kendiliğinden okunmuyor; dinlemek için 🔊 düğmesine dokun (istersen Ayarlar → Kelimeyi otomatik oku)'],ko:['TOPIK Ⅱ와 한자는 무료 체험으로 바뀌었어요: 각각 10개 (전체 팩은 곧 공개)','복습 단어는 같은 단계 퀴즈에만 섞여요 (예: 속담 퀴즈에 한자가 나오지 않아요)','퀴즈에서 단어를 자동으로 읽지 않아요. 🔊 버튼을 눌러 들어요 (설정 → 단어 자동 읽기에서 다시 켤 수 있어요)']}],
  ['9.88','2026-12-10',{tr:['Dilbilgisi sekmesi açıldı: ilk 3 yapı ücretsiz (이에요/예요 · 은/는 · 이/가)','Her konu için kısa açıklama ve 4 oyun: ⚡ Hızlı tur, 🧩 Boşluğu doldur, 🧱 Cümle kur, ⭕ Doğru mu?','Karışık 10 soruda yıldız topla; tam paket (234 yapı) yakında'],ko:['문법 탭 오픈: 처음 3개 무료 (이에요/예요 · 은/는 · 이/가)','문법마다 짧은 설명과 게임 4종: ⚡ 스피드, 🧩 빈칸 채우기, 🧱 문장 만들기, ⭕ OX','섞어서 10문제로 별 모으기, 전체 팩(234개)은 곧 공개']}],
  ['9.87','2026-12-10',{tr:['Atasözleri yenilendi: 5 ücretsiz atasözü, Deongi resimleri ve örnek cümlelerle (tam pakette 142)'],ko:['속담 개편: 무료 5개, 덩이 그림과 예문 (전체 버전 142개)']}],
  ['9.86','2026-12-10',{tr:['Yeni görünüm: alt sekmeler düzenlendi, deyim resimleri yenilendi (Deongi ile), yazma ekranı sadeleşti'],ko:['화면 정리: 하단 탭 다듬기, 사자성어 그림 새로 그림(덩이 등장), 쓰기 화면 깔끔하게']}],
