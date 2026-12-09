@@ -402,15 +402,8 @@
 요즘|bugünlerde|요즘 바빠요=bugünlerde meşgulüm;요즘 유행=bugünlerin modası
 조용히|sessizce|조용히 하세요=sessiz olun;조용히 듣다=sessizce dinlemek
 크게|yüksek sesle, büyük ölçüde|크게 말하다=yüksek sesle konuşmak;크게 다치다=ağır yaralanmak
-그래서|bu yüzden|그래서 늦었어요=bu yüzden geç kaldım;그래서 어떻게 됐어요?=Peki sonra ne oldu?
-그러나|ancak, fakat|그러나 결과는 달랐다=ancak sonuç farklıydı;그러나 포기하지 않았다=fakat vazgeçmedi
-그러니까|yani, o yüzden|그러니까 내 말은=yani demek istediğim;그러니까 조심해=o yüzden dikkatli ol
-그러면|o hâlde|그러면 내일 만나요=o hâlde yarın görüşelim;그러면 어떻게 해요?=O zaman ne yapalım?
-그런데|ama, bu arada|그런데 말이야=bu arada;그런데 왜?=Ama neden?
-그리고|ve|그리고 나서=ve sonra;그리고 또=ve ayrıca
 반면에|öte yandan|반면에 단점도 있다=öte yandan dezavantajı da var;장점이 있는 반면에=avantajı olmasına karşın
 또한|ayrıca|또한 중요하다=ayrıca önemli olmak;또한 필요하다=ayrıca gerekli olmak
-아니면|yoksa, ya da|커피 아니면 차?=Kahve mi yoksa çay mı?;아니면 내일 할까요?=Yoksa yarın mı yapalım?
 첫째로|ilk olarak|첫째로 건강이 중요하다=ilk olarak sağlık önemlidir;첫째로 말하자면=ilk önce söylemek gerekirse
 자세히|ayrıntılı olarak|자세히 설명하다=ayrıntılı açıklamak;자세히 보다=dikkatle bakmak
 꼼꼼히|titizlikle|꼼꼼히 확인하다=titizlikle kontrol etmek;꼼꼼히 읽다=dikkatle okumak

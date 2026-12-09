@@ -43,7 +43,6 @@
 성인|yetişkin
 중년|orta yaş
 노인|yaşlı
-일하다|çalışmak|회사에서 일하다=şirkette çalışmak;열심히 일하다=sıkı çalışmak
 #가족 (aile)
 아버지|baba|아버지께 전화하다=babayı aramak;아버지의 직업=babanın mesleği
 아빠|babacığım, baba
@@ -120,50 +119,11 @@
 이별|ayrılık
 소개|tanıştırma, tanıtma
 첫인상|ilk izlenim
-만나다|buluşmak, tanışmak|친구를 만나다=arkadaşla buluşmak;처음 만나다=ilk kez tanışmak
-사귀다|çıkmak, sevgili olmak|친구를 사귀다=arkadaş edinmek;여자 친구를 사귀다=kız arkadaşla çıkmak
-친해지다|yakınlaşmak
-알다|tanımak, bilmek|길을 알다=yolu bilmek;잘 알다=iyi bilmek
-소개하다|tanıştırmak
-도와주다|yardım etmek|친구를 도와주다=arkadaşına yardım etmek;좀 도와주세요=biraz yardım edin
-이해하다|anlamak|내용을 이해하다=içeriği anlamak;서로 이해하다=birbirini anlamak
-믿다|güvenmek, inanmak
-존중하다|saygı duymak
-사랑하다|sevmek
-좋아하다|hoşlanmak, sevmek|음악을 좋아하다=müziği sevmek;제일 좋아하다=en çok sevmek
-연락하다|iletişime geçmek
-전화하다|telefon etmek
-헤어지다|ayrılmak
-결혼하다|evlenmek
-싸우다|kavga etmek|친구와 싸우다=arkadaşıyla kavga etmek;싸우지 마세요=kavga etmeyiniz
-화해하다|barışmak
-인사하다|selamlaşmak
-친하다|samimi, yakın olmak|친한 친구=yakın arkadaş;친하게 지내다=yakın geçinmek
 사이가 좋다|arası iyi olmak
 사이가 나쁘다|arası kötü olmak
 잘 맞다|iyi anlaşmak, uyumlu olmak
-다르다|farklı olmak
-비슷하다|benzer olmak|성격이 비슷하다=karakterleri benzer olmam;비슷한 색=benzer renk
 성격|kişilik, karakter|성격이 좋다=karakteri iyi;성격이 밝다=neşeli bir karakteri var
-착하다|iyi kalpli olmak|착한 사람=iyi kalpli insan;마음이 착하다=kalbi iyi
-친절하다|nazik, yardımsever olmak|친절한 직원=nazik çalışan;사람들이 친절하다=insanlar nazik
-재미있다|eğlenceli olmak|영화가 재미있다=film eğlenceli;재미있는 이야기=ilginç hikâye
-조용하다|sessiz, sakin olmak|조용한 카페=sessiz kafe;교실이 조용하다=sınıf sessiz
-활발하다|hareketli, canlı olmak|성격이 활발하다=kişiliği hareketli olmak;활발한 아이=hareketli çocuk
-부지런하다|çalışkan olmak|부지런한 학생=çalışkan öğrenci;부지런하게 일하다=gayretle çalışmak
-게으르다|tembel olmak|게으른 사람=tembel insan;아침에 게으르다=sabahları tembel
-똑똑하다|zeki olmak
-좋다|iyi olmak|날씨가 좋다=hava güzel;기분이 좋다=keyfi yerinde olmak
-나쁘다|kötü olmak
-급하다|aceleci olmak
-이상하다|garip, tuhaf olmak
 잘 지내다|iyi geçinmek
-미안하다|üzgün olmak, özür dilemek (samimi)|정말 미안해요=gerçekten özür dilerim;늦어서 미안하다=geç kaldığım için üzgünüm
-사과하다|özür dilemek
-죄송하다|özür dilemek (resmî)
-모이다|toplanmak, bir araya gelmek|친구들이 모이다=arkadaşlarla toplanmak;돈이 모이다=para birikmek
-말하다|konuşmak|한국어로 말하다=Korece konuşmak;천천히 말하다=yavaş konuşmak
-불친절하다|kaba
 #학교와 공부 (okul ve ders)
 학교|okul
 대학교|üniversite
@@ -231,21 +191,6 @@
 출석|devam, yoklama
 결석|devamsızlık
 지각|geç kalma
-읽다|okumak|책을 읽다=kitap okumak;소리 내어 읽다=sesli okumak
-공부하다|ders çalışmak|한국어를 공부하다=Korece çalışmak;열심히 공부하다=çok çalışmak
-쓰다#2|yazmak, kullanmak
-질문하다|soru sormak
-대답하다|cevap vermek
-배우다|öğrenmek|한국어를 배우다=Korece öğrenmek;요리를 배우다=yemek yapmayı öğrenmek
-모르다|bilmemek|길을 모르다=yolu bilmemek;잘 모르겠어요=pek bilmiyorum
-외우다|ezberlemek|단어를 외우다=kelime ezberlemek;전화번호를 외우다=telefon numarasını ezberlemek
-가르치다|öğretmek|한국어를 가르치다=Korece öğretmek;학생을 가르치다=öğrenci okutmak
-물어보다|sormak|길을 물어보다=yol sormak;선생님께 물어보다=öğretmene sormak
-쉽다|kolay|문제가 쉽다=soru kolay;쉽게 배우다=kolayca öğrenmek
-어렵다|zor|한국어가 어렵다=Korece zor;어려운 단어=zor kelime
-중요하다|önemli|중요한 일=önemli iş;건강이 중요하다=sağlık önemlidir
-맞다|doğru
-틀리다|yanlış
 #숫자와 단위 (sayılar ve birimler)
 수|sayı|수를 세다=sayı saymak;학생 수=öğrenci sayısı
 층|kat|몇 층이에요?=Kaçıncı kat?;3층에 살다=üçüncü katta oturmak
@@ -309,22 +254,15 @@
 며칠|ayın kaçı, kaç gün|오늘이 며칠이에요?=Bugün ayın kaçı?;며칠 동안=birkaç gün boyunca
 하루|bir gün|하루 종일=bütün gün;하루에 세 번=günde üç kez
 일주일|bir hafta|일주일에 두 번=haftada iki kez;일주일 동안=bir hafta boyunca
-이따가|birazdan, sonra|이따가 봐요=sonra görüşürüz;이따가 전화할게요=birazdan arayacağım
 계획|plan|계획을 세우다=plan yapmak;여행 계획=seyahat planı
-잠시|kısa bir süre|잠시만 기다리세요=bir dakika bekleyin;잠시 쉬다=biraz dinlenmek
-늦다|geç kalmak, geç olmak|약속에 늦다=randevuya geç kalmak;시간이 늦다=vakit geç
 지난번|geçen sefer|지난번에 만났을 때=geçen sefer buluştuğumuzda;지난번처럼=geçen seferki gibi
-아까|az önce|아까 전화했어요=az önce aradım;아까부터=az önceden beri
-매주|her hafta|매주 월요일=her pazartesi;매주 만나다=her hafta buluşmak
 명절|bayram|명절을 보내다=bayramı geçirmek;명절 음식=bayram yemeği
 최근|son zamanlar|최근에=son zamanlarda;최근 소식=son haberler
 휴일|tatil günü|휴일에 쉬다=tatil günü dinlenmek;공휴일=resmî tatil
 평일|hafta içi|평일 오후=hafta içi öğleden sonra;평일에는 바쁘다=hafta içi yoğun olmak
 어젯밤|dün gece|어젯밤에 잠을 못 자다=dün gece uyuyamamak;어젯밤 꿈=dün geceki rüya
 낮|gündüz|낮에 자다=gündüz uyumak;낮과 밤=gündüz ve gece
-그동안|bu süre zarfında|그동안 잘 지냈어요?=Bu süre zarfında iyi miydin?;그동안 고마웠어요=bu süre boyunca teşekkürler
 나중|sonra|나중에 연락하다=sonra haber vermek;나중에 봐요=sonra görüşürüz
-잠깐|bir an, kısa süre|잠깐만요=bir saniye;잠깐 쉬다=kısa bir mola vermek
 예정|plan, program (beklenen)|출발 예정=kalkış planı;예정대로=plana göre
 옛날|eski zaman|옛날에=eskiden;옛날 이야기=eski hikâye
 일정|program, takvim|여행 일정=seyahat programı;일정을 짜다=program yapmak
@@ -373,8 +311,6 @@
 내일|yarın|내일 만나요=yarın görüşürüz;내일 아침=yarın sabah
 그저께|evvelsi gün|그저께 밤=evvelsi gece;그저께 만났다=evvelsi gün buluştuk
 모레|öbür gün|모레 출발하다=öbür gün yola çıkmak;내일이나 모레=yarın ya da öbür gün
-매일|her gün|매일 운동하다=her gün spor yapmak;매일 아침=her sabah
-매월|her ay|매월 첫째 주=her ayın ilk haftası;매월 내다=her ay ödemek
 언제|ne zaman|언제 와요?=Ne zaman geliyorsun?;언제든지=her zaman
 오전|öğleden önce|오전 9시=sabah dokuz;오전 수업=sabah dersi
 오후|öğleden sonra|오후 3시=öğleden sonra üç;오후에 만나다=öğleden sonra buluşmak
@@ -391,8 +327,6 @@
 다음 주|gelecek hafta|다음 주에 만나요=gelecek hafta görüşelim;다음 주 월요일=gelecek pazartesi
 다음 달|gelecek ay|다음 달에 이사하다=gelecek ay taşınmak;다음 달 초=gelecek ayın başı
 그제|evvelsi gün|그제 만났다=evvelsi gün buluştuk;그제 밤=evvelsi gece
-늘|her zaman|늘 고맙다=her zaman minnettar olmak;늘 바쁘다=hep meşgul olmak
-주로|genellikle, çoğunlukla|주로 집에서 쉬다=genellikle evde dinlenmek;주로 먹는 음식=en çok yenen yemek
 아침|sabah; kahvaltı
 밤|gece
 때|zaman, vakit
@@ -403,19 +337,6 @@
 설날|ay takvimine göre yeni yıl
 추석|Kore hasat bayramı
 크리스마스|Noel
-항상|her zaman|항상 바쁘다=her zaman meşgul olmak;항상 웃다=hep gülümsemek
-언제나|daima
-가끔|bazen|가끔 만나다=bazen buluşmak;가끔 생각나다=ara sıra aklına gelmek
-자주|sık sık|자주 가다=sık sık gitmek;자주 만나다=sık sık buluşmak
-보통|genellikle|보통 7시에 일어나다=genellikle yedide kalkmak;보통 키=orta boy
-매번|her seferinde
-먼저|önce
-나중에|daha sonra
-벌써|çoktan|벌써 끝났어요?=Şimdiden bitti mi?;벌써 12월이다=çoktan Aralık oldu
-아직|henüz
-곧|yakında
-일찍|erken
-늦게|geç
 #날씨와 계절 (hava ve mevsimler)
 계절|mevsim|계절이 바뀌다=mevsimin değişmesi;좋아하는 계절=sevdiğim mevsim
 봄|ilkbahar|봄이 오다=baharın gelmesi;봄 날씨=bahar havası
@@ -436,13 +357,7 @@
 번개|şimşek
 기온|hava sıcaklığı
 온도|sıcaklık
-덥다|sıcak olmak (hava)|날씨가 덥다=hava sıcak;너무 더워요=çok sıcak
-춥다|soğuk olmak (hava)|날씨가 춥다=hava soğuk;손이 춥다=elleri üşümek
-따뜻하다|ılık, sıcak olmak
-시원하다|serin olmak|바람이 시원하다=Rüzgar serin;시원한 물=serin su
 눈사람|kardan adam
-맑다|açık olmak (hava)|날씨가 맑다=hava açık;하늘이 맑다=gökyüzü açık
-흐리다|bulutlu olmak (hava)|날씨가 흐리다=hava bulutlu;하늘이 흐리다=gökyüzü bulutlu
 일기 예보|hava durumu|일기 예보를 보다=hava durumuna bakmak;일기 예보에 따르면=hava durumuna göre
 비가 오다|yağmur yağmak|비가 많이 오다=çok yağmur yağmak;비가 와서 우산을 쓰다=yağmur yağdığı için şemsiye açmak
 눈이 오다|kar yağmak
@@ -487,15 +402,12 @@
 저곳|şu yer
 어디|neresi
 어디든|herhangi bir yer
-똑바로|dümdüz|똑바로 가다=dümdüz gitmek;똑바로 앉다=dik oturmak
-쭉|boyunca, dümdüz
 오른쪽으로|sağa
 왼쪽으로|sola
 앞으로|ileriye
 뒤로|geriye
 위로|yukarıya
 아래로|aşağıya
-가까이|yakına, yakınında
 입구|giriş|입구에서 기다리다=girişte beklemek;지하철 입구=metro girişi
 출구|çıkış
 모퉁이|köşe
@@ -549,20 +461,6 @@
 인도|kaldırım
 차선|şerit
 교통사고|trafik kazası
-가다|gitmek|학교에 가다=okula gitmek;집에 가다=eve gitmek
-오다|gelmek|한국에 오다=Kore'ye gelmek;비가 오다=yağmur yağmak
-내리다|inmek, ulaşım aracından inmek
-올라가다|bir yere doğru yukarı çıkmak|계단을 올라가다=merdiven çıkmak;산에 올라가다=dağa çıkmak
-내려가다|aşağı inmek|계단을 내려가다=merdiven inmek;1층으로 내려가다=birinci kata inmek
-나가다|dışarı çıkmak
-들어가다|içeri girmek|방에 들어가다=odaya girmek;안으로 들어가다=içeri girmek
-운전하다|araba sürmek
-빠르다|hızlı
-느리다|yavaş
-멀다|uzak|집이 멀다=ev uzak;먼 곳=uzak yer
-가깝다|yakın
-안전하다|güvenli
-위험하다|tehlikeli|위험한 곳=tehlikeli yer;운전이 위험하다=araba kullanmak tehlikeli
 #장소와 건물 (yerler ve binalar)
 도시|şehir|큰 도시=büyük şehir;도시 생활=şehir hayatı
 시내|şehir merkezi
@@ -621,12 +519,6 @@
 엘리베이터|asansör|엘리베이터를 타다=asansöre binmek;엘리베이터가 고장 나다=asansör bozulmak
 옥상|çatı, teras
 지하|bodrum, yer altı|지하 1층=eksi birinci kat;지하에 있다=bodrum katta olmak
-청소하다|temizlik yapmak
-살다|yaşamak|서울에 살다=Seul'de yaşamak;혼자 살다=yalnız yaşamak
-빨래하다|çamaşır yıkamak
-샤워하다|duş almak
-더럽다|kirli
-시끄럽다|gürültülü|밖이 시끄럽다=dışarısı gürültülü;시끄러운 음악=gürültülü müzik
 #여행 (seyahat)
 관광|turistik gezi
 휴가|tatil, izin|휴가를 가다=tatile gitmek;여름 휴가=yaz tatili
@@ -660,20 +552,8 @@
 선물|hediye|선물을 주다=hediye vermek;생일 선물=doğum günü hediyesi
 기념품|hatıra eşyası
 축제|festival|축제가 열리다=festival düzenlenmek;축제에 가다=festivale gitmek
-여행하다|seyahat etmek
-관광하다|gezi yapmak
-구경하다|gezmek, seyretmek|시내를 구경하다=şehri gezmek;불꽃놀이를 구경하다=havai fişek seyretmek
-예약하다|rezervasyon yapmak|식당을 예약하다=restoran rezervasyonu yapmak;미리 예약하다=önceden rezervasyon yapmak
-취소하다|iptal etmek
-출발하다|yola çıkmak|일찍 출발하다=erken yola çıkmak;기차가 출발하다=trenin hareket etmesi
-도착하다|varış yapmak|공항에 도착하다=havalimanına varmak;제시간에 도착하다=zamanında varmak
-머무르다|konaklamak
-묵다|kalmak, konaklamak
 짐을 싸다|bavul hazırlamak
 사진을 찍다|fotoğraf çekmek
-돌아오다|geri dönmek
-돌아가다|geri gitmek|집에 돌아가다=eve dönmek;고향에 돌아가다=memleketine dönmek
-방문하다|ziyaret etmek|친구 집을 방문하다=arkadaş evini ziyaret etmek;회사를 방문하다=şirketi ziyaret etmek
 #음식과 요리 (yemek ve mutfak)
 밥|pilav, pişmiş pirinç|밥을 짓다=pilav pişirmek;밥 먹었어요?=Yemek yedin mi?
 빵|ekmek|빵을 굽다=ekmek pişirmek;빵 한 조각=bir dilim ekmek
@@ -721,7 +601,6 @@
 홍차|siyah çay
 주스|meyve suyu
 콜라|kola
-사이다|gazoz
 탄산음료|gazlı içecek
 레모네이드|limonata
 아침 식사|kahvaltı
@@ -765,37 +644,8 @@
 주전자|su ısıtıcısı, demlik
 밥솥|pilav pişirici
 행주|mutfak bezi
-먹다|yemek|밥을 먹다=yemek yemek;약을 먹다=ilaç içmek
-마시다|içmek|물을 마시다=su içmek;커피를 마시다=kahve içmek
-요리하다|yemek pişirmek
-만들다|yapmak|음식을 만들다=yemek yapmak;친구를 만들다=arkadaş edinmek
-준비하다|hazırlamak|여행을 준비하다=seyahate hazırlanmak;저녁을 준비하다=akşam yemeği hazırlamak
-씻다|yıkamak|손을 씻다=ellerini yıkamak;과일을 씻다=meyveyi yıkamak
-자르다|kesmek|머리를 자르다=saç kestirmek;종이를 자르다=kâğıt kesmek
-썰다|doğramak
-굽다|ızgara yapmak, fırında pişirmek|빵을 굽다=ekmek pişirmek;고기를 굽다=et pişirmek
-볶다|kavurmak
-끓이다|kaynatmak|물을 끓이다=su kaynatmak;라면을 끓이다=ramen pişirmek
-삶다|haşlamak
-튀기다|kızartmak
-넣다|içine koymak|가방에 넣다=çantaya koymak;설탕을 넣다=şeker koymak
-섞다|karıştırmak
-담다|koymak, doldurmak
-주문하다|sipariş vermek|음식을 주문하다=yemek siparişi vermek;인터넷으로 주문하다=internetten sipariş vermek
-시키다|sipariş etmek|음식을 시키다=yemek sipariş etmek;일을 시키다=iş yaptırmak
 맛|tat|맛이 있다=lezzetli olmak;맛을 보다=tadına bakmak
-맛있다|lezzetli|맛있는 음식=lezzetli yemek;정말 맛있다=gerçekten lezzetli olmak
-맛없다|lezzetsiz
-달다|tatlı|케이크가 달다=pasta tatlı;너무 달다=çok tatlı
-짜다|tuzlu|국이 짜다=çorba tuzlu;너무 짜다=çok tuzlu
-맵다|acı (biberli)
-시다|ekşi
-쓰다#3|acı (tat)
-싱겁다|az tuzlu, tatsız
-뜨겁다|sıcak
-차갑다|soğuk
-배고프다|aç olmak
-배부르다|tok olmak
+사이다|gazoz
 #쇼핑과 물건 (alışveriş ve eşyalar)
 가격|fiyat|가격이 비싸다=fiyatı pahalı;가격을 묻다=fiyat sormak
 값|fiyat, değer
@@ -844,13 +694,6 @@
 다리미|ütü
 신어 보다|denemek (ayakkabı)
 입어 보다|denemek (kıyafet)
-계산하다|hesap ödemek
-지불하다|ödeme yapmak
-바꾸다|değiştirmek|옷을 바꾸다=kıyafeti değiştirmek;자리를 바꾸다=yer değiştirmek
-환불하다|para iadesi almak
-배달하다|teslim etmek
-필요하다|ihtiyaç duymak
-사용하다|kullanmak|휴대폰을 사용하다=cep telefonu kullanmak;사용 방법=kullanım şekli
 쓰레기통|çöp kutusu
 휴지통|çöp kovası
 빨래 바구니|çamaşır sepeti
@@ -864,14 +707,6 @@
 건조기|kurutma makinesi
 텔레비전|televizyon
 전기히터|elektrikli ısıtıcı
-사다|satın almak|옷을 사다=kıyafet almak;선물을 사다=hediye almak
-빌리다|ödünç almak|책을 빌리다=kitap ödünç almak;돈을 빌리다=borç para almak
-팔다|satmak
-고르다|seçmek|선물을 고르다=hediye seçmek;옷을 고르다=kıyafet seçmek
-켜다|açmak (elektronik)|불을 켜다=ışığı açmak;텔레비전을 켜다=televizyonu açmak
-끄다|kapamak (elektronik)
-비싸다|pahalı|값이 비싸다=fiyatı pahalı olmak;너무 비싸다=çok pahalı olmak
-싸다|ucuz|값이 싸다=fiyatı ucuz olmak;싸게 사다=ucuza almak
 #옷과 외모 (giyim ve görünüş)
 옷|giysi
 티셔츠|tişört|흰 티셔츠=beyaz tişört;티셔츠를 입다=tişört giymek
@@ -921,34 +756,8 @@
 귀걸이|küpe
 팔찌|bileklik
 머리핀|saç tokası
-아름답다|güzel, hoş
-잘생기다|yakışıklı|잘생긴 배우=yakışıklı oyuncu;정말 잘생기다=gerçekten yakışıklı
-귀엽다|sevimli|강아지가 귀엽다=köpek yavrusu sevimli;귀여운 아기=sevimli bebek
-멋있다|havalı, şık|옷이 멋있다=kıyafet havalı;멋있는 사람=havalı biri
-젊다|genç
-늙다|yaşlı
 키가 크다|uzun boylu
 키가 작다|kısa boylu
-뚱뚱하다|şişman
-날씬하다|ince, zayıf|날씬한 몸매=ince vücut;날씬해지다=incelmek (zayıflamak)
-마르다|zayıf, sıska|몸이 마르다=vücudu zayıf;마른 체형=zayıf yapılı
-통통하다|tombul|볼이 통통하다=yanakları tombul olmak;통통한 아기=tombul bebek
-건강하다|sağlıklı
-깨끗하다|temiz|방이 깨끗하다=oda temiz;깨끗한 물=temiz su
-단정하다|düzenli, bakımlı
-입다|giymek|옷을 입다=kıyafet giymek;치마를 입다=etek giymek
-벗다|çıkarmak
-신다|ayakkabı, çorap giymek|신발을 신다=ayakkabı giymek;양말을 신다=çorap giymek
-쓰다|şapka takmak|모자를 쓰다=şapka takmak;안경을 쓰다=gözlük takmak
-끼다|yüzük, gözlük takmak|장갑을 끼다=eldiven takmak;반지를 끼다=yüzük takmak
-매다|kravat, atkı bağlamak|넥타이를 매다=kravat bağlamak;안전벨트를 매다=emniyet kemeri takmak
-걸치다|üzerine almak
-갈아입다|üstünü değiştirmek
-어울리다|yakışmak, uyum sağlamak|옷이 잘 어울리다=kıyafeti çok yakışmak;친구들과 어울리다=arkadaşlarla kaynaşmak
-꾸미다|süslenmek
-화장하다|makyaj yapmak
-면도하다|tıraş olmak
-빗다|saç taramak
 #몸과 건강 (vücut ve sağlık)
 몸|vücut|몸이 아프다=hasta olmak;몸에 좋다=sağlığa iyi gelmek
 머리|baş|머리가 아프다=başı ağrımak;머리를 감다=saçını yıkamak
@@ -1017,31 +826,7 @@
 스트레스|stres
 불면증|uykusuzluk
 알레르기|alerji
-쉬다|dinlenmek|집에서 쉬다=evde dinlenmek;잠깐 쉬다=biraz dinlenmek
-자다|uyumak|일찍 자다=erken uyumak;잘 자요=iyi geceler
-운동하다|egzersiz yapmak
-걷다|yürümek|길을 걷다=yolda yürümek;천천히 걷다=yavaş yürümek
-치료하다|tedavi etmek
-검사하다|test etmek, muayene etmek
-진찰하다|muayene etmek
-입원하다|hastaneye yatmak
-퇴원하다|hastaneden çıkmak
-다치다|yaralanmak|다리를 다치다=bacağını incitmek;크게 다치다=ağır yaralanmak
-낫다|iyileşmek|감기가 낫다=soğuk algınlığının geçmesi (iyileşmesi);빨리 나으세요=geçmiş olsun (hızla iyileşin)
-아프다|ağrımak, hasta olmak|머리가 아프다=başı ağrımak;많이 아프다=çok hasta olmak
 약을 먹다|ilaç içmek
-피곤하다|yorgun olmak|너무 피곤하다=çok yorgun olmak;피곤해 보이다=yorgun görünmek
-졸리다|uykulu olmak
-어지럽다|başı dönmek
-심하다|şiddetli olmak
-약하다|zayıf olmak
-튼튼하다|güçlü, sağlam olmak
-붓다|şişmek
-가렵다|kaşınmak
-따갑다|yanmak, batmak
-죽다|ölmek
-힘들다|zor|일이 힘들다=iş zor olmak;힘든 하루=yorucu bir gün
-강하다|güçlü
 #취미와 여가 (hobi ve boş zaman)
 취미|hobi|취미가 뭐예요?=Hobiniz ne?;취미 생활=hobi uğraşı
 독서|kitap okuma|독서를 하다=kitap okumak;취미가 독서이다=hobim kitap okumaktır
@@ -1085,22 +870,8 @@
 여가|boş zaman
 낮잠|öğle uykusu
 소풍|piknik
-바다|deniz
 해변|sahil
-부르다|çağırmak; (şarkı) söylemek|노래를 부르다=şarkı söylemek;이름을 부르다=adını seslenmek
-추다|dans etmek
-그리다|çizmek|그림을 그리다=resim çizmek;지도를 그리다=harita çizmek
-찍다|fotoğraf çekmek
-모으다|biriktirmek, koleksiyon yapmak
-타다|binmek
-놀다|eğlenmek, oynamak
-즐기다|keyif almak
-산책하다|yürüyüş yapmak
-수영하다|yüzmek
-듣다|dinlemek|음악을 듣다=müzik dinlemek;수업을 듣다=ders almak
-등산하다|dağa tırmanmak, doğa yürüyüşü yapmak
-뛰다|koşmak|빨리 뛰다=hızlı koşmak;줄넘기를 뛰다=ip atlamak
-재미없다|sıkıcı
+바다|deniz
 #문화와 공연 (kültür ve gösteri)
 문화|kültür|한국 문화=Kore kültürü;문화 차이=kültür farkı
 예술|sanat
@@ -1125,14 +896,6 @@
 춤|dans|춤을 추다=dans etmek;춤을 배우다=dans öğrenmek
 악기|müzik aleti|악기를 연주하다=müzik aleti çalmak;악기를 배우다=enstrüman öğrenmek
 노래|şarkı
-보다|izlemek|영화를 보다=film izlemek;시험을 보다=sınava girmek
-관람하다|izlemek, seyretmek
-감상하다|sanatsal olarak izlemek, dinlemek
-공연하다|gösteri yapmak
-연주하다|enstrüman çalmak|피아노를 연주하다=piyano çalmak;곡을 연주하다=müzik parçasını çalmak
-노래하다|şarkı söylemek
-춤추다|dans etmek
-참석하다|katılmak|회의에 참석하다=toplantıya katılmak;결혼식에 참석하다=düğüne katılmak
 #감정과 기분 (duygular)
 기쁨|sevinç
 행복|mutluluk
@@ -1145,24 +908,6 @@
 무서움|korku, ürkme
 외로움|yalnızlık
 부끄러움|utangaçlık, mahcubiyet
-기쁘다|sevinçli olmak|정말 기쁘다=gerçekten sevinçli;기쁜 소식=sevindirici haber
-행복하다|mutlu olmak|정말 행복하다=gerçekten mutlu olmak;행복한 가정=mutlu aile
-슬프다|üzgün olmak
-화나다|sinirlenmek, kızmak|정말 화나다=çok sinirlenmek;화난 얼굴=kızgın yüz
-즐겁다|neşeli, keyifli olmak|즐거운 시간=keyifli zaman;여행이 즐겁다=seyahat keyifli
-신나다|çok heyecanlı, coşkulu olmak|신나게 놀다=coşkuyla eğlenmek;신나는 음악=coşkulu müzik
-무섭다|korkmak, korkutucu gelmek|영화가 무섭다=film korkunç;개가 무섭다=köpekten korkmak
-외롭다|yalnız hissetmek|혼자 있어서 외롭다=tek başına olduğu için yalnız hissetmek;외로운 밤=yalnız gece
-부끄럽다|utanmak|정말 부끄럽다=çok utanmak;부끄러운 일=utanılan şey
-창피하다|mahcup olmak, utanmak
-걱정되다|endişelenmek
-심심하다|canı sıkılmak|너무 심심하다=çok sıkılmak;심심할 때=canım sıkıldığında
-지루하다|sıkılmak, sıkıcı bulmak|수업이 지루하다=ders sıkıcı olmak;지루한 영화=sıkıcı film
-답답하다|bunalmış, sıkışmış hissetmek|방이 답답하다=odanın havasız olması;마음이 답답하다=içi daralmak
-우울하다|keyifsiz, mutsuz olmak
-편하다|rahat hissetmek
-불편하다|rahatsız hissetmek|의자가 불편하다=sandalye rahatsız;교통이 불편하다=ulaşımı zahmetli olmam
-만족하다|memnun olmak
 기분|ruh hâli, keyif
 마음|kalp, gönül, iç dünya
 감정|duygu
@@ -1172,38 +917,29 @@
 마음이 아프다|içinin acıması
 마음에 들다|hoşuna gitmek
 기분이 풀리다|sakinleşmek, morali düzelmek
-싫어하다|sevmemek, hoşlanmamak|채소를 싫어하다=sebze sevmemek;운동을 싫어하다=spordan hoşlanmamak
-웃다|gülmek|크게 웃다=kahkahayla gülmek;웃으면서 말하다=gülerek konuşmak
-울다|ağlamak|아기가 울다=bebek ağlaması;슬퍼서 울다=üzüldüğü için ağlamak
-원하다|istemek
-걱정하다|endişelenmek
-짜증나다|sinir bozucu
-불행하다|mutsuz
-불만족하다|memnun olmamak
-불안하다|huzursuz
 #높임말 (saygı dili)
-드시다|yemek, içmek (saygı)|진지를 드시다=yemek yemek (saygılı);차를 드시다=çay içmek (saygılı)
-계시다|bulunmak (saygı · 있다)|집에 계시다=evde bulunmak (saygılı);안녕히 계세요=hoşça kalın
-편찮으시다|rahatsız olmak (saygı · 아프다)|할머니가 편찮으시다=büyükanne rahatsız (hasta);많이 편찮으세요?=Çok mu rahatsızsınız?
 성함|isim (saygı · 이름)|성함이 어떻게 되세요?=İsminiz nedir?;성함을 여쭙다=ismini sormak (saygılı)
-주무시다|uyumak (saygı · 자다)|안녕히 주무세요=iyi geceler;할아버지가 주무시다=büyükbabanın uyuması (saygılı)
-돌아가시다|vefat etmek (saygı · 죽다)|할아버지께서 돌아가시다=büyükbabanın vefat etmesi;작년에 돌아가셨다=geçen yıl vefat etti
 연세|yaş (saygı · 나이)|연세가 어떻게 되세요?=Yaşınız kaç?;연세가 많으시다=yaşlı olmak (saygılı)
-말씀하다|söylemek (saygı · 말하다)|선생님께서 말씀하시다=öğretmenin konuşması (saygılı);천천히 말씀해 주세요=yavaş söyler misiniz
 진지|yemek (saygı · 밥)|진지 드세요=buyurun yemek yiyin;진지를 잡수시다=yemek yemek (saygılı)
 생신|doğum günü (saygı · 생일)|할머니 생신=büyükannenin doğum günü (saygılı);생신을 축하드리다=doğum gününü kutlamak (saygılı)
-드리다|vermek (saygı · 주다)|선물을 드리다=hediye vermek (saygılı);말씀을 드리다=arz etmek
 댁|ev (saygı · 집)|선생님 댁=öğretmenin evi (saygılı);댁에 계시다=evde bulunmak (saygılı)
-모시다|refakat etmek (saygı · 데리다)|부모님을 모시다=anne babaya bakmak;손님을 모시다=misafiri ağırlamak
-뵙다|görmek, buluşmak (saygı · 만나다)|처음 뵙겠습니다=tanıştığımıza memnun oldum;선생님을 뵙다=öğretmenle görüşmek
 분|kişi (saygı · 사람)|두 분=iki kişi (saygılı);이 분=bu kişi (saygılı)
 말씀|söz (saygı · 말)|말씀 많이 들었어요=sizden çok bahsedildi;좋은 말씀=güzel söz
-잡수시다|yemek yemek (saygılı)
-여쭙다|sormak (saygılı)
 아드님|oğlunuz (saygılı)
 따님|kızınız (saygılı)
 아버님|babanız, kayınpeder (saygılı)
 어머님|anneniz, kayınvalide (saygılı)
+드시다|yemek, içmek (saygı)|진지를 드시다=yemek yemek (saygılı);차를 드시다=çay içmek (saygılı)
+계시다|bulunmak (saygı · 있다)|집에 계시다=evde bulunmak (saygılı);안녕히 계세요=hoşça kalın
+주무시다|uyumak (saygı · 자다)|안녕히 주무세요=iyi geceler;할아버지가 주무시다=büyükbabanın uyuması (saygılı)
+돌아가시다|vefat etmek (saygı · 죽다)|할아버지께서 돌아가시다=büyükbabanın vefat etmesi;작년에 돌아가셨다=geçen yıl vefat etti
+말씀하다|söylemek (saygı · 말하다)|선생님께서 말씀하시다=öğretmenin konuşması (saygılı);천천히 말씀해 주세요=yavaş söyler misiniz
+드리다|vermek (saygı · 주다)|선물을 드리다=hediye vermek (saygılı);말씀을 드리다=arz etmek
+모시다|refakat etmek (saygı · 데리다)|부모님을 모시다=anne babaya bakmak;손님을 모시다=misafiri ağırlamak
+뵙다|görmek, buluşmak (saygı · 만나다)|처음 뵙겠습니다=tanıştığımıza memnun oldum;선생님을 뵙다=öğretmenle görüşmek
+잡수시다|yemek yemek (saygılı)
+여쭙다|sormak (saygılı)
+편찮으시다|rahatsız olmak (saygı · 아프다)|할머니가 편찮으시다=büyükanne rahatsız (hasta);많이 편찮으세요?=Çok mu rahatsızsınız?
 #색깔 (renkler)
 색깔|renk|좋아하는 색깔=sevdiğim renk;색깔이 예쁘다=rengi güzel olmak
 색|renk
@@ -1227,15 +963,6 @@
 무지개색|gökkuşağı renkleri
 금색|altın rengi|금색 반지=altın renkli yüzük;금색으로 칠하다=altın rengine boyamak
 은색|gümüş rengi|은색 자동차=gümüş renkli araba;은색 목걸이=gümüş renkli kolye
-빨갛다|kırmızı olmak
-노랗다|sarı olmak
-파랗다|mavi olmak
-하얗다|beyaz olmak
-까맣다|siyah olmak
-초록색이다|yeşil olmak
-예쁘다|güzel olmak|꽃이 예쁘다=çiçek güzel olmak;예쁜 옷=güzel kıyafet
-밝다|açık, parlak olmak|방이 밝다=oda aydınlık;밝은 색=açık renk
-어둡다|koyu, karanlık olmak|밖이 어둡다=dışarısı karanlık olmak;어두운 색=koyu renk
 #동물과 식물 (hayvan ve bitki)
 동물|hayvan|동물을 키우다=hayvan beslemek;동물원=hayvanat bahçesi
 강아지|yavru köpek|강아지를 키우다=köpek yavrusu beslemek;강아지와 산책하다=köpekle yürüyüş yapmak
@@ -1314,7 +1041,146 @@
 목련|manolya
 작약|şakayık
 진달래|açelya
-#기본 동사와 형용사 (temel fiiller ve sıfatlar)
+#자주 쓰는 동사 (sık kullanılan fiiller)
+일하다|çalışmak|회사에서 일하다=şirkette çalışmak;열심히 일하다=sıkı çalışmak
+만나다|buluşmak, tanışmak|친구를 만나다=arkadaşla buluşmak;처음 만나다=ilk kez tanışmak
+친해지다|yakınlaşmak
+알다|tanımak, bilmek|길을 알다=yolu bilmek;잘 알다=iyi bilmek
+소개하다|tanıştırmak
+도와주다|yardım etmek|친구를 도와주다=arkadaşına yardım etmek;좀 도와주세요=biraz yardım edin
+이해하다|anlamak|내용을 이해하다=içeriği anlamak;서로 이해하다=birbirini anlamak
+믿다|güvenmek, inanmak
+존중하다|saygı duymak
+사랑하다|sevmek
+좋아하다|hoşlanmak, sevmek|음악을 좋아하다=müziği sevmek;제일 좋아하다=en çok sevmek
+연락하다|iletişime geçmek
+전화하다|telefon etmek
+헤어지다|ayrılmak
+결혼하다|evlenmek
+싸우다|kavga etmek|친구와 싸우다=arkadaşıyla kavga etmek;싸우지 마세요=kavga etmeyiniz
+화해하다|barışmak
+인사하다|selamlaşmak
+사과하다|özür dilemek
+모이다|toplanmak, bir araya gelmek|친구들이 모이다=arkadaşlarla toplanmak;돈이 모이다=para birikmek
+말하다|konuşmak|한국어로 말하다=Korece konuşmak;천천히 말하다=yavaş konuşmak
+읽다|okumak|책을 읽다=kitap okumak;소리 내어 읽다=sesli okumak
+공부하다|ders çalışmak|한국어를 공부하다=Korece çalışmak;열심히 공부하다=çok çalışmak
+쓰다#2|yazmak, kullanmak
+질문하다|soru sormak
+대답하다|cevap vermek
+배우다|öğrenmek|한국어를 배우다=Korece öğrenmek;요리를 배우다=yemek yapmayı öğrenmek
+모르다|bilmemek|길을 모르다=yolu bilmemek;잘 모르겠어요=pek bilmiyorum
+외우다|ezberlemek|단어를 외우다=kelime ezberlemek;전화번호를 외우다=telefon numarasını ezberlemek
+가르치다|öğretmek|한국어를 가르치다=Korece öğretmek;학생을 가르치다=öğrenci okutmak
+물어보다|sormak|길을 물어보다=yol sormak;선생님께 물어보다=öğretmene sormak
+가다|gitmek|학교에 가다=okula gitmek;집에 가다=eve gitmek
+오다|gelmek|한국에 오다=Kore'ye gelmek;비가 오다=yağmur yağmak
+내리다|inmek, ulaşım aracından inmek
+올라가다|bir yere doğru yukarı çıkmak|계단을 올라가다=merdiven çıkmak;산에 올라가다=dağa çıkmak
+내려가다|aşağı inmek|계단을 내려가다=merdiven inmek;1층으로 내려가다=birinci kata inmek
+나가다|dışarı çıkmak
+들어가다|içeri girmek|방에 들어가다=odaya girmek;안으로 들어가다=içeri girmek
+운전하다|araba sürmek
+청소하다|temizlik yapmak
+살다|yaşamak|서울에 살다=Seul'de yaşamak;혼자 살다=yalnız yaşamak
+빨래하다|çamaşır yıkamak
+샤워하다|duş almak
+여행하다|seyahat etmek
+관광하다|gezi yapmak
+구경하다|gezmek, seyretmek|시내를 구경하다=şehri gezmek;불꽃놀이를 구경하다=havai fişek seyretmek
+예약하다|rezervasyon yapmak|식당을 예약하다=restoran rezervasyonu yapmak;미리 예약하다=önceden rezervasyon yapmak
+취소하다|iptal etmek
+출발하다|yola çıkmak|일찍 출발하다=erken yola çıkmak;기차가 출발하다=trenin hareket etmesi
+도착하다|varış yapmak|공항에 도착하다=havalimanına varmak;제시간에 도착하다=zamanında varmak
+머무르다|konaklamak
+묵다|kalmak, konaklamak
+돌아오다|geri dönmek
+돌아가다|geri gitmek|집에 돌아가다=eve dönmek;고향에 돌아가다=memleketine dönmek
+방문하다|ziyaret etmek|친구 집을 방문하다=arkadaş evini ziyaret etmek;회사를 방문하다=şirketi ziyaret etmek
+먹다|yemek|밥을 먹다=yemek yemek;약을 먹다=ilaç içmek
+마시다|içmek|물을 마시다=su içmek;커피를 마시다=kahve içmek
+요리하다|yemek pişirmek
+만들다|yapmak|음식을 만들다=yemek yapmak;친구를 만들다=arkadaş edinmek
+준비하다|hazırlamak|여행을 준비하다=seyahate hazırlanmak;저녁을 준비하다=akşam yemeği hazırlamak
+씻다|yıkamak|손을 씻다=ellerini yıkamak;과일을 씻다=meyveyi yıkamak
+자르다|kesmek|머리를 자르다=saç kestirmek;종이를 자르다=kâğıt kesmek
+썰다|doğramak
+굽다|ızgara yapmak, fırında pişirmek|빵을 굽다=ekmek pişirmek;고기를 굽다=et pişirmek
+볶다|kavurmak
+끓이다|kaynatmak|물을 끓이다=su kaynatmak;라면을 끓이다=ramen pişirmek
+삶다|haşlamak
+튀기다|kızartmak
+넣다|içine koymak|가방에 넣다=çantaya koymak;설탕을 넣다=şeker koymak
+섞다|karıştırmak
+담다|koymak, doldurmak
+주문하다|sipariş vermek|음식을 주문하다=yemek siparişi vermek;인터넷으로 주문하다=internetten sipariş vermek
+시키다|sipariş etmek|음식을 시키다=yemek sipariş etmek;일을 시키다=iş yaptırmak
+계산하다|hesap ödemek
+지불하다|ödeme yapmak
+바꾸다|değiştirmek|옷을 바꾸다=kıyafeti değiştirmek;자리를 바꾸다=yer değiştirmek
+환불하다|para iadesi almak
+배달하다|teslim etmek
+사용하다|kullanmak|휴대폰을 사용하다=cep telefonu kullanmak;사용 방법=kullanım şekli
+사다|satın almak|옷을 사다=kıyafet almak;선물을 사다=hediye almak
+빌리다|ödünç almak|책을 빌리다=kitap ödünç almak;돈을 빌리다=borç para almak
+팔다|satmak
+고르다|seçmek|선물을 고르다=hediye seçmek;옷을 고르다=kıyafet seçmek
+켜다|açmak (elektronik)|불을 켜다=ışığı açmak;텔레비전을 켜다=televizyonu açmak
+끄다|kapamak (elektronik)
+입다|giymek|옷을 입다=kıyafet giymek;치마를 입다=etek giymek
+벗다|çıkarmak
+신다|ayakkabı, çorap giymek|신발을 신다=ayakkabı giymek;양말을 신다=çorap giymek
+쓰다|şapka takmak|모자를 쓰다=şapka takmak;안경을 쓰다=gözlük takmak
+끼다|yüzük, gözlük takmak|장갑을 끼다=eldiven takmak;반지를 끼다=yüzük takmak
+매다|kravat, atkı bağlamak|넥타이를 매다=kravat bağlamak;안전벨트를 매다=emniyet kemeri takmak
+걸치다|üzerine almak
+갈아입다|üstünü değiştirmek
+어울리다|yakışmak, uyum sağlamak|옷이 잘 어울리다=kıyafeti çok yakışmak;친구들과 어울리다=arkadaşlarla kaynaşmak
+꾸미다|süslenmek
+화장하다|makyaj yapmak
+빗다|saç taramak
+쉬다|dinlenmek|집에서 쉬다=evde dinlenmek;잠깐 쉬다=biraz dinlenmek
+자다|uyumak|일찍 자다=erken uyumak;잘 자요=iyi geceler
+운동하다|egzersiz yapmak
+걷다|yürümek|길을 걷다=yolda yürümek;천천히 걷다=yavaş yürümek
+치료하다|tedavi etmek
+검사하다|test etmek, muayene etmek
+진찰하다|muayene etmek
+입원하다|hastaneye yatmak
+퇴원하다|hastaneden çıkmak
+다치다|yaralanmak|다리를 다치다=bacağını incitmek;크게 다치다=ağır yaralanmak
+낫다|iyileşmek|감기가 낫다=soğuk algınlığının geçmesi (iyileşmesi);빨리 나으세요=geçmiş olsun (hızla iyileşin)
+붓다|şişmek
+죽다|ölmek
+부르다|çağırmak; (şarkı) söylemek|노래를 부르다=şarkı söylemek;이름을 부르다=adını seslenmek
+추다|dans etmek
+그리다|çizmek|그림을 그리다=resim çizmek;지도를 그리다=harita çizmek
+찍다|fotoğraf çekmek
+모으다|biriktirmek, koleksiyon yapmak
+타다|binmek
+놀다|eğlenmek, oynamak
+즐기다|keyif almak
+산책하다|yürüyüş yapmak
+수영하다|yüzmek
+듣다|dinlemek|음악을 듣다=müzik dinlemek;수업을 듣다=ders almak
+등산하다|dağa tırmanmak, doğa yürüyüşü yapmak
+뛰다|koşmak|빨리 뛰다=hızlı koşmak;줄넘기를 뛰다=ip atlamak
+보다|izlemek|영화를 보다=film izlemek;시험을 보다=sınava girmek
+관람하다|izlemek, seyretmek
+감상하다|sanatsal olarak izlemek, dinlemek
+공연하다|gösteri yapmak
+연주하다|enstrüman çalmak|피아노를 연주하다=piyano çalmak;곡을 연주하다=müzik parçasını çalmak
+노래하다|şarkı söylemek
+춤추다|dans etmek
+참석하다|katılmak|회의에 참석하다=toplantıya katılmak;결혼식에 참석하다=düğüne katılmak
+화나다|sinirlenmek, kızmak|정말 화나다=çok sinirlenmek;화난 얼굴=kızgın yüz
+걱정되다|endişelenmek
+싫어하다|sevmemek, hoşlanmamak|채소를 싫어하다=sebze sevmemek;운동을 싫어하다=spordan hoşlanmamak
+웃다|gülmek|크게 웃다=kahkahayla gülmek;웃으면서 말하다=gülerek konuşmak
+울다|ağlamak|아기가 울다=bebek ağlaması;슬퍼서 울다=üzüldüğü için ağlamak
+원하다|istemek
+걱정하다|endişelenmek
+불만족하다|memnun olmamak
 주다|vermek|선물을 주다=hediye vermek;물을 주다=su vermek
 앉다|oturmak
 열다|açmak|문을 열다=kapıyı açmak;창문을 열다=pencereyi açmak
@@ -1327,11 +1193,120 @@
 끝나다|bitmek|수업이 끝나다=dersin bitmesi;영화가 끝나다=filmin bitmesi
 놓다|koymak (bir yere bırakmak)
 보내다|göndermek (bir şeyi)|편지를 보내다=mektup göndermek;메시지를 보내다=mesaj göndermek
-있다|var olmak
-없다|yok olmak
 기억하다|hatırlamak
 잊다|unutmak
 결정하다|karar vermek|여행지를 결정하다=gezi yerine karar vermek;빨리 결정하다=çabuk karar vermek
+사귀다|çıkmak, sevgili olmak|친구를 사귀다=arkadaş edinmek;여자 친구를 사귀다=kız arkadaşla çıkmak
+면도하다|tıraş olmak
+신나다|çok heyecanlı, coşkulu olmak|신나게 놀다=coşkuyla eğlenmek;신나는 음악=coşkulu müzik
+짜증나다|sinir bozucu
+있다|var olmak
+없다|yok olmak
+#자주 쓰는 형용사 (sık kullanılan sıfatlar)
+죄송하다|özür dilemek (resmî)
+필요하다|ihtiyaç duymak
+어지럽다|başı dönmek
+가렵다|kaşınmak
+따갑다|yanmak, batmak (acı)
+무섭다|korkmak, korkutucu olmak|영화가 무섭다=film korkunç;개가 무섭다=köpekten korkmak
+외롭다|yalnız olmak, yalnız hissetmek|혼자 있어서 외롭다=tek başına olduğu için yalnız hissetmek;외로운 밤=yalnız gece
+부끄럽다|utanmak, utangaç olmak|정말 부끄럽다=çok utanmak;부끄러운 일=utanılan şey
+심심하다|canı sıkılmak, sıkılmış olmak|너무 심심하다=çok sıkılmak;심심할 때=canım sıkıldığında
+지루하다|sıkıcı olmak|수업이 지루하다=ders sıkıcı olmak;지루한 영화=sıkıcı film
+답답하다|bunalmış, sıkışmış hissetmek|방이 답답하다=odanın havasız olması;마음이 답답하다=içi daralmak
+편하다|rahat hissetmek
+불편하다|rahatsız hissetmek|의자가 불편하다=sandalye rahatsız;교통이 불편하다=ulaşımı zahmetli olmam
+친하다|samimi, yakın olmak|친한 친구=yakın arkadaş;친하게 지내다=yakın geçinmek
+다르다|farklı olmak
+비슷하다|benzer olmak|성격이 비슷하다=karakterleri benzer olmam;비슷한 색=benzer renk
+착하다|iyi kalpli olmak|착한 사람=iyi kalpli insan;마음이 착하다=kalbi iyi
+친절하다|nazik, yardımsever olmak|친절한 직원=nazik çalışan;사람들이 친절하다=insanlar nazik
+재미있다|eğlenceli olmak|영화가 재미있다=film eğlenceli;재미있는 이야기=ilginç hikâye
+조용하다|sessiz, sakin olmak|조용한 카페=sessiz kafe;교실이 조용하다=sınıf sessiz
+활발하다|hareketli, canlı olmak|성격이 활발하다=kişiliği hareketli olmak;활발한 아이=hareketli çocuk
+부지런하다|çalışkan olmak|부지런한 학생=çalışkan öğrenci;부지런하게 일하다=gayretle çalışmak
+게으르다|tembel olmak|게으른 사람=tembel insan;아침에 게으르다=sabahları tembel
+똑똑하다|zeki olmak
+좋다|iyi olmak|날씨가 좋다=hava güzel;기분이 좋다=keyfi yerinde olmak
+나쁘다|kötü olmak
+급하다|aceleci olmak
+이상하다|garip, tuhaf olmak
+미안하다|üzgün olmak, özür dilemek (samimi)|정말 미안해요=gerçekten özür dilerim;늦어서 미안하다=geç kaldığım için üzgünüm
+불친절하다|kaba
+쉽다|kolay|문제가 쉽다=soru kolay;쉽게 배우다=kolayca öğrenmek
+어렵다|zor|한국어가 어렵다=Korece zor;어려운 단어=zor kelime
+중요하다|önemli|중요한 일=önemli iş;건강이 중요하다=sağlık önemlidir
+맞다|doğru
+틀리다|yanlış
+늦다|geç kalmak, geç olmak|약속에 늦다=randevuya geç kalmak;시간이 늦다=vakit geç
+덥다|sıcak olmak (hava)|날씨가 덥다=hava sıcak;너무 더워요=çok sıcak
+춥다|soğuk olmak (hava)|날씨가 춥다=hava soğuk;손이 춥다=elleri üşümek
+따뜻하다|ılık, sıcak olmak
+시원하다|serin olmak|바람이 시원하다=Rüzgar serin;시원한 물=serin su
+맑다|açık olmak (hava)|날씨가 맑다=hava açık;하늘이 맑다=gökyüzü açık
+흐리다|bulutlu olmak (hava)|날씨가 흐리다=hava bulutlu;하늘이 흐리다=gökyüzü bulutlu
+빠르다|hızlı
+느리다|yavaş
+멀다|uzak|집이 멀다=ev uzak;먼 곳=uzak yer
+가깝다|yakın
+안전하다|güvenli
+위험하다|tehlikeli|위험한 곳=tehlikeli yer;운전이 위험하다=araba kullanmak tehlikeli
+더럽다|kirli
+시끄럽다|gürültülü|밖이 시끄럽다=dışarısı gürültülü;시끄러운 음악=gürültülü müzik
+맛있다|lezzetli|맛있는 음식=lezzetli yemek;정말 맛있다=gerçekten lezzetli olmak
+맛없다|lezzetsiz
+달다|tatlı|케이크가 달다=pasta tatlı;너무 달다=çok tatlı
+짜다|tuzlu|국이 짜다=çorba tuzlu;너무 짜다=çok tuzlu
+맵다|acı (biberli)
+시다|ekşi
+쓰다#3|acı (tat)
+싱겁다|az tuzlu, tatsız
+뜨겁다|sıcak
+차갑다|soğuk
+배고프다|aç olmak
+배부르다|tok olmak
+비싸다|pahalı|값이 비싸다=fiyatı pahalı olmak;너무 비싸다=çok pahalı olmak
+싸다|ucuz|값이 싸다=fiyatı ucuz olmak;싸게 사다=ucuza almak
+아름답다|güzel, hoş
+잘생기다|yakışıklı|잘생긴 배우=yakışıklı oyuncu;정말 잘생기다=gerçekten yakışıklı
+귀엽다|sevimli|강아지가 귀엽다=köpek yavrusu sevimli;귀여운 아기=sevimli bebek
+멋있다|havalı, şık|옷이 멋있다=kıyafet havalı;멋있는 사람=havalı biri
+젊다|genç
+늙다|yaşlı
+뚱뚱하다|şişman
+날씬하다|ince, zayıf|날씬한 몸매=ince vücut;날씬해지다=incelmek (zayıflamak)
+마르다|zayıf, sıska|몸이 마르다=vücudu zayıf;마른 체형=zayıf yapılı
+통통하다|tombul|볼이 통통하다=yanakları tombul olmak;통통한 아기=tombul bebek
+건강하다|sağlıklı
+깨끗하다|temiz|방이 깨끗하다=oda temiz;깨끗한 물=temiz su
+단정하다|düzenli, bakımlı
+아프다|ağrımak, hasta olmak|머리가 아프다=başı ağrımak;많이 아프다=çok hasta olmak
+피곤하다|yorgun olmak|너무 피곤하다=çok yorgun olmak;피곤해 보이다=yorgun görünmek
+졸리다|uykulu olmak
+심하다|şiddetli olmak
+약하다|zayıf olmak
+튼튼하다|güçlü, sağlam olmak
+힘들다|zor|일이 힘들다=iş zor olmak;힘든 하루=yorucu bir gün
+강하다|güçlü
+재미없다|sıkıcı
+기쁘다|sevinçli olmak|정말 기쁘다=gerçekten sevinçli;기쁜 소식=sevindirici haber
+행복하다|mutlu olmak|정말 행복하다=gerçekten mutlu olmak;행복한 가정=mutlu aile
+슬프다|üzgün olmak
+즐겁다|neşeli, keyifli olmak|즐거운 시간=keyifli zaman;여행이 즐겁다=seyahat keyifli
+창피하다|mahcup olmak, utanmak
+우울하다|keyifsiz, mutsuz olmak
+만족하다|memnun olmak
+불행하다|mutsuz
+불안하다|huzursuz
+빨갛다|kırmızı olmak
+노랗다|sarı olmak
+파랗다|mavi olmak
+하얗다|beyaz olmak
+까맣다|siyah olmak
+초록색이다|yeşil olmak
+예쁘다|güzel olmak|꽃이 예쁘다=çiçek güzel olmak;예쁜 옷=güzel kıyafet
+밝다|açık, parlak olmak|방이 밝다=oda aydınlık;밝은 색=açık renk
+어둡다|koyu, karanlık olmak|밖이 어둡다=dışarısı karanlık olmak;어두운 색=koyu renk
 크다|büyük|키가 크다=uzun boylu olmak;집이 크다=ev büyük
 길다|uzun|머리가 길다=saçı uzun;긴 바지=uzun pantolon
 작다|küçük|키가 작다=kısa boylu olmak;작은 가방=küçük çanta
@@ -1356,7 +1331,7 @@
 놀랍다|şaşırtıcı
 특별하다|özel
 효과적이다|etkili
-#부사와 표현 (zarflar ve ifadeler)
+#부사, 접속사와 표현 (zarflar, bağlaçlar ve ifadeler)
 아주|çok, oldukça|아주 좋다=çok iyi;아주 맛있다=çok lezzetli
 매우|çok
 정말|gerçekten
@@ -1392,6 +1367,44 @@
 혹시|acaba, olur da
 갑자기|aniden|갑자기 비가 오다=aniden yağmur yağmak;갑자기 생각나다=aniden aklına gelmek
 가만히|hareketsizce, sessizce
+이따가|birazdan, sonra|이따가 봐요=sonra görüşürüz;이따가 전화할게요=birazdan arayacağım
+잠시|kısa bir süre|잠시만 기다리세요=bir dakika bekleyin;잠시 쉬다=biraz dinlenmek
+아까|az önce|아까 전화했어요=az önce aradım;아까부터=az önceden beri
+매주|her hafta|매주 월요일=her pazartesi;매주 만나다=her hafta buluşmak
+그동안|bu süre zarfında|그동안 잘 지냈어요?=Bu süre zarfında iyi miydin?;그동안 고마웠어요=bu süre boyunca teşekkürler
+잠깐|bir an, kısa süre|잠깐만요=bir saniye;잠깐 쉬다=kısa bir mola vermek
+매일|her gün|매일 운동하다=her gün spor yapmak;매일 아침=her sabah
+매월|her ay|매월 첫째 주=her ayın ilk haftası;매월 내다=her ay ödemek
+늘|her zaman|늘 고맙다=her zaman minnettar olmak;늘 바쁘다=hep meşgul olmak
+주로|genellikle, çoğunlukla|주로 집에서 쉬다=genellikle evde dinlenmek;주로 먹는 음식=en çok yenen yemek
+항상|her zaman|항상 바쁘다=her zaman meşgul olmak;항상 웃다=hep gülümsemek
+언제나|daima
+가끔|bazen|가끔 만나다=bazen buluşmak;가끔 생각나다=ara sıra aklına gelmek
+자주|sık sık|자주 가다=sık sık gitmek;자주 만나다=sık sık buluşmak
+보통|genellikle|보통 7시에 일어나다=genellikle yedide kalkmak;보통 키=orta boy
+매번|her seferinde
+먼저|önce
+나중에|daha sonra
+벌써|çoktan|벌써 끝났어요?=Şimdiden bitti mi?;벌써 12월이다=çoktan Aralık oldu
+아직|henüz
+곧|yakında
+일찍|erken
+늦게|geç
+똑바로|dümdüz|똑바로 가다=dümdüz gitmek;똑바로 앉다=dik oturmak
+쭉|boyunca, dümdüz
+가까이|yakına, yakınında
+그리고|ve|그리고 나서=ve sonra;그리고 또=ve ayrıca
+그래서|bu yüzden|그래서 늦었어요=bu yüzden geç kaldım;그래서 어떻게 됐어요?=Peki sonra ne oldu?
+그러나|ancak, fakat|그러나 결과는 달랐다=ancak sonuç farklıydı;그러나 포기하지 않았다=fakat vazgeçmedi
+하지만|ama, fakat|하지만 괜찮아요=ama sorun değil;하지만 어려워요=ama zor
+그런데|ama, bu arada|그런데 말이야=bu arada;그런데 왜?=Ama neden?
+그러면|o hâlde|그러면 내일 만나요=o hâlde yarın görüşelim;그러면 어떻게 해요?=O zaman ne yapalım?
+그럼|o zaman|그럼 내일 봐요=o zaman yarın görüşürüz;그럼요=elbette
+그러니까|yani, o yüzden|그러니까 내 말은=yani demek istediğim;그러니까 조심해=o yüzden dikkatli ol
+그래도|yine de|그래도 괜찮아요=yine de sorun değil
+또는|ya da/veya|토요일 또는 일요일=cumartesi ya da pazar;전화 또는 이메일=telefon veya e-posta
+아니면|yoksa, ya da|커피 아니면 차?=Kahve mi yoksa çay mı?;아니면 내일 할까요?=Yoksa yarın mı yapalım?
+왜냐하면|çünkü|왜냐하면 바빴기 때문이에요=çünkü meşguldüm;왜냐하면 아팠기 때문이에요=çünkü hastaydım
 안녕하세요|merhaba
 안녕히 가세요|hoşça kalın (giden kişiye)
 안녕히 계세요|hoşça kalın (kalan kişiye)
