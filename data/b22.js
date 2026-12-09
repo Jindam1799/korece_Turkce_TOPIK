@@ -12,13 +12,11 @@
 불성실하다|özensiz, sorumsuz olmak|불성실한 태도=özensiz tutum;불성실하게 일하다=baştan savma çalışmak
 책임감이 있다|sorumluluk sahibi olmak|책임감이 있는 사람=sorumluluk sahibi kişi;책임감이 강하다=sorumluluk duygusu güçlü olmak
 책임감이 없다|sorumsuz olmak|책임감이 없는 행동=sorumsuz davranış;책임을 지지 않다=sorumluluk almamak
-급하다|aceleci/sabırsız olmak|성격이 급하다=Sabırsız olmak;급하게 먹다=aceleyle yemek
 느긋하다|rahat, sakin, telaşsız olmak|느긋한 성격=telaşsız kişilik;느긋하게 기다리다=sakin sakin beklemek
 유머 감각이 있다|espri anlayışı olmak|유머 감각이 있는 친구=esprili arkadaş;유머 감각이 뛰어나다=mizah anlayışı üstün olmak
 유머 감각이 없다|espri anlayışı olmamak|유머 감각이 없어서 재미없다=espri anlayışı olmadığı için sıkıcı olmak;농담을 못 알아듣다=şakadan anlamamak
 성격이 활발하다|hayat dolu, canlı ve neşeli olmak|성격이 활발한 아이=hayat dolu çocuk;활발하게 웃다=neşeyle gülmek
 배려심이 많다|düşünceli olmak|배려심이 많은 사람=düşünceli insan;남을 배려하다=başkalarını düşünmek
-밝다|neşeli olmak (kişilik)|성격이 밝다=Kişiliği neşeli ve pozitif olmak;밝게 웃다=içten gülmek
 얌전하다|uslu, sakin olmak|얌전한 아이=uslu çocuk;얌전하게 앉다=uslu uslu oturmak
 날카롭다|keskin, sert olmak|말투가 날카롭다=konuşması keskin olmak;날카로운 질문=keskin soru
 낯을 가리다|yabancılardan çekinmek|낯을 많이 가리다=yabancılara karşı çekingen olmak;아이가 낯을 가리다=çocuğun yabancılara karşı çekingen olması
@@ -35,16 +33,12 @@
 아동|çocuk (resmî)|아동 교육=çocuk eğitimi;아동 보호=çocuk koruma
 사춘기|ergenlik dönemi|사춘기를 겪다=ergenlik dönemi geçirmek;사춘기 아이=ergen çocuk
 청년|genç (yetişkin)|청년 실업=genç işsizliği;청년 세대=genç kuşak
-중년|orta yaş|중년 남성=orta yaşlı erkek;중년이 되다=orta yaşa girmek
-노인|yaşlı|노인을 공경하다=yaşlılara saygı göstermek;노인 복지=yaşlı refahı
 구세대|eski kuşak|구세대와 신세대=eski ve yeni kuşak;구세대의 가치관=eski kuşağın değerleri
 신세대|yeni kuşak|신세대의 문화=yeni kuşak kültürü;신세대 감각=yeni nesil anlayışı
 보수적이다|muhafazakâr olmak|보수적인 생각=muhafazakâr düşünce;보수적인 태도=tutucu tavır
 버릇|alışkanlık, huy|나쁜 버릇=kötü huy;버릇을 고치다=huyunu düzeltmek|alışkanlık, huy (özellikle sürekli tekrarlanan davranış)
 거짓말|yalan|거짓말을 하다=yalan söylemek;거짓말쟁이=yalancı
-우정|dostluk|우정을 나누다=dostluğu paylaşmak;변함없는 우정=değişmeyen dostluk
 고백하다|itiraf etmek|사랑을 고백하다=aşkını itiraf etmek;잘못을 고백하다=hatasını itiraf etmek
-불친절하다|kaba, nezaketsiz, ilgisiz|직원이 불친절하다=çalışan kaba olmak;불친절한 서비스=kaba hizmet
 부탁|rica, istek|부탁을 하다=rica etmek;부탁을 들어주다=ricayı kabul etmek
 존경|saygı|존경을 받다=saygı görmek;존경하는 사람=saygı duyduğu kişi
 웃어른|büyük, yaşça üstün kişi|웃어른을 공경하다=büyüklere saygı göstermek;웃어른께 인사하다=büyükleri selamlamak
@@ -52,7 +46,6 @@
 화해|barışma, uzlaşma|친구와 화해하다=arkadaşıyla barışmak;화해를 청하다=barışmayı teklif etmek
 초대|davet|초대를 받다=davet almak;초대장=davetiye
 환영|karşılama|환영을 받다=sıcak karşılanmak;환영 파티=karşılama partisi
-똑똑하다|zeki olmak|똑똑한 학생=zeki öğrenci;아주 똑똑하다=çok zeki olmak
 칭찬|övgü|칭찬을 받다=övgü almak;칭찬하다=övmek
 마중하다|karşılamak|공항에서 마중하다=havalimanında karşılamak;친구를 마중하다=arkadaşını karşılamak
 불평|şikâyet|불평을 하다=şikâyet etmek;불평이 많다=çok şikâyet etmek
@@ -76,13 +69,10 @@
 부담스럽다|yük gibi gelmek, rahatsızlık vermek|기대가 부담스럽다=beklentilerin baskı yapması;책임이 부담스럽다=sorumluluk ağır gelmek
 마음이 따뜻해지다|içi ısınmak|이야기를 듣고 마음이 따뜻해지다=hikâyeyi dinleyince içi ısınmak;따뜻한 위로=sıcak teselli
 결심|karar, azim|결심을 하다=karar vermek;굳은 결심=kesin karar
-슬프다|üzgün olmak|마음이 슬프다=içi hüzünlü olmak;슬픈 영화=hüzünlü film
 긴장|gerginlik|긴장을 풀다=rahatlamak;긴장이 되다=gerilmek
-기쁨|sevinç|기쁨을 나누다=sevinci paylaşmak;큰 기쁨=büyük sevinç
 어색하다|garip, tuhaf olmak|분위기가 어색하다=ortam garip olmak;어색한 사이=tuhaf bir ilişki
 실망|hayal kırıklığı|실망을 하다=hayal kırıklığına uğramak;실망을 주다=hayal kırıklığı yaratmak
 당황하다|afallamak, şaşırmak|질문에 당황하다=sorudan afallamak;당황한 표정=şaşkın ifade
-감정|duygu|감정을 표현하다=duygularını ifade etmek;감정이 풍부하다=duygusal olmak
 감정적|duygusal|감정적으로 대하다=duygusal davranmak;감정적인 반응=duygusal tepki
 무관심|ilgisizlik|정치에 무관심하다=siyasete ilgisiz olmak;무관심한 태도=ilgisiz tavır
 불행|mutsuzluk, talihsizlik, bahtsızlık|불행을 겪다=talihsizlik yaşamak;불행 중 다행=kötünün iyisi
@@ -96,7 +86,6 @@
 출산하다|doğum yapmak|아이를 출산하다=çocuk doğurmak;출산 휴가=doğum izni
 아이를 기르다|çocuk yetiştirmek|혼자서 아이를 기르다=tek başına çocuk büyütmek;아이를 잘 기르다=çocuğu iyi yetiştirmek
 노후를 보내다|yaşlılığını geçirmek|시골에서 노후를 보내다=yaşlılığını köyde geçirmek;노후 준비=yaşlılığa hazırlık
-거울|ayna|거울을 보다=aynaya bakmak;거울에 비치다=aynaya yansımak
 늦잠|geç uyanma|늦잠을 자다=geç uyanmak;주말에 늦잠을 자다=hafta sonu geç kalkmak
 일상|günlük yaşam|일상생활=günlük yaşam;일상으로 돌아가다=günlük hayata dönmek
 수리|tamir, onarım|수리를 맡기다=tamire vermek;수리 비용=tamir masrafı
@@ -108,7 +97,6 @@
 생명을 구하다|hayat kurtarmak|많은 사람의 생명을 구하다=pek çok kişinin hayatını kurtarmak;목숨을 구하다=canını kurtarmak
 백신을 개발하다|aşı geliştirmek|새로운 백신을 개발하다=yeni aşı geliştirmek;백신을 맞다=aşı olmak
 퇴원|taburcu olma|병원에서 퇴원하다=hastaneden taburcu olmak;퇴원 날짜=taburcu tarihi
-두통|baş ağrısı|두통이 있다=başı ağrımak;두통약=baş ağrısı ilacı
 얼굴빛|yüz rengi, çehre|얼굴빛이 좋다=yüzü canlı görünmek;얼굴빛이 변하다=yüzünün rengi değişmek
 체하다|hazımsızlık çekmek, midesi bozulmak|밥을 먹고 체하다=yemekten sonra hazımsızlık çekmek;급하게 먹어서 체하다=aceleyle yediği için midesi bozulmak
 붓기|şişlik, ödem|붓기가 빠지다=şişliği inmek;얼굴에 붓기가 있다=yüzünde şişlik olmak
@@ -125,7 +113,6 @@
 매장|mağaza|매장에 들르다=mağazaya uğramak;매장 직원=mağaza çalışanı
 제품|ürün|신제품=yeni ürün;제품을 판매하다=ürün satmak
 판매|satış|판매가 늘다=satışlar artmak;온라인 판매=çevrimiçi satış
-환불|iade, geri ödeme|환불을 받다=parayı geri almak;환불이 안 되다=iade yapılmamak
 구입|satın alma|표 구입=bilet satın alma;온라인 구입=internetten alışveriş
 값싸다|ucuz olmak|값싼 물건=ucuz eşya;값싸고 좋다=hem ucuz hem iyi olmak
 팔리다|satılmak|잘 팔리다=iyi satılmak;다 팔리다=hepsi satılmak
@@ -186,7 +173,6 @@
 #과학·기술 (bilim ve teknoloji)
 분석하다|analiz etmek|자료를 분석하다=verileri analiz etmek;원인을 분석하다=nedeni analiz etmek
 연구하다|araştırmak|과학을 연구하다=bilim araştırmak;연구 결과=araştırma sonucu
-검사하다|incelemek, test etmek|품질을 검사하다=kaliteyi denetlemek;건강 검사=sağlık kontrolü
 발명하다|icat etmek|새로운 물건을 발명하다=yeni bir şey icat etmek;발명가=mucit
 전자|elektronik|전자 제품=elektronik ürün;전자 사전=elektronik sözlük
 조사|araştırma, inceleme|설문 조사=anket;조사를 하다=araştırma yapmak
@@ -278,7 +264,6 @@
 마치다|bitirmek|수업을 마치다=dersi bitirmek;일을 마치다=işi bitirmek
 깨다|kırmak, uyanmak|컵을 깨다=bardak kırmak;잠에서 깨다=uykudan uyanmak
 두다|koymak, bırakmak, yerleştirmek|책상 위에 두다=masanın üstüne koymak;그대로 두다=olduğu gibi bırakmak|koymak, bırakmak, yerleştirmek; bulundurmak
-놓다|koymak, bırakmak, bir yere yerleştirmek|가방을 놓다=çantayı bırakmak;마음을 놓다=içi rahatlamak
 말리다|kurutmak|빨래를 말리다=çamaşır kurutmak;머리를 말리다=saç kurutmak
 묶다|bağlamak, düğümlemek, demet yapmak|머리를 묶다=saçını bağlamak;끈으로 묶다=iple bağlamak
 따라가다|takip etmek|친구를 따라가다=arkadaşının peşinden gitmek;수업을 따라가다=derse yetişmek
@@ -310,9 +295,6 @@
 되돌리다|geri almak, eski hâline getirmek|시간을 되돌리다=zamanı geri almak;결정을 되돌리다=kararı geri almak
 쏟다|dökmek; (emek) vermek|커피를 쏟다=kahveyi dökmek;정성을 쏟다=emek vermek
 #자주 쓰는 형용사 (sık kullanılan sıfatlar)
-어둡다|kasvetli olmak (kişilik)|성격이 어둡다=kasvetli kişilik;분위기가 어둡다=ortamın kasvetli olması
-부드럽다|yumuşak huylu olmak|성격이 부드럽다=yumuşak huylu;부드러운 말투=yumuşak konuşma
-차갑다|soğuk olmak (tavır)|차가운 태도=soğuk tavır;말투가 차갑다=konuşması soğuk olmak
 적절하다|uygun olmak|적절한 방법=uygun yöntem;적절하게 대응하다=uygun şekilde karşılık vermek
 부적절하다|uygunsuz olmak|부적절한 행동=uygunsuz davranış;부적절한 표현=uygunsuz ifade
 희다|beyaz olmak|피부가 희다=teni beyaz olmak;흰 눈=beyaz kar

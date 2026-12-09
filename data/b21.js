@@ -8,13 +8,9 @@
 예의가 없다|kaba, görgüsüz, nezaketsiz olmak|예의가 없는 행동=terbiyesiz davranış;예의를 지키다=nezaket kurallarına uymak
 경쟁자|rakip|경쟁자를 이기다=rakibi yenmek;강력한 경쟁자=güçlü rakip
 순수하다|saf olmak|순수한 마음=saf kalp;순수한 사랑=saf aşk
-헤어지다|ayrılmak (biriyle)|애인과 헤어지다=sevgilisinden ayrılmak;서로 헤어지다=birbirinden ayrılmak
 책임감|sorumluluk duygusu|책임감이 강하다=sorumluluk duygusu güçlü olmak;책임감을 느끼다=sorumluluk hissetmek
 나이가 들다|yaşlanmak|나이가 들면서=yaşlandıkça;나이가 든 사람=yaşlı biri
 약속을 지키다|sözünü tutmak|끝까지 약속을 지키다=sonuna kadar sözünü tutmak;서로의 약속을 지키다=birbirine verilen sözleri tutmak
-연인|sevgililer, çift|연인 사이=sevgili ilişkisi;연인과 데이트하다=sevgiliyle buluşmak
-청소년|genç (ergen)|청소년 요금=genç tarifesi;청소년 문제=gençlik sorunları
-어린이|çocuk|어린이 요금=çocuk bileti;어린이 공원=çocuk parkı
 장난|şaka, oyun, muziplik, yaramazlık|장난이 심하다=şakası ağır olmak;장난감=oyuncak
 비난을 받다|eleştirilmek, kınanmak|행동으로 비난을 받다=davranışı yüzünden eleştirilmek;심한 비난=sert eleştiri
 비난하다|kınamak, eleştirmek|남을 비난하다=başkasını kınamak;공개적으로 비난하다=açıkça eleştirmek
@@ -28,7 +24,6 @@
 #감정·심리 (duygular ve psikoloji)
 소원을 빌다|dilek tutmak|별을 보며 소원을 빌다=yıldızlara bakıp dilek tutmak;간절히 소원을 빌다=içtenlikle dilek tutmak
 간절하다|çok içten, yürekten (istek)|간절한 소원=yürekten dilek;간절히 바라다=yürekten istemek
-창피하다|utanmak, mahcup olmak|사람들 앞에서 창피하다=insanların önünde rezil olmak;창피를 당하다=rezil olmak
 얼굴을 들 수가 없다|yüzü kızarmak (utançtan başını kaldıramamak)|너무 창피해서 얼굴을 들 수가 없다=utançtan başımı kaldıramamak;부모님께 얼굴을 들 수가 없다=anne babamın yüzüne bakacak hâlim yok
 떨리다|titremek, heyecanlanmak|목소리가 떨리다=sesi titremek;손이 떨리다=elleri titremek
 자랑스럽다|gurur verici olmak|자랑스러운 아들=gurur duyulan oğul;자랑스럽게 생각하다=gurur duymak
@@ -51,7 +46,6 @@
 기대되다|merakla beklenmek|다음 편이 기대되다=sonraki bölümü merakla beklemek;결과가 기대되다=sonucu merakla beklemek
 정신|zihin, ruh|정신을 차리다=aklını başına toplamak;정신 건강=ruh sağlığı
 반성하다|kendini sorgulamak, pişmanlık duymak|잘못을 반성하다=hatasını sorgulamak;반성문=özür mektubu
-만족하다|memnun olmak|결과에 만족하다=sonuçtan memnun olmak;서비스에 만족하다=hizmetten memnun olmak
 눈물을 글썽거리다|gözleri dolmak|감동해서 눈물을 글썽거리다=duygulanıp gözleri dolmak;눈물이 맺히다=gözyaşı birikmek
 #가정·일상생활 (ev ve günlük yaşam)
 집을 짓다|ev inşa etmek|내가 살 집을 짓다=kendi evini yapmak;시골에 집을 짓다=köyde ev yapmak
@@ -61,7 +55,6 @@
 담장|bahçe duvarı|담장을 넘다=duvarı aşmak;낮은 담장=alçak bahçe duvarı
 대문|ana kapı (ev)|대문을 열다=ana kapıyı açmak;대문 앞=ana kapının önü
 마당|avlu, bahçe|마당에서 놀다=avluda oynamak;넓은 마당=geniş avlu
-주택|konut, ev|단독 주택=müstakil ev;주택 가격=konut fiyatı
 굴뚝|baca|굴뚝에서 연기가 나다=bacadan duman çıkması;높은 굴뚝=yüksek baca
 등불|fener, lamba ışığı|등불을 켜다=lamba yakmak;등불이 꺼지다=fener sönmek
 졸다|uyuklamak|수업 시간에 졸다=derste uyuklamak;버스에서 졸다=otobüste uyuklamak
@@ -72,7 +65,6 @@
 일상생활|gündelik hayat|일상생활에서 쓰다=günlük hayatta kullanmak;일상생활 속 과학=günlük hayattaki bilim
 가사|şarkı sözü|노래 가사=şarkı sözleri;가사를 외우다=sözleri ezberlemek
 꾸미기|süsleme|방 꾸미기=oda süsleme;다이어리 꾸미기=ajanda süsleme
-휴지통|çöp kutusu (küçük)|휴지통에 버리다=çöp kutusuna atmak;휴지통을 비우다=çöp kutusunu boşaltmak
 기둥|sütun, direk|기둥에 부딪히다=direğe çarpmak;나라의 기둥=ülkenin direği
 연휴|uzun tatil|명절 연휴=bayram tatili;연휴를 보내다=tatili geçirmek
 지붕|çatı|지붕을 고치다=çatıyı onarmak;기와지붕=kiremit çatı
@@ -95,9 +87,7 @@
 염증|iltihap|염증이 생기다=iltihaplanmak;염증을 줄이다=iltihabı azaltmak
 땀을 흘리다|terlemek|운동하며 땀을 흘리다=spor yaparken terlemek;땀이 나다=terlemek
 의료|sağlık hizmeti|의료 서비스=sağlık hizmeti;의료 시설=sağlık tesisi
-입원하다|hastaneye yatmak|병원에 입원하다=hastaneye yatmak;입원 치료=yatarak tedavi
 깁스|alçı|다리에 깁스를 하다=bacağa alçı yapmak;깁스를 풀다=alçıyı çıkarmak
-퇴원하다|taburcu olmak|병원에서 퇴원하다=hastaneden taburcu olmak;퇴원 날짜=taburcu tarihi
 토하다|kusmak|멀미해서 토하다=araba tutup kusmak;먹은 것을 토하다=yediğini çıkarmak
 회복하다|iyileşmek, geri kazanmak|건강을 회복하다=sağlığına kavuşmak;빠르게 회복하다=hızla iyileşmek
 #음식·요리 (yemek ve mutfak)
@@ -123,7 +113,6 @@
 최신 유행|en son moda|최신 유행 옷=son moda kıyafet;최신 유행을 따르다=modayı takip etmek
 #쇼핑·소비 (alışveriş ve tüketim)
 입장료|giriş ücreti|입장료를 내다=giriş ücreti ödemek;입장료가 무료이다=giriş ücretsiz olmak
-요금|ücret|택시 요금=taksi ücreti;요금을 내다=ücret ödemek
 돈을 내다|para ödemek|식사비를 내다=yemek parasını ödemek;각자 돈을 내다=herkesin kendi payını ödemesi
 내색 없이|belli etmeden|힘든 내색 없이=zorlandığını belli etmeden;내색하지 않다=belli etmemek
 꽃무늬|çiçek deseni|꽃무늬 원피스=çiçek desenli elbise;꽃무늬 셔츠=çiçekli gömlek
@@ -136,7 +125,6 @@
 상식을 쌓다|genel kültür edinmek|책으로 상식을 쌓다=kitapla genel kültür edinmek;상식이 풍부하다=genel kültürü geniş olmak
 강연|konferans, konuşma|강연을 듣다=konferans dinlemek;강연을 하다=konferans vermek
 상식|genel bilgi|상식이 없다=genel kültürü olmamak;기본 상식=temel bilgi
-시험지|sınav kâğıdı|시험지를 나누어 주다=sınav kâğıtlarını dağıtmak;시험지를 제출하다=sınav kâğıdını teslim etmek
 전학|okul değiştirme (nakil)|전학을 가다=okul değiştirmek;전학 온 학생=nakil öğrenci
 언어|dil|공용 언어=resmî dil;언어를 배우다=dil öğrenmek
 전공하다|bölüm okumak, ihtisas yapmak|한국어를 전공하다=Kore dili okumak;경영학을 전공하다=işletme okumak
@@ -144,14 +132,11 @@
 번역하다|çevirmek (tercüme)|책을 번역하다=kitap çevirmek;한국어로 번역하다=Koreceye çevirmek
 기말고사|final sınavı|기말고사를 보다=final sınavına girmek;기말고사 기간=final dönemi
 빈칸|boşluk (doldurulacak)|빈칸을 채우다=boşluğu doldurmak;빈칸에 쓰다=boşluğa yazmak
-초등학교|ilkokul|초등학교에 입학하다=ilkokula başlamak;초등학교 선생님=ilkokul öğretmeni
 신입생|birinci sınıf öğrencisi|신입생 환영회=yeni öğrenci karşılama partisi;대학 신입생=üniversite birinci sınıf
 재학생|kayıtlı öğrenci|재학생 할인=öğrenci indirimi;재학생 대표=öğrenci temsilcisi
 책가방|okul çantası|책가방을 메다=okul çantasını takmak;무거운 책가방=ağır okul çantası
 글자|harf, yazı|글자를 쓰다=harf yazmak;글자가 작다=yazıları küçük olmak
 교육하다|eğitmek|아이들을 교육하다=çocukları eğitmek;직원을 교육하다=çalışanları eğitmek
-운동장|okul bahçesi, spor alanı|운동장에서 뛰다=sahada koşmak;학교 운동장=okul bahçesi
-쉬는 시간|teneffüs, mola|쉬는 시간에 놀다=teneffüste oynamak;쉬는 시간 10분=on dakika mola
 전자사전|elektronik sözlük|전자사전을 찾다=elektronik sözlüğe bakmak;전자사전을 사다=elektronik sözlük almak
 반대말|zıt anlamlı kelime|반대말을 찾다=zıt anlamlısını bulmak;크다의 반대말=büyük kelimesinin zıttı
 #직장·직업 (iş hayatı ve meslekler)
@@ -169,7 +154,6 @@
 복권에 당첨되다|piyango kazanmak|로또 복권에 당첨되다=lotoyu kazanmak;복권을 사다=piyango bileti almak
 해외에 진출하다|yurt dışı pazarına açılmak|한국 기업이 해외에 진출하다=Kore şirketi yurt dışına açılmak;세계 시장에 진출하다=dünya pazarına girmek
 경제가 발전하다|ekonomi gelişmek|빠르게 경제가 발전하다=ekonomi hızla gelişmek;경제 발전=ekonomik kalkınma
-공장|fabrika|공장에서 일하다=fabrikada çalışmak;자동차 공장=otomobil fabrikası
 공장이 모여 있다|fabrikalar toplanmak|공업 단지에 공장이 모여 있다=sanayi bölgesinde fabrikaların toplanmış olması;공업 도시=sanayi şehri
 주요 산업|başlıca sanayi|나라의 주요 산업=ülkenin başlıca sanayisi;주요 산업이 발달하다=ana sanayileri gelişmek
 화폐|para birimi|화폐 단위=para birimi;화폐를 발행하다=para basmak
@@ -257,7 +241,6 @@
 등장인물|karakter (eserde)|등장인물이 많다=çok sayıda karakter olması;주요 등장인물=ana karakterler
 실감 나다|gerçekçi olmak|실감 나는 연기=gerçekçi oyunculuk;실감 나게 표현하다=canlı anlatmak
 인기를 얻다|popülerlik kazanmak|소설이 인기를 얻다=roman popüler olmak;큰 인기를 얻다=büyük ilgi görmek
-작가|yazar|유명한 작가=ünlü yazar;작가가 되다=yazar olmak
 이름을 알리다|adını duyurmak|세계에 이름을 알리다=dünyaya adını duyurmak;이름이 알려지다=adı duyulmak
 문화유산이 풍부하다|kültürel mirası zengin olmak|문화유산이 풍부한 나라=kültürel mirası zengin ülke;세계 문화유산=Dünya Kültür Mirası
 고대|antik çağ|고대 문명=antik medeniyet;고대 도시=antik şehir
@@ -269,7 +252,6 @@
 기도|dua|기도를 하다=dua etmek;간절한 기도=içten dua
 돌탑|taş yığını (dilek taşları)|돌탑을 쌓다=taş kule dikmek;돌탑에 소원을 빌다=taş kuleye dilek dilemek
 공모전|yarışma (eser başvurulu)|공모전에 응모하다=yarışmaya başvurmak;사진 공모전=fotoğraf yarışması
-예술가|sanatçı|유명한 예술가=ünlü sanatçı;예술가의 작품=sanatçının eseri
 마술|sihirbazlık|마술을 보여 주다=sihirbazlık göstermek;마술사=sihirbaz
 참가 신청|katılım başvurusu|참가 신청을 하다=katılım başvurusu yapmak;참가 신청서=katılım formu
 작사·작곡|söz ve beste|작사·작곡을 하다=söz yazıp beste yapmak;작곡가=besteci
@@ -300,7 +282,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 화제|gündem konusu|화제가 되다=gündem olmak;화제를 바꾸다=konuyu değiştirmek
 안내 방송|anons|안내 방송이 나오다=anons yapılmak;안내 방송을 듣다=anonsu dinlemek
 아나운서|spiker|뉴스 아나운서=haber spikeri;아나운서가 되다=spiker olmak
-기자|gazeteci, muhabir|신문 기자=gazete muhabiri;기자 회견=basın toplantısı
 진행자|sunucu|프로그램 진행자=program sunucusu;진행자가 소개하다=sunucu tanıtmak
 출연하다|(programda, filmde) yer almak|드라마에 출연하다=dizide oynamak;방송에 출연하다=yayına çıkmak
 청취자|dinleyici (radyo)|라디오 청취자=radyo dinleyicisi;청취자의 사연=dinleyicinin hikâyesi
@@ -361,12 +342,10 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 오염되다|kirlenmek|공기가 오염되다=hava kirlenmesi;물이 오염되다=su kirlenmesi
 땅|toprak, arazi|넓은 땅=geniş topraklar;땅을 사다=arsa almak
 북극|Kuzey Kutbu|북극의 얼음=Kuzey Kutbu buzları;북극곰=kutup ayısı
-숲|orman|숲을 걷다=ormanda yürümek;울창한 숲=sık orman
 시골|kırsal kesim, köy|시골에 살다=köyde yaşamak;시골 마을=köy
 유기견|sokağa terk edilmiş köpek|유기견을 입양하다=terk edilmiş köpek sahiplenmek;유기견 보호소=sokak köpekleri barınağı
 바위|kaya|큰 바위=büyük kaya;바위에 앉다=kayaya oturmak
 심다|dikmek (bitki)|나무를 심다=ağaç dikmek;꽃을 심다=çiçek dikmek
-무지개|gökkuşağı|무지개가 뜨다=gökkuşağı çıkmak;무지개 색=gökkuşağı renkleri
 연못|gölet|연못에 연꽃이 피다=gölette nilüfer açmak;연못의 물고기=göletteki balıklar
 #교통·여행·장소 (ulaşım, seyahat, yerler)
 세계 일주|dünya turu|세계 일주를 하다=dünya turu yapmak;배로 세계 일주=gemiyle dünya turu
@@ -399,7 +378,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 고층 빌딩이 늘어서 있다|gökdelenler sıralanmak|도심에 고층 빌딩이 늘어서 있다=şehir merkezinde yüksek binalar sıralanmış olmak;줄지어 서다=sıra hâlinde durmak
 골목이 이어져 있다|sokak araları birbirine bağlanmış olmak|좁은 골목이 이어져 있다=dar sokaklar birbirini takip etmekte;길이 이어지다=yolun devam etmektesi
 들이 펼쳐져 있다|ova uzanmak|푸른 들이 펼쳐져 있다=yeşil ovalar uzanmakta;눈앞에 펼쳐지다=gözler önüne serilmek
-골목|sokak arası|좁은 골목=dar sokak;골목을 걷다=ara sokakta yürümek
 공터|boş arsa|공터에서 놀다=boş arsada oynamak;넓은 공터=geniş boş arazi
 중심지 역할을 하다|merkez rolü oynamak|경제의 중심지 역할을 하다=ekonomi merkezi olmak;문화의 중심지=kültür merkezi
 교통의 요충지|ulaşımın kilit noktası|교통의 요충지이다=ulaşımın kavşak noktası olmak;군사적 요충지=askerî stratejik nokta
@@ -409,8 +387,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 면적|yüz ölçümü|면적이 넓다=yüz ölçümü geniş olmak;국토 면적=ülke yüz ölçümü
 통행|geçiş|통행이 금지되다=geçişin yasaklanması;차량 통행=araç trafiği
 건축물|yapı, mimari eser|고대 건축물=antik yapı;현대 건축물=modern yapı
-시내|şehir merkezi|시내에 나가다=şehir merkezine çıkmak;시내 구경=şehir gezisi
-해외|yurt dışı|해외 여행=yurt dışı seyahati;해외에 살다=yurt dışında yaşamak
 식물원|botanik bahçesi|왕립 식물원=Kraliyet Botanik Bahçesi;식물원을 구경하다=botanik bahçesini gezmek
 주유소|benzin istasyonu|주유소에 들르다=benzinciye uğramak;주유소에서 기름을 넣다=benzin almak
 세차하다|araba yıkamak|주말에 세차하다=hafta sonu araba yıkamak;자동 세차=otomatik yıkama
@@ -419,7 +395,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 도로|yol (cadde)|도로가 미끄럽다=yolun kaygan olması;고속 도로=otoyol
 교통약자석|öncelikli koltuk|교통약자석에 앉다=öncelikli koltuğa oturmak;교통약자석을 양보하다=öncelikli koltuğu başkasına vermek
 공사하다|inşaat yapmak|도로를 공사하다=yol çalışması yapmak;공사 중=inşaat halinde
-표지판|tabela|표지판을 보다=tabelaya bakmak;도로 표지판=yol tabelası
 전경|genel görünüm, panorama|도시의 전경=şehrin panoraması;전경을 바라보다=manzarayı seyretmek
 #생각·개념 (düşünce ve kavramlar)
 정성을 다하다|tüm özeni göstermek|정성을 다해 만들다=büyük bir özenle yapmak;정성이 담기다=emek ve özen katılmış olmak
@@ -444,7 +419,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 주목|dikkat, ilgi|주목을 받다=ilgi görmek;세계의 주목=dünyanın ilgisi
 목표|hedef|목표를 세우다=hedef belirlemek;목표를 달성하다=hedefe ulaşmak
 차이|fark|차이가 나다=fark oluşmak;문화 차이=kültür farkı
-주인|sahip|가게 주인=dükkân sahibi;강아지 주인=köpeğin sahibi
 제안|öneri|제안을 받아들이다=öneriyi kabul etmek;좋은 제안=iyi öneri
 안정|istikrar, huzur|안정을 찾다=huzur bulmak;마음의 안정=iç huzuru
 자기 계발|kişisel gelişim|자기 계발에 힘쓰다=kişisel gelişime önem vermek;자기 계발 책=kişisel gelişim kitabı
@@ -493,7 +467,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 적당히 사용하다|ölçülü kullanmak|스마트폰을 적당히 사용하다=akıllı telefonu ölçülü kullanmak;적당히 쉬다=yeterince dinlenmek
 없애다|yok etmek, gidermek|냄새를 없애다=kokuyu gidermek;스트레스를 없애다=stresi yok etmek
 보충하다|takviye etmek, tamamlamak|영양을 보충하다=besin takviyesi yapmak;수분을 보충하다=sıvı ihtiyacını karşılamak
-틀리다|yanlış olmak|답이 틀리다=cevap yanlış;한 문제 틀리다=bir soruyu yanlış yapmak
 뒤집히다|ters dönmek, alabora olmak|보트가 뒤집히다=tekne alabora olmak;우산이 뒤집히다=şemsiye ters dönmek
 안다|kucaklamak|아이를 안다=çocuğu kucaklamak;꼭 안아 주다=sıkıca sarılmak
 감다|(gözünü) kapamak|눈을 감다=gözlerini kapamak;눈을 감고 듣다=gözlerini kapayıp dinlemek
@@ -556,7 +529,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 연결하다|bağlamak|전화를 연결하다=telefonu bağlamak;두 도시를 연결하다=iki şehri bağlamak
 취소되다|iptal edilmek|비행기가 취소되다=uçuş iptal edilmesi;행사가 취소되다=etkinlik iptal edilmesi
 무리하다|kendini zorlamak|무리하게 일하다=kendini zorlayarak çalışmak;무리하지 마세요=kendinizi yormayın
-부르다|çağırmak|택시를 부르다=taksi çağırmak;친구를 부르다=arkadaşını çağırmak
 외면을 받다|yüz çevrilmek|대중에게 외면을 받다=halk tarafından ilgi görmemek;외면하다=yüz çevirmek
 챙기다|yanına almak, ilgilenmek|우산을 챙기다=şemsiyeyi yanına almak;건강을 챙기다=sağlığına dikkat etmek
 보관하다|saklamak, muhafaza etmek|냉장고에 보관하다=buzdolabında saklamak;짐을 보관하다=eşyayı emanete bırakmak
@@ -577,7 +549,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 울퉁불퉁하다|engebeli olmak|길이 울퉁불퉁하다=yol engebeli olmak;울퉁불퉁한 바위=pürüzlü kaya
 유익하다|faydalı olmak|유익한 정보=faydalı bilgi;유익한 시간=verimli zaman
 무익하다|faydasız olmak|무익한 논쟁=faydasız tartışma;무익한 일=boş iş
-딱딱하다|sert, katı (resmî) olmak|분위기가 딱딱하다=ortamın resmî ve soğuk olması;딱딱한 의자=sert sandalye
 갑작스럽다|ani olmak|갑작스러운 소식=ani haber;갑작스럽게 떠나다=aniden ayrılmak
 매력적이다|çekici olmak, cazip olmak|매력적인 도시=cazip şehir;매력적인 사람=çekici insan
 투명하다|şeffaf olmak|투명한 유리=şeffaf cam;투명하게 운영하다=şeffaf yönetmek
@@ -585,11 +556,7 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 편리하다|kullanışlı olmak|교통이 편리하다=ulaşım kolay/rahat olmak;편리한 기능=kullanışlı özellik
 익숙하다|alışkın olmak|생활에 익숙하다=hayata alışmak;익숙한 얼굴=tanıdık yüz
 간편하다|pratik olmak|간편한 요리=pratik yemek;사용이 간편하다=kullanımı kolay olmak
-약하다|zayıf olmak|몸이 약하다=bünyesi zayıf olmak;추위에 약하다=soğuğa dayanıksız olmak
-뜨겁다|sıcak, ateşli olmak|국이 뜨겁다=çorba sıcak;뜨거운 반응=ateşli tepki
-강하다|güçlü olmak|바람이 강하다=rüzgârın şiddetli olması;의지가 강하다=iradesi güçlü olmak
 독특하다|benzersiz, kendine has olmak|독특한 맛=kendine has tat;독특한 스타일=sıra dışı tarz
-느리다|yavaş olmak|걸음이 느리다=adımları yavaş olmak;인터넷이 느리다=internetin yavaş olması
 깔끔하다|temiz, derli toplu olmak|방이 깔끔하다=odanın düzenli olması;깔끔한 성격=düzenli kişilik
 우아하다|zarif olmak|우아한 춤=zarif dans;우아한 드레스=zarif elbise
 #부사·접속 표현 (zarflar ve bağlaçlar)
@@ -619,7 +586,6 @@ SNS에 사진을 올리다|sosyal medyaya fotoğraf yüklemek|여행 사진을 S
 점점|gittikçe|점점 추워지다=gittikçe soğumak;점점 나아지다=giderek iyileşmek
 비록|her ne kadar|비록 힘들지만=her ne kadar zor olsa da;비록 작지만=küçük olsa da
 반드시|mutlaka|반드시 돌아오다=mutlaka geri dönmek;반드시 필요하다=kesinlikle gerekli olmak
-가만히|kıpırdamadan|가만히 있다=kıpırdamadan durmak;가만히 듣다=sessizce dinlemek
 맨날|her gün (günlük dil)|맨날 늦다=her gün geç kalmak;맨날 놀다=hep oynamak
 아무 데나|herhangi bir yere|아무 데나 앉다=herhangi bir yere oturmak;아무 데나 버리다=rastgele atmak
 그나저나|neyse, bu arada|그나저나 밥은 먹었어?=neyse, yemek yedin mi?;그나저나 큰일이다=bu arada iş fena

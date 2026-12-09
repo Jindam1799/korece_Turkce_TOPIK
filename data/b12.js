@@ -6,12 +6,8 @@
 장난을 치다|şaka yapmak, yaramazlık yapmak|친구에게 장난을 치다=arkadaşına şaka yapmak;장난치지 마=yaramazlık yapma!
 말실수하다|ağzından yanlış söz kaçırmak|회의에서 말실수하다=toplantıda yanlış bir şey söylemek;말실수를 사과하다=sözlü hatası için özür dilemek
 변명하다|bahane uydurmak|늦은 이유를 변명하다=geç kalmasına bahane uydurmak;변명하지 마=bahane bulma!
-사과하다|özür dilemek|진심으로 사과하다=içtenlikle özür dilemek;사과를 받다=özrü kabul etmek
 용서하다|affetmek|친구를 용서하다=arkadaşını affetmek;용서를 빌다=af dilemek
-화해하다|barışmak|친구와 화해하다=arkadaşıyla barışmak;화해의 손을 내밀다=barış elini uzatmak
 오해를 풀다|yanlış anlaşılmayı gidermek|대화로 오해를 풀다=konuşarak yanlış anlamayı gidermek;오해가 풀리다=yanlış anlamayı düzelmek
-죄송합니다|özür dilerim (resmî)|늦어서 죄송합니다=geç kaldığım için özür dilerim;정말 죄송합니다=gerçekten özür dilerim
-괜찮아요|sorun değil|정말 괜찮아요=gerçekten sorun değil;괜찮아요?=İyi misiniz?
 그럴 수도 있죠|böyle şeyler olabilir|실수는 그럴 수도 있죠=hata olur, olabilir;누구나 그럴 수도 있죠=herkesin başına gelebilir
 불편을 드려 죄송합니다|verdiğimiz rahatsızlık için özür dileriz|공사로 불편을 드려 죄송합니다=inşaat nedeniyle rahatsızlık için özür dileriz;이용에 불편을 드려 죄송합니다=hizmette yaşanan aksaklık için özür dileriz
 신경 쓰지 마세요|aldırmayın, kafanıza takmayın|저는 신경 쓰지 마세요=beni dert etmeyin;그런 말은 신경 쓰지 마세요=öyle sözlere aldırmayın
@@ -21,7 +17,6 @@
 앞으로 주의하겠습니다|bundan sonra dikkat edeceğim|다음부터 주의하겠습니다=bir dahakine dikkat edeceğim;더욱 주의하겠습니다=daha dikkatli olacağım
 높임말|saygı dili|높임말을 쓰다=saygı dili kullanmak;높임말과 반말=saygı dili ve samimi dil
 말다툼|sözlü tartışma, ağız dalaşı, atışma|말다툼을 하다=ağız dalaşı yapmak;사소한 말다툼=küçük bir ağız dalaşı
-관계|ilişki|관계가 좋다=ilişkileri iyi;인간관계=insan ilişkileri
 입이 가볍다|ağzı gevşek olmak|입이 가벼운 사람=ağzı gevşek kişi;입이 가벼우면 안 된다=ağzı gevşek olmamak gerekir
 다투다|tartışmak|친구와 다투다=arkadaşıyla tartışmak;사소한 일로 다투다=küçük şeyler yüzünden tartışmak
 모임을 하다|toplantı yapmak|한 달에 한 번 모임을 하다=ayda bir toplanmak;정기 모임=düzenli toplantı
@@ -32,7 +27,6 @@
 소극적이다|pasif olmak|소극적인 성격=çekingen kişilik;소극적으로 행동하다=pasif davranmak
 연애하다|flört etmek, çıkmak|오래 연애하다=uzun süre çıkmak;연애 결혼=aşk evliliği
 선을 보다|görücü usulüyle tanışmak|부모님 소개로 선을 보다=anne babanın aracılığıyla görücüye çıkmak;맞선=görücü buluşması
-결혼하다|evlenmek|내년에 결혼하다=gelecek yıl evlenmek;결혼한 사람=evli kişi
 청첩장|düğün davetiyesi|청첩장을 돌리다=düğün davetiyesi dağıtmak;청첩장을 받다=düğün davetiyesi almak
 결혼식장|düğün salonu|결혼식장을 예약하다=düğün salonu ayırtmak;결혼식장에 가다=düğün salonuna gitmek
 신랑|damat|신랑 입장=damadın girişi;멋진 신랑=yakışıklı damat
@@ -46,7 +40,6 @@
 신혼여행|balayı|신혼여행을 가다=balayına gitmek;신혼여행지=balayı yeri
 식순|tören/etkinlik programı|결혼식 식순=düğün programı;식순에 따라=tören programına göre
 사회를 보다|sunuculuk yapmak|결혼식 사회를 보다=düğünde sunuculuk yapmak;행사 사회자=etkinlik sunucusu
-따님|kızınız (saygı)|따님이 몇 살이에요?=Kızınız kaç yaşında?;예쁜 따님=güzel kız (çocuk)
 하객|düğün misafiri/konuk|하객이 많다=düğün misafiri çok olmak;하객을 맞이하다=düğün konuklarını karşılamak
 웨딩홀|düğün salonu|웨딩홀을 빌리다=düğün salonu kiralamak;웨딩홀 비용=düğün salonu ücreti
 장가가다|evlenmek (erkek)|아들이 장가가다=oğlu evlenmek;장가를 보내다=oğlunu evlendirmek
@@ -54,19 +47,13 @@
 상견례를 하다|ailelerin tanışma görüşmesini yapmak|양가 부모님이 상견례를 하다=iki ailenin tanışmak yapması;상견례 자리=aile tanışma yemeği
 프러포즈를 하다|evlenme teklif etmek|반지를 주며 프러포즈를 하다=yüzükle evlenme teklif etmek;깜짝 프러포즈=sürpriz evlenme teklifi
 외모|dış görünüş|외모가 멋지다=dış görünüşü havalı olmak;외모보다 성격=görünüşten çok karakter
-선배|kıdemli (okulda, işte)|대학 선배=üniversiteden üst sınıf;선배에게 조언을 구하다=kıdemliden tavsiye istemek
-후배|alt sınıf, yeni gelen|회사 후배=işyerindeki yeni arkadaş;후배를 챙기다=yeni gelenlere sahip çıkmak
 칭찬하다|övmek|부하를 칭찬하다=çalışanını övmek;칭찬을 받다=övgü almak
 재능|yetenek|재능이 있다=yetenekli olmak;재능 기부=yeteneğini gönüllü sunmak
-한국인|Koreli|한국인의 식습관=Korelilerin beslenme alışkanlığı;한국인 친구=Koreli arkadaş
 사교적이다|sosyal, girişken olmak|사교적인 성격=sosyal kişilik;사교적으로 행동하다=girişken davranmak
 주례를 서다|nikâh konuşmasını yapmak|은사님이 주례를 서다=hocanın nikâhı yönetmesi;주례를 부탁하다=nikâh konuşmasını rica etmek
 세대|nesil|젊은 세대=genç nesil;세대 차이=kuşak farkı
 자신|kendi, kendisi|자신을 믿다=kendine güvenmek;자신의 꿈=kendi hayali
 솔직하다|dürüst olmak|솔직하게 말하다=açık sözlü konuşmak;솔직한 성격=dürüst kişilik
-대화|konuşma, diyalog|대화를 나누다=sohbet etmek;대화가 통하다=anlaşabilmek
-어른|yetişkin, büyük|어른이 되다=büyümek;어른을 공경하다=büyüklere saygı göstermek
-애인|sevgili|애인이 있다=sevgilisi olmak;애인과 헤어지다=sevgilisinden ayrılmak
 표정|yüz ifadesi|표정이 밝다=yüz ifadesi neşeli;표정을 짓다=yüz ifadesi takınmak
 진지하다|ciddi, samimi, içten, ağırbaşlı|진지한 대화=ciddi konuşma;진지하게 생각하다=ciddi düşünmek
 사람들과 어울리다|insanlarla kaynaşmak|새로운 사람들과 어울리다=yeni insanlarla kaynaşmak;잘 어울리다=iyi kaynaşmak
@@ -87,7 +74,6 @@
 긴장되다|gergin olmak|면접 전에 긴장되다=mülakattan önce gerilmek;너무 긴장돼요=çok gerginim
 뿌듯하다|gurur ve tatmin duymak|일을 끝내서 뿌듯하다=işi bitirdiği için gurur duymak;뿌듯한 마음=gururlu yürek
 명상|meditasyon|명상을 하다=meditasyon yapmak;아침 명상=sabah meditasyonu
-느낌|his, izlenim|좋은 느낌=iyi his;느낌이 이상하다=izlenimi (his) tuhaf olmak
 소감|duygu ve düşünceler (izlenim)|소감을 말하다=duygularını anlatmak;수상 소감=ödül kabul konuşması
 기대되다|heyecanla beklenmek|내일이 기대되다=yarını heyecanla beklemek;결과가 기대되다=sonucu merak etmek
 꿈인지 생시인지 모르겠다|rüya mı gerçek mi bilmiyorum|합격해서 꿈인지 생시인지 모르겠다=sınavı geçtim, rüya mı gerçek mi bilmiyorum;꿈만 같다=rüya gibi
@@ -97,8 +83,6 @@
 만족스럽다|tatmin edici olmak|결과가 만족스럽다=sonucu tatmin edici olmak;만족스러운 서비스=memnun edici hizmet
 기대하다|beklemek, ummak|결과를 기대하다=sonucu beklemek;많이 기대하다=çok ummak
 #가정·일상생활 (ev ve günlük yaşam)
-칼|bıçak|칼로 자르다=bıçakla kesmek;칼이 잘 들다=bıçak iyi kesmek
-전자레인지|mikrodalga fırın|전자레인지에 데우다=mikrodalgada ısıtmak;전자레인지에 돌리다=mikrodalgaya koymak
 늦잠을 자다|uyuya kalmak|늦잠을 자서 지각하다=uyuya kaldığı için geç kalmak;주말에 늦잠을 자다=hafta sonu geç kalkmak
 머리를 감다|saç yıkamak|아침에 머리를 감다=sabah saç yıkamak;샴푸로 머리를 감다=şampuanla saç yıkamak
 신혼 살림|yeni evlilerin ev eşyası|신혼 살림을 장만하다=yeni ev eşyalarını almak;신혼집=yeni evlilerin evi
@@ -106,7 +90,6 @@
 식수|içme suyu|식수가 부족하다=içme suyu yetersiz olmak;깨끗한 식수=temiz içme suyu
 수돗물|musluk suyu|수돗물을 마시다=musluk suyu içmek;수돗물을 끓이다=musluk suyunu kaynatmak
 선반|raf|선반에 올리다=rafa koymak;선반을 달다=raf takmak
-사촌|kuzen|사촌 동생=küçük kuzen;사촌 형=büyük kuzen
 #건강·의료 (sağlık ve tıp)
 속이 쓰리다|midesi yanmak|매운 걸 먹어서 속이 쓰리다=acı yediği için midesi yanmak;아침에 속이 쓰리다=sabah midesi yanmak
 속이 편안하다|midesi rahat olmak|죽을 먹으니 속이 편안하다=lapa yiyince midesi rahatlamak;속이 편한 음식=mideyi yormayan yemek
@@ -114,26 +97,18 @@
 예방하다|önlemek|감기를 예방하다=soğuk algınlığını önlemek;사고를 예방하다=kazayı önlemek
 효능|fayda, etki (ilaç vb.)|약의 효능=ilacın etkisi;인삼의 효능=ginsengin faydaları
 #음식·요리 (yemek ve mutfak)
-시다|ekşi olmak|레몬이 시다=limon ekşi olmak;신 김치=ekşimiş kimçi
 쓰다|acı olmak (tat)|약이 쓰다=ilaç acı olmak;쓴 커피=acı kahve
-맵다|acı olmak (baharatlı)|떡볶이가 맵다=tteokbokki acı olmak;매운 음식=acı yemek
 달콤하다|tatlı, hoş tatlı olmak|달콤한 과일=tatlı meyve;달콤한 냄새=tatlı koku
 얼큰하다|acılı ve sıcak (çorba)|국물이 얼큰하다=çorba acılı olmak;얼큰한 찌개=acılı güveç
-싱겁다|tuzsuz, yavan olmak|국이 싱겁다=çorba tuzsuz olmak;싱거운 음식=yavan (tatsız) yemek
 입안이 얼얼하다|ağzı yanmak (acıdan)|매워서 입안이 얼얼하다=acıdan ağzı yanmak;혀가 얼얼하다=dili uyuşmak
 담백하다|hafif ve sade olmak (tat)|맛이 담백하다=tadı hafif olmak;담백한 국물=sade çorba
 바삭하다|çıtır olmak|튀김이 바삭하다=kızartma çıtır olmak;바삭한 과자=çıtır bisküvi
 매콤하다|hafif acı olmak|매콤한 맛=hafif acı tat;매콤한 떡볶이=hafif acılı tteokbokki
 개운하다|ferahlatıcı olmak|국물이 개운하다=çorba ferahlatıcı olmak;몸이 개운하다=vücudu zinde olmak
 양념|baharat, sos|양념을 하다=baharatlamak;양념 치킨=soslu tavuk
-냄비|tencere|냄비에 물을 붓다=tencereye su koymak;냄비를 불에 올리다=tencereyi ocağa koymak
-프라이팬|tava|프라이팬에 볶다=tavada kavurmak;프라이팬을 달구다=tavayı ısıtmak
 전기밥솥|elektrikli pilav pişirici|전기밥솥으로 밥을 하다=pilav pişiricide pilav yapmak;전기밥솥을 켜다=pilav pişiriciyi açmak
-도마|kesme tahtası|도마 위에서 썰다=tahtanın üstünde doğramak;도마를 씻다=kesme tahtasını yıkamak
-접시|tabak|접시에 담다=tabağa koymak;접시를 깨다=tabak kırmak
 주걱|pilav kaşığı|주걱으로 밥을 푸다=pilav kaşığıyla pilav koymak;나무 주걱=tahta pilav kaşığı
 국자|kepçe|국자로 국을 뜨다=kepçeyle çorba almak;국자를 쓰다=kepçe kullanmak
-가스레인지|ocak|가스레인지를 켜다=ocağı yakmak;가스레인지를 끄다=ocağı kapatmak
 과일을 깎다|meyve soymak|사과를 깎다=elma soymak;과일을 깎아 드리다=meyve soyup ikram etmek
 달걀을 삶다|yumurta haşlamak|달걀을 10분 동안 삶다=yumurtayı on dakika haşlamak;삶은 달걀=haşlanmış yumurta
 껍질을 벗기다|kabuğunu soymak|감자 껍질을 벗기다=patatesin kabuğunu soymak;바나나 껍질=muz kabuğu
@@ -160,39 +135,23 @@
 맛보다|tadına bakmak|음식을 맛보다=yemeğin tadına bakmak;현지 음식을 맛보다=yerel yemekleri tatmak
 주식|temel gıda|쌀이 주식이다=pirinç temel gıdadır;주식으로 먹다=temel gıda olarak yemek
 올리브유|zeytinyağı|올리브유를 뿌리다=zeytinyağı gezdirmek;올리브유 요리=zeytinyağlı yemek
-섞다|karıştırmak|재료를 섞다=malzemeleri karıştırmak;잘 섞다=iyice karıştırmak
 나물|yabani sebze yemeği|나물을 무치다=sebzeyi baharatlamak;봄나물=bahar otları
-양파|soğan|양파를 썰다=soğan doğramak;양파 냄새=soğan kokusu
-사과|elma|사과를 깎다=elma soymak;사과 주스=elma suyu
 호박|kabak|호박죽=kabak lapası;늙은 호박=bal kabağı
-포도|üzüm|포도 한 송이=bir salkım üzüm;포도주=şarap
 자두|erik|자두를 먹다=erik yemek;새콤한 자두=mayhoş erik
 산딸기|ahududu|산딸기를 따다=ahududu toplamak;산딸기 잼=ahududu reçeli
-딸기|çilek|딸기를 씻다=çilek yıkamak;딸기 케이크=çilekli pasta
 키위|kivi|키위 껍질을 벗기다=kivi kabuğunu soymak;키위 주스=kivi suyu
 멜론|kavun|멜론을 자르다=kavun kesmek;달콤한 멜론=tatlı kavun
-레몬|limon|레몬즙=limon suyu;레몬을 짜다=limon sıkmak
-당근|havuç|당근을 썰다=havuç doğramak;당근 주스=havuç suyu
 버찌|kiraz (meyve)|버찌를 따다=kiraz toplamak;검붉은 버찌=koyu kırmızı kiraz
-오이|salatalık|오이를 썰다=salatalık doğramak;오이 무침=salatalık mezesi
 파|yeşil soğan|파를 썰다=yeşil soğan doğramak;파를 넣다=yeşil soğan eklemek
-버섯|mantar|버섯을 볶다=mantar kavurmak;버섯 요리=mantar yemeği
 자몽|greyfurt|자몽 주스=greyfurt suyu;자몽이 쓰다=greyfurt acı olmak
 석류|nar|석류를 까다=nar ayıklamak;석류 주스=nar suyu
-복숭아|şeftali|복숭아를 깎다=şeftali soymak;복숭아 맛=şeftali tadı
 무화과|incir|말린 무화과=kuru incir;무화과 잼=incir reçeli
-바나나|muz|바나나 껍질=muz kabuğu;바나나 우유=muzlu süt
 고추|biber (acı)|고추가 맵다=biber acı olmak;고춧가루=pul biber
-망고|mango|망고 주스=mango suyu;잘 익은 망고=olgun mango
 코코넛|hindistan cevizi|코코넛 밀크=hindistan cevizi sütü;코코넛 오일=hindistan cevizi yağı
 살구|kayısı|말린 살구=kuru kayısı;살구 잼=kayısı reçeli
 배|armut|배를 깎다=armut soymak;시원한 배=sulu armut
-토마토|domates|토마토를 썰다=domates doğramak;토마토 소스=domates sosu
-감자|patates|감자를 삶다=patates haşlamak;감자 튀김=patates kızartması
 배추|Çin lahanası|배추김치=lahana kimçisi;배추를 절이다=lahanayı tuzlamak
 대파|pırasa|대파를 썰다=pırasa doğramak;대파를 넣다=pırasa koymak
-마늘|sarımsak|마늘을 까다=sarımsak soymak;마늘 냄새=sarımsak kokusu
-고구마|tatlı patates|군고구마=fırında tatlı patates;고구마를 굽다=tatlı patates pişirmek
 생강|zencefil|생강차=zencefil çayı;생강을 갈다=zencefil rendelemek
 옥수수|mısır|옥수수를 삶다=mısır haşlamak;구운 옥수수=közlenmiş mısır
 식초|sirke|식초를 넣다=sirke koymak;사과 식초=elma sirkesi
@@ -204,22 +163,15 @@
 시금치|ıspanak|시금치나물=ıspanak salatası;시금치를 데치다=ıspanağı haşlamak
 간장|soya sosu|간장을 넣다=soya sosu koymak;간장 치킨=soya soslu tavuk
 해물|deniz mahsulleri|해물탕=deniz mahsullü çorba;해물 파전=deniz mahsullü krep
-녹차|yeşil çay|녹차를 마시다=yeşil çay içmek;녹차 아이스크림=yeşil çaylı dondurma
-계란|yumurta|계란을 깨다=yumurta kırmak;계란 프라이=sahanda yumurta
 설탕|şeker|설탕을 넣다=şeker koymak;설탕을 줄이다=şekeri azaltmak
 소금|tuz|소금을 치다=tuz atmak;소금이 부족하다=tuzu az olmak
-상추|marul|상추에 싸 먹다=marula sarıp yemek;상추 쌈=marul sarma
-돼지고기|domuz eti|돼지고기를 볶다=domuz eti kavurmak;돼지고기 김치찌개=domuz etli kimçi güveci
 삼겹살|domuz pastırması (ızgara)|삼겹살을 굽다=samgyeopsal pişirmek;삼겹살 파티=samgyeopsal partisi
 양고기|kuzu eti|양고기 꼬치=kuzu şiş;양고기를 굽다=kuzu eti pişirmek
-닭고기|tavuk eti|닭고기를 삶다=tavuk haşlamak;닭고기 수프=tavuk çorbası
 프라이드치킨|kızarmış tavuk|프라이드치킨을 시키다=kızarmış tavuk sipariş etmek;치킨과 맥주=tavuk ve bira
-튀기다|kızartmak|닭고기를 튀기다=tavuk kızartmak;기름에 튀기다=yağda kızartmak
 조개|midye, istiridye türü kabuklu|조개를 캐다=kabuklu deniz ürünü toplamak;조개 구이=ızgara kabuklu deniz ürünleri
 해산물|deniz ürünleri|신선한 해산물=taze deniz ürünleri;해산물 요리=deniz ürünleri yemeği
 미역|deniz yosunu (miyeok)|미역국=yosun çorbası;미역을 불리다=yosunu suda bekletmek
 김|kurutulmuş yosun (gim)|김밥=gimbap;김을 굽다=yosun kızartmak
-탄산음료|gazlı içecek|탄산음료를 마시다=gazlı içecek içmek;탄산음료를 줄이다=gazlı içeceği azaltmak
 맥주|bira|맥주를 마시다=bira içmek;시원한 맥주=soğuk bira
 양주|sert içki (viski vb.)|양주 한 병=bir şişe sert içki;양주를 마시다=sert içki içmek
 보드카|votka|보드카 한 잔=bir kadeh votka;보드카를 섞다=votka karıştırmak
@@ -228,15 +180,10 @@
 포도주|şarap|포도주를 마시다=şarap içmek;포도주 한 병=bir şişe şarap
 반찬|yan yemek (banchan)|반찬을 만들다=yan yemek (meze) yapmak;반찬이 많다=yan yemek (meze) çok olmak
 술|içki|술을 마시다=içki içmek;술에 취하다=sarhoş olmak
-달걀|yumurta|달걀을 깨다=yumurta kırmak;달걀 프라이=sahanda yumurta
 껍질|kabuk|껍질을 까다=kabuğunu soymak;사과 껍질=elma kabuğu
 밀가루|un|밀가루 반죽=un hamuru;밀가루 음식=hamur işi
-버터|tereyağı|버터를 바르다=tereyağı sürmek;버터 냄새=tereyağı kokusu
 기름|yağ|기름을 두르다=tavaya yağ koymak;기름이 튀다=yağ sıçramak
 어묵|balık köftesi (eomuk)|어묵 꼬치=eomuk şişi;어묵탕=eomuk çorbası
-젓가락|yemek çubuğu|젓가락을 사용하다=çubuk kullanmak;젓가락질=yemek çubuğu kullanma
-포크|çatal|포크로 먹다=çatalla yemek;포크와 나이프=çatal ve bıçak
-숟가락|kaşık|숟가락으로 떠먹다=kaşıkla yemek;숟가락을 놓다=kaşığı bırakmak
 영양분|besin değeri|영양분이 풍부하다=besin açısından zengin olmak;영양분을 섭취하다=besin almak
 #쇼핑·소비 (alışveriş ve tüketim)
 기념품을 구입하다|hatıra eşyası almak|공연 기념품을 구입하다=konser hatıra eşyası satın almak;기념품 가게=hediyelik eşya dükkânı
@@ -249,7 +196,6 @@
 시험을 준비하다|sınava hazırlanmak|자격증 시험을 준비하다=sertifika sınavına hazırlanmak;토픽 시험을 준비하다=TOPIK sınavına hazırlanmak
 지각하다|geç kalmak (okula, işe)|수업에 지각하다=derse geç kalmak;지각하지 마세요=geç kalmayın
 실력이 늘다|becerisi gelişmek|한국어 실력이 늘다=Korecesi gelişmek;요리 실력이 늘다=yemek becerisi gelişmek
-강의실|derslik, amfi|강의실에 들어가다=dersliğe girmek;강의실을 찾다=derslik aramak
 전공|ana dal|전공이 뭐예요?=Bölümünüz ne?;전공을 살리다=bölümüyle ilgili iş yapmak
 유학을 계획하다|yurt dışında okumayı planlamak|한국 유학을 계획하다=Kore'de okumayı planlamak;유학 생활=yurt dışı öğrenci hayatı
 대학원에 등록하다|lisansüstüne kaydolmak|한국 대학원에 등록하다=Kore'de lisansüstüne kaydolmak;등록 기간=kayıt dönemi
@@ -260,12 +206,8 @@
 학비를 지원받다|eğitim desteği almak|장학 재단에서 학비를 지원받다=burs vakfından destek almak;학비가 많이 들다=okul masrafı yüksek olmak
 외국어를 배우다|yabancı dil öğrenmek|새로운 외국어를 배우다=yeni bir yabancı dil öğrenmek;외국어 실력=yabancı dil becerisi
 교육|eğitim|교육을 받다=eğitim almak;교육 프로그램=eğitim programı
-성적|not, başarı|성적이 오르다=notları yükselmek;성적표=karne
 문법|dilbilgisi|문법을 공부하다=dilbilgisi çalışmak;문법이 어렵다=dilbilgisi zor olmak
-과제|ödev, görev|과제를 내다=ödev teslim etmek;과제가 많다=ödev çok
 집중력|konsantrasyon gücü|집중력이 좋다=konsantrasyonu iyi olmak;집중력을 높이다=konsantrasyonu artırmak
-정답|doğru cevap|정답을 맞히다=doğru cevabı bilmek;정답이 없다=doğru cevap yok
-오답|yanlış cevap|오답 노트=yanlış cevap defteri;오답을 고치다=yanlış cevabı düzeltmek
 #직장·직업 (iş hayatı ve meslekler)
 아르바이트를 하다|yarı zamanlı çalışmak|편의점에서 아르바이트를 하다=markette yarı zamanlı çalışmak;아르바이트 자리=yarı zamanlı iş
 인턴 활동을 하다|staj yapmak|회사에서 인턴 활동을 하다=şirkette staj yapmak;인턴 경험=staj deneyimi
@@ -276,7 +218,6 @@
 신입 사원|yeni çalışan|신입 사원을 뽑다=yeni çalışan almak;신입 사원 교육=yeni çalışan eğitimi
 경력 사원|deneyimli çalışan|경력 사원을 모집하다=deneyimli personel aramak;경력 3년=üç yıl deneyim
 직장 상사|iş yerindeki üst, amir|직장 상사와 갈등=amirle çatışma;직장 상사에게 보고하다=amire rapor vermek
-직장 동료|iş arkadaşı|직장 동료와 친하다=iş arkadaşıyla yakın olmak;직장 동료들과 회식하다=iş arkadaşlarıyla yemeğe çıkmak
 적성에 맞다|yeteneğine uygun olmak|일이 적성에 맞다=işin yeteneğe uygun olması;적성 검사=yetenek testi
 이력서를 쓰다|özgeçmiş yazmak|이력서를 꼼꼼히 쓰다=özgeçmişi dikkatle yazmak;이력서 사진=özgeçmiş fotoğrafı
 자기소개서를 쓰다|özgeçmiş/tanıtma yazısı yazmak|자기소개서를 제출하다=özgeçmişi teslim etmek;자기소개서 내용=özgeçmiş içeriği
@@ -296,7 +237,6 @@
 동기|aynı dönemden arkadaş|입사 동기=aynı dönemde işe girenler;대학 동기=üniversiteden dönem arkadaşı
 자격|yeterlilik, hak|자격을 갖추다=yeterliliğe sahip olmak;지원 자격=başvuru koşulu
 전문적이다|profesyonel olmak|전문적인 지식=uzmanlık bilgisi;전문적으로 배우다=profesyonelce öğrenmek
-동료|meslektaş|회사 동료=iş arkadaşı;동료와 협력하다=meslektaşla işbirliği yapmak
 면접|mülakat|면접을 준비하다=mülakata hazırlanmak;면접관=mülakat görevlisi
 #경제·금융 (ekonomi ve finans)
 용돈|harçlık|용돈을 받다=harçlık almak;용돈을 모으다=harçlık biriktirmek
@@ -333,14 +273,8 @@
 응원봉|ışıklı tezahürat çubuğu|응원봉을 흔들다=ışık çubuğunu sallamak;공식 응원봉=resmî ışık çubuğu
 신곡|yeni şarkı|신곡을 발표하다=yeni şarkı çıkarmak;신곡을 부르다=yeni şarkıyı söylemek
 히트곡|hit şarkı|히트곡을 부르다=hit şarkıyı söylemek;최고의 히트곡=en büyük hit
-무대|sahne|무대에 서다=sahneye çıkmak;무대 공연=sahne gösterisi
-관객|seyirci|관객이 많다=seyirci çok olmak;관객의 박수=seyircinin alkışı
 동호회|hobi kulübü|등산 동호회=dağcılık kulübü;동호회 활동=kulüp etkinliği
 마라톤|maraton|마라톤에 참가하다=maratona katılmak;마라톤을 완주하다=maratonu tamamlamak
-자전거|bisiklet|자전거를 타다=bisiklete binmek;자전거 도로=bisiklet yolu
-스키|kayak|스키를 타다=kayak yapmak;스키장=kayak merkezi
-캠핑|kamp|캠핑을 가다=kampa gitmek;캠핑 장비=kamp malzemesi
-낚시|balık tutma|낚시를 하다=balık tutmak;바다 낚시=deniz balıkçılığı
 동호회를 만들다|kulüp kurmak|사진 동호회를 만들다=fotoğraf kulübü kurmak;새 동호회를 만들다=yeni kulüp kurmak
 회원을 모집하다|üye toplamak|신입 회원을 모집하다=yeni üye almak;회원 모집 공고=üye alım ilanı
 회비를 내다|aidat ödemek|매달 회비를 내다=her ay aidat ödemek;회비가 비싸다=aidatı pahalı olmak
@@ -349,8 +283,6 @@
 산악회|dağcılık kulübü|산악회에 가입하다=dağcılık kulübüne katılmak;산악회 회원=dağcılık kulübü üyesi
 전통 혼례|geleneksel düğün|전통 혼례를 올리다=geleneksel düğün yapmak;전통 혼례복=geleneksel düğün kıyafeti
 폐백을 드리다|damadın ailesine geleneksel selam vermek|결혼식 후 폐백을 드리다=düğünden sonra geleneksel selam töreni yapmak;폐백 음식=selam töreni yiyecekleri
-설날|Ay Yeni Yılı (Seollal)|설날에 고향에 가다=Yeni Yıl'da memlekete gitmek;설날 아침=Yeni Yıl sabahı
-추석|Chuseok (hasat bayramı)|추석 연휴=Chuseok tatili;추석에 송편을 먹다=Chuseok'ta songpyeon yemek
 정월 대보름|yeni yılın ilk dolunayı|정월 대보름에 부럼을 깨다=ilk dolunayda kuruyemiş kırmak;대보름 달=ilk dolunay
 차례를 지내다|atalara anma töreni yapmak|설날 아침에 차례를 지내다=Yeni Yıl sabahı anma töreni yapmak;차례 음식=anma töreni yemekleri
 떡국을 먹다|tteokguk (pirinç keki çorbası) yemek|설날에 떡국을 먹다=Yeni Yıl'da tteokguk yemek;떡국 한 그릇=bir kâse tteokguk
@@ -365,7 +297,6 @@
 씨름을 하다|Kore güreşi yapmak|명절에 씨름을 하다=bayramda güreş yapmak;씨름 선수=güreşçi
 새해 복 많이 받으세요|mutlu yıllar|모두 새해 복 많이 받으세요=herkese mutlu yıllar;새해 인사=yeni yıl tebriği
 풍성한 한가위 보내세요|bereketli bir Chuseok geçirin|가족과 풍성한 한가위 보내세요=ailenizle bereketli bir Chuseok geçirin;한가위만 같아라=her gün Chuseok gibi olsun
-명절|bayram|명절 연휴=bayram tatili;명절 음식=bayram yemekleri
 풍습|gelenek, âdet|명절 풍습=bayram gelenekleri;오래된 풍습=eski âdet
 널뛰기|tahterevalli zıplama oyunu|설날에 널뛰기를 하다=Yeni Yıl'da tahterevalliye binmek;널뛰기 놀이=atlama oyunu
 연날리기|uçurtma uçurma|연날리기를 하다=uçurtma uçurmak;연을 날리다=uçurtma uçurmak
@@ -376,7 +307,6 @@
 새해|yeni yıl|새해 계획=yeni yıl planı;새해 첫날=yılın ilk günü
 입장권|giriş bileti|입장권을 사다=giriş bileti satın almak;무료 입장권=ücretsiz giriş bileti
 연예인|ünlü (eğlence sektörü)|좋아하는 연예인=sevdiği ünlü;연예인을 만나다=ünlüyle tanışmak
-전통|gelenek|전통을 지키다=geleneği korumak;오랜 전통=köklü gelenek
 유행하다|moda olmak|요즘 유행하는 옷=bugünlerde moda olan kıyafet;감기가 유행하다=grip salgını yaygınlaşması
 성경|İncil|성경을 읽다=İncil okumak;성경 구절=İncil ayeti
 신약 성경|Yeni Ahit|신약 성경을 공부하다=Yeni Ahit'i incelemek;신약과 구약=Yeni ve Eski Ahit
@@ -413,14 +343,11 @@
 논농사|çeltik tarımı|논농사를 짓다=çeltik ekmek;논농사가 발달하다=çeltik tarımı gelişmek
 북동부|kuzeydoğu|북동부 지역=kuzeydoğu bölgesi;북동부의 산=kuzeydoğudaki dağlar
 밭농사|tarla tarımı|밭농사를 하다=tarla tarımı yapmak;밭에서 일하다=tarlada çalışmak
-풀|ot, çimen|풀을 뽑다=ot yolmak;풀밭=çimenlik
 달빛|ay ışığı|달빛 아래=ay ışığı altında;달빛이 밝다=ay ışığı parlak olmak
 #교통·여행·장소 (ulaşım, seyahat, yerler)
 배낭여행을 가다|sırt çantasıyla gezmeye gitmek|유럽으로 배낭여행을 가다=Avrupa'ya sırt çantasıyla gitmek;배낭을 메다=sırt çantası takmak
-관광지|turistik yer|유명한 관광지=ünlü turistik yer;관광지를 둘러보다=turistik yerleri gezmek
 휴양지|dinlenme yeri, tatil beldesi|바닷가 휴양지=sahil tatil beldesi;휴양지에서 쉬다=tatil beldesinde dinlenmek
 유적지|tarihî yer|역사 유적지=tarihî mekân;유적지를 방문하다=tarihî yeri ziyaret etmek
-펜션|pansiyon|펜션을 예약하다=pansiyon ayırtmak;바닷가 펜션=sahil pansiyonu
 리조트|tatil köyü|리조트에 묵다=tatil köyünde kalmak;스키 리조트=kayak tesisi
 볼거리가 많다|görülecek çok şey olmak|이 도시는 볼거리가 많다=bu şehirde görülecek şey çok olmak;볼거리가 다양하다=görülecek yerler çeşitli olmak
 물가가 저렴하다|fiyatlar ucuz olmak|그 나라는 물가가 저렴하다=o ülkede fiyatlar ucuz olmak;물가가 비싸다=fiyatlar pahalı olmak
@@ -428,12 +355,9 @@
 관광지를 둘러보다|turistik yerleri gezmek|하루 종일 관광지를 둘러보다=bütün gün turistik yerleri gezmek;시내를 둘러보다=şehir merkezini gezmek
 기념품을 사다|hediyelik eşya almak|친구들에게 줄 기념품을 사다=arkadaşlara hediyelik eşya almak;기념품 가게=hediyelik eşya dükkânı
 현지 문화를 체험하다|yerel kültürü deneyimlemek|여행지에서 현지 문화를 체험하다=gezdiği yerde yerel kültürü tanımak;현지 음식=yerel yemek
-교통비|ulaşım masrafı|교통비가 들다=ulaşım masrafı tutmak;교통비를 아끼다=ulaşımdan tasarruf etmek
 대중교통|toplu taşıma|대중교통을 이용하다=toplu taşıma kullanmak;대중교통이 편리하다=toplu taşıma rahat olmak
 2박 3일|iki gece üç gün|2박 3일 여행=iki gece üç günlük gezi;1박 2일=bir gece iki gün
 길이 막히다|yol tıkanmak, trafik olmak|퇴근 시간에 길이 막히다=mesai çıkışı trafik olmak;길이 많이 막히다=trafik çok sıkışık olmak
-터미널|terminal|버스 터미널=otobüs terminali;터미널에서 만나다=terminalde buluşmak
-해변|sahil, plaj|해변을 걷다=sahilde yürümek;해변에서 놀다=plajda eğlenmek
 장거리|uzun mesafe|장거리 여행=uzun yolculuk;장거리 연애=uzak mesafe ilişkisi
 이국적이다|egzotik olmak|이국적인 풍경=egzotik manzara;이국적인 분위기=egzotik atmosfer
 비자 면접을 보다|vize mülakatına girmek|대사관에서 비자 면접을 보다=büyükelçilikte vize mülakatına girmek;비자 서류=vize belgeleri
@@ -509,7 +433,6 @@
 한눈팔다|dikkati dağılmak|운전하면서 한눈팔다=araba kullanırken dikkati dağılmak;한눈팔지 마=dikkatini dağıtma!
 상하다|bozulmak (yiyecek)|음식이 상하다=yemek bozulmak;우유가 상하다=süt bozulmak
 날아가다|uçup gitmek|모자가 바람에 날아가다=şapka rüzgârda uçmak;파일이 날아가다=dosya silinip gitmek
-돌아오다|geri dönmek|집에 돌아오다=eve dönmek;제자리로 돌아오다=yerine dönmek
 그치다|dinmek, kesilmek|비가 그치다=yağmur dinmek;울음을 그치다=ağlamayı kesmek
 빨개지다|kızarmak|얼굴이 빨개지다=yüzü kızarmak;눈이 빨개지다=gözleri kızarmak
 오해하다|yanlış anlamak|친구를 오해하다=arkadaşını yanlış anlamak;오해하지 마세요=yanlış anlamayın
@@ -538,10 +461,8 @@
 맞추다|uydurmak, denk getirmek|박자를 맞추다=ritme uymak;시간을 맞추다=zamanı denk getirmek
 발달하다|gelişmek|산업이 발달하다=sanayi gelişmek;기술이 발달하다=teknoloji gelişmek
 구분되다|ayrılmak, sınıflandırılmak|세 가지로 구분되다=üç türe ayrılmak;명확하게 구분되다=açıkça ayrılmak
-즐기다|tadını çıkarmak|음악을 즐기다=müzikten keyif almak;여행을 즐기다=seyahatin tadını çıkarmak
 통하다|anlaşmak, geçmek|말이 통하다=anlaşabilmek;바람이 잘 통하다=havanın iyi dolaşması (havadar olmak)
 붙이다|yapıştırmak|우표를 붙이다=pul yapıştırmak;포스터를 붙이다=afiş asmak
-담다|koymak (kase)|그릇에 담다=kaseye koymak;봉투에 담다=poşete koymak
 비비다|karıştırmak, ovmak|밥을 비비다=pilavı karıştırmak;눈을 비비다=gözlerini ovmak
 일어나다|meydana gelmek|사고가 일어나다=kaza meydana gelmek;문제가 일어나다=sorun çıkmak
 둘러보다|etrafı gezmek|가게를 둘러보다=dükkânı gezmek;주위를 둘러보다=etrafa bakınmak
@@ -557,7 +478,6 @@
 선호하다|tercih etmek|조용한 곳을 선호하다=sessiz yerleri tercih etmek;남성이 선호하다=erkekler tercih etmek
 문의하다|sormak, bilgi almak|가격을 문의하다=fiyat sormak;전화로 문의하다=telefonla bilgi almak
 포함하다|içermek|세금을 포함하다=vergiyi içermek;아침 식사 포함=kahvaltı dahil
-믿다|inanmak, güvenmek|친구를 믿다=arkadaşına güvenmek;믿을 수 없다=inanılmaz
 떨어지다|düşmek|성적이 떨어지다=notları düşmek;시험에 떨어지다=sınavda kalmak
 열리다|açılmak, düzenlenmek|문이 열리다=kapı açılmak;축제가 열리다=festival düzenlenmek
 닫히다|kapanmak|문이 닫히다=kapı kapanmak;가게가 닫히다=dükkân kapanmak
@@ -574,12 +494,9 @@
 권유하다|teklif etmek, ikna etmeye çalışmak|가입을 권유하다=üyeliği önermek;운동을 권유하다=spor yapmayı tavsiye etmek
 #자주 쓰는 형용사 (sık kullanılan sıfatlar)
 환상적이다|muhteşem, fantastik olmak|환상적인 무대=muhteşem sahne;환상적인 경치=büyüleyici manzara
-부드럽다|yumuşak olmak|고기가 부드럽다=et yumuşak olmak;부드러운 빵=yumuşak ekmek
 산뜻하다|ferah, taze olmak|맛이 산뜻하다=tadı ferah olmak;산뜻한 색=canlı renk
-심하다|şiddetli olmak|기침이 심하다=öksürüğü şiddetli olmak;심한 말=ağır söz
 정확하다|doğru, kesin olmak|정확한 시간=tam saat;정확하게 말하다=net konuşmak
 사소하다|önemsiz olmak|사소한 실수=küçük hata;사소한 일=önemsiz şey
-안전하다|güvenli olmak|안전한 곳=güvenli yer;안전하게 운전하다=güvenli araba kullanmak
 붐비다|kalabalık olmak|사람들로 붐비다=insanlarla dolup taşmak;붐비는 거리=kalabalık cadde
 색다르다|farklı, alışılmadık olmak|색다른 경험=farklı bir deneyim;색다른 맛=değişik tat
 여유롭다|rahat, sakin olmak|여유로운 오후=sakin bir öğleden sonra;여유롭게 즐기다=rahatça keyfini çıkarmak
@@ -597,10 +514,7 @@
 간단하다|basit olmak|간단한 요리=basit yemek;간단하게 말하다=kısaca söylemek
 일반적이다|genel, yaygın olmak|일반적인 생각=genel düşünce;일반적으로=genellikle
 오래되다|eski olmak|오래된 사진=eski fotoğraf;오래된 습관=eski alışkanlık
-특별하다|özel olmak|특별한 날=özel gün;특별한 선물=özel hediye
-빠르다|hızlı olmak|속도가 빠르다=hızı yüksek olmak;빠른 시간 안에=kısa sürede
 똑같다|tıpatıp aynı olmak|생각이 똑같다=düşünceleri tıpatıp aynı olmak;똑같은 옷=aynı kıyafet
-효과적이다|etkili olmak|효과적인 방법=etkili yöntem;효과적으로 공부하다=verimli çalışmak
 성공적이다|başarılı olmak|성공적인 결과=başarılı sonuç;성공적으로 끝나다=başarıyla bitmek
 긍정적이다|olumlu olmak|긍정적인 생각=olumlu düşünce;긍정적으로 보다=olumlu bakmak
 확실하다|kesin olmak|확실한 증거=kesin kanıt;확실하게 말하다=kesin konuşmak

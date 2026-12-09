@@ -7,7 +7,6 @@
 이게 얼마 만이야|Görüşmeyeli ne kadar oldu, bu ne sürpriz|이게 몇 년 만이야?=Kaç yıl oldu görüşmeyeli?;10년 만에 만나다=on yıl sonra buluşmak
 이런저런 이야기를 하다|şundan bundan konuşmak|친구와 이런저런 이야기를 하다=arkadaşla şundan bundan konuşmak;이런저런 생각을 하다=şunu bunu düşünmek
 청혼하다|evlenme teklif etmek|청혼을 받다=evlenme teklifi almak;반지를 주며 청혼하다=yüzük vererek evlenme teklifi etmek
-급하다|acil olmak|급한 일=acil iş;성격이 급하다=aceleci kişiliği olmak
 허락을 받다|izin almak|부모님의 허락을 받다=anne babanın iznini almak;허락 없이=izin almadan
 새로운 사람을 만나다|yeni insanlarla tanışmak|동호회에서 새로운 사람을 만나다=kulüpte yeni insanlarla tanışmak;새로운 친구를 사귀다=yeni arkadaş edinmek
 매력|çekicilik|매력이 있다=çekici olmak;매력을 느끼다=çekici bulmak
@@ -15,9 +14,7 @@
 #감정·심리 (duygular ve psikoloji)
 마음을 표현하다|duygularını ifade etmek|감사의 마음을 표현하다=minnettarlığını ifade etmek;마음을 전하다=duygularını iletmek
 바라다|dilemek, ummak|행복을 바라다=mutluluk dilemek;합격을 바라다=başarı ummak
-우울하다|depresif, hüzünlü olmak|기분이 우울하다=morali bozuk olmak;우울한 날=hüzünlü bir gün
 짜증 나다|sinir bozucu olmak|더워서 짜증 나다=sıcaktan siniri bozulmak;짜증 나는 일=sinir bozucu şey
-답답하다|bunaltıcı, sıkıntılı olmak|공기가 답답하다=hava boğucu olmak;마음이 답답하다=içi sıkılmak
 마음이 편안하다|içi rahat olmak|자연 속에서 마음이 편안하다=doğada içi rahatlamak;편안한 분위기=rahat bir ortam
 마음이 가볍다|içi hafiflemek (rahatlamak)|시험이 끝나서 마음이 가볍다=sınav bittiği için içi rahat olmak;가벼운 마음으로=hafif (rahat) bir yürekle
 기분이 가라앉다|morali bozulmak|비가 오면 기분이 가라앉다=yağmur yağınca morali bozulmak;가라앉은 분위기=durgun atmosfer
@@ -30,7 +27,6 @@
 성취감을 느끼다|başarı duygusu hissetmek|목표를 이루고 성취감을 느끼다=hedefe ulaşıp başarı hissetmek;성취감이 크다=başarı duygusu büyük olmak
 망설이다|tereddüt etmek|대답을 망설이다=cevap vermekte tereddüt etmek;망설이지 말고=tereddüt etmeden
 감동적이다|dokunaklı olmak|감동적인 영화=dokunaklı film;감동적인 이야기=dokunaklı hikâye
-지루하다|sıkıcı olmak|영화가 지루하다=film sıkıcı olmak;지루한 장면=sıkıcı sahne
 가슴이 찡하다|içi burkulmak (duygulanmak)|이야기를 듣고 가슴이 찡하다=hikâyeyi dinleyip duygulanmak;가슴이 찡한 장면=içe dokunan sahne
 조마조마하다|endişeyle heyecanlanmak|결과를 기다리며 조마조마하다=sonucu beklerken yüreği ağzına gelmek;조마조마한 장면=gergin sahne
 기대에 못 미치다|beklentiyi karşılamamak|영화가 기대에 못 미치다=filmin beklentiyi karşılamaması;기대 이상이다=beklentinin üstünde
@@ -48,7 +44,6 @@
 정신없이 지내다|çok yoğun, telaşlı vakit geçirmek|요즘 정신없이 바빠요=bugünlerde çok yoğunum;정신없이 일하다=durmadan çalışmak
 그저 그렇게 지내다|şöyle böyle idare etmek (ne iyi ne kötü)|그냥 그저 그렇게 지내요=şöyle böyle idare ediyorum;그저 그렇다=idare eder
 아이를 낳다|çocuk doğurmak|첫 아이를 낳다=ilk çocuğunu doğurmak;쌍둥이를 낳다=ikiz doğurmak
-휴식|dinlenme, mola|휴식을 취하다=dinlenmek;휴식 시간=mola zamanı
 월세|aylık kira|월세를 내다=kira ödemek;월세가 비싸다=kira pahalı
 이삿짐 센터|nakliye şirketi|이삿짐 센터를 부르다=nakliyeci çağırmak;이삿짐 센터에 맡기다=nakliyeciye bırakmak (taşınma işi)
 보증금|depozito|보증금을 내다=depozito vermek;보증금을 돌려받다=depozitoyu geri almak
@@ -68,9 +63,6 @@
 공인중개사|lisanslı emlakçı|공인중개사 사무소=emlak ofisi;공인중개사와 상담하다=emlakçıyla görüşmek
 계약하다|sözleşme yapmak|집을 계약하다=ev için sözleşme yapmak;1년 계약하다=bir yıllık sözleşme yapmak
 집을 구하다|ev aramak|학교 근처에 집을 구하다=okula yakın ev aramak;집을 구하기 어렵다=ev bulmakta zorlanmak (zor olmak)
-청소기|elektrikli süpürge|청소기를 돌리다=elektrikli süpürge ile süpürmek;무선 청소기=kablosuz süpürge
-세탁기|çamaşır makinesi|세탁기를 돌리다=çamaşır makinesini çalıştırmak;세탁기에 넣다=çamaşır makinesine koymak
-쓰레기통|çöp kutusu|쓰레기통에 버리다=çöp kutusuna atmak;쓰레기통이 가득 차다=çöp kutusu dolmak
 걸레|bez (temizlik)|걸레로 닦다=bezle silmek;걸레를 빨다=bezi yıkamak
 대걸레|paspas|대걸레로 닦다=paspasla silmek;대걸레를 짜다=paspası sıkmak
 주방 세제|bulaşık deterjanı|주방 세제를 묻히다=deterjanı sürmek;주방 세제가 떨어지다=bulaşık deterjanı bitmek
@@ -92,7 +84,6 @@
 바닥|zemin, yer|바닥에 앉다=yere oturmak;바닥이 미끄럽다=zemini kaygan olmak
 수세미|bulaşık süngeri|수세미로 닦다=süngerle ovmak;수세미에 세제를 묻히다=süngere deterjan dökmek
 살균기|sterilizatör|젖병 살균기=biberon sterilizatörü;칫솔 살균기=diş fırçası sterilizatörü
-건조기|kurutma makinesi|건조기를 돌리다=kurutma makinesini çalıştırmak;건조기에 넣다=kurutma makinesine koymak
 식기세척기|bulaşık makinesi|식기세척기를 돌리다=bulaşık makinesini çalıştırmak;식기세척기에 넣다=bulaşık makinesine koymak
 고장이 나다|bozulmak (alet)|컴퓨터가 고장이 나다=bilgisayarın bozulması;자주 고장이 나다=sık sık bozulmak
 화면이 안 나오다|ekran görüntü vermemek|텔레비전 화면이 안 나오다=televizyon ekranı açılmamak;화면이 깨지다=ekranı kırılmak
@@ -118,7 +109,6 @@
 화면이 꺼지다|ekran kararmak|갑자기 화면이 꺼지다=ekranın aniden kararması;화면이 자꾸 꺼지다=ekranın sürekli kapanması
 일회용|tek kullanımlık|일회용 컵=tek kullanımlık bardak;일회용품을 줄이다=tek kullanımlık ürünleri azaltmak
 용기|cesaret|용기를 내다=cesaretini toplamak;용기가 있다=cesur olmak
-아파트|apartman dairesi|아파트에 살다=apartmanda oturmak;고층 아파트=yüksek katlı apartman
 단독 주택|müstakil ev|단독 주택에 살다=müstakil evde oturmak;마당이 있는 단독 주택=bahçeli müstakil ev
 꿀잠|deliksiz uyku|꿀잠을 자다=mışıl mışıl uyumak;꿀잠 비결=deliksiz uykunun sırrı
 #건강·의료 (sağlık ve tıp)
@@ -142,13 +132,10 @@
 온찜질을 하다|sıcak kompres yapmak|허리에 온찜질을 하다=bele sıcak kompres yapmak;따뜻한 수건으로 온찜질하다=ılık havluyla kompres yapmak
 붕대를 감다|sargı sarmak|손에 붕대를 감다=eline sargı sarmak;붕대를 풀다=sargıyı çözmek
 감염|enfeksiyon|감염을 막다=enfeksiyonu önlemek;바이러스 감염=virüs enfeksiyonu
-상처|yara|상처가 나다=yara açılmak;상처를 치료하다=yarayı tedavi etmek
 콧물을 닦다|burnunu silmek|휴지로 콧물을 닦다=mendille burnunu silmek;콧물이 흐르다=burnu akmak
 혈액|kan|혈액 검사=kan tahlili;혈액형=kan grubu
-불면증|uykusuzluk|불면증에 시달리다=uykusuzluk çekmek;불면증이 생기다=uykusuzluk çekmeye başlamak
 눈병|göz hastalığı|눈병에 걸리다=göz hastalığına yakalanmak;눈병이 유행하다=göz hastalığı salgını yayılmak
 보약|Takviye ilacı (bitkisel)|보약을 먹다=takviye ilacı içmek;보약을 지어 드리다=Bitkisel ilaç hazırlatıp vermek
-피로|yorgunluk|피로가 쌓이다=yorgunluk birikmesi;피로를 풀다=yorgunluk atmak
 면역력|bağışıklık|면역력을 높이다=bağışıklığı güçlendirmek;면역력이 약하다=bağışıklığı zayıf olmak
 #음식·요리 (yemek ve mutfak)
 외식을 하다|dışarıda yemek yemek|가족과 외식을 하다=aileyle dışarıda yemek yemek;주말에 외식을 하다=hafta sonu dışarıda yemek
@@ -159,7 +146,6 @@
 잡곡|karışık tahıl|잡곡밥=karışık tahıllı pilav;잡곡을 섞다=tahılları karıştırmak
 현미|esmer pirinç|현미밥=esmer pirinç pilavı;현미를 먹다=esmer pirinç yemek
 #쇼핑·소비 (alışveriş ve tüketim)
-싸다|ucuz olmak|값이 싸다=fiyatı ucuz olmak;싼 물건=ucuz eşya
 구입하다|satın almak|물건을 구입하다=eşya satın almak;인터넷으로 구입하다=internetten satın almak
 가격이 저렴하다|fiyatı uygun olmak|가격이 저렴한 상품=fiyatı uygun ürün;생각보다 가격이 저렴하다=fiyatı beklenenden ucuz olmak
 구매하다|satın almak (resmî)|온라인으로 구매하다=online satın almak;구매 내역=satın alma geçmişi
@@ -175,11 +161,8 @@
 안 어울리다|yakışmamak|색깔이 안 어울리다=rengi uymamak(yakışmamak);나한테 안 어울리다=bana uymamak(yakışmamak)
 끈이 떨어지다|askısı kopmak|가방 끈이 떨어지다=çantanın askısı kopmak;신발 끈이 풀리다=ayakkabı bağcığı çözülmek
 장식이 떨어지다|süsü düşmek|단추 장식이 떨어지다=düğme süsü düşmek (kopmak);장식이 많다=süsü çok olmak
-환불하다|para iadesi yapmak|전액 환불하다=tam iade yapmak;환불을 받다=parasını geri almak
 상품|ürün|상품을 고르다=ürün seçmek;인기 상품=popüler ürün
-물건|eşya|물건을 사다=eşya almak;물건을 잃어버리다=eşyasını kaybetmek
 돌려받다|geri almak|돈을 돌려받다=parayı geri almak;빌려준 책을 돌려받다=ödünç verdiği kitabı geri almak
-영수증|fiş, makbuz|영수증을 받다=fiş almak;영수증을 버리다=fişi atmak
 태그|etiket|태그를 떼다=etiketi koparmak;가격 태그=fiyat etiketi
 바가지를 쓰다|kazıklanmak|관광지에서 바가지를 쓰다=turistik yerde kazıklanmak;바가지 요금=fahiş fiyat
 기간이 지나다|süresi geçmek|교환 기간이 지나다=değişim süresi geçmek;유효 기간이 지나다=son kullanma tarihi geçmek
@@ -187,7 +170,6 @@
 보증 기간|garanti süresi|보증 기간이 끝나다=garanti süresi bitmek;보증 기간 1년=bir yıl garanti
 건강식품을 선물하다|sağlık ürünü hediye etmek|부모님께 건강식품을 선물하다=anne babaya sağlık ürünü hediye etmek;홍삼을 선물하다=kırmızı ginseng hediye etmek
 상품권을 선물하다|hediye çeki vermek|백화점 상품권을 선물하다=mağaza hediye çeki vermek;문화 상품권=kültür hediye çeki
-무료|ücretsiz|무료 입장=ücretsiz giriş;무료로 주다=ücretsiz vermek
 장바구니|alışveriş çantası|장바구니를 들고 가다=alışveriş çantasıyla gitmek;장바구니에 담다=sepete/çantaya eklemek
 상품|ödül (eşya)|상품을 받다=ödül almak;푸짐한 상품=bol ödüller
 장보기|market alışverişi|주말 장보기=hafta sonu alışverişi;장을 보다=alışveriş yapmak
@@ -222,7 +204,6 @@
 달러|dolar|달러로 바꾸다=dolara çevirmek;100달러=yüz dolar
 #사회·정치·법 (toplum, siyaset, hukuk)
 신분증|kimlik kartı|신분증을 보여 주다=kimliğini göstermek;신분증을 챙기다=kimliğini yanına almak
-국내|yurt içi|국내 여행=yurt içi seyahat;국내 최초=ülkede ilk
 #문화·예술·여가 (kültür, sanat, boş zaman)
 밸런타인데이|Sevgililer Günü|밸런타인데이 선물=Sevgililer Günü hediyesi;밸런타인데이에 초콜릿을 주다=Sevgililer Günü'nde çikolata vermek
 100일|100. gün (ilişki)|사귄 지 100일=çıkmanın 100. günü;100일 기념=100. gün kutlaması
@@ -262,21 +243,17 @@
 나라를 세우다|devlet kurmak|새 나라를 세우다=yeni bir devlet kurmak;나라를 세운 날=devletin kurulduğu gün
 대회|yarışma, kurultay|대회를 열다=yarışma düzenlemek;대회에서 우승하다=yarışmayı kazanmak
 일상에서 벗어나다|günlük hayattan uzaklaşmak|여행으로 일상에서 벗어나다=seyahatle rutinden kaçmak;잠시 일상에서 벗어나다=kısa bir süre rutinden uzaklaşmak
-여가|boş zaman|여가를 즐기다=boş zamanın tadını çıkarmak;여가 생활=boş zaman etkinlikleri
 여가 시간|boş zaman|여가 시간을 보내다=boş zaman geçirmek;여가 시간에 책을 읽다=boş zamanlarda kitap okumak
 새로운 경험을 하다|yeni bir deneyim yaşamak|여행에서 새로운 경험을 하다=seyahatte yeni deneyim yaşamak;색다른 경험=farklı bir deneyim
 문화생활을 하다|kültürel etkinliklere katılmak|주말에 문화생활을 하다=hafta sonu kültürel etkinliklere gitmek;문화생활을 즐기다=sanat etkinliklerinden keyif almak
 여행기|seyahat yazısı|여행기를 쓰다=seyahat yazısı yazmak;여행기를 읽다=seyahat yazısı okumak
-요가|yoga|요가를 하다=yoga yapmak;요가 수업=yoga dersi
 필라테스|pilates|필라테스를 배우다=pilates öğrenmek;필라테스 학원=pilates stüdyosu
 액션|aksiyon|액션 영화=aksiyon filmi;액션 배우=aksiyon oyuncusu
 멜로|romantik dram|멜로 영화=romantik film;멜로 드라마=aşk dizisi
 코미디|komedi|코미디 영화=komedi filmi;코미디 프로그램=komedi programı
 사극|tarihî dizi|사극을 보다=tarihî dizi izlemek;사극 배우=tarihî dizi oyuncusu
 공포|korku|공포 영화=korku filmi;공포를 느끼다=korku hissetmek
-콘서트|konser|콘서트에 가다=konsere gitmek;콘서트 표=konser bileti
 연주회|resital, konser|피아노 연주회=piyano resitali;연주회를 열다=resital vermek
-뮤지컬|müzikal|뮤지컬을 보다=müzikal izlemek;뮤지컬 배우=müzikal oyuncusu
 연출이 뛰어나다|yönetmenliği mükemmel olmak|연출이 뛰어난 영화=yönetmenliği mükemmel film;감독의 연출=yönetmenin sahnelemesi
 비보잉|b-boying (break dansı)|비보잉 공연=break dansı gösterisi;비보잉을 배우다=break dansı öğrenmek
 케이팝|K-pop|케이팝 가수=K-pop şarkıcısı;케이팝을 좋아하다=K-pop sevmek
@@ -285,11 +262,9 @@
 클래식|klasik müzik|클래식 음악=klasik müzik;클래식 공연=klasik müzik konseri
 힙합|hip-hop|힙합 음악=hip-hop müziği;힙합 가수=rap şarkıcısı
 연기가 뛰어나다|oyunculuğu mükemmel olmak|주인공의 연기가 뛰어나다=başrolün oyunculuğu mükemmel olmak;연기를 잘하다=iyi oynamak (rol)
-작품|eser|예술 작품=sanat eseri;작품을 감상하다=eseri seyretmek
 수상하다|ödül almak|대상을 수상하다=büyük ödülü almak;수상 소감=ödül konuşması
 주인공|başkarakter|영화 주인공=filmin başkarakteri;주인공을 맡다=başrolü üstlenmek
 장례식|cenaze töreni|장례식에 가다=cenazeye gitmek;장례식을 치르다=cenaze töreni yapmak
-배우|oyuncu|영화배우=sinema oyuncusu;유명한 배우=ünlü oyuncu
 대중문화|popüler kültür|한국 대중문화=Kore popüler kültürü;대중문화의 영향=popüler kültürün etkisi
 #언론·미디어 (basın ve medya)
 게시판|ilan panosu|게시판에 올리다=panoya ilan asmak;온라인 게시판=online forum
@@ -323,7 +298,6 @@
 여기저기 다니다|orada burada dolaşmak|여기저기 돌아다니다=orada burada dolaşıp durmak;여기저기 알아보다=her yeri araştırmak
 운전면허를 따다|ehliyet almak|운전면허 시험=ehliyet sınavı;운전면허증=sürücü belgesi
 경치|manzara|경치가 좋다=manzara güzel olmak;경치를 구경하다=manzarayı seyretmek
-마을|köy, kasaba|작은 마을=küçük köy;마을 사람들=köy halkı
 #생각·개념 (düşünce ve kavramlar)
 주변|çevre, etraf|집 주변=evin çevresi;주변 사람=etraftaki insanlar
 사항|husus, konu|주의 사항=dikkat edilecek hususlar;문의 사항=sorulacak konular (hususlar)
@@ -356,7 +330,6 @@
 #자주 쓰는 동사 (sık kullanılan fiiller)
 구하다|aramak, bulmak, elde etmek|방을 구하다=oda aramak;도움을 구하다=yardım istemek
 살펴보다|incelemek|꼼꼼히 살펴보다=dikkatle incelemek;집을 살펴보다=evi incelemek
-꾸미다|süslemek, dekore etmek|방을 꾸미다=odayı süslemek;예쁘게 꾸미다=güzelce süslemek
 선택하다|seçmek|메뉴를 선택하다=menü seçmek;직업을 선택하다=meslek seçmek
 망가지다|bozulmak, hasar görmek|우산이 망가지다=şemsiyenin bozulması;물건이 망가지다=eşyanın bozulması
 교환하다|değiştirmek (ürün)|다른 색으로 교환하다=başka renkle değiştirmek;교환 기간=değişim süresi
@@ -389,7 +362,6 @@
 헤매다|kaybolup dolaşmak|길을 헤매다=yolda kaybolup dolaşmak;한참 헤매다=uzun süre dolaşıp durmak
 발견하다|keşfetmek|새로운 사실을 발견하다=yeni bir gerçeği keşfetmek;우연히 발견하다=tesadüfen bulmak
 도전하다|meydan okumak, denemek|새로운 일에 도전하다=yeni bir işe girişmek;도전 정신=mücadele ruhu
-소개하다|tanıtmak|친구를 소개하다=arkadaşını tanıtmak;자기소개=kendini tanıtma
 조사하다|araştırmak|원인을 조사하다=nedenini araştırmak;설문 조사=anket
 나타나다|ortaya çıkmak|결과가 나타나다=sonuç ortaya çıkmak;갑자기 나타나다=aniden belirmek
 실시하다|uygulamak, yürütmek|조사를 실시하다=araştırma yürütmek;시험을 실시하다=sınav yapmak
@@ -408,15 +380,12 @@
 불가능하다|imkânsız olmak|환불이 불가능하다=iadesi mümkün olmamak;거의 불가능하다=neredeyse imkânsız olmak
 자세하다|ayrıntılı olmak|자세한 설명=ayrıntılı açıklama;자세하게 말하다=ayrıntılı anlatmak
 상쾌하다|ferah, canlandırıcı olmak|공기가 상쾌하다=hava ferah olmak;상쾌한 아침=ferah bir sabah
-아름답다|güzel olmak|아름다운 경치=güzel manzara;마음이 아름답다=kalbi güzel olmak
-젊다|genç olmak|젊은 사람=genç insan;마음이 젊다=gönlü genç
 인상적이다|etkileyici olmak|인상적인 장면=etkileyici sahne;마지막 장면이 인상적이다=son sahnesi etkileyici olmak
 생생하다|canlı olmak|생생한 기억=canlı anı;생생하게 기억하다=canlı bir şekilde hatırlamak
 박진감 넘치다|heyecan dolu olmak|박진감 넘치는 경기=heyecan dolu maç;박진감 넘치는 액션=nefes kesen aksiyon
 흥미진진하다|çok ilginç, sürükleyici olmak|흥미진진한 이야기=sürükleyici hikâye;흥미진진한 경기=heyecanlı maç
 뻔하다|belli, tahmin edilebilir olmak|결말이 뻔하다=sonu belli olmak;뻔한 이야기=klişe hikâye
 잔잔하다|sakin, dingin olmak|잔잔한 음악=sakin müzik;잔잔한 영화=sakin bir film
-다르다|farklı olmak|생각이 다르다=düşünceleri farklı olmak;다른 사람=başka biri
 #부사·접속 표현 (zarflar ve bağlaçlar)
 당장|hemen, derhal|당장 병원에 가다=hemen hastaneye gitmek;지금 당장=şu anda hemen
 금방|hemen, az önce|금방 올게요=hemen geliyorum;금방 끝나다=çabucak bitmek
@@ -425,29 +394,14 @@
 하나씩|birer birer|하나씩 해결하다=birer birer çözmek;하나씩 설명하다=tek tek açıklamak
 앞으로|bundan sonra|앞으로 잘 부탁해요=bundan sonra da iyi anlaşalım;앞으로의 계획=gelecek planları
 순서대로|sırayla|순서대로 줄을 서다=sırayla kuyruğa girmek;순서대로 말하다=sırayla anlatmak
-가까이|yakın, yakında|가까이 오다=yakına gelmek;가까이 살다=yakında oturmak
 그냥|sadece, öylesine|그냥 집에 있다=sadece evde kalmak;그냥 물어봤어요=öylesine sordum
-가장|en|가장 좋아하다=en çok sevmek;가장 중요한 것=en önemli şey
-곧|yakında, birazdan|곧 도착하다=birazdan varmak;곧 시작하다=yakında başlamak
-같이|birlikte|같이 가다=birlikte gitmek;같이 먹다=birlikte yemek
-나중에|daha sonra|나중에 연락할게요=sonra haber veririm;나중에 후회하다=sonra pişman olmak
-거의|neredeyse|거의 다 왔다=neredeyse geldik;거의 없다=neredeyse hiç olmamak
-늦게|geç|늦게 일어나다=geç kalkmak;늦게까지 일하다=geç saate kadar çalışmak
 마침내|sonunda|마침내 성공하다=sonunda başarmak;마침내 꿈을 이루다=nihayet hayaline ulaşmak
-바로|hemen, tam|바로 가다=hemen gitmek;바로 여기=tam burası
 방금|az önce|방금 도착했어요=az önce vardım;방금 전=hemen önce
-먼저|önce|먼저 가세요=önce siz gidin;먼저 시작하다=önce başlamak
 모두|hepsi|모두 모이다=hep birlikte toplanmak;모두 함께=hep beraber
-아직|henüz|아직 안 왔다=henüz gelmedi;아직도=hâlâ
 어서|çabuk, buyurun|어서 오세요=hoş geldiniz;어서 먹어=buyur ye
-언제나|her zaman|언제나 웃다=her zaman gülmek;언제나 환영이다=her zaman hoş karşılanmak
-아마|muhtemelen, belki de|아마 늦을 거예요=muhtemelen geç kalacak;아마도=belki de
-일찍|erken|일찍 일어나다=erken kalkmak;일찍 자다=erken yatmak
 요즘|bugünlerde|요즘 바빠요=bugünlerde meşgulüm;요즘 유행=bugünlerin modası
 조용히|sessizce|조용히 하세요=sessiz olun;조용히 듣다=sessizce dinlemek
-정말|gerçekten|정말 고마워요=gerçekten teşekkürler;정말요?=Gerçekten mi?
 크게|yüksek sesle, büyük ölçüde|크게 말하다=yüksek sesle konuşmak;크게 다치다=ağır yaralanmak
-함께|beraber|함께 살다=beraber yaşamak;함께 일하다=beraber çalışmak
 그래서|bu yüzden|그래서 늦었어요=bu yüzden geç kaldım;그래서 어떻게 됐어요?=Peki sonra ne oldu?
 그러나|ancak, fakat|그러나 결과는 달랐다=ancak sonuç farklıydı;그러나 포기하지 않았다=fakat vazgeçmedi
 그러니까|yani, o yüzden|그러니까 내 말은=yani demek istediğim;그러니까 조심해=o yüzden dikkatli ol
@@ -466,5 +420,4 @@
 더욱|daha da|더욱 좋아지다=daha da iyileşmek;더욱 노력하다=daha da çaba göstermek
 이때|bu sırada|바로 이때=tam bu sırada;이때부터=bu andan itibaren
 이외에|bunun dışında|이외에도=bunun dışında da;그 이외에=onun dışında
-주로|çoğunlukla|주로 집에서 쉬다=çoğunlukla evde dinlenmek;주로 버스를 타다=genellikle otobüse binmek
 `});
