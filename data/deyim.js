@@ -1,6 +1,6 @@
 /* © 2026 JINDAM LANGUAGE LAB (WONJU) · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* 사자성어·속담 · Deyimler ve atasözleri — ÜCRETSİZ DENEME (무료 체험). Tam paket ayrı olarak hazırlanacak; burada yalnızca deneme bölümü var */
-(window.LEVELS=window.LEVELS||[]).push({id:'DEYIM',name:'Deyim & Atasözü · deneme',nameKo:'사자성어·속담 · 무료 체험',trial:true,hzCol:true,text:`
+(window.LEVELS=window.LEVELS||[]).push({id:'SAJA',name:'Deyimler (사자성어) · deneme',nameKo:'사자성어 · 무료 체험',trial:true,hzCol:true,trialTr:'10 deyim',trialKo:'사자성어 10개',text:`
 #사자성어 (dört heceli deyimler)
 일석이조|bir taşla iki kuş vurmak|운동하면서 영어도 배우니 일석이조예요=hem spor yapıp hem İngilizce öğreniyorum, bir taşla iki kuş|一石二鳥
 동문서답|sorulana alakasız cevap vermek|질문과 상관없는 동문서답을 하다=soruyla ilgisiz cevap vermek|東問西答
@@ -12,6 +12,7 @@
 십중팔구|büyük ihtimalle, onda sekiz dokuz|십중팔구 비가 올 거예요=büyük ihtimalle yağmur yağacak|十中八九
 자업자득|ne ekersen onu biçersin|공부를 안 했으니 자업자득이다=çalışmadın, ne ektiysen onu biçtin|自業自得
 오리무중|her şeyin belirsiz olması, sis içinde|사건은 아직 오리무중이다=olay hâlâ belirsizliğini koruyor|五里霧中
+`},{id:'SOKDAM',name:'Atasözleri (속담) · deneme',nameKo:'속담 · 무료 체험',trial:true,trialTr:'10 atasözü',trialKo:'속담 10개',text:`
 #속담 (atasözleri)
 가는 말이 고와야 오는 말이 곱다|güzel söz söyleyen güzel söz duyar|친구에게 친절하게 말해요, 가는 말이 고와야 오는 말이 곱다=arkadaşına nazik konuş, güzel söz güzel söz getirir
 낮말은 새가 듣고 밤말은 쥐가 듣는다|yerin kulağı var|조심해, 낮말은 새가 듣고 밤말은 쥐가 듣는다=dikkat et, yerin kulağı var

@@ -38,7 +38,7 @@ for(const G of GROUPS){const parts=G.parts.map(id=>LEVELS.find(L=>L.id===id)).fi
    part.forEach(w=>{w.unit=nu.key;w.ui=units.length-1;w.grp=G.id;words.push(w)})}}
  parts.forEach(P=>LEVELS.splice(LEVELS.indexOf(P),1));LEVELS.push({id:G.id,name:G.name,units,words})}
 LEVELS.forEach(L=>L.words.forEach(w=>{if(!w.grp)w.grp=L.id}));
-const ORDER=['A1-A2','B1-B2','C1-C2','TOPIK1','TOPIK2','HANJA','DEYIM'];
+const ORDER=['A1-A2','B1-B2','C1-C2','TOPIK1','TOPIK2','HANJA','SAJA','SOKDAM'];
 LEVELS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const ALL=LEVELS.flatMap(L=>L.words);
 const lvOf=w=>(w.parent||w).grp;
@@ -578,7 +578,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (자음·모음)':'A0 · Hangıl (alfabe)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}</option>`:'');
- {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2('🆓 <b>Ücretsiz deneme:</b> 10 deyim + 10 atasözü. Tam paket yakında 🔒','🆓 <b>무료 체험:</b> 사자성어 10개 + 속담 10개. 전체 버전은 곧 공개 🔒'):''}}
+ {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. Tam paket yakında 🔒`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 전체 버전은 곧 공개 🔒`):''}}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
  {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
  renderDayPill();fbLabels();goalHomeCheer();renderScrollBtn();renderHmBtn();
@@ -1720,7 +1720,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.83','2026-12-09',{tr:["Yeni: Deyimler (사자성어) ve atasözleri (속담) ücretsiz deneme bölümü — 10 + 10"],ko:['새 기능: 사자성어·속담 무료 체험 (10개 + 10개)']}],
+ ['9.83','2026-12-09',{tr:["Yeni: Deyimler (사자성어) ve atasözleri (속담) için ayrı ücretsiz deneme bölümleri (10 + 10)"],ko:['새 기능: 사자성어, 속담 무료 체험 (각 10개, 따로 분리)']}],
  ['9.82','2026-12-09',{tr:["A1–A2 artık tam 1500 kelime: ulaşım araçları, bağlaçlar ve yeni temel kelimeler eklendi (Aslı)"],ko:['A1–A2 1500개 완성: 교통수단, 접속 표현, 기초 단어 추가(Aslı)']}],
  ['9.81','2026-12-09',{tr:["Aslı A1–A2 eşdizimlerini kontrol etti: 80 düzeltme, selamlaşma ifadelerine de örnekler eklendi"],ko:['Aslı A1–A2 짝꿍어휘 검수: 80개 수정, 인사 표현에도 예문 추가']}],
  ['9.80','2026-12-09',{tr:["A1–A2'deki yeni kelimelere eşdizimler (bonus) eklendi; Aslı kontrol modunda doğruluyor"],ko:['A1–A2 새 단어에 짝꿍어휘(보너스) 추가, Aslı가 kontrol에서 검수 예정']}],
