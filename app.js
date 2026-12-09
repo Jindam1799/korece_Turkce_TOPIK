@@ -1612,7 +1612,7 @@ function grNext(){GR.i++;if(GR.i<GR.qs.length){grAsk();return}
  grBox().innerHTML=`<div class="grend"><div class="grstars">${[1,2,3].map(i=>`<span class="${i<=sr?'on':''}">★</span>`).join('')}</div><div class="big">${k} / ${n}</div><p>${sr===3?L2('Mükemmel! Deongi gurur duyuyor 🌱','완벽해요! 덩이가 뿌듯해해요 🌱'):sr?L2('Güzel gidiyorsun!','잘하고 있어요!'):L2('Bir tur daha deneyelim!','한 번 더 해 봐요!')}</p><p class="dqnote">+${k*2} ${L2('besin','영양분')}</p>
   <div class="kbtns"><button class="no" type="button" data-gx="back">${L2('Konuya dön','설명으로')}</button><button class="yes" type="button" data-gm="${GR.mode}">${L2('Tekrar','다시')}</button></div>
   ${GRAM[GRAM.indexOf(g)+1]?`<button class="secondary grnx" type="button" data-go="${GRAM[GRAM.indexOf(g)+1].id}">${L2('Sonraki konu','다음 문법')}: <span lang="ko">${esc(GRAM[GRAM.indexOf(g)+1].ko)}</span> ›</button>`:`<p class="dqnote">${L2('Ücretsiz deneme bitti. Tam paket (234 yapı) yakında!','무료 체험 끝! 전체 팩(문법 234개)은 곧 공개돼요!')}</p>`}</div>`;adAfter()}
-function grQuit(){if(GR){clearInterval(GR.tm);if(GR.qs||GR.mode==='sp'){GR.qs=null;GR.mode=null;grIntro();return}}GR=null;show('home');renderHome();setTab('gram')}
+function grQuit(){if(GRK){GRK=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show('home');renderHome();return}if(GR){clearInterval(GR.tm);if(GR.qs||GR.mode==='sp'){GR.qs=null;GR.mode=null;grIntro();return}}GR=null;show('home');renderHome();setTab('gram')}
 $('grBody').addEventListener('click',e=>{const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
  const m=e.target.closest('[data-gm]');if(m){grStart(m.dataset.gm);return}
  const go=e.target.closest('[data-go]');if(go){grOpen(go.dataset.go);return}
@@ -2010,6 +2010,39 @@ $('rvxShare').onclick=async()=>{const f=new File([JSON.stringify(rvPayload(),nul
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'덩이 kontrol'})}catch(e){}}
  else{alert(t('rvxNoShare'));rvDownload(JSON.stringify(rvPayload(),null,1),rvFileName('json'),'application/json')}};
 
+
+// ---------- Dilbilgisi kontrolü (Aslı için): #gramkontrol — Türkçe metinleri düzelt, not yaz, JSON gönder ----------
+let GRK=null;
+function grkItems(){const it=[],strip=h=>h.replace(/<[^>]+>/g,'');
+ GRAM.forEach(g=>{const L=g.ko;
+  it.push({k:g.id+':title',sec:L,ko:g.ko,tr:g.tr,lab:'Başlık'},{k:g.id+':sub',sec:L,ko:'',tr:g.sub.tr,lab:'Alt başlık'},{k:g.id+':ex',sec:L,ko:'',tr:strip(g.ex.tr),lab:'Açıklama',long:1});
+  if(g.tip)it.push({k:g.id+':tip',sec:L,ko:'',tr:strip(g.tip.tr),lab:'İpucu',long:1});
+  g.eg.forEach((e,i)=>it.push({k:g.id+':eg'+i,sec:L,ko:e[0],tr:e[1],lab:'Örnek'}));
+  g.s.forEach((s,i)=>it.push({k:g.id+':s'+i,sec:L,ko:(s[2]?'('+s[2]+') ':'')+grTxt(s[0])+'.',tr:s[1],lab:'Soru cümlesi'}));
+  (g.ox||[]).forEach((o,i)=>it.push({k:g.id+':ox'+i,sec:L,ko:'✗ '+o[0]+'  →  ✓ '+o[1],tr:o[2],lab:'Doğru mu? (yanlış → doğru)'}))});
+ GR_N.forEach(([n,tr])=>it.push({k:'n:'+n,sec:'Hızlı tur kelimeleri',ko:n,tr,lab:''}));return it}
+function grkLoad(){try{return JSON.parse(localStorage.getItem('dg_grk')||'{}')}catch(e){return{}}}
+function grkSave(){try{localStorage.setItem('dg_grk',JSON.stringify(GRK.ed))}catch(e){}}
+function openGramReview(){GRK={ed:grkLoad(),items:grkItems()};GR=null;show('gram');$('grCount').textContent='';$('grProg').style.width='0%';grkRender()}
+function grkRender(){const E=GRK.ed;let sec='',h=`<div class="grcard"><div class="grhead"><span class="grno">✓</span><div><b>Dilbilgisi kontrolü</b><small>Aslı Hoca için · ücretsiz 3 konu + kelimeler</small></div></div>
+  <p class="grex">Her satırda Türkçeyi kontrol et. Doğruysa <b>✓</b>'ye dokun; değilse doğrusunu yaz. Korece cümlede sorun varsa <b>not</b> kutusuna yaz. Bitince en alttaki <b>Gönder</b> ile dosyayı paylaş. (Kayıtlar bu telefonda saklanır, sonra devam edebilirsin.)</p></div>`;
+ GRK.items.forEach(x=>{const e=E[x.k]||{};if(x.sec!==sec){sec=x.sec;h+=`<p class="msec grks" lang="ko">${esc(sec)}</p>`}
+  h+=`<div class="grki${e.ok?' ok':''}${e.tr||e.note?' ed':''}" data-k="${esc(x.k)}">${x.lab?`<small class="grkl">${esc(x.lab)}</small>`:''}${x.ko?`<b lang="ko">${esc(x.ko)}</b>`:''}
+   <div class="grkr"><span class="grko">${esc(x.tr)}</span><button type="button" class="grkok" data-ok="1">✓</button></div>
+   ${x.long?`<textarea class="grkin" data-f="tr" rows="3" placeholder="Düzeltilmiş Türkçe (gerekirse)">${esc(e.tr||'')}</textarea>`:`<input class="grkin" data-f="tr" placeholder="Düzeltilmiş Türkçe (gerekirse)" value="${esc(e.tr||'')}">`}
+   <input class="grkin" data-f="note" placeholder="Not (Korece cümle, öneri…)" value="${esc(e.note||'')}"></div>`});
+ const n=GRK.items.length,done=GRK.items.filter(x=>{const e=E[x.k]||{};return e.ok||e.tr||e.note}).length;
+ h+=`<div class="grend"><p><b>${done} / ${n}</b> satır kontrol edildi</p><button class="primary" type="button" id="grkSend">📤 Gönder (JSON)</button><button class="secondary" type="button" id="grkDown">⬇️ Dosyayı indir</button></div>`;
+ grBox().innerHTML=h;
+ grBox().querySelectorAll('.grki').forEach(r=>{const k=r.dataset.k;
+  r.querySelector('[data-ok]').onclick=()=>{const e=E[k]=E[k]||{};e.ok=!e.ok;r.classList.toggle('ok',!!e.ok);grkSave()};
+  r.querySelectorAll('.grkin').forEach(inp=>inp.oninput=()=>{const e=E[k]=E[k]||{};e[inp.dataset.f]=inp.value.trim();if(!e[inp.dataset.f])delete e[inp.dataset.f];r.classList.toggle('ed',!!(e.tr||e.note));grkSave()})});
+ const pay=()=>{const d=new Date();return{type:'deongi-gram-kontrol',at:d.toISOString(),items:GRK.items.map(x=>{const e=E[x.k]||{};return{k:x.k,ko:x.ko,eski:x.tr,ok:!!e.ok,yeni:e.tr||'',not:e.note||''}}).filter(x=>x.ok||x.yeni||x.not)}};
+ const name=()=>rvFileName('json').replace('kontrol','gram-kontrol');
+ $('grkDown').onclick=()=>rvDownload(JSON.stringify(pay(),null,1),name(),'application/json');
+ $('grkSend').onclick=async()=>{const f=new File([JSON.stringify(pay(),null,1)],name(),{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'덩이 gram kontrol'})}catch(e){}}else rvDownload(JSON.stringify(pay(),null,1),name(),'application/json')}}
+window.addEventListener('hashchange',()=>{if(location.hash==='#gramkontrol'&&introDone)openGramReview()});
 
 // ---------- İlerleme yedeği: dosya ya da kod ile başka telefona / Play uygulamasına taşı ----------
 const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
@@ -2764,7 +2797,7 @@ function stEnd(){if(!STR)return;clearInterval(stTy);stTy=null;const d=STR.done;S
 $('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}const l=e.target.closest('[data-sl]');if(l){stLang=l.dataset.sl;stApplyLang();stShow(STR.i,true);return}if(e.target.closest('#stGoB')){stEnd();return}stNext()});
 document.addEventListener('keydown',e=>{if(!STR||$('story').hidden)return;if(e.key==='Escape')stEnd();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();stNext()}});
 $('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null);offerRestore()},550)}
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol')openGramReview();else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null);offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
