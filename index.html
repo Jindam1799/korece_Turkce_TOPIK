@@ -49,6 +49,9 @@ setTimeout(function(){d.style.visibility=''},2500)})();</script>
 *{-webkit-tap-highlight-color:transparent}#mBack{z-index:60}.bkbox h2{font-size:19px;margin:4px 0 14px;text-align:center}#mBack .btns{display:flex;flex-direction:column;gap:8px}#mBack .btns button{width:100%;flex:none;min-height:48px}
 .offc{position:fixed;left:0;right:0;top:0;z-index:9999;background:#b8402f;color:#fff;font:700 13px/1.35 system-ui,sans-serif;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}.offc a{color:#ffe08a;font-weight:900}
 .qhz{display:block;font-size:.42em;font-weight:600;color:#8a6a3a;letter-spacing:.08em;margin-top:6px}
+.ymean .qhz{font-size:17px;margin-top:2px}.ytabs{display:flex;width:100%;gap:6px;background:#efe6cf;border-radius:999px;padding:4px;margin:4px 0 10px}.ytabs button{flex:1;white-space:nowrap;border:0;background:none;border-radius:999px;padding:8px 6px;font:inherit;font-weight:800;color:#7a6a45;min-height:0}.ytabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px #0001}
+.ytsj{display:grid!important;place-items:center;font-size:24px;font-weight:900;color:#a8322e;background:#fff3dc;border-radius:10px}.ylock{opacity:.55;cursor:default}
+.ymean.ycol{flex-direction:column;gap:6px}.ypic.ycomic{width:100%;max-width:340px;height:auto;aspect-ratio:240/150}
 .trialnote{margin:6px 2px 0;padding:8px 12px;border-radius:12px;background:#fff6dc;color:#5a4a1a;font-size:13px;line-height:1.35}
 .hmad{background:#ffd54a!important;color:#1f2a55!important;border:0!important;border-radius:999px!important;font-weight:800;padding:11px!important}
 .adtest{position:fixed;inset:0;z-index:10000;background:#000d;display:grid;place-items:center}.adtest .adbox{width:min(86vw,380px);aspect-ratio:9/14;background:linear-gradient(160deg,#334,#112);border-radius:18px;color:#fff;display:grid;place-items:center;position:relative;font:700 15px system-ui}.adtest .adbox b{font-size:64px;letter-spacing:6px;opacity:.5}.adtest .adbox small{position:absolute;top:14px;left:16px;opacity:.8}.adtest .adc{position:absolute;bottom:18px;font-size:20px}.adtest .adx{position:absolute;top:8px;right:8px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:16px}.adtest .adx:disabled{opacity:.3}
@@ -195,7 +198,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .hbtns:has(#yTopics){grid-template-columns:1fr 1fr 1.3fr}
 /* yazma: yatay ekranda tüm genişliği kullan */
 body.ywide .app{max-width:none}
-@media (orientation:landscape) and (max-height:560px){#yaz{gap:6px}#yaz .ycard{gap:4px;padding:8px 12px}#yaz .ymean b{font-size:20px}#yaz .ypic{width:56px;height:56px}#yaz .ystep{display:none}#yaz .ypad{max-height:none;min-height:110px;flex:1}#yaz .hfb{margin:0;font-size:13px}#yaz .kbtns button{padding-top:8px;padding-bottom:8px}}
+@media (orientation:landscape) and (max-height:560px){#yaz{gap:6px}#yaz .ycard{gap:4px;padding:8px 12px}#yaz .ymean b{font-size:20px}#yaz .ypic{width:56px;height:56px}#yaz .ypic.ycomic{width:190px;height:auto}#yaz .ystep{display:none}#yaz .ypad{max-height:none;min-height:110px;flex:1}#yaz .hfb{margin:0;font-size:13px}#yaz .kbtns button{padding-top:8px;padding-bottom:8px}}
 .htabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:none;margin:2px 0 6px}
 .htab{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:7px;align-items:center;text-align:left;padding:8px 9px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
 .htab b{grid-row:1/3;font:800 26px "Noto Sans KR",sans-serif;color:#9a8a6a}.htab span{font-weight:900;font-size:14px;white-space:nowrap}.htab small{font-size:12px;opacity:.7}
@@ -1230,25 +1233,25 @@ body.ywide .app{max-width:none}
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=299"></script>
-<script src="char.js?v=299"></script>
-<script src="data/a12.js?v=299"></script>
-<script src="data/b11.js?v=299"></script>
-<script src="data/b12.js?v=299"></script>
-<script src="data/b21.js?v=299"></script>
-<script src="data/b22.js?v=299"></script>
-<script src="data/c12.js?v=299"></script>
-<script src="data/topik1.js?v=299"></script>
-<script src="data/topik2.js?v=299"></script>
-<script src="data/hanja.js?v=299"></script>
-<script src="data/deyim.js?v=299"></script>
-<script src="data/new_words.js?v=299"></script>
-<script src="data/a0.js?v=299"></script>
-<script src="data/daily.js?v=299"></script>
-<script src="data/nouns.js?v=299"></script>
-<script src="scenes.js?v=299"></script>
-<script src="ads.js?v=299"></script>
-<script src="app.js?v=299"></script>
+<script src="config.js?v=300"></script>
+<script src="char.js?v=300"></script>
+<script src="data/a12.js?v=300"></script>
+<script src="data/b11.js?v=300"></script>
+<script src="data/b12.js?v=300"></script>
+<script src="data/b21.js?v=300"></script>
+<script src="data/b22.js?v=300"></script>
+<script src="data/c12.js?v=300"></script>
+<script src="data/topik1.js?v=300"></script>
+<script src="data/topik2.js?v=300"></script>
+<script src="data/hanja.js?v=300"></script>
+<script src="data/deyim.js?v=300"></script>
+<script src="data/new_words.js?v=300"></script>
+<script src="data/a0.js?v=300"></script>
+<script src="data/daily.js?v=300"></script>
+<script src="data/nouns.js?v=300"></script>
+<script src="scenes.js?v=300"></script>
+<script src="ads.js?v=300"></script>
+<script src="app.js?v=300"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

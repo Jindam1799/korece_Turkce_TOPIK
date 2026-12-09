@@ -1323,6 +1323,39 @@ return{
  <path d="M44 68 Q42 50 60 50 Q66 36 84 42 Q100 40 102 56 Q114 60 108 72 H48 Q40 74 44 68Z" fill="#fff" stroke="${O}" stroke-width="3"/>
  <path d="M58 82 L54 92 M72 82 L68 92 M86 82 L82 92 M64 96 L60 106 M80 96 L76 106" stroke="#4a8fd0" stroke-width="3.4"/>`)
 }})();
+// Yazma · 사자성어 karikatürleri (kendi çizimimiz, SVG 240×150)
+const YZSAJA=(()=>{const O='#5b3d22',S=b=>`<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`,
+ bird=(x,y,c,flip)=>`<g transform="translate(${x} ${y})${flip?' scale(-1 1)':''}"><path d="M-14 4 Q-26 -2 -22 -12 Q-12 -6 -8 -2Z" fill="${c}" stroke="${O}" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="17" ry="14" fill="${c}" stroke="${O}" stroke-width="2.6"/><ellipse cx="-2" cy="4" rx="9" ry="6" fill="#fff6e6" opacity=".85"/><path d="M15 -3 L25 0 L15 4Z" fill="#f2a52b" stroke="${O}" stroke-width="2"/><path d="M4 -7 l6 6 M10 -7 l-6 6" stroke="#2b2420" stroke-width="2.2"/><path d="M-4 13 V19 M4 13 V19" stroke="${O}" stroke-width="2.2"/></g>`,
+ star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -8 L2.4 -2.4 L8 -2 L3.6 1.8 L5 8 L0 4.6 L-5 8 L-3.6 1.8 L-8 -2 L-2.4 -2.4Z" fill="#ffd54a" stroke="${O}" stroke-width="1.6"/>`,
+ face=(x,y,c,hair)=>`<g transform="translate(${x} ${y})"><path d="M-24 60 Q-24 26 0 26 Q24 26 24 60Z" fill="${c}" stroke="${O}" stroke-width="2.6"/><circle cx="0" cy="0" r="22" fill="#f6d2ae" stroke="${O}" stroke-width="2.6"/><path d="${hair}" fill="#4a2f1e"/><circle cx="-8" cy="2" r="2.6" fill="#2b2420"/><circle cx="8" cy="2" r="2.6" fill="#2b2420"/><ellipse cx="-13" cy="10" rx="4.5" ry="2.8" fill="#f2a097" opacity=".7"/><ellipse cx="13" cy="10" rx="4.5" ry="2.8" fill="#f2a097" opacity=".7"/><path d="M-5 11 Q0 15 5 11" stroke="#2b2420" stroke-width="2" fill="none"/></g>`;
+return{
+'일석이조':S(`<rect x="0" y="0" width="240" height="150" rx="14" fill="#dff1fb"/><circle cx="208" cy="28" r="14" fill="#ffe08a"/>
+ <path d="M120 150 Q118 120 122 96 L134 96 Q132 122 134 150Z" fill="#9a6a3e" stroke="${O}" stroke-width="2.6"/><path d="M72 92 Q130 82 222 88" stroke="#9a6a3e" stroke-width="7" fill="none"/><path d="M72 92 Q130 82 222 88" stroke="${O}" stroke-width="1.6" fill="none" opacity=".5"/>
+ <ellipse cx="200" cy="80" rx="18" ry="9" fill="#7ab85a" stroke="${O}" stroke-width="2"/><ellipse cx="86" cy="84" rx="16" ry="8" fill="#7ab85a" stroke="${O}" stroke-width="2"/>
+ ${bird(148,70,'#f39a8f')}${bird(186,70,'#8fc3f3',true)}${star(140,44,.85)}${star(196,42,.8)}
+ <path d="M18 120 Q80 40 156 50" stroke="#9aa6b8" stroke-width="3" fill="none" stroke-dasharray="6 7"/><path d="M24 112 l-10 2 M30 104 l-10 0" stroke="#9aa6b8" stroke-width="3"/>
+ <circle cx="167" cy="52" r="9" fill="#9aa1a8" stroke="${O}" stroke-width="2.6"/><path d="M163 49 q3 -2 6 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M158 40 l-4 -5 M176 40 l4 -5 M167 38 v-6" stroke="#f29a32" stroke-width="2.6"/>
+`),
+'작심삼일':S(`<rect x="0" y="0" width="240" height="150" rx="14" fill="#fff3dc"/>
+ ${[0,1,2].map(i=>{const x=12+i*76;return`<g><rect x="${x}" y="14" width="68" height="122" rx="9" fill="#fff" stroke="${O}" stroke-width="2.6"/><rect x="${x}" y="14" width="68" height="24" rx="9" fill="#e8453c" stroke="${O}" stroke-width="2.6"/><text x="${x+34}" y="32" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="15" fill="#fff">${i+1}일</text></g>`}).join('')}
+ <g transform="translate(46 92)"><circle cx="0" cy="-22" r="13" fill="#f6d2ae" stroke="${O}" stroke-width="2.4"/><path d="M-6 -24 l3 -3 l3 3 M3 -24 l3 -3 l3 3" stroke="#2b2420" stroke-width="2" fill="none"/><path d="M-5 -16 Q0 -12 5 -16" stroke="#2b2420" stroke-width="2" fill="none"/>
+  <path d="M-12 -6 Q0 -12 12 -6 L10 22 H-10Z" fill="#3f6fa8" stroke="${O}" stroke-width="2.4"/><path d="M-12 -4 L-26 -20 M12 -4 L26 -20" stroke="${O}" stroke-width="5"/><circle cx="-27" cy="-22" r="5" fill="#f6d2ae" stroke="${O}" stroke-width="2"/><circle cx="27" cy="-22" r="5" fill="#f6d2ae" stroke="${O}" stroke-width="2"/>
+  <path d="M-20 -42 l4 6 M0 -46 v7 M20 -42 l-4 6" stroke="#f29a32" stroke-width="3"/></g>
+ <g transform="translate(122 92)"><circle cx="0" cy="-20" r="13" fill="#f6d2ae" stroke="${O}" stroke-width="2.4"/><circle cx="-5" cy="-21" r="2" fill="#2b2420"/><circle cx="5" cy="-21" r="2" fill="#2b2420"/><path d="M-5 -13 H5" stroke="#2b2420" stroke-width="2"/>
+  <path d="M-12 -4 Q0 -10 12 -4 L10 24 H-10Z" fill="#3f6fa8" stroke="${O}" stroke-width="2.4"/><path d="M14 -34 q8 -4 10 4" stroke="#4a8fd0" stroke-width="2.4" fill="none"/><path d="M22 -26 q2 4 -2 6" fill="#4a8fd0"/></g>
+ <g transform="translate(198 106)"><path d="M-30 14 H30 V22 H-30Z" fill="#a8693a" stroke="${O}" stroke-width="2.4"/><path d="M-28 14 Q-30 0 -14 0 H24 Q32 0 30 14Z" fill="#9fd3ea" stroke="${O}" stroke-width="2.4"/><circle cx="-18" cy="-2" r="11" fill="#f6d2ae" stroke="${O}" stroke-width="2.4"/><path d="M-23 -2 h4 M-15 -2 h4" stroke="#2b2420" stroke-width="2"/>
+  <text x="2" y="-20" font-family="sans-serif" font-weight="900" font-size="14" fill="#7a8aa0">z</text><text x="12" y="-30" font-family="sans-serif" font-weight="900" font-size="17" fill="#7a8aa0">z</text><text x="24" y="-42" font-family="sans-serif" font-weight="900" font-size="20" fill="#7a8aa0">Z</text></g>`),
+'동문서답':S(`<rect x="0" y="0" width="240" height="150" rx="14" fill="#eaf6e6"/>
+ ${face(52,92,'#3f6fa8','M-22 -2 Q-22 -24 0 -24 Q22 -24 22 -2 Q14 -14 0 -14 Q-14 -14 -22 -2Z')}${face(188,92,'#e8705a','M-23 4 Q-26 -26 0 -24 Q26 -26 23 4 Q20 -12 6 -14 Q-10 -10 -23 4Z')}
+ <path d="M14 12 H104 Q112 12 112 20 V48 Q112 56 104 56 H62 L50 68 L52 56 H22 Q14 56 14 48 V20 Q14 12 22 12Z" fill="#fff" stroke="${O}" stroke-width="2.4"/>
+ <circle cx="44" cy="34" r="15" fill="#fff8ea" stroke="${O}" stroke-width="2.4"/><path d="M44 24 V34 L51 38" stroke="${O}" stroke-width="2.6" fill="none"/><text x="76" y="44" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="28" fill="#3f6fa8">?</text>
+ <path d="M136 12 H226 Q234 12 234 20 V48 Q234 56 226 56 H192 L190 68 L178 56 H144 Q136 56 136 48 V20 Q136 12 144 12Z" fill="#fff" stroke="${O}" stroke-width="2.4"/>
+ <path d="M152 44 Q150 22 172 18 Q166 34 176 46Z" fill="#f2c94c" stroke="${O}" stroke-width="2.4"/><path d="M188 26 Q198 18 208 26 L198 48Z" fill="#f6b7b0" stroke="${O}" stroke-width="2.4"/><circle cx="198" cy="24" r="8" fill="#fff" stroke="${O}" stroke-width="2.2"/><text x="222" y="42" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="20" fill="#e8453c">!</text>
+ <path d="M108 104 Q120 96 132 104" stroke="#9aa6b8" stroke-width="3" fill="none" stroke-dasharray="4 5"/><text x="120" y="130" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="22" fill="#e8453c">≠</text>`)
+}})();
+// Premium yazma konuları: şimdilik yalnızca ücretsiz deneme (3 deyim), gerisi kilitli
+const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]}];
+let YZTAB='free';
 // konulara göre yazma kelimeleri
 const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아지','köpek yavrusu'],['고양이','kedi'],['토끼','tavşan'],['호랑이','kaplan'],['사자','aslan'],['코끼리','fil'],['원숭이','maymun'],['곰','ayı'],['여우','tilki'],['거북이','kaplumbağa'],['돼지','domuz'],['소','inek'],['말','at'],['양','koyun'],['닭','tavuk'],['오리','ördek'],['개구리','kurbağa'],['판다','panda'],['기린','zürafa'],['펭귄','penguen']]},
  {id:'food',pic:'#food',ko:'음식',tr:'Yiyecekler',w:[['밥','pilav, pişmiş pirinç'],['빵','ekmek'],['김치','kimçi'],['라면','ramen'],['떡볶이','tteokbokki (acılı pirinç keki)'],['비빔밥','bibimbap'],['김밥','kimbap'],['불고기','bulgogi'],['만두','mantı'],['국수','erişte'],['계란','yumurta'],['고기','et'],['생선','balık'],['우유','süt'],['물','su'],['커피','kahve'],['차','çay'],['주스','meyve suyu'],['케이크','pasta'],['아이스크림','dondurma']]},
@@ -1335,15 +1368,21 @@ const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아�
 function startYaz(){const ko=S.lang==='ko';YZ=null;show('yaz');$('yBody').hidden=true;$('yEnd').hidden=false;$('yCount').textContent='';$('yProg').style.width='0%';
  $('yEnd').innerHTML=`<div class="hcard ytopics"><h3>${ko?'주제 고르기':'Konu seç'}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써요 ✍️':'Kelimeyi gri harflerin üzerinden yaz ✍️'}</p>
   <p class="ytip">${standalone?(ko?'✍️ 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'✍️ Tablet ve kalemle daha rahat yazarsın'):(ko?'📱↔️ 폰을 가로로 돌리거나 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'📱↔️ Telefonu yan çevirirsen ya da tablet ve kalem kullanırsan daha rahat yazarsın')}</p>
-  <div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div></div>`;
+  <div class="ytabs"><button type="button" data-ytab="free" class="${YZTAB==='free'?'on':''}">${ko?'무료':'Ücretsiz'}</button><button type="button" data-ytab="prem" class="${YZTAB==='prem'?'on':''}">⭐ ${ko?'프리미엄':'Premium'}</button></div>
+  ${YZTAB==='free'?`<div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
+  :`<div class="ytgrid">${YZT_P.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">四</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>🆓 ${ko?`무료 체험 ${tp.trial}개`:`Ücretsiz deneme · ${tp.trial}`}</small></button>`).join('')}
+   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm deyimler'}</b><small>${ko?'곧 공개':'Yakında'}</small></div>
+   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'속담 쓰기':'Atasözü yazma'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
+   <p class="ysub" style="margin-top:8px">${ko?'그림을 보며 사자성어의 뜻을 익히고 따라 써요 ✍️':'Resme bakarak deyimin anlamını öğren ve yaz ✍️'}</p>`}</div>`;
+ $('yEnd').querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;startYaz()});
  $('yEnd').querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt))}
-function startYazTopic(id){const tp=YZT.find(x=>x.id===id);if(!tp)return;
- const list=shuffle(tp.w.map(([k,m])=>({id:'yz_'+k,ko:k,tr:m})));
+function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id===id);if(!tp)return;
+ const list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>({id:'yz_'+k,ko:k,tr:m,hz})));
  YZ={list,i:0,stage:0,score:0,topic:tp};const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
 function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(140,Math.round(r.height))}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
- $('yMean').textContent=w.tr;$('yPic').innerHTML=YZPIC[word]||'';$('yPic').hidden=!YZPIC[word];$('yStep').textContent=ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas';
+ $('yMean').textContent=w.tr;if(w.hz)$('yMean').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);{const big=YZSAJA[word];$('yPic').innerHTML=big||YZPIC[word]||'';$('yPic').hidden=!(big||YZPIC[word]);$('yPic').classList.toggle('ycomic',!!big);$('yPic').closest('.ymean').classList.toggle('ycol',!!big)}$('yStep').textContent=ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas';
  $('yFb').textContent='';$('yFb').className='hfb';
  $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'다음 →':'Sonraki →';
  $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
@@ -1720,6 +1759,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.84','2026-12-09',{tr:["Yazma: Ücretsiz / Premium sekmeleri. Premium'da deyim (사자성어) yazma — 3 ücretsiz deneme, resimli"],ko:['쓰기: 무료/프리미엄 탭. 프리미엄에 그림과 함께 사자성어 쓰기 무료 체험 3개']}],
  ['9.83','2026-12-09',{tr:["Yeni: Deyimler (사자성어) ve atasözleri (속담) için ayrı ücretsiz deneme bölümleri (10 + 10)"],ko:['새 기능: 사자성어, 속담 무료 체험 (각 10개, 따로 분리)']}],
  ['9.82','2026-12-09',{tr:["A1–A2 artık tam 1500 kelime: ulaşım araçları, bağlaçlar ve yeni temel kelimeler eklendi (Aslı)"],ko:['A1–A2 1500개 완성: 교통수단, 접속 표현, 기초 단어 추가(Aslı)']}],
  ['9.81','2026-12-09',{tr:["Aslı A1–A2 eşdizimlerini kontrol etti: 80 düzeltme, selamlaşma ifadelerine de örnekler eklendi"],ko:['Aslı A1–A2 짝꿍어휘 검수: 80개 수정, 인사 표현에도 예문 추가']}],
