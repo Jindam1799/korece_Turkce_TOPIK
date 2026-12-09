@@ -1202,6 +1202,7 @@
 짜증나다|sinir bozucu
 있다|var olmak
 없다|yok olmak
+긴장하다|gerilmek, gergin olmak
 #자주 쓰는 형용사 (sık kullanılan sıfatlar)
 죄송하다|özür dilemek (resmî)
 필요하다|ihtiyaç duymak
