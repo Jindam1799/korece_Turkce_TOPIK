@@ -12,16 +12,11 @@
 십중팔구|büyük ihtimalle, onda sekiz dokuz|십중팔구 비가 올 거예요=büyük ihtimalle yağmur yağacak|十中八九
 자업자득|ne ekersen onu biçersin|공부를 안 했으니 자업자득이다=çalışmadın, ne ektiysen onu biçtin|自業自得
 오리무중|her şeyin belirsiz olması, sis içinde|사건은 아직 오리무중이다=olay hâlâ belirsizliğini koruyor|五里霧中
-`},{id:'SOKDAM',name:'Atasözleri (속담) · deneme',nameKo:'속담 · 무료 체험',trial:true,trialTr:'10 atasözü',trialKo:'속담 10개',text:`
+`},{id:'SOKDAM',name:'Atasözleri (속담) · deneme',nameKo:'속담·관용 표현 · 무료 체험',trial:true,full:142,trialTr:'5 atasözü (tam pakette 142)',trialKo:'속담 5개 (전체 142개)',text:`
 #속담 (atasözleri)
-가는 말이 고와야 오는 말이 곱다|güzel söz söyleyen güzel söz duyar|친구에게 친절하게 말해요, 가는 말이 고와야 오는 말이 곱다=arkadaşına nazik konuş, güzel söz güzel söz getirir
-낮말은 새가 듣고 밤말은 쥐가 듣는다|yerin kulağı var|조심해, 낮말은 새가 듣고 밤말은 쥐가 듣는다=dikkat et, yerin kulağı var
-백지장도 맞들면 낫다|bir elin nesi var, iki elin sesi var|백지장도 맞들면 나으니 같이 하자=bir elin nesi var iki elin sesi var, birlikte yapalım
-소 잃고 외양간 고친다|iş işten geçtikten sonra önlem almak|도둑을 맞고 나서 문을 고치다니, 소 잃고 외양간 고치는 격이다=hırsız girdikten sonra kapıyı tamir etmek, iş işten geçmiş
-원숭이도 나무에서 떨어진다|en usta kişi bile hata yapabilir|원숭이도 나무에서 떨어지니 너무 실망하지 마=en ustası bile hata yapar, çok üzülme
-티끌 모아 태산|damlaya damlaya göl olur|티끌 모아 태산이라고 매일 조금씩 저축해요=damlaya damlaya göl olur, her gün biraz biriktiriyorum
-세 살 버릇 여든까지 간다|can çıkar huy çıkmaz|세 살 버릇 여든까지 가니 어릴 때 습관이 중요하다=can çıkar huy çıkmaz, çocukluk alışkanlıkları önemli
-하늘이 무너져도 솟아날 구멍이 있다|her derdin bir çaresi vardır|포기하지 마, 하늘이 무너져도 솟아날 구멍이 있어=pes etme, her derdin bir çaresi vardır
-고래 싸움에 새우 등 터진다|büyüklerin kavgasında küçükler ezilir|고래 싸움에 새우 등 터진다고 직원들만 힘들다=büyükler kavga ediyor, ezilen çalışanlar oluyor
-누워서 떡 먹기|çocuk oyuncağı, çok kolay|이 문제는 누워서 떡 먹기예요=bu soru çocuk oyuncağı
+가는 말이 고와야 오는 말이 곱다|güzel söz söyleyen güzel söz işitir|말은 예쁘게 해야 해. 가는 말이 고와야 오는 말이 곱잖아=güzel konuşmalısın; güzel söz söyleyen güzel söz işitir
+금강산도 식후경|aç ayı oynamaz|배고파서 아무것도 눈에 안 들어와. 금강산도 식후경이지=açım, hiçbir şey gözüme girmiyor; aç ayı oynamaz
+시작이 반이다|başlamak bitirmenin yarısıdır|망설이지 말고 시작해. 시작이 반이야=tereddüt etme, başla; başlamak işin yarısıdır
+티끌 모아 태산|damlaya damlaya göl olur|하루에 천 원씩 모았는데 벌써 백만 원이야=günde bin von biriktirdim, şimdiden bir milyon oldu
+누워서 떡 먹기|çocuk oyuncağı, çok kolay|이건 누워서 떡 먹기야. 금방 끝날 거야=bu çocuk oyuncağı; hemen biter
 `});

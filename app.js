@@ -615,7 +615,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('progBar').style.width=(ln/lw.length*100)+'%';
  $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (자음·모음)':'A0 · Hangıl (alfabe)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
- $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}</option>`:'');
+ $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}${curLevel().full?` · +${curLevel().full-curLevel().words.length}`:''}</option>`:'');
  {const g=$('lvGrid');if(g){const ko=S.lang==='ko',tag={SAJA:'🆓',SOKDAM:'🆓'};
   g.innerHTML=`<button class="lvc" type="button" data-lvc="__A0"><b>${ko?'A0 · 한글':'A0 · Hangıl'}</b><small>${ko?'자음·모음':'alfabe'}</small><i><u style="width:0"></u></i></button>`+LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
    const sn=L.trial?(L.id==='SAJA'?(ko?'사자성어':'Deyimler'):(ko?'속담':'Atasözleri')):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
@@ -1841,6 +1841,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.87','2026-12-10',{tr:['Atasözleri yenilendi: 5 ücretsiz atasözü, örnek cümlelerle (tam pakette 142)'],ko:['속담 개편: 무료 5개와 예문 (전체 버전 142개)']}],
  ['9.86','2026-12-10',{tr:['Yeni görünüm: alt sekmeler düzenlendi, deyim resimleri yenilendi (Deongi ile), yazma ekranı sadeleşti'],ko:['화면 정리: 하단 탭 다듬기, 사자성어 그림 새로 그림(덩이 등장), 쓰기 화면 깔끔하게']}],
  ['9.85','2026-12-09',{tr:['Yeni düzen: alt sekmeler (Ana sayfa · Kelime · Yazma · Dilbilgisi · Daha fazla). Deongi ana sayfada büyük kaldı, dilbilgisi paketleri yakında'],ko:['새 화면 구성: 하단 탭 (홈 · 단어 · 쓰기 · 문법 · 더보기). 홈은 덩이 화면을 크게, 문법 팩은 곧 공개']}],
  ['9.84','2026-12-09',{tr:["Yazma: Ücretsiz / Premium sekmeleri. Premium'da deyim (사자성어) yazma — 3 ücretsiz deneme, resimli"],ko:['쓰기: 무료/프리미엄 탭. 프리미엄에 그림과 함께 사자성어 쓰기 무료 체험 3개']}],
