@@ -2016,6 +2016,7 @@ let GRK=null;
 function grkItems(){const it=[],strip=h=>h.replace(/<[^>]+>/g,'');
  GRAM.forEach(g=>{const L=g.no+'. '+g.ko;
   it.push({k:g.id+':title',sec:L,ko:g.ko,tr:g.tr,lab:'Başlık'},{k:g.id+':sub',sec:L,ko:g.sub.ko,tr:g.sub.tr,lab:'Alt başlık'},{k:g.id+':ex',sec:L,ko:strip(g.ex.ko),tr:strip(g.ex.tr),lab:'Açıklama',long:1});
+  g.rule.forEach((r,i)=>it.push({k:g.id+':rule'+i,sec:L,ko:r[0]+'  →  '+r[1],tr:'',lab:'Kural satırı'}));
   if(g.tip)it.push({k:g.id+':tip',sec:L,ko:strip(g.tip.ko),tr:strip(g.tip.tr),lab:'İpucu',long:1});
   g.eg.forEach((e,i)=>it.push({k:g.id+':eg'+i,sec:L,ko:e[0],tr:e[1],lab:'Örnek cümle',say:1}));
   g.s.forEach((s,i)=>it.push({k:g.id+':s'+i,sec:L,ko:grTxt(s[0])+'.',ctx:s[2]||'',tr:s[1],lab:'Soru cümlesi '+(i+1),say:1}));
@@ -2025,16 +2026,16 @@ function grkLoad(){try{return JSON.parse(localStorage.getItem('dg_grk')||'{}')}c
 function grkSave(){try{localStorage.setItem('dg_grk',JSON.stringify(GRK.ed))}catch(e){}}
 function openGramReview(){GRK={ed:grkLoad(),items:grkItems()};GR=null;show('gram');$('grCount').textContent='';$('grProg').style.width='0%';grkRender()}
 function grkRender(){const E=GRK.ed,secs=[...new Set(GRK.items.map(x=>x.sec))];let sec='',h=`<div class="grcard"><div class="grhead"><span class="grno">✓</span><div><b>Dilbilgisi kontrolü</b><small>Aslı Hoca için · ücretsiz 3 konu</small></div></div>
-  <p class="grex">Her kartta üstte <b>Korece</b>, altta <b>Türkçe</b> var. Türkçe doğruysa <b>✓</b>'ye dokun; değilse <b>✎</b>'ye dokunup doğrusunu yaz. Korece cümlede sorun varsa yine <b>✎</b> → <b>Not</b>. Bitince en alttaki <b>Gönder</b>. (Kayıtlar bu telefonda kalır.)</p>
+  <p class="grex">Her kartta üstte <b>Korece</b>, altta <b>Türkçe</b> var. Türkçe doğruysa <b>✓</b>'ye dokun; değilse <b>✎</b>'ye dokun: Korece ve Türkçe metnin doğrusunu yazabilir, not bırakabilirsin. (Açıklamalar, kurallar ve örnekler dahil her şey burada.) Bitince en alttaki <b>Gönder</b>. (Kayıtlar bu telefonda kalır.)</p>
   <div class="grknav">${secs.map((s,i)=>`<button type="button" data-sec="${i}" lang="ko">${esc(s)}</button>`).join('')}</div></div>`;
  GRK.items.forEach(x=>{const e=E[x.k]||{};if(x.sec!==sec){sec=x.sec;h+=`<h3 class="grks" id="grks${secs.indexOf(sec)}" lang="ko">${esc(sec)}</h3>`}
-  h+=`<div class="grki${x.sm?' sm':''}${e.ok?' ok':''}${e.tr||e.note?' ed':''}" data-k="${esc(x.k)}">${x.lab?`<small class="grkl">${esc(x.lab)}</small>`:''}
+  h+=`<div class="grki${x.sm?' sm':''}${e.ok?' ok':''}${e.tr||e.note||e.ko?' ed':''}" data-k="${esc(x.k)}">${x.lab?`<small class="grkl">${esc(x.lab)}</small>`:''}
    ${x.ctx?`<div class="grkctx" lang="ko">💬 ${esc(x.ctx)}</div>`:''}${x.bad?`<div class="grkbad" lang="ko">✗ ${esc(x.bad)}</div>`:''}
    <div class="grkko${x.long?' long':''}" lang="ko">${x.bad?'✓ ':''}${esc(x.ko)}${x.say?`<button class="say sm" type="button" data-say="${esc(x.ko)}" aria-label="dinle">${SPK}</button>`:''}</div>
-   <div class="grkr"><span class="grktag">TR</span><span class="grko">${esc(x.tr)}</span><button type="button" class="grkok grked" data-ed="1" aria-label="düzelt">✎</button><button type="button" class="grkok" data-ok="1">✓</button></div>
-   <div class="grkfix"${e.tr||e.note?'':' hidden'}>${x.long?`<textarea class="grkin" data-f="tr" rows="3" placeholder="Düzeltilmiş Türkçe (gerekirse)">${esc(e.tr||'')}</textarea>`:`<input class="grkin" data-f="tr" placeholder="Düzeltilmiş Türkçe (gerekirse)" value="${esc(e.tr||'')}">`}
+   <div class="grkr">${x.tr?`<span class="grktag">TR</span><span class="grko">${esc(x.tr)}</span>`:'<span class="grko"></span>'}<button type="button" class="grkok grked" data-ed="1" aria-label="düzelt">✎</button><button type="button" class="grkok" data-ok="1">✓</button></div>
+   <div class="grkfix"${e.tr||e.note||e.ko?'':' hidden'}>${x.long?`<textarea class="grkin ko" data-f="ko" rows="3" lang="ko" placeholder="Düzeltilmiş Korece (gerekirse)">${esc(e.ko||'')}</textarea>`:`<input class="grkin ko" data-f="ko" lang="ko" placeholder="Düzeltilmiş Korece (gerekirse)" value="${esc(e.ko||'')}">`}${!x.tr?'':x.long?`<textarea class="grkin" data-f="tr" rows="3" placeholder="Düzeltilmiş Türkçe (gerekirse)">${esc(e.tr||'')}</textarea>`:`<input class="grkin" data-f="tr" placeholder="Düzeltilmiş Türkçe (gerekirse)" value="${esc(e.tr||'')}">`}
    <input class="grkin" data-f="note" placeholder="Not (Korece cümle, öneri…)" value="${esc(e.note||'')}"></div></div>`});
- const n=GRK.items.length,done=GRK.items.filter(x=>{const e=E[x.k]||{};return e.ok||e.tr||e.note}).length;
+ const n=GRK.items.length,done=GRK.items.filter(x=>{const e=E[x.k]||{};return e.ok||e.tr||e.note||e.ko}).length;
  h+=`<div class="grend"><p><b>${done} / ${n}</b> satır kontrol edildi</p><button class="primary" type="button" id="grkSend">📤 Gönder (JSON)</button><button class="secondary" type="button" id="grkDown">⬇️ Dosyayı indir</button></div>`;
  grBox().innerHTML=h;
  grBox().querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{const t=$('grks'+b.dataset.sec);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -2042,8 +2043,8 @@ function grkRender(){const E=GRK.ed,secs=[...new Set(GRK.items.map(x=>x.sec))];l
   r.querySelector('[data-ok]').onclick=()=>{const e=E[k]=E[k]||{};e.ok=!e.ok;r.classList.toggle('ok',!!e.ok);grkSave()};
   r.querySelector('[data-ed]').onclick=()=>{const f=r.querySelector('.grkfix');f.hidden=!f.hidden;if(!f.hidden)f.querySelector('.grkin').focus()};
   const sp=r.querySelector('[data-say]');if(sp)sp.onclick=()=>speak(sp.dataset.say,true);
-  r.querySelectorAll('.grkin').forEach(inp=>inp.oninput=()=>{const e=E[k]=E[k]||{};e[inp.dataset.f]=inp.value.trim();if(!e[inp.dataset.f])delete e[inp.dataset.f];r.classList.toggle('ed',!!(e.tr||e.note));grkSave()})});
- const pay=()=>{const d=new Date();return{type:'deongi-gram-kontrol',at:d.toISOString(),items:GRK.items.map(x=>{const e=E[x.k]||{};return{k:x.k,ko:x.ko,eski:x.tr,ok:!!e.ok,yeni:e.tr||'',not:e.note||''}}).filter(x=>x.ok||x.yeni||x.not)}};
+  r.querySelectorAll('.grkin').forEach(inp=>inp.oninput=()=>{const e=E[k]=E[k]||{};e[inp.dataset.f]=inp.value.trim();if(!e[inp.dataset.f])delete e[inp.dataset.f];r.classList.toggle('ed',!!(e.tr||e.note||e.ko));grkSave()})});
+ const pay=()=>{const d=new Date();return{type:'deongi-gram-kontrol',at:d.toISOString(),items:GRK.items.map(x=>{const e=E[x.k]||{};return{k:x.k,ko:x.ko,eski:x.tr,ok:!!e.ok,yeniKo:e.ko||'',yeni:e.tr||'',not:e.note||''}}).filter(x=>x.ok||x.yeni||x.yeniKo||x.not)}};
  const name=()=>rvFileName('json').replace('kontrol','gram-kontrol');
  $('grkDown').onclick=()=>rvDownload(JSON.stringify(pay(),null,1),name(),'application/json');
  $('grkSend').onclick=async()=>{const f=new File([JSON.stringify(pay(),null,1)],name(),{type:'application/json'});
