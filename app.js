@@ -575,12 +575,7 @@ function renderTab(t){const ko=S.lang==='ko';
  if(t==='home'){const L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Kaldığın yerden devam et','이어서 공부하기'))}</b><small>${esc(nm)} · ${esc(t2quiz())}</small></span><span class="arr">›</span>`}
  if(t==='words')$('hpWordsH').textContent=L2('Kelime çalış','단어 공부');
  if(t==='write'){yzTopics($('tabWrite'),()=>renderTab('write'))}
- if(t==='gram'){const it=(i,b,s)=>`<div class="mitem lock"><span class="mi">${i}</span><span><b>${b}</b><small>${s}</small></span><span class="tag">🔒 ${L2('Yakında','곧 공개')}</span></div>`;
-  $('tabGram').innerHTML=`<h2 class="hph">${L2('Dilbilgisi','문법')}</h2><p class="ysub" style="margin:0 2px 4px">${L2('Kısa ve oyun gibi dilbilgisi paketleri hazırlanıyor.','짧고 게임처럼 푸는 문법 팩을 준비하고 있어요.')}</p><div class="mlist">
-   ${it('🔗',L2('Bağlaçlar: -아/어서 · -(으)니까','연결 어미: -아/어서 · -(으)니까'),L2('Sebep ve sıra bildiren yapılar','이유와 순서를 나타내는 표현'))}
-   ${it('🏷️',L2('Ekler: 은/는 · 이/가 · 을/를','조사: 은/는 · 이/가 · 을/를'),L2('En çok karıştırılan ekler','가장 헷갈리는 조사'))}
-   ${it('⏰',L2('Zamanlar: geçmiş · gelecek','시제: 과거 · 미래'),L2('-았/었- · -(으)ㄹ 거예요','-았/었- · -(으)ㄹ 거예요'))}
-   ${it('📝',L2('TOPIK sık çıkan yapılar','TOPIK 빈출 문형'),L2('Sınavda en çok çıkanlar','시험에 자주 나오는 문형'))}</div>`}
+ if(t==='gram'){$('tabGram').innerHTML=grTab();$('tabGram').querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grOpen(b.dataset.gr))}
  if(t==='more'){const it=(id,i,b,s,tag)=>`<button class="mitem" type="button" data-mo="${id}"><span class="mi">${i}</span><span><b>${b}</b><small>${s}</small></span>${tag?`<span class="tag">${tag}</span>`:''}</button>`;
   $('tabMore').innerHTML=`<h2 class="hph">${L2('Daha fazla','더보기')}</h2><p class="msec">${L2('Oyunlar','게임')}</p><div class="mlist">
    ${it('hman','🎈',L2("Deongi'yi Kurtar",'덩이맨'),L2('Her gün bir kelime','매일 단어 하나'))}
@@ -1075,7 +1070,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','hman'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz')}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','hman','gram'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz')}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -1509,6 +1504,130 @@ return{
  <g transform="translate(196 74) rotate(30)"><rect x="-1.5" y="-26" width="3" height="40" fill="#a8693a"/><ellipse cy="-20" rx="9" ry="6" fill="#fff" stroke="${O}" stroke-width="1.8"/><ellipse cy="-8" rx="9" ry="6" fill="#f6b7c8" stroke="${O}" stroke-width="1.8"/><ellipse cy="4" rx="9" ry="6" fill="#a8d98a" stroke="${O}" stroke-width="1.8"/></g>
  <g font-family="sans-serif" font-weight="900" fill="#3f6fa8"><text x="224" y="96" font-size="14">♪</text><text x="238" y="80" font-size="18">♫</text></g>`)
 }})();
+// ---------- 문법 (Dilbilgisi) mini oyunları — Aslıhan Erdoğan'ın dilbilgisi notlarına göre; ilk 3 yapı ücretsiz ----------
+// token: '~' ile başlayan parça önceki kelimeye bitişik yazılır. Hedef ek (t) ders başına belirlenir.
+const GR_J=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172?c%28:0};
+const GR_LV=[['A1.1',19,'이/가 아니다 · 이·그·저 · 에 있다 · 을/를'],['A1.2',24,'-고 싶다 · -(으)러 가다 · -아서/어서 · -(으)ㄹ 거예요'],['A2.1',20,'-아/어 보다 · -는 것 같다 · -(으)면 좋겠다'],['A2.2',18,'-(으)ㄹ래요? · -(으)ㄹ게요 · -지 말다 · 밖에'],['B1.1',23,'-잖아요 · -기 위해서 · -(으)ㄹ까 하다 · -아/어 보이다'],['B1.2',20,'-나 보다 · -더라고요 · -다 보면 · -(으)라고 하다'],['B2.1',17,'-(으)ㄹ까 봐 · -자마자 · -느라고 · -(으)ㄹ 뻔하다'],['B2.2',23,'-는 데다가 · -든지 · -는 줄 알다 · 피동사'],['C1-C2',70,'-기 마련이다 · -고 말다 · -는 바람에 · -(으)ㄹ 리가 없다']];
+const GR_N=[['학생','öğrenci'],['의사','doktor'],['선생님','öğretmen'],['가수','şarkıcı'],['회사원','şirket çalışanı'],['친구','arkadaş'],['사과','elma'],['커피','kahve'],['물','su'],['책','kitap'],['가방','çanta'],['우유','süt'],['고양이','kedi'],['강아지','köpek yavrusu'],['경찰','polis'],['요리사','aşçı'],['간호사','hemşire'],['배우','oyuncu'],['대학생','üniversite öğrencisi'],['의자','sandalye'],['시계','saat'],['우산','şemsiye'],['연필','kurşun kalem'],['바다','deniz'],['산','dağ'],['빵','ekmek'],['김치','kimchi'],['집','ev'],['엄마','anne'],['아빠','baba'],['한국어','Korece'],['바나나','muz'],['딸기','çilek'],['수박','karpuz'],['컴퓨터','bilgisayar'],['지갑','cüzdan'],['모자','şapka'],['신발','ayakkabı'],['교실','sınıf'],['병원','hastane'],['학교','okul'],['도서관','kütüphane'],['라면','ramen'],['기차','tren'],['비행기','uçak'],['공원','park'],['남편','koca'],['아내','eş (kadın)'],['동생','küçük kardeş'],['나무','ağaç']];
+const GRAM=[
+ {id:'g1',no:1,ic:'🪪',ko:'이다 · 이에요/예요',tr:'İsim cümlesi (-dır)',sub:{tr:'“…dır / …dir”: kim, ne olduğunu söyle',ko:'“~이에요/예요”: 무엇인지, 누구인지 말하기'},
+  ex:{tr:'Bir ismin sonuna gelir ve “o şeydir” der. Son hecede <b>받침</b> (alt ünsüz) varsa <b>이에요</b>, yoksa <b>예요</b>. Resmi konuşmada ikisi de <b>입니다</b>, arkadaşlar arasında <b>이야 / 야</b>.',ko:'명사 뒤에 붙어 “그것이다”를 나타내요. 마지막 글자에 <b>받침</b>이 있으면 <b>이에요</b>, 없으면 <b>예요</b>. 격식체는 둘 다 <b>입니다</b>, 반말은 <b>이야 / 야</b>.'},
+  rule:[['받침 ✓','이에요 · 입니다 · 이야'],['받침 ✗','예요 · 입니다 · 야']],
+  eg:[['저는 회사원이에요.','Ben şirket çalışanıyım.'],['이건 커피예요.','Bu kahve.']],
+  sp:['이에요','예요'],T:['이에요','예요','입니다','이야','야'],
+  s:[[['저','~는','학생','~이에요'],'Ben öğrenciyim.'],[['이것','~은','커피','~예요'],'Bu kahve.'],[['제','친구','~는','가수','~예요'],'Arkadaşım şarkıcı.'],[['우리','엄마','~는','의사','~예요'],'Annem doktor.'],[['저','~는','터키','사람','~이에요'],'Ben Türk’üm.'],[['그것','~은','제','가방','~이에요'],'O benim çantam.'],[['여기','~는','병원','~이에요'],'Burası hastane.'],[['저','~는','회사원','~입니다'],'Ben şirket çalışanıyım.'],[['이','사람','~은','제','남편','~입니다'],'Bu kişi benim kocam.'],[['나','~는','대학생','~이야'],'Ben üniversite öğrencisiyim.'],[['이거','~는','내','모자','~야'],'Bu benim şapkam.'],[['오늘','~은','토요일','~이에요'],'Bugün cumartesi.'],[['제','이름','~은','에민','~이에요'],'Benim adım Emin.'],[['제','동생','~은','간호사','~예요'],'Kardeşim hemşire.'],[['저것','~은','시계','~예요'],'Şu bir saat.']]},
+ {id:'g2',no:2,ic:'🏷️',ko:'은/는',tr:'Konu eki',sub:{tr:'Cümle “ne hakkında”?',ko:'무엇에 대해 말하는지 알려 주는 조사'},
+  ex:{tr:'Cümlenin <b>konusunu</b> gösterir: “…e gelince, … ise”. Karşılaştırma ve zıtlıkta da kullanılır. Son hecede <b>받침</b> varsa <b>은</b>, yoksa <b>는</b>.',ko:'문장의 <b>화제</b>를 나타내요: “~로 말하자면”. 비교나 대조할 때도 써요. <b>받침</b>이 있으면 <b>은</b>, 없으면 <b>는</b>.'},
+  rule:[['받침 ✓','은'],['받침 ✗','는']],
+  eg:[['저는 터키 사람이에요.','Ben Türk’üm.'],['커피는 좋아요. 우유는 싫어요.','Kahveyi severim. Sütü sevmem.']],
+  sp:['은','는'],T:['은','는'],th:{1:'을',0:'를'},
+  s:[[['저','~는','학생','~이에요'],'Ben öğrenciyim.'],[['제','이름','~은','아이셰','~예요'],'Benim adım Ayşe.'],[['오늘','~은','월요일','~이에요'],'Bugün pazartesi.'],[['이','책','~은','재미있어요'],'Bu kitap eğlenceli.'],[['사과','~는','맛있어요'],'Elma lezzetli.'],[['서울','~은','커요'],'Seul büyük.'],[['우리','집','~은','작아요'],'Bizim ev küçük.'],[['고양이','~는','귀여워요'],'Kedi sevimli.'],[['커피','~는','뜨거워요'],'Kahve sıcak.'],[['제','친구','~는','한국','사람','~이에요'],'Arkadaşım Koreli.'],[['한국어','~는','재미있어요'],'Korece eğlenceli.'],[['동생','~은','키가','커요'],'Kardeşim uzun boylu.'],[['수박','~은','비싸요'],'Karpuz pahalı.'],[['바다','~는','파래요'],'Deniz mavi.']]},
+ {id:'g3',no:3,ic:'🎯',ko:'이/가',tr:'Özne eki',sub:{tr:'“Kim? Ne?” sorusunun cevabı',ko:'“누가? 무엇이?”의 답이 되는 조사'},
+  ex:{tr:'Eylemi yapanı ya da durumu yaşayanı gösterir; <b>yeni bilgi</b> ve “kim? ne?” sorusunun cevabıdır. <b>있다 / 없다</b> ile çok kullanılır. Son hecede <b>받침</b> varsa <b>이</b>, yoksa <b>가</b>. Dikkat: 저 → <b>제가</b>, 나 → <b>내가</b>, 누구 → <b>누가</b>.',ko:'동작을 하는 사람이나 상태의 주체를 나타내요. <b>새 정보</b>, “누가? 무엇이?”의 답이에요. <b>있다 / 없다</b>와 자주 써요. <b>받침</b>이 있으면 <b>이</b>, 없으면 <b>가</b>. 주의: 저 → <b>제가</b>, 나 → <b>내가</b>, 누구 → <b>누가</b>.'},
+  rule:[['받침 ✓','이'],['받침 ✗','가'],['저 · 나 · 누구','제가 · 내가 · 누가']],
+  eg:[['가방이 있어요.','Çanta var.'],['누가 왔어요? — 민수가 왔어요.','Kim geldi? — Minsu geldi.']],
+  tip:{tr:'<b>은/는 mi, 이/가 mı?</b> Konudan bahsediyorsan 은/는; yeni bilgiyi, “kim / ne” cevabını vurguluyorsan 이/가.',ko:'<b>은/는? 이/가?</b> 화제를 말할 땐 은/는, 새 정보나 “누가/무엇이”의 답을 강조할 땐 이/가.'},
+  sp:['이','가'],T:['이','가'],th:{1:'을',0:'를'},
+  s:[[['가방','~이','있어요'],'Çanta var.'],[['저기','고양이','~가','있어요'],'Orada bir kedi var.'],[['돈','~이','없어요'],'Param yok.'],[['시간','~이','없어요'],'Vaktim yok.'],[['민수','~가','왔어요'],'Minsu geldi.','누가 왔어요?'],[['비','~가','와요'],'Yağmur yağıyor.'],[['배','~가','고파요'],'Karnım aç.'],[['머리','~가','아파요'],'Başım ağrıyor.'],[['눈','~이','와요'],'Kar yağıyor.'],[['김치','~가','맛있어요'],'Kimchi lezzetli.','뭐가 맛있어요?'],[['다리','~가','아파요'],'Bacağım ağrıyor.','어디가 아파요?'],[['동생','~이','있어요'],'Kardeşim var.'],[['전화','~가','왔어요'],'Telefon geldi (biri aradı).'],[['지갑','~이','없어요'],'Cüzdan yok.']],
+  ox:[['저가 할게요.','제가 할게요.','Ben yaparım.'],['나가 먼저 갈게.','내가 먼저 갈게.','Önce ben gideyim.'],['누구가 왔어요?','누가 왔어요?','Kim geldi?']]}
+];
+const GR_FREE=3;
+let GR=null;
+function grJoin(tk,hole){let o='';tk.forEach((x,i)=>{const at=x[0]==='~',w=at?x.slice(1):x,v=i===hole?'<i class="grh">?</i>':esc(w);o+=(at||!o?'':' ')+v});return o}
+function grTxt(tk){return tk.map((x,i)=>x[0]==='~'?x.slice(1):(i?' ':'')+x).join('')}
+function grHole(g,tk){return tk.findIndex(x=>x[0]==='~'&&g.T.includes(x.slice(1)))}
+function grPair(g,t){const P={'이에요':'예요','예요':'이에요','이야':'야','야':'이야','은':'는','는':'은','이':'가','가':'이'};return P[t]||null}
+function grReg(t){return t==='입니다'?L2('Resmi','격식체'):['이야','야'].includes(t)?L2('Samimi','반말'):L2('Kibar (günlük)','해요체')}
+function grStars(n,tot){const r=n/tot;return r>=.9?3:r>=.7?2:r>=.5?1:0}
+// ---- soru üreticileri ----
+function grQ(g,type){
+ if(type==='sp'){const[n,tr]=GR_N[Math.random()*GR_N.length|0];return{type,n,tr,ok:GR_J(n)?g.sp[0]:g.sp[1]}}
+ if(type==='ox'&&g.ox&&Math.random()<.3){const[bad,good,tr]=g.ox[Math.random()*g.ox.length|0],r=Math.random()<.5;return{type,txt:r?good:bad,good,tr,ok:r}}
+ const pool=g.s.filter(s=>{const h=grHole(g,s[0]);if(h<0)return false;const t=s[0][h].slice(1);if(type==='ox'&&!grPair(g,t))return false;if(type==='bd'&&s[0].length>6)return false;return true});
+ const[tk,tr,ctx]=pool[Math.random()*pool.length|0],h=grHole(g,tk),t=tk[h].slice(1),prev=tk[h-1]||'';
+ if(type==='bl'){const b=GR_J(prev);let o=[t];
+  if(g.id==='g1'){const pol=b?'이에요':'예요',cas=b?'이야':'야';if(t==='입니다')o.push(pol,cas);else if(t===pol||t===grPair(g,pol))o.push(grPair(g,t),'입니다');else o.push(grPair(g,t),pol)}
+  else{o.push(grPair(g,t),g.th[b?1:0]);if(ctx&&g.id==='g3')o.push(b?'은':'는')}
+  o=[...new Set(o.filter(Boolean))];return{type,tk,tr,ctx,h,ok:t,opts:shuffle(o),reg:g.id==='g1'?grReg(t):''}}
+ if(type==='ox'){const r=Math.random()<.5,tk2=tk.slice();if(!r)tk2[h]='~'+grPair(g,t);return{type,tk,txt:grTxt(tk2)+'.',good:grTxt(tk)+'.',tr,ctx,ok:r}}
+ // bd: cümle kur
+ const dis=grPair(g,t)||(GR_J(prev)?'이에요':'예요');const tiles=shuffle(tk.map((x,i)=>({x,i})).concat([{x:'~'+dis,i:-1}]));return{type,tk,tr,ctx,tiles,pick:[]}}
+function grSet(g,mode){const n=mode==='mix'?10:8;let types=mode==='mix'?['bl','ox','bd','sp','bl','ox','bd','bl','ox','sp']:Array(n).fill(mode);
+ const qs=[];let last='';types.forEach(ty=>{let q,k=0;do{q=grQ(g,ty);k++}while(k<8&&JSON.stringify(q.tk||q.n||q.txt)===last);last=JSON.stringify(q.tk||q.n||q.txt);qs.push(q)});return mode==='mix'?qs:qs}
+// ---- ekranlar ----
+function grOpen(id){const g=GRAM.find(x=>x.id===id);if(!g)return;GR={g};show('gram');grIntro()}
+function grBox(){return $('grBody')}
+function grIntro(){const g=GR.g,ko=S.lang==='ko',st=(S.gram&&S.gram[g.id])||{};GR.qs=null;
+ $('grTitle').textContent=g.ko;$('grCount').textContent=st.b!=null?'⭐'.repeat(st.st||0)||'':'';$('grProg').style.width='0%';
+ const md=(m,i,b,s)=>`<button class="grmode" type="button" data-gm="${m}"><span class="gi">${i}</span><b>${b}</b><small>${s}</small></button>`;
+ grBox().innerHTML=`<div class="grcard"><div class="grhead"><span class="grno">${g.no}</span><div><b lang="ko">${esc(g.ko)}</b><small>${esc(ko?g.sub.ko:g.tr)}</small></div></div>
+  <p class="grex">${ko?g.ex.ko:g.ex.tr}</p><div class="grrule">${g.rule.map(r=>`<div><span>${esc(r[0])}</span><b lang="ko">${esc(r[1])}</b></div>`).join('')}</div>
+  <div class="greg">${g.eg.map(e=>`<div><button class="say sm" type="button" data-say="${esc(e[0])}" aria-label="${esc(t('listen'))}">${SPK}</button><span><b lang="ko">${esc(e[0])}</b><small>${esc(e[1])}</small></span></div>`).join('')}</div>
+  ${g.tip?`<p class="grtip">${ko?g.tip.ko:g.tip.tr}</p>`:''}</div>
+  <button class="primary grgo" type="button" data-gm="mix">🎲 ${L2('Karışık 10 soru','섞어서 10문제')}<small>${st.b!=null?L2('En iyi: ','최고: ')+st.b+'/10':L2('Yıldız topla','별을 모아 보세요')}</small></button>
+  <div class="grmodes">${md('sp','⚡',L2('Hızlı tur','스피드 게임'),L2('30 saniye, ek seç','30초 안에 조사 고르기'))}${md('bl','🧩',L2('Boşluğu doldur','빈칸 채우기'),L2('Doğru eki bul','알맞은 말 찾기'))}${md('bd','🧱',L2('Cümle kur','문장 만들기'),L2('Blokları sırala','블록을 순서대로'))}${md('ox','⭕',L2('Doğru mu?','맞을까요?'),L2('Hatayı yakala','틀린 문장 찾기'))}</div>
+  <p class="grcred">${L2('Aslıhan Erdoğan’ın dilbilgisi notlarına göre hazırlandı','에르도안 아슬르한 선생님의 문법 노트를 바탕으로 만들었어요')}</p>`;
+ grBox().scrollTop=0}
+function grStart(mode){const g=GR.g;GR.mode=mode;GR.i=0;GR.ok=0;GR.lock=false;GR.combo=0;
+ if(mode==='sp'){GR.sp={t:30,sc:0,best:((S.gram||{})[g.id]||{}).sp||0};GR.q=grQ(g,'sp');grSpeed();clearInterval(GR.tm);GR.tm=setInterval(()=>{if(!GR||GR.mode!=='sp'){return}GR.sp.t-=.1;if(GR.sp.t<=0){GR.sp.t=0;grSpeedEnd()}else grSpBar()},100);return}
+ GR.qs=grSet(g,mode);grAsk()}
+function grSpBar(){const b=$('grProg');if(b)b.style.width=(GR.sp.t/30*100)+'%';const c=$('grCount');if(c)c.textContent='⏱ '+Math.ceil(GR.sp.t)}
+function grSpeed(){const g=GR.g,q=GR.q;grSpBar();
+ grBox().innerHTML=`<div class="grsp"><p class="ins">${L2('Hangi ek gelir?','어떤 조사가 올까요?')}</p><div class="grsc"><b>${GR.sp.sc}</b><small>${GR.combo>=3?'🔥 x'+GR.combo:''}</small></div>
+  <div class="grword" lang="ko"><span>${esc(q.n)}</span><i>+ ?</i><small>${esc(q.tr)}</small></div>
+  <div class="grspb">${g.sp.map((x,j)=>`<button type="button" class="grsb s${j}" data-sp="${esc(x)}" lang="ko">${esc(x)}</button>`).join('')}</div><p class="dqnote">${L2('İpucu: son hecenin altında ünsüz (받침) var mı?','힌트: 마지막 글자에 받침이 있나요?')}</p></div>`}
+function grSpHit(x){if(!GR||GR.mode!=='sp'||GR.sp.t<=0)return;const q=GR.q,ok=x===q.ok;try{BGM.sfx(ok?'ok':'no')}catch(e){}
+ if(ok){GR.sp.sc++;GR.combo++;if(GR.combo%5===0)GR.sp.t=Math.min(30,GR.sp.t+2)}else{GR.combo=0;GR.sp.t=Math.max(0,GR.sp.t-2)}
+ const w=grBox().querySelector('.grword');if(w){w.classList.add(ok?'ok':'no')}
+ let nq;do{nq=grQ(GR.g,'sp')}while(nq.n===q.n);GR.q=nq;setTimeout(()=>{if(GR&&GR.mode==='sp'&&GR.sp.t>0)grSpeed()},ok?160:420);if(!ok&&w)w.querySelector('i').textContent='+ '+q.ok}
+function grSpeedEnd(){clearInterval(GR.tm);const g=GR.g,sc=GR.sp.sc;S.gram=S.gram||{};const st=S.gram[g.id]=S.gram[g.id]||{};const rec=sc>(st.sp||0);if(rec)st.sp=sc;if(sc)gain(Math.min(sc,20));save();
+ grBox().innerHTML=`<div class="grend"><div class="big">${sc}</div><p>${L2('doğru cevap · 30 saniye','개 정답 · 30초')}</p>${rec&&sc?`<p class="grrec">🏆 ${L2('Yeni rekor!','신기록!')}</p>`:`<p class="dqnote">${L2('Rekor: ','최고 기록: ')}${st.sp||0}</p>`}
+  <div class="kbtns"><button class="no" type="button" data-gx="back">${L2('Konuya dön','설명으로')}</button><button class="yes" type="button" data-gm="sp">${L2('Tekrar','다시')}</button></div></div>`;adAfter()}
+function grAsk(){const q=GR.qs[GR.i],n=GR.qs.length;GR.lock=false;$('grProg').style.width=(GR.i/n*100)+'%';$('grCount').textContent=(GR.i+1)+' / '+n;
+ const tr=`<p class="grtr">${esc(q.tr||'')}</p>`,ctx=q.ctx?`<p class="grctx" lang="ko">💬 ${esc(q.ctx)}</p>`:'';let h='';
+ if(q.type==='sp')h=`<p class="ins">${L2('Hangi ek gelir?','어떤 조사가 올까요?')}</p><div class="grword" lang="ko"><span>${esc(q.n)}</span><i>+ ?</i><small>${esc(q.tr)}</small></div><div class="grans">${GR.g.sp.map(x=>`<button class="answer" data-a="${esc(x)}" lang="ko"><span>${esc(x)}</span></button>`).join('')}</div>`;
+ else if(q.type==='bl')h=`<p class="ins">${L2('Boşluğa ne gelir?','빈칸에 알맞은 말은?')}${q.reg?` <span class="grreg">${esc(q.reg)}</span>`:''}</p>${ctx}<div class="grs" lang="ko">${grJoin(q.tk,q.h)}.</div>${tr}<div class="grans">${q.opts.map(x=>`<button class="answer" data-a="${esc(x)}" lang="ko"><span>${esc(x)}</span></button>`).join('')}</div>`;
+ else if(q.type==='ox')h=`<p class="ins">${L2('Bu cümle doğru mu?','이 문장이 맞을까요?')}</p>${ctx}<div class="grs" lang="ko">${esc(q.txt)}</div>${tr}<div class="grox"><button class="answer gro" data-a="1"><span>⭕</span><b>${L2('Doğru','맞아요')}</b></button><button class="answer grx" data-a="0"><span>❌</span><b>${L2('Yanlış','틀려요')}</b></button></div>`;
+ else h=`<p class="ins">${L2('Blokları sırayla dokun','블록을 순서대로 누르세요')}</p>${ctx}<p class="grtr big">${esc(q.tr)}</p><div class="grslot" lang="ko"></div><div class="grtiles" lang="ko">${q.tiles.map((x,k)=>`<button type="button" class="grtile${x.x[0]==='~'?' at':''}" data-k="${k}">${esc(x.x[0]==='~'?'-'+x.x.slice(1):x.x)}</button>`).join('')}</div><div class="kbtns"><button class="no" type="button" data-gx="clr">${L2('Temizle','지우기')}</button><button class="yes" type="button" data-gx="chk">${L2('Kontrol et','확인')}</button></div>`;
+ grBox().innerHTML=`<div class="grq">${h}</div><div class="grxw"></div>`;grBox().scrollTop=0}
+function grBdDraw(){const q=GR.qs[GR.i],tk=q.pick.map(k=>q.tiles[k].x);grBox().querySelector('.grslot').innerHTML=tk.length?tk.map((x,j)=>{const at=x[0]==='~';return `<button type="button" class="grpk${at?' at':''}" data-p="${j}">${esc(at?x.slice(1):x)}</button>`}).join(''):`<span class="grph">${L2('Buraya dokunarak kur…','여기에 문장이 만들어져요…')}</span>`;
+ grBox().querySelectorAll('.grtile').forEach(b=>b.classList.toggle('used',q.pick.includes(+b.dataset.k)))}
+function grDone(ok,why){const q=GR.qs[GR.i];GR.lock=true;if(ok)GR.ok++;try{BGM.sfx(ok?'ok':'no')}catch(e){}
+ const good=q.type==='sp'?q.n+q.ok:q.type==='ox'?q.good:grTxt(q.tk)+'.';
+ grBox().querySelector('.grxw').innerHTML=`<div class="dqx grfb ${ok?'ok':'no'}"><b>${ok?L2('Doğru! ✓','정답! ✓'):L2('Olsun, şimdi öğrendin ↻','괜찮아요, 이제 알았어요 ↻')}</b>${why?`<small>${why}</small>`:''}<div class="full"><span lang="ko">${esc(good)}</span><button class="say sm" type="button" data-say="${esc(good)}" aria-label="${esc(t('listen'))}">${SPK}</button></div></div><button class="primary grnext" type="button">${GR.i+1<GR.qs.length?L2('Devam','다음'):L2('Sonuç','결과 보기')}</button>`;
+ setTimeout(()=>{const n=grBox().querySelector('.grnext');if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})},60)}
+function grWhy(q){const g=GR.g;if(!q.tk&&q.type!=='sp')return q.type==='ox'?L2('저 → 제가, 나 → 내가, 누구 → 누가','저 → 제가, 나 → 내가, 누구 → 누가'):'';if(q.type==='ox'&&g.ox&&g.ox.some(o=>o[1]===q.good&&!q.ok))return L2('저 → 제가, 나 → 내가, 누구 → 누가','저 → 제가, 나 → 내가, 누구 → 누가');
+ const w=q.type==='sp'?q.n:q.tk[(q.h!=null?q.h:grHole(g,q.tk))-1]||'';if(!w)return '';const b=GR_J(w);
+ return `<span lang="ko">${esc(w.slice(-1))}</span> → ${b?L2('받침 var','받침 있음'):L2('받침 yok','받침 없음')}`}
+function grAnswer(a){if(!GR||GR.lock)return;const q=GR.qs[GR.i];let ok;
+ if(q.type==='ox')ok=(a==='1')===q.ok;else ok=a===q.ok;
+ grBox().querySelectorAll('.answer').forEach(b=>{b.disabled=true;const v=b.dataset.a,c=q.type==='ox'?((v==='1')===q.ok):v===q.ok;b.classList.add(c?'ok':v===a?'no':'dim')});
+ grDone(ok,grWhy(q))}
+function grCheck(){const q=GR.qs[GR.i];if(GR.lock||!q.pick.length)return;const s=grTxt(q.pick.map(k=>q.tiles[k].x)),ok=s===grTxt(q.tk);
+ grBox().querySelector('.grslot').classList.add(ok?'ok':'no');grBox().querySelectorAll('.grtiles button,.kbtns button').forEach(b=>b.disabled=true);grDone(ok,ok?'':grWhy(Object.assign({},q,{h:grHole(GR.g,q.tk)})))}
+function grNext(){GR.i++;if(GR.i<GR.qs.length){grAsk();return}
+ const g=GR.g,n=GR.qs.length,k=GR.ok,sr=grStars(k,n);S.gram=S.gram||{};const st=S.gram[g.id]=S.gram[g.id]||{};
+ if(GR.mode==='mix'){if(st.b==null||k>st.b)st.b=k;if(sr>(st.st||0))st.st=sr}st.n=(st.n||0)+1;gain(k*2);save();$('grProg').style.width='100%';
+ grBox().innerHTML=`<div class="grend"><div class="grstars">${[1,2,3].map(i=>`<span class="${i<=sr?'on':''}">★</span>`).join('')}</div><div class="big">${k} / ${n}</div><p>${sr===3?L2('Mükemmel! Deongi gurur duyuyor 🌱','완벽해요! 덩이가 뿌듯해해요 🌱'):sr?L2('Güzel gidiyorsun!','잘하고 있어요!'):L2('Bir tur daha deneyelim!','한 번 더 해 봐요!')}</p><p class="dqnote">+${k*2} ${L2('besin','영양분')}</p>
+  <div class="kbtns"><button class="no" type="button" data-gx="back">${L2('Konuya dön','설명으로')}</button><button class="yes" type="button" data-gm="${GR.mode}">${L2('Tekrar','다시')}</button></div>
+  ${GRAM[GRAM.indexOf(g)+1]?`<button class="secondary grnx" type="button" data-go="${GRAM[GRAM.indexOf(g)+1].id}">${L2('Sonraki konu','다음 문법')}: <span lang="ko">${esc(GRAM[GRAM.indexOf(g)+1].ko)}</span> ›</button>`:`<p class="dqnote">${L2('Ücretsiz deneme bitti. Tam paket (234 yapı) yakında!','무료 체험 끝! 전체 팩(문법 234개)은 곧 공개돼요!')}</p>`}</div>`;adAfter()}
+function grQuit(){if(GR){clearInterval(GR.tm);if(GR.qs||GR.mode==='sp'){GR.qs=null;GR.mode=null;grIntro();return}}GR=null;show('home');renderHome();setTab('gram')}
+$('grBody').addEventListener('click',e=>{const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
+ const m=e.target.closest('[data-gm]');if(m){grStart(m.dataset.gm);return}
+ const go=e.target.closest('[data-go]');if(go){grOpen(go.dataset.go);return}
+ const x=e.target.closest('[data-gx]');if(x){const v=x.dataset.gx;if(v==='back'){GR.qs=null;GR.mode=null;grIntro()}else if(v==='clr'){if(!GR.lock){GR.qs[GR.i].pick=[];grBdDraw()}}else if(v==='chk')grCheck();return}
+ const s=e.target.closest('[data-sp]');if(s){grSpHit(s.dataset.sp);return}
+ const a=e.target.closest('.answer[data-a]');if(a){grAnswer(a.dataset.a);return}
+ const tl=e.target.closest('.grtile');if(tl&&!GR.lock){const q=GR.qs[GR.i],k=+tl.dataset.k;if(!q.pick.includes(k)){q.pick.push(k);grBdDraw()}return}
+ const pk=e.target.closest('.grpk');if(pk&&!GR.lock){GR.qs[GR.i].pick.splice(+pk.dataset.p,1);grBdDraw();return}
+ if(e.target.closest('.grnext')){grNext();return}});
+$('grQuit').onclick=grQuit;
+function grTab(){const ko=S.lang==='ko',st=S.gram||{};
+ const card=g=>{const s=st[g.id]||{};return `<button class="mitem grit" type="button" data-gr="${g.id}"><span class="mi">${g.ic}</span><span><b lang="ko">${esc(g.ko)}</b><small>${esc(ko?g.sub.ko:g.tr)}</small></span><span class="tag">${s.st?'⭐'.repeat(s.st):'🆓 '+L2('Ücretsiz','무료')}</span></button>`};
+ return `<h2 class="hph">${L2('Dilbilgisi','문법')}</h2><p class="ysub" style="margin:0 2px 6px">${L2('Kısa açıklama, sonra oyun: hızlı tur, boşluk doldurma, cümle kurma, doğru mu?','짧은 설명 뒤에 게임으로: 스피드, 빈칸, 문장 만들기, OX')}</p>
+  <p class="msec">🆓 ${L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>
+  <p class="msec">🔒 ${L2('Tam paket · 234 yapı (yakında)','전체 팩 · 문법 234개 (곧 공개)')}</p><div class="mlist">${GR_LV.map((l,i)=>`<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${i?l[1]:l[1]-GR_FREE} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`).join('')}</div>
+  <p class="grcred">${L2('Aslıhan Erdoğan’ın dilbilgisi notlarına göre','에르도안 아슬르한 선생님의 문법 노트 기반')}</p>`}
 // Premium yazma konuları: şimdilik yalnızca ücretsiz deneme (3 deyim), gerisi kilitli
 const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]}];
 let YZTAB='free';
@@ -1916,6 +2035,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.88','2026-12-10',{tr:['Dilbilgisi sekmesi açıldı: ilk 3 yapı ücretsiz (이에요/예요 · 은/는 · 이/가)','Her konu için kısa açıklama ve 4 oyun: ⚡ Hızlı tur, 🧩 Boşluğu doldur, 🧱 Cümle kur, ⭕ Doğru mu?','Karışık 10 soruda yıldız topla; tam paket (234 yapı) yakında'],ko:['문법 탭 오픈: 처음 3개 무료 (이에요/예요 · 은/는 · 이/가)','문법마다 짧은 설명과 게임 4종: ⚡ 스피드, 🧩 빈칸 채우기, 🧱 문장 만들기, ⭕ OX','섞어서 10문제로 별 모으기, 전체 팩(234개)은 곧 공개']}],
  ['9.87','2026-12-10',{tr:['Atasözleri yenilendi: 5 ücretsiz atasözü, Deongi resimleri ve örnek cümlelerle (tam pakette 142)'],ko:['속담 개편: 무료 5개, 덩이 그림과 예문 (전체 버전 142개)']}],
  ['9.86','2026-12-10',{tr:['Yeni görünüm: alt sekmeler düzenlendi, deyim resimleri yenilendi (Deongi ile), yazma ekranı sadeleşti'],ko:['화면 정리: 하단 탭 다듬기, 사자성어 그림 새로 그림(덩이 등장), 쓰기 화면 깔끔하게']}],
  ['9.85','2026-12-09',{tr:['Yeni düzen: alt sekmeler (Ana sayfa · Kelime · Yazma · Dilbilgisi · Daha fazla). Deongi ana sayfada büyük kaldı, dilbilgisi paketleri yakında'],ko:['새 화면 구성: 하단 탭 (홈 · 단어 · 쓰기 · 문법 · 더보기). 홈은 덩이 화면을 크게, 문법 팩은 곧 공개']}],
@@ -2946,6 +3066,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
   for(const [m,b] of MCL)if(vis(m)){const bt=b&&$(b);if(bt)bt.click();else $(m).hidden=true;return true}
   if(vis('mBack')){$('mBack').hidden=true;return true}
   if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab('home');return true}
+  if(vis('gram')){$('grQuit').click();return true}
   for(const [sc,b] of SCR)if(vis(sc)){const go=()=>{const bt=$(b);if(bt)bt.click();else{show('home');renderHome()}};
    if(sc==='result')go();else askHome(go);return true}
   return false}
