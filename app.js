@@ -1183,7 +1183,7 @@ function cardAnswer(knew){
 $('cQuit').onclick=()=>{if(deck.i)finishCards();else{deck=null;show('home');renderHome()}};
 // GoatCounter: bitirilen oyunları say (çerez yok, kişisel veri yok)
 function gcEv(p){try{const g=window.goatcounter;if(g&&g.count)g.count({path:p,title:p,event:true})}catch(e){}}
-function finishCards(){played=true;save();gcEv('tr/kart/'+S.lv);show('result');renderResult()}
+function finishCards(){played=true;save();gcEv('tr/kart/'+S.lv);show('result');renderResult();adAfter()}
 // kartı basılı tutup kaydır: sağa = biliyorum, sola = bilmiyorum
 {const dg=$('cDrag');let st=null,moved=false;
  const setX=dx=>{dg.style.transform=`translateX(${dx}px) rotate(${(dx/18).toFixed(2)}deg)`;const k=Math.min(1,Math.abs(dx)/90),o=$('cOvl');o.className='covl'+(dx>0?' yes':dx<0?' no':'');$('cOvlT').textContent=dx>0?t('kYesBtn').replace('✓ ',''):t('kNoBtn').replace('↺ ','');o.style.opacity=Math.max(0,(Math.abs(dx)-12)/70).toFixed(2)>1?1:Math.max(0,(Math.abs(dx)-12)/70).toFixed(2);$('cPYes').classList.toggle('on',dx>30);$('cPNo').classList.toggle('on',dx<-30)};
@@ -1417,7 +1417,7 @@ $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
  const up=e=>{if(e.pointerId!==pid)return;pid=null;last=null;if(YZ&&YZ.cur)YZ.cur.inked=true};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
 
 // ---------- sonuç ----------
-function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();show('result');renderResult()}
+function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();show('result');renderResult();adAfter()}
 let lastList=[];
 // Deongi'nin övgüsü: Korelilerin sık kullandığı ifadeler
 const PRAISE=[['잘했어!','Aferin!'],['최고야!','Sen bir numarasın!'],['대박!','Vay be, harika!'],['짱이야!','Süpersin!'],['멋지다!','Çok havalısın!'],['쓰담쓰담~','(başını okşar) Aferin sana~'],['수고했어!','Emeğine sağlık!'],['역시 너야!','Tabii ki sensin, başka kim!'],['천재 아니야?','Yoksa dâhi misin?'],['오늘도 해냈어!','Bugün de başardın!']],
@@ -2242,6 +2242,9 @@ if(inApp&&!standalone&&(isAndroid||/KAKAOTALK/i.test(ua))){
  if(!okHost.includes(location.hostname)){const ko=S.lang==='ko',d=document.createElement('div');d.className='offc';
   d.innerHTML=(ko?'⚠ 덩이 공식 사이트가 아니에요. 공식 주소: ':"⚠ Burası Deongi'nin resmî sitesi değil. Resmî adres: ")+`<a href="${OFFICIAL}">jindam1799.github.io/korece_Turkce_TOPIK</a>`;
   document.body.appendChild(d)}}
+// Reklam altyapısı (ads.js): config.js ads.live:false iken hiçbir şey görünmez
+function adAfter(){try{if(window.Ads)setTimeout(()=>Ads.afterRound('result'),800)}catch(e){}}
+try{window.Ads&&Ads.attach({state:()=>S,save,lang:()=>S.lang,day:dayNo,mute:()=>{try{speechSynthesis.cancel()}catch(e){}try{BGM.hush(true)}catch(e){}}})}catch(e){}
 // Ana ekrana ekleme
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
@@ -2576,6 +2579,7 @@ function hmPopup(){const p=$('hmPop');if(!p)return;if(!(HM&&HM.done&&HM.show)){p
  p.innerHTML=`<div class="hmcard ${HM.win?'win':'lose'}"><b class="hmres">${HM.win?L2('Deongi kurtuldu! 🎈','덩이를 구했어요! 🎈'):L2('Eyvah, Deongi suya düştü! 💦','앗, 덩이가 물에 빠졌어요! 💦')}</b>
   <div class="wdans"><span lang="ko">${esc(HM.ko)}</span><button class="say" data-say="${esc(HM.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div class="wdtr">${esc(HM.tr)}</div>
   ${rows?`<div class="hmexh">${L2('Eş kelimeler · örnekler','짝꿍어휘 · 예문')}</div><div class="hmexs">${rows}</div>`:''}
+  ${!HM.win&&!HM.cont&&window.Ads&&Ads.canReward()?`<button class="ghost hmad" id="hmAd" style="width:100%;margin-top:10px">🎬 ${L2('Reklam izle, bir şans daha','광고 보고 한 번 더')}</button>`:''}
   <button class="primary" id="hmHome" style="width:100%;margin-top:10px">${esc(t('home'))}</button><p class="dqnote" style="text-align:center;margin:6px 0 0">${L2('Yarın yeni bir kelimeyle Deongi yine uçacak! 🎈','내일 새 단어로 덩이가 또 날아올라요! 🎈')}</p></div>`;
  p.hidden=false}
 // suya düşme sesi: filtreli gürültü (şapırtı) + inen kabarcık tonları
@@ -2638,10 +2642,13 @@ function hmKey(k){if(!HM||HM.done||HM.got.has(k)||HM.bad.includes(k))return;let 
   const cur=HM;setTimeout(()=>{if(HM!==cur)return;HM.show=true;hmUI()},win?250:1600)}
  hmSave();hmSceneUpdate(pop);hmUI()}
 
-$('hmPop').addEventListener('click',e=>{const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}if(e.target.closest('#hmHome'))hmClose()});
+$('hmPop').addEventListener('click',e=>{const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
+ const ad=e.target.closest('#hmAd');if(ad){ad.disabled=true;const cur=HM;Ads.reward('hm_continue').then(ok=>{if(HM!==cur)return;if(ok)hmContinue();else ad.disabled=false});return}if(e.target.closest('#hmHome'))hmClose()});
 $('hmBody').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){hmKey(k.dataset.k);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
  if(e.target.closest('#hmHome'))hmClose()});
+// ödüllü reklamdan sonra: son balonu geri ver, oyuna devam (oyun başına bir kez)
+function hmContinue(){if(!HM||HM.win||HM.cont)return;HM.cont=true;HM.done=false;HM.show=false;HM.restored=false;HM.bad.pop();$('hmPop').hidden=true;hmSave();hmRender()}
 function hmCloseNow(){HMM.stop();HM=null;$('hmPop').hidden=true;show('home');renderHome()}
 // başka bir dünyaya geçiş: düğmeden açılan gökyüzü çemberi, dönen balon girdabı, başlık
 function hmPortal(x,y,title,mid){const app=document.querySelector('.app');if(!app||matchMedia('(prefers-reduced-motion: reduce)').matches){mid();return}
