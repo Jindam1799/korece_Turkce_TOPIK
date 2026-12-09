@@ -2432,7 +2432,7 @@ function voiceLabel(v){let n=v.name.replace(/^Microsoft\s+/,'').replace(/\s*\(.*
  return n+(v.localService===false&&!/google/i.test(v.name)?' · '+t('vOnline'):'')}
 function renderVoices(){const sel=$('voiceSel');if(!sel)return;
  const seen=new Set(),vs=[...KOV].sort((a,b)=>(/google/i.test(b.name)-/google/i.test(a.name))).filter(v=>{const k=voiceLabel(v);if(seen.has(k))return false;seen.add(k);return true});
- if(AZ.ready){sel.innerHTML=(APPLE&&!noKoVoice()?`<option value="">${L2('Apple sesi (varsayılan)','Apple 음성 (기본)')}</option>`:'')+AZV.map(v=>`<option value="${v[0]}">${L2(v[2]+' · '+(v[3]==='k'?'kadın':'erkek')+' (yapay zekâ sesi)',v[1]+' · '+(v[3]==='k'?'여성':'남성')+' (AI 음성)')}</option>`).join('');sel.value=AZ.cur();return}
+ if(AZ.ready){sel.innerHTML=(APPLE&&!noKoVoice()?`<option value="">${L2('Apple sesi (varsayılan)','Apple 음성 (기본)')}</option>`:'')+AZV.map(v=>`<option value="${v[0]}">${L2(v[2]+' · '+(v[3]==='k'?'kadın':'erkek'),v[1]+' · '+(v[3]==='k'?'여성':'남성'))}</option>`).join('');sel.value=AZ.cur();return}
  sel.innerHTML=`<option value="">${esc(t('vAuto'))}</option><option value="low1">${esc(t('vLow1'))}</option><option value="low2">${esc(t('vLow2'))}</option>`+(maleReal?`<option value="male">${esc(t('vMale'))}</option>`:'')+`<option value="gt">${esc(t('vGT'))}</option>`
   +vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(voiceLabel(v))}</option>`).join('');
  if(S.voice==='male'&&!maleReal)S.voice='low2';
