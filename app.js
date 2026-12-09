@@ -2757,8 +2757,9 @@ function hmWhoosh(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.
  const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);
  [523.3,659.3,784,1046.5].forEach((fr,i)=>{const o=c.createOscillator(),og=c.createGain(),s0=t+.55+i*.06;o.type='sine';o.frequency.value=fr;og.gain.setValueAtTime(.0001,s0);og.gain.exponentialRampToValueAtTime(.08,s0+.01);og.gain.exponentialRampToValueAtTime(.0001,s0+.35);o.connect(og);og.connect(c.destination);o.start(s0);o.stop(s0+.4)})}catch(e){}}
 function hmAt(el){try{const a=document.querySelector('.app').getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2]}catch(e){return [innerWidth/2,innerHeight/2]}}
-function hmEnter(el){const [x,y]=hmAt(el||$('bHman'));hmPortal(x,y,'덩이맨 🎈',hmOpen)}
-function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight*.45:innerHeight/2,'덩이 🏠',hmCloseNow)}
+// giriş animasyonu her zaman ekranın ortasından (düğmenin yeri fark etmez)
+function hmEnter(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이맨 🎈',hmOpen)}
+function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이 🏠',hmCloseNow)}
 $('hmQuit').onclick=hmClose;
 // lobide Deongi'nin solunda balon düğmesi
 function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&&window.NOUNS.length);b.hidden=!on;if(!on)return;
