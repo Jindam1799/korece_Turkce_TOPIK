@@ -1642,17 +1642,45 @@ const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아�
  {id:'school',pic:'#school',ko:'학교',tr:'Okul',w:[['학교','okul'],['선생님','öğretmen'],['학생','öğrenci'],['친구','arkadaş'],['교실','sınıf'],['수업','ders'],['책','kitap'],['공책','defter'],['연필','kurşun kalem'],['볼펜','tükenmez kalem'],['지우개','silgi'],['가방','çanta'],['숙제','ödev'],['시험','sınav'],['사전','sözlük'],['칠판','yazı tahtası'],['질문','soru'],['대답','cevap'],['한국어','Korece'],['도서관','kütüphane']]},
  {id:'nature',pic:'#nature',ko:'날씨·자연',tr:'Hava ve Doğa',w:[['날씨','hava durumu'],['해','güneş'],['달','ay'],['별','yıldız'],['하늘','gökyüzü'],['구름','bulut'],['비','yağmur'],['눈','kar'],['바람','rüzgâr'],['무지개','gökkuşağı'],['산','dağ'],['바다','deniz'],['강','nehir'],['나무','ağaç'],['꽃','çiçek'],['돌','taş'],['봄','ilkbahar'],['여름','yaz'],['가을','sonbahar'],['겨울','kış']]}];
 function startYaz(){YZ=null;show('yaz');$('yBody').hidden=true;$('yEnd').hidden=false;$('yCount').textContent='';$('yProg').style.width='0%';yzTopics($('yEnd'),startYaz)}
+// ---------- 한글 글자 쓰기: 가갸거겨… (기본 140 · 쌍자음 50 · 겹모음 209) ----------
+const HG_CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',HG_JU='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const HG_SETS={b:{rows:[...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'],cols:[...'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ'],tr:'Temel',ko:'기본'},d:{rows:[...'ㄲㄸㅃㅆㅉ'],cols:[...'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ'],tr:'Çift ünsüz',ko:'쌍자음'},c:{rows:[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],cols:[...'ㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ'],tr:'Bileşik ünlü',ko:'겹모음'}};
+const hgSyl=(c,v)=>String.fromCharCode(0xAC00+(HG_CH.indexOf(c)*21+HG_JU.indexOf(v))*28);
+let HGSET='b';
+const hgDone=ch=>!!(S.hgw&&S.hgw[ch]);
+function hgCount(k){const s=HG_SETS[k];let n=0,t=0;s.rows.forEach(c=>s.cols.forEach(v=>{t++;if(hgDone(hgSyl(c,v)))n++}));return[n,t]}
+function hgAll(){let n=0,t=0;for(const k in HG_SETS){const[a,b]=hgCount(k);n+=a;t+=b}return[n,t]}
+function hgBoard(){const ko=S.lang==='ko',s=HG_SETS[HGSET];YZ=null;show('yaz');$('yBody').hidden=true;$('yEnd').hidden=false;$('yCount').textContent='';$('yProg').style.width='0%';
+ const[n,t]=hgCount(HGSET);
+ $('yEnd').innerHTML=`<div class="hcard hgcard"><h3>${ko?'한글 글자 쓰기':'Hangıl harf yazma'}</h3><p class="ysub">${ko?'줄을 누르면 한 줄씩, 글자를 누르면 그 글자부터 써요':'Bir satıra dokun: satırı yaz · bir harfe dokun: oradan başla'}</p>
+  <div class="ytabs hgtabs">${Object.keys(HG_SETS).map(k=>{const[a,b]=hgCount(k);return `<button type="button" data-hgs="${k}" class="${k===HGSET?'on':''}">${ko?HG_SETS[k].ko:HG_SETS[k].tr}<small>${a}/${b}</small></button>`}).join('')}</div>
+  <div class="hgwrap"><table class="hgt" lang="ko"><thead><tr><th></th>${s.cols.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>
+  ${s.rows.map((c,r)=>{const all=s.cols.every(v=>hgDone(hgSyl(c,v)));return `<tr><th><button type="button" class="hgrow${all?' ok':''}" data-hr="${r}">${c}</button></th>${s.cols.map((v,j)=>{const ch=hgSyl(c,v);return `<td><button type="button" class="hgc${hgDone(ch)?' ok':''}" data-hr="${r}" data-hj="${j}">${ch}</button></td>`}).join('')}</tr>`}).join('')}</tbody></table></div>
+  <p class="hgnum">${n} / ${t} ${ko?'자 완료':'harf tamam'}</p>
+  <button class="primary" type="button" id="hgGo">✍️ ${ko?'이어서 쓰기':'Kaldığın yerden yaz'}</button></div>`;
+ $('yEnd').querySelectorAll('[data-hgs]').forEach(b=>b.onclick=()=>{HGSET=b.dataset.hgs;hgBoard()});
+ $('yEnd').querySelectorAll('[data-hr]').forEach(b=>b.onclick=()=>hgStart(HGSET,+b.dataset.hr,b.dataset.hj?+b.dataset.hj:0));
+ $('hgGo').onclick=()=>{const r=s.rows.findIndex(c=>!s.cols.every(v=>hgDone(hgSyl(c,v))));if(r<0){hgStart(HGSET,0,0);return}const j=s.cols.findIndex(v=>!hgDone(hgSyl(s.rows[r],v)));hgStart(HGSET,r,Math.max(0,j))}}
+function hgStart(k,r,j){const s=HG_SETS[k],c=s.rows[r];
+ const list=s.cols.slice(j).map(v=>{const ch=hgSyl(c,v);return{id:'hg_'+ch,ko:ch,tr:c+' + '+v}});
+ YZ={list,i:0,stage:0,score:0,topic:{id:'hg_'+k,hg:true,set:k,row:r}};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';$('yBody').hidden=false;$('yEnd').hidden=true;
+ const go=()=>{if(YZ&&YZ.list===list)renderYaz()};try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
+function hgEnd(){const ko=S.lang==='ko',tp=YZ.topic,s=HG_SETS[tp.set],nx=tp.row+1<s.rows.length?tp.row+1:-1,sc=YZ.score;if(sc)gain(sc);played=true;save();
+ $('yProg').style.width='100%';$('yBody').hidden=true;$('yEnd').hidden=false;
+ $('yEnd').innerHTML=`<div class="hcard yend done"><div class="rmini">${art()}</div><h3>${ko?'한 줄 완성!':'Satır tamam!'}</h3><div class="ywords">${YZ.list.map(w=>`<span lang="ko">${esc(w.ko)}</span>`).join('')}</div><p>+${sc} ${ko?'양분':'besin'}</p></div>
+  <div class="hbtns"><button class="secondary" type="button" id="hgB">${ko?'글자표':'Harf tablosu'}</button>${nx>=0?`<button class="primary" type="button" id="hgN">${ko?'다음 줄':'Sonraki satır'}: <span lang="ko">${s.rows[nx]}</span> →</button>`:''}</div>`;
+ $('hgB').onclick=hgBoard;if(nx>=0)$('hgN').onclick=()=>hgStart(tp.set,nx,0)}
 function yzTopics(el,again){const ko=S.lang==='ko',tab=el.id==='tabWrite';
  el.innerHTML=`<div class="hcard ytopics${tab?' ytab':''}"><h3${tab?' class="hph"':''}>${tab?(ko?'쓰기':'Yazma'):(ko?'주제 고르기':'Konu seç')}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써 보세요':'Kelimeyi gri harflerin üzerinden yaz'}</p>
   <p class="ytip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></svg><span>${standalone?(ko?'태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'Tablet ve kalemle daha rahat yazarsın'):(ko?'폰을 가로로 돌리거나 터치펜을 쓰면 더 편해요':'Telefonu yan çevir ya da kalem kullan, daha rahat yazarsın')}</span></p>
   <div class="ytabs"><button type="button" data-ytab="free" class="${YZTAB==='free'?'on':''}">${ko?'무료':'Ücretsiz'}</button><button type="button" data-ytab="prem" class="${YZTAB==='prem'?'on':''}">⭐ ${ko?'프리미엄':'Premium'}</button></div>
-  ${YZTAB==='free'?`<div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
+  ${YZTAB==='free'?`<button class="hgbig" type="button" data-hg="1"><span class="hgi" lang="ko">가</span><span><b>${ko?'한글 글자 쓰기':'Hangıl harf yazma'}</b><small lang="ko">가 갸 거 겨 · 까 따 빠 · 개 과 귀</small></span><span class="hgp">${hgAll()[0]}/${hgAll()[1]}</span></button><p class="msec">${ko?'단어 쓰기':'Kelime yazma'}</p><div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
   :`<div class="ytgrid">${YZT_P.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">四</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>🆓 ${ko?`무료 체험 ${tp.trial}개`:`Ücretsiz deneme · ${tp.trial}`}</small></button>`).join('')}
    <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm deyimler'}</b><small>${ko?'곧 공개':'Yakında'}</small></div>
    <div class="ytbtn ylock"><span class="yti ytsj">👩‍🏫</span><b>${ko?'선생님 첨삭':'Öğretmen düzeltmesi'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
    <p class="ysub" style="margin-top:8px">${ko?'그림으로 뜻을 익히고 따라 써 보세요':'Resimle anlamını öğren, sonra yaz'}</p>`}</div>`;
  el.querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;again()});
- el.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt))}
+ el.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt));{const h=el.querySelector('[data-hg]');if(h)h.onclick=hgBoard}}
 function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id===id);if(!tp)return;
  const list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>({id:'yz_'+k,ko:k,tr:m,hz})));
  YZ={list,i:0,stage:0,score:0,topic:tp};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
@@ -1706,9 +1734,10 @@ function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),
  if(!c.complete&&c.done.every(Boolean)&&!out){c.complete=true;yzDone()}}
 function yzDone(){attend();const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
  try{speak(c.word,true);sayOn($('ySay'))}catch(e){}
- setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
+ if(YZ.topic&&YZ.topic.hg){S.hgw=S.hgw||{};S.hgw[c.word]=1}
+ setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0&&!(YZ.topic&&YZ.topic.hg)){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
 function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else renderYaz()}
-function yzFinish(){const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg').style.width='100%';
+function yzFinish(){if(YZ.topic&&YZ.topic.hg){hgEnd();return}const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg').style.width='100%';
  if(sc)gain(sc);played=true;save();try{gcEv('tr/yaz/'+(YZ.topic?YZ.topic.id:'x'))}catch(e){}
  const st=sc>=n?3:sc>=Math.ceil(n*.6)?2:sc>0?1:0;
  $('yBody').hidden=true;$('yEnd').hidden=false;
@@ -1718,7 +1747,7 @@ function yzFinish(){const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg
   <div class="hbtns"><button class="secondary" type="button" id="yAgain">${ko?'다시 하기':'Yeniden'}</button><button class="secondary" type="button" id="yTopics">${ko?'주제':'Konular'}</button><button class="primary" type="button" id="yHome">${ko?'로비로':'Lobiye dön'}</button></div>`;
  $('yAgain').onclick=()=>startYazTopic(YZ.topic.id);$('yHome').onclick=()=>{YZ=null;show('home');renderHome()};$('yTopics').onclick=()=>{YZ=null;HTAB='write';show('home');renderHome()}}
 // X: her zaman doğrudan lobiye (yazılan kelimelerin besini korunur)
-$('yQuit').onclick=()=>{if(YZ&&YZ.score&&$('yEnd').hidden){gain(YZ.score);played=true;save()}YZ=null;show('home');renderHome()};
+$('yQuit').onclick=()=>{if(YZ&&YZ.score&&$('yEnd').hidden){gain(YZ.score);played=true;save()}if(YZ&&YZ.topic&&YZ.topic.hg){hgBoard();return}YZ=null;show('home');renderHome()};
 $('yClear').onclick=()=>{if(!YZ||!YZ.cur)return;YZ.cur.inked=false;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map(()=>false);yzDrawGuide();$('yFb').className='hfb'};
 $('ySkip').onclick=()=>{if(!YZ)return;if(YZ.cur&&YZ.cur.inked)YZ.score++;yzNext()};
 window.addEventListener('resize',()=>{clearTimeout(window.__yzR);window.__yzR=setTimeout(()=>{if(YZ&&YZ.cur&&!$('yaz').hidden&&!YZ.cur.complete){const c=YZ.cur,r=$('yPad').getBoundingClientRect();if(Math.abs(r.width-c.W)>20||Math.abs(r.height-c.H)>20)yzSetup(c.word)}},250)});
@@ -2036,7 +2065,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.89','2026-12-10',{tr:['TOPIK Ⅱ ve Hanca artık ücretsiz deneme: her birinde 10 kelime (tam paketler yakında)','Tekrar kelimeleri artık yalnızca kendi bölümünün testine karışıyor (ör. Atasözleri testinde Hanca çıkmaz)','Testte kelime artık kendiliğinden okunmuyor; dinlemek için 🔊 düğmesine dokun (istersen Ayarlar → Kelimeyi otomatik oku)'],ko:['TOPIK Ⅱ와 한자는 무료 체험으로 바뀌었어요: 각각 10개 (전체 팩은 곧 공개)','복습 단어는 같은 단계 퀴즈에만 섞여요 (예: 속담 퀴즈에 한자가 나오지 않아요)','퀴즈에서 단어를 자동으로 읽지 않아요. 🔊 버튼을 눌러 들어요 (설정 → 단어 자동 읽기에서 다시 켤 수 있어요)']}],
+ ['9.89','2026-12-10',{tr:['Yazma (ücretsiz): Hangıl harf yazma tablosu — 가갸거겨… temel 140, çift ünsüz 50 (까 따 빠 싸 짜), bileşik ünlü 209 (개 걔 게 계 과 괘 괴 궈 궤 귀 긔)','TOPIK Ⅱ ve Hanca artık ücretsiz deneme: her birinde 10 kelime (tam paketler yakında)','Tekrar kelimeleri artık yalnızca kendi bölümünün testine karışıyor (ör. Atasözleri testinde Hanca çıkmaz)','Testte kelime artık kendiliğinden okunmuyor; dinlemek için 🔊 düğmesine dokun (istersen Ayarlar → Kelimeyi otomatik oku)'],ko:['쓰기(무료): 한글 글자 쓰기 표 — 가갸거겨… 기본 140자, 쌍자음 50자(까 따 빠 싸 짜), 겹모음 209자(개 걔 게 계 과 괘 괴 궈 궤 귀 긔)','TOPIK Ⅱ와 한자는 무료 체험으로 바뀌었어요: 각각 10개 (전체 팩은 곧 공개)','복습 단어는 같은 단계 퀴즈에만 섞여요 (예: 속담 퀴즈에 한자가 나오지 않아요)','퀴즈에서 단어를 자동으로 읽지 않아요. 🔊 버튼을 눌러 들어요 (설정 → 단어 자동 읽기에서 다시 켤 수 있어요)']}],
  ['9.88','2026-12-10',{tr:['Dilbilgisi sekmesi açıldı: ilk 3 yapı ücretsiz (이에요/예요 · 은/는 · 이/가)','Her konu için kısa açıklama ve 4 oyun: ⚡ Hızlı tur, 🧩 Boşluğu doldur, 🧱 Cümle kur, ⭕ Doğru mu?','Karışık 10 soruda yıldız topla; tam paket (234 yapı) yakında'],ko:['문법 탭 오픈: 처음 3개 무료 (이에요/예요 · 은/는 · 이/가)','문법마다 짧은 설명과 게임 4종: ⚡ 스피드, 🧩 빈칸 채우기, 🧱 문장 만들기, ⭕ OX','섞어서 10문제로 별 모으기, 전체 팩(234개)은 곧 공개']}],
  ['9.87','2026-12-10',{tr:['Atasözleri yenilendi: 5 ücretsiz atasözü, Deongi resimleri ve örnek cümlelerle (tam pakette 142)'],ko:['속담 개편: 무료 5개, 덩이 그림과 예문 (전체 버전 142개)']}],
  ['9.86','2026-12-10',{tr:['Yeni görünüm: alt sekmeler düzenlendi, deyim resimleri yenilendi (Deongi ile), yazma ekranı sadeleşti'],ko:['화면 정리: 하단 탭 다듬기, 사자성어 그림 새로 그림(덩이 등장), 쓰기 화면 깔끔하게']}],
