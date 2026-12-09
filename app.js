@@ -567,6 +567,7 @@ function pool(){const L=curLevel();return S.unit==='all'?L.words:(L.units.find(u
 // ---------- alt sekmeler (Ana sayfa · Kelime · Yazma · Dilbilgisi · Daha fazla) ----------
 let HTAB='home';
 function setTab(t){HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
+ {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerY()+'px'})}}
  document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));renderTab(t)}
 function renderTab(t){const ko=S.lang==='ko';
  const lb={home:L2('Ana sayfa','홈'),words:L2('Kelime','단어'),write:L2('Yazma','쓰기'),gram:L2('Dilbilgisi','문법'),more:L2('Daha fazla','더보기')};
@@ -615,6 +616,10 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (자음·모음)':'A0 · Hangıl (alfabe)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}</option>`:'');
+ {const g=$('lvGrid');if(g){const ko=S.lang==='ko',tag={SAJA:'🆓',SOKDAM:'🆓'};
+  g.innerHTML=`<button class="lvc" type="button" data-lvc="__A0"><b>${ko?'A0 · 한글':'A0 · Hangıl'}</b><small>${ko?'자음·모음':'alfabe'}</small><i><u style="width:0"></u></i></button>`+LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
+   const sn=L.trial?(L.id==='SAJA'?(ko?'사자성어':'Deyimler'):(ko?'속담':'Atasözleri')):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
+  g.querySelectorAll('[data-lvc]').forEach(b=>b.onclick=()=>{const v=b.dataset.lvc;if(v==='__A0'){openHangul();return}S.lv=v;S.unit='all';save();renderHome()})}}
  {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. Tam paket yakında 🔒`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 전체 버전은 곧 공개 🔒`):''}}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
  {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
@@ -2108,7 +2113,7 @@ function waterCheer(){
   const sp=document.createElement('div');sp.className='wspark';sp.style.left=(cx-60)+'px';sp.style.top=(top-10)+'px';sp.innerHTML='<i></i><i></i><i></i><i></i>';hab.append(sp);wTimer.push(setTimeout(()=>sp.remove(),1400))},2300));
 }
 function cheer(tap,line){
- const b=$('cheer'),h=$('home'),m=$('mascot');if(!b||h.hidden||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
+ const b=$('cheer'),h=$('home'),m=$('mascot');if(!b||h.hidden||(typeof HTAB!=='undefined'&&HTAB!=='home')||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
  let ko,tr,act;
  if(tap){let i;do i=Math.floor(Math.random()*TAPS.length);while(i===tpLast&&TAPS.length>1);tpLast=i;[ko,tr,act]=TAPS[i]}
  else{let i;do i=Math.floor(Math.random()*CHEERS.length);while(i===chLast&&CHEERS.length>1);chLast=i;[ko,tr]=CHEERS[i];act=M_ACTS[Math.floor(Math.random()*M_ACTS.length)]}
@@ -2119,12 +2124,13 @@ function cheer(tap,line){
  else if(!tap&&!line&&hmInviteOn()){inv=invH=true;[ko,tr,act]=['풍선이 날 기다려! 오늘의 덩이맨 할래?','Balonlar beni bekliyor! Bugünün Deongi oyununu oynayalım mı?','excited']}
  ko=ko.split('{N}').join(PN());tr=tr.split('{N}').join(PN());
  b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">${invH?'🎈':'📜'} ${L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);b.classList.toggle('hm',invH);
- b.style.bottom=cheerY()+'px';
+ b.style.bottom=cheerY()+'px';requestAnimationFrame(()=>{b.style.bottom=cheerY()+'px'});
  b.classList.remove('show');void b.offsetWidth;b.classList.add('show');mAct(act);
  clearTimeout(chHide);chHide=setTimeout(()=>b.classList.remove('show'),inv?9500:6000);
 }
 $('cheer').addEventListener('click',e=>{e.stopPropagation();const c=$('cheer');if(c.classList.contains('hm')&&!hmDone()){c.classList.remove('show','dq','hm');hmEnter($('cheer'));return}if(c.classList.contains('dq')&&!dqDone()){c.classList.remove('show','dq');openScroll();return}cheer(true)});
 setInterval(()=>{if(!document.hidden&&!$('cheer').classList.contains('show'))cheer()},10000);
+window.addEventListener('resize',()=>{const c=$('cheer');if(c&&c.classList.contains('show'))requestAnimationFrame(()=>{c.style.bottom=cheerY()+'px'})});
 
 // ---------- isim etiketi + isim değiştirme ----------
 function renderNameTag(){const b=$('nameTag');if(!b)return;$('cName').textContent=PN();b.classList.toggle('new',!S.named);$('ntHint').textContent=t('nmHint');b.setAttribute('aria-label',t('nmEdit')+': '+PN())}
