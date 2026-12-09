@@ -564,6 +564,43 @@ setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').
 // ---------- ana sayfa ----------
 const curLevel=()=>lvById(S.lv);
 function pool(){const L=curLevel();return S.unit==='all'?L.words:(L.units.find(u=>u.key===S.unit)||{words:L.words}).words}
+// ---------- alt sekmeler (Ana sayfa · Kelime · Yazma · Dilbilgisi · Daha fazla) ----------
+let HTAB='home';
+function setTab(t){HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
+ document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));renderTab(t)}
+function renderTab(t){const ko=S.lang==='ko';
+ const lb={home:L2('Ana sayfa','홈'),words:L2('Kelime','단어'),write:L2('Yazma','쓰기'),gram:L2('Dilbilgisi','문법'),more:L2('Daha fazla','더보기')};
+ document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.querySelector('span').textContent=lb[b.dataset.tab]);
+ if(t==='home'){const L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Kaldığın yerden devam et','이어서 공부하기'))}</b><small>${esc(nm)} · ${esc(t2quiz())}</small></span><span class="arr">›</span>`}
+ if(t==='words')$('hpWordsH').textContent=L2('Kelime çalış','단어 공부');
+ if(t==='write'){yzTopics($('tabWrite'),()=>renderTab('write'))}
+ if(t==='gram'){const it=(i,b,s)=>`<div class="mitem lock"><span class="mi">${i}</span><span><b>${b}</b><small>${s}</small></span><span class="tag">🔒 ${L2('Yakında','곧 공개')}</span></div>`;
+  $('tabGram').innerHTML=`<h2 class="hph">${L2('Dilbilgisi','문법')}</h2><p class="ysub" style="margin:0 2px 4px">${L2('Kısa ve oyun gibi dilbilgisi paketleri hazırlanıyor.','짧고 게임처럼 푸는 문법 팩을 준비하고 있어요.')}</p><div class="mlist">
+   ${it('🔗',L2('Bağlaçlar: -아/어서 · -(으)니까','연결 어미: -아/어서 · -(으)니까'),L2('Sebep ve sıra bildiren yapılar','이유와 순서를 나타내는 표현'))}
+   ${it('🏷️',L2('Ekler: 은/는 · 이/가 · 을/를','조사: 은/는 · 이/가 · 을/를'),L2('En çok karıştırılan ekler','가장 헷갈리는 조사'))}
+   ${it('⏰',L2('Zamanlar: geçmiş · gelecek','시제: 과거 · 미래'),L2('-았/었- · -(으)ㄹ 거예요','-았/었- · -(으)ㄹ 거예요'))}
+   ${it('📝',L2('TOPIK sık çıkan yapılar','TOPIK 빈출 문형'),L2('Sınavda en çok çıkanlar','시험에 자주 나오는 문형'))}</div>`}
+ if(t==='more'){const it=(id,i,b,s,tag)=>`<button class="mitem" type="button" data-mo="${id}"><span class="mi">${i}</span><span><b>${b}</b><small>${s}</small></span>${tag?`<span class="tag">${tag}</span>`:''}</button>`;
+  $('tabMore').innerHTML=`<h2 class="hph">${L2('Daha fazla','더보기')}</h2><p class="msec">${L2('Oyunlar','게임')}</p><div class="mlist">
+   ${it('hman','🎈',L2("Deongi'yi Kurtar",'덩이맨'),L2('Her gün bir kelime','매일 단어 하나'))}
+   ${it('daily','📜',L2('Günün sorusu','오늘의 퀴즈'),L2('Her gün yeni bir soru','매일 새 문제'))}</div>
+   <p class="msec">${L2('Özel bölümler','특별 코너')}</p><div class="mlist">
+   ${it('a0','ㄱ',L2('Hangıl (alfabe)','한글 (자음·모음)'),L2('Harfler ve sesler','글자와 소리'))}
+   ${it('HANJA','漢',L2('Hanca','한자'),L2('400 Hanca','한자 400자'))}
+   ${it('SAJA','四',L2('Deyimler (사자성어)','사자성어'),L2('Dört heceli deyimler','네 글자 사자성어'),'🆓 '+L2('Deneme','체험'))}
+   ${it('SOKDAM','💬',L2('Atasözleri (속담)','속담'),L2('Kore atasözleri','한국 속담'),'🆓 '+L2('Deneme','체험'))}</div>
+   <p class="msec">${L2('Diğer','기타')}</p><div class="mlist">
+   ${it('prog','📊',L2('İlerleme tablom','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
+   ${it('book','📖',L2('Bitki ansiklopedisi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
+   ${it('msg','✉️',L2('Duyurular','공지'),L2('Yenilikler ve haberler','업데이트와 소식'))}
+   ${it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, dil, hesap','소리, 언어, 계정'))}</div>`;
+  $('tabMore').querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo;
+   const click=id=>{const x=$(id);if(x)x.click()};
+   if(m==='hman')click('bHman');else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');
+   else if(LEVELS.some(L=>L.id===m)){S.lv=m;S.unit='all';save();HTAB='words';renderHome()}})}}
+function t2quiz(){return L2('Test','테스트')}
+document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('hCont').onclick=()=>$('bStart').click();
 function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  const L=S.level,b=xpStart(L+1);let a=xpStart(L);if(S.xp<a)a=xpStart(levelOf(S.xp));
  $('mascot').innerHTML=art();
@@ -583,6 +620,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
  renderDayPill();fbLabels();goalHomeCheer();renderScrollBtn();renderHmBtn();
  if(dqInviteOn()||hmInviteOn())setTimeout(()=>{if(!$('home').hidden&&!$('cheer').classList.contains('show'))cheer()},1400);
+ setTab(HTAB);
 }
 $('selLv').onchange=e=>{if(e.target.value==='__A0'){e.target.value=S.lv;openHangul();return}S.lv=e.target.value;S.unit='all';save();renderHome()};
 // ---------- A0 · Hangul: harfler, sesler ve örnek kelimeler ----------
@@ -1365,19 +1403,20 @@ const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아�
  {id:'home',pic:'#home',ko:'집',tr:'Ev',w:[['집','ev'],['방','oda'],['문','kapı'],['창문','pencere'],['침대','yatak'],['의자','sandalye'],['책상','çalışma masası'],['식탁','yemek masası'],['소파','kanepe'],['냉장고','buzdolabı'],['텔레비전','televizyon'],['시계','saat'],['거울','ayna'],['컵','bardak'],['접시','tabak'],['숟가락','kaşık'],['젓가락','yemek çubuğu'],['화장실','tuvalet, banyo'],['부엌','mutfak'],['열쇠','anahtar']]},
  {id:'school',pic:'#school',ko:'학교',tr:'Okul',w:[['학교','okul'],['선생님','öğretmen'],['학생','öğrenci'],['친구','arkadaş'],['교실','sınıf'],['수업','ders'],['책','kitap'],['공책','defter'],['연필','kurşun kalem'],['볼펜','tükenmez kalem'],['지우개','silgi'],['가방','çanta'],['숙제','ödev'],['시험','sınav'],['사전','sözlük'],['칠판','yazı tahtası'],['질문','soru'],['대답','cevap'],['한국어','Korece'],['도서관','kütüphane']]},
  {id:'nature',pic:'#nature',ko:'날씨·자연',tr:'Hava ve Doğa',w:[['날씨','hava durumu'],['해','güneş'],['달','ay'],['별','yıldız'],['하늘','gökyüzü'],['구름','bulut'],['비','yağmur'],['눈','kar'],['바람','rüzgâr'],['무지개','gökkuşağı'],['산','dağ'],['바다','deniz'],['강','nehir'],['나무','ağaç'],['꽃','çiçek'],['돌','taş'],['봄','ilkbahar'],['여름','yaz'],['가을','sonbahar'],['겨울','kış']]}];
-function startYaz(){const ko=S.lang==='ko';YZ=null;show('yaz');$('yBody').hidden=true;$('yEnd').hidden=false;$('yCount').textContent='';$('yProg').style.width='0%';
- $('yEnd').innerHTML=`<div class="hcard ytopics"><h3>${ko?'주제 고르기':'Konu seç'}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써요 ✍️':'Kelimeyi gri harflerin üzerinden yaz ✍️'}</p>
+function startYaz(){YZ=null;show('yaz');$('yBody').hidden=true;$('yEnd').hidden=false;$('yCount').textContent='';$('yProg').style.width='0%';yzTopics($('yEnd'),startYaz)}
+function yzTopics(el,again){const ko=S.lang==='ko';
+ el.innerHTML=`<div class="hcard ytopics"><h3>${ko?'주제 고르기':'Konu seç'}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써요 ✍️':'Kelimeyi gri harflerin üzerinden yaz ✍️'}</p>
   <p class="ytip">${standalone?(ko?'✍️ 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'✍️ Tablet ve kalemle daha rahat yazarsın'):(ko?'📱↔️ 폰을 가로로 돌리거나 태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'📱↔️ Telefonu yan çevirirsen ya da tablet ve kalem kullanırsan daha rahat yazarsın')}</p>
   <div class="ytabs"><button type="button" data-ytab="free" class="${YZTAB==='free'?'on':''}">${ko?'무료':'Ücretsiz'}</button><button type="button" data-ytab="prem" class="${YZTAB==='prem'?'on':''}">⭐ ${ko?'프리미엄':'Premium'}</button></div>
   ${YZTAB==='free'?`<div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
   :`<div class="ytgrid">${YZT_P.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">四</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>🆓 ${ko?`무료 체험 ${tp.trial}개`:`Ücretsiz deneme · ${tp.trial}`}</small></button>`).join('')}
    <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm deyimler'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
    <p class="ysub" style="margin-top:8px">${ko?'그림을 보며 사자성어의 뜻을 익히고 따라 써요 ✍️':'Resme bakarak deyimin anlamını öğren ve yaz ✍️'}</p>`}</div>`;
- $('yEnd').querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;startYaz()});
- $('yEnd').querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt))}
+ el.querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;again()});
+ el.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt))}
 function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id===id);if(!tp)return;
  const list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>({id:'yz_'+k,ko:k,tr:m,hz})));
- YZ={list,i:0,stage:0,score:0,topic:tp};const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
+ YZ={list,i:0,stage:0,score:0,topic:tp};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
 function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(140,Math.round(r.height))}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
@@ -1438,7 +1477,7 @@ function yzFinish(){const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg
   <p>${ko?`${n}개 중 ${sc}개를 썼어요 · +${sc} 양분`:`${n} kelimeden ${sc} tanesini yazdın · +${sc} besin`}</p>
   <div class="ywords">${YZ.list.map(w=>`<span lang="ko">${esc(sayText(w))}</span>`).join('')}</div></div>
   <div class="hbtns"><button class="secondary" type="button" id="yAgain">${ko?'다시 하기':'Yeniden'}</button><button class="secondary" type="button" id="yTopics">${ko?'주제':'Konular'}</button><button class="primary" type="button" id="yHome">${ko?'로비로':'Lobiye dön'}</button></div>`;
- $('yAgain').onclick=()=>startYazTopic(YZ.topic.id);$('yHome').onclick=()=>{YZ=null;show('home');renderHome()};$('yTopics').onclick=startYaz}
+ $('yAgain').onclick=()=>startYazTopic(YZ.topic.id);$('yHome').onclick=()=>{YZ=null;show('home');renderHome()};$('yTopics').onclick=()=>{YZ=null;HTAB='write';show('home');renderHome()}}
 // X: her zaman doğrudan lobiye (yazılan kelimelerin besini korunur)
 $('yQuit').onclick=()=>{if(YZ&&YZ.score&&$('yEnd').hidden){gain(YZ.score);played=true;save()}YZ=null;show('home');renderHome()};
 $('yClear').onclick=()=>{if(!YZ||!YZ.cur)return;YZ.cur.inked=false;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map(()=>false);yzDrawGuide();$('yFb').className='hfb'};
@@ -1758,6 +1797,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.85','2026-12-09',{tr:['Yeni düzen: alt sekmeler (Ana sayfa · Kelime · Yazma · Dilbilgisi · Daha fazla). Deongi ana sayfada büyük kaldı, dilbilgisi paketleri yakında'],ko:['새 화면 구성: 하단 탭 (홈 · 단어 · 쓰기 · 문법 · 더보기). 홈은 덩이 화면을 크게, 문법 팩은 곧 공개']}],
  ['9.84','2026-12-09',{tr:["Yazma: Ücretsiz / Premium sekmeleri. Premium'da deyim (사자성어) yazma — 3 ücretsiz deneme, resimli"],ko:['쓰기: 무료/프리미엄 탭. 프리미엄에 그림과 함께 사자성어 쓰기 무료 체험 3개']}],
  ['9.83','2026-12-09',{tr:["Yeni: Deyimler (사자성어) ve atasözleri (속담) için ayrı ücretsiz deneme bölümleri (10 + 10)"],ko:['새 기능: 사자성어, 속담 무료 체험 (각 10개, 따로 분리)']}],
  ['9.82','2026-12-09',{tr:["A1–A2 artık tam 1500 kelime: ulaşım araçları, bağlaçlar ve yeni temel kelimeler eklendi (Aslı)"],ko:['A1–A2 1500개 완성: 교통수단, 접속 표현, 기초 단어 추가(Aslı)']}],
@@ -2782,6 +2822,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
   if(vis('guide')){try{closeGuide()}catch(e){$('guide').hidden=true}return true}
   for(const [m,b] of MCL)if(vis(m)){const bt=b&&$(b);if(bt)bt.click();else $(m).hidden=true;return true}
   if(vis('mBack')){$('mBack').hidden=true;return true}
+  if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab('home');return true}
   for(const [sc,b] of SCR)if(vis(sc)){const go=()=>{const bt=$(b);if(bt)bt.click();else{show('home');renderHome()}};
    if(sc==='result')go();else askHome(go);return true}
   return false}
