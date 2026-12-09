@@ -1077,7 +1077,7 @@ function buildQueue(){
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
  const q=pool().slice().sort((x,y)=>score(x)-score(y)).slice(0,S.size||Infinity);
  // tekrar zamanı gelmiş 1–2 yanlış kelime normal teste de karışır (다시 만나기)
- const due=shuffle(dueIds().map(id=>BYID.get(id)).filter(w=>w&&!q.includes(w))).slice(0,q.length>=8?2:1);
+ const due=shuffle(dueIds().map(id=>BYID.get(id)).filter(w=>w&&(w.grp||(w.parent&&w.parent.grp))===S.lv&&!q.includes(w))).slice(0,q.length>=8?2:1);
  mixNext=new Set();if(due.length&&q.length>3){q.splice(q.length-due.length,due.length,...due);mixNext=new Set(due.map(w=>w.id))}
  return shuffle(q);
 }
@@ -2036,7 +2036,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.89','2026-12-10',{tr:['Testte kelime artık kendiliğinden okunmuyor; dinlemek için 🔊 düğmesine dokun (istersen Ayarlar → Kelimeyi otomatik oku)'],ko:['퀴즈에서 단어를 자동으로 읽지 않아요. 🔊 버튼을 눌러 들어요 (설정 → 단어 자동 읽기에서 다시 켤 수 있어요)']}],
+ ['9.89','2026-12-10',{tr:['Tekrar kelimeleri artık yalnızca kendi bölümünün testine karışıyor (ör. Atasözleri testinde Hanca çıkmaz)','Testte kelime artık kendiliğinden okunmuyor; dinlemek için 🔊 düğmesine dokun (istersen Ayarlar → Kelimeyi otomatik oku)'],ko:['복습 단어는 같은 단계 퀴즈에만 섞여요 (예: 속담 퀴즈에 한자가 나오지 않아요)','퀴즈에서 단어를 자동으로 읽지 않아요. 🔊 버튼을 눌러 들어요 (설정 → 단어 자동 읽기에서 다시 켤 수 있어요)']}],
  ['9.88','2026-12-10',{tr:['Dilbilgisi sekmesi açıldı: ilk 3 yapı ücretsiz (이에요/예요 · 은/는 · 이/가)','Her konu için kısa açıklama ve 4 oyun: ⚡ Hızlı tur, 🧩 Boşluğu doldur, 🧱 Cümle kur, ⭕ Doğru mu?','Karışık 10 soruda yıldız topla; tam paket (234 yapı) yakında'],ko:['문법 탭 오픈: 처음 3개 무료 (이에요/예요 · 은/는 · 이/가)','문법마다 짧은 설명과 게임 4종: ⚡ 스피드, 🧩 빈칸 채우기, 🧱 문장 만들기, ⭕ OX','섞어서 10문제로 별 모으기, 전체 팩(234개)은 곧 공개']}],
  ['9.87','2026-12-10',{tr:['Atasözleri yenilendi: 5 ücretsiz atasözü, Deongi resimleri ve örnek cümlelerle (tam pakette 142)'],ko:['속담 개편: 무료 5개, 덩이 그림과 예문 (전체 버전 142개)']}],
  ['9.86','2026-12-10',{tr:['Yeni görünüm: alt sekmeler düzenlendi, deyim resimleri yenilendi (Deongi ile), yazma ekranı sadeleşti'],ko:['화면 정리: 하단 탭 다듬기, 사자성어 그림 새로 그림(덩이 등장), 쓰기 화면 깔끔하게']}],
