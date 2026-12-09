@@ -2803,7 +2803,7 @@ function stEnd(){if(!STR)return;clearInterval(stTy);stTy=null;const d=STR.done;S
 $('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}const l=e.target.closest('[data-sl]');if(l){stLang=l.dataset.sl;stApplyLang();stShow(STR.i,true);return}if(e.target.closest('#stGoB')){stEnd();return}stNext()});
 document.addEventListener('keydown',e=>{if(!STR||$('story').hidden)return;if(e.key==='Escape')stEnd();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();stNext()}});
 $('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol')openGramReview();else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null);offerRestore()},550)}
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null);offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
@@ -3118,6 +3118,7 @@ $('chNo').onclick=()=>{$('mCh').hidden=true;chIn=null};
 async function chFromHash(){const m=location.hash.match(/^#c(h?)=([\w.~-]+)/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  try{const p=m[1]?await chDecode(m[2]):chUnshort(m[2]);if(p&&Array.isArray(p.ids)&&p.ids.length){chIn=p;chOffer()}}catch(e){}}
 window.addEventListener('hashchange',chFromHash);if(chPending){try{closeIntro()}catch(e){}}chFromHash();
+if(location.hash==='#gramkontrol'){try{closeIntro()}catch(e){}} // Aslı'nın kontrol bağlantısı: giriş ekranı beklemeden doğrudan açılır
 
 // ---------- 내 덩이 카드 (Deongi kartım) ----------
 function meLabel(){return L2('🪪 Deongi kartımı paylaş','🪪 내 덩이 카드 자랑하기')}
