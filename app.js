@@ -20,7 +20,7 @@ const LEVELS=(window.LEVELS||[]).map(L=>{
   if(!unit){unit={key:'1',words:[]};units.push(unit)}
   let id;const mx=ko.match(/^(.+)#(\d+)$/);
   if(mx){ko=mx[1];id=L.id+':'+ko+'#'+mx[2]}else{const base=L.id+':'+ko;seenKo[base]=(seenKo[base]||0)+1;id=seenKo[base]>1?base+'#'+seenKo[base]:base}n++;
-  const w={id,ko,tr,lv:L.id,unit:unit.key,ui:units.length-1,verb:isVerb(tr),hanja:!!L.hanja,note,pairs:[]};
+  const w={id,ko,tr,lv:L.id,unit:unit.key,ui:units.length-1,verb:isVerb(tr),hanja:!!L.hanja,note,pairs:[]};if(L.hzCol){w.hz=note;w.note=''}
   w.pairs=ps.split(';').map(x=>x.trim()).filter(Boolean).map((p,j)=>{const k=p.indexOf('=');const pt=p.slice(k+1).trim();return {id:id+'~'+j,ko:p.slice(0,k).trim(),tr:pt,parent:w,verb:isVerb(pt)}}).filter(p=>p.ko&&p.tr);
   unit.words.push(w);words.push(w);
  }
@@ -1084,7 +1084,7 @@ function renderQuestionText(){
  else if(state.kind==='ch'){k.textContent=L2('⚔️ Meydan okuma','⚔️ 도전장')+' · '+lvName;k.className='qkind'}
  else{k.textContent=(m?t('kBase'):t('kNew'))+' · '+lvName;k.className='qkind'}
  $('qIns').textContent=e.parent?t('qPair'):e.hanja?t('qHanja'):t('qWord');
- $('qWord').textContent=e.ko;$('qWord').classList.toggle('long',e.ko.length>6);
+ $('qWord').textContent=e.ko;if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
 }
 function tick(){
  if(!state||state.phase!=='q'||!$('mLv').hidden)return;
@@ -1160,7 +1160,7 @@ function renderCard(){
  $('cProg').style.width=(deck.i/deck.list.length*100)+'%';
  const base=w.parent||w;
  $('cUnit').textContent=w.parent?t('kPairRev'):`${lvById(base.grp).name} · ${t('unitN',base.unit)}`;
- $('cFront').textContent=w.ko;$('cFront').classList.toggle('long',w.ko.length>6);
+ $('cFront').textContent=w.ko;if(w.hz)$('cFront').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);$('cFront').classList.toggle('long',w.ko.length>6);
  $('cBackKo').innerHTML=`<span>${esc(w.ko)}</span><button class="say sm" data-say="${esc(w.id)}" aria-label="${esc(t('listen'))}">${SPK}</button>`;
  $('cBackTr').textContent=w.tr;
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
