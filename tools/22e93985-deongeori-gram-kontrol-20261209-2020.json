@@ -1,0 +1,902 @@
+{
+ "type": "deongi-gram-kontrol",
+ "at": "2026-12-09T17:20:33.232Z",
+ "items": [
+  {
+   "k": "g1:title",
+   "ko": "이다 · 이에요/예요",
+   "eski": "İsim cümlesi (-dır)",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:sub",
+   "ko": "“~이에요/예요”: 무엇인지, 누구인지 말하기",
+   "eski": "“…dır / …dir”: kim, ne olduğunu söyle",
+   "ok": false,
+   "yeni": "“-dır / -dir” (olmak); kim, ne olduğunu söyle",
+   "not": ""
+  },
+  {
+   "k": "g1:ex",
+   "ko": "명사 뒤에 붙어 “그것이다”를 나타내요. 마지막 글자에 받침이 있으면 이에요, 없으면 예요. 격식체는 둘 다 입니다, 반말은 이야 / 야.",
+   "eski": "Bir ismin sonuna gelir ve “o şeydir” der. Son hecede 받침 (alt ünsüz) varsa 이에요, yoksa 예요. Resmi konuşmada ikisi de 입니다, arkadaşlar arasında 이야 / 야.",
+   "ok": false,
+   "yeni": "Bir ismin sonuna gelir ve \"o şeydir\" der. Resmi dilde son hecede 받침(alt ünsüz) olsun veya olmasın 입니다; kibar/saygılı dilde 받침 varsa 이에요, yoksa 예요; samimi dilde 받침 varsa 이야, yoksa 야 kullanırız.",
+   "not": ""
+  },
+  {
+   "k": "g1:eg0",
+   "ko": "저는 회사원이에요.",
+   "eski": "Ben şirket çalışanıyım.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:eg1",
+   "ko": "이건 커피예요.",
+   "eski": "Bu kahve.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s0",
+   "ko": "저는 학생이에요.",
+   "eski": "Ben öğrenciyim.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s1",
+   "ko": "이것은 커피예요.",
+   "eski": "Bu kahve.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s2",
+   "ko": "제 친구는 가수예요.",
+   "eski": "Arkadaşım şarkıcı.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s3",
+   "ko": "우리 엄마는 의사예요.",
+   "eski": "Annem doktor.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s4",
+   "ko": "저는 터키 사람이에요.",
+   "eski": "Ben Türk’üm.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s5",
+   "ko": "그것은 제 가방이에요.",
+   "eski": "O benim çantam.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s6",
+   "ko": "여기는 병원이에요.",
+   "eski": "Burası hastane.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s7",
+   "ko": "저는 회사원입니다.",
+   "eski": "Ben şirket çalışanıyım.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s8",
+   "ko": "이 사람은 제 남편입니다.",
+   "eski": "Bu kişi benim kocam.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s9",
+   "ko": "나는 대학생이야.",
+   "eski": "Ben üniversite öğrencisiyim.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s10",
+   "ko": "이거는 내 모자야.",
+   "eski": "Bu benim şapkam.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s11",
+   "ko": "오늘은 토요일이에요.",
+   "eski": "Bugün cumartesi.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s12",
+   "ko": "제 이름은 에민이에요.",
+   "eski": "Benim adım Emin.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s13",
+   "ko": "제 동생은 간호사예요.",
+   "eski": "Kardeşim hemşire.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g1:s14",
+   "ko": "저것은 시계예요.",
+   "eski": "Şu bir saat.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:title",
+   "ko": "은/는",
+   "eski": "Konu eki",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:sub",
+   "ko": "무엇에 대해 말하는지 알려 주는 조사",
+   "eski": "Cümle “ne hakkında”?",
+   "ok": false,
+   "yeni": "Cümle \"ne hakkında?\"",
+   "not": ""
+  },
+  {
+   "k": "g2:ex",
+   "ko": "문장의 화제를 나타내요: “~로 말하자면”. 비교나 대조할 때도 써요. 받침이 있으면 은, 없으면 는.",
+   "eski": "Cümlenin konusunu gösterir: “…e gelince, … ise”. Karşılaştırma ve zıtlıkta da kullanılır. Son hecede 받침 varsa 은, yoksa 는.",
+   "ok": false,
+   "yeni": "Bir ismin sonuna gelir ve cümlenin konusunu vurgular: \"-a gelince\". Konu tanıtımı, karşılaştırma, zıtlık ve genel bilgi vermek için idealdir. Son hecede 받침 varsa 은, yoksa 는.",
+   "not": ""
+  },
+  {
+   "k": "g2:eg0",
+   "ko": "저는 터키 사람이에요.",
+   "eski": "Ben Türk’üm.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:eg1",
+   "ko": "커피는 좋아요. 우유는 싫어요.",
+   "eski": "Kahveyi severim. Sütü sevmem.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s0",
+   "ko": "저는 학생이에요.",
+   "eski": "Ben öğrenciyim.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s1",
+   "ko": "제 이름은 아이셰예요.",
+   "eski": "Benim adım Ayşe.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s2",
+   "ko": "오늘은 월요일이에요.",
+   "eski": "Bugün pazartesi.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s3",
+   "ko": "이 책은 재미있어요.",
+   "eski": "Bu kitap eğlenceli.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s4",
+   "ko": "사과는 맛있어요.",
+   "eski": "Elma lezzetli.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s5",
+   "ko": "서울은 커요.",
+   "eski": "Seul büyük.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s6",
+   "ko": "우리 집은 작아요.",
+   "eski": "Bizim ev küçük.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s7",
+   "ko": "고양이는 귀여워요.",
+   "eski": "Kedi sevimli.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s8",
+   "ko": "커피는 뜨거워요.",
+   "eski": "Kahve sıcak.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s9",
+   "ko": "제 친구는 한국 사람이에요.",
+   "eski": "Arkadaşım Koreli.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s10",
+   "ko": "한국어는 재미있어요.",
+   "eski": "Korece eğlenceli.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s11",
+   "ko": "동생은 키가 커요.",
+   "eski": "Kardeşim uzun boylu.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s12",
+   "ko": "수박은 비싸요.",
+   "eski": "Karpuz pahalı.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g2:s13",
+   "ko": "바다는 파래요.",
+   "eski": "Deniz mavi.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:title",
+   "ko": "이/가",
+   "eski": "Özne eki",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:sub",
+   "ko": "“누가? 무엇이?”의 답이 되는 조사",
+   "eski": "“Kim? Ne?” sorusunun cevabı",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:ex",
+   "ko": "동작을 하는 사람이나 상태의 주체를 나타내요. 새 정보, “누가? 무엇이?”의 답이에요. 있다 / 없다와 자주 써요. 받침이 있으면 이, 없으면 가. 주의: 저 → 제가, 나 → 내가, 누구 → 누가.",
+   "eski": "Eylemi yapanı ya da durumu yaşayanı gösterir; yeni bilgi ve “kim? ne?” sorusunun cevabıdır. 있다 / 없다 ile çok kullanılır. Son hecede 받침 varsa 이, yoksa 가. Dikkat: 저 → 제가, 나 → 내가, 누구 → 누가.",
+   "ok": false,
+   "yeni": "Eylemi yapanı ya da durumu belirten özneyi gösterir; yeni bilgi ve \"kim?, ne?\" sorusunun cevabıdır. 있다 / 없다 ile çok kullanılır. Son hecede 받침 varsa 이, yoksa 가. \nDikkat: 저 → 제가, 나 → 내가, 누구 → 누가",
+   "not": ""
+  },
+  {
+   "k": "g3:tip",
+   "ko": "은/는? 이/가? 화제를 말할 땐 은/는, 새 정보나 “누가/무엇이”의 답을 강조할 땐 이/가.",
+   "eski": "은/는 mi, 이/가 mı? Konudan bahsediyorsan 은/는; yeni bilgiyi, “kim / ne” cevabını vurguluyorsan 이/가.",
+   "ok": false,
+   "yeni": "은/는 mı, 이/가 mı? Cümlenin konusunu vurguluyorsan 은/는, cümlenin öznesini vurguluyorsan 이/가",
+   "not": ""
+  },
+  {
+   "k": "g3:eg0",
+   "ko": "가방이 있어요.",
+   "eski": "Çanta var.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:eg1",
+   "ko": "누가 왔어요? — 민수가 왔어요.",
+   "eski": "Kim geldi? — Minsu geldi.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s0",
+   "ko": "가방이 있어요.",
+   "eski": "Çanta var.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s1",
+   "ko": "저기 고양이가 있어요.",
+   "eski": "Orada bir kedi var.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s2",
+   "ko": "돈이 없어요.",
+   "eski": "Param yok.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s3",
+   "ko": "시간이 없어요.",
+   "eski": "Vaktim yok.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s4",
+   "ko": "민수가 왔어요.",
+   "eski": "Minsu geldi.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s5",
+   "ko": "비가 와요.",
+   "eski": "Yağmur yağıyor.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s6",
+   "ko": "배가 고파요.",
+   "eski": "Karnım aç.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s7",
+   "ko": "머리가 아파요.",
+   "eski": "Başım ağrıyor.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s8",
+   "ko": "눈이 와요.",
+   "eski": "Kar yağıyor.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s9",
+   "ko": "김치가 맛있어요.",
+   "eski": "Kimchi lezzetli.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s10",
+   "ko": "다리가 아파요.",
+   "eski": "Bacağım ağrıyor.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s11",
+   "ko": "동생이 있어요.",
+   "eski": "Kardeşim var.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s12",
+   "ko": "전화가 왔어요.",
+   "eski": "Telefon geldi (biri aradı).",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:s13",
+   "ko": "지갑이 없어요.",
+   "eski": "Cüzdan yok.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:ox0",
+   "ko": "제가 할게요.",
+   "eski": "Ben yaparım.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:ox1",
+   "ko": "내가 먼저 갈게.",
+   "eski": "Önce ben gideyim.",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "g3:ox2",
+   "ko": "누가 왔어요?",
+   "eski": "Kim geldi?",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:학생",
+   "ko": "학생",
+   "eski": "öğrenci",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:의사",
+   "ko": "의사",
+   "eski": "doktor",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:선생님",
+   "ko": "선생님",
+   "eski": "öğretmen",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:가수",
+   "ko": "가수",
+   "eski": "şarkıcı",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:회사원",
+   "ko": "회사원",
+   "eski": "şirket çalışanı",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:친구",
+   "ko": "친구",
+   "eski": "arkadaş",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:사과",
+   "ko": "사과",
+   "eski": "elma",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:커피",
+   "ko": "커피",
+   "eski": "kahve",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:물",
+   "ko": "물",
+   "eski": "su",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:책",
+   "ko": "책",
+   "eski": "kitap",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:가방",
+   "ko": "가방",
+   "eski": "çanta",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:우유",
+   "ko": "우유",
+   "eski": "süt",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:고양이",
+   "ko": "고양이",
+   "eski": "kedi",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:강아지",
+   "ko": "강아지",
+   "eski": "köpek yavrusu",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:경찰",
+   "ko": "경찰",
+   "eski": "polis",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:요리사",
+   "ko": "요리사",
+   "eski": "aşçı",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:간호사",
+   "ko": "간호사",
+   "eski": "hemşire",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:배우",
+   "ko": "배우",
+   "eski": "oyuncu",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:대학생",
+   "ko": "대학생",
+   "eski": "üniversite öğrencisi",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:의자",
+   "ko": "의자",
+   "eski": "sandalye",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:시계",
+   "ko": "시계",
+   "eski": "saat",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:우산",
+   "ko": "우산",
+   "eski": "şemsiye",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:연필",
+   "ko": "연필",
+   "eski": "kurşun kalem",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:바다",
+   "ko": "바다",
+   "eski": "deniz",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:산",
+   "ko": "산",
+   "eski": "dağ",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:빵",
+   "ko": "빵",
+   "eski": "ekmek",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:김치",
+   "ko": "김치",
+   "eski": "kimchi",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:집",
+   "ko": "집",
+   "eski": "ev",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:엄마",
+   "ko": "엄마",
+   "eski": "anne",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:아빠",
+   "ko": "아빠",
+   "eski": "baba",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:한국어",
+   "ko": "한국어",
+   "eski": "Korece",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:바나나",
+   "ko": "바나나",
+   "eski": "muz",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:딸기",
+   "ko": "딸기",
+   "eski": "çilek",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:수박",
+   "ko": "수박",
+   "eski": "karpuz",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:컴퓨터",
+   "ko": "컴퓨터",
+   "eski": "bilgisayar",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:지갑",
+   "ko": "지갑",
+   "eski": "cüzdan",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:모자",
+   "ko": "모자",
+   "eski": "şapka",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:신발",
+   "ko": "신발",
+   "eski": "ayakkabı",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:교실",
+   "ko": "교실",
+   "eski": "sınıf",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:병원",
+   "ko": "병원",
+   "eski": "hastane",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:학교",
+   "ko": "학교",
+   "eski": "okul",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:도서관",
+   "ko": "도서관",
+   "eski": "kütüphane",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:라면",
+   "ko": "라면",
+   "eski": "ramen",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:기차",
+   "ko": "기차",
+   "eski": "tren",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:비행기",
+   "ko": "비행기",
+   "eski": "uçak",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:공원",
+   "ko": "공원",
+   "eski": "park",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:남편",
+   "ko": "남편",
+   "eski": "koca",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:아내",
+   "ko": "아내",
+   "eski": "eş (kadın)",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:동생",
+   "ko": "동생",
+   "eski": "küçük kardeş",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  },
+  {
+   "k": "n:나무",
+   "ko": "나무",
+   "eski": "ağaç",
+   "ok": true,
+   "yeni": "",
+   "not": ""
+  }
+ ]
+}
