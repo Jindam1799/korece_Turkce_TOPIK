@@ -2564,6 +2564,19 @@ function speak(text,force){
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
+ {id:'dec10-plan',date:'2026-12-10',tag:'news',
+  tr:{t:'Yenilikler, ücretli bölümler ve kayıt yedeği 💚',b:`<p>Bugün Deongi'ye <b>dilbilgisi</b>, <b>dört heceli deyimler (사자성어)</b>, <b>yazma pratiği</b> gibi birçok yeni özellik geldi! 🌱</p>
+<p>Aslında hepsini ücretsiz sunmak isterdik, ancak Google Play'in komisyon ücretleri nedeniyle bazı özellikleri ücretli yapmak zorunda kalacağız. Bunun için gerçekten özür dileriz. 🙏 Uygulamaya ileride <b>reklam</b> da eklenebilir.</p>
+<ul><li><b>A1'den C2'ye ve TOPIK I kelime çalışması ücretsiz kalmaya devam edecek!</b> 💚</li><li>Dilbilgisi, yazma ve deyimlerin bazı bölümlerini ücretsiz deneyebileceksiniz.</li></ul>
+<p><b>⚠️ Kaydını şimdi yedekle!</b> Uygulama yakında yeni sürüme geçecek ve bu sırada ilerleme kaydın <b>sıfırlanabilir</b>. Kaybolmaması için:</p>
+<ul><li>⚙️ Ayarlar → Hesap → <b>☁️ Google ile kaydet</b> (en kolayı)</li><li>ya da ⚙️ Ayarlar → İlerleme yedeği → <b>💾 Yedekle · Yükle</b> (dosya ya da kod)</li></ul>
+<p>Bizi takipte kalın, teşekkür ederiz! 😊</p>`},
+  ko:{t:'업데이트, 유료 기능, 기록 백업 안내 💚',b:`<p>오늘 한국어 공부 앱 덩이에 <b>문법</b>, <b>사자성어</b>, <b>쓰기 연습</b> 등 많은 기능이 업데이트되었어요! 🌱</p>
+<p>모두 무료로 공개하고 싶지만, 구글 플레이 수수료 문제로 몇몇 기능은 유료로 해야 할 것 같아요. 죄송합니다. 🙏 앞으로 앱에 <b>광고</b>가 들어갈 수도 있어요.</p>
+<ul><li><b>A1~C2와 TOPIK Ⅰ 단어 공부는 계속 무료예요!</b> 💚</li><li>문법, 쓰기, 사자성어의 일부는 무료 체험할 수 있어요.</li></ul>
+<p><b>⚠️ 지금 기록을 백업해 주세요!</b> 앱이 곧 새 버전으로 바뀌는데, 이때 학습 기록이 <b>초기화될 수 있어요</b>. 기록을 지키려면:</p>
+<ul><li>⚙️ 설정 → 계정 → <b>☁️ Google로 기록 저장</b> (가장 쉬워요)</li><li>또는 ⚙️ 설정 → 기록 백업 → <b>💾 백업 · 불러오기</b> (파일 또는 코드)</li></ul>
+<p>기대해 주세요. 감사합니다! 😊</p>`}},
  {id:'cloud-save',date:'2026-12-08',tag:'news',only:()=>!!(window.SITE_CONFIG&&SITE_CONFIG.cloudLive),
   tr:{t:'Yeni: Kaydını Google hesabında sakla ☁️',b:`<p>Artık <b>Google hesabınla</b> giriş yapıp kaydını saklayabilirsin. Telefonunu değiştirsen ya da uygulamayı yeniden yüklesen de kaldığın yerden devam edersin.</p><p><b>Nasıl?</b> ⚙️ Ayarlar → Hesap → <b>☁️ Google ile kaydet</b></p><ul><li>Giriş yapmak <b>isteğe bağlıdır</b>; girmeden de her şeyi kullanabilirsin.</li><li>Telefonundaki kayıt silinmez, hesabınla birleşir.</li><li>Hesabını aynı menüden istediğin zaman silebilirsin.</li></ul><p><small>18 yaşından küçüksen önce velinden izin al. Ayrıntılar: <a href="privacy.html" target="_blank" rel="noopener">Gizlilik Politikası</a></small></p>`},
   ko:{t:'새 기능: Google 계정에 기록 저장 ☁️',b:`<p>이제 <b>Google 계정</b>으로 로그인해서 기록을 저장할 수 있어요. 폰을 바꾸거나 앱을 다시 설치해도 이어서 할 수 있어요.</p><p><b>방법:</b> ⚙️ 설정 → 계정 → <b>☁️ Google로 기록 저장</b></p><ul><li>로그인은 <b>선택</b>이에요. 로그인하지 않아도 모든 기능을 쓸 수 있어요.</li><li>폰에 있던 기록은 지워지지 않고 계정 기록과 합쳐져요.</li><li>같은 메뉴에서 언제든지 계정을 삭제할 수 있어요.</li></ul><p><small>18세 미만이면 먼저 보호자에게 허락을 받아 주세요. 자세한 내용: <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></small></p>`}},
