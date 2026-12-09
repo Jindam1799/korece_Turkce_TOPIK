@@ -1371,8 +1371,7 @@ function startYaz(){const ko=S.lang==='ko';YZ=null;show('yaz');$('yBody').hidden
   <div class="ytabs"><button type="button" data-ytab="free" class="${YZTAB==='free'?'on':''}">${ko?'무료':'Ücretsiz'}</button><button type="button" data-ytab="prem" class="${YZTAB==='prem'?'on':''}">⭐ ${ko?'프리미엄':'Premium'}</button></div>
   ${YZTAB==='free'?`<div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
   :`<div class="ytgrid">${YZT_P.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">四</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>🆓 ${ko?`무료 체험 ${tp.trial}개`:`Ücretsiz deneme · ${tp.trial}`}</small></button>`).join('')}
-   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm deyimler'}</b><small>${ko?'곧 공개':'Yakında'}</small></div>
-   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'속담 쓰기':'Atasözü yazma'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
+   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm deyimler'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
    <p class="ysub" style="margin-top:8px">${ko?'그림을 보며 사자성어의 뜻을 익히고 따라 써요 ✍️':'Resme bakarak deyimin anlamını öğren ve yaz ✍️'}</p>`}</div>`;
  $('yEnd').querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;startYaz()});
  $('yEnd').querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt))}
