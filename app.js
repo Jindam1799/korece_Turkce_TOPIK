@@ -1646,11 +1646,11 @@ function crReset(){const s=CR.sc,H=CR.H;Object.assign(CR,{t:0,cam:0,v:240*Math.m
  CR.roofs.push(crRoof(-40,CR.W*.9,H*.66));while(crLast().x+crLast().w<CR.W*2)crGen();$('crQ').hidden=true;$('crP').hidden=true;CR.quiz=null;crHud()}
 function crLast(){return CR.roofs[CR.roofs.length-1]}
 function crRoof(x,w,y,o={}){const pal=['#e9d6b0','#d9b98f','#c9d6e3','#e7c3b3','#d4c3e0','#cfe0c3','#f0dcc0'];return Object.assign({x,w,y,col:pal[Math.random()*pal.length|0],win:Math.random(),ch:Math.random()<.4?Math.random():-1,dome:Math.random()<.18},o)}
-function crGen(){const s=CR.sc,H=CR.H,last=crLast(),air=2*CR.jv/CR.g,maxGap=Math.min(CR.v*air*.82,340*s),gap=90*s+Math.random()*Math.max(0,maxGap-90*s);
+function crGen(){const s=CR.sc,H=CR.H,last=crLast(),air=2*CR.jv/CR.g,maxGap=Math.min(CR.v*air*.82,340*s),gapMin=Math.min(maxGap*.9,(90+CR.t*2.2)*s),gap=gapMin+Math.random()*Math.max(0,maxGap-gapMin);
  const y=Math.min(H*.8,Math.max(H*.46,last.y+(Math.random()-.5)*H*.22));
  const big=last.st?Math.min(CR.v*air*1.55,640*s):gap;const sx2=last.x+last.w+big;
  CR.zoneIn--;
- if(!last.st&&CR.zoneIn<=0&&CR.ws.length>=4){CR.zoneIn=6+(Math.random()*3|0);CR.roofs.push(crRoof(sx2,Math.max(300*s,CR.v*1.5),Math.min(H*.74,Math.max(H*.56,y)),{st:{done:false},ch:-1,dome:false}));return}
+ if(!last.st&&CR.zoneIn<=0&&CR.ws.length>=4){CR.zoneIn=4+(Math.random()*3|0);CR.roofs.push(crRoof(sx2,Math.max(300*s,CR.v*1.5),Math.min(H*.74,Math.max(H*.56,y)),{st:{done:false},ch:-1,dome:false}));return}
  CR.roofs.push(crRoof(sx2,(170+Math.random()*230)*s,last.st?Math.max(H*.5,Math.min(H*.78,last.y+(Math.random()-.5)*H*.1)):y))}
 function crJump(){if(!CR.run||CR.over||CR.quiz)return;CR.buf=.13}
 function crRelease(){const c=CR.cat;if(c&&c.vy<-CR.jv*.42)c.vy=-CR.jv*.42}
@@ -1660,9 +1660,9 @@ function crEnd(){if(CR.endDone)return;CR.endDone=true;crMus(false);CR.run=false;
 function crFree(){if((window.SITE_CONFIG||{}).catDaily===false)return true;const c=S.cat||{};return c.day!==dayNo()}
 function crCanAd(){try{return!!(window.Ads&&Ads.canReward())}catch(e){return false}}
 function crUse(){S.cat=S.cat||{};S.cat.day=dayNo();save()}
-function crPlayBtn(ko,again){return crFree()?`<button class="primary" type="button" id="crGo">${again?(ko?'다시 ↻':'Tekrar ↻'):(ko?'시작 ▶ <small>(오늘 무료 1판)</small>':'Başla ▶ <small>(bugün 1 ücretsiz tur)</small>')}</button>`:crCanAd()?`<button class="primary" type="button" id="crAd">🎬 ${ko?'광고 보고 한 판 더':'Reklam izle, bir tur daha'}</button>`:`<button class="secondary" type="button" disabled>🌙 ${ko?'오늘 무료 판을 다 했어요 · 내일 또 만나요!':'Bugünkü ücretsiz turu oynadın · yarın yine gel!'}</button>`}
+function crPlayBtn(ko,again){return crFree()?`<button class="primary" type="button" id="crGo">${again?(ko?'다시 ↻':'Tekrar ↻'):((window.SITE_CONFIG||{}).catDaily===false?(ko?'시작 ▶':'Başla ▶'):(ko?'시작 ▶ <small>(오늘 무료 1판)</small>':'Başla ▶ <small>(bugün 1 ücretsiz tur)</small>'))}</button>`:crCanAd()?`<button class="primary" type="button" id="crAd">🎬 ${ko?'광고 보고 한 판 더':'Reklam izle, bir tur daha'}</button>`:`<button class="secondary" type="button" disabled>🌙 ${ko?'오늘 무료 판을 다 했어요 · 내일 또 만나요!':'Bugünkü ücretsiz turu oynadın · yarın yine gel!'}</button>`}
 function crOverlay(k,o){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;
- if(k==='start')ov.innerHTML=`<div class="crcard"><div class="crcat">🌬️🃏🐱</div><h3>${ko?'지붕 고양이 타르친':'Çatı Kedisi Tarçın'}</h3><p>${ko?'센 바람에 <b>덩이의 단어 카드</b>가 이스탄불 지붕 위로 날아가 버렸어요! 덩이의 친구 고양이 <b>타르친</b>이 지붕을 뛰어다니며 카드를 찾아와요.':'Sert bir rüzgâr <b>Deongi\'nin kelime kartlarını</b> İstanbul çatılarına savurdu! Deongi\'nin kedi arkadaşı <b>Tarçın</b> çatılarda koşup kartları geri getiriyor.'}</p><p>${ko?'화면을 누르면 점프 (길게 누르면 더 높이). 건물 사이 빨랫줄에서 <b>덩이</b>가 기다려요. 크게 점프하는 <b>공중에서</b> 단어를 맞히면 건너편 지붕에 아슬아슬하게 착지, 틀리면 추락!':'Zıplamak için dokun (basılı tut: daha yüksek). Bazı binaların arasında <b>Deongi</b> çamaşır ipinde bekliyor. Büyük atlayışta soruyu <b>havadayken</b> bil: doğruysa karşı çatıya son anda konarsın, yanlışsa düşersin!'}</p>
+ if(k==='start')ov.innerHTML=`<div class="crcard"><div class="crcat">🌬️🃏🐱</div><h3>${ko?'지붕 고양이 타르친':'Çatı Kedisi Tarçın'}</h3><p>${ko?'바람에 날아간 <b>덩이의 단어 카드</b>를 고양이 <b>타르친</b>이 지붕을 달리며 찾아요!':'Rüzgâr <b>Deongi\'nin kelime kartlarını</b> savurdu, <b>Tarçın</b> çatılarda koşup topluyor!'}</p><p>${ko?'터치하면 점프. 건물 사이 <b>덩이의 문제</b>를 공중에서 맞히면 아슬아슬 착지, 틀리면 추락!':'Dokun: zıpla. Binalar arasındaki <b>Deongi\'nin sorusunu</b> havada bil: doğruysa son anda konarsın, yanlışsa düşersin!'}</p>
   ${S.cat&&S.cat.best?`<p class="crbest">🏆 ${ko?'최고 기록':'Rekor'}: ${S.cat.best} m</p>`:''}${crPlayBtn(ko)}</div>`;
  else ov.innerHTML=`<div class="crcard"><div class="crdg">${typeof art==='function'?art():''}</div><h3>${o.rec&&o.m?'🏆 '+(ko?'신기록!':'Yeni rekor!'):(ko?'끝!':'Oyun bitti!')}</h3><div class="crbig">${o.m} m</div><p>${CR.fish?(ko?`타르친이 카드 <b>${CR.fish}장</b>을 찾아 줬어요! 덩이: "고마워!" 🌱`:`Tarçın <b>${CR.fish} kart</b> geri getirdi! Deongi: "Teşekkürler!" 🌱`):(ko?'카드를 찾지 못했어요. 다시 해 봐요!':'Hiç kart bulunamadı. Tekrar dene!')}</p><p class="crbest">${ko?'최고 기록':'Rekor'}: ${S.cat.best||0} m</p>
   ${crPlayBtn(ko,true)}<button class="secondary" type="button" id="crHome">${ko?'나가기':'Çık'}</button></div>`;
@@ -1788,7 +1788,7 @@ function crMid(H,s){const TW=Math.round(900*s),c=document.createElement('canvas'
   x.fillStyle='#ffd86baa';for(let yy=base-hh+12*s;yy<H;yy+=22*s)for(let xx=hx+8*s;xx<hx+hw-12*s;xx+=16*s)if(((xx+yy+i*13)|0)%5===0)x.fillRect(xx,yy,5*s,7*s);hx+=hw}
  return c}
 function crStep(dt){const s=CR.sc,H=CR.H,c=CR.cat;CR.t+=dt;const hs=Math.min(s,CR.W/520);
- CR.v=Math.min(600*hs,(240+CR.t*6)*hs);if(c.dead){c.vy+=CR.g*dt*.8;c.y+=c.vy*dt;c.rot+=dt*7;CR.cam+=CR.v*dt*.4;crFx(dt);if(c.y>H+120*s)crEnd();return}
+ CR.v=Math.min(680*hs,(260+CR.t*7)*hs);if(c.dead){c.vy+=CR.g*dt*.8;c.y+=c.vy*dt;c.rot+=dt*7;CR.cam+=CR.v*dt*.4;crFx(dt);if(c.y>H+120*s)crEnd();return}
  CR.cam+=CR.v*dt;
  while(crLast().x+crLast().w<CR.cam+CR.W*2)crGen();CR.roofs=CR.roofs.filter(r=>r.x+r.w>CR.cam-260*s);
  const wx=CR.cam+c.x;
@@ -1826,15 +1826,14 @@ function crHud(){$('crDist').textContent=Math.floor(CR.cam/(40*CR.sc))+' m';$('c
 // Deongi: iki bina arasındaki çamaşır ipinde
 function crDeongi(g,s){const ko=S.lang==='ko',X0=CR.W*.1-CR.cam,Y0=CR.H*.66-6*s;if(X0>-80*s)crDeongiAt(g,X0,Y0,s,(!CR.run||CR.t<2.6)?(ko?'타르친, 내 카드 좀 찾아 줘!':'Tarçın, kartlarımı bul!'):'',false);
  for(let i=0;i<CR.roofs.length-1;i++){const r=CR.roofs[i];if(!r.st)continue;const n=CR.roofs[i+1],ax=r.x+r.w-CR.cam,ay=r.y-30*s,bx=n.x-CR.cam,by=n.y-30*s;if(bx<-60||ax>CR.W+60)continue;
-  const now=performance.now()/1000,sway=Math.sin(now*1.6)*4*s,mx=(ax+bx)/2,my=Math.max(ay,by)+46*s+sway;
+  const now=performance.now()/1000,sway=Math.sin(now*1.6)*4*s,mx=(ax+bx)/2,my=Math.max(ay,by)+4*s+sway;
   g.strokeStyle='#2b2018';g.lineWidth=2;for(const [px,py] of [[ax,ay],[bx,by]]){g.beginPath();g.moveTo(px,py+30*s);g.lineTo(px,py-6*s);g.stroke()}
   g.strokeStyle='#e9e2d0';g.lineWidth=2.2;g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(mx,my+24*s,bx,by);g.stroke();
   const pt=t=>{const u=1-t;return[u*u*ax+2*u*t*mx+t*t*bx,u*u*ay+2*u*t*(my+24*s)+t*t*by]};
   [['#e8453c',.2],['#3f8ad6',.32],['#f5c542',.68],['#fff',.8]].forEach(([col,t],k)=>{const [lx,ly]=pt(t),fl=Math.sin(now*3+k)*3*s;g.fillStyle=col;g.strokeStyle='#2b2018';g.lineWidth=1.4;g.beginPath();g.moveTo(lx-8*s,ly);g.lineTo(lx+8*s,ly);g.lineTo(lx+9*s+fl,ly+16*s);g.lineTo(lx-9*s+fl,ly+16*s);g.closePath();g.fill();g.stroke()});
   const [dx,dy]=pt(.5);let txt='';if(!r.st.done)txt=ko?'문제 낼게!':'Soru geliyor!';if(CR.dCheer>0&&r.st.done)txt=ko?'잘했어! 🎉':'Aferin! 🎉';if(CR.dSad>0&&r.st.done)txt=ko?'앗…!':'Eyvah…!';
-  g.save();g.translate(dx,dy+50*s);const bob=CR.dCheer>0&&r.st.done?Math.abs(Math.sin(now*14))*-8*s:0;g.translate(0,bob);
-  g.strokeStyle='#2b2018';g.lineWidth=2;g.beginPath();g.moveTo(-14*s,-44*s);g.lineTo(-10*s,-52*s);g.moveTo(14*s,-44*s);g.lineTo(10*s,-52*s);g.stroke();g.restore();
-  crDeongiAt(g,dx,dy+56*s+bob,s*1.1,txt,false)}
+  const bob=CR.dCheer>0&&r.st.done?Math.abs(Math.sin(now*14))*-10*s:CR.dSad>0&&r.st.done?Math.sin(now*30)*2*s:0;
+  crDeongiAt(g,dx,dy+4*s+bob,s*1.1,txt,false)}
  if(CR.dCheer>0)CR.dCheer-=1/60;if(CR.dSad>0)CR.dSad-=1/60}
 function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
  if(!CR.far||CR.farH!==H){CR.far=crFar(H,s);CR.mid=crMid(H,s);CR.farH=H}
