@@ -1638,7 +1638,7 @@ function crPool(){const T=CR.tiers||[CR.ws],k=CR.t<25?0:CR.t<50?1:2;return T[Mat
 const crShort=t=>String(t).split(/[,;(]/)[0].trim().slice(0,18);
 function crLand(){try{const el=document.documentElement;if(matchMedia('(pointer:coarse)').matches&&el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
 function crPortrait(){return innerHeight>innerWidth}
-function crOrient(){const r=$('crRot');if(!r||!CR.on)return;const p=crPortrait();r.hidden=!p;if(p&&CR.run&&!CR.over){CR.run=false;CR.rotP=true;crMus(false)}else if(!p&&CR.rotP){CR.rotP=false;CR.run=true;CR.cd=3;CR.last=performance.now();crMus(true)}}
+function crOrient(){const r=$('crRot');if(!r||!CR.on)return;const p=crPortrait();r.hidden=!(p&&(CR.run||CR.rotP)&&!CR.over);if(p&&CR.run&&!CR.over){CR.run=false;CR.rotP=true;crMus(false)}else if(!p&&CR.rotP){CR.rotP=false;CR.run=true;CR.cd=3;CR.last=performance.now();crMus(true)}}
 function crOpen(){crLand();show('catrun');CR.on=true;CR.ws=crWords();crSize();crReset();crOverlay('start');crLoop0();setTimeout(crOrient,50)}
 function crSize(){const cv=$('crCv'),r={width:cv.parentNode.clientWidth,height:cv.parentNode.clientHeight},d=Math.min(2,devicePixelRatio||1);if(r.width<50||r.height<50)return;const oW=CR.W,oH=CR.H,oS=CR.sc;CR.W=r.width;CR.H=r.height;if(oW===CR.W&&oH===CR.H&&CR.g2)return;cv.width=CR.W*d;cv.height=CR.H*d;cv.style.width='100%';cv.style.height='100%';CR.g2=cv.getContext('2d');CR.g2.setTransform(d,0,0,d,0,0);CR.far=null;CR.bgSky=null;CR.sc=Math.min(1.4,Math.max(.5,CR.H/620));
  // boyut değişince (döndürme, tam ekran) dünyayı yeni yüksekliğe uydur
@@ -1931,7 +1931,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
  addEventListener('keyup',e=>{if(CR.on&&(e.code==='Space'||e.code==='ArrowUp'))crRelease()});
  const rz=()=>{if(CR.on&&!$('catrun').hidden){crSize();if(!CR.run&&!CR.rotP&&!CR.over&&!$('crOv').hidden)crReset();crOrient()}};addEventListener('resize',rz);addEventListener('orientationchange',()=>{setTimeout(rz,120);setTimeout(rz,450);setTimeout(rz,900)});document.addEventListener('fullscreenchange',()=>setTimeout(rz,150));try{new ResizeObserver(rz).observe(wr)}catch(e){}
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&CR.run&&!CR.over){CR.run=false;crMus(false);crOverlayPause()}});
- $('crQuit').onclick=crQuit;$('crQs').innerHTML=SPK;$('crQs').onclick=e=>{e.stopPropagation();speak($('crQs').dataset.say,true)}})();
+ $('crQuit').onclick=crQuit;{const q2=$('crRotQ');if(q2)q2.onclick=e=>{e.stopPropagation();crQuit()}}$('crQs').innerHTML=SPK;$('crQs').onclick=e=>{e.stopPropagation();speak($('crQs').dataset.say,true)}})();
 function crOverlayPause(){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;ov.innerHTML=`<div class="crcard"><h3>⏸ ${ko?'일시 정지':'Duraklatıldı'}</h3><button class="primary" type="button" id="crRes">${ko?'계속':'Devam'} ▶</button></div>`;$('crRes').onclick=e=>{e.stopPropagation();ov.hidden=true;CR.run=true;CR.last=performance.now();crMus(true)}}
 
 // Premium yazma konuları: şimdilik yalnızca ücretsiz deneme (3 deyim), gerisi kilitli
