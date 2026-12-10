@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
   // Google Play'de herkese açık yayın başlayınca true yapın: Android'de web'den açanlara "Google Play'de indir" çubuğu görünür
   playLive: false,
   // 지붕 고양이: true = 하루 1판 무료(그다음은 광고 보고 한 판 더). 테스트 중에는 false (무제한)
-  catDaily: true,
+  catDaily: false,
   // AI 음성(선희·지민·인준) mp3 주소. 비워 두면 선택지가 보이지 않아요. 주소에 /audio/ 가 들어가야 해요
   aiVoice: 'audio/v1',
   // Google 로그인 기록 저장: true로 바꾸면 모두에게 보여요. 그 전에는 주소 뒤에 ?cloud=1을 붙여 연 브라우저에서만 보여요
