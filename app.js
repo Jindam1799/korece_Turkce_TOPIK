@@ -20,7 +20,7 @@ const LEVELS=(window.LEVELS||[]).map(L=>{
   if(!unit){unit={key:'1',words:[]};units.push(unit)}
   let id;const mx=ko.match(/^(.+)#(\d+)$/);
   if(mx){ko=mx[1];id=L.id+':'+ko+'#'+mx[2]}else{const base=L.id+':'+ko;seenKo[base]=(seenKo[base]||0)+1;id=seenKo[base]>1?base+'#'+seenKo[base]:base}n++;
-  const w={id,ko,tr,lv:L.id,unit:unit.key,ui:units.length-1,verb:isVerb(tr),hanja:!!L.hanja,note,pairs:[]};if(L.hzCol){w.hz=note;w.note=''}
+  const w={id,ko,tr,lv:L.id,unit:unit.key,ui:units.length-1,verb:isVerb(tr),hanja:!!L.hanja,note,pairs:[]};if(L.hzCol){w.hz=note;w.note=''}if(L.litCol){w.lit=note;w.note=''}
   w.pairs=ps.split(';').map(x=>x.trim()).filter(Boolean).map((p,j)=>{const k=p.indexOf('=');const pt=p.slice(k+1).trim();return {id:id+'~'+j,ko:p.slice(0,k).trim(),tr:pt,parent:w,verb:isVerb(pt)}}).filter(p=>p.ko&&p.tr);
   unit.words.push(w);words.push(w);
  }
@@ -1124,7 +1124,7 @@ function renderQuestionText(){
  else if(state.kind==='ch'){k.textContent=L2('⚔️ Meydan okuma','⚔️ 도전장')+' · '+lvName;k.className='qkind'}
  else{k.textContent=(m?t('kBase'):t('kNew'))+' · '+lvName;k.className='qkind'}
  $('qIns').textContent=e.parent?t('qPair'):e.hanja?t('qHanja'):t('qWord');
- {const qp=$('qPic');if(qp){qp.innerHTML='';qp.hidden=true}}$('qWord').textContent=e.ko;if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
+ {const qp=$('qPic');if(qp){qp.innerHTML='';qp.hidden=true}}$('qWord').textContent=e.ko;if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);if(e.lit)$('qWord').insertAdjacentHTML('beforeend',`<small class="qlit" lang="tr">(${esc(e.lit)})</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
 }
 function tick(){
  if(!state||state.phase!=='q'||!$('mLv').hidden)return;
@@ -1172,7 +1172,7 @@ function renderFeedback(){
  $('fReward').textContent=state.kind==='ch'?'':correct?t('plus',state.gain,state.sb):state.bonus?t('bonusFree'):state.reask?L2('Birazdan bir kez daha soracağım ↺','조금 뒤에 한 번 더 물어볼게요 ↺'):t('willRepeat');
  $('fWord').textContent=e.ko;$('fMean').textContent=e.tr;
  const w=e.parent||e;
- $('fPairs').innerHTML=(w.note&&!state.offerBonus?`<span class="note">${esc(w.note)}</span>`:'')+(!state.offerBonus?w.pairs:[]).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('');
+ $('fPairs').innerHTML=(w.lit&&!state.offerBonus?`<span class="note">(${esc(w.lit)}) → ${esc(w.tr)}</span>`:'')+(w.note&&!state.offerBonus?`<span class="note">${esc(w.note)}</span>`:'')+(!state.offerBonus?w.pairs:[]).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('');
  $('fMine').hidden=!state.chosen;if(state.chosen)$('fMine').textContent=t('mine')+state.chosen.tr;
  $('fNote').textContent=state.offerBonus?t('askBonus'):correct?t('sayIt'):'';
  const last=state.index===state.queue.length-1;
@@ -1202,7 +1202,7 @@ function renderCard(){
  $('cUnit').textContent=w.parent?t('kPairRev'):`${lvById(base.grp).name} · ${t('unitN',base.unit)}`;
  $('cFront').textContent=w.ko;if(w.hz)$('cFront').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);$('cFront').classList.toggle('long',w.ko.length>6);
  $('cBackKo').innerHTML=`<span>${esc(w.ko)}</span><button class="say sm" data-say="${esc(w.id)}" aria-label="${esc(t('listen'))}">${SPK}</button>`;
- $('cBackTr').textContent=w.tr;
+ $('cBackTr').innerHTML=(w.lit?`<small class="qlit">(${esc(w.lit)})</small>`:'')+esc(w.tr);
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
  $('cSwNo').textContent='← '+t('kNoBtn').replace('↺ ','');$('cSwYes').textContent=t('kYesBtn').replace('✓ ','')+' →';$('cNoL').textContent=t('kNoBtn').replace('↺ ','');$('cYesL').textContent=t('kYesBtn').replace('✓ ','');$('cNoN').textContent=deck.unknown.size;$('cYesN').textContent=deck.known;$('cOvl').className='covl';$('cOvl').style.opacity=0;$('cPNo').classList.remove('on');$('cPYes').classList.remove('on');const dg=$('cDrag');dg.className='cdrag';dg.style.transform='';dg.style.opacity='';
  gtPre([sayText(w),...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
@@ -1251,7 +1251,7 @@ function renderProg(){
  $('pList').innerHTML=L.units.map(u=>{
   const st=u.words.map(status),ok=st.filter(x=>x==='ok').length,rv=st.filter(x=>x==='rv').length,k=L.id+'|'+u.key,open=openUnits.has(k);
   return `<div class="unit${open?' open':''}" data-u="${esc(k)}"><button><b>${esc(t('unitN',u.key))}</b><small>✓ ${ok}${rv?` · ↺ ${rv}`:''} / ${u.words.length}</small><span class="pbar"><i style="width:${ok/u.words.length*100}%"></i></span></button>
-  <div class="ws">${open?u.words.map((w,i)=>{const m=S.mem[w.id];return `<div class="wrow" data-w="${esc(w.id)}"><i class="st ${st[i]}"></i><b>${esc(w.ko)}</b><span>${esc(w.tr)}</span>${m?`<small>${m.c}✓ ${m.w}✗</small>`:''}</div>`}).join(''):''}</div></div>`}).join('');
+  <div class="ws">${open?u.words.map((w,i)=>{const m=S.mem[w.id];return `<div class="wrow" data-w="${esc(w.id)}"><i class="st ${st[i]}"></i><b>${esc(w.ko)}</b><span>${w.lit?`<i class="wlit">(${esc(w.lit)})</i> `:''}${esc(w.tr)}</span>${m?`<small>${m.c}✓ ${m.w}✗</small>`:''}</div>`}).join(''):''}</div></div>`}).join('');
 }
 $('bProg').onclick=()=>{progLv=S.lv;show('prog');renderProg()};
 $('pQuit').onclick=()=>{show('home');renderHome()};
@@ -1940,7 +1940,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
 function crOverlayPause(){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;ov.innerHTML=`<div class="crcard"><h3>⏸ ${ko?'일시 정지':'Duraklatıldı'}</h3><button class="primary" type="button" id="crRes">${ko?'계속':'Devam'} ▶</button></div>`;$('crRes').onclick=e=>{e.stopPropagation();ov.hidden=true;CR.run=true;CR.last=performance.now();crMus(true)}}
 
 // Premium yazma konuları: şimdilik yalnızca ücretsiz deneme (3 deyim), gerisi kilitli
-const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]},{id:'sok',ic:'속',long:true,ko:'속담',tr:'Atasözleri (속담)',trial:5,w:[['가는 말이 고와야 오는 말이 곱다','tatlı söz yılanı deliğinden çıkarır'],['금강산도 식후경','aç ayı oynamaz'],['시작이 반이다','başlamak bitirmenin yarısıdır'],['티끌 모아 태산','damlaya damlaya göl olur'],['누워서 떡 먹기','çocuk oyuncağı, çok kolay']]}];
+const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]},{id:'sok',ic:'속',long:true,ko:'속담',tr:'Atasözleri (속담)',trial:5,w:[['가는 말이 고와야 오는 말이 곱다','güzel söz söyleyen güzel söz işitir','giden söz güzel olmalı ki gelen söz de güzel olsun'],['금강산도 식후경','aç ayı oynamaz','Geumgang Dağı bile yemekten sonra seyredilir'],['시작이 반이다','başlamak bitirmenin yarısıdır','başlamak yarısıdır'],['티끌 모아 태산','damlaya damlaya göl olur','toz toplaya toplaya dağ olur'],['누워서 떡 먹기','çocuk oyuncağı, çok kolay olmak','yatarak ttok yemek']]}];
 let YZTAB='free';
 // konulara göre yazma kelimeleri
 const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아지','köpek yavrusu'],['고양이','kedi'],['토끼','tavşan'],['호랑이','kaplan'],['사자','aslan'],['코끼리','fil'],['원숭이','maymun'],['곰','ayı'],['여우','tilki'],['거북이','kaplumbağa'],['돼지','domuz'],['소','inek'],['말','at'],['양','koyun'],['닭','tavuk'],['오리','ördek'],['개구리','kurbağa'],['판다','panda'],['기린','zürafa'],['펭귄','penguen']]},
@@ -1993,12 +1993,12 @@ function yzTopics(el,again){const ko=S.lang==='ko',tab=el.id==='tabWrite';
  el.querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;again()});
  el.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt));{const h=el.querySelector('[data-hg]');if(h)h.onclick=hgBoard}}
 function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id===id);if(!tp)return;
- const list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>({id:'yz_'+k,ko:k,tr:m,hz})));
+ const list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>tp.id==='sok'?{id:'yz_'+k,ko:k,tr:m,lit:hz}:{id:'yz_'+k,ko:k,tr:m,hz}));
  YZ={list,i:0,stage:0,score:0,topic:tp};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
 function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(90,Math.round(r.height))}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
- $('yMean').textContent=w.tr;if(w.hz)$('yMean').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);if(w.full)$('yMean').innerHTML=`<span class="ysok" lang="ko">${w.full.split(' ').map((x,j)=>j===w.part?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</span><small>${esc(w.tr)}</small>`;{const big=YZSAJA[word]||(typeof SOKPIC!=='undefined'?SOKPIC[word]:'');$('yPic').innerHTML=big||YZPIC[word]||'';$('yPic').hidden=!(big||YZPIC[word]);$('yPic').classList.toggle('ycomic',!!big);$('yPic').closest('.ymean').classList.toggle('ycol',!!big)}$('yStep').textContent=(yzRowMode()&&Math.min(innerWidth,innerHeight)<600?(ko?'📱 태블릿 같은 큰 화면이나 가로 화면에서 쓰면 더 편해요 · ':'📱 Tablet gibi büyük bir ekranda ya da yatay ekranda yazmak daha rahat · '):'')+(ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas');
+ $('yMean').textContent=w.tr;if(w.lit)$('yMean').insertAdjacentHTML('afterbegin',`<small class="qlit">(${esc(w.lit)})</small>`);if(w.hz)$('yMean').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);if(w.full)$('yMean').innerHTML=`<span class="ysok" lang="ko">${w.full.split(' ').map((x,j)=>j===w.part?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</span>${w.lit?`<small class="qlit">(${esc(w.lit)})</small>`:''}<small>${esc(w.tr)}</small>`;{const big=YZSAJA[word]||(typeof SOKPIC!=='undefined'?SOKPIC[word]:'');$('yPic').innerHTML=big||YZPIC[word]||'';$('yPic').hidden=!(big||YZPIC[word]);$('yPic').classList.toggle('ycomic',!!big);$('yPic').closest('.ymean').classList.toggle('ycol',!!big)}$('yStep').textContent=(yzRowMode()&&Math.min(innerWidth,innerHeight)<600?(ko?'📱 태블릿 같은 큰 화면이나 가로 화면에서 쓰면 더 편해요 · ':'📱 Tablet gibi büyük bir ekranda ya da yatay ekranda yazmak daha rahat · '):'')+(ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas');
  $('yFb').textContent='';$('yFb').className='hfb';
  $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'다음 →':'Sonraki →';
  $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
@@ -2100,7 +2100,7 @@ function renderResult(){
   $('rCorrect').textContent=deck.known;$('rL1').textContent=t('known');$('rXp').textContent='+'+deck.xp;$('rStreak').textContent=deck.unknown.size;$('rL3').textContent=t('unknown');lastList=[...deck.unknown.values()]}
  else{$('rTitle').textContent=t('resTitle');$('rSub').textContent=t('resSub',state.correct,state.answered);
   $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.mistakes.size;$('rL3').textContent=L2('Tekrar edilecek','다시 익힐 단어');lastList=[...state.mistakes.values()]}
- $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}</strong><small>${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
+ $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}</strong><small>${e.lit?`(${esc(e.lit)}) · `:''}${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
  $('rHome').textContent=t('home');$('rRetry').textContent=t('retryWrong');$('rRetry').disabled=!lastList.length;
  {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6);shareData={cards:!!deck,a:k,b:n}}
  renderRGoal();renderChal();
@@ -2426,6 +2426,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['9.93','2026-12-10',{tr:["Günün Quiz'i yenilendi: atasözü ve deyim soruları çıkarıldı. Artık Kore ve Türkiye'nin tarihi, sanatı, kültürü, ünlü kişileri, toplum ve siyaseti üzerine eğlenceli genel kültür soruları (yeni 64 soru)","Atasözlerinde Korece kelimesi kelimesine çeviri parantez içinde, altında benzer Türk atasözü (Aslı Hoca'nın önerisi)"],ko:['오늘의 퀴즈 개편: 속담·사자성어 문제를 빼고 한국과 튀르키예의 역사, 예술, 문화, 인물, 사회·정치 상식 문제로 바꿨어요 (새 문제 64개)','속담에 한국어 직역을 괄호로 넣고 그 아래 비슷한 튀르키예 속담 표시 (아슬르 선생님 의견)']}],
  ['9.92','2026-12-10',{tr:['Yeni oyun: 🐱 Çatı Kedisi Tarçın — İstanbul çatılarında Deongi ile ay ışığı yürüyüşü! Deongi\'nin çatısında zıpla, kelimeyi havada bil; Deongi seni iter, son anda konarsın! Günün mini oyunu: her gün 1 ücretsiz tur, sonra reklam izleyerek bir tur daha. (Ana sayfadaki kedilere dokun ya da Daha fazla → Oyunlar)'],ko:['새 게임: 🐱 지붕 고양이 타르친 — 덩이와 함께하는 이스탄불 지붕 위 달빛 산책! 덩이 지붕에서 점프해 단어를 맞히면 덩이가 휙 밀어 줘서 아슬아슬 착지. 오늘의 미니게임: 하루 1판 무료, 그다음은 광고 보고 한 판 더 (홈의 고양이를 누르거나 더보기 → 게임)']}],
  ['9.91','2026-12-10',{tr:['Yazma (ücretsiz deneme): Atasözleri eklendi — 5 atasözü, resimli; deyim ve atasözleri tek seferde, yatay satırlarda yazılıyor (telefonu yan çevirince daha büyük)','Testlerde resim yok, sadece cümle'],ko:['쓰기(무료 체험): 속담 추가 — 5개, 그림과 함께. 사자성어·속담은 가로쓰기로 한 번에 (휴대폰을 가로로 돌리면 더 크게)','퀴즈에는 그림 없이 문장만']}],
  ['9.90','2026-12-10',{tr:['Dilbilgisi açıklamaları Aslı Hoca tarafından kontrol edildi ve düzeltildi'],ko:['문법 설명을 아슬르 선생님이 검수하고 다듬었어요']}],
@@ -2914,7 +2915,7 @@ const NOTICES=[
   ko:{t:'단어 목소리가 새로워졌어요 🔊',b:`<ul><li><b>안드로이드:</b> 선희(여) · 지민(여) · 인준(남)</li><li><b>아이폰:</b> Apple 음성 + 선희 · 지민 · 인준</li></ul><p>목소리 바꾸기: ⚙️ 설정 → <b>목소리 선택</b></p><p><small>선희·지민·인준은 AI 음성이에요.</small></p>`}},
  {id:'dec4-new',date:'2026-12-04',tag:'news',
   tr:{t:"Yeni: Günün Quiz'i, Deongi'yi Kurtar ve daha fazlası 🎉",b:`<p>Deongi'ye bugün birçok yeni şey geldi:</p><ul>
-<li><b>📜 Günün Quiz'i</b> — Deongi'nin <b>sağındaki ruloya</b> dokun. Her gün herkese aynı 1 soru: Kore atasözü (boşluğu doldur, anlamını ve benzer Türk atasözünü öğren), dört heceli deyim (사자성어), Kore kültürü ya da Türkiye–Kore tarihi. Çözdükten sonra ruloyu açıp açıklamayı tekrar okuyabilirsin.</li>
+<li><b>📜 Günün Quiz'i</b> — Deongi'nin <b>sağındaki ruloya</b> dokun. Her gün herkese aynı 1 soru: Kore ve Türkiye'nin tarihi, sanatı, kültürü, ünlü kişileri, toplum ve siyaseti üzerine eğlenceli genel kültür. Çözdükten sonra ruloyu açıp açıklamayı tekrar okuyabilirsin.</li>
 <li><b>🎈 Deongi'yi Kurtar</b> — Deongi'nin <b>solundaki balonlara</b> dokun. Günün kelimesini harf harf (ㄱ, ㅏ…) bul. Her yanlışta bir balon patlar, Deongi aşağı iner! Son balonda Türkçe ipucu gelir.</li>
 <li><b>🎯 Günlük hedef</b> — Sağ üstteki halka bugün testte kaç soru çözdüğünü gösterir. Hedef: günde 20 soru.</li>
 <li><b>↺ Akıllı tekrar</b> — Yanlış kelimeler <b>Tekrar</b> listesine gider; yarın ve 3 gün sonra yeniden sorulur, 3 kez doğru bilince listeden çıkar. Zamanı gelen 1–2 kelime normal teste de karışır.</li>
@@ -2923,7 +2924,7 @@ const NOTICES=[
 <li><b>💬 Görüş bildir</b> — Ayarlar'dan Instagram ya da e-postayla bize yaz. Testte bir kelimede hata görürsen <b>⚑ Bu kelimede hata mı var?</b> ile bildir.</li>
 </ul><p>Günün Quiz'i ve Deongi'yi Kurtar <b>bonus oyunlardır</b>: besin vermez, hedefe sayılmaz. Sadece eğlen! 😊</p>`},
   ko:{t:'새 기능: 오늘의 퀴즈, 덩이맨 그리고 더 많은 것 🎉',b:`<p>오늘 덩이에 새 기능이 많이 생겼어요:</p><ul>
-<li><b>📜 오늘의 퀴즈</b> — 덩이 <b>오른쪽 두루마리</b>를 눌러요. 매일 모두에게 같은 1문제: 속담 빈칸(뜻과 비슷한 튀르키예 속담까지), 사자성어, 한국 상식, 튀르키예–한국 역사. 푼 뒤에도 두루마리를 펼쳐 해설을 다시 볼 수 있어요.</li>
+<li><b>📜 오늘의 퀴즈</b> — 덩이 <b>오른쪽 두루마리</b>를 눌러요. 매일 모두에게 같은 1문제: 한국과 튀르키예의 역사, 예술, 문화, 인물, 사회·정치에 관한 재미있는 상식. 푼 뒤에도 두루마리를 펼쳐 해설을 다시 볼 수 있어요.</li>
 <li><b>🎈 덩이맨</b> — 덩이 <b>왼쪽 풍선</b>을 눌러요. 오늘의 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 터지고 덩이가 내려가요! 마지막 풍선에서 튀르키예어 힌트가 나와요.</li>
 <li><b>🎯 오늘의 목표</b> — 오른쪽 위 동그라미가 오늘 퀴즈를 몇 문제 풀었는지 보여 줘요. 목표는 하루 20문제예요.</li>
 <li><b>↺ 똑똑한 복습</b> — 틀린 단어는 <b>복습</b> 목록으로 가고, 내일과 3일 뒤에 다시 나와요. 3번 맞히면 목록에서 빠져요. 때가 된 단어 1~2개는 일반 퀴즈에도 섞여요.</li>
@@ -3181,8 +3182,9 @@ function dqPick(key,list,g){const n=list.length,cyc=Math.floor(g/n),perm=seededS
 
 function dqBuild(d){const D=window.DAILY;if(!D)return[];
  // günün konusu tarihe göre rastgele; her konu kendi havuzunda tekrar etmeden döner
- const cats=['prov','idiom','kr','trkr'],cat=cats[Math.floor(rng32(d*2654435761>>>0)()*4)],key={prov:1,idiom:2,kr:3,trkr:4}[cat],pool={prov:D.prov,idiom:D.idiom,kr:D.kr,trkr:D.trkr}[cat];
- let g=0;for(let k=20788;k<d;k++)if(cats[Math.floor(rng32(k*2654435761>>>0)()*4)]===cat)g++;// 2026-12-01'den beri bu konunun kaçıncı günü
+ // atasözü/deyim çıkarıldı: yalnızca Kore–Türkiye tarih, sanat, kültür, kişiler, toplum
+ const cats=['kr','trkr','hist','art','ppl','soc'].filter(c=>D[c]&&D[c].length),cat=cats[Math.floor(rng32(d*2654435761>>>0)()*cats.length)],key={kr:3,trkr:4,hist:5,art:6,ppl:7,soc:8}[cat],pool=D[cat];
+ let g=0;for(let k=20788;k<d;k++)if(cats[Math.floor(rng32(k*2654435761>>>0)()*cats.length)]===cat)g++;// 2026-12-01'den beri bu konunun kaçıncı günü
  const q={cat,p:dqPick(key,pool,g)},s0=d*31;
  if(cat==='prov')q.opts=seededShuf(q.p.o,s0).map(o=>({lab:o,ok:o===q.p.a,ko:1}));
  else if(cat==='idiom'){const oth=seededShuf(D.idiom.filter(x=>x!==q.p),s0).slice(0,3);q.opts=seededShuf([q.p,...oth],s0+1).map(x=>({x,ok:x===q.p}))}
@@ -3190,7 +3192,7 @@ function dqBuild(d){const D=window.DAILY;if(!D)return[];
  return [q]}
 let DQ=null;
 function dqDone(){return !!(S.gq&&S.gq.d===dayNo())}
-function dqCatL(c){const x={prov:['Atasözü','속담'],idiom:['Dört heceli deyim · 사자성어','사자성어'],kr:['Kore kültürü','한국 상식'],trkr:['Türkiye ❤ Kore','튀르키예 ❤ 한국']}[c]||['',''];return L2(x[0],x[1])}
+function dqCatL(c){const x={prov:['Atasözü','속담'],idiom:['Dört heceli deyim · 사자성어','사자성어'],kr:['Kore kültürü','한국 상식'],trkr:['Türkiye ❤ Kore','튀르키예 ❤ 한국'],hist:['Tarih · Kore ve Türkiye','역사 · 한국과 튀르키예'],art:['Sanat ve kültür','예술·문화'],ppl:['Ünlü kişiler','인물'],soc:['Toplum ve siyaset','사회·정치']}[c]||['',''];return L2(x[0],x[1])}
 function dqLabel(q,o){if(q.cat==='prov')return o.lab;if(q.cat==='idiom')return L2(o.x.tr,o.x.ko);return (S.lang==='ko'?q.p.ko:q.p.tr).o[o.j]}
 function dqStart(){const d=dayNo();DQ={d,qs:dqBuild(d),i:0,ans:[],ms:0};if(!DQ.qs.length)return;
  $('dqTime').textContent='';show('daily');dqAsk()}

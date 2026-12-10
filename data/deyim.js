@@ -12,11 +12,11 @@
 십중팔구|büyük ihtimalle, onda sekiz dokuz|십중팔구 비가 올 거예요=büyük ihtimalle yağmur yağacak|十中八九
 자업자득|ne ekersen onu biçersin|공부를 안 했으니 자업자득이다=çalışmadın, ne ektiysen onu biçtin|自業自得
 오리무중|her şeyin belirsiz olması, sis içinde|사건은 아직 오리무중이다=olay hâlâ belirsizliğini koruyor|五里霧中
-`},{id:'SOKDAM',name:'Atasözleri (속담) · deneme',nameKo:'속담·관용 표현 · 무료 체험',trial:true,full:206,trialTr:'5 atasözü (tam pakette 206)',trialKo:'속담 5개 (전체 206개)',text:`
+`},{id:'SOKDAM',litCol:true,name:'Atasözleri (속담) · deneme',nameKo:'속담·관용 표현 · 무료 체험',trial:true,full:206,trialTr:'5 atasözü (tam pakette 206)',trialKo:'속담 5개 (전체 206개)',text:`
 #속담 (atasözleri)
-가는 말이 고와야 오는 말이 곱다|güzel söz söyleyen güzel söz işitir|말은 예쁘게 해야 해. 가는 말이 고와야 오는 말이 곱잖아=güzel konuşmalısın, güzel söz söyleyen güzel söz işitir
-금강산도 식후경|aç ayı oynamaz|배고파서 아무것도 눈에 안 들어와. 금강산도 식후경이지=açım, hiçbir şey gözüme girmiyor, aç ayı oynamaz
-시작이 반이다|başlamak bitirmenin yarısıdır|망설이지 말고 시작해. 시작이 반이야=tereddüt etme, başla, başlamak işin yarısıdır
-티끌 모아 태산|damlaya damlaya göl olur|하루에 천 원씩 모았는데 벌써 백만 원이야=günde bin von biriktirdim, şimdiden bir milyon oldu
-누워서 떡 먹기|çocuk oyuncağı, çok kolay|이건 누워서 떡 먹기야. 금방 끝날 거야=bu çocuk oyuncağı, hemen biter
+가는 말이 고와야 오는 말이 곱다|güzel söz söyleyen güzel söz işitir|말은 예쁘게 해야 해. 가는 말이 고와야 오는 말이 곱잖아=güzel konuşmalısın, güzel söz söyleyen güzel söz işitir|giden söz güzel olmalı ki gelen söz de güzel olsun
+금강산도 식후경|aç ayı oynamaz|배고파서 아무것도 눈에 안 들어와. 금강산도 식후경이지=açım, hiçbir şey gözüme girmiyor, aç ayı oynamaz|Geumgang Dağı bile yemekten sonra seyredilir
+시작이 반이다|başlamak bitirmenin yarısıdır|망설이지 말고 시작해. 시작이 반이야=tereddüt etme, başla, başlamak işin yarısıdır|başlamak yarısıdır
+티끌 모아 태산|damlaya damlaya göl olur|하루에 천 원씩 모았는데 벌써 백만 원이야=günde bin von biriktirdim, şimdiden bir milyon oldu|toz toplaya toplaya dağ olur
+누워서 떡 먹기|çocuk oyuncağı, çok kolay olmak|이건 누워서 떡 먹기야. 금방 끝날 거야=bu çocuk oyuncağı, hemen biter|yatarak ttok yemek
 `});
