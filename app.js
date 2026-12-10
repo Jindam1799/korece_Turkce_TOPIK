@@ -1683,41 +1683,51 @@ function yzTopics(el,again){const ko=S.lang==='ko',tab=el.id==='tabWrite';
  el.querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;again()});
  el.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt));{const h=el.querySelector('[data-hg]');if(h)h.onclick=hgBoard}}
 function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id===id);if(!tp)return;
- const list=tp.long?tp.w.flatMap(([k,m])=>k.split(' ').map((p,i)=>({id:'yz_'+k+'#'+i,ko:p,tr:m,full:k,part:i}))):(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>({id:'yz_'+k,ko:k,tr:m,hz})));
+ const list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>({id:'yz_'+k,ko:k,tr:m,hz})));
  YZ={list,i:0,stage:0,score:0,topic:tp};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
-function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(140,Math.round(r.height))}}
+function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(90,Math.round(r.height))}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
- $('yMean').textContent=w.tr;if(w.hz)$('yMean').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);if(w.full)$('yMean').innerHTML=`<span class="ysok" lang="ko">${w.full.split(' ').map((x,j)=>j===w.part?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</span><small>${esc(w.tr)}</small>`;{const big=YZSAJA[word]||(w.full&&typeof SOKPIC!=='undefined'?SOKPIC[w.full]:'');$('yPic').innerHTML=big||YZPIC[word]||'';$('yPic').hidden=!(big||YZPIC[word]);$('yPic').classList.toggle('ycomic',!!big);$('yPic').closest('.ymean').classList.toggle('ycol',!!big)}$('yStep').textContent=ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas';
+ $('yMean').textContent=w.tr;if(w.hz)$('yMean').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);if(w.full)$('yMean').innerHTML=`<span class="ysok" lang="ko">${w.full.split(' ').map((x,j)=>j===w.part?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</span><small>${esc(w.tr)}</small>`;{const big=YZSAJA[word]||(typeof SOKPIC!=='undefined'?SOKPIC[word]:'');$('yPic').innerHTML=big||YZPIC[word]||'';$('yPic').hidden=!(big||YZPIC[word]);$('yPic').classList.toggle('ycomic',!!big);$('yPic').closest('.ymean').classList.toggle('ycol',!!big)}$('yStep').textContent=(yzRowMode()&&innerHeight>innerWidth?(ko?'📱 휴대폰을 가로로 돌리면 더 크게 쓸 수 있어요 · ':'📱 Telefonu yan çevirirsen daha büyük yazarsın · '):'')+(ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas');
  $('yFb').textContent='';$('yFb').className='hfb';
  $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'다음 →':'Sonraki →';
  $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
  requestAnimationFrame(()=>{yzSetup(word);if(!YZ.stage)setTimeout(()=>{try{speak(word,true);sayOn($('ySay'))}catch(e){}},200)})}
+function yzRowMode(){return!!(YZ&&YZ.topic&&(YZ.topic.long||YZ.topic.id==='saja'))}
 function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRatio||1),g=$('yGuide'),ink=$('yInk');
  [g,ink].forEach(c=>{c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
  // her hece kendi karesinde (Kore yazı defteri gibi): yatayda tek sıra, dikeyde 3+ hecede 2'şerli satırlar
- const chars=[...word],n=chars.length,cols=(W/H>1.25||n<=2)?n:Math.min(n,2),rows=Math.ceil(n/cols),gap=Math.max(8,Math.min(W,H)*.03);
- const S=Math.min((W-gap*(cols+1))/cols,(H-gap*(rows+1))/rows),ox=(W-(cols*S+(cols-1)*gap))/2,oy=(H-(rows*S+(rows-1)*gap))/2;
- const boxes=chars.map((ch,k)=>{const r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols),rx=(W-(inRow*S+(inRow-1)*gap))/2;return{x:rx+(k-r*cols)*(S+gap),y:oy+r*(S+gap),s:S}});
+ const chars=[...word],n=chars.length,gap=Math.max(6,Math.min(W,H)*.025);let S,boxes,wrapped=false;
+ if(yzRowMode()){// 가로쓰기: 사자성어·속담은 한 번에, 어절 단위로 줄을 나눠 가로로
+  const ws=word.split(' '),SP=.45;let best=null;
+  for(let R=1;R<=Math.min(5,ws.length);R++){const tot=ws.reduce((s,x)=>s+x.length,0);let cap=Math.ceil(tot/R),lines;
+   for(;;){lines=[[]];let u=0;ws.forEach(x=>{if(u&&u+x.length>cap){lines.push([]);u=0}lines[lines.length-1].push(x);u+=x.length});if(lines.length<=R)break;cap++}
+   const lu=l=>l.reduce((s,x)=>s+x.length,0)+SP*(l.length-1),mu=Math.max(...lines.map(lu)),cells=Math.max(...lines.map(l=>l.reduce((s,x)=>s+x.length,0)));
+   const s=Math.min((W-gap*(cells+1))/mu,(H-gap*(lines.length+1))/lines.length,W*.4);if(!best||s>best.s)best={s,lines}}
+  S=best.s;wrapped=best.lines.length>1&&W<H;const L=best.lines,oy=(H-(L.length*S+(L.length-1)*gap))/2;boxes=[];
+  L.forEach((l,r)=>{const cells=l.reduce((s,x)=>s+x.length,0),w=cells*S+(cells-1)*gap+(l.length-1)*(S*SP);let x=(W-w)/2;const y=oy+r*(S+gap);
+   l.forEach((wd,j)=>{if(j){boxes.push({x,y,s:0,sp:1});x+=S*SP}else if(r)boxes.push({x,y,s:0,sp:1});[...wd].forEach((c,q)=>{boxes.push({x,y,s:S});x+=S+gap})})})}
+ else{const cols=(W/H>1.25||n<=2)?n:Math.min(n,2),rows=Math.ceil(n/cols);wrapped=cols<n;S=Math.min((W-gap*(cols+1))/cols,(H-gap*(rows+1))/rows);const oy=(H-(rows*S+(rows-1)*gap))/2;
+  boxes=chars.map((ch,k)=>{const r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols),rx=(W-(inRow*S+(inRow-1)*gap))/2;return{x:rx+(k-r*cols)*(S+gap),y:oy+r*(S+gap),s:S}})}
  const fs=S*.8,font=`800 ${fs}px "Noto Sans KR","Noto Sans CJK KR",sans-serif`,m=document.createElement('canvas').getContext('2d');m.font=font;
- const pos=chars.map((ch,k)=>{const mt=m.measureText(ch),b=boxes[k],asc=mt.actualBoundingBoxAscent||fs*.8,desc=mt.actualBoundingBoxDescent||0;
+ const pos=chars.map((ch,k)=>{const b=boxes[k];if(!b.s)return[b.x,b.y];const mt=m.measureText(ch),asc=mt.actualBoundingBoxAscent||fs*.8,desc=mt.actualBoundingBoxDescent||0;
   return[b.x+(b.s-mt.width)/2,b.y+b.s/2+(asc-desc)/2]});
- YZ.cur={word,chars,fs,font,boxes,pos,W,H,dpr,done:chars.map(()=>false),complete:false,lw:Math.max(3.5,fs*.055)};
+ YZ.cur={word,chars,fs,font,boxes,pos,W,H,dpr,done:chars.map((ch,k)=>!boxes[k].s),complete:false,lw:Math.max(3.5,fs*.055)};
  // maske: harf pikselleri (4 px hücre)
  const C=4,gw=Math.ceil(W/C),gh=Math.ceil(H/C),mc=document.createElement('canvas');mc.width=gw;mc.height=gh;const mx=mc.getContext('2d');
  mx.scale(1/C,1/C);mx.font=font;mx.textBaseline='alphabetic';mx.fillStyle='#000';chars.forEach((c,k)=>mx.fillText(c,pos[k][0],pos[k][1]));
  const md=mx.getImageData(0,0,gw,gh).data,mask=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)mask[i]=md[i*4+3]>90?1:0;
  YZ.cur.grid={C,gw,gh,mask,near:yzDil(mask,gw,gh,3)};
  yzDrawGuide();ink.getContext('2d').clearRect(0,0,W,H);
- if(cols<n&&!standalone)$('yFb').textContent=S.lang==='ko'?'폰을 가로로 돌리면 칸이 더 커져요':'Telefonu yan çevirirsen kutular büyür'}
+ if(wrapped&&!standalone)$('yFb').textContent=S.lang==='ko'?'폰을 가로로 돌리면 칸이 더 커져요':'Telefonu yan çevirirsen kutular büyür'}
 function yzDil(a,gw,gh,r){const o=new Uint8Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)if(a[y*gw+x])for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<gw&&Y<gh)o[Y*gw+X]=1}return o}
 function yzDrawGuide(){const c=YZ.cur,g=$('yGuide').getContext('2d');g.clearRect(0,0,c.W,c.H);
- c.boxes.forEach((b,k)=>{const r=Math.min(14,b.s*.08);g.fillStyle='#fff';g.strokeStyle=c.done[k]?'rgba(120,100,60,.55)':'rgba(160,130,80,.45)';g.lineWidth=2;
+ c.boxes.forEach((b,k)=>{if(!b.s)return;const r=Math.min(14,b.s*.08);g.fillStyle='#fff';g.strokeStyle=c.done[k]?'rgba(120,100,60,.55)':'rgba(160,130,80,.45)';g.lineWidth=2;
   g.beginPath();g.roundRect?g.roundRect(b.x,b.y,b.s,b.s,r):g.rect(b.x,b.y,b.s,b.s);g.fill();g.stroke();
   g.strokeStyle='rgba(160,130,80,.25)';g.lineWidth=1.2;g.setLineDash([5,5]);g.beginPath();g.moveTo(b.x+b.s/2,b.y+6);g.lineTo(b.x+b.s/2,b.y+b.s-6);g.moveTo(b.x+6,b.y+b.s/2);g.lineTo(b.x+b.s-6,b.y+b.s/2);g.stroke();g.setLineDash([]);
   if(c.done[k]){g.fillStyle='#3f8a5a';g.font=`900 ${Math.max(14,b.s*.14)}px sans-serif`;g.textBaseline='top';g.fillText('✓',b.x+b.s-b.s*.16,b.y+b.s*.03)}});
  g.font=c.font;g.textBaseline='alphabetic';
- c.chars.forEach((ch,k)=>{g.fillStyle=YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)';g.fillText(ch,c.pos[k][0],c.pos[k][1])})}
+ c.chars.forEach((ch,k)=>{if(!c.boxes[k].s)return;g.fillStyle=YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)';g.fillText(ch,c.pos[k][0],c.pos[k][1])})}
 function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;
  const sx=sc.getContext('2d');sx.drawImage(ink,0,0,gw,gh);const id=sx.getImageData(0,0,gw,gh).data,inkG=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)inkG[i]=id[i*4+3]>25?1:0;
  const inkD=yzDil(inkG,gw,gh,Math.max(1,Math.round(c.fs*.075/C)));let changed=false,inkN=0,outN=0;for(let i=0;i<gw*gh;i++)if(inkG[i]){inkN++;if(!near[i])outN++}
@@ -1736,7 +1746,7 @@ function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),
 function yzDone(){attend();const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
  try{speak(c.word,true);sayOn($('ySay'))}catch(e){}
  if(YZ.topic&&YZ.topic.hg){S.hgw=S.hgw||{};S.hgw[c.word]=1}
- setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0&&!(YZ.topic&&YZ.topic.hg)){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
+ setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0&&!(YZ.topic&&(YZ.topic.hg||YZ.topic.long))){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
 function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else renderYaz()}
 function yzFinish(){if(YZ.topic&&YZ.topic.hg){hgEnd();return}const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg').style.width='100%';
  if(sc)gain(sc);played=true;save();try{gcEv('tr/yaz/'+(YZ.topic?YZ.topic.id:'x'))}catch(e){}
@@ -2106,7 +2116,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['9.91','2026-12-10',{tr:['Yazma (ücretsiz deneme): Atasözleri eklendi — 5 atasözü, resimli, kelime kelime yazılıyor','Testlerde resim yok, sadece cümle'],ko:['쓰기(무료 체험): 속담 추가 — 5개, 그림과 함께 어절별로 따라 쓰기','퀴즈에는 그림 없이 문장만']}],
+ ['9.91','2026-12-10',{tr:['Yazma (ücretsiz deneme): Atasözleri eklendi — 5 atasözü, resimli; deyim ve atasözleri tek seferde, yatay satırlarda yazılıyor (telefonu yan çevirince daha büyük)','Testlerde resim yok, sadece cümle'],ko:['쓰기(무료 체험): 속담 추가 — 5개, 그림과 함께. 사자성어·속담은 가로쓰기로 한 번에 (휴대폰을 가로로 돌리면 더 크게)','퀴즈에는 그림 없이 문장만']}],
  ['9.90','2026-12-10',{tr:['Dilbilgisi açıklamaları Aslı Hoca tarafından kontrol edildi ve düzeltildi'],ko:['문법 설명을 아슬르 선생님이 검수하고 다듬었어요']}],
  ['9.89','2026-12-10',{tr:['Yazma (ücretsiz): Hangıl harf yazma tablosu — 가갸거겨… temel 140, çift ünsüz 50 (까 따 빠 싸 짜), bileşik ünlü 209 (개 걔 게 계 과 괘 괴 궈 궤 귀 긔)','TOPIK Ⅱ ve Hanca artık ücretsiz deneme: her birinde 10 kelime (tam paketler yakında)','Tekrar kelimeleri artık yalnızca kendi bölümünün testine karışıyor (ör. Atasözleri testinde Hanca çıkmaz)','Testte kelime artık kendiliğinden okunmuyor; dinlemek için 🔊 düğmesine dokun (istersen Ayarlar → Kelimeyi otomatik oku)'],ko:['쓰기(무료): 한글 글자 쓰기 표 — 가갸거겨… 기본 140자, 쌍자음 50자(까 따 빠 싸 짜), 겹모음 209자(개 걔 게 계 과 괘 괴 궈 궤 귀 긔)','TOPIK Ⅱ와 한자는 무료 체험으로 바뀌었어요: 각각 10개 (전체 팩은 곧 공개)','복습 단어는 같은 단계 퀴즈에만 섞여요 (예: 속담 퀴즈에 한자가 나오지 않아요)','퀴즈에서 단어를 자동으로 읽지 않아요. 🔊 버튼을 눌러 들어요 (설정 → 단어 자동 읽기에서 다시 켤 수 있어요)']}],
  ['9.88','2026-12-10',{tr:['Dilbilgisi sekmesi açıldı: ilk 3 yapı ücretsiz (이에요/예요 · 은/는 · 이/가)','Her konu için kısa açıklama ve 4 oyun: ⚡ Hızlı tur, 🧩 Boşluğu doldur, 🧱 Cümle kur, ⭕ Doğru mu?','Karışık 10 soruda yıldız topla; tam paket (234 yapı) yakında'],ko:['문법 탭 오픈: 처음 3개 무료 (이에요/예요 · 은/는 · 이/가)','문법마다 짧은 설명과 게임 4종: ⚡ 스피드, 🧩 빈칸 채우기, 🧱 문장 만들기, ⭕ OX','섞어서 10문제로 별 모으기, 전체 팩(234개)은 곧 공개']}],
