@@ -1644,7 +1644,7 @@ function crSize(){const cv=$('crCv'),r={width:cv.parentNode.clientWidth,height:c
  // boyut değişince (döndürme, tam ekran) dünyayı yeni yüksekliğe uydur
  if(oH&&CR.roofs&&CR.roofs.length&&oH!==CR.H){const k=CR.H/oH,ks=CR.sc/(oS||CR.sc);CR.roofs.forEach(q=>{q.y*=k});const c=CR.cat;if(c){c.y*=k;c.vy*=k;c.x=CR.W*.28}CR.g=1900*CR.sc;CR.jv=Math.sqrt(2*CR.g*CR.H*.25);CR.cam*=1;CR.pfx=[]}}
 function crReset(){const s=CR.sc,H=CR.H;Object.assign(CR,{t:0,cam:0,v:240*Math.min(s,CR.W/520),run:false,over:false,fish:0,ok:0,roofs:[],zoneIn:3,ts:1,next:null,shake:0,zoom:1,cd:0,dCheer:0,dSad:0,dash:0,dashUp:false,pfx:[],buf:0,coy:0,crow:0,quiz:null,
- cat:{land:null,skip:null,x:CR.W*.28,y:H*.66,vy:0,gr:true,ph:0,roof:null,sq:0,teeter:0,dead:false,rot:0,boost:0}});
+ cat:{land:null,skip:null,lr:null,x:CR.W*.28,y:H*.66,vy:0,gr:true,ph:0,roof:null,sq:0,teeter:0,dead:false,rot:0,boost:0}});
  CR.g=1900*s;CR.jv=Math.sqrt(2*CR.g*H*.25);
  CR.roofs.push(crRoof(-40,CR.W*.9,H*.66));while(crLast().x+crLast().w<CR.W*2)crGen();$('crQ').hidden=true;$('crP').hidden=true;CR.quiz=null;crHud()}
 function crLast(){return CR.roofs[CR.roofs.length-1]}
@@ -1823,16 +1823,17 @@ function crStep(dt){const s=CR.sc,H=CR.H,c=CR.cat;CR.t+=dt;const hs=Math.min(s,C
  while(crLast().x+crLast().w<CR.cam+CR.W*2)crGen();CR.roofs=CR.roofs.filter(r=>r.x+r.w>CR.cam-260*s);
  const wx=CR.cam+c.x;
  CR.buf-=dt;CR.coy-=dt;if(c.gr)CR.coy=.1;
- if(CR.buf>0&&CR.coy>0&&!CR.quiz){const st=c.roof&&c.roof.st&&!c.roof.st.done?c.roof:null;CR.buf=0;CR.coy=0;c.gr=false;c.roof=null;crDust(wx,c.y,st?10:4);
-  try{BGM.sfx(st?'leap':'jump')}catch(er){}
-  if(st){st.st.done=true;c.vy=-CR.jv*1.3;c.skip=st;{const ta=CR.jv*1.3/CR.g;CR.dash=Math.max(0,(st.x+st.w+24*s-wx)/ta-CR.v);CR.dashUp=true}c.sq=-.35;CR.next=CR.roofs[CR.roofs.indexOf(st)+1];CR.flash=.35;crAsk()}else{c.vy=-CR.jv;c.sq=-.25}}
+ const qOpen=CR.quiz&&!CR.quiz.done;
+ const leap=st=>{st.st.done=true;c.gr=false;c.roof=null;c.lr=null;CR.buf=0;CR.coy=0;crDust(wx,c.y,10);try{BGM.sfx('leap')}catch(er){}c.vy=-CR.jv*1.3;c.skip=st;const ta=CR.jv*1.3/CR.g;CR.dash=Math.max(0,(st.x+st.w+24*s-wx)/ta-CR.v);CR.dashUp=true;c.sq=-.35;CR.next=CR.roofs[CR.roofs.indexOf(st)+1];CR.flash=.35;if(CR.quiz){$('crP').hidden=true;CR.quiz=null}crAsk()};
+ if(CR.buf>0&&CR.coy>0&&!qOpen){const rr=c.roof||c.lr,st=rr&&rr.st&&!rr.st.done?rr:null;
+  if(st)leap(st);else{CR.buf=0;CR.coy=0;c.gr=false;c.roof=null;c.lr=null;crDust(wx,c.y,4);try{BGM.sfx('jump')}catch(er){}c.vy=-CR.jv;c.sq=-.25}}
  if(CR.dashUp&&c.vy>=0){CR.dash=0;CR.dashUp=false}
  const py=c.y;c.vy+=(c.gl||CR.g)*dt;c.y+=c.vy*dt;c.ph+=dt*CR.v/(30*s);
- if(c.gr){const r=c.roof;if(!r||wx>r.x+r.w+6*s||wx<r.x-6*s){c.gr=false;c.roof=null}else{c.y=r.y;c.vy=0}}
- if(!c.gr&&c.vy>=0){for(const r of CR.roofs){if(r===c.skip)continue;const lk=c.land===r&&wx>=r.x-10*s&&wx<=r.x+r.w&&c.y>=r.y-2*s;if(lk||wx>=r.x-6*s&&wx<=r.x+r.w+6*s&&py<=r.y+2&&c.y>=r.y){c.land=null;c.skip=null;try{BGM.sfx('land')}catch(er){}const hard=c.vy>900*s;c.y=r.y;c.vy=0;c.gr=true;c.roof=r;c.gl=0;CR.dash=0;c.sq=.35;crDust(wx,r.y,hard?10:6);if(hard)CR.shake=.25;if(wx-r.x<26*s){c.teeter=1.1;CR.shake=.35}break}}}
+ if(c.gr){const r=c.roof;if(!r||wx>r.x+r.w+6*s||wx<r.x-6*s){c.gr=false;c.roof=null;c.lr=r;if(r&&r.st&&!r.st.done&&!qOpen){c.y=r.y;c.vy=0;leap(r)}}else{c.y=r.y;c.vy=0}}
+ if(!c.gr&&c.vy>=0){for(const r of CR.roofs){if(r===c.skip)continue;const lk=c.land===r&&wx>=r.x-10*s&&wx<=r.x+r.w&&c.y>=r.y-2*s;if(lk||wx>=r.x-6*s&&wx<=r.x+r.w+6*s&&py<=r.y+2&&c.y>=r.y){c.land=null;c.skip=null;c.lr=null;if(CR.quiz&&!CR.quiz.done){CR.quiz.done=true;$('crP').hidden=true;CR.quiz=null}try{BGM.sfx('land')}catch(er){}const hard=c.vy>900*s;c.y=r.y;c.vy=0;c.gr=true;c.roof=r;c.gl=0;CR.dash=0;c.sq=.35;crDust(wx,r.y,hard?10:6);if(hard)CR.shake=.25;if(wx-r.x<26*s){c.teeter=1.1;CR.shake=.35}break}}}
  // Deongi'nin ipi: balkon kenarında büyük atlayış + soru (zaman akmaya devam eder)
- if(CR.quiz&&!CR.quiz.done){const r=CR.next;if(r&&c.vy>0&&c.y>r.y+H*.1)crAnswer(null);else if(r){const q=CR.quiz;q.ap=Math.min(q.ap==null?c.y:q.ap,c.y);const ty=r.y+H*.1,est=q.y0-(CR.jv*1.3)**2/(2*CR.g),tot=(q.y0-est)+(ty-est),used=c.vy<0?(q.y0-c.y):(q.y0-q.ap)+(c.y-q.ap),f=Math.max(0,Math.min(1,1-used/Math.max(1,tot)));const b=$('crPt');if(b){b.style.width=(f*100)+'%';b.classList.toggle('hot',f<.35)}}}
- if(c.y>H+40*s&&!c.dead){c.dead=true;c.vy=-200*s;c.rot=0;CR.shake=.4;try{BGM.sfx('no')}catch(e){}$('crP').hidden=true}
+ if(CR.quiz&&!CR.quiz.done){const r=CR.next;if(r&&c.vy>0&&(c.y>r.y+H*.1||c.y>r.y+2*s&&wx>=r.x-14*s))crAnswer(null);else if(r){const q=CR.quiz;q.ap=Math.min(q.ap==null?c.y:q.ap,c.y);const ty=r.y+H*.1,est=q.y0-(CR.jv*1.3)**2/(2*CR.g),tot=(q.y0-est)+(ty-est),used=c.vy<0?(q.y0-c.y):(q.y0-q.ap)+(c.y-q.ap),f=Math.max(0,Math.min(1,1-used/Math.max(1,tot)));const b=$('crPt');if(b){b.style.width=(f*100)+'%';b.classList.toggle('hot',f<.35)}}}
+ if(c.y>H+40*s&&!c.dead){if(CR.quiz){CR.quiz.done=true;CR.quiz=null}c.dead=true;c.vy=-200*s;c.rot=0;CR.shake=.4;try{BGM.sfx('no')}catch(e){}$('crP').hidden=true}
  if(c.teeter>0)c.teeter-=dt;if(c.sq)c.sq*=Math.pow(.0008,dt);if(Math.abs(c.sq)<.01)c.sq=0;
  crFx(dt);if((CR.hf=(CR.hf||0)+1)%6===0)crHud()}
 function crFx(dt){const s=CR.sc;if(CR.shake>0)CR.shake-=dt;CR.pfx=CR.pfx.filter(p=>{p.t+=dt;if(p.vx!=null){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.gv||0)*dt}return p.t<p.life});
@@ -1849,12 +1850,12 @@ function crAsk(){const ws=crPool(),w=ws[Math.random()*ws.length|0],opts=[w];
 function crAnswer(pick){const q=CR.quiz;if(!q||q.done)return;q.done=true;const ok=pick===q.w,p=$('crP'),c=CR.cat,s=CR.sc;
  p.querySelectorAll('[data-i]').forEach(x=>{const o=q.list[+x.dataset.i];x.disabled=true;x.classList.add(o===q.w?'ok':o===pick?'no':'dim')});
  if(ok){CR.fish++;CR.ok++;try{BGM.sfx('ok')}catch(er){}
-  try{BGM.sfx('leap')}catch(er){}const r=CR.next;if(r){const wx=CR.cam+c.x,tx=Math.max(wx+30*s,r.x+Math.max(6*s,Math.min(22*s,r.w*.08))),T=.85;CR.dashUp=false;CR.dash=Math.max(0,(tx-wx)/T-CR.v);c.gl=0;c.vy=(r.y-c.y-.5*CR.g*T*T)/T;c.land=r}
+  try{BGM.sfx('leap')}catch(er){}const r=CR.next;if(r){const wx=CR.cam+c.x,tx=Math.max(wx+30*s,r.x+Math.max(10*s,Math.min(26*s,r.w*.1))),ya=Math.min(c.y-50*s,r.y-70*s),v0=Math.sqrt(2*CR.g*Math.max(1,c.y-ya)),T=v0/CR.g+Math.sqrt(2*Math.max(1,r.y-ya)/CR.g);CR.dashUp=false;CR.dash=Math.max(-CR.v*.75,(tx-wx)/T-CR.v);c.gl=0;c.vy=-v0;c.land=r}
   c.flip=.55;c.sq=-.4;CR.pfx.push({k:'ring',x:CR.cam+c.x,y:c.y-4*s,vx:0,vy:0,t:0,life:.5});CR.shake=.12
   c.boost=.5;for(let i=0;i<14;i++)CR.pfx.push({k:'spark',x:CR.cam+c.x,y:c.y-30*s,vx:(Math.random()-.5)*260*s,vy:(Math.random()-.8)*220*s,gv:300*s,t:0,life:.8,r:3*s});
   CR.pfx.push({k:'ok',x:CR.cam+c.x,y:c.y-80*s,vx:0,vy:-40*s,t:0,life:1.1});CR.dCheer=1.4}
  else{try{BGM.sfx('no')}catch(er){}c.land=null;c.vy=Math.max(c.vy,260*s);c.gl=CR.g*1.7;CR.dash=0;CR.dashUp=false;CR.dSad=1.6;CR.pfx.push({k:'ans',x:CR.cam+c.x,y:c.y-80*s,vx:0,vy:-30*s,t:0,life:1.6,txt:(pick==null?(S.lang==='ko'?'⏱ 시간 초과 · ':'⏱ Süre bitti · '):'')+'→ '+crShort(q.w.tr)})}
- crHud();setTimeout(()=>{p.hidden=true;CR.quiz=null},ok?650:1100)}
+ crHud();setTimeout(()=>{if(CR.quiz===q){p.hidden=true;CR.quiz=null}},ok?650:1100)}
 function crHud(){$('crDist').textContent=Math.floor(CR.cam/(40*CR.sc))+' m';$('crFish').textContent='🃏 '+CR.fish;$('crHp').hidden=true}
 // Deongi: iki bina arasındaki çamaşır ipinde
 function crDeongi(g,s){const ko=S.lang==='ko',X0=CR.W*.1-CR.cam,Y0=CR.H*.66-6*s;if(X0>-80*s)crDeongiAt(g,X0,Y0,s,(!CR.run||CR.t<2.6)?(ko?'타르친, 내 카드 좀 찾아 줘!':'Tarçın, kartlarımı bul!'):'',false);
