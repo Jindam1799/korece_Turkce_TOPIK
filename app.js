@@ -1823,7 +1823,7 @@ function crStep(dt){const s=CR.sc,H=CR.H,c=CR.cat;CR.t+=dt;const hs=Math.min(s,C
  while(crLast().x+crLast().w<CR.cam+CR.W*2)crGen();CR.roofs=CR.roofs.filter(r=>r.x+r.w>CR.cam-260*s);
  const wx=CR.cam+c.x;
  CR.buf-=dt;CR.coy-=dt;if(c.gr)CR.coy=.1;
- if(CR.buf>0&&CR.coy>0&&!CR.quiz){const st=c.roof&&c.roof.st&&!c.roof.st.done&&wx>c.roof.x+c.roof.w*.62?c.roof:null;CR.buf=0;CR.coy=0;c.gr=false;c.roof=null;crDust(wx,c.y,st?10:4);
+ if(CR.buf>0&&CR.coy>0&&!CR.quiz){const st=c.roof&&c.roof.st&&!c.roof.st.done?c.roof:null;CR.buf=0;CR.coy=0;c.gr=false;c.roof=null;crDust(wx,c.y,st?10:4);
   try{BGM.sfx(st?'leap':'jump')}catch(er){}
   if(st){st.st.done=true;c.vy=-CR.jv*1.3;c.skip=st;{const ta=CR.jv*1.3/CR.g;CR.dash=Math.max(0,(st.x+st.w+24*s-wx)/ta-CR.v);CR.dashUp=true}c.sq=-.35;CR.next=CR.roofs[CR.roofs.indexOf(st)+1];CR.flash=.35;crAsk()}else{c.vy=-CR.jv;c.sq=-.25}}
  if(CR.dashUp&&c.vy>=0){CR.dash=0;CR.dashUp=false}
@@ -1864,7 +1864,7 @@ function crDeongi(g,s){const ko=S.lang==='ko',X0=CR.W*.1-CR.cam,Y0=CR.H*.66-6*s;
   g.strokeStyle='#e9e2d0';g.lineWidth=2.2;g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(mx,my+24*s,bx,by);g.stroke();
   const pt=t=>{const u=1-t;return[u*u*ax+2*u*t*mx+t*t*bx,u*u*ay+2*u*t*(my+24*s)+t*t*by]};
   [['#e8453c',.2],['#3f8ad6',.32],['#f5c542',.68],['#fff',.8]].forEach(([col,t],k)=>{const [lx,ly]=pt(t),fl=Math.sin(now*3+k)*3*s;g.fillStyle=col;g.strokeStyle='#2b2018';g.lineWidth=1.4;g.beginPath();g.moveTo(lx-8*s,ly);g.lineTo(lx+8*s,ly);g.lineTo(lx+9*s+fl,ly+16*s);g.lineTo(lx-9*s+fl,ly+16*s);g.closePath();g.fill();g.stroke()});
-  const [dx,dy]=pt(.5);let txt='';if(!r.st.done)txt=ko?'끝에서 점프!':'Kenarda zıpla!';if(CR.dCheer>0&&r.st.done)txt=ko?'잘했어! 🎉':'Aferin! 🎉';if(CR.dSad>0&&r.st.done)txt=ko?'앗…!':'Eyvah…!';
+  const [dx,dy]=pt(.5);let txt='';if(!r.st.done)txt=ko?'점프해서 문제 풀어!':'Zıpla, soruyu çöz!';if(CR.dCheer>0&&r.st.done)txt=ko?'잘했어! 🎉':'Aferin! 🎉';if(CR.dSad>0&&r.st.done)txt=ko?'앗…!':'Eyvah…!';
   const bob=CR.dCheer>0&&r.st.done?Math.abs(Math.sin(now*14))*-10*s:CR.dSad>0&&r.st.done?Math.sin(now*30)*2*s:0;
   crDeongiAt(g,dx,dy+4*s+bob,s*1.1,txt,false)}
  if(CR.dCheer>0)CR.dCheer-=1/60;if(CR.dSad>0)CR.dSad-=1/60}
