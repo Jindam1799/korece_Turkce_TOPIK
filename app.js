@@ -1637,17 +1637,18 @@ function crWords(){let L=curLevel(),ws=pool().filter(w=>!w.parent&&w.ko.length<=
 const crShort=t=>String(t).split(/[,;(]/)[0].trim().slice(0,18);
 function crOpen(){show('catrun');CR.on=true;CR.ws=crWords();crSize();crReset();crOverlay('start');crLoop0()}
 function crSize(){const cv=$('crCv'),r=cv.parentNode.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);CR.W=Math.max(300,r.width);CR.H=Math.max(260,r.height);cv.width=CR.W*d;cv.height=CR.H*d;cv.style.width=CR.W+'px';cv.style.height=CR.H+'px';CR.g2=cv.getContext('2d');CR.g2.setTransform(d,0,0,d,0,0);CR.far=null;CR.bgSky=null;CR.sc=Math.min(1.4,Math.max(.55,CR.H/620))}
-function crReset(){const s=CR.sc,H=CR.H;Object.assign(CR,{t:0,cam:0,v:240*Math.min(s,CR.W/520),run:false,over:false,bal:1,fish:0,ok:0,roofs:[],zoneIn:3,pfx:[],buf:0,coy:0,crow:0,quiz:null,
+function crReset(){const s=CR.sc,H=CR.H;Object.assign(CR,{t:0,cam:0,v:240*Math.min(s,CR.W/520),run:false,over:false,bal:1,fish:0,ok:0,roofs:[],zoneIn:3,ts:1,next:null,pfx:[],buf:0,coy:0,crow:0,quiz:null,
  cat:{x:CR.W*.28,y:H*.66,vy:0,gr:true,ph:0,roof:null,fl:null}});
  CR.g=2500*s;CR.jv=Math.sqrt(2*CR.g*H*.25);
- CR.roofs.push(crRoof(-40,CR.W*.9,H*.66));while(crLast().x+crLast().w<CR.W*2)crGen();$('crQ').hidden=true;crHud()}
+ CR.roofs.push(crRoof(-40,CR.W*.9,H*.66));while(crLast().x+crLast().w<CR.W*2)crGen();$('crQ').hidden=true;$('crP').hidden=true;CR.quiz=null;crHud()}
 function crLast(){return CR.roofs[CR.roofs.length-1]}
 function crRoof(x,w,y,o={}){const pal=['#e9d6b0','#d9b98f','#c9d6e3','#e7c3b3','#d4c3e0','#cfe0c3','#f0dcc0'];return Object.assign({x,w,y,col:pal[Math.random()*pal.length|0],win:Math.random(),ch:Math.random()<.4?Math.random():-1,dome:Math.random()<.18},o)}
 function crGen(){const s=CR.sc,H=CR.H,last=crLast(),air=2*CR.jv/CR.g,maxGap=Math.min(CR.v*air*.82,340*s),gap=90*s+Math.random()*Math.max(0,maxGap-90*s);
- const y=Math.min(H*.8,Math.max(H*.46,last.y+(Math.random()-.5)*H*.22)),sx=last.x+last.w+gap;
+ const y=Math.min(H*.8,Math.max(H*.46,last.y+(Math.random()-.5)*H*.22));
+ const big=last.st?Math.min(CR.v*air*1.25,520*s):gap;const sx2=last.x+last.w+big;
  CR.zoneIn--;
- if(CR.zoneIn<=0&&CR.ws.length>=4){CR.zoneIn=6+(Math.random()*3|0);CR.roofs.push(crRoof(sx,Math.max(300*s,CR.v*1.5),Math.min(H*.74,Math.max(H*.56,y)),{st:{done:false},ch:-1,dome:false}));return}
- CR.roofs.push(crRoof(sx,(170+Math.random()*230)*s,y))}
+ if(!last.st&&CR.zoneIn<=0&&CR.ws.length>=4){CR.zoneIn=6+(Math.random()*3|0);CR.roofs.push(crRoof(sx2,Math.max(300*s,CR.v*1.5),Math.min(H*.74,Math.max(H*.56,y)),{st:{done:false},ch:-1,dome:false}));return}
+ CR.roofs.push(crRoof(sx2,(170+Math.random()*230)*s,last.st?Math.max(H*.5,Math.min(H*.78,last.y+(Math.random()-.5)*H*.1)):y))}
 function crHud(){$('crDist').textContent=Math.floor(CR.cam/(40*CR.sc))+' m';$('crFish').textContent='🃏 '+CR.fish;$('crHp').textContent='🎈 '+CR.bal}
 function crJump(){if(!CR.run||CR.over||CR.quiz)return;CR.buf=.13}
 function crRelease(){const c=CR.cat;if(c&&c.vy<-CR.jv*.42)c.vy=-CR.jv*.42}
@@ -1663,22 +1664,25 @@ function crStep(dt){const s=CR.sc,H=CR.H,c=CR.cat;CR.t+=dt;const hs=Math.min(s,C
  if(c.gr){const r=c.roof;if(!r||wx>r.x+r.w+6*s||wx<r.x-6*s){c.gr=false;c.roof=null}else{c.y=r.y;c.vy=0}}
  if(!c.gr&&c.vy>=0){for(const r of CR.roofs){if(wx>=r.x-6*s&&wx<=r.x+r.w+6*s&&py<=r.y+2&&c.y>=r.y){c.y=r.y;c.vy=0;c.gr=true;c.roof=r;break}}}
  // istasyon: Deongi'nin balkonu → soru
- if(c.gr&&c.roof&&c.roof.st&&!c.roof.st.done&&wx>c.roof.x+c.roof.w*.42){c.roof.st.done=true;crAsk();return}
+ if(c.gr&&c.roof&&c.roof.st&&!c.roof.st.done&&wx>c.roof.x+c.roof.w-14*s){const st=c.roof;st.st.done=true;c.vy=-CR.jv*.95;c.gr=false;c.roof=null;CR.next=CR.roofs[CR.roofs.indexOf(st)+1];crAsk()}
  if(c.y>H+40*s){if(CR.bal>0){CR.bal--;const r=CR.roofs.find(x=>x.x>wx+20*s)||crLast();c.fl=r;c.y=H-10*s;c.vy=0;c.gr=false;
    CR.pfx.push({k:'pop',x:wx,y:H*.6,t:0,life:1.1});try{BGM.sfx('no')}catch(e){}crHud();return}
   crEnd();return}
  CR.pfx=CR.pfx.filter(p=>(p.t+=dt)<p.life);if((CR.hf=(CR.hf||0)+1)%6===0)crHud()}
-function crAsk(){const ko=S.lang==='ko',ws=CR.ws,w=ws[Math.random()*ws.length|0],opts=[w];
+function crAsk(){const ws=CR.ws,w=ws[Math.random()*ws.length|0],opts=[w];
  for(let k=0;k<60&&opts.length<3;k++){const d=ws[Math.random()*ws.length|0];if(!opts.includes(d)&&!opts.some(o=>crShort(o.tr)===crShort(d.tr)))opts.push(d)}
- const list=shuffle(opts.slice());CR.quiz={w};CR.run=false;crMus(false);const ov=$('crOv');ov.hidden=false;
- ov.innerHTML=`<div class="crcard crquiz"><p class="crqh">🎈 ${ko?'덩이: "맞히면 풍선을 줄게!"':'Deongi: "Bilirsen balon senin!"'}</p><div class="crqw"><b lang="ko">${esc(w.ko)}</b><button class="say sm" type="button" id="crQsay" aria-label="Dinle">${SPK}</button></div>
-  <div class="crqo">${list.map((o,i)=>`<button type="button" class="answer" data-i="${i}"><span>${esc(crShort(o.tr))}</span></button>`).join('')}</div><p class="crqf" id="crQf"></p></div>`;
+ const list=shuffle(opts.slice());CR.quiz={w,list,left:3,done:false};const p=$('crP');p.hidden=false;
+ p.innerHTML=`<div class="crpt"><i id="crPt"></i></div><div class="crqw"><b lang="ko">${esc(w.ko)}</b><button class="say sm" type="button" id="crQsay" aria-label="Dinle">${SPK}</button></div>
+  <div class="crqo">${list.map((o,i)=>`<button type="button" class="answer" data-i="${i}"><span>${esc(crShort(o.tr))}</span></button>`).join('')}</div>`;
  $('crQsay').onclick=e=>{e.stopPropagation();speak(w.ko,true)};
- ov.querySelectorAll('[data-i]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(CR.quiz.done)return;CR.quiz.done=true;const pick=list[+b.dataset.i],ok=pick===w;
-  ov.querySelectorAll('[data-i]').forEach(x=>{const o=list[+x.dataset.i];x.disabled=true;x.classList.add(o===w?'ok':o===pick?'no':'dim')});
-  if(ok){CR.fish++;CR.ok++;CR.bal=Math.min(5,CR.bal+1);try{BGM.sfx('ok')}catch(er){}$('crQf').innerHTML=ko?'🎈 풍선 +1! 떨어져도 한 번 살려 줘요':'🎈 +1 balon! Düşersen seni bir kez kurtarır'}
-  else{CR.crow=6;try{BGM.sfx('no')}catch(er){}$('crQf').innerHTML=(ko?'🐦‍⬛ 까마귀가 쫓아와요! 6초 동안 빨라져요':'🐦‍⬛ Karga peşinde! 6 saniye hızlanırsın')}
-  crHud();setTimeout(()=>{ov.hidden=true;CR.quiz=null;CR.run=true;CR.last=performance.now();crMus(true)},ok?900:1500)})}
+ p.querySelectorAll('[data-i]').forEach(b=>b.onclick=e=>{e.stopPropagation();crAnswer(list[+b.dataset.i])})}
+function crAnswer(pick){const q=CR.quiz;if(!q||q.done)return;q.done=true;const ok=pick===q.w,p=$('crP'),c=CR.cat,s=CR.sc;
+ p.querySelectorAll('[data-i]').forEach(x=>{const o=q.list[+x.dataset.i];x.disabled=true;x.classList.add(o===q.w?'ok':o===pick?'no':'dim')});
+ if(ok){CR.fish++;CR.ok++;CR.bal=Math.min(5,CR.bal+1);try{BGM.sfx('ok')}catch(er){}
+  const r=CR.next;if(r){const wx=CR.cam+c.x,T=Math.max(.35,(r.x+Math.min(60*s,r.w*.3)-wx)/CR.v);c.vy=(r.y-c.y-.5*CR.g*T*T)/T}
+  CR.pfx.push({k:'ok',x:CR.cam+c.x,y:c.y-70*s,t:0,life:1.2})}
+ else{CR.crow=6;try{BGM.sfx('no')}catch(er){}c.vy=Math.max(c.vy,120*s)}
+ crHud();setTimeout(()=>{p.hidden=true;CR.quiz=null},ok?700:1300)}
 function crEnd(){if(CR.endDone)return;CR.endDone=true;crMus(false);CR.run=false;CR.over=true;$('crQ').hidden=true;const m=Math.floor(CR.cam/(40*CR.sc));
  S.cat=S.cat||{};const rec=m>(S.cat.best||0);if(rec)S.cat.best=m;S.cat.n=(S.cat.n||0)+1;save();
  crOverlay('end',{m,rec})}
@@ -1687,7 +1691,7 @@ function crCanAd(){try{return!!(window.Ads&&Ads.canReward())}catch(e){return fal
 function crUse(){S.cat=S.cat||{};S.cat.day=dayNo();save()}
 function crPlayBtn(ko,again){return crFree()?`<button class="primary" type="button" id="crGo">${again?(ko?'다시 ↻':'Tekrar ↻'):(ko?'시작 ▶ <small>(오늘 무료 1판)</small>':'Başla ▶ <small>(bugün 1 ücretsiz tur)</small>')}</button>`:crCanAd()?`<button class="primary" type="button" id="crAd">🎬 ${ko?'광고 보고 한 판 더':'Reklam izle, bir tur daha'}</button>`:`<button class="secondary" type="button" disabled>🌙 ${ko?'오늘 무료 판을 다 했어요 · 내일 또 만나요!':'Bugünkü ücretsiz turu oynadın · yarın yine gel!'}</button>`}
 function crOverlay(k,o){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;
- if(k==='start')ov.innerHTML=`<div class="crcard"><div class="crcat">🌬️🃏🐱</div><h3>${ko?'지붕 고양이 타르친':'Çatı Kedisi Tarçın'}</h3><p>${ko?'센 바람에 <b>덩이의 단어 카드</b>가 이스탄불 지붕 위로 날아가 버렸어요! 덩이의 친구 고양이 <b>타르친</b>이 지붕을 뛰어다니며 카드를 찾아와요.':'Sert bir rüzgâr <b>Deongi\'nin kelime kartlarını</b> İstanbul çatılarına savurdu! Deongi\'nin kedi arkadaşı <b>Tarçın</b> çatılarda koşup kartları geri getiriyor.'}</p><p>${ko?'화면을 누르면 점프 (길게 누르면 더 높이). 덩이가 기다리는 <b>발코니</b>에서 단어 문제를 맞히면 <b>🎈 풍선</b>을 받아요. 떨어져도 풍선이 한 번 살려 줘요. 풍선이 없으면 끝! 틀리면 까마귀가 쫓아와요.':'Zıplamak için dokun (basılı tut: daha yüksek). Deongi\'nin beklediği <b>balkonda</b> kelimeyi bilirsen <b>🎈 balon</b> kazanırsın. Düşersen balon seni bir kez kurtarır. Balon yoksa oyun biter! Yanlışta karga peşine düşer.'}</p>
+ if(k==='start')ov.innerHTML=`<div class="crcard"><div class="crcat">🌬️🃏🐱</div><h3>${ko?'지붕 고양이 타르친':'Çatı Kedisi Tarçın'}</h3><p>${ko?'센 바람에 <b>덩이의 단어 카드</b>가 이스탄불 지붕 위로 날아가 버렸어요! 덩이의 친구 고양이 <b>타르친</b>이 지붕을 뛰어다니며 카드를 찾아와요.':'Sert bir rüzgâr <b>Deongi\'nin kelime kartlarını</b> İstanbul çatılarına savurdu! Deongi\'nin kedi arkadaşı <b>Tarçın</b> çatılarda koşup kartları geri getiriyor.'}</p><p>${ko?'화면을 누르면 점프 (길게 누르면 더 높이). 덩이의 <b>발코니</b>에서 큰 점프! 시간이 느려지는 3초 안에 단어를 맞히면 건너편 지붕에 착지하고 <b>🎈 풍선</b>을 받아요. 틀리면 떨어져요. 풍선이 있으면 한 번 살려 줘요.':'Zıplamak için dokun (basılı tut: daha yüksek). Deongi\'nin <b>balkonundan</b> büyük bir atlayış var: zaman yavaşlar, 3 saniyede kelimeyi bil! Doğruysa karşı çatıya konarsın ve <b>🎈 balon</b> kazanırsın, yanlışsa düşersin. Balon seni bir kez kurtarır.'}</p>
   ${S.cat&&S.cat.best?`<p class="crbest">🏆 ${ko?'최고 기록':'Rekor'}: ${S.cat.best} m</p>`:''}${crPlayBtn(ko)}</div>`;
  else ov.innerHTML=`<div class="crcard"><div class="crdg">${typeof art==='function'?art():''}</div><h3>${o.rec&&o.m?'🏆 '+(ko?'신기록!':'Yeni rekor!'):(ko?'끝!':'Oyun bitti!')}</h3><div class="crbig">${o.m} m</div><p>${CR.fish?(ko?`타르친이 카드 <b>${CR.fish}장</b>을 찾아 줬어요! 덩이: "고마워!" 🌱`:`Tarçın <b>${CR.fish} kart</b> geri getirdi! Deongi: "Teşekkürler!" 🌱`):(ko?'카드를 찾지 못했어요. 다시 해 봐요!':'Hiç kart bulunamadı. Tekrar dene!')}</p><p class="crbest">${ko?'최고 기록':'Rekor'}: ${S.cat.best||0} m</p>
   ${crPlayBtn(ko,true)}<button class="secondary" type="button" id="crHome">${ko?'나가기':'Çık'}</button></div>`;
@@ -1697,7 +1701,8 @@ function crOverlay(k,o){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;
  const h=$('crHome');if(h)h.onclick=e=>{e.stopPropagation();crQuit()}}
 function crMus(on){try{if(on){if(!S.music)return;if(!CR.mus){CR.mus=new Audio('music/catrun.mp3');CR.mus.loop=true}CR.mus.volume=Math.min(1,(S.vol/100)*.55);const p=CR.mus.play();if(p&&p.catch)p.catch(()=>{})}else if(CR.mus)CR.mus.pause()}catch(e){}}
 function crQuit(){crMus(false);CR.on=false;CR.run=false;$('crOv').hidden=true;show('home');renderHome()}
-function crLoop0(){CR.last=performance.now();const f=now=>{if(!CR.on)return;const dt=Math.min(.033,(now-CR.last)/1000);CR.last=now;if(CR.run&&!CR.over)crStep(dt);else if(CR.run)CR.cat.vy+=0;crDraw();requestAnimationFrame(f)};requestAnimationFrame(f)}
+function crLoop0(){CR.last=performance.now();const f=now=>{if(!CR.on)return;const dt=Math.min(.033,(now-CR.last)/1000);CR.last=now;if(CR.run&&CR.quiz&&!CR.quiz.done){CR.quiz.left-=dt;const b=$('crPt');if(b)b.style.width=Math.max(0,CR.quiz.left/3*100)+'%';if(CR.quiz.left<=0)crAnswer(null)}
+  CR.ts+=((CR.quiz&&!CR.quiz.done?.1:1)-CR.ts)*Math.min(1,dt*8);if(CR.run&&!CR.over)crStep(dt*CR.ts);else if(CR.run)CR.cat.vy+=0;crDraw();requestAnimationFrame(f)};requestAnimationFrame(f)}
 // ---- çizim ----
 function crSky(g,W,H){if(!CR.bgSky||CR.bgSky.w!==W||CR.bgSky.h!==H){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#141d48');gr.addColorStop(.35,'#3a3a7a');gr.addColorStop(.62,'#9a5f86');gr.addColorStop(.8,'#f0a070');gr.addColorStop(1,'#ffcf8a');x.fillStyle=gr;x.fillRect(0,0,W,H);
@@ -1828,7 +1833,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
  for(const r of CR.roofs){if(!r.hi)continue;const X=r.x-CR.cam;if(X>W+30||X+r.w<-30)continue;crTerrace(g,r,X,H,s)}
  for(const r of CR.roofs){if(r.lab){const X=r.x-CR.cam;if(X>W||X+r.w<0)continue;crLabel(g,r,X,s)}}
  crDeongi(g,s);crBalloons(g,CR.cat.x,CR.cat.y-6*s,s,CR.cat.fl?Math.max(1,CR.bal):CR.bal);crCat(g,CR.cat.x,CR.cat.y-6*s,s,CR.cat);if(CR.crow>0)crCrow(g,CR.cat.x-50*s+Math.sin(performance.now()/300)*10*s,CR.cat.y-70*s,s);
- for(const p of CR.pfx){const X=p.x-CR.cam,a=1-p.t/p.life;g.globalAlpha=a;g.font=`900 ${26*s}px sans-serif`;g.textAlign='center';g.fillStyle=p.k==='pop'?'#fff':'#ffd54a';g.fillText(p.k==='pop'?(S.lang==='ko'?'🎈 펑! 살았다!':'🎈 Pat! Kurtuldun!'):'🃏 +1',X,p.y-p.t*40*s);
+ for(const p of CR.pfx){const X=p.x-CR.cam,a=1-p.t/p.life;g.globalAlpha=a;g.font=`900 ${26*s}px sans-serif`;g.textAlign='center';g.fillStyle=p.k==='pop'?'#fff':'#ffd54a';g.fillText(p.k==='pop'?(S.lang==='ko'?'🎈 펑! 살았다!':'🎈 Pat! Kurtuldun!'):'🃏 +1  🎈 +1',X,p.y-p.t*40*s);
   if(p.ans){g.font=`800 ${15*s}px sans-serif`;g.fillStyle='#fff';g.fillText('→ '+p.ans.lab,X,p.y+22*s-p.t*40*s)}g.globalAlpha=1}}
 // ---- olaylar ----
 (()=>{const cv=$('crCv'),wr=cv&&cv.parentNode;if(!wr)return;
