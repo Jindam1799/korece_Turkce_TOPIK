@@ -389,7 +389,7 @@ async function makeShareCard(kind){
  const lx=px+48,mw2=qx-lx-28,cy=fT+fH/2;g.textAlign='left';
  g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',lx,cy-14);
  g.fillStyle='#5b6b85';g.font=`800 30px ${F}`;g.fillText(L2('Korece Öğren & TOPIK','한국어 공부 & TOPIK'),lx,cy+24,mw2);
- g.fillStyle='#a4460f';g.font=`800 24px ${F}`;g.fillText(L2('📷 QR\'ı tara, sen de başla!','📷 QR을 찍고 같이 시작해요!'),lx,cy+58,mw2);g.textAlign='center';
+ g.fillStyle='#a4460f';g.font=`800 24px ${F}`;g.fillText(L2('QR\'ı tara, sen de başla!','QR을 찍고 같이 시작해요!'),lx,cy+58,mw2);g.textAlign='center';
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 let shBlob=null,shUrl='';
 async function openShare(kind){const m=$('shMsg');m.textContent='';m.className='hfb';
@@ -398,11 +398,11 @@ async function openShare(kind){const m=$('shMsg');m.textContent='';m.className='
  if(!shBlob){m.textContent=L2('Resim oluşturulamadı.','이미지를 만들지 못했어요.');m.className='hfb no';return}
  if(shUrl)URL.revokeObjectURL(shUrl);shUrl=URL.createObjectURL(shBlob);$('shImg').src=shUrl;$('shGo').disabled=false;
  const f=new File([shBlob],'deongi.png',{type:'image/png'});const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
- $('shGo').textContent=can?L2('Paylaş 📸','공유하기 📸'):L2('Resmi kaydet','이미지 저장');
+ $('shGo').textContent=can?L2('Paylaş','공유하기'):L2('Resmi kaydet','이미지 저장');
  m.textContent=''}
 $('shGo').onclick=async()=>{if(!shBlob)return;const f=new File([shBlob],'deongi.png',{type:'image/png'}),m=$('shMsg');
  // Instagram yalnızca resmi alır: bağlantıyı panoya kopyala, hikâyede 'Bağlantı' çıkartmasına yapıştırılsın
- try{navigator.clipboard&&navigator.clipboard.writeText(CARD_URL).then(()=>{m.textContent=L2('🔗 Bağlantı kopyalandı! Instagram hikâyesinde Çıkartma → Bağlantı → Yapıştır','🔗 링크를 복사했어요! 인스타 스토리에서 스티커 → 링크 → 붙여넣기');m.className='hfb ok'}).catch(()=>{})}catch(e){}
+ try{navigator.clipboard&&navigator.clipboard.writeText(CARD_URL).then(()=>{m.textContent=L2('Bağlantı kopyalandı! Instagram hikâyesinde Çıkartma → Bağlantı → Yapıştır','링크를 복사했어요! 인스타 스토리에서 스티커 → 링크 → 붙여넣기');m.className='hfb ok'}).catch(()=>{})}catch(e){}
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum!','덩이와 한국어 공부 중!'),url:CARD_URL});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=shUrl;a.download='deongi.png';document.body.appendChild(a);a.click();a.remove();
  m.textContent=L2('Resim kaydedildi.','이미지를 저장했어요.');m.className='hfb ok'};
@@ -1573,7 +1573,7 @@ function grIntro(){const g=GR.g,ko=S.lang==='ko',st=(S.gram&&S.gram[g.id])||{};G
 function grStart(mode){const g=GR.g;GR.mode=mode;GR.i=0;GR.ok=0;GR.lock=false;GR.combo=0;
  if(mode==='sp'){GR.sp={t:30,sc:0,best:((S.gram||{})[g.id]||{}).sp||0};GR.q=grQ(g,'sp');grSpeed();clearInterval(GR.tm);GR.tm=setInterval(()=>{if(!GR||GR.mode!=='sp'){return}GR.sp.t-=.1;if(GR.sp.t<=0){GR.sp.t=0;grSpeedEnd()}else grSpBar()},100);return}
  GR.qs=grSet(g,mode);grAsk()}
-function grSpBar(){const b=$('grProg');if(b)b.style.width=(GR.sp.t/30*100)+'%';const c=$('grCount');if(c)c.textContent='⏱ '+Math.ceil(GR.sp.t)}
+function grSpBar(){const b=$('grProg');if(b)b.style.width=(GR.sp.t/30*100)+'%';const c=$('grCount');if(c)c.textContent=''+Math.ceil(GR.sp.t)}
 function grSpeed(){const g=GR.g,q=GR.q;grSpBar();
  grBox().innerHTML=`<div class="grsp"><p class="ins">${L2('Hangi ek gelir?','어떤 조사가 올까요?')}</p><div class="grsc"><b>${GR.sp.sc}</b><small>${GR.combo>=3?'🔥 x'+GR.combo:''}</small></div>
   <div class="grword" lang="ko"><span>${esc(q.n)}</span><i>+ ?</i><small>${esc(q.tr)}</small></div>
@@ -1674,16 +1674,52 @@ function crEnd(){if(CR.endDone)return;CR.endDone=true;crMus(false);CR.run=false;
 function crFree(){if((window.SITE_CONFIG||{}).catDaily===false)return true;const c=S.cat||{};return c.day!==dayNo()}
 function crCanAd(){try{return!!(window.Ads&&Ads.canReward())}catch(e){return false}}
 function crUse(){S.cat=S.cat||{};S.cat.day=dayNo();save()}
-function crPlayBtn(ko,again){return crFree()?`<button class="primary" type="button" id="crGo">${again?(ko?'다시 ↻':'Tekrar ↻'):((window.SITE_CONFIG||{}).catDaily===false?(ko?'시작 ▶':'Başla ▶'):(ko?'시작 ▶ <small>(오늘 무료 1판)</small>':'Başla ▶ <small>(bugün 1 ücretsiz tur)</small>'))}</button>`:crCanAd()?`<button class="primary" type="button" id="crAd">${ko?'광고 보고 한 판 더':'Reklam izle, bir tur daha'}</button>`:`<button class="secondary" type="button" disabled>🌙 ${ko?'오늘 무료 판을 다 했어요 · 내일 또 만나요!':'Bugünkü ücretsiz turu oynadın · yarın yine gel!'}</button>`}
+function crPlayBtn(ko,again){return crFree()?`<button class="primary" type="button" id="crGo">${again?(ko?'다시 ↻':'Tekrar ↻'):((window.SITE_CONFIG||{}).catDaily===false?(ko?'시작 ▶':'Başla ▶'):(ko?'시작 ▶ <small>(오늘 무료 1판)</small>':'Başla ▶ <small>(bugün 1 ücretsiz tur)</small>'))}</button>`:crCanAd()?`<button class="primary" type="button" id="crAd">${ko?'광고 보고 한 판 더':'Reklam izle, bir tur daha'}</button>`:`<button class="secondary" type="button" disabled>${ko?'오늘 무료 판을 다 했어요 · 내일 또 만나요!':'Bugünkü ücretsiz turu oynadın · yarın yine gel!'}</button>`}
 function crOverlay(k,o){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;CR.ovLast=[k,o];
  if(k==='start')ov.innerHTML=`<div class="crcard"><div class="crcat" style="display:flex;justify-content:center;align-items:flex-end;gap:.2em"><svg viewBox="0 0 40 40" width="1.1em" height="1.1em" style="vertical-align:-.12em"><path d="M26 4A17 17 0 1 0 36 28A14 14 0 1 1 26 4Z" fill="#f6d66b" stroke="#c9a23a" stroke-width="1.5"/><circle cx="16" cy="22" r="2.2" fill="#e8c24f"/><circle cx="22" cy="31" r="1.5" fill="#e8c24f"/></svg><svg viewBox="0 0 44 40" width="1.25em" height="1.15em" style="vertical-align:-.12em"><path d="M6 6L15 13H29L38 6L37 20C40 34 30 38 22 38S4 34 7 20Z" fill="#f0a04b" stroke="#a5602a" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9L14 13M35 9L30 13" stroke="#f7c9a0" stroke-width="2.4" stroke-linecap="round"/><path d="M19 14L20 19M25 14L24 19M22 14V18" stroke="#c96f2c" stroke-width="1.6" stroke-linecap="round"/><path d="M15 29Q22 35 29 29Q22 31 15 29Z" fill="#fff3e3"/><ellipse cx="16" cy="24" rx="2" ry="2.6" fill="#2b1d12"/><ellipse cx="28" cy="24" rx="2" ry="2.6" fill="#2b1d12"/><path d="M20.5 28.5H23.5L22 30Z" fill="#d9707a"/><path d="M5 27L12 28M5 31L12 30M39 27L32 28M39 31L32 30" stroke="#7a4a2a" stroke-width=".9" stroke-linecap="round"/></svg><span style="display:inline-block;width:1.05em;height:1.15em">${typeof art==='function'?art(1,'').replace(/viewBox="[^"]*"/,'viewBox="58 122 66 76" width="100%" height="100%"'):''}</span></div><h3>${ko?'지붕 고양이 타르친':'Çatı Kedisi Tarçın'}</h3><p>${ko?'노을 진 이스탄불, 고양이 <b>타르친</b>과 <b>덩이</b>의 지붕 위 달빛 산책! 빨랫줄마다 덩이가 기다려요.':'İstanbul\'da akşam: kedi <b>Tarçın</b> ile <b>Deongi</b> çatılarda ay ışığı yürüyüşünde! Deongi her çamaşır ipinde bekliyor.'}</p><p>${ko?'터치하면 점프. 덩이 지붕에서 점프하면 문제가 나와요. 맞히면 덩이가 <b>휙 밀어 줘서</b> 아슬아슬 착지, 틀리면 추락!':'Dokun: zıpla. Deongi\'nin çatısında zıplayınca soru gelir. Bilirsen Deongi seni <b>havada iter</b>, son anda konarsın; bilemezsen düşersin!'}</p>
   ${S.cat&&S.cat.best?`<p class="crbest">${ko?'최고 기록':'Rekor'}: ${S.cat.best} m</p>`:''}${crPlayBtn(ko)}</div>`;
  else ov.innerHTML=`<div class="crcard"><div class="crdg">${typeof art==='function'?art(1,''):''}</div><h3>${o.rec&&o.m?(ko?'신기록!':'Yeni rekor!'):(ko?'끝!':'Oyun bitti!')}</h3><div class="crbig">${o.m} m</div><p>${CR.fish?(ko?`단어 <b>${CR.fish}개</b>를 맞혔어요! 덩이: "오늘 산책 최고였어!"`:`<b>${CR.fish} kelime</b> bildin! Deongi: "Harika bir gece yürüyüşüydü!"`):(ko?'이번엔 단어를 못 맞혔어요. 다시 해 봐요!':'Bu sefer kelime bilemedin. Tekrar dene!')}</p><p class="crbest">${ko?'최고 기록':'Rekor'}: ${S.cat.best||0} m</p>
-  ${crPlayBtn(ko,true)}<button class="secondary" type="button" id="crHome">${ko?'나가기':'Çık'}</button></div>`;
+  ${crPlayBtn(ko,true)}<button class="secondary" type="button" id="crShare">${CRT.share[ko?1:0]}</button><button class="secondary" type="button" id="crHome">${ko?'나가기':'Çık'}</button></div>`;
  const go=()=>{crLand();ov.hidden=true;CR.endDone=false;crReset();CR.run=true;CR.cd=3;CR.last=performance.now();crMus(true);crOrient()};
+ const sb=$('crShare');if(sb)sb.onclick=e=>{e.stopPropagation();crShareView(o)};
  const gb=$('crGo');if(gb)gb.onclick=e=>{e.stopPropagation();crUse();go()};
  const ab=$('crAd');if(ab)ab.onclick=e=>{e.stopPropagation();ab.disabled=true;Ads.reward('cat_again').then(ok=>{if(ok)go();else ab.disabled=false}).catch(()=>{ab.disabled=false})};
  const h=$('crHome');if(h)h.onclick=e=>{e.stopPropagation();crQuit()}}
+const CRT={share:['Arkadaşınla paylaş','친구에게 공유'],title:['Çatı Kedisi Tarçın','지붕 고양이 타르친'],words:['{n} kelime bildim','단어 {n}개 정답'],beat:['Beni geçebilir misin?','나를 이길 수 있어?'],sub:['Deongi · Korece Öğren & TOPIK','덩이 · 한국어 공부 & TOPIK'],qrWeb:['QR\'ı tara, oyun hemen açılsın','QR을 찍으면 게임이 바로 시작돼요'],qrStore:['QR\'ı tara, Google Play\'den indir','QR을 찍고 Google Play에서 받아요'],go:['Paylaş','공유하기'],save:['Resmi kaydet','이미지 저장'],back:['Geri','뒤로'],txt:['Deongi\'nin Çatı Kedisi oyununda {m} m koştum! Beni geçebilir misin?','덩이 지붕 고양이 게임에서 {m} m 달렸어! 나를 이길 수 있어?'],copied:['Bağlantı kopyalandı, arkadaşına gönder!','링크를 복사했어요. 친구에게 보내세요!'],saved:['Resim kaydedildi.','이미지를 저장했어요.'],fail:['Resim oluşturulamadı.','이미지를 만들지 못했어요.']};
+const crT=(k,o)=>{let v=CRT[k][S.lang==='ko'?1:0];for(const q in o||{})v=v.split('{'+q+'}').join(o[q]);return v};
+// 공유 링크: Play 공개 출시(playLive) + storeUrl 이 있으면 스토어, 아니면 웹에서 게임 바로 시작(#cat)
+function crLink(){const C=window.SITE_CONFIG||{};return C.playLive&&C.storeUrl?C.storeUrl+(C.storeUrl.includes('?')?'&':'?')+'referrer=utm_source%3Dcat_share':CARD_URL+'#cat'}
+async function crCard(m,n){const W=1080,H=1350,SH=1000,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',s=SH/400;
+ const keep=CR.bgSky;CR.bgSky=null;crSky(g,W,SH);CR.bgSky=keep;
+ try{crLayer(g,crFar(SH,s),260*s,W,0);crLayer(g,crMid(SH,s),120*s,W,0)}catch(e){}
+ const ry=Math.round(SH*.78);try{const r=crRoof(-40,W+80,ry,{kind:'flat',col:'#e9d6b0',win:.5,ch:-1,dome:false});crBuilding(g,r,r.x,SH+400,s)}catch(e){g.fillStyle='#e9d6b0';g.fillRect(0,ry,W,SH-ry)}
+ try{crCat(g,W*.34,ry,s*1.25,{af:0,ph:.9,vy:0,tilt:0,sq:0})}catch(e){}
+ try{const d0=CR.dCheer;CR.dCheer=0;crDeongiAt(g,W*.66,ry,s*1.25,'',false);CR.dCheer=d0}catch(e){}
+ g.textAlign='center';g.textBaseline='alphabetic';g.shadowColor='rgba(10,10,40,.55)';g.shadowBlur=18;
+ g.fillStyle='#fff';g.font=`800 46px ${F}`;g.fillText(crT('title'),W/2,110,W-120);
+ g.fillStyle='#fff6d6';g.font=`900 170px ${F}`;g.fillText(m+' m',W/2,290,W-120);
+ if(n>0){g.fillStyle='#ffd98a';g.font=`800 48px ${F}`;g.fillText(crT('words',{n:n}),W/2,365,W-120)}g.shadowBlur=0;
+ // alt yaprak
+ const py=SH-30;g.save();g.shadowColor='rgba(20,20,60,.35)';g.shadowBlur=30;g.fillStyle='#fffaf0';rrect(g,0,py,W,H-py+40,40);g.fill();g.restore();
+ g.fillStyle='#e2b75a';g.fillRect(60,py+18,W-120,4);
+ let qs=0,qx=W-60;try{const Q=qrMatrix(crLink());if(Q){const N=Q.length,u=Math.floor(270/(N+2));qs=u*(N+2);qx=W-70-qs;const qy=Math.round(py+(H-py-qs)/2+8);
+  g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=4;rrect(g,qx-6,qy-6,qs+12,qs+12,14);g.fill();g.stroke();g.fillStyle='#1f2d4a';for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
+ const lx=70,mw=qx-lx-40,cy=py+(H-py)/2+8;g.textAlign='left';
+ g.fillStyle='#b33a2e';g.font=`900 60px ${F}`;g.fillText(crT('beat'),lx,cy-40,mw);
+ g.fillStyle='#1f4f8f';g.font=`800 34px ${F}`;g.fillText(crT('sub'),lx,cy+16,mw);
+ const C=window.SITE_CONFIG||{};g.fillStyle='#a4460f';g.font=`800 30px ${F}`;g.fillText(crT(C.playLive&&C.storeUrl?'qrStore':'qrWeb'),lx,cy+66,mw);
+ return await new Promise(r=>c.toBlob(r,'image/png'))}
+async function crShareView(o){const ov=$('crOv');if(!ov)return;CR.ovLast=['share',o];
+ ov.innerHTML=`<div class="crcard crsh"><img id="crShImg" alt=""><div class="crshb"><button class="primary" type="button" id="crShGo" disabled>${crT('go')}</button><button class="secondary" type="button" id="crShBack">${crT('back')}</button></div><p class="crshm" id="crShMsg"></p></div>`;
+ $('crShBack').onclick=e=>{e.stopPropagation();crOverlay('end',o)};
+ let blob=null;try{blob=await crCard(o.m,CR.fish||0)}catch(e){}
+ const msg=$('crShMsg');if(!msg)return;if(!blob){msg.textContent=crT('fail');return}
+ const url=URL.createObjectURL(blob),im=$('crShImg');if(im)im.src=url;const f=new File([blob],'deongi-cat.png',{type:'image/png'}),can=!!(navigator.canShare&&navigator.canShare({files:[f]})),link=crLink(),text=crT('txt',{m:o.m});
+ const go=$('crShGo');go.disabled=false;go.textContent=can?crT('go'):crT('save');
+ go.onclick=async e=>{e.stopPropagation();try{navigator.clipboard&&navigator.clipboard.writeText(text+'\n'+link).then(()=>{msg.textContent=crT('copied')}).catch(()=>{})}catch(er){}
+  if(can){try{await navigator.share({files:[f],text:text+'\n'+link});return}catch(er){if(er&&er.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({text,url:link});return}catch(er){if(er&&er.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=url;a.download='deongi-cat.png';document.body.appendChild(a);a.click();a.remove();msg.textContent=crT('saved')}}
 function crMus(on){try{if(on){if(!S.music)return;if(!CR.mus){CR.mus=new Audio('music/catrun.mp3');CR.mus.loop=true}CR.mus.volume=Math.min(1,(S.vol/100)*.55);const p=CR.mus.play();if(p&&p.catch)p.catch(()=>{})}else if(CR.mus)CR.mus.pause()}catch(e){}}
 // iOS (özellikle ana ekrana eklenmiş uygulama): yatay→dikey dönünce dokunma noktaları kayıyor; görünümü sıfırla
 function crFixView(){const f=()=>{try{window.scrollTo(0,1);window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;
@@ -1812,7 +1848,7 @@ function crCat(g,x,y,s,c){const k=s*1.15,af=c.af||0,air=af>.5,ph=c.ph,sw=Math.si
  g.restore();g.restore()}
 // Deongi: yumuşak gölgeli tohum, göz kırpar, filizi sallanır, kollarıyla el sallar
 function crDeongiAt(g,X,Y,s,txt,bal){const now=performance.now()/1000,OL='#6b4a2a',lw=1.3*s;g.save();g.translate(X,Y);g.lineJoin='round';g.lineCap='round';
- const cheer=CR.dCheer>0&&!txt.includes('?')&&txt.includes('🎉'),sad=txt.includes('…');
+ const cheer=CR.dCheer>0&&!!txt&&txt===CR.cheerTxt,sad=txt.includes('…');
  g.fillStyle='rgba(20,10,40,.22)';g.beginPath();g.ellipse(0,1,17*s,3.5*s,0,0,7);g.fill();
  // Deongi: her zaman Lv1 마음씨 (tohum)
  const SP=CR.seedP||(CR.seedP={o:new Path2D('M91 96C52 107 48 152 67 177C87 201 121 178 126 148C128 124 110 103 91 96Z'),i:new Path2D('M91 100C56 110 53 151 70 174C88 196 117 176 121 148C123 126 107 106 91 100Z'),h:new Path2D('M84 106C66 118 60 140 66 158Q72 130 92 108Z'),sm:new Path2D('M92 108Q71 147 85 174'),ln:new Path2D('M108 126l10 6M104 166l9 -8'),he:new Path2D('M74 145q6 -10 12 0M94 145q6 -10 12 0'),hm:new Path2D('M83 152q7 4 14 0q-1 14-7 14t-7-14'),ht:new Path2D('M86 161q4 -4 8 0'),mo:new Path2D('M86 151Q90 155 94 151'),st:(()=>{try{const m=[...stache(90,144,1).matchAll(/ d="([^"]+)"/g)].map(x=>x[1]);return m.length>1?[new Path2D(m[0]),new Path2D(m[1])]:null}catch(e){return null}})()});
@@ -1877,19 +1913,20 @@ function crAnswer(pick){const q=CR.quiz;if(!q||q.done)return;q.done=true;const o
   c.flip=.7;c.sqv=-7;CR.pfx.push({k:'ring',x:CR.cam+c.x,y:c.y-4*s,vx:0,vy:0,t:0,life:.5});CR.shake=.12
   c.boost=.5;for(let i=0;i<14;i++)CR.pfx.push({k:'spark',x:CR.cam+c.x,y:c.y-30*s,vx:(Math.random()-.5)*260*s,vy:(Math.random()-.8)*220*s,gv:300*s,t:0,life:.8,r:3*s});
   CR.pfx.push({k:'ok',x:CR.cam+c.x,y:c.y-80*s,vx:0,vy:-40*s,t:0,life:1.1});CR.dCheer=1.4}
- else{try{BGM.sfx('no')}catch(er){}c.land=null;c.vy=Math.max(c.vy,260*s);c.gl=CR.g*1.7;CR.dash=0;CR.dashUp=false;CR.dSad=1.6;CR.pfx.push({k:'ans',x:CR.cam+c.x,y:c.y-80*s,vx:0,vy:-30*s,t:0,life:1.6,txt:(pick==null?(S.lang==='ko'?'⏱ 시간 초과 · ':'⏱ Süre bitti · '):'')+'→ '+crShort(q.w.tr)})}
+ else{try{BGM.sfx('no')}catch(er){}c.land=null;c.vy=Math.max(c.vy,260*s);c.gl=CR.g*1.7;CR.dash=0;CR.dashUp=false;CR.dSad=1.6;CR.pfx.push({k:'ans',x:CR.cam+c.x,y:c.y-80*s,vx:0,vy:-30*s,t:0,life:1.6,txt:(pick==null?(S.lang==='ko'?'시간 초과 · ':'Süre bitti · '):'')+'→ '+crShort(q.w.tr)})}
  crHud();setTimeout(()=>{if(CR.quiz===q){p.hidden=true;CR.quiz=null}},ok?650:1100)}
-function crHud(){$('crDist').textContent=Math.floor(CR.cam/(40*CR.sc))+' m';$('crFish').textContent='⭐ '+CR.fish;$('crHp').hidden=true}
+const CR_STAR='<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.14em" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1 6.1 20.3l1.3-6.5L2.5 9.3l6.6-.8z" fill="#f5c542" stroke="#a87b12" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+function crHud(){$('crDist').textContent=Math.floor(CR.cam/(40*CR.sc))+' m';$('crFish').innerHTML=CR_STAR+' '+CR.fish;$('crHp').hidden=true}
 // Deongi: iki bina arasındaki çamaşır ipinde
-function crDeongi(g,s){const ko=S.lang==='ko',X0=CR.W*.55-CR.cam,Y0=CR.H*.66-6*s;if(X0>-80*s)crDeongiAt(g,X0,Y0,s,(!CR.run||CR.t<2.6)?(ko?'타르친, 달 보러 가자! 🌙':'Tarçın, hadi Ay\'a koşalım! 🌙'):'',false);
+function crDeongi(g,s){const ko=S.lang==='ko',X0=CR.W*.55-CR.cam,Y0=CR.H*.66-6*s;if(X0>-80*s)crDeongiAt(g,X0,Y0,s,(!CR.run||CR.t<2.6)?(ko?'타르친, 달 보러 가자!':'Tarçın, hadi Ay\'a koşalım!'):'',false);
  for(let i=0;i<CR.roofs.length-1;i++){const r=CR.roofs[i];if(!r.st)continue;const n=CR.roofs[i+1],ax=r.x+r.w-CR.cam,ay=r.y-30*s,bx=n.x-CR.cam,by=n.y-30*s;if(bx<-60||ax>CR.W+60)continue;
   const now=performance.now()/1000,sway=Math.sin(now*1.6)*4*s,mx=(ax+bx)/2,my=Math.max(ay,by)+4*s+sway;
   g.strokeStyle='#2b2018';g.lineWidth=2;for(const [px,py] of [[ax,ay],[bx,by]]){g.beginPath();g.moveTo(px,py+30*s);g.lineTo(px,py-6*s);g.stroke()}
   g.strokeStyle='#e9e2d0';g.lineWidth=2.2;g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(mx,my+24*s,bx,by);g.stroke();
   const pt=t=>{const u=1-t;return[u*u*ax+2*u*t*mx+t*t*bx,u*u*ay+2*u*t*(my+24*s)+t*t*by]};
   [['#e8453c',.2],['#3f8ad6',.32],['#f5c542',.68],['#fff',.8]].forEach(([col,t],k)=>{const [lx,ly]=pt(t),fl=Math.sin(now*3+k)*3*s;g.fillStyle=col;g.strokeStyle='#2b2018';g.lineWidth=1.4;g.beginPath();g.moveTo(lx-8*s,ly);g.lineTo(lx+8*s,ly);g.lineTo(lx+9*s+fl,ly+16*s);g.lineTo(lx-9*s+fl,ly+16*s);g.closePath();g.fill();g.stroke()});
-  const [dx,dy]=pt(.5);const LN=ko?{a:['점프! 맞히면 밀어 줄게!','여기야! 점프!','문제 낼게, 점프해!','같이 날아 보자!'],c:['잘했어! 🎉','최고야! 🎉','휙~ 날아가! 🎉'],d:['앗…!','아이고…!']}:{a:['Zıpla! Bilirsen iterim!','Buraya! Zıpla!','Soru geliyor, zıpla!','Hadi birlikte uçalım!'],c:['Aferin! 🎉','Süpersin! 🎉','Uç bakalım! 🎉'],d:['Eyvah…!','Ah hayır…!']};const li=r.st.li||0;
-  let txt='';if(!r.st.done)txt=LN.a[li%LN.a.length];if(CR.dCheer>0&&r.st.done)txt=LN.c[li%LN.c.length];if(CR.dSad>0&&r.st.done)txt=LN.d[li%LN.d.length];
+  const [dx,dy]=pt(.5);const LN=ko?{a:['점프! 맞히면 밀어 줄게!','여기야! 점프!','문제 낼게, 점프해!','같이 날아 보자!'],c:['잘했어!','최고야!','휙~ 날아가!'],d:['앗…!','아이고…!']}:{a:['Zıpla! Bilirsen iterim!','Buraya! Zıpla!','Soru geliyor, zıpla!','Hadi birlikte uçalım!'],c:['Aferin!','Süpersin!','Uç bakalım!'],d:['Eyvah…!','Ah hayır…!']};const li=r.st.li||0;
+  let txt='';if(!r.st.done)txt=LN.a[li%LN.a.length];if(CR.dCheer>0&&r.st.done)txt=CR.cheerTxt=LN.c[li%LN.c.length];if(CR.dSad>0&&r.st.done)txt=LN.d[li%LN.d.length];
   const bob=CR.dCheer>0&&r.st.done?Math.abs(Math.sin(now*14))*-10*s:CR.dSad>0&&r.st.done?Math.sin(now*30)*2*s:0;
   crDeongiAt(g,dx,dy+4*s+bob,s*1.1,txt,false)}
  }
@@ -1920,7 +1957,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
  for(const p of CR.pfx){if(p.k==='peb'){g.fillStyle='#6b4a3a';g.fillRect(p.x-CR.cam-p.r,p.y-p.r,p.r*2,p.r*2)}
   else if(p.k==='phew'){const a=Math.min(1,(1-p.t/p.life)*2.2),sc=p.t<.15?.4+p.t/.15*.75:1.15-Math.min(.15,(p.t-.15)*.6);g.save();g.globalAlpha=a;g.translate(p.x-CR.cam,p.y);g.scale(sc,sc);g.font=`900 ${Math.max(18,24*s)}px "Nunito","Noto Sans KR",sans-serif`;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#2b2018';g.fillStyle='#fff3c4';const T=S.lang==='ko'?'휴~ 간신히!':'Az kalsın!';g.strokeText(T,0,0);g.fillText(T,0,0);g.restore()}
   else if(p.k==='spark'){const a=1-p.t/p.life;g.fillStyle=`rgba(255,213,74,${a})`;g.beginPath();g.arc(p.x-CR.cam,p.y,p.r,0,7);g.fill()}
-  else if(p.k==='ok'||p.k==='ans'){const a=1-p.t/p.life;g.globalAlpha=a;g.font=`900 ${p.k==='ok'?26*s:17*s}px "Nunito",sans-serif`;g.textAlign='center';g.fillStyle=p.k==='ok'?'#ffd54a':'#ffb0a0';g.strokeStyle='#2b2018';g.lineWidth=3;const t=p.k==='ok'?'⭐ +1':p.txt;g.strokeText(t,p.x-CR.cam,p.y);g.fillText(t,p.x-CR.cam,p.y);g.globalAlpha=1}}
+  else if(p.k==='ok'||p.k==='ans'){const a=1-p.t/p.life;g.globalAlpha=a;g.font=`900 ${p.k==='ok'?26*s:17*s}px "Nunito",sans-serif`;g.textAlign='center';g.fillStyle=p.k==='ok'?'#ffd54a':'#ffb0a0';g.strokeStyle='#2b2018';g.lineWidth=3;const t=p.k==='ok'?'+1':p.txt;let tx=p.x-CR.cam;if(p.k==='ok'){const R=11*s,cx=tx-20*s,cy=p.y-9*s;g.beginPath();for(let i=0;i<10;i++){const an=-Math.PI/2+i*Math.PI/5,rr=i%2?R*.45:R;g.lineTo(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr)}g.closePath();g.fill();g.stroke();tx+=10*s}g.strokeText(t,tx,p.y);g.fillText(t,tx,p.y);g.globalAlpha=1}}
  g.restore();
  // atlayışta vinyet
  if(CR.zoom>1.01){const a=(CR.zoom-1)/.12*.45,vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(10,10,40,0)');vg.addColorStop(1,`rgba(10,10,40,${a})`);g.fillStyle=vg;g.fillRect(0,0,W,H)}
@@ -1934,7 +1971,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
  const rz=()=>{if(CR.on&&!$('catrun').hidden){crSize();if(!CR.run&&!CR.rotP&&!CR.over&&!$('crOv').hidden)crReset();crOrient()}};addEventListener('resize',rz);{let lo=innerWidth>innerHeight;addEventListener('resize',()=>{const L=innerWidth>innerHeight;if(L!==lo){lo=L;if(CR.on&&!$('catrun').hidden){crFixView();setTimeout(()=>{const ov=$('crOv');if(ov&&!ov.hidden&&CR.ovLast&&CR.over)crOverlay(CR.ovLast[0],CR.ovLast[1])},450)}if(!CR.on||$('catrun').hidden){if(CR.qt&&Date.now()-CR.qt<20000)setTimeout(crRelayout,350);crFixView()}}})}addEventListener('orientationchange',()=>{if(!CR.on||$('catrun').hidden)crFixView()});addEventListener('orientationchange',()=>{setTimeout(rz,120);setTimeout(rz,450);setTimeout(rz,900)});document.addEventListener('fullscreenchange',()=>setTimeout(rz,150));try{new ResizeObserver(rz).observe(wr)}catch(e){}
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&CR.run&&!CR.over){CR.run=false;crMus(false);crOverlayPause()}});
  $('crQuit').onclick=crQuit;{const q2=$('crRotQ');if(q2)q2.onclick=e=>{e.stopPropagation();crQuit()}}$('crQs').innerHTML=SPK;$('crQs').onclick=e=>{e.stopPropagation();speak($('crQs').dataset.say,true)}})();
-function crOverlayPause(){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;ov.innerHTML=`<div class="crcard"><h3>⏸ ${ko?'일시 정지':'Duraklatıldı'}</h3><button class="primary" type="button" id="crRes">${ko?'계속':'Devam'} ▶</button></div>`;$('crRes').onclick=e=>{e.stopPropagation();ov.hidden=true;CR.run=true;CR.last=performance.now();crMus(true)}}
+function crOverlayPause(){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;ov.innerHTML=`<div class="crcard"><h3>${ko?'일시 정지':'Duraklatıldı'}</h3><button class="primary" type="button" id="crRes">${ko?'계속':'Devam'} ▶</button></div>`;$('crRes').onclick=e=>{e.stopPropagation();ov.hidden=true;CR.run=true;CR.last=performance.now();crMus(true)}}
 
 // Premium yazma konuları: şimdilik yalnızca ücretsiz deneme (3 deyim), gerisi kilitli
 const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]},{id:'sok',ic:'속',long:true,ko:'속담',tr:'Atasözleri (속담)',trial:5,w:[['가는 말이 고와야 오는 말이 곱다','güzel söz söyleyen güzel söz işitir','giden söz güzel olmalı ki gelen söz de güzel olsun'],['금강산도 식후경','aç ayı oynamaz','Geumgang Dağı bile yemekten sonra seyredilir'],['시작이 반이다','başlamak bitirmenin yarısıdır','başlamak yarısıdır'],['티끌 모아 태산','damlaya damlaya göl olur','toz toplaya toplaya dağ olur'],['누워서 떡 먹기','çocuk oyuncağı, çok kolay olmak','yatarak ttok yemek']]}];
@@ -3144,7 +3181,7 @@ function stEnd(){if(!STR)return;clearInterval(stTy);stTy=null;const d=STR.done;S
 $('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}const l=e.target.closest('[data-sl]');if(l){stLang=l.dataset.sl;stApplyLang();stShow(STR.i,true);return}if(e.target.closest('#stGoB')){stEnd();return}stNext()});
 document.addEventListener('keydown',e=>{if(!STR||$('story').hidden)return;if(e.key==='Escape')stEnd();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();stNext()}});
 $('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null);offerRestore()},550)}
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null);offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
@@ -3405,7 +3442,7 @@ function hmWhoosh(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.
  [523.3,659.3,784,1046.5].forEach((fr,i)=>{const o=c.createOscillator(),og=c.createGain(),s0=t+.55+i*.06;o.type='sine';o.frequency.value=fr;og.gain.setValueAtTime(.0001,s0);og.gain.exponentialRampToValueAtTime(.08,s0+.01);og.gain.exponentialRampToValueAtTime(.0001,s0+.35);o.connect(og);og.connect(c.destination);o.start(s0);o.stop(s0+.4)})}catch(e){}}
 function hmAt(el){try{const a=document.querySelector('.app').getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2]}catch(e){return [innerWidth/2,innerHeight/2]}}
 // giriş animasyonu her zaman ekranın ortasından (düğmenin yeri fark etmez)
-function crEnter(){if(CR.on&&!$('catrun').hidden)return;const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이 🐱',crOpen,'cat')}
+function crEnter(){if(CR.on&&!$('catrun').hidden)return;const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이',crOpen,'cat')}
 function hmEnter(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이맨 🎈',hmOpen)}
 function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이 🏠',hmCloseNow)}
 $('hmQuit').onclick=hmClose;

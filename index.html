@@ -111,6 +111,7 @@ setTimeout(function(){d.style.visibility=''},2500)})();</script>
 #catrun{gap:0}.crwrap{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#1d2a5c}.crwrap canvas{position:absolute;inset:0;display:block}
 .crtop{position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:8px;z-index:2}.crtop .icon{background:#ffffffd9}.crst{background:#ffffffd9;border-radius:999px;padding:5px 11px;font-weight:900;font-size:14px;color:#1f2a44}
 .crq{position:absolute;top:54px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fffaf0;border:2px solid #2b2018;border-radius:16px;padding:6px 8px 6px 16px;z-index:2;box-shadow:0 4px 0 #0003}.crq b{font-size:26px;font-weight:900;color:#1f2a44}.crq[hidden]{display:none}
+.crsh{display:flex;flex-direction:column;align-items:center;gap:10px}.crsh img{max-height:min(56vh,420px);max-width:100%;aspect-ratio:4/5;border-radius:14px;box-shadow:0 4px 16px rgba(31,79,143,.25);background:#2a2f5a}.crshb{display:flex;gap:8px;width:100%}.crshb>*{flex:1}.crshm{margin:0;font-size:13px;color:#3f8a5a;min-height:1em;text-align:center}
 .crov{position:absolute;inset:0;display:grid;place-items:center;background:#0d143366;z-index:3;padding:14px}.crov[hidden]{display:none}.crcard{max-height:100%;overflow-y:auto;background:#fff;border-radius:22px;padding:18px;max-width:360px;width:100%;text-align:center;display:flex;flex-direction:column;gap:8px}.crcard h3{margin:0;font-size:22px}.crcard p{margin:0;font-size:14px;line-height:1.45;color:#3b4660}.crcat{font-size:38px;line-height:1}.crdg{width:84px;height:84px;margin:0 auto}.crdg svg{width:100%;height:100%}.crbig{font-size:46px;font-weight:900;color:#1f4f8f}.crcard .primary small{font-size:12px;opacity:.85;font-weight:700}.crcard button[disabled]{opacity:.7;font-size:13.5px}@media (max-height:520px){.crcard{padding:12px 16px;gap:6px}.crdg{display:none}.crcat{font-size:28px}.crbig{font-size:34px}.crcard h3{font-size:19px}}.crrot{position:absolute;inset:0;z-index:6;background:#141d48f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}.crrot[hidden]{display:none}#catrun:not([hidden]){position:fixed;inset:0;z-index:60;margin:0;padding:0!important;width:auto;height:auto;max-width:none;max-height:none;background:#1d2a5c;display:flex;flex-direction:column;border-radius:0}#catrun .crwrap{border-radius:0;flex:1;min-height:0}#catrun .crtop{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right))}#catrun .crp{bottom:calc(8px + env(safe-area-inset-bottom))}#catrun .crov,#catrun .crrot{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}.crrot b{font-size:18px}.crrot small{opacity:.8;font-size:13px}.crphone{font-size:64px;animation:crrot 1.8s ease-in-out infinite}@keyframes crrot{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}.crp{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));background:#fffffff2;border:2px solid #2b2018;border-radius:18px;padding:8px 12px 10px;z-index:3;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 0 #0003}.crp[hidden]{display:none}.crpt{height:6px;border-radius:9px;background:#e3e6ee;overflow:hidden}.crpt i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3f8a5a,#f5c542);transition:width .08s linear}.crpt i.hot{background:linear-gradient(90deg,#e8453c,#ff8a3c);animation:crhot .35s ease-in-out infinite alternate}@keyframes crhot{to{opacity:.55}}.crp .crqo{grid-template-columns:1fr 1fr 1fr}.crp .answer{min-height:46px;font-size:14px;padding:4px 6px}.crp .crqw b{font-size:clamp(24px,6vw,34px)}@media (orientation:landscape){.crp .crpt{position:absolute;left:10px;right:10px;top:-9px;height:5px}.crp{flex-direction:row;align-items:center;bottom:8px;width:calc(100% - 16px);max-width:760px;padding:6px 8px;gap:8px;border-radius:14px}.crp .crqw{flex:none;gap:6px;padding:0 6px}.crp .crqw b{font-size:clamp(20px,4.6vh,30px);white-space:nowrap}.crp .crqo{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.crp .answer{min-height:40px;font-size:13.5px;line-height:1.15}}@media (max-height:520px){.crcard p{font-size:12.5px;line-height:1.35}.crcard{gap:5px}}.crquiz{max-width:420px}.crqh{font-weight:800;color:#c9653a!important}.crqw{display:flex;align-items:center;justify-content:center;gap:10px}.crqw b{font-size:clamp(30px,8vw,44px);font-weight:900;color:#1f2a44}.crqo{display:grid;gap:8px}.crqo .answer{justify-content:center;min-height:48px;font-size:16px;font-weight:800}.crqf{min-height:20px;font-weight:800;color:#1f4f8f!important}@media (orientation:landscape) and (max-height:520px){.crqo{grid-template-columns:1fr 1fr 1fr}.crqo .answer{min-height:52px;font-size:14px}}.crbest{font-weight:800;color:#c9653a!important}
 .trialnote{margin:6px 2px 0;padding:8px 12px;border-radius:12px;background:#fff6dc;color:#5a4a1a;font-size:13px;line-height:1.35}
 .hmad{background:#ffd54a!important;color:#1f2a55!important;border:0!important;border-radius:999px!important;font-weight:800;padding:11px!important}
@@ -1130,7 +1131,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
  </section>
  <section class="screen" id="catrun" hidden>
   <div class="crwrap"><canvas id="crCv"></canvas>
-   <div class="crtop"><button class="icon" id="crQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><span class="crst" id="crDist">0 m</span><span class="crst" id="crFish">⭐ 0</span><span class="crst" id="crHp"></span></div>
+   <div class="crtop"><button class="icon" id="crQuit" data-al="quit"><svg><use href="#i-x"/></svg></button><span class="crst" id="crDist">0 m</span><span class="crst" id="crFish">0</span><span class="crst" id="crHp"></span></div>
    <div class="crq" id="crQ" hidden><b id="crQw" lang="ko"></b><button class="say sm" type="button" id="crQs" aria-label="Dinle"></button></div>
    <div class="crp" id="crP" hidden></div><div class="crrot" id="crRot" hidden><div class="crphone">📱</div><b>Telefonu yan çevir · 휴대폰을 가로로 돌려 주세요</b><small>Çatı Kedisi sadece yatay ekranda oynanır · 지붕 고양이는 가로 화면에서만 할 수 있어요</small><button class="secondary" type="button" id="crRotQ" style="margin-top:8px">Çık · 나가기</button></div><div class="crov" id="crOv" hidden></div></div>
  </section>
@@ -1330,25 +1331,25 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="config.js?v=355"></script>
-<script src="char.js?v=355"></script>
-<script src="data/a12.js?v=355"></script>
-<script src="data/b11.js?v=355"></script>
-<script src="data/b12.js?v=355"></script>
-<script src="data/b21.js?v=355"></script>
-<script src="data/b22.js?v=355"></script>
-<script src="data/c12.js?v=355"></script>
-<script src="data/topik1.js?v=355"></script>
-<script src="data/topik2.js?v=355"></script>
-<script src="data/hanja.js?v=355"></script>
-<script src="data/deyim.js?v=355"></script>
-<script src="data/new_words.js?v=355"></script>
-<script src="data/a0.js?v=355"></script>
-<script src="data/daily.js?v=355"></script>
-<script src="data/nouns.js?v=355"></script>
-<script src="scenes.js?v=355"></script>
-<script src="ads.js?v=355"></script>
-<script src="app.js?v=355"></script>
+<script src="config.js?v=356"></script>
+<script src="char.js?v=356"></script>
+<script src="data/a12.js?v=356"></script>
+<script src="data/b11.js?v=356"></script>
+<script src="data/b12.js?v=356"></script>
+<script src="data/b21.js?v=356"></script>
+<script src="data/b22.js?v=356"></script>
+<script src="data/c12.js?v=356"></script>
+<script src="data/topik1.js?v=356"></script>
+<script src="data/topik2.js?v=356"></script>
+<script src="data/hanja.js?v=356"></script>
+<script src="data/deyim.js?v=356"></script>
+<script src="data/new_words.js?v=356"></script>
+<script src="data/a0.js?v=356"></script>
+<script src="data/daily.js?v=356"></script>
+<script src="data/nouns.js?v=356"></script>
+<script src="scenes.js?v=356"></script>
+<script src="ads.js?v=356"></script>
+<script src="app.js?v=356"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
