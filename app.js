@@ -1676,7 +1676,7 @@ function crCanAd(){try{return!!(window.Ads&&Ads.canReward())}catch(e){return fal
 function crUse(){S.cat=S.cat||{};S.cat.day=dayNo();save()}
 function crPlayBtn(ko,again){return crFree()?`<button class="primary" type="button" id="crGo">${again?(ko?'다시 ↻':'Tekrar ↻'):((window.SITE_CONFIG||{}).catDaily===false?(ko?'시작 ▶':'Başla ▶'):(ko?'시작 ▶ <small>(오늘 무료 1판)</small>':'Başla ▶ <small>(bugün 1 ücretsiz tur)</small>'))}</button>`:crCanAd()?`<button class="primary" type="button" id="crAd">🎬 ${ko?'광고 보고 한 판 더':'Reklam izle, bir tur daha'}</button>`:`<button class="secondary" type="button" disabled>🌙 ${ko?'오늘 무료 판을 다 했어요 · 내일 또 만나요!':'Bugünkü ücretsiz turu oynadın · yarın yine gel!'}</button>`}
 function crOverlay(k,o){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;CR.ovLast=[k,o];
- if(k==='start')ov.innerHTML=`<div class="crcard"><div class="crcat">🌙🐱🌱</div><h3>${ko?'지붕 고양이 타르친':'Çatı Kedisi Tarçın'}</h3><p>${ko?'노을 진 이스탄불, 고양이 <b>타르친</b>과 <b>덩이</b>의 지붕 위 달빛 산책! 빨랫줄마다 덩이가 기다려요.':'İstanbul\'da akşam: kedi <b>Tarçın</b> ile <b>Deongi</b> çatılarda ay ışığı yürüyüşünde! Deongi her çamaşır ipinde bekliyor.'}</p><p>${ko?'터치하면 점프. 덩이 지붕에서 점프하면 문제가 나와요. 맞히면 덩이가 <b>휙 밀어 줘서</b> 아슬아슬 착지, 틀리면 추락!':'Dokun: zıpla. Deongi\'nin çatısında zıplayınca soru gelir. Bilirsen Deongi seni <b>havada iter</b>, son anda konarsın; bilemezsen düşersin!'}</p>
+ if(k==='start')ov.innerHTML=`<div class="crcard"><div class="crcat">🌙🐱<span style="display:inline-block;width:1.05em;height:1.15em;vertical-align:-.12em">${typeof art==='function'?art(1,'').replace(/viewBox="[^"]*"/,'viewBox="58 122 66 76" width="100%" height="100%"'):'🌱'}</span></div><h3>${ko?'지붕 고양이 타르친':'Çatı Kedisi Tarçın'}</h3><p>${ko?'노을 진 이스탄불, 고양이 <b>타르친</b>과 <b>덩이</b>의 지붕 위 달빛 산책! 빨랫줄마다 덩이가 기다려요.':'İstanbul\'da akşam: kedi <b>Tarçın</b> ile <b>Deongi</b> çatılarda ay ışığı yürüyüşünde! Deongi her çamaşır ipinde bekliyor.'}</p><p>${ko?'터치하면 점프. 덩이 지붕에서 점프하면 문제가 나와요. 맞히면 덩이가 <b>휙 밀어 줘서</b> 아슬아슬 착지, 틀리면 추락!':'Dokun: zıpla. Deongi\'nin çatısında zıplayınca soru gelir. Bilirsen Deongi seni <b>havada iter</b>, son anda konarsın; bilemezsen düşersin!'}</p>
   ${S.cat&&S.cat.best?`<p class="crbest">🏆 ${ko?'최고 기록':'Rekor'}: ${S.cat.best} m</p>`:''}${crPlayBtn(ko)}</div>`;
  else ov.innerHTML=`<div class="crcard"><div class="crdg">${typeof art==='function'?art(1,''):''}</div><h3>${o.rec&&o.m?'🏆 '+(ko?'신기록!':'Yeni rekor!'):(ko?'끝!':'Oyun bitti!')}</h3><div class="crbig">${o.m} m</div><p>${CR.fish?(ko?`단어 <b>${CR.fish}개</b>를 맞혔어요! 덩이: "오늘 산책 최고였어!" 🌙`:`<b>${CR.fish} kelime</b> bildin! Deongi: "Harika bir gece yürüyüşüydü!" 🌙`):(ko?'이번엔 단어를 못 맞혔어요. 다시 해 봐요!':'Bu sefer kelime bilemedin. Tekrar dene!')}</p><p class="crbest">${ko?'최고 기록':'Rekor'}: ${S.cat.best||0} m</p>
   ${crPlayBtn(ko,true)}<button class="secondary" type="button" id="crHome">${ko?'나가기':'Çık'}</button></div>`;
@@ -1814,30 +1814,22 @@ function crCat(g,x,y,s,c){const k=s*1.15,af=c.af||0,air=af>.5,ph=c.ph,sw=Math.si
 function crDeongiAt(g,X,Y,s,txt,bal){const now=performance.now()/1000,OL='#6b4a2a',lw=1.3*s;g.save();g.translate(X,Y);g.lineJoin='round';g.lineCap='round';
  const cheer=CR.dCheer>0&&!txt.includes('?')&&txt.includes('🎉'),sad=txt.includes('…');
  g.fillStyle='rgba(20,10,40,.22)';g.beginPath();g.ellipse(0,1,17*s,3.5*s,0,0,7);g.fill();
- // ayaklar
- g.fillStyle='#8a6440';g.strokeStyle=OL;g.lineWidth=lw;g.beginPath();g.ellipse(-8*s,-1.5*s,5*s,2.6*s,0,0,7);g.ellipse(8*s,-1.5*s,5*s,2.6*s,0,0,7);g.fill();g.stroke();
- // kollar
- const wave=cheer?Math.sin(now*16)*.6:Math.sin(now*4)*.35;g.strokeStyle='#8a6440';g.lineWidth=3.2*s;
- g.beginPath();g.moveTo(-17*s,-26*s);g.quadraticCurveTo(-26*s,-34*s+(cheer?-10*s:0),-28*s,-44*s-(cheer?8*s:0));g.stroke();
- g.save();g.translate(17*s,-28*s);g.rotate(-.9+wave);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(8*s,-6*s,12*s,-14*s);g.stroke();g.fillStyle='#e9c48e';g.strokeStyle=OL;g.lineWidth=lw;g.beginPath();g.arc(12*s,-14*s,3.4*s,0,7);g.fill();g.stroke();g.restore();
- g.fillStyle='#e9c48e';g.strokeStyle=OL;g.lineWidth=lw;g.beginPath();g.arc(-28*s,-44*s-(cheer?8*s:0),3.4*s,0,7);g.fill();g.stroke();
- // gövde
- const bg=g.createRadialGradient(-6*s,-36*s,3*s,0,-24*s,30*s);bg.addColorStop(0,'#e3bd86');bg.addColorStop(.6,'#c09060');bg.addColorStop(1,'#9c7046');
- g.fillStyle=bg;g.strokeStyle=OL;g.lineWidth=lw;g.beginPath();g.moveTo(0,-52*s);g.bezierCurveTo(16*s,-52*s,21*s,-32*s,20*s,-20*s);g.bezierCurveTo(19*s,-6*s,10*s,0,0,0);g.bezierCurveTo(-10*s,0,-19*s,-6*s,-20*s,-20*s);g.bezierCurveTo(-21*s,-32*s,-16*s,-52*s,0,-52*s);g.fill();g.stroke();
- g.strokeStyle='rgba(120,80,40,.35)';g.lineWidth=1.4*s;g.beginPath();g.moveTo(-3*s,-49*s);g.quadraticCurveTo(-9*s,-30*s,-4*s,-6*s);g.stroke();
- g.fillStyle='rgba(255,240,210,.55)';g.beginPath();g.ellipse(-8*s,-36*s,4*s,9*s,-.3,0,7);g.fill();
- // gözler
- const blink=(now+X*.01)%4<.13;g.fillStyle='#2b1d12';
- if(cheer||blink){g.strokeStyle='#2b1d12';g.lineWidth=1.8*s;g.beginPath();g.moveTo(-9*s,-29*s);g.quadraticCurveTo(-6*s,-32*s,-3*s,-29*s);g.moveTo(3*s,-29*s);g.quadraticCurveTo(6*s,-32*s,9*s,-29*s);g.stroke()}
- else{g.beginPath();g.ellipse(-6*s,-29*s,2.3*s,sad?3.2*s:2.8*s,0,0,7);g.ellipse(6*s,-29*s,2.3*s,sad?3.2*s:2.8*s,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-5.2*s,-30.2*s,.9*s,0,7);g.arc(6.8*s,-30.2*s,.9*s,0,7);g.fill()}
- // bıyık
- const mw=Math.sin(now*3)*.6*s;g.fillStyle='#3a2616';g.beginPath();g.moveTo(0,-21.5*s);g.bezierCurveTo(-4*s,-25*s,-10*s,-24*s,-14*s,-19*s+mw);g.bezierCurveTo(-10*s,-20.5*s,-5*s,-19*s,0,-19.5*s);g.bezierCurveTo(5*s,-19*s,10*s,-20.5*s,14*s,-19*s+mw);g.bezierCurveTo(10*s,-24*s,4*s,-25*s,0,-21.5*s);g.fill();
- if(sad){g.fillStyle='#5a3a22';g.beginPath();g.ellipse(0,-14*s,2.4*s,3*s,0,0,7);g.fill()}else if(cheer){g.fillStyle='#c0504a';g.beginPath();g.moveTo(-4*s,-16*s);g.quadraticCurveTo(0,-10*s,4*s,-16*s);g.closePath();g.fill()}
- g.fillStyle='rgba(240,140,130,.4)';g.beginPath();g.ellipse(-12*s,-23*s,3*s,1.8*s,0,0,7);g.ellipse(12*s,-23*s,3*s,1.8*s,0,0,7);g.fill();
- // filiz
- const sw=Math.sin(now*2.2)*.18;g.save();g.translate(0,-52*s);g.rotate(sw);g.strokeStyle='#5e9a3c';g.lineWidth=2.4*s;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(1*s,-6*s,0,-11*s);g.stroke();
- const lf=(dx,rot)=>{g.save();g.translate(0,-10*s);g.rotate(rot);const lg=g.createLinearGradient(0,0,dx*12*s,0);lg.addColorStop(0,'#7fbe5a');lg.addColorStop(1,'#a8dc7a');g.fillStyle=lg;g.strokeStyle='#4e7f30';g.lineWidth=1*s;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(dx*6*s,-7*s,dx*13*s,-3*s);g.quadraticCurveTo(dx*6*s,2*s,0,0);g.fill();g.stroke();g.restore()};
- lf(-1,.2+Math.sin(now*2.6)*.08);lf(1,-.2-Math.sin(now*2.6+1)*.08);g.restore();
+ // Deongi: her zaman Lv1 마음씨 (tohum)
+ const SP=CR.seedP||(CR.seedP={o:new Path2D('M91 96C52 107 48 152 67 177C87 201 121 178 126 148C128 124 110 103 91 96Z'),i:new Path2D('M91 100C56 110 53 151 70 174C88 196 117 176 121 148C123 126 107 106 91 100Z'),h:new Path2D('M84 106C66 118 60 140 66 158Q72 130 92 108Z'),sm:new Path2D('M92 108Q71 147 85 174'),ln:new Path2D('M108 126l10 6M104 166l9 -8'),he:new Path2D('M74 145q6 -10 12 0M94 145q6 -10 12 0'),hm:new Path2D('M83 152q7 4 14 0q-1 14-7 14t-7-14'),ht:new Path2D('M86 161q4 -4 8 0'),mo:new Path2D('M86 151Q90 155 94 151'),st:(()=>{try{const m=[...stache(90,144,1).matchAll(/ d="([^"]+)"/g)].map(x=>x[1]);return m.length>1?[new Path2D(m[0]),new Path2D(m[1])]:null}catch(e){return null}})()});
+ const k=.72*s,hop=cheer?-Math.abs(Math.sin(now*9))*6*s:0,sq=1+Math.sin(now*4.4)*.025;
+ g.save();g.translate(0,hop);g.rotate(Math.sin(now*2.2)*.05);g.scale(k/sq,k*sq);g.translate(-90,-188);
+ g.fillStyle='#8a6a40';g.fill(SP.o);g.fillStyle='#b89360';g.fill(SP.i);g.globalAlpha=.8;g.fillStyle='#d4b383';g.fill(SP.h);g.globalAlpha=1;
+ g.lineCap='round';g.strokeStyle='#ead3a8';g.lineWidth=4;g.stroke(SP.sm);g.globalAlpha=.6;g.strokeStyle='#8a6a40';g.lineWidth=1.6;g.stroke(SP.ln);g.globalAlpha=1;
+ const blink=(now+X*.01)%4<.13,ink='#38442d';
+ if(cheer){g.globalAlpha=.8;g.fillStyle='#eaa28d';g.beginPath();g.ellipse(71,153,6,3.5,0,0,7);g.ellipse(109,153,6,3.5,0,0,7);g.fill();g.globalAlpha=1}
+ else{g.fillStyle='#aac875';g.beginPath();g.ellipse(72,151,4,2.5,0,0,7);g.ellipse(108,151,4,2.5,0,0,7);g.fill()}
+ g.strokeStyle=ink;g.fillStyle=ink;
+ if(cheer||blink){g.lineWidth=2.6;g.stroke(SP.he)}else{const r=sad?3.6:3;g.beginPath();g.arc(80,144,r,0,7);g.arc(100,144,r,0,7);g.fill()}
+ if(S.stache&&SP.st){g.fillStyle='#3a2a1f';g.fill(SP.st[0]);g.strokeStyle='#6b5140';g.lineWidth=1.2;g.stroke(SP.st[1])}
+ if(cheer){g.fillStyle='#79473f';g.fill(SP.hm);g.strokeStyle='#edaaa0';g.lineWidth=3;g.stroke(SP.ht)}
+ else if(sad){g.fillStyle='#68483a';g.beginPath();g.ellipse(90,154,4,6,0,0,7);g.fill()}
+ else if(!S.stache){g.strokeStyle=ink;g.lineWidth=2;g.stroke(SP.mo)}
+ g.restore();
  if(txt){g.font=`800 ${Math.max(12,13.5*s)}px "Nunito","Noto Sans KR",sans-serif`;const tw=g.measureText(txt).width+18*s,by=-92*s+Math.sin(now*3)*1.5*s;let bo=10*s;const Wd=CR.W||800;if(X+bo-tw/2<8)bo=8-X+tw/2;if(X+bo+tw/2>Wd-8)bo=Wd-8-X-tw/2;g.fillStyle='#fffaf0';g.strokeStyle='#6b4a2a';g.lineWidth=1.4;crRoundRect(g,bo-tw/2,by-15*s,tw,28*s,12*s);g.fill();g.stroke();
   g.beginPath();g.moveTo(4*s,by+13*s);g.lineTo(0,by+21*s);g.lineTo(10*s,by+13*s);g.fill();g.fillStyle='#1f2a44';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,bo,by)}
  g.restore()}
