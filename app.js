@@ -2476,6 +2476,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.6','2026-12-12',{tr:['Deongi ile Hangıl: ünsüz harfler artık tek başına okunuyor (ㅍ = 프 "pı", 파 değil)'],ko:['덩이와 한글: 자음은 글자 소리만 (ㅍ = 프, 파가 아니라)']},377],
  ['10.5','2026-12-12',{tr:['“Bugün 5 dakika” artık ana sayfada küçük bir kart: dokununca açılan pencerede bugünün listesi'],ko:['「오늘의 5분」을 홈에서 작은 카드로: 누르면 팝업으로 오늘 할 일 확인']},376],
  ['10.4','2026-12-12',{tr:['Kendi yolun: seviye (Hiç bilmiyorum · Hangıl okuyabiliyorum · TOPIK Ⅰ/Ⅱ) ve hedef (dizi · K-pop · seyahat) seç, sana özel bitmeyen bir yol oluşsun; her 7. adımda haftalık tekrar testi','Ana sayfada “Bugün 5 dakika”: yolun bugünkü adımı + Günün sorusu + tekrar, seri ile','Deongi ile 3 dakikada Hangıl artık A0 Hangıl bölümünde (ilk açılışta) ve Ayarlar\'da'],ko:['나만의 길: 레벨(아무것도 몰라요 · 한글은 읽어요 · TOPIK Ⅰ/Ⅱ)과 목표(드라마 · K-pop · 여행)를 고르면 끝없는 길이 만들어져요. 7칸마다 주간 복습 테스트','홈에 「오늘의 5분」: 오늘의 길 한 칸 + 오늘의 퀴즈 + 복습, 연속 기록과 함께','덩이와 3분 한글은 이제 A0 한글(처음 열 때)과 설정에서']},375],
  ['10.3','2026-12-12',{tr:['İlk ders yenilendi: Deongi İstanbul manzarasında konuşarak anlatıyor; harfler uçup blok olarak birleşiyor (ㅍ+ㅣ=피, ㅌ+ㅐ+ㄱ=택, ㅋ+ㅡ=크), sonra hiç görmediğin kelimeleri okuyorsun (스키, 스타, 크리스마스)','Hedefine göre 7 günlük plan: ana sayfada her gün "Bugünün 5 dakikası" kartı'],ko:['첫 레슨 새 단장: 이스탄불 풍경에서 덩이가 말하며 설명하고, 글자가 날아와 블록으로 합쳐져요(ㅍ+ㅣ=피, ㅌ+ㅐ+ㄱ=택, ㅋ+ㅡ=크). 그다음 처음 보는 단어 읽기(스키, 스타, 크리스마스)','목표별 7일 계획: 홈에 매일 「오늘의 5분」 카드']},374],
@@ -3238,7 +3239,7 @@ const ONB=(()=>{
   {k:'크림',r:'kı·rim',m:'krem',b:[{j:[['ㅋ','k'],['ㅡ','ı']],s:'크',r:'kı'},{j:[['ㄹ','r'],['ㅣ','i'],['ㅁ','m',1]],s:'림',r:'rim'}],
    a:['Şimdi en sevdiğim harf: <b>ㅡ</b>. Bu tam bizim <b>ı</b>! ㅋ + ㅡ = <b>크 (kı)</b>.','이제 제가 제일 좋아하는 글자: <b>ㅡ</b>. 튀르키예어 <b>ı</b>와 똑같아요! ㅋ + ㅡ = <b>크</b>.'],
    z:['<b>크림 = kı·rim</b> → krem! Çoğu yabancı ㅡ sesini zor çıkarır. Sen zaten biliyorsun!','<b>크림 = kı·rim</b> → 크림! 외국인 대부분이 ㅡ를 어려워하는데, 이미 알고 있어요!'],an:'a-spin'}];
- const AB=[['ㅍ','p','파'],['ㅣ','i','이'],['ㅈ','c','자'],['ㅏ','a','아'],['ㅌ','t','타'],['ㅐ','e','애'],['ㄱ','k','가'],['ㅅ','s','사'],['ㅋ','k','카'],['ㅡ','ı','으'],['ㄹ','r','라'],['ㅁ','m','마']];
+ const AB=[['ㅍ','p','프'],['ㅣ','i','이'],['ㅈ','c','즈'],['ㅏ','a','아'],['ㅌ','t','트'],['ㅐ','e','애'],['ㄱ','k','그'],['ㅅ','s','스'],['ㅋ','k','크'],['ㅡ','ı','으'],['ㄹ','r','르'],['ㅁ','m','므']];
  const CH=[{k:'스키',r:'sı·ki',a:'ski (kayak)',o:['ski (kayak)','sigara','sakız']},{k:'스타',r:'sı·ta',a:'star (yıldız, ünlü)',o:['star (yıldız, ünlü)','saat','sıra']},{k:'크리스마스',r:'kı·ri·sı·ma·sı',a:'Christmas (Noel)',o:['Christmas (Noel)','kristal','kırmızı']}];
  // Hangıl okuyabiliyor mu? (kısa kontrol)
  const CK=[{k:'친구',a:'arkadaş',o:['arkadaş','okul','su']},{k:'학교',a:'okul',o:['okul','ekmek','anne']},{k:'사랑해요',a:'Seni seviyorum',o:['Seni seviyorum','Merhaba','Teşekkürler']}];
