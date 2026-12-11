@@ -1,5 +1,5 @@
 /* 덩어리숲 · çevrimdışı önbellek. Yeni sürüm yayınlarken VERSION'ı değiştirin. */
-const VERSION='deongeori-v358';
+const VERSION='deongeori-v359';
 const FILES=['./','index.html','app.js','icons.js','data/a0.js','char.js','config.js','cloud.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','og-image.png','scenes.js','ads.js','fonts/deongi-title.woff','fonts/lora-italic.woff','sfx/flip.wav',
  'data/a12.js','data/b11.js','data/b12.js','data/b21.js','data/b22.js','data/c12.js','data/hanja.js','data/deyim.js','data/topik2.js','data/topik1.js','data/new_words.js','data/daily.js','data/nouns.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
