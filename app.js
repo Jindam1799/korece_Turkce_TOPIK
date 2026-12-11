@@ -1124,7 +1124,7 @@ function renderQuestionText(){
  else if(state.kind==='ch'){k.textContent=L2('⚔️ Meydan okuma','⚔️ 도전장')+' · '+lvName;k.className='qkind'}
  else{k.textContent=(m?t('kBase'):t('kNew'))+' · '+lvName;k.className='qkind'}
  $('qIns').textContent=e.parent?t('qPair'):e.hanja?t('qHanja'):t('qWord');
- {const qp=$('qPic');if(qp){qp.innerHTML='';qp.hidden=true}}$('qWord').textContent=e.ko;if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);if(e.lit)$('qWord').insertAdjacentHTML('beforeend',`<small class="qlit" lang="tr">(${esc(e.lit)})</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
+ {const qp=$('qPic');if(qp){qp.innerHTML='';qp.hidden=true}}$('qWord').textContent=e.ko;$('qWord').insertAdjacentHTML('beforeend',numTag(e));if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);if(e.lit)$('qWord').insertAdjacentHTML('beforeend',`<small class="qlit" lang="tr">(${esc(e.lit)})</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
 }
 function tick(){
  if(!state||state.phase!=='q'||!$('mLv').hidden)return;
@@ -1170,7 +1170,7 @@ function renderFeedback(){
  $('fIcon').textContent=correct?'✓':state.timeout?'◷':'↻';$('fIcon').className='ficon'+(correct?'':' no');
  $('fTitle').textContent=correct?(state.sb?t('streakT',state.streak):t('right')):state.timeout?t('timeup'):t('wrong');
  $('fReward').textContent=state.kind==='ch'?'':correct?t('plus',state.gain,state.sb):state.bonus?t('bonusFree'):state.reask?L2('Birazdan bir kez daha soracağım ↺','조금 뒤에 한 번 더 물어볼게요 ↺'):t('willRepeat');
- $('fWord').textContent=e.ko;$('fMean').textContent=e.tr;
+ $('fWord').textContent=e.ko;$('fWord').insertAdjacentHTML('beforeend',numTag(e));$('fMean').textContent=e.tr;
  const w=e.parent||e;
  $('fPairs').innerHTML=(w.lit&&!state.offerBonus?`<span class="note">(${esc(w.lit)}) → ${esc(w.tr)}</span>`:'')+(w.note&&!state.offerBonus?`<span class="note">${esc(w.note)}</span>`:'')+(!state.offerBonus?w.pairs:[]).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('');
  $('fMine').hidden=!state.chosen;if(state.chosen)$('fMine').textContent=t('mine')+state.chosen.tr;
@@ -1200,8 +1200,8 @@ function renderCard(){
  $('cProg').style.width=(deck.i/deck.list.length*100)+'%';
  const base=w.parent||w;
  $('cUnit').textContent=w.parent?t('kPairRev'):`${lvById(base.grp).name} · ${t('unitN',base.unit)}`;
- $('cFront').textContent=w.ko;if(w.hz)$('cFront').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);$('cFront').classList.toggle('long',w.ko.length>6);
- $('cBackKo').innerHTML=`<span>${esc(w.ko)}</span><button class="say sm" data-say="${esc(w.id)}" aria-label="${esc(t('listen'))}">${SPK}</button>`;
+ $('cFront').textContent=w.ko;$('cFront').insertAdjacentHTML('beforeend',numTag(w));if(w.hz)$('cFront').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);$('cFront').classList.toggle('long',w.ko.length>6);
+ $('cBackKo').innerHTML=`<span>${esc(w.ko)}${numTag(w)}</span><button class="say sm" data-say="${esc(w.id)}" aria-label="${esc(t('listen'))}">${SPK}</button>`;
  $('cBackTr').innerHTML=(w.lit?`<small class="qlit">(${esc(w.lit)})</small>`:'')+esc(w.tr);
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
  $('cSwNo').textContent='← '+t('kNoBtn').replace('↺ ','');$('cSwYes').textContent=t('kYesBtn').replace('✓ ','')+' →';$('cNoL').textContent=t('kNoBtn').replace('↺ ','');$('cYesL').textContent=t('kYesBtn').replace('✓ ','');$('cNoN').textContent=deck.unknown.size;$('cYesN').textContent=deck.known;$('cOvl').className='covl';$('cOvl').style.opacity=0;$('cPNo').classList.remove('on');$('cPYes').classList.remove('on');const dg=$('cDrag');dg.className='cdrag';dg.style.transform='';dg.style.opacity='';
@@ -1251,7 +1251,7 @@ function renderProg(){
  $('pList').innerHTML=L.units.map(u=>{
   const st=u.words.map(status),ok=st.filter(x=>x==='ok').length,rv=st.filter(x=>x==='rv').length,k=L.id+'|'+u.key,open=openUnits.has(k);
   return `<div class="unit${open?' open':''}" data-u="${esc(k)}"><button><b>${esc(t('unitN',u.key))}</b><small>✓ ${ok}${rv?` · ↺ ${rv}`:''} / ${u.words.length}</small><span class="pbar"><i style="width:${ok/u.words.length*100}%"></i></span></button>
-  <div class="ws">${open?u.words.map((w,i)=>{const m=S.mem[w.id];return `<div class="wrow" data-w="${esc(w.id)}"><i class="st ${st[i]}"></i><b>${esc(w.ko)}</b><span>${w.lit?`<i class="wlit">(${esc(w.lit)})</i> `:''}${esc(w.tr)}</span>${m?`<small>${m.c}✓ ${m.w}✗</small>`:''}</div>`}).join(''):''}</div></div>`}).join('');
+  <div class="ws">${open?u.words.map((w,i)=>{const m=S.mem[w.id];return `<div class="wrow" data-w="${esc(w.id)}"><i class="st ${st[i]}"></i><b>${esc(w.ko)}${numTag(w)}</b><span>${w.lit?`<i class="wlit">(${esc(w.lit)})</i> `:''}${esc(w.tr)}</span>${m?`<small>${m.c}✓ ${m.w}✗</small>`:''}</div>`}).join(''):''}</div></div>`}).join('');
 }
 $('bProg').onclick=()=>{progLv=S.lv;show('prog');renderProg()};
 $('pQuit').onclick=()=>{show('home');renderHome()};
@@ -1720,6 +1720,11 @@ async function crShareView(o){const ov=$('crOv');if(!ov)return;CR.ovLast=['share
   if(can){try{await navigator.share({files:[f],text:text+'\n'+link});return}catch(er){if(er&&er.name==='AbortError')return}}
   if(navigator.share){try{await navigator.share({text,url:link});return}catch(er){if(er&&er.name==='AbortError')return}}
   const a=document.createElement('a');a.href=url;a.download='deongi-cat.png';document.body.appendChild(a);a.click();a.remove();msg.textContent=crT('saved')}}
+// 숫자 단어 표시: 이(2)·일(1)·사(4)처럼 다른 뜻과 헷갈리는 숫자 단어 뒤에 (숫자) 를 붙여요
+const NUM_KO=new Set('영 일 이 삼 사 오 육 칠 팔 구 십 백 천 만 억 백만 천만 하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 스물 서른 마흔 쉰 예순 일흔 여든 아흔'.split(' '));
+const NUM_RX=/^(sıfır|bir|iki|üç|dört|dörd|beş|altı|yedi|yeddi|sekiz|səkkiz|dokuz|doqquz|on|yirmi|iyirmi|otuz|kırk|qırx|elli|əlli|altmış|yetmiş|seksen|səksən|doksan|doxsan|yüz|bin|min|milyon|milyar)(?=$|[\s(,;])/i;
+const isNumW=w=>!!w&&NUM_KO.has(String(w.ko||'').trim())&&NUM_RX.test(String(w.tr||'').trim());
+const numTag=w=>isNumW(w)?` <small class="qnum">(${S.lang==='ko'?'숫자':'sayı'})</small>`:'';
 function crMus(on){try{if(on){if(!S.music)return;if(!CR.mus){CR.mus=new Audio('music/catrun.mp3');CR.mus.loop=true}CR.mus.volume=Math.min(1,(S.vol/100)*.55);const p=CR.mus.play();if(p&&p.catch)p.catch(()=>{})}else if(CR.mus)CR.mus.pause()}catch(e){}}
 // iOS (özellikle ana ekrana eklenmiş uygulama): yatay→dikey dönünce dokunma noktaları kayıyor; görünümü sıfırla
 function crFixView(){const f=()=>{try{window.scrollTo(0,1);window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;
@@ -1902,7 +1907,7 @@ function crDust(x,y,n){const s=CR.sc;for(let i=0;i<n;i++)CR.pfx.push({k:'dust',x
 function crAsk(){const ws=crPool(),w=ws[Math.random()*ws.length|0],opts=[w];
  for(let k=0;k<60&&opts.length<3;k++){const d=ws[Math.random()*ws.length|0];if(!opts.includes(d)&&!opts.some(o=>crShort(o.tr)===crShort(d.tr)))opts.push(d)}
  const list=shuffle(opts.slice());CR.quiz={w,list,done:false,t0:CR.t,y0:CR.cat.y};const p=$('crP');p.hidden=false;
- p.innerHTML=`<div class="crpt"><i id="crPt"></i></div><div class="crqw"><b lang="ko">${esc(w.ko)}</b><button class="say sm" type="button" id="crQsay" aria-label="Dinle">${SPK}</button></div>
+ p.innerHTML=`<div class="crpt"><i id="crPt"></i></div><div class="crqw"><b lang="ko">${esc(w.ko)}${numTag(w)}</b><button class="say sm" type="button" id="crQsay" aria-label="Dinle">${SPK}</button></div>
   <div class="crqo">${list.map((o,i)=>`<button type="button" class="answer" data-i="${i}"><span>${esc(crShort(o.tr))}</span></button>`).join('')}</div>`;
  $('crQsay').onclick=e=>{e.stopPropagation();speak(w.ko,true)};
  p.querySelectorAll('[data-i]').forEach(b=>b.onpointerdown=e=>{e.stopPropagation();e.preventDefault();crAnswer(list[+b.dataset.i])})}
@@ -2134,7 +2139,7 @@ function renderResult(){
   $('rCorrect').textContent=deck.known;$('rL1').textContent=t('known');$('rXp').textContent='+'+deck.xp;$('rStreak').textContent=deck.unknown.size;$('rL3').textContent=t('unknown');lastList=[...deck.unknown.values()]}
  else{$('rTitle').textContent=t('resTitle');$('rSub').textContent=t('resSub',state.correct,state.answered);
   $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.mistakes.size;$('rL3').textContent=L2('Tekrar edilecek','다시 익힐 단어');lastList=[...state.mistakes.values()]}
- $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}</strong><small>${e.lit?`(${esc(e.lit)}) · `:''}${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
+ $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}${numTag(e)}</strong><small>${e.lit?`(${esc(e.lit)}) · `:''}${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
  $('rHome').textContent=t('home');$('rRetry').textContent=t('retryWrong');$('rRetry').disabled=!lastList.length;
  {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6);shareData={cards:!!deck,a:k,b:n}}
  renderRGoal();renderChal();
@@ -2312,7 +2317,7 @@ function rvRender(){
  if(!w){$('rvOk').disabled=$('rvDel').disabled=true;return}
  $('rvOk').disabled=$('rvDel').disabled=false;
  const r=RV.items[w.id]||{},dr=RV.drafts[w.id],c=dr?{tr:dr.tr,pairs:dr.pairs}:rvCur(w);
- $('rvKo').textContent=w.ko;$('rvWhere').textContent=`${L.name} · ${t('unitN',w.unit)} · ${rvI+1}/${rvList.length}`;
+ $('rvKo').textContent=w.ko;$('rvKo').insertAdjacentHTML('beforeend',numTag(w));$('rvWhere').textContent=`${L.name} · ${t('unitN',w.unit)} · ${rvI+1}/${rvList.length}`;
  $('rvSt').className='rvst '+(r.st||'');$('rvSt').textContent=r.st?t({ok:'rvStOk',edit:'rvStEdit',del:'rvStDel'}[r.st]):'';
  $('rvTr').value=c.tr;$('rvNote').value=dr?(dr.note||''):(r.note||'');
  $('rvSt').hidden=false;if(dr){$('rvSt').className='rvst edit';$('rvSt').textContent=t('rvDraft')}
