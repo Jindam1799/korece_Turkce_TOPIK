@@ -2476,6 +2476,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.1','2026-12-11',{tr:['Çatı Kedisi: telefon dikken sonuç kartı ekrana sığıyor (kaydırma çubuğu yok, Paylaş ve Çık düğmeleri görünüyor)'],ko:['지붕 고양이: 휴대폰을 세워서 할 때 결과 카드가 화면에 딱 맞게 (스크롤 없이 공유·나가기 버튼까지 보여요)']},372],
  ['10.0','2026-12-11',{tr:["Çatı Kedisi (Android): ekranın üstündeki siyah uyarı artık çıkmıyor","Telefon dik dururken de oyun yan çevrilmiş olarak açılıyor (otomatik döndürme kapalı olsa bile)","Kısa dokunuşta da tam zıplama; hızlanınca da çatılar arası geçilebiliyor; çatı kenarına iniş daha toleranslı","Zıplama sesi daha yüksek, düşerken yeni ses","Güncelleme notlarında sürüm numarası (v371 gibi)"],ko:['지붕 고양이(안드로이드): 화면 위 검은 안내창이 더 이상 안 떠요','휴대폰을 세워 둬도 게임 화면이 가로로 돌아가서 바로 할 수 있어요 (자동 회전이 꺼져 있어도)','살짝 눌러도 항상 끝까지 점프, 빨라져도 지붕 사이를 건널 수 있게 지붕 넓이 조정, 지붕 끝 착지를 넉넉하게','점프 소리를 더 크게, 떨어질 때 "휘이잉 쿵" 소리 추가','업데이트 노트에 버전 번호(v371 같은) 표시']},371],
  ['9.99','2026-12-11',{tr:["Balon oyunu (Deongi'yi kurtar): Hangıl harf tuşları daha büyük"],ko:['덩이맨: 한글 자모 자판을 더 크게']},366],
  ['9.98','2026-12-11',{tr:["Test seçenekleri daha öğretici: doğru cevapla aynı türde (isim, fiil, ifade), benzer biçim ve uzunlukta"],ko:['퀴즈 보기가 엉뚱하지 않게: 정답과 같은 종류(명사·동사·표현), 비슷한 모양과 길이의 보기가 나와요']},365],
