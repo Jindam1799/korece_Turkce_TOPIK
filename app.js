@@ -2476,6 +2476,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.9','2026-12-12',{tr:['Yol: bir adım, kelimelerinin %80\'i öğrenilince geçilir; bitmezse ertesi gün kaldığın yerden','Hiç bilmiyorum seviyesi: önce Hangıl okuma (ünlüler, ünsüzler, hece yapısı), sonra A1','Dilbilgisi ve TOPIK Ⅱ tam paket adımları: paket gelene kadar istersen kelimeyle geç'],ko:['길: 한 칸의 단어를 80% 익히면 다음 칸, 못 끝내면 다음 날 이어서','아무것도 몰라요: 한글 읽기(모음, 자음, 구조)를 먼저 끝내고 A1으로','문법·TOPIK Ⅱ 전체 팩 칸: 팩이 나오기 전엔 단어 복습으로 통과 가능']},381],
  ['10.8','2026-12-12',{tr:['Hangıl · Yapı: açıklama etiketlerindeki oklar artık kutunun içinde'],ko:['한글 · 구조: 설명 칸의 화살표가 칸 밖으로 튀어나오던 문제 수정']},380],
  ['10.7','2026-12-12',{tr:['Düzeltme: “Bugün 5 dakika” kartı uygulama açılınca hemen görünüyor'],ko:['수정: 앱을 열면 「오늘의 5분」 카드가 바로 보여요']},379],
  ['10.6','2026-12-12',{tr:['Deongi ile Hangıl: ünsüz harfler artık tek başına okunuyor (ㅍ = 프 "pı", 파 değil)'],ko:['덩이와 한글: 자음은 글자 소리만 (ㅍ = 프, 파가 아니라)']},377],
@@ -2964,11 +2965,11 @@ const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
  {id:'dec12-yol',date:'2026-12-12',tag:'news',
   tr:{t:'Yeni: Kendi yolun ve “Bugün 5 dakika” 🌱',b:`<p>Deongi artık sana <b>özel bir öğrenme yolu</b> hazırlıyor!</p>
-<ul><li><b>Seviyeni seç:</b> Hiç bilmiyorum · Hangıl okuyabiliyorum · TOPIK'e hazırlanıyorum (TOPIK Ⅰ / Ⅱ)</li><li><b>Hedefini seç:</b> Dizi, K-pop ya da seyahat. Kelimeler hedefine göre sıralanır.</li><li><b>Bitmeyen yol:</b> Her gün 1 adım, her 7. adımda haftalık tekrar testi. Yol bitince Korecen de bitmiş olacak!</li></ul>
+<ul><li><b>Seviyeni seç:</b> Hiç bilmiyorum · Hangıl okuyabiliyorum · TOPIK'e hazırlanıyorum (TOPIK Ⅰ / Ⅱ)</li><li><b>Hedefini seç:</b> Dizi, K-pop ya da seyahat. Kelimeler hedefine göre sıralanır.</li><li><b>Bitmeyen yol:</b> Bir adımın kelimelerini <b>%80</b> öğrenince sıradakine geçersin; bitmezse ertesi gün kaldığın yerden devam. Her 7. adımda haftalık tekrar testi.</li><li><b>Hiç bilmeyenler</b> önce Hangıl okumayı bitirir (ünlüler, ünsüzler, hece yapısı), sonra A1'e geçer.</li></ul>
 <p>Ana sayfada her gün <b>“Bugün 5 dakika”</b> kartı var: yolunun bugünkü adımı, Günün sorusu ve tekrar. Üçünü bitir, serini koru! 🔥</p>
 <p><b>Hiç Korece bilmeyenlere:</b> A0 Hangıl bölümünde Deongi sana <b>3 dakikada Korece okumayı</b> animasyonla anlatıyor (피자, 택시, 크림… ㅡ = ı!). Ayarlar'dan istediğin zaman tekrar izleyebilir, seviyeni ve hedefini değiştirebilirsin.</p>`},
   ko:{t:'새 기능: 나만의 길과 「오늘의 5분」 🌱',b:`<p>이제 덩이가 <b>나만의 공부 길</b>을 만들어 줘요!</p>
-<ul><li><b>레벨 고르기:</b> 아무것도 몰라요 · 한글은 읽을 수 있어요 · TOPIK을 준비해요 (TOPIK Ⅰ / Ⅱ)</li><li><b>목표 고르기:</b> 드라마, K-pop, 여행. 목표에 맞춰 단어 순서를 정해요.</li><li><b>끝나지 않는 길:</b> 하루 1칸, 7칸마다 주간 복습 테스트. 길 끝에 도착하면 한국어도 완성!</li></ul>
+<ul><li><b>레벨 고르기:</b> 아무것도 몰라요 · 한글은 읽을 수 있어요 · TOPIK을 준비해요 (TOPIK Ⅰ / Ⅱ)</li><li><b>목표 고르기:</b> 드라마, K-pop, 여행. 목표에 맞춰 단어 순서를 정해요.</li><li><b>끝나지 않는 길:</b> 한 칸의 단어를 <b>80%</b> 익히면 다음 칸으로 가고, 못 끝내면 다음 날 이어서 해요. 7칸마다 주간 복습 테스트.</li><li><b>아무것도 모르는 분</b>은 먼저 한글 읽기(모음, 자음, 글자 구조)를 끝내고 A1으로 가요.</li></ul>
 <p>홈에는 매일 <b>「오늘의 5분」</b> 카드가 있어요: 오늘의 길 한 칸, 오늘의 퀴즈, 복습. 셋 다 하고 연속 기록을 이어 가요! 🔥</p>
 <p><b>한글을 처음 배우는 분께:</b> A0 한글에서 덩이가 <b>3분 만에 한글 읽는 법</b>을 애니메이션으로 알려 줘요(피자, 택시, 크림… ㅡ = ı!). 설정에서 언제든 다시 보고, 레벨과 목표도 바꿀 수 있어요.</p>`}},
  {id:'dec10-plan',date:'2026-12-10',tag:'news',
@@ -3283,7 +3284,7 @@ const ONB=(()=>{
  function anim(a){const m=$o('.gm');if(!m||!a)return;m.classList.remove('a-jump','a-spin','a-bounce','a-wiggle','a-wave');void m.offsetWidth;m.classList.add(a)}
  function talk(tr,ko,a){const h=L2(tr,ko),t=$o('.onbtx'),m=$o('.gm');clearInterval(ty);if(a)anim(a);const plain=h.replace(/<[^>]+>/g,'');let i=0;m.classList.add('talk');t.innerHTML='';
   ty=setInterval(()=>{i+=2;if(i>=plain.length){clearInterval(ty);ty=null;t.innerHTML=h;m.classList.remove('talk');return}t.textContent=plain.slice(0,i)},28)}
- function frame(step,n,body,btns){clr();$o('.onbdots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');$o('.onbskip').textContent=st.mode==='pick'?L2('Sonra','나중에'):L2('Kapat','닫기');
+ function frame(step,n,body,btns){clr();$o('.onbdots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');$o('.onbskip').textContent=st.mode==='pick'?L2('Sonra','나중에'):L2('Kapat','닫기');$o('.onbdots').style.visibility=st.mode==='pay'?'hidden':'';
   $o('.gm').innerHTML=art();$o('.onbct').innerHTML=body;$o('.onbbtns').innerHTML=btns||'';$o('.onbpn').scrollTop=0}
  function show(mode,extra){const d=el();st=Object.assign({mode,step:0,wi:0,ci:0,fast:0},extra||{});d.hidden=false}
  // ================= 1) Yolum: seviye → (kontrol) → hedef / TOPIK Ⅰ·Ⅱ → yol =================
@@ -3304,21 +3305,35 @@ const ONB=(()=>{
   const pl=path(),wk=pl.slice(0,7);
   frame(2,3,`<div class="onbbig">${L2('Yolun hazır!','나만의 길 완성!')}</div><p class="onbsub">${L2(`Toplam ${pl.length} adım · her gün 1 adım, 5 dakika`,`모두 ${pl.length}칸 · 하루 1칸, 5분`)}</p><div class="onbplan">${wk.map((x,i)=>`<div class="${x.a==='week'?'wk':''}" style="animation-delay:${i*80}ms"><i>${L2(`${i+1}. adım`,`${i+1}칸`)}</i>${esc(L2(x.t[0],x.t[1]))}</div>`).join('')}</div><p class="onbsub">${L2('Her 7. adımda haftalık tekrar testi var.','7칸마다 주간 복습 테스트가 있어요.')}</p>`,
    `<button class="onbgo alt" data-onb="end">${L2('Sonra','나중에')}</button><button class="onbgo" data-onb="run">${L2('İlk adıma başla ›','첫 칸 시작 ›')}</button>`);
-  talk('İşte senin yolun! Ana sayfada her gün <b>“Bugün 5 dakika”</b> kartı seni bekleyecek. Yol bitince Korecen de bitmiş olacak!','이게 나만의 길이에요! 홈에서 매일 <b>「오늘의 5분」</b> 카드가 기다릴 거예요. 길 끝에 도착하면 한국어도 완성!','a-spin')}
+  talk('İşte senin yolun! Bir adımı <b>%80</b> öğrenince sıradakine geçersin; bitmezse ertesi gün kaldığın yerden devam. Ana sayfada her gün <b>“Bugün 5 dakika”</b> seni bekliyor!','이게 나만의 길이에요! 한 칸을 <b>80%</b> 익히면 다음 칸으로 가고, 못 끝내면 다음 날 이어서 해요. 홈에서 매일 <b>「오늘의 5분」</b>이 기다려요!','a-spin')}
  // yol: içerik her açılışta yeniden hesaplanır (yeni bölüm eklenince yol da uzar)
  function uName(L,u){const m=u.key.match(/^(.*?)\s*\((.*)\)\s*$/);if(!m)return[u.key,u.key];const no=(m[1].match(/\s(\d+)$/)||[])[1];return[m[2]+(no?' '+no:''),m[1]]}
+ const GL=id=>/^C/.test(id)?'C':/^(B|TOPIK2)/.test(id)?'B':'A';
  function units(id,prio){const L=LEVELS.find(l=>l.id===id);if(!L)return[];let us=L.units.slice();if(prio){const a=[];prio.forEach(k=>us.filter(u=>u.key.startsWith(k)&&!a.includes(u)).forEach(u=>a.push(u)));us=a.concat(us.filter(u=>!a.includes(u)))}
-  return us.map(u=>{const n=uName(L,u);return{t:[`${L.name.replace(/ · deneme$/,'')} · ${n[0]}`,`${L.nameKo||L.name} · ${n[1]}`],a:'u:'+id+':'+u.key}})}
+  return us.map(u=>{const n=uName(L,u);return{t:[`${L.name.replace(/ · deneme$/,'')} · ${n[0]}`,`${L.nameKo||L.name} · ${n[1]}`],a:'u:'+id+':'+u.key,g:GL(id)}})}
  function path(){const p=S.path;if(!p)return[];const free=[0,1,2].map(i=>GRAM[i]).filter(Boolean).map((g,i)=>({t:[`Dilbilgisi: ${g.ko.split(' · ').pop()}`,`문법: ${g.ko.split(' · ').pop()}`],a:'g:'+i}));
   let v=[],pre=[];const B=['B1-B2','C1-C2'];
-  if(p.lv==='yeni')pre=[{t:['Deongi ile Hangıl (3 dk)','덩이와 한글 (3분)'],a:'lesson'},{t:['Hangıl: tüm harfler','한글: 모든 글자'],a:'hangul'}];
+  if(p.lv==='yeni'){pre=[{t:['Deongi ile Hangıl (3 dk)','덩이와 한글 (3분)'],a:'lesson'}];A0G.forEach(G=>pre.push({t:[`Hangıl · ${G.tr}`,`한글 · ${G.ko}`],a:'h:'+G.id}));pre.push({t:['Hangıl · Hece yapısı','한글 · 글자 구조'],a:'hs'})}
   if(p.lv==='yeni'||p.lv==='oku')v=units('A1-A2',PRIO[p.goal]).concat(...B.map(id=>units(id)));
   else if(p.lv==='t1')v=units('TOPIK1').concat(...B.map(id=>units(id)));
-  else v=[{t:['TOPIK Ⅱ deneme kelimeleri','TOPIK Ⅱ 체험 단어'],a:'l:TOPIK2'}].concat(...B.map(id=>units(id)));
+  else v=[{t:['TOPIK Ⅱ deneme kelimeleri','TOPIK Ⅱ 체험 단어'],a:'l:TOPIK2',g:'B'}].concat(...B.map(id=>units(id)));
   const gr=p.lv==='t2'?[]:free.slice(),extra=[{t:['Kore atasözleri','한국 속담'],a:'l:SOKDAM'},{t:['Dört heceli deyimler','사자성어'],a:'l:SAJA'},{t:['Hanca (漢字)','한자'],a:'l:HANJA'}];
-  const seq=pre.slice();let k=0;
-  for(const x of v){seq.push(x);k++;if(gr.length&&k%2===0)seq.push(gr.shift());if(k===10&&extra[0])seq.push(extra.shift());if(k===16&&extra[0])seq.push(extra.shift());if(k===22&&extra[0])seq.push(extra.shift())}
+  const seq=pre.slice();let k=0,pk=0;
+  for(const x of v){seq.push(x);k++;
+   if(k%2===0&&gr.length)seq.push(gr.shift());
+   else if(k%3===0){pk++;const tp=p.lv==='t2'&&pk%2===0;seq.push(tp?{t:['TOPIK Ⅱ tam paket','TOPIK Ⅱ 전체 팩'],a:'pay:topik2'}:{t:[`Dilbilgisi · ${x.g||'A'} seviyesi`,`문법 · ${x.g||'A'}단계`],a:'pay:gram:'+(x.g||'A')})}
+   if(k===10&&extra[0])seq.push(extra.shift());if(k===16&&extra[0])seq.push(extra.shift());if(k===22&&extra[0])seq.push(extra.shift())}
   const out=[];let w=0;for(const x of seq){out.push(x);if(out.length%7===6){w++;out.push({t:[`${w}. hafta tekrar testi`,`${w}주차 복습 테스트`],a:'week'})}}return out}
+ // adım ne kadar tamam? (0..1) · null = bitince geçilir (test / seçim)
+ const known=w=>{const m=S.mem[w.id];return !!(m&&m.c>0&&m.c>=m.w)};
+ function prog(x){const a=x.a;try{
+  if(a==='lesson')return S.obH?1:0;
+  if(a.startsWith('h:')){const G=A0G.find(g=>g.id===a.slice(2));if(!G)return 1;S.a0=S.a0||{};return G.letters.filter(L=>(S.a0[L.l]||0)>0).length/G.letters.length}
+  if(a==='hs')return Math.min(1,syTabStars()/3);
+  if(a.startsWith('g:'))return(S.gram&&S.gram[(GRAM[+a.slice(2)]||{}).id]||{}).st?1:0;
+  if(a.startsWith('u:')||a.startsWith('l:')){const m=a.match(/^[ul]:([^:]+):?(.*)$/),L=LEVELS.find(l=>l.id===m[1]);if(!L)return 1;const ws=m[2]?(L.units.find(u=>u.key===m[2])||{words:[]}).words:L.words;return ws.length?ws.filter(known).length/ws.length:1}
+ }catch(e){}return null}
+ const PASS=.8;
  // ================= 2) Deongi ile Hangıl dersi (A0'dan · Ayarlar'dan) =================
  function lesson(onEnd){show('lesson',{onEnd});ev('ilk/basla');word()}
  const LN=6;
@@ -3350,7 +3365,7 @@ const ONB=(()=>{
   try{if(navigator.share){await navigator.share({text:tx,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(tx+' '+u);alert(L2('Bağlantı kopyalandı!','링크를 복사했어요!'))}catch(e){}}
  function close(skip){if(!st)return;clr();const m=st.mode,f=st.onEnd,done=st.step>=4;
-  if(m==='pick'){if(skip){ev('yol/sonra/'+st.step);S.pathAsked=1;save()}}else{if(skip)ev('ilk/atla/'+st.step);if(done)stepDone('lesson')}
+  if(m==='pick'){if(skip){ev('yol/sonra/'+st.step);S.pathAsked=1;save()}}else{if(skip)ev('ilk/atla/'+st.step);if(done){S.pathDay=dayNo();adv()}}
   st=null;const d=$('onb');if(d){d.hidden=true;$o('.onbct').innerHTML=''}try{renderHome()}catch(e){}if(f)try{f()}catch(e){}}
  function click(e){const b=e.target.closest('[data-onb]');if(!b||!st)return;const a=b.dataset.onb;
   if(a==='skip')return close(true);
@@ -3366,20 +3381,30 @@ const ONB=(()=>{
   if(a==='o')return answer(b);
   if(a==='say'){try{speak(st.ph[0],true)}catch(e){}return}
   if(a==='share')return share();
+  if(a==='alt'){ev('yol/odeme/alt');close(false);const u=lastUnit();S.pathRun=S.pathI||0;save();setTimeout(()=>{if(dueIds().length)start('review');else if(!u||!quiz(u))start('normal')},200);return}
+  if(a==='paysee'){ev('yol/odeme/bak');const g=st.x.a.startsWith('pay:gram');close(false);if(g){setTab('gram')}else{S.lv='TOPIK2';S.unit='all';save();setTab('words')}return}
   if(a==='end')return close(false)}
- // ================= 3) yol adımı çalıştır / bitir =================
+ // ================= 3) yol adımı çalıştır / ilerle =================
  function cur(){const pl=path();return{pl,i:Math.min(S.pathI||0,pl.length),x:pl[S.pathI||0]}}
- function stepDone(a){const{i,x}=cur();if(!x||x.a!==a)return;S.pathI=i+1;S.pathDay=dayNo();S.pathRun=null;save();ev('yol/adim/'+(i+1));try{renderHome()}catch(e){}}
- function run(){const{x}=cur();if(!x)return;const a=x.a;S.pathRun=S.pathI||0;save();
+ function adv(){if(!S.path)return;let n=0;for(;;){const{i,x}=cur();if(!x)break;const p=prog(x);if(p==null||p<PASS)break;S.pathI=i+1;n++;ev('yol/adim/'+(i+1));if(n>200)break}if(n)save()}
+ function next(){const{i}=cur();S.pathI=i+1;S.pathRun=null;save();ev('yol/adim/'+(i+1))}
+ function lastUnit(){const{pl,i}=cur();for(let k=i-1;k>=0;k--)if(pl[k].a.startsWith('u:')||pl[k].a.startsWith('l:'))return pl[k].a;const f=pl.find(x=>x.a.startsWith('u:'));return f?f.a:null}
+ function quiz(a){const m=a.match(/^([ul]):([^:]+):?(.*)$/);if(!m||!LEVELS.some(L=>L.id===m[2]))return false;S.lv=m[2];S.unit=m[1]==='u'?m[3]:'all';save();start('normal');return true}
+ function run(){const{x}=cur();if(!x)return;const a=x.a;S.pathRun=S.pathI||0;save();ev('yol/calis/'+a.split(':')[0]);
   if(a==='lesson')return lesson();
-  if(a==='hangul'){stepDone('hangul');return openHangul()}
-  if(a.startsWith('g:')){const g=GRAM[+a.slice(2)];stepDone(a);if(g)grOpen(g.id);return}
-  if(a.startsWith('l:')){const id=a.slice(2);if(LEVELS.some(L=>L.id===id)){S.lv=id;S.unit='all';save();start('normal')}return}
-  if(a.startsWith('u:')){const m=a.match(/^u:([^:]+):(.*)$/);S.lv=m[1];S.unit=m[2];save();start('normal');return}
-  if(a==='week'){if(dueIds().length)start('review');else start('normal');return}}
- // test bitince: başlatılan adım buysa ilerle
- function onFinish(){try{const{x}=cur();if(!x||S.pathRun==null||S.pathRun!==(S.pathI||0))return;const a=x.a;
-  if(a==='week'||(a.startsWith('l:')&&S.lv===a.slice(2))||(a.startsWith('u:')&&a==='u:'+S.lv+':'+S.unit))stepDone(a)}catch(e){}}
+  if(a.startsWith('h:')||a==='hs'){S.a0tab=a==='hs'?'s':a[2];openHangul();if(a!=='hs')setTimeout(()=>{try{const b=document.querySelector(`[data-gt="${a.slice(2)}"]`);if(b)b.closest('section').scrollIntoView({block:'start'})}catch(e){}},200);return}
+  if(a.startsWith('g:')){const g=GRAM[+a.slice(2)];if(g)grOpen(g.id);return}
+  if(a.startsWith('pay:'))return payStep(x);
+  if(a==='week'){if(dueIds().length)start('review');else{const u=lastUnit();if(!u||!quiz(u))start('normal')}return}
+  quiz(a)}
+ // ücretli adım: paket gelince açılır; istemeyen kelimeyle devam eder
+ function payStep(x){show('pay',{x});const gram=x.a.startsWith('pay:gram'),ko=S.lang==='ko';
+  frame(0,1,`<div class="onbbig">${esc(L2(x.t[0],x.t[1]))}</div><p class="onbsub">${gram?L2('Kısa açıklama + 4 oyun. Tam paket çok yakında!','짧은 설명 + 게임 4가지. 전체 팩이 곧 나와요!'):L2('TOPIK Ⅱ\'nin 3500 kelimesi. Tam paket çok yakında!','TOPIK Ⅱ 단어 3500개. 전체 팩이 곧 나와요!')}</p>
+   <button class="onbrow" data-onb="alt"><span class="onbbd">가나다</span><span><b>${L2('Bugün kelimeyle güçlen','오늘은 단어로 다지기')}</b><small>${L2('Bu adımı kelime tekrarıyla geç','이 칸을 단어 복습으로 통과해요')}</small></span></button>
+   <button class="onbrow" data-onb="paysee" style="animation-delay:80ms"><span class="onbbd">${gram?'문법':'TOPIK'}</span><span><b>${gram?L2('Dilbilgisi bölümüne bak','문법 코너 보기'):L2('TOPIK Ⅱ denemesine bak','TOPIK Ⅱ 체험 보기')}</b><small>${L2('Ücretsiz bölümler ve paket bilgisi','무료 체험과 팩 안내')}</small></span></button>`);
+  talk(gram?'Bu adımda bir <b>dilbilgisi</b> dersi var. Tam paket yakında geliyor! İstersen bugün <b>kelimeyle</b> devam edelim.':'Bu adım <b>TOPIK Ⅱ tam paketi</b>. Çok yakında! İstersen bugün <b>kelimeyle</b> devam edelim.',gram?'이 칸은 <b>문법</b> 수업이에요. 전체 팩이 곧 나와요! 원하면 오늘은 <b>단어</b>로 이어 가요.':'이 칸은 <b>TOPIK Ⅱ 전체 팩</b>이에요. 곧 나와요! 원하면 오늘은 <b>단어</b>로 이어 가요.','a-wave')}
+ // test bitince: başlatılan adım buysa bugünkü adım tamam; ustalık %80'e ulaşınca yol ilerler
+ function onFinish(){try{const{x}=cur();if(!x||S.pathRun==null||S.pathRun!==(S.pathI||0))return;S.pathDay=dayNo();if(x.a==='week'||x.a.startsWith('pay:'))next();else{S.pathRun=null;adv()}save()}catch(e){}}
  // ================= 4) Ana sayfa: Bugün 5 dakika =================
  // Deongi'nin günlük sözleri (günde bir tane, gün boyunca aynı)
  const FUN=[['Deongi susadı! Bitkiler her gün su içmeli. 5 dakikalık bir Korece yağmuru lazım.','덩이가 목이 말라요! 식물은 매일 물을 마셔야 해요. 5분짜리 한국어 비가 필요해요.'],
@@ -3397,7 +3422,7 @@ const ONB=(()=>{
   ['Deongi\'nin karnı doydu. Şimdi güneşlenme zamanı!','덩이 배가 불러요. 이제 햇볕 쬘 시간!'],
   ['Bugünkü yağmur tamam. Deongi sana teşekkür ediyor!','오늘의 비 완료! 덩이가 고맙대요!']];
  function items(){const d=dayNo(),it=[];
-  if(S.path){const{pl,i,x}=cur();it.push(x?(S.pathDay===d?{k:'step',ok:true,t:L2('Bugünkü adım tamam','오늘의 한 칸 완료'),s:L2(`Sıradaki: ${x.t[0]} · istersen devam et`,`다음 칸: ${x.t[1]} · 더 하고 싶으면 눌러요`),more:1}:{k:'step',ok:false,t:L2(x.t[0],x.t[1]),s:L2(`Yolun · Adım ${i+1}/${pl.length}`,`나의 길 · ${i+1}/${pl.length}칸`)}):{k:'done',ok:true,t:L2('Yolu bitirdin!','길을 모두 완주했어요!'),s:''})}
+  if(S.path){adv();const{pl,i,x}=cur(),pr=x?prog(x):null,pc=pr==null?'':` · %${Math.round(pr*100)}`,pk=pr==null?'':` · ${Math.round(pr*100)}%`;it.push(x?(S.pathDay===d?{k:'step',ok:true,t:L2('Bugünkü adım tamam','오늘의 한 칸 완료'),s:L2(`${x.t[0]}${pc} · yarın devam (istersen şimdi)`,`${x.t[1]}${pk} · 내일 이어서 (지금 더 해도 돼요)`),more:1}:{k:'step',ok:false,t:L2(x.t[0],x.t[1]),s:L2(`Yolun · Adım ${i+1}/${pl.length}${pc}`,`나의 길 · ${i+1}/${pl.length}칸${pk}`)}):{k:'done',ok:true,t:L2('Yolu bitirdin!','길을 모두 완주했어요!'),s:''})}
   else it.push({k:'pick',ok:false,t:L2('Kendi yolunu seç','나만의 길 정하기'),s:L2('Seviye + hedef = sana özel plan','레벨 + 목표 = 나만의 계획')});
   if(window.DAILY)it.push({k:'daily',ok:dqDone(),t:L2('Günün sorusu','오늘의 퀴즈'),s:L2('Her gün 1 soru','매일 1문제')});
   const due=dueIds().length;it.push(due?{k:'review',ok:false,t:L2(`Tekrar: ${due} kelime`,`복습: ${due}단어`),s:L2('Unutmadan önce','잊기 전에')}:{k:'hman',ok:hmDone(),t:L2("Deongi'yi kurtar",'덩이맨'),s:L2('Günün kelime oyunu','오늘의 단어 게임')});
