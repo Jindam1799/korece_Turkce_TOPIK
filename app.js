@@ -2476,6 +2476,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.8','2026-12-12',{tr:['Hangıl · Yapı: açıklama etiketlerindeki oklar artık kutunun içinde'],ko:['한글 · 구조: 설명 칸의 화살표가 칸 밖으로 튀어나오던 문제 수정']},380],
  ['10.7','2026-12-12',{tr:['Düzeltme: “Bugün 5 dakika” kartı uygulama açılınca hemen görünüyor'],ko:['수정: 앱을 열면 「오늘의 5분」 카드가 바로 보여요']},379],
  ['10.6','2026-12-12',{tr:['Deongi ile Hangıl: ünsüz harfler artık tek başına okunuyor (ㅍ = 프 "pı", 파 değil)'],ko:['덩이와 한글: 자음은 글자 소리만 (ㅍ = 프, 파가 아니라)']},377],
  ['10.5','2026-12-12',{tr:['“Bugün 5 dakika” artık ana sayfada küçük bir kart: dokununca açılan pencerede bugünün listesi'],ko:['「오늘의 5분」을 홈에서 작은 카드로: 누르면 팝업으로 오늘 할 일 확인']},376],
