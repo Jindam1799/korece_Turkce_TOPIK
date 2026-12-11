@@ -1624,11 +1624,13 @@ $('grBody').addEventListener('click',e=>{const sp=e.target.closest('[data-say]')
  const pk=e.target.closest('.grpk');if(pk&&!GR.lock){GR.qs[GR.i].pick.splice(+pk.dataset.p,1);grBdDraw();return}
  if(e.target.closest('.grnext')){grNext();return}});
 $('grQuit').onclick=grQuit;
+const GR_OPEN={A:true};
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('grgrp'))GR_OPEN[d.dataset.grg]=d.open},true);
 function grTab(){const ko=S.lang==='ko',st=S.gram||{};
  const card=g=>{const s=st[g.id]||{};return `<button class="mitem grit" type="button" data-gr="${g.id}"><span class="mi">${g.ic}</span><span><b lang="ko">${esc(g.ko)}</b><small>${esc(ko?g.sub.ko:g.tr)}</small></span><span class="tag">${s.st?'⭐'.repeat(s.st):'🆓 '+L2('Ücretsiz','무료')}</span></button>`};
  return `<h2 class="hph">${L2('Dilbilgisi','문법')}</h2><p class="ysub" style="margin:0 2px 6px">${L2('Kısa açıklama, sonra oyun: hızlı tur, boşluk doldurma, cümle kurma, doğru mu?','짧은 설명 뒤에 게임으로: 스피드, 빈칸, 문장 만들기, OX')}</p>
   ${[['A1–A2',/^A/],['B1–B2',/^B/],['C1–C2',/^C/]].map(([nm,rx])=>{const L=GR_LV.filter(l=>rx.test(l[0])),tot=L.reduce((a,l)=>a+l[1],0),free=nm[0]==='A';
-   return `<p class="msec grsec"><b>${nm}</b> · ${tot} ${L2('yapı','개')}</p>${free?`<p class="grfree">🆓 ${L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>`:''}<div class="mlist">${L.map(l=>{const n=GR_LV.indexOf(l)?l[1]:l[1]-GR_FREE;return `<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${n} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`}).join('')}</div>`}).join('')}
+   return `<details class="grgrp" data-grg="${nm[0]}"${GR_OPEN[nm[0]]?' open':''}><summary class="msec grsec"><b>${nm}</b> · ${tot} ${L2('yapı','개')}<i class="grcv"></i></summary>${free?`<p class="grfree">🆓 ${L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>`:''}<div class="mlist">${L.map(l=>{const n=GR_LV.indexOf(l)?l[1]:l[1]-GR_FREE;return `<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${n} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`}).join('')}</div></details>`}).join('')}
   <p class="grsoon">🔒 ${L2('Tam paket · 234 yapı (yakında)','전체 팩 · 문법 234개 (곧 공개)')}</p>
   <p class="grcred">${L2('Aslıhan Erdoğan’ın dilbilgisi notlarına göre','에르도안 아슬르한 선생님의 문법 노트 기반')}</p>`}
 // ---------- 🐱 지붕 고양이 (Çatı Kedisi): 이스탄불 지붕 횡스크롤 러너 + 단어 고르기 ----------
