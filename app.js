@@ -1190,16 +1190,20 @@ $('fSay').onclick=()=>speak(sayText(state.entry),true);
 $('bQuit').onclick=()=>{clearInterval(timer);if(state.answered)finish();else{state=null;show('home');renderHome()}};
 
 // ---------- kartlar (çevirmeli) ----------
+// bir bölüm seçiliyse: bölümün TÜM kartları sırayla; kaldığın yerden devam; bildiklerin sonraki turda çıkmaz
+function unitDeck(){if(!S.unit||S.unit==='all')return null;const ws=pool();if(!ws.length)return null;const key=S.lv+'|'+S.unit;S.cd=S.cd||{};let c=S.cd[key];
+ if(!c||!c.rest||!c.rest.length){const kn=new Set((c&&c.kn)||[]);let rem=ws.filter(w=>!kn.has(w.id));if(!rem.length){kn.clear();rem=ws}c={rest:rem.map(w=>w.id),kn:[...kn],n:rem.length,round:((c&&c.round)||0)+1};S.cd[key]=c;save()}
+ const list=c.rest.map(id=>BYID.get(id)).filter(Boolean);if(!list.length){delete S.cd[key];return null}return{key,c,list}}
 function startCards(items){
- const list=items||buildQueue();if(!list.length)return;
- state=null;deck={list:list.slice(),i:0,known:0,unknown:new Map(),xp:0,again:new Set()};
+ const ud=items?null:unitDeck();const list=ud?ud.list:(items||buildQueue());if(!list.length)return;
+ state=null;deck={list:list.slice(),i:0,known:0,unknown:new Map(),xp:0,again:new Set(),unit:ud?ud.key:null,off:ud?ud.c.n-ud.list.length:0,tot:ud?ud.c.n:0,round:ud?ud.c.round:0};
  show('cards');renderCard();
  try{['flip'].forEach(k=>{if(!FLIPS[k]){FLIPS[k]=new Audio('sfx/'+k+'.wav');FLIPS[k].preload='auto'}})}catch(e){}
 }
 function renderCard(){
  const w=deck.list[deck.i];$('flip').classList.remove('on');
- $('cCount').textContent=`${deck.i+1} / ${deck.list.length}`;$('cKnown').textContent=t('knownN',deck.known);
- $('cProg').style.width=(deck.i/deck.list.length*100)+'%';
+ $('cCount').textContent=deck.unit?`${deck.off+deck.i+1} / ${deck.tot}${deck.round>1?L2(` · ${deck.round}. tur`,` · ${deck.round}바퀴`):''}`:`${deck.i+1} / ${deck.list.length}`;$('cKnown').textContent=t('knownN',deck.known);
+ $('cProg').style.width=(deck.unit?(deck.off+deck.i)/deck.tot:deck.i/deck.list.length)*100+'%';
  const base=w.parent||w;
  $('cUnit').textContent=w.parent?t('kPairRev'):`${lvById(base.grp).name} · ${t('unitN',base.unit)}`;
  $('cFront').textContent=w.ko;$('cFront').insertAdjacentHTML('beforeend',numTag(w));if(w.hz)$('cFront').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);$('cFront').classList.toggle('long',w.ko.length>6);
@@ -1218,15 +1222,16 @@ function cardAnswer(knew){
  const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});
  attend();// kartlar: yoklama ve süre sayılır, bugünün hedefine sayılmaz
  if(knew){m.c++;deck.known++;deck.xp+=1;rqRight(w.id);gain(1)}
- else{m.w++;deck.unknown.set(w.id,w);addRetry(w.id);if(!deck.again.has(w.id)){deck.again.add(w.id);deck.list.push(w)}save()}
- if(deck.i>=deck.list.length-1){finishCards();return}
+ else{m.w++;deck.unknown.set(w.id,w);addRetry(w.id);if(!deck.unit&&!deck.again.has(w.id)){deck.again.add(w.id);deck.list.push(w)}save()}
+ if(deck.unit){const c=S.cd&&S.cd[deck.unit];if(c){if(knew&&!c.kn.includes(w.id))c.kn.push(w.id);c.rest=deck.list.slice(deck.i+1).map(x=>x.id);save()}}
+ if(deck.i>=deck.list.length-1){deck.done=1;finishCards();return}
  deck.i++;renderCard();
 }
 
 $('cQuit').onclick=()=>{if(deck.i)finishCards();else{deck=null;show('home');renderHome()}};
 // GoatCounter: bitirilen oyunları say (çerez yok, kişisel veri yok)
 function gcEv(p){try{const g=window.goatcounter;if(g&&g.count)g.count({path:p,title:p,event:true})}catch(e){}}
-function finishCards(){played=true;save();try{ONB.onFinish()}catch(e){}gcEv('tr/kart/'+S.lv);show('result');renderResult();adAfter()}
+function finishCards(){played=true;save();if(!deck.unit||deck.done||deck.i>=15)try{ONB.onFinish()}catch(e){}gcEv('tr/kart/'+S.lv);show('result');renderResult();adAfter()}
 // kartı basılı tutup kaydır: sağa = biliyorum, sola = bilmiyorum
 {const dg=$('cDrag');let st=null,moved=false;
  const setX=dx=>{dg.style.transform=`translateX(${dx}px) rotate(${(dx/18).toFixed(2)}deg)`;const k=Math.min(1,Math.abs(dx)/90),o=$('cOvl');o.className='covl'+(dx>0?' yes':dx<0?' no':'');$('cOvlT').textContent=dx>0?t('kYesBtn').replace('✓ ',''):t('kNoBtn').replace('↺ ','');o.style.opacity=Math.max(0,(Math.abs(dx)-12)/70).toFixed(2)>1?1:Math.max(0,(Math.abs(dx)-12)/70).toFixed(2);$('cPYes').classList.toggle('on',dx>30);$('cPNo').classList.toggle('on',dx<-30)};
@@ -2154,6 +2159,7 @@ function renderResult(){
  $('rHome').textContent=t('home');$('rRetry').textContent=t('retryWrong');$('rRetry').disabled=!lastList.length;
  {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6);shareData={cards:!!deck,a:k,b:n}}
  renderRGoal();renderChal();
+ {let q=$('rQuiz');if(deck&&deck.unit){if(!q){q=document.createElement('button');q.id='rQuiz';q.type='button';q.className='primary';q.style.marginBottom='8px';$('rHome').parentNode.parentNode.insertBefore(q,$('rHome').parentNode);q.onclick=()=>{const u=deck&&deck.unit;deck=null;if(u){const[lv,...k]=u.split('|');S.lv=lv;S.unit=k.join('|');save()}start('normal')}}q.hidden=false;q.textContent=deck.done?L2('Şimdi bu bölümün testini çöz ›','이제 이 단원 퀴즈 풀기 ›'):L2(`Kaldığın yer kaydedildi (${deck.off+deck.i}/${deck.tot}) · Teste geç ›`,`여기까지 저장했어요 (${deck.off+deck.i}/${deck.tot}) · 퀴즈 풀기 ›`)}else if(q)q.hidden=true}
 }
 $('rList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(sayText(BYID.get(b.dataset.s)),true)});
 $('rHome').onclick=()=>{state=null;deck=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
@@ -2478,6 +2484,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.11','2026-12-12',{tr:['Kartlar: bir bölüm seçince o bölümün tüm kartları sırayla gelir; çıkarsan kaldığın yerden devam; bildiğin kartlar sonraki turda çıkmaz; sonunda “bölüm testi” düğmesi','Yolda yeni bir bölüm önce kartlarla başlar: Kartlar → Test → Test → Yazma'],ko:['카드: 단원을 고르면 그 단원 카드 전체가 순서대로, 나가도 이어서 보기, 아는 카드는 다음 바퀴에서 빠짐, 끝나면 「단원 퀴즈」 버튼','나의 길의 새 단원은 카드로 먼저 외우기: 카드 → 테스트 → 테스트 → 쓰기']},383],
  ['10.10','2026-12-12',{tr:['Yol artık her kelime adımında sırayla: Test → Kartlar → Test → Yazma','Hiç bilmiyorum yolunda Hangıl harf yazma adımı','İlerlemeyi sıfırlayınca seviye ve hedef de baştan seçilir'],ko:['길의 단어 칸은 날마다 테스트 → 카드 → 테스트 → 쓰기 순서로','아무것도 몰라요 길에 한글 글자 쓰기 칸 추가','기록을 초기화하면 레벨과 목표도 처음부터 다시 골라요']},382],
  ['10.9','2026-12-12',{tr:['Yol: bir adım, kelimelerinin %80\'i öğrenilince geçilir; bitmezse ertesi gün kaldığın yerden','Hiç bilmiyorum seviyesi: önce Hangıl okuma (ünlüler, ünsüzler, hece yapısı), sonra A1','Dilbilgisi ve TOPIK Ⅱ tam paket adımları: paket gelene kadar istersen kelimeyle geç'],ko:['길: 한 칸의 단어를 80% 익히면 다음 칸, 못 끝내면 다음 날 이어서','아무것도 몰라요: 한글 읽기(모음, 자음, 구조)를 먼저 끝내고 A1으로','문법·TOPIK Ⅱ 전체 팩 칸: 팩이 나오기 전엔 단어 복습으로 통과 가능']},381],
  ['10.8','2026-12-12',{tr:['Hangıl · Yapı: açıklama etiketlerindeki oklar artık kutunun içinde'],ko:['한글 · 구조: 설명 칸의 화살표가 칸 밖으로 튀어나오던 문제 수정']},380],
@@ -3405,7 +3412,7 @@ const ONB=(()=>{
   if(a==='week'){if(dueIds().length)start('review');else{const u=lastUnit();if(!u||!quiz(u))start('normal')}return}
   const md=mode(x);if(md==='card')return cards(a);if(md==='write')return write(a);quiz(a)}
  // bugünkü etkinlik: test → kartlar → test → yazma (kelime adımlarında sırayla)
- const ROT=['quiz','card','quiz','write'];
+ const ROT=['card','quiz','quiz','write'];
  function mode(x){if(!x||!/^[ul]:/.test(x.a))return'quiz';const r=ROT[(S.pathAct||0)%ROT.length];return r==='write'&&!x.a.startsWith('u:')?'card':r}
  function words(a){const m=a.match(/^([ul]):([^:]+):?(.*)$/),L=m&&LEVELS.find(l=>l.id===m[2]);if(!L)return[];return m[1]==='u'?(L.units.find(u=>u.key===m[3])||{words:[]}).words:L.words}
  function sel(a){const m=a.match(/^([ul]):([^:]+):?(.*)$/);if(!m)return;S.lv=m[2];S.unit=m[1]==='u'?m[3]:'all';save()}
