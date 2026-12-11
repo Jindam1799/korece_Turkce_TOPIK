@@ -1641,7 +1641,8 @@ function crWords(){CR.tiers=[crTier('A1-A2'),crTier('B1-B2'),crTier('C1-C2')].fi
 function crPool(){const T=CR.tiers||[CR.ws],k=CR.t<25?0:CR.t<50?1:2;return T[Math.min(k,T.length-1)]}
 // kısa anlam: parantezli notları at ("(olumsuzla) hiç" → "hiç"), ilk anlamı al; boş kalırsa tamamını göster
 const crShort=t=>{const all=String(t||'').trim(),noP=all.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();let f=(noP.split(/[,;]/)[0]||'').trim();if(!f)f=all.split(/[,;]/)[0].trim()||all;return f.length>22?f.slice(0,21)+'…':f};
-function crLand(){try{const el=document.documentElement;if(matchMedia('(pointer:coarse)').matches&&el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
+// 전체 화면 API는 쓰지 않아요: 안드로이드 Chrome이 '전체 화면 종료' 검은 안내를 계속 띄워서 게임을 가려요. 가로 고정만 시도(안 되면 회전 안내로)
+function crLand(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
 function crPortrait(){return innerHeight>innerWidth}
 function crOrient(){const r=$('crRot');if(!r||!CR.on)return;const p=crPortrait();r.hidden=!(p&&(CR.run||CR.rotP)&&!CR.over);if(p&&CR.run&&!CR.over){CR.run=false;CR.rotP=true;crMus(false)}else if(!p&&CR.rotP&&!CR.resuming){CR.resuming=true;const fresh=CR.t<1.5;
   // dikey başlatıldıysa: yan çevrilince dünyayı yatay ekrana göre sıfırdan kur (dar çatıdan düşmesin)
