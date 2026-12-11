@@ -2476,6 +2476,13 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.0','2026-12-11',{tr:["Çatı Kedisi (Android): ekranın üstündeki siyah uyarı artık çıkmıyor","Telefon dik dururken de oyun yan çevrilmiş olarak açılıyor (otomatik döndürme kapalı olsa bile)","Kısa dokunuşta da tam zıplama; hızlanınca da çatılar arası geçilebiliyor; çatı kenarına iniş daha toleranslı","Zıplama sesi daha yüksek, düşerken yeni ses","Güncelleme notlarında sürüm numarası (v371 gibi)"],ko:['지붕 고양이(안드로이드): 화면 위 검은 안내창이 더 이상 안 떠요','휴대폰을 세워 둬도 게임 화면이 가로로 돌아가서 바로 할 수 있어요 (자동 회전이 꺼져 있어도)','살짝 눌러도 항상 끝까지 점프, 빨라져도 지붕 사이를 건널 수 있게 지붕 넓이 조정, 지붕 끝 착지를 넉넉하게','점프 소리를 더 크게, 떨어질 때 "휘이잉 쿵" 소리 추가','업데이트 노트에 버전 번호(v371 같은) 표시']},371],
+ ['9.99','2026-12-11',{tr:["Balon oyunu (Deongi'yi kurtar): Hangıl harf tuşları daha büyük"],ko:['덩이맨: 한글 자모 자판을 더 크게']},366],
+ ['9.98','2026-12-11',{tr:["Test seçenekleri daha öğretici: doğru cevapla aynı türde (isim, fiil, ifade), benzer biçim ve uzunlukta"],ko:['퀴즈 보기가 엉뚱하지 않게: 정답과 같은 종류(명사·동사·표현), 비슷한 모양과 길이의 보기가 나와요']},365],
+ ['9.97','2026-12-11',{tr:["Dilbilgisi sekmesi seviyelere ayrıldı (A1, A2, B1, B2, C1–C2); dokunarak açıp kapatabilirsin","Kartların arka yüzünde de deyim ve atasözü resimleri","Dilbilgisi ekranının boş görünmesi düzeltildi"],ko:['문법 탭을 A1, A2, B1, B2, C1–C2 단계별로 나누고, 눌러서 접고 펼 수 있어요','플래시카드 뒷면에도 사자성어·속담 그림','문법 화면이 하얗게 비어 보이던 문제 수정']},363],
+ ['9.96','2026-12-11',{tr:["Sayı kelimelerine (sayı) etiketi: testlerde, kartlarda ve listelerde"],ko:['숫자 단어에 (숫자) 표시: 퀴즈, 카드, 목록 모두']},358],
+ ['9.95','2026-12-11',{tr:["Uygulamadaki tüm emojiler elle çizilmiş simgelerle değiştirildi (her telefonda aynı görünür)"],ko:['앱의 이모지를 모두 손그림 아이콘으로 바꿨어요 (어느 휴대폰에서나 똑같이 보여요)']},357],
+ ['9.94','2026-12-11',{tr:["Çatı Kedisi: dik başlayıp yan çevirince oyun düzgün başlıyor, Deongi hep tohum hâlinde, boş cevap seçenekleri düzeltildi, sonucu QR kodlu kartla paylaş"],ko:['지붕 고양이: 세로로 시작해도 가로로 돌리면 제대로 시작, 덩이는 항상 씨앗 모습, 보기가 비어 나오던 문제 수정, 결과를 QR 코드 카드로 공유']},356],
  ['9.93','2026-12-10',{tr:["Günün Quiz'i yenilendi: atasözü ve deyim soruları çıkarıldı. Artık Kore ve Türkiye'nin tarihi, sanatı, kültürü, ünlü kişileri, toplum ve siyaseti üzerine eğlenceli genel kültür soruları (yeni 64 soru)","Atasözlerinde Korece kelimesi kelimesine çeviri parantez içinde, altında benzer Türk atasözü (Aslı Hoca'nın önerisi)"],ko:['오늘의 퀴즈 개편: 속담·사자성어 문제를 빼고 한국과 튀르키예의 역사, 예술, 문화, 인물, 사회·정치 상식 문제로 바꿨어요 (새 문제 64개)','속담에 한국어 직역을 괄호로 넣고 그 아래 비슷한 튀르키예 속담 표시 (아슬르 선생님 의견)']}],
  ['9.92','2026-12-10',{tr:['Yeni oyun: 🐱 Çatı Kedisi Tarçın — İstanbul çatılarında Deongi ile ay ışığı yürüyüşü! Deongi\'nin çatısında zıpla, kelimeyi havada bil; Deongi seni iter, son anda konarsın! Günün mini oyunu: her gün 1 ücretsiz tur, sonra reklam izleyerek bir tur daha. (Ana sayfadaki kedilere dokun ya da Daha fazla → Oyunlar)'],ko:['새 게임: 🐱 지붕 고양이 타르친 — 덩이와 함께하는 이스탄불 지붕 위 달빛 산책! 덩이 지붕에서 점프해 단어를 맞히면 덩이가 휙 밀어 줘서 아슬아슬 착지. 오늘의 미니게임: 하루 1판 무료, 그다음은 광고 보고 한 판 더 (홈의 고양이를 누르거나 더보기 → 게임)']}],
  ['9.91','2026-12-10',{tr:['Yazma (ücretsiz deneme): Atasözleri eklendi — 5 atasözü, resimli; deyim ve atasözleri tek seferde, yatay satırlarda yazılıyor (telefonu yan çevirince daha büyük)','Testlerde resim yok, sadece cümle'],ko:['쓰기(무료 체험): 속담 추가 — 5개, 그림과 함께. 사자성어·속담은 가로쓰기로 한 번에 (휴대폰을 가로로 돌리면 더 크게)','퀴즈에는 그림 없이 문장만']}],
@@ -2644,11 +2651,12 @@ const NOTES=[
  ['1.1','2026-11-24',{tr:['Dört seçenekli test ve eş kelime bonusu','Türkçe / Korece arayüz, kadın sesiyle okuma'],ko:['4지선다 퀴즈와 짝꿍어휘 보너스','튀르키예어·한국어 화면, 여성 목소리 읽기']}],
  ['1.0','2026-11-24',{tr:['İlk sürüm'],ko:['첫 버전']}]
 ];
+const BUILD=((document.querySelector('script[src*="app.js?v="]')||{}).src||'').replace(/.*v=(\d+).*/,'$1');
 function renderNotes(){// tarihe göre grupla; yalnızca en yeni gün açık, diğerleri kapalı
- const ko=S.lang==='ko',g=[];NOTES.forEach(([v,d,n])=>{let x=g.find(y=>y.d===d);if(!x)g.push(x={d,v:[],it:[]});x.v.push(v);x.it.push(...n[S.lang])});
- const day=(x,i)=>`<details class="nday"${i===0?' open':''}><summary><span>${x.d.replace(/-/g,'.')}</span><small>${x.it.length} ${ko?'개':'yenilik'}</small></summary><ul>${x.it.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
+ const ko=S.lang==='ko',g=[];NOTES.forEach(([v,d,n,b])=>{let x=g.find(y=>y.d===d);if(!x)g.push(x={d,v:[],it:[],b:0});x.v.push(v);if(b>x.b)x.b=b;x.it.push(...n[S.lang])});
+ const day=(x,i)=>`<details class="nday"${i===0?' open':''}><summary><span>${x.d.replace(/-/g,'.')}${x.b?` · v${x.b}`:''}</span><small>${x.it.length} ${ko?'개':'yenilik'}</small></summary><ul>${x.it.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
  const N=3,old=g.slice(N);
- $('notesBody').innerHTML=g.slice(0,N).map(day).join('')+(old.length?`<details class="nold"><summary>${ko?`이전 업데이트 보기 (${old.length}일)`:`Daha eski güncellemeler (${old.length} gün)`}</summary>${old.map((x)=>day(x,1)).join('')}</details>`:'')}
+ $('notesBody').innerHTML=(BUILD?`<p style="margin:0 0 8px;font-size:13px;opacity:.75;text-align:center">${ko?'지금 버전':'Şu anki sürüm'} v${NOTES[0][0]} · v${BUILD}</p>`:'')+g.slice(0,N).map(day).join('')+(old.length?`<details class="nold"><summary>${ko?`이전 업데이트 보기 (${old.length}일)`:`Daha eski güncellemeler (${old.length} gün)`}</summary>${old.map((x)=>day(x,1)).join('')}</details>`:'')}
 $('bNotesX').onclick=()=>{$('mNotes').hidden=true};
 $('mBook').addEventListener('click',e=>{if(e.target.id==='mBook')$('mBook').hidden=true});
 $('bNotes').onclick=()=>{renderNotes();$('mSet').hidden=true;$('mNotes').hidden=false;$('mNotes').querySelector('.box').scrollTop=0};
@@ -3204,7 +3212,7 @@ $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
 // lobi alt bilgisi: telif · sürüm · güncelleme tarihi (dokununca yenilikler)
-function renderFoot(){if(!NOTES.length)return;const tx=`© 2026 JINDAM LANGUAGE LAB (WONJU) · v${NOTES[0][0]} · ${NOTES[0][1].replace(/-/g,'.')}`;const f=$('hFoot');if(f)f.textContent=tx;const ic=document.querySelector('.icopy');if(ic)ic.textContent=tx}
+function renderFoot(){if(!NOTES.length)return;const tx=`© 2026 JINDAM LANGUAGE LAB (WONJU) · v${NOTES[0][0]}${BUILD?` (v${BUILD})`:''} · ${NOTES[0][1].replace(/-/g,'.')}`;const f=$('hFoot');if(f)f.textContent=tx;const ic=document.querySelector('.icopy');if(ic)ic.textContent=tx}
 renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // kaydırma, yakınlaştırma ve kopyalama engeli (yazı alanları hariç)
 {const ed=el=>el&&el.closest&&el.closest('input,textarea,select,[contenteditable]');
