@@ -599,7 +599,7 @@ function renderTab(t){const ko=S.lang==='ko';
 function t2quiz(){return L2('Test','테스트')}
 document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('hCont').onclick=()=>$('bStart').click();
-function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
+function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()}catch(e){}
  const L=S.level,b=xpStart(L+1);let a=xpStart(L);if(S.xp<a)a=xpStart(levelOf(S.xp));
  $('mascot').innerHTML=art();
  $('cName').textContent=PN();
@@ -2476,6 +2476,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.7','2026-12-12',{tr:['Düzeltme: “Bugün 5 dakika” kartı uygulama açılınca hemen görünüyor'],ko:['수정: 앱을 열면 「오늘의 5분」 카드가 바로 보여요']},379],
  ['10.6','2026-12-12',{tr:['Deongi ile Hangıl: ünsüz harfler artık tek başına okunuyor (ㅍ = 프 "pı", 파 değil)'],ko:['덩이와 한글: 자음은 글자 소리만 (ㅍ = 프, 파가 아니라)']},377],
  ['10.5','2026-12-12',{tr:['“Bugün 5 dakika” artık ana sayfada küçük bir kart: dokununca açılan pencerede bugünün listesi'],ko:['「오늘의 5분」을 홈에서 작은 카드로: 누르면 팝업으로 오늘 할 일 확인']},376],
  ['10.4','2026-12-12',{tr:['Kendi yolun: seviye (Hiç bilmiyorum · Hangıl okuyabiliyorum · TOPIK Ⅰ/Ⅱ) ve hedef (dizi · K-pop · seyahat) seç, sana özel bitmeyen bir yol oluşsun; her 7. adımda haftalık tekrar testi','Ana sayfada “Bugün 5 dakika”: yolun bugünkü adımı + Günün sorusu + tekrar, seri ile','Deongi ile 3 dakikada Hangıl artık A0 Hangıl bölümünde (ilk açılışta) ve Ayarlar\'da'],ko:['나만의 길: 레벨(아무것도 몰라요 · 한글은 읽어요 · TOPIK Ⅰ/Ⅱ)과 목표(드라마 · K-pop · 여행)를 고르면 끝없는 길이 만들어져요. 7칸마다 주간 복습 테스트','홈에 「오늘의 5분」: 오늘의 길 한 칸 + 오늘의 퀴즈 + 복습, 연속 기록과 함께','덩이와 3분 한글은 이제 A0 한글(처음 열 때)과 설정에서']},375],
@@ -3418,6 +3419,7 @@ const ONB=(()=>{
   b.innerHTML=`<i>▶</i><span>${L2('Deongi ile 3 dakikada Hangıl','덩이와 3분 만에 한글 읽기')}</span>`;if(!S.obH&&!st)setTimeout(()=>{if(!st&&!$('hangul').hidden)lesson()},350)}catch(e){}}
  try{if(S.obDay&&!S.obD1&&dayNo()-S.obDay===1){S.obD1=1;save();setTimeout(()=>ev('ilk/d1'),1500)}else if(S.obDay&&!S.obD7&&dayNo()-S.obDay>=7){S.obD7=1;save();setTimeout(()=>ev('ilk/d7'),1500)}}catch(e){}
  window.addEventListener('hashchange',()=>{if(!introDone)return;const h=location.hash;if(h==='#ilk'||h==='#yol'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h==='#ilk'?lesson():pick()}});
+ setTimeout(()=>{try{card()}catch(e){}},0);
  return{pick,lesson,card,onFinish,hangulBtn,busy:()=>!!st}})();
 function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(location.hash==='#ilk'||location.hash==='#yol'){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h==='#ilk'?ONB.lesson():ONB.pick();return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(()=>{if(!S.pathAsked)ONB.pick()});else if(!S.pathAsked&&!(typeof chPending!=='undefined'&&chPending))setTimeout(()=>{if(!ONB.busy())ONB.pick()},400);offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
