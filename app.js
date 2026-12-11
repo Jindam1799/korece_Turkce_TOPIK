@@ -1053,7 +1053,9 @@ $('selUnit').onchange=e=>{S.unit=e.target.value;save();renderHome()};
 
 // ---------- seçenekler: aynı bölüm, aynı tür, birbirine yakın ----------
 function rankCands(e,list){
- const sc=x=>(x.verb!==e.verb?100:0)+(x.unit!==e.unit?10+Math.min(Math.abs(x.ui-e.ui),20):0)+(x.lv!==e.lv?50:0)+Math.random()*3;
+ // 같은 종류(명사 / 동사·형용사 / 인사·표현), 같은 모양(한 단어 / 여러 단어), 비슷한 길이의 뜻을 먼저 골라 엉뚱한 보기를 막아요
+ const kind=w=>{const k=String(w.ko||'').trim();return /[?!]$|요[.!?]?$|니다[.!?]?$|세요/.test(k)?'x':w.verb?'v':'n'},multi=w=>/\s/.test(String(w.ko||'').trim()),ek=kind(e),em=multi(e),el=String(e.tr||'').length;
+ const sc=x=>(kind(x)!==ek?120:0)+(multi(x)!==em?45:0)+Math.min(Math.abs(String(x.tr||'').length-el)*.6,12)+(x.unit!==e.unit?10+Math.min(Math.abs(x.ui-e.ui),20):0)+(x.lv!==e.lv?50:0)+Math.random()*3;
  return list.map(x=>[sc(x),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
 }
 function optionsFor(e){
