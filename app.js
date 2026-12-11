@@ -576,7 +576,7 @@ function renderTab(t){const ko=S.lang==='ko';
  if(t==='home'){const L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Kaldığın yerden devam et','이어서 공부하기'))}</b><small>${esc(nm)} · ${esc(t2quiz())}</small></span><span class="arr">›</span>`}
  if(t==='words')$('hpWordsH').textContent=L2('Kelime çalış','단어 공부');
  if(t==='write'){yzTopics($('tabWrite'),()=>renderTab('write'))}
- if(t==='gram'){$('tabGram').innerHTML=grTab();$('tabGram').querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grOpen(b.dataset.gr))}
+ if(t==='gram'){$('tabGram').innerHTML=grTab();$('tabGram').querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grOpen(b.dataset.gr));$('tabGram').querySelectorAll('.grgrp>.grsec').forEach(b=>b.onclick=()=>{const d=b.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);GR_OPEN[d.dataset.grg]=o})}
  if(t==='more'){const it=(id,i,b,s,tag)=>`<button class="mitem" type="button" data-mo="${id}"><span class="mi">${i}</span><span><b>${b}</b><small>${s}</small></span>${tag?`<span class="tag">${tag}</span>`:''}</button>`;
   $('tabMore').innerHTML=`<h2 class="hph">${L2('Daha fazla','더보기')}</h2><p class="msec">${L2('Oyunlar','게임')}</p><div class="mlist">
    ${it('hman','🎈',L2("Deongi'yi Kurtar",'덩이맨'),L2('Her gün bir kelime','매일 단어 하나'))}
@@ -1625,12 +1625,11 @@ $('grBody').addEventListener('click',e=>{const sp=e.target.closest('[data-say]')
  if(e.target.closest('.grnext')){grNext();return}});
 $('grQuit').onclick=grQuit;
 const GR_OPEN={A:true};
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('grgrp'))GR_OPEN[d.dataset.grg]=d.open},true);
 function grTab(){const ko=S.lang==='ko',st=S.gram||{};
  const card=g=>{const s=st[g.id]||{};return `<button class="mitem grit" type="button" data-gr="${g.id}"><span class="mi">${g.ic}</span><span><b lang="ko">${esc(g.ko)}</b><small>${esc(ko?g.sub.ko:g.tr)}</small></span><span class="tag">${s.st?'⭐'.repeat(s.st):'🆓 '+L2('Ücretsiz','무료')}</span></button>`};
  return `<h2 class="hph">${L2('Dilbilgisi','문법')}</h2><p class="ysub" style="margin:0 2px 6px">${L2('Kısa açıklama, sonra oyun: hızlı tur, boşluk doldurma, cümle kurma, doğru mu?','짧은 설명 뒤에 게임으로: 스피드, 빈칸, 문장 만들기, OX')}</p>
   ${[['A1–A2',/^A/],['B1–B2',/^B/],['C1–C2',/^C/]].map(([nm,rx])=>{const L=GR_LV.filter(l=>rx.test(l[0])),tot=L.reduce((a,l)=>a+l[1],0),free=nm[0]==='A';
-   return `<details class="grgrp" data-grg="${nm[0]}"${GR_OPEN[nm[0]]?' open':''}><summary class="msec grsec"><b>${nm}</b> · ${tot} ${L2('yapı','개')}<i class="grcv"></i></summary>${free?`<p class="grfree">🆓 ${L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>`:''}<div class="mlist">${L.map(l=>{const n=GR_LV.indexOf(l)?l[1]:l[1]-GR_FREE;return `<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${n} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`}).join('')}</div></details>`}).join('')}
+   return `<div class="grgrp${GR_OPEN[nm[0]]?' open':''}" data-grg="${nm[0]}"><button type="button" class="msec grsec" aria-expanded="${!!GR_OPEN[nm[0]]}"><b>${nm}</b> · ${tot} ${L2('yapı','개')}<i class="grcv"></i></button><div class="grbody">${free?`<p class="grfree">🆓 ${L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>`:''}<div class="mlist">${L.map(l=>{const n=GR_LV.indexOf(l)?l[1]:l[1]-GR_FREE;return `<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${n} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`}).join('')}</div></div></div>`}).join('')}
   <p class="grsoon">🔒 ${L2('Tam paket · 234 yapı (yakında)','전체 팩 · 문법 234개 (곧 공개)')}</p>
   <p class="grcred">${L2('Aslıhan Erdoğan’ın dilbilgisi notlarına göre','에르도안 아슬르한 선생님의 문법 노트 기반')}</p>`}
 // ---------- 🐱 지붕 고양이 (Çatı Kedisi): 이스탄불 지붕 횡스크롤 러너 + 단어 고르기 ----------
@@ -3623,5 +3622,8 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
   $('caGo').textContent=T('Google ile devam et','Google로 계속하기');$('caNo').textContent=T('Daha sonra','나중에 하기');$('caS').textContent=T('İstediğin zaman: Ayarlar → Hesap','언제든지 설정 → 계정에서 할 수 있어요');$('cheer').classList.remove('show');$('mAsk').hidden=false},1000);
  $('caNo').onclick=()=>{$('mAsk').hidden=true};$('caGo').onclick=()=>{$('mAsk').hidden=true;open()};
  return{open,chip,sync,merge,on}})();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller,t0=Date.now();let pend=false,done=false;const go=()=>{if(done)return;done=true;location.reload()};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(Date.now()-t0<12000||document.hidden)go();else pend=true});
+ document.addEventListener('visibilitychange',()=>{if(pend&&document.hidden)go()});
+ navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
 }
