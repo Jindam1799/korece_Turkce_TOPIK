@@ -1904,7 +1904,8 @@ function crStep(dt){const s=CR.sc,H=CR.H,c=CR.cat;if(CR.hit>0){CR.hit-=dt;dt*=.2
  if(!c.gr&&c.vy>=0){for(const r of CR.roofs){if(r===c.skip)continue;const lk=c.land===r&&wx>=r.x-10*s&&wx<=r.x+r.w&&c.y>=r.y-2*s;if(lk||wx>=r.x-18*s&&wx<=r.x+r.w+6*s&&py<=r.y+2&&c.y>=r.y){const wasL=c.land===r;c.land=null;c.skip=null;c.lr=null;if(CR.quiz&&!CR.quiz.done){CR.quiz.done=true;$('crP').hidden=true;CR.quiz=null}try{BGM.sfx('land')}catch(er){}const hard=c.vy>900*s;c.y=r.y;c.vy=0;c.gr=true;c.roof=r;c.gl=0;CR.dash=0;c.sqv=Math.min(11,4+c.vy/(160*s));crDust(wx,r.y,hard?10:6);if(hard)CR.shake=.2;const lc=wasL;if(wx-r.x<(lc?30:20)*s){c.teeter=lc?1:.7;CR.hit=lc?.09:.04;CR.shake=.22;for(let i=0;i<5;i++)CR.pfx.push({k:'peb',x:r.x+Math.random()*6*s,y:r.y-2*s,vx:(-.5-Math.random())*50*s,vy:-Math.random()*80*s,gv:1100*s,t:0,life:1.1,r:(1.5+Math.random()*2)*s});if(lc||wx-r.x<12*s)CR.pfx.push({k:'phew',x:wx+6*s,y:r.y-78*s,vx:0,vy:-22*s,t:0,life:1.2})}break}}}
  // Deongi'nin ipi: balkon kenarında büyük atlayış + soru (zaman akmaya devam eder)
  if(CR.quiz&&!CR.quiz.done){const r=CR.next;if(r&&c.vy>0&&(c.y>r.y+H*.1||c.y>r.y+2*s&&wx>=r.x-14*s))crAnswer(null);else if(r){const q=CR.quiz;q.ap=Math.min(q.ap==null?c.y:q.ap,c.y);const ty=r.y+H*.1,est=q.y0-(CR.jv*1.3)**2/(2*CR.g),tot=(q.y0-est)+(ty-est),used=c.vy<0?(q.y0-c.y):(q.y0-q.ap)+(c.y-q.ap),f=Math.max(0,Math.min(1,1-used/Math.max(1,tot)));const b=$('crPt');if(b){b.style.width=(f*100)+'%';b.classList.toggle('hot',f<.35)}}}
- if(c.y>H+40*s&&!c.dead){if(CR.quiz){CR.quiz.done=true;CR.quiz=null}c.dead=true;c.vy=-200*s;c.rot=0;CR.shake=.4;try{BGM.sfx('no')}catch(e){}$('crP').hidden=true}
+ if(c.y>H+40*s&&!c.dead){if(CR.quiz){CR.quiz.done=true;CR.quiz=null}c.dead=true;c.vy=-200*s;c.rot=0;CR.shake=.4;try{if(!c.fs)BGM.sfx('fall')}catch(e){}$('crP').hidden=true}
+ if(!c.gr&&!c.dead&&!c.fs&&c.vy>0&&c.y>H*.86){c.fs=1;try{BGM.sfx('fall')}catch(e){}}
  if(c.teeter>0)c.teeter=Math.max(0,c.teeter-dt/1.1);
  {const n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;for(let i=0;i<n;i++){c.sqv=(c.sqv||0)+(-420*(c.sq||0)-17*(c.sqv||0))*h;c.sq=Math.max(-.45,Math.min(.45,(c.sq||0)+c.sqv*h))}if(Math.abs(c.sq)<.002&&Math.abs(c.sqv)<.05){c.sq=0;c.sqv=0}}
  {const tg=c.gr?0:Math.max(-1,Math.min(1,c.vy/(CR.jv||1)))*.24,k=Math.min(1,dt*10);c.tilt=(c.tilt||0)+(tg-(c.tilt||0))*k;c.af=(c.af||0)+((c.gr?0:1)-(c.af||0))*Math.min(1,dt*16)}
@@ -2699,9 +2700,11 @@ const BGM=(()=>{
     f.connect(g);g.connect(out)};
    const sw=(f1,f2,len,v,ty,tt)=>{tt=tt||t0;const o=ctx.createOscillator(),g=ctx.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f1,tt);o.frequency.exponentialRampToValueAtTime(f2,tt+len*.8);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(v,tt+.008);g.gain.exponentialRampToValueAtTime(.0005,tt+len);o.connect(g);g.connect(out);o.start(tt);o.stop(tt+len+.02)};
    const wh=(len,v,f1,f2)=>{const n=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*len),ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=ctx.createBufferSource();src.buffer=n;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+len);const g=ctx.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+len*.3);g.gain.exponentialRampToValueAtTime(.0005,t0+len);src.connect(f);f.connect(g);g.connect(out);src.start(t0);src.stop(t0+len)};
-   if(kind==='jump'){sw(380,820,.16,.13,'triangle');sw(760,1640,.12,.03,'sine');return}
-   if(kind==='leap'){sw(300,1150,.32,.14,'triangle');sw(600,2300,.26,.035,'sine',t0+.03);wh(.4,.12,500,2600);return}
-   if(kind==='land'){sw(160,70,.11,.16,'sine');wh(.09,.05,900,300);return}
+   if(kind==='jump'){sw(380,820,.18,.32,'triangle');sw(760,1640,.14,.09,'sine');wh(.14,.1,700,2200);return}
+   if(kind==='leap'){sw(300,1150,.34,.32,'triangle');sw(600,2300,.28,.09,'sine',t0+.03);wh(.42,.26,500,2600);return}
+   if(kind==='land'){sw(160,70,.12,.32,'sine');wh(.1,.12,900,300);return}
+   // 떨어질 때: 내려가는 휘파람 + 바람 소리 + 쿵
+   if(kind==='fall'){sw(1100,140,.75,.3,'triangle');sw(2200,280,.7,.07,'sine');wh(.7,.2,2400,300);sw(140,40,.3,.45,'sine',t0+.72);return}
    if(kind==='ok'){[74,75,78,79,81,86].forEach((m,i)=>pl(m,t0+i*.055,i===5?.16:.11,i===5?1.4:.7,6500,true));
     // zil (parmak zili) ışıltısı
     [2637,3520].forEach((fq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=fq;const tt=t0+.3+i*.02;g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.035,tt+.005);g.gain.exponentialRampToValueAtTime(.0004,tt+1.1);o.connect(g);g.connect(out);o.start(tt);o.stop(tt+1.2)})}
