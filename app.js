@@ -2476,6 +2476,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.2','2026-12-12',{tr:['Yeni başlayanlar için ilk ders: hedefini seç (dizi, K-pop, TOPIK, seyahat), 12 harf öğren ve 3 dakikada ilk Korece kelimelerini oku (피자, 택시, 크림). ㅡ = ı!'],ko:['처음 온 사람을 위한 첫 레슨: 목표 고르기(드라마·K-pop·TOPIK·여행) → 12글자 배우기 → 3분 만에 첫 단어 읽기(피자, 택시, 크림). ㅡ = ı!']},373],
  ['10.1','2026-12-11',{tr:['Çatı Kedisi: telefon dikken sonuç kartı ekrana sığıyor (kaydırma çubuğu yok, Paylaş ve Çık düğmeleri görünüyor)'],ko:['지붕 고양이: 휴대폰을 세워서 할 때 결과 카드가 화면에 딱 맞게 (스크롤 없이 공유·나가기 버튼까지 보여요)']},372],
  ['10.0','2026-12-11',{tr:["Çatı Kedisi (Android): ekranın üstündeki siyah uyarı artık çıkmıyor","Telefon dik dururken de oyun yan çevrilmiş olarak açılıyor (otomatik döndürme kapalı olsa bile)","Kısa dokunuşta da tam zıplama; hızlanınca da çatılar arası geçilebiliyor; çatı kenarına iniş daha toleranslı","Zıplama sesi daha yüksek, düşerken yeni ses","Güncelleme notlarında sürüm numarası (v371 gibi)"],ko:['지붕 고양이(안드로이드): 화면 위 검은 안내창이 더 이상 안 떠요','휴대폰을 세워 둬도 게임 화면이 가로로 돌아가서 바로 할 수 있어요 (자동 회전이 꺼져 있어도)','살짝 눌러도 항상 끝까지 점프, 빨라져도 지붕 사이를 건널 수 있게 지붕 넓이 조정, 지붕 끝 착지를 넉넉하게','점프 소리를 더 크게, 떨어질 때 "휘이잉 쿵" 소리 추가','업데이트 노트에 버전 번호(v371 같은) 표시']},371],
  ['9.99','2026-12-11',{tr:["Balon oyunu (Deongi'yi kurtar): Hangıl harf tuşları daha büyük"],ko:['덩이맨: 한글 자모 자판을 더 크게']},366],
@@ -3208,7 +3209,71 @@ function stEnd(){if(!STR)return;clearInterval(stTy);stTy=null;const d=STR.done;S
 $('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();return}const l=e.target.closest('[data-sl]');if(l){stLang=l.dataset.sl;stApplyLang();stShow(STR.i,true);return}if(e.target.closest('#stGoB')){stEnd();return}stNext()});
 document.addEventListener('keydown',e=>{if(!STR||$('story').hidden)return;if(e.key==='Escape')stEnd();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();stNext()}});
 $('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(null);offerRestore()},550)}
+// ---------- İlk ders: 3 dakikada Hangıl oku (yeni kullanıcı, hikâyeden sonra bir kez) / 첫 레슨: 3분 만에 한글 읽기 ----------
+const ONB=(()=>{
+ const G=[['dizi','드라마','Dizi','드라마'],['kpop','케이팝','K-pop','K-pop'],['topik','토픽','TOPIK','TOPIK'],['seyahat','여행','Seyahat','여행']];
+ const SETS=[[['ㅍ','p','파'],['ㅣ','i','이'],['ㅈ','c','자'],['ㅏ','a','아']],[['ㅌ','t','타'],['ㅐ','e','애'],['ㄱ','k/g','가'],['ㅅ','s','사']],[['ㅋ','k','카'],['ㅡ','ı','으'],['ㄹ','r/l','라'],['ㅁ','m','마']]];
+ const W=[{k:'피자',r:'pi·ca',a:'pizza',o:['pizza','piyano','pasta']},{k:'택시',r:'tek·si',a:'taksi',o:['taksi','tenis','tespih']},{k:'크림',r:'kı·rim',a:'krem',o:['krem','kral','kurum']}];
+ const P={dizi:['괜찮아요?','İyi misin?','괜찮아?','Dizilerde neredeyse her bölümde duyacağın söz.','드라마에서 거의 매회 듣게 될 말이에요.'],
+  kpop:['사랑','aşk','사랑','K-pop şarkılarında en çok geçen kelime.','K-pop 노래에 가장 많이 나오는 단어예요.'],
+  topik:['안녕하세요','Merhaba','안녕하세요','Her şeyin başladığı ilk kelime. TOPIK yolculuğun da buradan başlıyor.','모든 것이 시작되는 첫마디, TOPIK도 여기서 시작해요.'],
+  seyahat:['화장실이 어디예요?','Tuvalet nerede?','화장실이 어디예요?','Kore\'de ilk gün mutlaka lazım olacak cümle.','한국에 가면 첫날 꼭 필요한 문장이에요.']};
+ let st=null;const ev=p=>{try{gcEv('tr/ilk/'+p)}catch(e){}};
+ const css=`#onb{position:fixed;inset:0;z-index:61;background:#fbf6e3;display:flex;flex-direction:column;font-family:Nunito,"Noto Sans KR",system-ui,sans-serif;color:var(--ink);padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));overflow-y:auto}#onb[hidden]{display:none}
+#onb .onbtop{display:flex;align-items:center;gap:8px;min-height:28px}#onb .onbdots{display:flex;gap:5px;flex:1}#onb .onbdots i{flex:1;height:6px;border-radius:9px;background:var(--line)}#onb .onbdots i.on{background:var(--green)}#onb .onbskip{width:auto;min-height:0;padding:4px 8px;font-size:13px;color:var(--muted);background:none;border:0;font-weight:700}
+#onb .onbbody{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:460px;width:100%;margin:0 auto;padding:8px 0}
+#onb .onbdg{display:flex;align-items:flex-end;gap:10px}#onb .onbdg .onbm{width:74px;height:74px;flex:none}#onb .onbdg .onbm svg{width:100%;height:100%;transform:scale(1.7);transform-origin:50% 80%}#onb .onbbub{background:#fff;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:15.5px;line-height:1.4;font-weight:700}
+#onb h2{margin:0;font-size:23px;line-height:1.25;text-align:center}#onb .onbsub{margin:0;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.4}
+#onb .onbgoals{display:grid;grid-template-columns:1fr 1fr;gap:10px}#onb .onbgoal{min-height:96px;border:2px solid var(--line);background:#fff;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:800 17px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}#onb .onbgoal b{font:900 21px "Noto Sans KR",sans-serif;color:var(--green)}
+#onb .onbtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#onb .onbtile{border:2px solid var(--line);background:#fff;border-radius:16px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-family:inherit;padding:4px}#onb .onbtile b{font:700 40px/1.1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbtile span{font:900 20px Nunito,sans-serif;color:var(--orange)}#onb .onbtile.hot{border-color:var(--orange);background:#fff3ea;animation:onbpop .6s ease}#onb .onbtile.said{border-color:var(--green)}
+#onb .onbnote{background:#fff3ea;border-radius:14px;padding:10px 12px;font-weight:800;color:#a2512b;text-align:center;font-size:15px}
+#onb .onbword{font:800 64px/1.1 "Noto Sans KR",sans-serif;text-align:center;letter-spacing:4px}#onb .onbbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}#onb .onbbar i{display:block;height:100%;width:100%;background:var(--green);transform-origin:left;transition:transform 3s linear}#onb .onbbar.late i{background:var(--orange)}
+#onb .onbopts{display:grid;gap:9px}#onb .onbopt{min-height:54px;border:2px solid var(--line);background:#fff;border-radius:16px;font:800 18px Nunito,sans-serif;color:var(--ink);cursor:pointer}#onb .onbopt.ok{border-color:var(--ok);background:#e5efdc;color:var(--ok)}#onb .onbopt.no{border-color:var(--red);background:#f8e4e0;color:var(--red)}
+#onb .onbread{text-align:center;font-weight:800;font-size:17px;min-height:26px;color:var(--ok)}
+#onb .onbphr{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;cursor:pointer}#onb .onbphr b{font:800 34px/1.25 "Noto Sans KR",sans-serif}#onb .onbphr span{font-size:19px;font-weight:800;color:var(--orange)}#onb .onbphr small{color:var(--muted);font-size:13px}
+#onb .onbbig{font:900 30px/1.2 Nunito,sans-serif;text-align:center;color:var(--green)}#onb .onbchips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}#onb .onbchips span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font:800 20px "Noto Sans KR",sans-serif}
+#onb .onbbtns{display:grid;gap:9px;max-width:460px;width:100%;margin:0 auto}#onb .onbgo{min-height:54px;border:0;border-radius:16px;background:var(--green);color:#fff;font:900 18px Nunito,sans-serif;cursor:pointer}#onb .onbgo.alt{background:#fff;color:var(--green);border:2px solid var(--line)}#onb .onbgo[disabled]{opacity:.45}
+@keyframes onbpop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}`;
+ function el(){let d=$('onb');if(d)return d;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);d=document.createElement('div');d.id='onb';d.hidden=true;document.body.appendChild(d);d.addEventListener('click',click);return d}
+ const dg=(tr,ko)=>`<div class="onbdg"><div class="onbm">${art()}</div><div class="onbbub">${L2(tr,ko)}</div></div>`;
+ function frame(step,body,btns){const d=el();d.innerHTML=`<div class="onbtop"><div class="onbdots">${[0,1,2,3,4].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><button class="onbskip" data-onb="skip">${L2('Atla','건너뛰기')}</button></div><div class="onbbody">${body}</div><div class="onbbtns">${btns||''}</div>`;d.scrollTop=0}
+ function goal(){st.step=0;frame(0,`${dg('Merhaba! Ben Deongi. Sana 3 dakikada Korece okumayı göstereceğim.','안녕! 나는 덩이야. 3분 만에 한글 읽는 법을 보여 줄게.')}<h2>${L2('Korece\'yi neden öğrenmek istiyorsun?','왜 한국어를 배우고 싶어요?')}</h2><div class="onbgoals">${G.map(g=>`<button class="onbgoal" data-onb="g" data-g="${g[0]}"><b>${g[1]}</b>${L2(g[2],g[3])}</button>`).join('')}</div>`)}
+ function letters(){st.step=1;const k=st.set,S3=SETS[k],last=k===SETS.length-1;
+  const msg=k===0?['Korece harfleri sandığından çok daha kolay. Harflere dokun ve dinle!','한글은 생각보다 훨씬 쉬워요. 글자를 눌러서 들어 봐요!']:k===1?['Harika! 4 harf daha.','좋아요! 4글자 더.']:['Son 4 harf. Turuncu olana dikkat!','마지막 4글자. 주황색을 잘 봐요!'];
+  frame(1,`${dg(msg[0],msg[1])}<div class="onbtiles">${S3.map((x,i)=>`<button class="onbtile${x[0]==='ㅡ'?' hot':''}" data-onb="t" data-i="${i}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>${last?`<div class="onbnote">${L2('ㅡ = ı · Bu harf tam bizim ı! Çoğu yabancı bu sesi çıkaramaz, sen zaten biliyorsun.','ㅡ = ı · 튀르키예어 ı와 똑같아요! 외국인 대부분이 어려워하는 소리를 이미 알고 있어요.')}</div>`:''}<p class="onbsub">${L2(`${(k+1)*4} / 12 harf`,`${(k+1)*4} / 12 글자`)}</p>`,`<button class="onbgo" data-onb="next">${L2(last?'Şimdi oku ›':'Devam ›','다음 ›')}</button>`)}
+ function read(){st.step=2;const w=W[st.wi];st.t0=performance.now();st.ans=false;
+  frame(2,`${dg(st.wi===0?'Şimdi sen oku! 3 saniyen var. Bu ne?':'Sıradaki!',st.wi===0?'이제 직접 읽어 봐요! 3초 안에. 이건 뭘까요?':'다음!')}<div class="onbword">${w.k}</div><div class="onbbar"><i></i></div><div class="onbopts">${shuffle(w.o.slice()).map(o=>`<button class="onbopt" data-onb="o" data-o="${o}">${o}</button>`).join('')}</div><div class="onbread"></div>`,'');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('onb').querySelector('.onbbar i');if(b)b.style.transform='scaleX(0)'}));
+  clearTimeout(st.tm);st.tm=setTimeout(()=>{const b=$('onb').querySelector('.onbbar');if(b&&!st.ans)b.classList.add('late')},3000)}
+ function answer(btn){if(st.ans)return;const w=W[st.wi],ok=btn.dataset.o===w.a,dt=(performance.now()-st.t0)/1000;
+  if(!ok){btn.classList.add('no');try{BGM.sfx('no')}catch(e){}$('onb').querySelector('.onbread').innerHTML=`<span style="color:var(--red)">${L2('İpucu: ','힌트: ')}${w.r}</span>`;st.miss=(st.miss||0)+1;return}
+  st.ans=true;clearTimeout(st.tm);btn.classList.add('ok');try{BGM.sfx('ok')}catch(e){}try{speak(w.k,true)}catch(e){}if(dt<=3)st.fast++;
+  $('onb').querySelector('.onbread').textContent=`${w.r} = ${w.a}! ${dt<=3?L2(`${dt.toFixed(1)} saniyede okudun!`,`${dt.toFixed(1)}초 만에 읽었어요!`):L2('Okudun!','읽었어요!')}`;
+  setTimeout(()=>{if(!st)return;if(st.wi<W.length-1){st.wi++;read()}else{ev('oku');phrase()}},1500)}
+ function phrase(){st.step=3;const p=P[st.goal]||P.dizi;
+  frame(3,`${dg('3 kelimeyi okudun! Şimdi senin hedefin için bir söz:','3단어를 읽었어요! 이제 목표에 맞는 한마디:')}<div class="onbphr" data-onb="say"><b>${p[0]}</b><span>${L2(p[1],p[1])}</span><small>${L2(p[3],p[4])}</small><small>${L2('Dinlemek için dokun','눌러서 듣기')}</small></div>`,`<button class="onbgo" data-onb="next">${L2('Devam ›','다음 ›')}</button>`);
+  setTimeout(()=>{try{speak(p[2],true)}catch(e){}},350)}
+ function done(){st.step=4;ev('bitti');S.ob=1;S.obDay=dayNo();save();
+  frame(4,`<div class="onbdg" style="justify-content:center"><div class="onbm" style="width:110px;height:110px">${art()}</div></div><div class="onbbig">${L2('Korece okuyabiliyorsun!','한글을 읽을 수 있어요!')}</div><div class="onbchips">${W.map(w=>`<span>${w.k}</span>`).join('')}</div><p class="onbsub">${L2(`12 harf öğrendin, 3 kelimeyi ${st.fast===3?'her birini 3 saniyede ':''}okudun. Yarın 5 dakika daha: Günün Quiz'i ve yeni kelimeler seni bekliyor.`,`12글자를 배우고 3단어를 ${st.fast===3?'모두 3초 안에 ':''}읽었어요. 내일도 5분만: 오늘의 퀴즈와 새 단어가 기다려요.`)}</p>`,
+  `<button class="onbgo" data-onb="share">${L2('Arkadaşına gönder','친구에게 보내기')}</button><button class="onbgo alt" data-onb="end">${L2('Başlayalım ›','시작하기 ›')}</button>`)}
+ async function share(){ev('paylas');const u=(typeof CARD_URL!=='undefined'&&CARD_URL)||location.href.split('#')[0];const tx=L2(`3 dakikada Korece okumayı öğrendim: 피자, 택시, 크림! Sen de dene, ücretsiz:`,`3분 만에 한글 읽기 성공: 피자, 택시, 크림! 너도 해 봐, 무료야:`);
+  try{if(navigator.share){await navigator.share({text:tx,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(tx+' '+u);alert(L2('Bağlantı kopyalandı!','링크를 복사했어요!'))}catch(e){}}
+ function close(skip){if(!st)return;clearTimeout(st.tm);if(skip){ev('atla/'+st.step);if(!S.ob){S.ob=1;S.obDay=dayNo();save()}}st=null;const d=$('onb');if(d){d.hidden=true;d.innerHTML=''}try{renderHome()}catch(e){}}
+ function click(e){const b=e.target.closest('[data-onb]');if(!b||!st)return;const a=b.dataset.onb;
+  if(a==='skip')return close(true);
+  if(a==='g'){st.goal=b.dataset.g;S.obGoal=st.goal;save();ev('hedef/'+st.goal);st.set=0;letters();return}
+  if(a==='t'){const x=SETS[st.set][+b.dataset.i];b.classList.add('said');try{speak(x[2],true)}catch(e){}return}
+  if(a==='next'){if(st.step===1){if(st.set<SETS.length-1){st.set++;letters()}else{ev('harf');st.wi=0;st.fast=0;read()}}else if(st.step===3){ev('cumle');done()}return}
+  if(a==='o')return answer(b);
+  if(a==='say'){const p=P[st.goal]||P.dizi;try{speak(p[2],true)}catch(e){}return}
+  if(a==='share')return share();
+  if(a==='end')return close(false)}
+ function open(){st={step:0,set:0,wi:0,fast:0};ev('basla');const d=el();d.hidden=false;goal()}
+ // ertesi gün geri geldi mi? (ilk dersi bitirenler için 1 kez)
+ try{if(S.obDay&&!S.obD1&&dayNo()-S.obDay===1){S.obD1=1;save();setTimeout(()=>ev('d1'),1500)}else if(S.obDay&&!S.obD7&&dayNo()-S.obDay>=7){S.obD7=1;save();setTimeout(()=>ev('d7'),1500)}}catch(e){}
+ return{open}})();
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(location.hash==='#ilk'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}ONB.open();return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(()=>{if(!S.ob)ONB.open()});offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
