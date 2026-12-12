@@ -1522,8 +1522,8 @@ const GR_J=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172?c%28
 const GR_LV=[['A1',43,'이/가 아니다 · 에 있다 · 을/를 · -고 싶다 · -(으)ㄹ 거예요'],['A2',38,'-아/어 보다 · -는 것 같다 · -(으)ㄹ게요 · -지 말다'],['B1',43,'-잖아요 · -기 위해서 · -나 보다 · -더라고요'],['B2',40,'-(으)ㄹ까 봐 · -자마자 · -는 데다가 · 피동사'],['C1-C2',70,'-기 마련이다 · -고 말다 · -는 바람에 · -(으)ㄹ 리가 없다']];
 const GR_N=[['학생','öğrenci'],['의사','doktor'],['선생님','öğretmen'],['가수','şarkıcı'],['회사원','şirket çalışanı'],['친구','arkadaş'],['사과','elma'],['커피','kahve'],['물','su'],['책','kitap'],['가방','çanta'],['우유','süt'],['고양이','kedi'],['강아지','köpek yavrusu'],['경찰','polis'],['요리사','aşçı'],['간호사','hemşire'],['배우','oyuncu'],['대학생','üniversite öğrencisi'],['의자','sandalye'],['시계','saat'],['우산','şemsiye'],['연필','kurşun kalem'],['바다','deniz'],['산','dağ'],['빵','ekmek'],['김치','kimchi'],['집','ev'],['엄마','anne'],['아빠','baba'],['한국어','Korece'],['바나나','muz'],['딸기','çilek'],['수박','karpuz'],['컴퓨터','bilgisayar'],['지갑','cüzdan'],['모자','şapka'],['신발','ayakkabı'],['교실','sınıf'],['병원','hastane'],['학교','okul'],['도서관','kütüphane'],['라면','ramen'],['기차','tren'],['비행기','uçak'],['공원','park'],['남편','koca'],['아내','eş (kadın)'],['동생','küçük kardeş'],['나무','ağaç']];
 const GRAM=[
- {id:'g1',no:1,ic:'🪪',ko:'이다 · 이에요/예요',tr:'İsim cümlesi (-dır)',sub:{tr:'“-dır / -dir” (olmak): kim, ne olduğunu söyle',ko:'“~이에요/예요”: 무엇인지, 누구인지 말하기'},
-  ex:{tr:'Bir ismin sonuna gelir ve “o şeydir” der. <b>Resmi</b> dilde son hecede <b>받침</b> (alt ünsüz) olsun veya olmasın <b>입니다</b>; <b>kibar/saygılı</b> dilde 받침 varsa <b>이에요</b>, yoksa <b>예요</b>; <b>samimi</b> dilde 받침 varsa <b>이야</b>, yoksa <b>야</b> kullanırız.',ko:'명사 뒤에 붙어 “그것이다”를 나타내요. 마지막 글자에 <b>받침</b>이 있으면 <b>이에요</b>, 없으면 <b>예요</b>. 격식체는 둘 다 <b>입니다</b>, 반말은 <b>이야 / 야</b>.'},
+ {id:'g1',no:1,ic:'🪪',ko:'이다 · 이에요/예요',tr:'İsim cümlesi (-dır)',sub:{tr:'“-dır / -dir” (olmak); kim, ne olduğunu söyle',ko:'“~이에요/예요”: 무엇인지, 누구인지 말하기'},
+  ex:{tr:'Bir ismin sonuna gelir ve “o şeydir” der. <b>Resmi</b> dilde son hecede <b>받침</b>(alt ünsüz) olsun veya olmasın <b>입니다</b>; <b>kibar/saygılı</b> dilde 받침 varsa <b>이에요</b>, yoksa <b>예요</b>; <b>samimi</b> dilde 받침 varsa <b>이야</b>, yoksa <b>야</b> kullanırız.',ko:'명사 뒤에 붙어 “그것이다”를 나타내요. 마지막 글자에 <b>받침</b>이 있으면 <b>이에요</b>, 없으면 <b>예요</b>. 격식체는 둘 다 <b>입니다</b>, 반말은 <b>이야 / 야</b>.'},
   rule:[['받침 ✓','이에요 · 입니다 · 이야'],['받침 ✗','예요 · 입니다 · 야']],
   eg:[['저는 회사원이에요.','Ben şirket çalışanıyım.'],['이건 커피예요.','Bu kahve.']],
   sp:['이에요','예요'],T:['이에요','예요','입니다','이야','야'],
@@ -1538,7 +1538,7 @@ const GRAM=[
   ex:{tr:'Eylemi yapanı ya da durumu belirten <b>özneyi</b> gösterir; <b>yeni bilgi</b> ve “kim?, ne?” sorusunun cevabıdır. <b>있다 / 없다</b> ile çok kullanılır. Son hecede <b>받침</b> varsa <b>이</b>, yoksa <b>가</b>.<br>Dikkat: 저 → <b>제가</b>, 나 → <b>내가</b>, 누구 → <b>누가</b>',ko:'동작을 하는 사람이나 상태의 주체를 나타내요. <b>새 정보</b>, “누가? 무엇이?”의 답이에요. <b>있다 / 없다</b>와 자주 써요. <b>받침</b>이 있으면 <b>이</b>, 없으면 <b>가</b>. 주의: 저 → <b>제가</b>, 나 → <b>내가</b>, 누구 → <b>누가</b>.'},
   rule:[['받침 ✓','이'],['받침 ✗','가'],['저 · 나 · 누구','제가 · 내가 · 누가']],
   eg:[['가방이 있어요.','Çanta var.'],['누가 왔어요? — 민수가 왔어요.','Kim geldi? — Minsu geldi.']],
-  tip:{tr:'<b>은/는 mı, 이/가 mı?</b> Cümlenin <b>konusunu</b> vurguluyorsan 은/는, cümlenin <b>öznesini</b> vurguluyorsan 이/가.',ko:'<b>은/는? 이/가?</b> 문장의 <b>화제</b>를 강조할 땐 은/는, 문장의 <b>주어</b>를 강조할 땐 이/가.'},
+  tip:{tr:'<b>은/는 mı, 이/가 mı?</b> Cümlenin <b>konusunu</b> vurguluyorsan 은/는, cümlenin <b>öznesini</b> vurguluyorsan 이/가',ko:'<b>은/는? 이/가?</b> 문장의 <b>화제</b>를 강조할 땐 은/는, 문장의 <b>주어</b>를 강조할 땐 이/가.'},
   sp:['이','가'],T:['이','가'],th:{1:'을',0:'를'},
   s:[[['가방','~이','있어요'],'Çanta var.'],[['저기','고양이','~가','있어요'],'Orada bir kedi var.'],[['돈','~이','없어요'],'Param yok.'],[['시간','~이','없어요'],'Vaktim yok.'],[['민수','~가','왔어요'],'Minsu geldi.','누가 왔어요?'],[['비','~가','와요'],'Yağmur yağıyor.'],[['배','~가','고파요'],'Karnım aç.'],[['머리','~가','아파요'],'Başım ağrıyor.'],[['눈','~이','와요'],'Kar yağıyor.'],[['김치','~가','맛있어요'],'Kimchi lezzetli.','뭐가 맛있어요?'],[['다리','~가','아파요'],'Bacağım ağrıyor.','어디가 아파요?'],[['동생','~이','있어요'],'Kardeşim var.'],[['전화','~가','왔어요'],'Telefon geldi (biri aradı).'],[['지갑','~이','없어요'],'Cüzdan yok.']],
   ox:[['저가 할게요.','제가 할게요.','Ben yaparım.'],['나가 먼저 갈게.','내가 먼저 갈게.','Önce ben gideyim.'],['누구가 왔어요?','누가 왔어요?','Kim geldi?']]}
@@ -2489,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.28','2026-12-13',{tr:['Dilbilgisi: Aslı Hoca’nın düzeltmeleri eklendi (1. ve 3. konu)'],ko:['문법: 아슬르 선생님 검수 반영 (1·3과 터키어 설명)']},400],
  ['10.27','2026-12-12',{tr:['Çatı Kedisi: oyun bitince sonuç kartı da dik ekranda açılıyor; “Tekrar” deyince oyun yine yatay'],ko:['지붕 고양이: 게임이 끝나면 결과 카드도 세로로 나와요. 「다시 하기」를 누르면 다시 가로로 게임']},399],
  ['10.26','2026-12-12',{tr:['Çatı Kedisi: paylaşım kartı artık dik ekranda açılıyor (telefonu çevirmen yeterli)'],ko:['지붕 고양이: 공유 화면은 세로로 나와요 (휴대폰을 다시 세워서 보면 돼요)']},398],
  ['10.25','2026-12-12',{tr:['Çatı Kedisi: paylaşım ekranı yeni tasarım (gece mavisi kart, büyük “Paylaş” düğmesi)'],ko:['지붕 고양이: 공유 화면 새 디자인 (밤하늘 카드, 큰 공유 버튼)']},397],
