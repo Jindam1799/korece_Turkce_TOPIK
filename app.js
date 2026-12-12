@@ -2485,6 +2485,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.15','2026-12-12',{tr:['Bitki ansiklopedisi: Deongi\'nin hikâyesi yazısı yeniden düzgün görünüyor'],ko:['식물 도감: 덩이의 이야기 글이 좁게 깨져 보이던 문제 수정']},387],
  ['10.14','2026-12-12',{tr:['Ana sayfadaki “Bugün 5 dakika” kartında sade bir cümle: “Deongi ile 5 dakika çalışalım!”'],ko:['홈의 「오늘의 5분」 카드 문구를 간단하게: “덩이랑 같이 5분만 공부하자!”']},386],
  ['10.13','2026-12-12',{tr:['Ayarlar artık sekmeli (Genel · Çalışma · Ses · Hesap), kaydırmaya gerek yok','“Tekrar izle” Daha fazla bölümünde: hikâye, tanıtım, Deongi ile Hangıl, seviye ve hedef','Daha fazla sayfası daha sade: küçük kutucuklar'],ko:['설정을 탭으로 정리(일반 · 공부 · 소리 · 계정), 스크롤 없이','「다시 보기」는 더보기로: 이야기, 소개, 덩이와 한글, 레벨과 목표','더보기를 작은 타일로 깔끔하게']},385],
  ['10.12','2026-12-12',{tr:['Yolda her hafta “Haftanın atasözü / deyimi”: haftalık testten önce bir atasözü ya da dört heceli deyim, resimli'],ko:['나의 길에 매주 「이번 주의 속담 / 사자성어」: 주간 복습 앞에 하나씩, 그림과 함께']},384],
