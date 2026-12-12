@@ -2489,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.24','2026-12-12',{tr:['Çatı Kedisi: telefon dikken paylaşım ekranında “Paylaş” ve “Geri” düğmeleri artık görünüyor'],ko:['지붕 고양이: 휴대폰을 세워서 할 때 공유 화면에 「공유하기」·「뒤로」 버튼이 안 보이던 문제 수정']},396],
  ['10.23','2026-12-12',{tr:['Metinler: “rota” yerine her yerde “yol haritası”; yazma düğmesi “Yazdım, şimdi dinle”'],ko:['문장 통일: “rota” 대신 “yol haritası”, 쓰기 버튼 “Yazdım, şimdi dinle”']},395],
  ['10.22','2026-12-12',{tr:['Aslı Hoca\'nın kontrolü: yeni ekranlardaki Türkçe metinler düzeltildi (69 metin)'],ko:['아슬르 선생님 검수 반영: 새 화면의 터키어 문장 69개 수정']},394],
  ['10.21','2026-12-12',{tr:['Yeni kullanıcılar için “Kelimeyi otomatik oku” varsayılan olarak açık'],ko:['새 사용자는 「단어 자동 읽기」가 기본으로 켜져요']},393],
