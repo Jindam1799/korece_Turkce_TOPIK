@@ -2485,6 +2485,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.17','2026-12-12',{tr:['Deongi ile Hangıl: okuma artık adım adım: önce dinle ve seç (스키), sonra bloklara dokunarak oku (스타), istersen bonus: 3 saniyede 크리스마스'],ko:['덩이와 한글: 읽기를 단계별로 — 듣고 고르기(스키) → 블록 눌러 읽기(스타) → 원하면 보너스 3초 도전(크리스마스)']},389],
  ['10.16','2026-12-12',{tr:['Deongi ile Hangıl: 림 hecesi de artık ayrı okunuyor, sonra 크림'],ko:['덩이와 한글: 림 소리도 따로 들려준 뒤 크림을 읽어요']},388],
  ['10.15','2026-12-12',{tr:['Bitki ansiklopedisi: Deongi\'nin hikâyesi yazısı yeniden düzgün görünüyor'],ko:['식물 도감: 덩이의 이야기 글이 좁게 깨져 보이던 문제 수정']},387],
  ['10.14','2026-12-12',{tr:['Ana sayfadaki “Bugün 5 dakika” kartında sade bir cümle: “Deongi ile 5 dakika çalışalım!”'],ko:['홈의 「오늘의 5분」 카드 문구를 간단하게: “덩이랑 같이 5분만 공부하자!”']},386],
@@ -3286,7 +3287,7 @@ const ONB=(()=>{
 #onb .onbeq{text-align:center;font:900 24px Nunito,sans-serif;color:var(--ok);min-height:34px;opacity:0;transform:translateY(8px);transition:.4s}#onb .onbeq.in{opacity:1;transform:none}
 #onb .onbab{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#onb .onbab button{border:2px solid var(--line);background:#fbf6e3;border-radius:14px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;animation:onbin .4s both}#onb .onbab b{font:700 28px/1.1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbab span{font:900 16px Nunito,sans-serif;color:var(--orange)}#onb .onbab .hot{border-color:var(--orange);background:#fff3ea}#onb .onbab .said{border-color:var(--green)}
 #onb .onbword{font:800 60px/1.1 "Noto Sans KR",sans-serif;text-align:center;letter-spacing:3px}#onb .onbword.sm{font-size:46px}#onb .onbbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}#onb .onbbar i{display:block;height:100%;width:100%;background:var(--green);transform-origin:left;transition:transform 3s linear}#onb .onbbar.late i{background:var(--orange)}
-#onb .onbopts{display:grid;gap:8px}#onb .onbopt{min-height:52px;border:2px solid var(--line);background:#fbf6e3;border-radius:16px;font:800 17px Nunito,sans-serif;color:var(--ink);cursor:pointer}#onb .onbopt.ok{border-color:var(--ok);background:#e5efdc;color:var(--ok)}#onb .onbopt.no{border-color:var(--red);background:#f8e4e0;color:var(--red)}#onb .onbhint{text-align:center;font:900 18px Nunito,sans-serif;color:var(--orange);min-height:24px}
+#onb .onbopts{display:grid;gap:8px}#onb .onbopts[hidden]{display:none}#onb .onbko .onbopt{font:800 26px "Noto Sans KR",sans-serif;min-height:58px}#onb .onbtap{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}#onb .onbtb{width:64px;min-height:88px;border:2px solid var(--line);background:#fbf6e3;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:inherit}#onb .onbtb b{font:800 36px/1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbtb span{font:900 16px Nunito,sans-serif;color:var(--orange);visibility:hidden}#onb .onbtb.on span{visibility:visible}#onb .onbtb.on{border-color:var(--green);background:#eef4fb}#onb .onbtb.glow{border-color:var(--orange);background:#fff3ea}#onb .onbtap .onbtb:only-child{width:80px}#onb .onbopt{min-height:52px;border:2px solid var(--line);background:#fbf6e3;border-radius:16px;font:800 17px Nunito,sans-serif;color:var(--ink);cursor:pointer}#onb .onbopt.ok{border-color:var(--ok);background:#e5efdc;color:var(--ok)}#onb .onbopt.no{border-color:var(--red);background:#f8e4e0;color:var(--red)}#onb .onbhint{text-align:center;font:900 18px Nunito,sans-serif;color:var(--orange);min-height:24px}
 #onb .onbphr{background:#fbf6e3;border:2px solid var(--line);border-radius:20px;padding:16px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;cursor:pointer}#onb .onbphr b{font:800 34px/1.25 "Noto Sans KR",sans-serif}#onb .onbphr span{font-size:19px;font-weight:800;color:var(--orange)}#onb .onbphr small{color:var(--muted);font-size:13px}
 #onb .onbbig{font:900 24px/1.2 Nunito,sans-serif;text-align:center;color:var(--green)}#onb .onbplan{display:grid;gap:6px;text-align:left}#onb .onbplan div{display:flex;align-items:center;gap:10px;background:#fbf6e3;border-radius:12px;padding:8px 11px;font-weight:800;font-size:14px;animation:onbin .4s both}#onb .onbplan i{font-style:normal;flex:none;min-width:58px;font:900 12px Nunito;color:var(--green)}#onb .onbplan .wk{background:#fff3ea}#onb .onbplan .wk i{color:var(--orange)}
 #onb .onbbtns{display:flex;gap:8px;max-width:460px;width:100%;margin:10px auto 0}#onb .onbgo{flex:1;min-height:52px;border:0;border-radius:16px;background:var(--green);color:#fff;font:900 17px Nunito,sans-serif;cursor:pointer}#onb .onbgo.alt{flex:none;width:auto;padding:0 16px;background:#fff;color:var(--green);border:2px solid var(--line)}#onb .onbgo[disabled]{opacity:.35}
@@ -3374,19 +3375,36 @@ const ONB=(()=>{
  function devSay(x){try{const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='ko-KR';const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;u.rate=.85;ss.speak(u)}catch(e){try{speak(x,true)}catch(_){}}}
  function abc(){st.step=1;frame(3,LN,`<div class="onbab">${AB.map((x,i)=>`<button class="${x[0]==='ㅡ'?'hot':''}" data-onb="t" data-i="${i}" style="animation-delay:${i*60}ms"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div><p class="onbsub">${L2('Dokun ve dinle','눌러서 들어 봐요')}</p>`,`<button class="onbgo" data-onb="next">${L2('Şimdi sen oku ›','이제 직접 읽기 ›')}</button>`);
   talk('Tebrikler, <b>12 harf</b> öğrendin! Şimdi sana <b>hiç görmediğin</b> kelimeler göstereceğim. Sadece bu harflerle okuyabilirsin!','축하해요, <b>12글자</b>를 배웠어요! 이제 <b>처음 보는</b> 단어예요. 이 글자들만으로 읽을 수 있어요!','a-bounce')}
- function read(){st.step=2;const w=CH[st.ci];st.t0=performance.now();st.ans=false;
-  frame(4,LN,`<div class="onbword${w.k.length>3?' sm':''}">${w.k}</div><div class="onbbar"><i></i></div><div class="onbhint"></div><div class="onbopts">${shuffle(w.o.slice()).map(o=>`<button class="onbopt" data-onb="o" data-o="${o}">${o}</button>`).join('')}</div>`,'');
-  talk(st.ci===0?'3 saniyen var. Bu ne demek?':st.ci===1?'Bir tane daha!':'Son ve en uzunu! Blok blok oku.',st.ci===0?'3초 안에! 무슨 뜻일까요?':st.ci===1?'하나 더!':'마지막, 제일 긴 단어! 블록씩 읽어요.');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$o('.onbbar i');if(b)b.style.transform='scaleX(0)'}));at(3000,()=>{const b=$o('.onbbar');if(b&&!st.ans){b.classList.add('late');$o('.onbhint').textContent=w.r}})}
- function answer(btn){if(st.ans)return;const w=CH[st.ci],ok=btn.dataset.o===w.a,dt=(performance.now()-st.t0)/1000;
-  if(!ok){btn.classList.add('no');try{BGM.sfx('no')}catch(e){}$o('.onbhint').textContent=w.r;anim('a-wiggle');talk(`İpucu: <b>${w.r}</b>. Sesli oku, kulağın tanıyacak!`,`힌트: <b>${w.r}</b>. 소리 내어 읽어 봐요!`);return}
-  st.ans=true;tl.forEach(clearTimeout);tl=[];btn.classList.add('ok');$o('.onbhint').textContent=w.r;try{BGM.sfx('ok')}catch(e){}try{speak(w.k,true)}catch(e){}if(dt<=3)st.fast++;
-  talk(`Evet! <b>${w.r}</b> = ${w.a.split(' (')[0]}! ${dt<=3?`${dt.toFixed(1)} saniye!`:''}`,`맞아요! <b>${w.r}</b>! ${dt<=3?`${dt.toFixed(1)}초!`:''}`,'a-jump');
-  at(1900,()=>{if(st.ci<CH.length-1){st.ci++;read()}else{ev('ilk/oku');const g=S.path&&P[S.path.goal];if(g)phrase(g);else fin()}})}
+ // okuma: 1) dinle ve seç (스키) → 2) bloklara dokunarak oku (스타) → 3) isteğe bağlı bonus: 3 saniyede 크리스마스
+ const LS={k:'스키',o:['스키','크림','택시']},DC={k:'스타',b:[['스','sı'],['타','ta']],a:'star (yıldız, ünlü)',o:['star (yıldız, ünlü)','saat','sıra']},BN={k:'크리스마스',b:[['크','kı'],['리','ri'],['스','sı'],['마','ma'],['스','sı']],r:'kı·ri·sı·ma·sı',a:'Christmas (Noel)',o:['Christmas (Noel)','kristal','kırmızı']};
+ function read(){st.step=2;st.ans=false;
+  frame(4,LN,`<button class="onbgo alt onbear" data-onb="hear" style="align-self:center;width:auto;padding:0 22px">🔊 ${L2('Tekrar dinle','다시 듣기')}</button><div class="onbopts onbko">${shuffle(LS.o.slice()).map(o=>`<button class="onbopt" data-onb="ls" data-o="${o}">${o}</button>`).join('')}</div><div class="onbhint"></div>`,'');
+  talk('Önce kulakla başlayalım: Dinle, hangisini duydun?','먼저 귀로 해 봐요: 잘 듣고, 어떤 글자였을까요?','a-wave');at(700,()=>{try{speak(LS.k,true)}catch(e){}})}
+ function lsAns(b){if(st.ans)return;if(b.dataset.o!==LS.k){b.classList.add('no');anim('a-wiggle');try{BGM.sfx('no')}catch(e){}talk('Bir daha dinle! İlk harf <b>ㅅ (s)</b>.','다시 들어 봐요! 첫 글자는 <b>ㅅ(s)</b>예요.');try{speak(LS.k,true)}catch(e){}return}
+  st.ans=true;b.classList.add('ok');try{BGM.sfx('ok')}catch(e){}talk('Evet! <b>스키 = sı·ki</b> → ski! Kulağın Korece\'yi tanıyor.','맞아요! <b>스키 = sı·ki</b> → 스키! 귀가 한국어를 알아들어요.','a-jump');at(1800,decode)}
+ function blocks(B,tap){return `<div class="onbtap">${B.b.map((x,i)=>`<button class="onbtb" data-onb="${tap}" data-i="${i}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>`}
+ function decode(){st.step=2;st.ans=false;st.tap=new Set();
+  frame(4,LN,`${blocks(DC,'tb')}<p class="onbsub">${L2('Her bloğa dokun','블록을 하나씩 눌러요')}</p><div class="onbopts" hidden>${shuffle(DC.o.slice()).map(o=>`<button class="onbopt" data-onb="dc" data-o="${o}">${o}</button>`).join('')}</div>`,'');
+  talk('Şimdi sen oku! Bloklara tek tek dokun, sesini dinle.','이제 직접 읽어 봐요! 블록을 하나씩 눌러서 소리를 들어요.','a-bounce')}
+ function tapBlock(b,W){const i=+b.dataset.i,x=W.b[i];b.classList.add('on');try{speak(x[0],true)}catch(e){}st.tap.add(i);
+  if(st.tap.size===W.b.length&&W===DC){const o=$o('.onbopts');if(o&&o.hidden){o.hidden=false;at(500,()=>{try{speak(W.k,true)}catch(e){}});talk(`<b>${W.b.map(y=>y[1]).join('·')}</b>! Peki bu ne demek?`,`<b>${W.b.map(y=>y[1]).join('·')}</b>! 무슨 뜻일까요?`)}}}
+ function dcAns(b){if(st.ans)return;if(b.dataset.o!==DC.a){b.classList.add('no');anim('a-wiggle');try{BGM.sfx('no')}catch(e){}talk('Sesli söyle: <b>sı·ta</b>… İngilizce gibi!','소리 내어 말해 봐요: <b>sı·ta</b>… 영어 같죠!');return}
+  st.ans=true;b.classList.add('ok');try{BGM.sfx('ok')}catch(e){}try{speak(DC.k,true)}catch(e){}talk('Harika! <b>스타 = star</b>. Hiç görmediğin bir kelimeyi kendin okudun!','최고예요! <b>스타 = star</b>. 처음 보는 단어를 혼자 읽었어요!','a-jump');at(1900,bonusAsk)}
+ function bonusAsk(){st.step=2;frame(4,LN,`<div class="onbword sm">${BN.k}</div><button class="onbrow" data-onb="bgo"><span class="onbbd">3초</span><span><b>${L2('Dene! 3 saniye','도전! 3초')}</b><small>${L2('5 heceli uzun bir kelime','다섯 글자 긴 단어')}</small></span></button><button class="onbrow" data-onb="bskip" style="animation-delay:80ms"><span class="onbbd">›</span><span><b>${L2('Şimdilik geç','다음에 할래요')}</b><small>${L2('Sorun değil!','괜찮아요!')}</small></span></button>`,'');
+  talk('Bir bonus ister misin? <b>5 heceli</b> uzun bir kelime. Zor ama sen yaparsın!','보너스 도전해 볼래요? <b>다섯 글자</b> 긴 단어예요. 어렵지만 할 수 있어요!','a-wave')}
+ function bonus(){st.step=2;st.ans=false;st.tap=new Set();st.t0=performance.now();
+  frame(4,LN,`${blocks(BN,'bb')}<div class="onbbar"><i></i></div><div class="onbhint"></div><div class="onbopts">${shuffle(BN.o.slice()).map(o=>`<button class="onbopt" data-onb="bn" data-o="${o}">${o}</button>`).join('')}</div>`,'');
+  $('onb').querySelectorAll('.onbtb span').forEach(x=>x.style.visibility='hidden');
+  talk('3 saniye! Blok blok oku. Takılırsan bloğa dokun.','3초! 블록씩 읽어요. 막히면 블록을 눌러요.');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$o('.onbbar i');if(b)b.style.transform='scaleX(0)'}));at(3000,()=>{const b=$o('.onbbar');if(b&&!st.ans)b.classList.add('late')})}
+ function bnAns(b){if(st.ans)return;const dt=(performance.now()-st.t0)/1000;if(b.dataset.o!==BN.a){b.classList.add('no');anim('a-wiggle');try{BGM.sfx('no')}catch(e){}$('onb').querySelectorAll('.onbtb').forEach(x=>{x.classList.add('glow');x.querySelector('span').style.visibility='visible'});talk('Sorun değil! Bloklara bak: <b>kı·ri·sı·ma·sı</b>. Şimdi tekrar dene.','괜찮아요! 블록을 봐요: <b>kı·ri·sı·ma·sı</b>. 다시 골라 봐요.');return}
+  st.ans=true;st.bonus=1;b.classList.add('ok');try{BGM.sfx('ok')}catch(e){}try{speak(BN.k,true)}catch(e){}$('onb').querySelectorAll('.onbtb span').forEach(x=>x.style.visibility='visible');
+  talk(dt<=3?`İnanılmaz! <b>5 heceyi ${dt.toFixed(1)} saniyede</b> okudun!`:'Süper! <b>5 heceli</b> bir kelimeyi okudun!',dt<=3?`대단해요! <b>다섯 글자를 ${dt.toFixed(1)}초</b>에 읽었어요!`:'최고! <b>다섯 글자</b> 단어를 읽었어요!','a-spin');at(2100,afterRead)}
+ function afterRead(){ev('ilk/oku');const g=S.path&&P[S.path.goal];if(g)phrase(g);else fin()}
  function phrase(p){st.step=3;frame(5,LN,`<div class="onbphr" data-onb="say"><b>${p[0]}</b><span>${p[1]}</span><small>${L2(p[2],p[3])}</small><small>${L2('Tekrar dinlemek için dokun','눌러서 다시 듣기')}</small></div>`,`<button class="onbgo" data-onb="next">${L2('Devam ›','다음 ›')}</button>`);st.ph=p;
   talk('Harika! Şimdi hedefin için ilk cümlen:','최고예요! 이제 목표에 맞는 첫 문장:','a-wave');at(900,()=>{try{speak(p[0],true)}catch(e){}})}
  function fin(){st.step=4;ev('ilk/bitti');S.obH=1;save();
-  frame(5,LN,`<div class="onbbig">${L2('Korece okuyabiliyorsun!','한글을 읽을 수 있어요!')}</div><p class="onbsub">${L2(`12 harf, 6 kelime${st.fast===CH.length?', hepsi 3 saniyede':''}!`,`12글자, 단어 6개${st.fast===CH.length?', 모두 3초 안에':''}!`)}</p><div class="onbab">${AB.map(x=>`<button class="${x[0]==='ㅡ'?'hot':''}" data-onb="t" data-i="${AB.indexOf(x)}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>`,
+  frame(5,LN,`<div class="onbbig">${L2('Korece okuyabiliyorsun!','한글을 읽을 수 있어요!')}</div><p class="onbsub">${L2(`12 harf, ${st.bonus?6:5} kelime${st.bonus?', 5 heceli kelime bile':''}!`,`12글자, 단어 ${st.bonus?6:5}개${st.bonus?', 다섯 글자 단어까지':''}!`)}</p><div class="onbab">${AB.map(x=>`<button class="${x[0]==='ㅡ'?'hot':''}" data-onb="t" data-i="${AB.indexOf(x)}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>`,
    `<button class="onbgo alt" data-onb="share">${L2('Paylaş','공유')}</button><button class="onbgo" data-onb="end">${L2('Tamam ›','완료 ›')}</button>`);
   talk('Hangıl\'ın temel mantığını öğrendin! Diğer harfler de aynı şekilde çalışıyor. A0 Hangıl bölümünde hepsi var.','한글의 기본 원리를 배웠어요! 다른 글자도 똑같이 움직여요. A0 한글에 모두 있어요.','a-spin')}
  async function share(){ev('ilk/paylas');const u=(typeof CARD_URL!=='undefined'&&CARD_URL)||location.href.split('#')[0];const tx=L2('3 dakikada Korece okumayı öğrendim: 피자, 택시, 크림, 크리스마스! Sen de dene, ücretsiz:','3분 만에 한글 읽기 성공: 피자, 택시, 크림, 크리스마스! 너도 해 봐, 무료야:');
@@ -3406,7 +3424,14 @@ const ONB=(()=>{
   if(a==='again')return play();
   if(a==='t'){const x=AB[+b.dataset.i];b.classList.add('said');try{speak(x[2],true)}catch(e){}return}
   if(a==='next'){if(b.disabled)return;if(st.mode==='lesson'){if(st.step===0){if(st.wi<WB.length-1){st.wi++;word()}else{ev('ilk/harf');abc()}}else if(st.step===1){st.ci=0;st.fast=0;read()}else if(st.step===3){fin()}}return}
-  if(a==='o')return answer(b);
+  if(a==='hear'){try{speak(LS.k,true)}catch(e){}return}
+  if(a==='ls')return lsAns(b);
+  if(a==='tb')return tapBlock(b,DC);
+  if(a==='dc')return dcAns(b);
+  if(a==='bb'){b.querySelector('span').style.visibility='visible';return tapBlock(b,BN)}
+  if(a==='bn')return bnAns(b);
+  if(a==='bgo'){ev('ilk/bonus');return bonus()}
+  if(a==='bskip'){ev('ilk/bonus-gec');return afterRead()}
   if(a==='say'){try{speak(st.ph[0],true)}catch(e){}return}
   if(a==='share')return share();
   if(a==='alt'){ev('yol/odeme/alt');close(false);const u=lastUnit();S.pathRun=S.pathI||0;save();setTimeout(()=>{if(dueIds().length)start('review');else if(!u||!quiz(u))start('normal')},200);return}
