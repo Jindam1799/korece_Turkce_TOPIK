@@ -2489,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.23','2026-12-12',{tr:['Metinler: “rota” yerine her yerde “yol haritası”; yazma düğmesi “Yazdım, şimdi dinle”'],ko:['문장 통일: “rota” 대신 “yol haritası”, 쓰기 버튼 “Yazdım, şimdi dinle”']},395],
  ['10.22','2026-12-12',{tr:['Aslı Hoca\'nın kontrolü: yeni ekranlardaki Türkçe metinler düzeltildi (69 metin)'],ko:['아슬르 선생님 검수 반영: 새 화면의 터키어 문장 69개 수정']},394],
  ['10.21','2026-12-12',{tr:['Yeni kullanıcılar için “Kelimeyi otomatik oku” varsayılan olarak açık'],ko:['새 사용자는 「단어 자동 읽기」가 기본으로 켜져요']},393],
  ['10.20','2026-12-12',{tr:['Kelimeyi otomatik oku açıksa: testte soru başında ve cevaptan sonra, kartlarda yeni kart çıkınca ses kendiliğinden çalar'],ko:['단어 자동 읽기를 켜면: 퀴즈 문제 시작과 답한 뒤, 새 카드가 나올 때 소리가 저절로 나와요']},392],
@@ -3388,7 +3389,7 @@ const ONB=(()=>{
  const LS={k:'스키',o:['스키','크림','택시']},DC={k:'스타',b:[['스','sı'],['타','ta']],a:'star (yıldız, ünlü)',o:['star (yıldız, ünlü)','saat','sıra']},BN={k:'크리스마스',b:[['크','kı'],['리','ri'],['스','sı'],['마','ma'],['스','sı']],r:'kı·ri·sı·ma·sı',a:'Christmas (Noel)',o:['Christmas (Noel)','kristal','kırmızı']};
  // 1) yaz ve dinle: gri harflerin üstünden parmakla yaz, bitince sesi duy
  function read(){st.step=2;st.ans=false;
-  frame(4,LN,`<div class="onbwr"><canvas id="onbCv" width="640" height="300"></canvas></div><div class="onbhint" id="onbWh"></div>`,`<button class="onbgo alt" data-onb="wclr">↺</button><button class="onbgo" data-onb="wdone" disabled>${L2('Hepsini yazdın, şimdi dinle 🔊','다 썼어요, 듣기 🔊')}</button>`);
+  frame(4,LN,`<div class="onbwr"><canvas id="onbCv" width="640" height="300"></canvas></div><div class="onbhint" id="onbWh"></div>`,`<button class="onbgo alt" data-onb="wclr">↺</button><button class="onbgo" data-onb="wdone" disabled>${L2('Yazdım, şimdi dinle 🔊','다 썼어요, 듣기 🔊')}</button>`);
   talk('Şimdi elinle yazmayı dene! Gri harflerin üzerinden parmağınla takip ederek yaz. Hepsini yazdıktan sonra sesi dinleyelim.','이제 손으로 써 봐요! 회색 글자 위를 손가락으로 따라 써요. 다 쓰면 소리를 들어요.','a-bounce');
   wInit()}
  function wGuide(c){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle='#fbf6e3';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#e6dcc0';g.setLineDash([10,10]);g.lineWidth=2;g.beginPath();g.moveTo(c.width/2,0);g.lineTo(c.width/2,c.height);g.moveTo(0,c.height/2);g.lineTo(c.width,c.height/2);g.stroke();g.setLineDash([]);
@@ -3512,8 +3513,8 @@ const ONB=(()=>{
   ['Deongi\'nin karnı doydu. Şimdi güneşlenme zamanı!','덩이 배가 불러요. 이제 햇볕 쬘 시간!'],
   ['Bugünkü yağmur tamam! Deongi sana teşekkür ediyor!','오늘의 비 완료! 덩이가 고맙대요!']];
  function items(){const d=dayNo(),it=[];
-  if(S.path){adv();const{pl,i,x}=cur(),pr=x?prog(x):null,pc=pr==null?'':` · %${Math.round(pr*100)}`,pk=pr==null?'':` · ${Math.round(pr*100)}%`;it.push(x?(S.pathDay===d?{k:'step',ok:true,t:L2('Bugünkü adım tamam','오늘의 한 칸 완료'),s:L2(`Sıradaki: ${MD[mode(x)][0]}${x.t[0]}${pc} · şimdi biraz daha devam edebilirsin`,`다음: ${MD[mode(x)][1]}${x.t[1]}${pk} · 지금 더 해도 돼요`),more:1}:{k:'step',ok:false,t:L2(x.t[0],x.t[1]),s:L2(`${MD[mode(x)][0]}Adım ${i+1}/${pl.length}${pc}`,`${MD[mode(x)][1]}${i+1}/${pl.length}칸${pk}`)}):{k:'done',ok:true,t:L2('Rotayı baştan sona tamamladın!','길을 모두 완주했어요!'),s:''})}
-  else it.push({k:'pick',ok:false,t:L2('Kendi rotanı belirle','나만의 길 정하기'),s:L2('Seviye + hedef = sana özel plan','레벨 + 목표 = 나만의 계획')});
+  if(S.path){adv();const{pl,i,x}=cur(),pr=x?prog(x):null,pc=pr==null?'':` · %${Math.round(pr*100)}`,pk=pr==null?'':` · ${Math.round(pr*100)}%`;it.push(x?(S.pathDay===d?{k:'step',ok:true,t:L2('Bugünkü adım tamam','오늘의 한 칸 완료'),s:L2(`Sıradaki: ${MD[mode(x)][0]}${x.t[0]}${pc} · şimdi biraz daha devam edebilirsin`,`다음: ${MD[mode(x)][1]}${x.t[1]}${pk} · 지금 더 해도 돼요`),more:1}:{k:'step',ok:false,t:L2(x.t[0],x.t[1]),s:L2(`${MD[mode(x)][0]}Adım ${i+1}/${pl.length}${pc}`,`${MD[mode(x)][1]}${i+1}/${pl.length}칸${pk}`)}):{k:'done',ok:true,t:L2('Yol haritanı baştan sona tamamladın!','길을 모두 완주했어요!'),s:''})}
+  else it.push({k:'pick',ok:false,t:L2('Kendi yol haritanı belirle','나만의 길 정하기'),s:L2('Seviye + hedef = sana özel plan','레벨 + 목표 = 나만의 계획')});
   if(window.DAILY)it.push({k:'daily',ok:dqDone(),t:L2('Günün sorusu','오늘의 퀴즈'),s:L2('Her gün 1 soru','매일 1문제')});
   const due=dueIds().length;it.push(due?{k:'review',ok:false,t:L2(`Tekrar: ${due} kelime`,`복습: ${due}단어`),s:L2('Unutmadan önce','잊기 전에')}:{k:'hman',ok:hmDone(),t:L2("Deongi'yi kurtar",'덩이맨'),s:L2('Günün kelime oyunu','오늘의 단어 게임')});
   return it}

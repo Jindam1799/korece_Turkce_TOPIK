@@ -477,12 +477,12 @@ window.MTK=[
 },
 {
 "s": "4. Bugün 5 dakika ve yol",
-"tr": "Rotayı baştan sona tamamladın!",
+"tr": "Yol haritanı baştan sona tamamladın!",
 "ko": "길을 모두 완주했어요!"
 },
 {
 "s": "4. Bugün 5 dakika ve yol",
-"tr": "Kendi rotanı belirle",
+"tr": "Kendi yol haritanı belirle",
 "ko": "나만의 길 정하기"
 },
 {
@@ -617,7 +617,7 @@ window.MTK=[
 },
 {
 "s": "6. Yeni (12 Aralık öğleden sonra)",
-"tr": "Hepsini yazdın, şimdi dinle",
+"tr": "Yazdım, şimdi dinle 🔊",
 "ko": "다 썼어요, 듣기 🔊"
 },
 {
