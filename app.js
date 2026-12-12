@@ -2485,6 +2485,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.14','2026-12-12',{tr:['Ana sayfadaki “Bugün 5 dakika” kartında sade bir cümle: “Deongi ile 5 dakika çalışalım!”'],ko:['홈의 「오늘의 5분」 카드 문구를 간단하게: “덩이랑 같이 5분만 공부하자!”']},386],
  ['10.13','2026-12-12',{tr:['Ayarlar artık sekmeli (Genel · Çalışma · Ses · Hesap), kaydırmaya gerek yok','“Tekrar izle” Daha fazla bölümünde: hikâye, tanıtım, Deongi ile Hangıl, seviye ve hedef','Daha fazla sayfası daha sade: küçük kutucuklar'],ko:['설정을 탭으로 정리(일반 · 공부 · 소리 · 계정), 스크롤 없이','「다시 보기」는 더보기로: 이야기, 소개, 덩이와 한글, 레벨과 목표','더보기를 작은 타일로 깔끔하게']},385],
  ['10.12','2026-12-12',{tr:['Yolda her hafta “Haftanın atasözü / deyimi”: haftalık testten önce bir atasözü ya da dört heceli deyim, resimli'],ko:['나의 길에 매주 「이번 주의 속담 / 사자성어」: 주간 복습 앞에 하나씩, 그림과 함께']},384],
  ['10.11','2026-12-12',{tr:['Kartlar: bir bölüm seçince o bölümün tüm kartları sırayla gelir; çıkarsan kaldığın yerden devam; bildiğin kartlar sonraki turda çıkmaz; sonunda “bölüm testi” düğmesi','Yolda yeni bir bölüm önce kartlarla başlar: Kartlar → Test → Test → Yazma'],ko:['카드: 단원을 고르면 그 단원 카드 전체가 순서대로, 나가도 이어서 보기, 아는 카드는 다음 바퀴에서 빠짐, 끝나면 「단원 퀴즈」 버튼','나의 길의 새 단원은 카드로 먼저 외우기: 카드 → 테스트 → 테스트 → 쓰기']},383],
@@ -3471,7 +3472,7 @@ const ONB=(()=>{
   const d=dayNo(),it=items(),n=it.filter(x=>x.ok).length,all=n===it.length,sk=streakDays();
   if(all&&S.rtnDay!==d){S.rtnDay=d;save();ev('rutin/tamam')}
   const fx=all?FUNY:FUN,f=fx[(d*7+3)%fx.length];k.className=all?'all':'';
-  k.innerHTML=`<span class="odm">${art()}</span><span class="odt"><b>${L2('Bugün 5 dakika','오늘의 5분')}${sk?` ${FLAME(true)}<small>${sk}</small>`:''}</b><small>${esc(L2(f[0],f[1]))}</small></span><span class="odn"><span class="odbar">${it.map(x=>`<i class="${x.ok?'on':''}"></i>`).join('')}</span>${n}/${it.length}</span>`;
+  k.innerHTML=`<span class="odm">${art()}</span><span class="odt"><b>${L2('Bugün 5 dakika','오늘의 5분')}${sk?` ${FLAME(true)}<small>${sk}</small>`:''}</b><small>${all?L2('Bugün tamam! Yarın görüşürüz','오늘 완료! 내일 또 만나요'):L2('Deongi ile 5 dakika çalışalım!','덩이랑 같이 5분만 공부하자!')}</small></span><span class="odn"><span class="odbar">${it.map(x=>`<i class="${x.ok?'on':''}"></i>`).join('')}</span>${n}/${it.length}</span>`;
   const m=$('mDay5');if(m&&!m.hidden)fillDay()}catch(e){}}
  function openDay(){let m=$('mDay5');if(!m){m=document.createElement('div');m.className='modal';m.id='mDay5';m.hidden=true;m.innerHTML='<div class="box" id="mDay5b"></div>';($('mNotes')||document.body).parentNode.appendChild(m);
    m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-odx]')){m.hidden=true;return}dayClick(e)})}
