@@ -1703,7 +1703,7 @@ function crOverlay(k,o){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;CR.o
  const gb=$('crGo');if(gb)gb.onclick=e=>{e.stopPropagation();crUse();go()};
  const ab=$('crAd');if(ab)ab.onclick=e=>{e.stopPropagation();ab.disabled=true;Ads.reward('cat_again').then(ok=>{if(ok)go();else ab.disabled=false}).catch(()=>{ab.disabled=false})};
  const h=$('crHome');if(h)h.onclick=e=>{e.stopPropagation();crQuit()}}
-const CRT={share:['Arkadaşınla paylaş','친구에게 공유'],title:['Çatı Kedisi Tarçın','지붕 고양이 타르친'],words:['{n} kelime bildim','단어 {n}개 정답'],beat:['Beni geçebilir misin?','나를 이길 수 있어?'],sub:['Deongi · Korece Öğren & TOPIK','덩이 · 한국어 공부 & TOPIK'],qrWeb:['QR\'ı tara, oyun hemen açılsın','QR을 찍으면 게임이 바로 시작돼요'],qrStore:['QR\'ı tara, Google Play\'den indir','QR을 찍고 Google Play에서 받아요'],go:['Paylaş','공유하기'],save:['Resmi kaydet','이미지 저장'],back:['Geri','뒤로'],txt:['Deongi\'nin Çatı Kedisi oyununda {m} m koştum! Beni geçebilir misin?','덩이 지붕 고양이 게임에서 {m} m 달렸어! 나를 이길 수 있어?'],copied:['Bağlantı kopyalandı, arkadaşına gönder!','링크를 복사했어요. 친구에게 보내세요!'],saved:['Resim kaydedildi.','이미지를 저장했어요.'],fail:['Resim oluşturulamadı.','이미지를 만들지 못했어요.']};
+const CRT={hd:['Arkadaşına meydan oku!','친구에게 도전장!'],hs:['Skor kartın hazır. Gönder, bakalım seni geçebilecek mi?','점수 카드가 준비됐어요. 친구에게 보내고 누가 더 멀리 가나 겨뤄 봐요!'],share:['Arkadaşınla paylaş','친구에게 공유'],title:['Çatı Kedisi Tarçın','지붕 고양이 타르친'],words:['{n} kelime bildim','단어 {n}개 정답'],beat:['Beni geçebilir misin?','나를 이길 수 있어?'],sub:['Deongi · Korece Öğren & TOPIK','덩이 · 한국어 공부 & TOPIK'],qrWeb:['QR\'ı tara, oyun hemen açılsın','QR을 찍으면 게임이 바로 시작돼요'],qrStore:['QR\'ı tara, Google Play\'den indir','QR을 찍고 Google Play에서 받아요'],go:['Paylaş','공유하기'],save:['Resmi kaydet','이미지 저장'],back:['Geri','뒤로'],txt:['Deongi\'nin Çatı Kedisi oyununda {m} m koştum! Beni geçebilir misin?','덩이 지붕 고양이 게임에서 {m} m 달렸어! 나를 이길 수 있어?'],copied:['Bağlantı kopyalandı, arkadaşına gönder!','링크를 복사했어요. 친구에게 보내세요!'],saved:['Resim kaydedildi.','이미지를 저장했어요.'],fail:['Resim oluşturulamadı.','이미지를 만들지 못했어요.']};
 const crT=(k,o)=>{let v=CRT[k][S.lang==='ko'?1:0];for(const q in o||{})v=v.split('{'+q+'}').join(o[q]);return v};
 // 공유 링크: Play 공개 출시(playLive) + storeUrl 이 있으면 스토어, 아니면 웹에서 게임 바로 시작(#cat)
 function crLink(){const C=window.SITE_CONFIG||{};return C.playLive&&C.storeUrl?C.storeUrl+(C.storeUrl.includes('?')?'&':'?')+'referrer=utm_source%3Dcat_share':CARD_URL+'#cat'}
@@ -1728,12 +1728,12 @@ async function crCard(m,n){const W=1080,H=1350,SH=1000,c=document.createElement(
  const C=window.SITE_CONFIG||{};g.fillStyle='#a4460f';g.font=`800 30px ${F}`;g.fillText(crT(C.playLive&&C.storeUrl?'qrStore':'qrWeb'),lx,cy+66,mw);
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 async function crShareView(o){const ov=$('crOv');if(!ov)return;CR.ovLast=['share',o];
- ov.innerHTML=`<div class="crcard crsh"><img id="crShImg" alt=""><div class="crshb"><button class="primary" type="button" id="crShGo" disabled>${crT('go')}</button><button class="secondary" type="button" id="crShBack">${crT('back')}</button></div><p class="crshm" id="crShMsg"></p></div>`;
+ ov.innerHTML=`<div class="crcard crsh"><div class="crshi"><img id="crShImg" alt=""></div><div class="crshr"><b class="crsht">${crT('hd')}</b><p class="crshs">${crT('hs')}</p><div class="crshb"><button class="primary" type="button" id="crShGo" disabled>${crT('go')}</button><button class="crshx" type="button" id="crShBack">← ${crT('back')}</button></div><p class="crshm" id="crShMsg"></p></div></div>`;
  $('crShBack').onclick=e=>{e.stopPropagation();crOverlay('end',o)};
  let blob=null;try{blob=await crCard(o.m,CR.fish||0)}catch(e){}
  const msg=$('crShMsg');if(!msg)return;if(!blob){msg.textContent=crT('fail');return}
  const url=URL.createObjectURL(blob),im=$('crShImg');if(im)im.src=url;const f=new File([blob],'deongi-cat.png',{type:'image/png'}),can=!!(navigator.canShare&&navigator.canShare({files:[f]})),link=crLink(),text=crT('txt',{m:o.m});
- const go=$('crShGo');go.disabled=false;go.textContent=can?crT('go'):crT('save');
+ const go=$('crShGo');go.disabled=false;go.innerHTML=(can?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>')+'<span>'+(can?crT('go'):crT('save'))+'</span>';
  go.onclick=async e=>{e.stopPropagation();try{navigator.clipboard&&navigator.clipboard.writeText(text+'\n'+link).then(()=>{msg.textContent=crT('copied')}).catch(()=>{})}catch(er){}
   if(can){try{await navigator.share({files:[f],text:text+'\n'+link});return}catch(er){if(er&&er.name==='AbortError')return}}
   if(navigator.share){try{await navigator.share({text,url:link});return}catch(er){if(er&&er.name==='AbortError')return}}
@@ -2489,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.25','2026-12-12',{tr:['Çatı Kedisi: paylaşım ekranı yeni tasarım (gece mavisi kart, büyük “Paylaş” düğmesi)'],ko:['지붕 고양이: 공유 화면 새 디자인 (밤하늘 카드, 큰 공유 버튼)']},397],
  ['10.24','2026-12-12',{tr:['Çatı Kedisi: telefon dikken paylaşım ekranında “Paylaş” ve “Geri” düğmeleri artık görünüyor'],ko:['지붕 고양이: 휴대폰을 세워서 할 때 공유 화면에 「공유하기」·「뒤로」 버튼이 안 보이던 문제 수정']},396],
  ['10.23','2026-12-12',{tr:['Metinler: “rota” yerine her yerde “yol haritası”; yazma düğmesi “Yazdım, şimdi dinle”'],ko:['문장 통일: “rota” 대신 “yol haritası”, 쓰기 버튼 “Yazdım, şimdi dinle”']},395],
  ['10.22','2026-12-12',{tr:['Aslı Hoca\'nın kontrolü: yeni ekranlardaki Türkçe metinler düzeltildi (69 metin)'],ko:['아슬르 선생님 검수 반영: 새 화면의 터키어 문장 69개 수정']},394],
