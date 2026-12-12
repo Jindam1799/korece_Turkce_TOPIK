@@ -84,7 +84,7 @@ tr:{sub:'Korece öğren · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekl
  rights:'Tüm hakları saklıdır.',biz:'İş birliği',
  credit:'Oyun yapımı ve tasarımı: JINDAM LANGUAGE LAB (WONJU) · Kontrol ve düzeltme: Aslıhan Erdoğan',
  settings:'Ayarlar',lang:'Dil',roundSize:'Bir turdaki kelime',sizeAll:'Tümü',sound:'Ses',sfxOn:'Efekt sesleri: Açık',sfxOff:'Efekt sesleri: Kapalı',autoOn:'Kelimeyi otomatik oku: Açık',autoOff:'Kelimeyi otomatik oku: Kapalı',test:'Sesi dene',voiceH:'Ses seçimi',vAuto:'Otomatik (kadın sesi)',vGT:'Google Çeviri sesi (kadın · internet)',vMale:'Erkek sesi',vLow1:'Biraz kalın ses',vLow2:'Kalın ses',vHQ:'gelişmiş',vHQ2:'premium',vOnline:'çevrimiçi',noVoice:'Bu tarayıcıda Korece ses bulunamadı. Chrome\'da Google 한국의 sesini kullanabilirsin.',speedH:'Okuma hızı',rSlow2:'Çok yavaş',rSlow:'Yavaş',rNorm:'Normal',name:'Bitki arkadaşının adı',
- look:'Görünüm',guideH:'Tanıtım',guideBtn:'Tanıtımı tekrar izle',onbHBtn:'Deongi ile 3 dakikada Hangıl',onbPBtn:'Seviyemi ve hedefimi değiştir',stacheOn:'Bıyık: Var',stacheOff:'Bıyık: Yok',
+ look:'Görünüm',guideH:'Tanıtım',guideBtn:'Tanıtımı tekrar izle',onbHBtn:'Deongi ile 3 dakikada Hangıl',onbPBtn:'Seviyemi ve hedefimi değiştir',stGen:'Genel',stStudy:'Çalışma',stSound:'Ses',stAcc:'Hesap',replayH:'Tekrar izle',stacheOn:'Bıyık: Var',stacheOff:'Bıyık: Yok',
  reset:'İlerlemeyi sıfırla',resetSure:'Emin misin? Tekrar dokun',msg:'Mesaj',settingsA:'Ayarlar',quit:'Çık',listen:'Dinle',
  lvUp:'Seviye atladın!',lvSub:n=>`Artık Lv.${n}`,great:'Harika!',
  pickFam:'Lv.3 · Hangi bitki olsun?',pickFamSub:'Bitki arkadaşının ailesini seç. Sonra değiştirilemez.',
@@ -130,7 +130,7 @@ ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면�
  rights:'All rights reserved.',biz:'비즈니스 협업',
  credit:'게임 제작 및 기획: JINDAM LANGUAGE LAB (WONJU) · 검수 및 교정: Aslıhan Erdoğan',
  settings:'설정',lang:'언어',roundSize:'한 판 단어 수',sizeAll:'전체',sound:'소리',sfxOn:'효과음: 켜짐',sfxOff:'효과음: 꺼짐',autoOn:'단어 자동 읽기: 켜짐',autoOff:'단어 자동 읽기: 꺼짐',test:'소리 들어 보기',voiceH:'목소리 선택',vAuto:'자동 (여성 목소리)',vGT:'구글 번역 목소리 (여성 · 인터넷)',vMale:'남자 목소리',vLow1:'조금 낮은 목소리',vLow2:'낮은 목소리',vHQ:'고음질',vHQ2:'프리미엄',vOnline:'온라인',noVoice:'이 브라우저에는 한국어 음성이 없어요. Chrome의 Google 한국의 음성을 쓸 수 있어요.',speedH:'읽기 속도',rSlow2:'아주 느리게',rSlow:'느리게',rNorm:'보통',name:'식물 친구 이름',
- look:'꾸미기',guideH:'소개',guideBtn:'소개 다시 보기',onbHBtn:'덩이와 3분 한글 다시 보기',onbPBtn:'레벨과 목표 바꾸기',stacheOn:'콧수염: 있음',stacheOff:'콧수염: 없음',
+ look:'꾸미기',guideH:'소개',guideBtn:'소개 다시 보기',onbHBtn:'덩이와 3분 한글',onbPBtn:'레벨과 목표 바꾸기',stGen:'일반',stStudy:'공부',stSound:'소리',stAcc:'계정',replayH:'다시 보기',stacheOn:'콧수염: 있음',stacheOff:'콧수염: 없음',
  reset:'기록 초기화',resetSure:'정말요? 한 번 더 누르세요',msg:'메시지',quit:'그만하기',listen:'듣기',
  lvUp:'레벨 업!',lvSub:n=>`이제 Lv.${n}`,great:'좋아요!',
  pickFam:'Lv.3 · 어떤 식물로 자랄까요?',pickFamSub:'식물 친구의 계열을 골라요. 나중에 바꿀 수 없어요.',
@@ -577,24 +577,25 @@ function renderTab(t){const ko=S.lang==='ko';
  if(t==='words')$('hpWordsH').textContent=L2('Kelime çalış','단어 공부');
  if(t==='write'){yzTopics($('tabWrite'),()=>renderTab('write'))}
  if(t==='gram'){$('tabGram').innerHTML=grTab();$('tabGram').querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grOpen(b.dataset.gr));$('tabGram').querySelectorAll('.grgrp>.grsec').forEach(b=>b.onclick=()=>{const d=b.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);GR_OPEN[d.dataset.grg]=o})}
- if(t==='more'){const it=(id,i,b,s,tag)=>`<button class="mitem" type="button" data-mo="${id}"><span class="mi">${i}</span><span><b>${b}</b><small>${s}</small></span>${tag?`<span class="tag">${tag}</span>`:''}</button>`;
-  $('tabMore').innerHTML=`<h2 class="hph">${L2('Daha fazla','더보기')}</h2><p class="msec">${L2('Oyunlar','게임')}</p><div class="mlist">
+ if(t==='more'){const it=(id,i,b,s,tag)=>`<button class="mtile" type="button" data-mo="${id}" title="${esc(s)}">${tag?`<span class="tag">${tag}</span>`:''}<span class="mi">${i}</span><b>${b}</b></button>`;
+  $('tabMore').innerHTML=`<h2 class="hph">${L2('Daha fazla','더보기')}</h2><p class="msec">${L2('Oyunlar','게임')}</p><div class="mgrid">
    ${it('hman','🎈',L2("Deongi'yi Kurtar",'덩이맨'),L2('Her gün bir kelime','매일 단어 하나'))}
    ${it('daily','📜',L2('Günün sorusu','오늘의 퀴즈'),L2('Her gün yeni bir soru','매일 새 문제'))}
-   ${it('cat','🐱',L2('Çatı Kedisi Tarçın','지붕 고양이 타르친'),L2('Günün mini oyunu · her gün 1 ücretsiz tur','오늘의 미니게임 · 하루 1판 무료'),crFree()?'🆓':'🎬')}</div>
-   <p class="msec">${L2('Özel bölümler','특별 코너')}</p><div class="mlist">
-   ${it('a0','ㄱ',L2('Hangıl (alfabe)','한글 (자음·모음)'),L2('Harfler ve sesler','글자와 소리'))}
-   ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz · tam pakette 400','무료 10자 · 전체 400자'),'🆓 '+L2('Deneme','체험'))}
-   ${it('SAJA','四',L2('Deyimler (사자성어)','사자성어'),L2('Dört heceli deyimler','네 글자 사자성어'),'🆓 '+L2('Deneme','체험'))}
-   ${it('SOKDAM','💬',L2('Atasözleri (속담)','속담'),L2('Kore atasözleri','한국 속담'),'🆓 '+L2('Deneme','체험'))}</div>
-   <p class="msec">${L2('Diğer','기타')}</p><div class="mlist">
-   ${it('prog','📊',L2('İlerleme tablom','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
-   ${it('book','📖',L2('Bitki ansiklopedisi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
+   ${it('cat','🐱',L2('Çatı Kedisi','지붕 고양이'),L2('Günün mini oyunu','오늘의 미니게임'),crFree()?'🆓':'')}
+   ${it('a0','ㄱ',L2('Hangıl','한글'),L2('Harfler ve sesler','글자와 소리'))}</div>
+   <p class="msec">${L2('Özel bölümler','특별 코너')}</p><div class="mgrid">
+   ${it('SOKDAM','💬',L2('Atasözleri','속담'),L2('Kore atasözleri','한국 속담'),'🆓')}
+   ${it('SAJA','四',L2('Deyimler','사자성어'),L2('Dört heceli deyimler','네 글자 사자성어'),'🆓')}
+   ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz','무료 10자'),'🆓')}
+   ${it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))}</div>
+   <p class="msec">${L2('Diğer','기타')}</p><div class="mgrid">
+   ${it('prog','📊',L2('İlerleme','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
+   ${it('book','📖',L2('Ansiklopedi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
    ${it('msg','✉️',L2('Duyurular','공지'),L2('Yenilikler ve haberler','업데이트와 소식'))}
    ${it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, dil, hesap','소리, 언어, 계정'))}</div>`;
   $('tabMore').querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo;
    const click=id=>{const x=$(id);if(x)x.click()};
-   if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');
+   if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();
    else if(LEVELS.some(L=>L.id===m)){S.lv=m;S.unit='all';save();HTAB='words';renderHome()}})}}
 function t2quiz(){return L2('Test','테스트')}
 document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -2484,6 +2485,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.13','2026-12-12',{tr:['Ayarlar artık sekmeli (Genel · Çalışma · Ses · Hesap), kaydırmaya gerek yok','“Tekrar izle” Daha fazla bölümünde: hikâye, tanıtım, Deongi ile Hangıl, seviye ve hedef','Daha fazla sayfası daha sade: küçük kutucuklar'],ko:['설정을 탭으로 정리(일반 · 공부 · 소리 · 계정), 스크롤 없이','「다시 보기」는 더보기로: 이야기, 소개, 덩이와 한글, 레벨과 목표','더보기를 작은 타일로 깔끔하게']},385],
  ['10.12','2026-12-12',{tr:['Yolda her hafta “Haftanın atasözü / deyimi”: haftalık testten önce bir atasözü ya da dört heceli deyim, resimli'],ko:['나의 길에 매주 「이번 주의 속담 / 사자성어」: 주간 복습 앞에 하나씩, 그림과 함께']},384],
  ['10.11','2026-12-12',{tr:['Kartlar: bir bölüm seçince o bölümün tüm kartları sırayla gelir; çıkarsan kaldığın yerden devam; bildiğin kartlar sonraki turda çıkmaz; sonunda “bölüm testi” düğmesi','Yolda yeni bir bölüm önce kartlarla başlar: Kartlar → Test → Test → Yazma'],ko:['카드: 단원을 고르면 그 단원 카드 전체가 순서대로, 나가도 이어서 보기, 아는 카드는 다음 바퀴에서 빠짐, 끝나면 「단원 퀴즈」 버튼','나의 길의 새 단원은 카드로 먼저 외우기: 카드 → 테스트 → 테스트 → 쓰기']},383],
  ['10.10','2026-12-12',{tr:['Yol artık her kelime adımında sırayla: Test → Kartlar → Test → Yazma','Hiç bilmiyorum yolunda Hangıl harf yazma adımı','İlerlemeyi sıfırlayınca seviye ve hedef de baştan seçilir'],ko:['길의 단어 칸은 날마다 테스트 → 카드 → 테스트 → 쓰기 순서로','아무것도 몰라요 길에 한글 글자 쓰기 칸 추가','기록을 초기화하면 레벨과 목표도 처음부터 다시 골라요']},382],
@@ -3158,7 +3160,12 @@ $('guide').addEventListener('click',e=>{
  clearTimeout(gdAuto);const g=gdT();if(gdI<g.s.length-1)gdShow(gdI+1);
 });
 document.addEventListener('keydown',e=>{if($('guide').hidden)return;if(e.key==='Escape')closeGuide();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();$('guide').click()}});
-$('bGuide').onclick=()=>{$('mSet').hidden=true;openGuide(()=>{})};$('bOnbH').onclick=()=>{$('mSet').hidden=true;ONB.lesson()};$('bOnbP').onclick=()=>{$('mSet').hidden=true;ONB.pick()};
+$('bGuide').onclick=()=>{$('mSet').hidden=true;openGuide(()=>{})};
+// ayarlar: sekmeler (kaydırmasız) · tekrar izle penceresi (Daha fazla'dan)
+document.querySelectorAll('#mSet [data-st]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mSet [data-st]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#mSet [data-sp]').forEach(p=>p.hidden=p.dataset.sp!==b.dataset.st)});
+$('bSetX').onclick=()=>$('bSetOk').click();
+$('mReplay').addEventListener('click',e=>{if(e.target===$('mReplay')||e.target.closest('.rplc,#bRplX'))$('mReplay').hidden=true});
+function openReplay(){$('mReplay').hidden=false}$('bOnbH').onclick=()=>{$('mSet').hidden=true;ONB.lesson()};$('bOnbP').onclick=()=>{$('mSet').hidden=true;ONB.pick()};
 
 let introDone=false;
 
