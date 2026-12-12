@@ -143,14 +143,14 @@ ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면�
  way:'갈래'}
 };
 TX.ko.route=Object.fromEntries(Object.values(CH.GROWTH).flatMap(g=>g.routes.map(r=>[r.id,r.final])));
-let S={music:true,vol:45,lang:'tr',xp:0,level:1,name:'',pet:'',route:'',branch:'',mem:{},retry:[],lv:LEVELS[0].id,unit:'all',timer:true,size:10,auto:false,best:0,stache:true,voice:'',rate:1};
+let S={music:true,vol:45,lang:'tr',xp:0,level:1,name:'',pet:'',route:'',branch:'',mem:{},retry:[],lv:LEVELS[0].id,unit:'all',timer:true,size:10,auto:true,best:0,stache:true,voice:'',rate:1};
 const S_DEF=JSON.stringify(S),SK='deongeoriForestTR2',SK2=SK+'_yedek',SKR=SK+'_rev';
 // 기록 보호: 저장할 때마다 번호(rev)를 올린다. 오래된 탭은 새 기록을 덮어쓰지 못하고 새 기록을 받아 온다.
 // SK2 = 마지막 저장의 사본. 본 기록이 깨졌거나 옛 버전 탭이 덮어썼으면(번호가 더 낮으면) 사본을 쓴다.
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 function readRec(){const p=k=>{try{const o=JSON.parse(lsGet(k)||'null');return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}};
  const a=p(SK),b=p(SK2);return b&&(!a||(+b.rev||0)>(+a.rev||0))?b:a}
-Object.assign(S,readRec()||{});S.rev=+S.rev||0;
+{const r0=readRec();Object.assign(S,r0||{});if(!r0)S.autoMig=1}S.rev=+S.rev||0;// yeni kullanıcı: kelimeyi otomatik oku varsayılan olarak AÇIK (2026-12-12)
 if(S.size!==0&&S.size!==10)S.size=10;
 if(!S.autoMig){S.auto=false;S.autoMig=1} // 2026-12-10: oyunda ses yalnızca 🔊 düğmesiyle (Ayarlar'dan yeniden açılabilir)
 if(/^B[12]\.[12]$/.test(S.lv)){S.lv='B1-B2';S.unit='all'}
@@ -2489,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.21','2026-12-12',{tr:['Yeni kullanıcılar için “Kelimeyi otomatik oku” varsayılan olarak açık'],ko:['새 사용자는 「단어 자동 읽기」가 기본으로 켜져요']},393],
  ['10.20','2026-12-12',{tr:['Kelimeyi otomatik oku açıksa: testte soru başında ve cevaptan sonra, kartlarda yeni kart çıkınca ses kendiliğinden çalar'],ko:['단어 자동 읽기를 켜면: 퀴즈 문제 시작과 답한 뒤, 새 카드가 나올 때 소리가 저절로 나와요']},392],
  ['10.19','2026-12-12',{tr:['Editör: yeni arayüz metinleri için kontrol sayfası (#metin)'],ko:['편집자용: 새 화면 문장 검수 페이지 (#metin)']},391],
  ['10.18','2026-12-12',{tr:['Deongi ile Hangıl: “dinle ve seç” yerine “yaz ve dinle”: 스키\'yi parmağınla yaz, sonra sesini duy'],ko:['덩이와 한글: 「듣고 고르기」 대신 「쓰고 듣기」 — 스키를 손가락으로 따라 쓰고 소리 듣기']},390],
