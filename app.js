@@ -2361,7 +2361,7 @@ function openReview(){if(!RV.unlocked){RV.unlocked=true;rvSave()}$('rvSet').hidd
  if(!rvLv&&RV.pos&&(RV.pos.lv==='__TIP'||LEVELS.some(L=>L.id===RV.pos.lv))){const P=RV.pos;rvLv=P.lv;rvUnit=P.unit||'all';rvFilter=P.filter||'all';rvBuild();const i=rvList.findIndex(w=>w.id===P.id);rvI=i>=0?i:0}
  rvLv=rvLv||S.lv;rvBuild();show('review');rvRender()}
 $('bReview2').onclick=()=>{$('mSet').hidden=true;openReview()};
-window.addEventListener('hashchange',()=>{if(location.hash==='#kontrol'&&introDone)openReview()});
+window.addEventListener('hashchange',()=>{if(location.hash==='#kontrol'&&introDone)openReview();if(location.hash==='#metin'&&introDone)openMetinReview()});
 $('rvQuit').onclick=()=>{show('home');renderHome()};
 $('rvLv').onchange=e=>{rvLv=e.target.value;rvUnit='all';rvI=0;if(rvFilter==='new'&&!rvL(rvLv).words.some(isNew))rvFilter='all';rvBuild();rvRender()};
 $('rvUnit').onchange=e=>{rvUnit=e.target.value;rvI=0;rvBuild();rvRender()};
@@ -2402,11 +2402,13 @@ function grkItems(){const it=[],strip=h=>h.replace(/<[^>]+>/g,'');
   g.s.forEach((s,i)=>it.push({k:g.id+':s'+i,sec:L,ko:grTxt(s[0])+'.',ctx:s[2]||'',tr:s[1],lab:'Soru cümlesi '+(i+1),say:1}));
   (g.ox||[]).forEach((o,i)=>it.push({k:g.id+':ox'+i,sec:L,ko:o[1],bad:o[0],tr:o[2],lab:'Doğru mu? (yanlış → doğru)',say:1}))});
  GR_N.forEach(([n,tr])=>it.push({k:'n:'+n,sec:'Hızlı tur kelimeleri',ko:n,tr,lab:'',say:1,sm:1}));return it}
-function grkLoad(){try{return JSON.parse(localStorage.getItem('dg_grk')||'{}')}catch(e){return{}}}
-function grkSave(){try{localStorage.setItem('dg_grk',JSON.stringify(GRK.ed))}catch(e){}}
+function grkLoad(k){try{return JSON.parse(localStorage.getItem(k||'dg_grk')||'{}')}catch(e){return{}}}
+function grkSave(){try{localStorage.setItem(GRK.key||'dg_grk',JSON.stringify(GRK.ed))}catch(e){}}
+// yeni arayüz metinleri kontrolü (Aslı için): #metin — data/metin.js gerektiğinde yüklenir
+function openMetinReview(){const go=()=>{GRK={ed:grkLoad('dg_mtk'),key:'dg_mtk',type:'deongi-metin-kontrol',title:'Yeni metin kontrolü',sub:'Aslı Hoca için · 12 Aralık güncellemesi',items:(window.MTK||[]).map((x,i)=>({k:'m'+(i+1),sec:x.s,ko:x.ko,tr:x.tr,lab:'#'+(i+1)}))};GR=null;show('gram');$('grCount').textContent='';$('grProg').style.width='0%';grkRender()};if(window.MTK)go();else{const sc=document.createElement('script');sc.src='data/metin.js?v='+((document.querySelector('script[src*="app.js?v="]')||{}).src||'').replace(/.*v=/,'');sc.onload=go;document.head.appendChild(sc)}}
 function openGramReview(){GRK={ed:grkLoad(),items:grkItems()};GR=null;show('gram');$('grCount').textContent='';$('grProg').style.width='0%';grkRender()}
-function grkRender(){const E=GRK.ed,secs=[...new Set(GRK.items.map(x=>x.sec))];let sec='',h=`<div class="grcard"><div class="grhead"><span class="grno">✓</span><div><b>Dilbilgisi kontrolü</b><small>Aslı Hoca için · ücretsiz 3 konu</small></div></div>
-  <p class="grex">Her kartta üstte <b>Korece</b>, altta <b>Türkçe</b> var. Türkçe doğruysa <b>✓</b>'ye dokun; değilse <b>✎</b>'ye dokun: Korece ve Türkçe metnin doğrusunu yazabilir, not bırakabilirsin. (Açıklamalar, kurallar ve örnekler dahil her şey burada.) Bitince en alttaki <b>Gönder</b>. (Kayıtlar bu telefonda kalır.)</p>
+function grkRender(){const E=GRK.ed,secs=[...new Set(GRK.items.map(x=>x.sec))];let sec='',h=`<div class="grcard"><div class="grhead"><span class="grno">✓</span><div><b>${esc(GRK.title||'Dilbilgisi kontrolü')}</b><small>${esc(GRK.sub||'Aslı Hoca için · ücretsiz 3 konu')}</small></div></div>
+  <p class="grex">Her kartta üstte <b>Korece</b>, altta <b>Türkçe</b> var. Türkçe doğruysa <b>✓</b>'ye dokun; değilse <b>✎</b>'ye dokun: Korece ve Türkçe metnin doğrusunu yazabilir, not bırakabilirsin. ${GRK.key==='dg_mtk'?'(Korece: ekranda anlatmak istediğimiz anlam · Türkçe: uygulamada görünen metin. “…” yerine sayı ya da kelime gelir.)':'(Açıklamalar, kurallar ve örnekler dahil her şey burada.)'} Bitince en alttaki <b>Gönder</b>. (Kayıtlar bu telefonda kalır.)</p>
   <div class="grknav">${secs.map((s,i)=>`<button type="button" data-sec="${i}" lang="ko">${esc(s)}</button>`).join('')}</div></div>`;
  GRK.items.forEach(x=>{const e=E[x.k]||{};if(x.sec!==sec){sec=x.sec;h+=`<h3 class="grks" id="grks${secs.indexOf(sec)}" lang="ko">${esc(sec)}</h3>`}
   h+=`<div class="grki${x.sm?' sm':''}${e.ok?' ok':''}${e.tr||e.note||e.ko?' ed':''}" data-k="${esc(x.k)}">${x.lab?`<small class="grkl">${esc(x.lab)}</small>`:''}
@@ -2424,8 +2426,8 @@ function grkRender(){const E=GRK.ed,secs=[...new Set(GRK.items.map(x=>x.sec))];l
   r.querySelector('[data-ed]').onclick=()=>{const f=r.querySelector('.grkfix');f.hidden=!f.hidden;if(!f.hidden)f.querySelector('.grkin').focus()};
   const sp=r.querySelector('[data-say]');if(sp)sp.onclick=()=>speak(sp.dataset.say,true);
   r.querySelectorAll('.grkin').forEach(inp=>inp.oninput=()=>{const e=E[k]=E[k]||{};e[inp.dataset.f]=inp.value.trim();if(!e[inp.dataset.f])delete e[inp.dataset.f];r.classList.toggle('ed',!!(e.tr||e.note||e.ko));grkSave()})});
- const pay=()=>{const d=new Date();return{type:'deongi-gram-kontrol',at:d.toISOString(),items:GRK.items.map(x=>{const e=E[x.k]||{};return{k:x.k,ko:x.ko,eski:x.tr,ok:!!e.ok,yeniKo:e.ko||'',yeni:e.tr||'',not:e.note||''}}).filter(x=>x.ok||x.yeni||x.yeniKo||x.not)}};
- const name=()=>rvFileName('json').replace('kontrol','gram-kontrol');
+ const pay=()=>{const d=new Date();return{type:GRK.type||'deongi-gram-kontrol',at:d.toISOString(),items:GRK.items.map(x=>{const e=E[x.k]||{};return{k:x.k,ko:x.ko,eski:x.tr,ok:!!e.ok,yeniKo:e.ko||'',yeni:e.tr||'',not:e.note||''}}).filter(x=>x.ok||x.yeni||x.yeniKo||x.not)}};
+ const name=()=>rvFileName('json').replace('kontrol',GRK.key==='dg_mtk'?'metin-kontrol':'gram-kontrol');
  $('grkDown').onclick=()=>rvDownload(JSON.stringify(pay(),null,1),name(),'application/json');
  $('grkSend').onclick=async()=>{const f=new File([JSON.stringify(pay(),null,1)],name(),{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'덩이 gram kontrol'})}catch(e){}}else rvDownload(JSON.stringify(pay(),null,1),name(),'application/json')}}
@@ -2485,6 +2487,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.19','2026-12-12',{tr:['Editör: yeni arayüz metinleri için kontrol sayfası (#metin)'],ko:['편집자용: 새 화면 문장 검수 페이지 (#metin)']},391],
  ['10.18','2026-12-12',{tr:['Deongi ile Hangıl: “dinle ve seç” yerine “yaz ve dinle”: 스키\'yi parmağınla yaz, sonra sesini duy'],ko:['덩이와 한글: 「듣고 고르기」 대신 「쓰고 듣기」 — 스키를 손가락으로 따라 쓰고 소리 듣기']},390],
  ['10.17','2026-12-12',{tr:['Deongi ile Hangıl: okuma artık adım adım: önce dinle ve seç (스키), sonra bloklara dokunarak oku (스타), istersen bonus: 3 saniyede 크리스마스'],ko:['덩이와 한글: 읽기를 단계별로 — 듣고 고르기(스키) → 블록 눌러 읽기(스타) → 원하면 보너스 3초 도전(크리스마스)']},389],
  ['10.16','2026-12-12',{tr:['Deongi ile Hangıl: 림 hecesi de artık ayrı okunuyor, sonra 크림'],ko:['덩이와 한글: 림 소리도 따로 들려준 뒤 크림을 읽어요']},388],
@@ -3529,7 +3532,7 @@ const ONB=(()=>{
  window.addEventListener('hashchange',()=>{if(!introDone)return;const h=location.hash;if(h==='#ilk'||h==='#yol'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h==='#ilk'?lesson():pick()}});
  setTimeout(()=>{try{card()}catch(e){}},0);
  return{pick,lesson,card,onFinish,hangulBtn,busy:()=>!!st}})();
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(location.hash==='#ilk'||location.hash==='#yol'){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h==='#ilk'?ONB.lesson():ONB.pick();return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(()=>{if(!S.pathAsked)ONB.pick()});else if(!S.pathAsked&&!(typeof chPending!=='undefined'&&chPending))setTimeout(()=>{if(!ONB.busy())ONB.pick()},400);offerRestore()},550)}
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#metin'){openMetinReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(location.hash==='#ilk'||location.hash==='#yol'){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h==='#ilk'?ONB.lesson():ONB.pick();return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(()=>{if(!S.pathAsked)ONB.pick()});else if(!S.pathAsked&&!(typeof chPending!=='undefined'&&chPending))setTimeout(()=>{if(!ONB.busy())ONB.pick()},400);offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
@@ -3846,7 +3849,7 @@ $('chNo').onclick=()=>{$('mCh').hidden=true;chIn=null};
 async function chFromHash(){const m=location.hash.match(/^#c(h?)=([\w.~-]+)/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  try{const p=m[1]?await chDecode(m[2]):chUnshort(m[2]);if(p&&Array.isArray(p.ids)&&p.ids.length){chIn=p;chOffer()}}catch(e){}}
 window.addEventListener('hashchange',chFromHash);if(chPending){try{closeIntro()}catch(e){}}chFromHash();
-if(location.hash==='#gramkontrol'){try{closeIntro()}catch(e){}}if(location.hash==='#ilk'||location.hash==='#yol'){try{closeIntro()}catch(e){}} // Aslı'nın kontrol bağlantısı: giriş ekranı beklemeden doğrudan açılır
+if(location.hash==='#gramkontrol'){try{closeIntro()}catch(e){}}if(location.hash==='#ilk'||location.hash==='#yol'||location.hash==='#metin'){try{closeIntro()}catch(e){}} // Aslı'nın kontrol bağlantısı: giriş ekranı beklemeden doğrudan açılır
 
 // ---------- 내 덩이 카드 (Deongi kartım) ----------
 function meLabel(){return L2('🪪 Deongi kartımı paylaş','🪪 내 덩이 카드 자랑하기')}
