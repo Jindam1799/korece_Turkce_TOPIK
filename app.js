@@ -1145,6 +1145,7 @@ function answer(id){
  const e=state.entry,item=state.queue[state.index],bonus=state.bonus,correct=id===e.id;
  state.chosen=id&&!correct?state.options.find(o=>o.id===id):null;state.timeout=id===null;
  document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;const o=b.dataset.o;b.classList.add(o===e.id?'ok':o===id?'no':'dim')});
+ if(S.auto)setTimeout(()=>{if(state&&state.entry===e)speak(sayText(e))},350);// otomatik okuma: cevaptan sonra doğru kelime bir kez daha
  if(!bonus){
   state.answered++;if(correct)state.correct++;
   if(state.kind==='ch'){todayN();if(!S.act.includes(S.dd.d)){S.act=[...S.act,S.dd.d].slice(-2000);save()}}// meydan okuma: yalnızca yoklama, çalışma kaydı yok
@@ -1213,6 +1214,7 @@ function renderCard(){
  $('cPairs').innerHTML=(w.note?`<li class="note"><div><span>${esc(w.note)}</span></div></li>`:'')+(w.pairs||[]).map(p=>`<li><div><b>${esc(p.ko)}</b><span>${esc(p.tr)}</span></div><button class="say sm" data-say="${esc(p.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></li>`).join('');
  $('cSwNo').textContent='← '+t('kNoBtn').replace('↺ ','');$('cSwYes').textContent=t('kYesBtn').replace('✓ ','')+' →';$('cNoL').textContent=t('kNoBtn').replace('↺ ','');$('cYesL').textContent=t('kYesBtn').replace('✓ ','');$('cNoN').textContent=deck.unknown.size;$('cYesN').textContent=deck.known;$('cOvl').className='covl';$('cOvl').style.opacity=0;$('cPNo').classList.remove('on');$('cPYes').classList.remove('on');const dg=$('cDrag');dg.className='cdrag';dg.style.transform='';dg.style.opacity='';
  gtPre([sayText(w),...(w.pairs||[]).map(p=>p.ko),...deck.list.slice(deck.i+1,deck.i+3).map(sayText)]);
+ if(S.auto)setTimeout(()=>{if(deck&&deck.list[deck.i]===w&&!$('cards').hidden)speak(sayText(w))},250);// otomatik okuma açıksa: yeni kart çıkınca Korece bir kez
 }
 // kart çevirme sesi: her çevirmede 스르륵 (hışırtı), anlam yüzü açılınca 뾰로롱 (ayrı <audio>, web sesi kapalı olsa da çalar)
 const FLIPS={};function flipSfx(back){if(S.sfx===false)return;try{const k='flip';const base=FLIPS[k]||(FLIPS[k]=new Audio('sfx/'+k+'.wav'));const a=base.paused?base:base.cloneNode();a.volume=.75;a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
@@ -2487,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.20','2026-12-12',{tr:['Kelimeyi otomatik oku açıksa: testte soru başında ve cevaptan sonra, kartlarda yeni kart çıkınca ses kendiliğinden çalar'],ko:['단어 자동 읽기를 켜면: 퀴즈 문제 시작과 답한 뒤, 새 카드가 나올 때 소리가 저절로 나와요']},392],
  ['10.19','2026-12-12',{tr:['Editör: yeni arayüz metinleri için kontrol sayfası (#metin)'],ko:['편집자용: 새 화면 문장 검수 페이지 (#metin)']},391],
  ['10.18','2026-12-12',{tr:['Deongi ile Hangıl: “dinle ve seç” yerine “yaz ve dinle”: 스키\'yi parmağınla yaz, sonra sesini duy'],ko:['덩이와 한글: 「듣고 고르기」 대신 「쓰고 듣기」 — 스키를 손가락으로 따라 쓰고 소리 듣기']},390],
  ['10.17','2026-12-12',{tr:['Deongi ile Hangıl: okuma artık adım adım: önce dinle ve seç (스키), sonra bloklara dokunarak oku (스타), istersen bonus: 3 saniyede 크리스마스'],ko:['덩이와 한글: 읽기를 단계별로 — 듣고 고르기(스키) → 블록 눌러 읽기(스타) → 원하면 보너스 3초 도전(크리스마스)']},389],
