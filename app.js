@@ -2485,6 +2485,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.16','2026-12-12',{tr:['Deongi ile Hangıl: 림 hecesi de artık ayrı okunuyor, sonra 크림'],ko:['덩이와 한글: 림 소리도 따로 들려준 뒤 크림을 읽어요']},388],
  ['10.15','2026-12-12',{tr:['Bitki ansiklopedisi: Deongi\'nin hikâyesi yazısı yeniden düzgün görünüyor'],ko:['식물 도감: 덩이의 이야기 글이 좁게 깨져 보이던 문제 수정']},387],
  ['10.14','2026-12-12',{tr:['Ana sayfadaki “Bugün 5 dakika” kartında sade bir cümle: “Deongi ile 5 dakika çalışalım!”'],ko:['홈의 「오늘의 5분」 카드 문구를 간단하게: “덩이랑 같이 5분만 공부하자!”']},386],
  ['10.13','2026-12-12',{tr:['Ayarlar artık sekmeli (Genel · Çalışma · Ses · Hesap), kaydırmaya gerek yok','“Tekrar izle” Daha fazla bölümünde: hikâye, tanıtım, Deongi ile Hangıl, seviye ve hedef','Daha fazla sayfası daha sade: küçük kutucuklar'],ko:['설정을 탭으로 정리(일반 · 공부 · 소리 · 계정), 스크롤 없이','「다시 보기」는 더보기로: 이야기, 소개, 덩이와 한글, 레벨과 목표','더보기를 작은 타일로 깔끔하게']},385],
@@ -3259,7 +3260,7 @@ const ONB=(()=>{
   {k:'택시',r:'tek·si',m:'taksi',b:[{j:[['ㅌ','t'],['ㅐ','e'],['ㄱ','k',1]],s:'택',r:'tek'},{j:[['ㅅ','s'],['ㅣ','i']],s:'시',r:'si'}],
    a:['Bazen üçüncü harf <b>alta</b> gelir ve en sona okunur: ㅌ + ㅐ + ㄱ = <b>택 (tek)</b>.','가끔 세 번째 글자는 <b>아래</b>에 붙고 맨 끝에 읽어요: ㅌ + ㅐ + ㄱ = <b>택</b>.'],
    z:['<b>택시 = tek·si</b> → taksi! Alttaki harf kuralını da öğrendin.','<b>택시 = tek·si</b> → 택시! 받침 규칙도 배웠어요.'],an:'a-bounce'},
-  {k:'크림',r:'kı·rim',m:'krem',b:[{j:[['ㅋ','k'],['ㅡ','ı']],s:'크',r:'kı'},{j:[['ㄹ','r'],['ㅣ','i'],['ㅁ','m',1]],s:'림',r:'rim'}],
+  {k:'크림',r:'kı·rim',m:'krem',b:[{j:[['ㅋ','k'],['ㅡ','ı']],s:'크',r:'kı'},{j:[['ㄹ','r'],['ㅣ','i'],['ㅁ','m',1]],s:'림',r:'rim',dev:1}],
    a:['Şimdi en sevdiğim harf: <b>ㅡ</b>. Bu tam bizim <b>ı</b>! ㅋ + ㅡ = <b>크 (kı)</b>.','이제 제가 제일 좋아하는 글자: <b>ㅡ</b>. 튀르키예어 <b>ı</b>와 똑같아요! ㅋ + ㅡ = <b>크</b>.'],
    z:['<b>크림 = kı·rim</b> → krem! Çoğu yabancı ㅡ sesini zor çıkarır. Sen zaten biliyorsun!','<b>크림 = kı·rim</b> → 크림! 외국인 대부분이 ㅡ를 어려워하는데, 이미 알고 있어요!'],an:'a-spin'}];
  const AB=[['ㅍ','p','프'],['ㅣ','i','이'],['ㅈ','c','즈'],['ㅏ','a','아'],['ㅌ','t','트'],['ㅐ','e','애'],['ㄱ','k','그'],['ㅅ','s','스'],['ㅋ','k','크'],['ㅡ','ı','으'],['ㄹ','r','르'],['ㅁ','m','므']];
@@ -3367,8 +3368,10 @@ const ONB=(()=>{
    `<button class="onbgo alt" data-onb="again">↺</button><button class="onbgo" data-onb="next" disabled>${L2('Devam ›','다음 ›')}</button>`);
   talk(w.a[0],w.a[1]);play()}
  function play(){const w=WB[st.wi];tl.forEach(clearTimeout);tl=[];const bl=[...$('onb').querySelectorAll('.onbblk')];bl.forEach(b=>{b.classList.remove('mg');b.querySelectorAll('.onbj').forEach(j=>j.classList.remove('in'))});$o('.onbeq').classList.remove('in');$o('[data-onb=next]').disabled=true;
-  let t=900;w.b.forEach((B,bi)=>{const js=[...bl[bi].querySelectorAll('.onbj')];js.forEach((j,k)=>at(t+k*650,()=>j.classList.add('in')));t+=js.length*650+500;at(t,()=>{bl[bi].classList.add('mg');try{speak(B.s,true)}catch(e){}});t+=1300});
+  let t=900;w.b.forEach((B,bi)=>{const js=[...bl[bi].querySelectorAll('.onbj')];js.forEach((j,k)=>at(t+k*650,()=>j.classList.add('in')));t+=js.length*650+500;at(t,()=>{bl[bi].classList.add('mg');if(B.dev)devSay(B.s);else try{speak(B.s,true)}catch(e){}});t+=B.dev?2400:1300});
   at(t,()=>{const q=$o('.onbeq');q.textContent=`${w.r} → ${w.m}!`;q.classList.add('in');try{speak(w.k,true)}catch(e){}talk(w.z[0],w.z[1],w.an);$o('[data-onb=next]').disabled=false})}
+ // AI sesi olmayan hece (림): cihaz sesiyle oku, sonraki ses onu kesmesin diye daha uzun bekle
+ function devSay(x){try{const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='ko-KR';const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;u.rate=.85;ss.speak(u)}catch(e){try{speak(x,true)}catch(_){}}}
  function abc(){st.step=1;frame(3,LN,`<div class="onbab">${AB.map((x,i)=>`<button class="${x[0]==='ㅡ'?'hot':''}" data-onb="t" data-i="${i}" style="animation-delay:${i*60}ms"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div><p class="onbsub">${L2('Dokun ve dinle','눌러서 들어 봐요')}</p>`,`<button class="onbgo" data-onb="next">${L2('Şimdi sen oku ›','이제 직접 읽기 ›')}</button>`);
   talk('Tebrikler, <b>12 harf</b> öğrendin! Şimdi sana <b>hiç görmediğin</b> kelimeler göstereceğim. Sadece bu harflerle okuyabilirsin!','축하해요, <b>12글자</b>를 배웠어요! 이제 <b>처음 보는</b> 단어예요. 이 글자들만으로 읽을 수 있어요!','a-bounce')}
  function read(){st.step=2;const w=CH[st.ci];st.t0=performance.now();st.ans=false;
