@@ -2526,6 +2526,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.38','2026-12-17',{tr:['Günün sorusu rulosu yenilendi: İznik çini bordür, lale süsü, pirinç topuzlar ve yeni kapat düğmesi.'],ko:['오늘의 문제 두루마리 새 디자인: 이즈니크 타일 무늬, 튤립 장식, 황동 손잡이, 새 닫기 버튼.']},411],
 ['10.37','2026-12-17',{tr:['Günlük tek ekrana sığıyor: kaydırma yok.'],ko:['학습 일기가 한 화면에 들어와요: 스크롤 없이 사용.']},410],
  ['10.36','2026-12-17',{tr:['Günlüğüm: daha derli toplu takvim ve simgeler, notu “Kaydet” ile kaydet (en fazla 100 karakter)'],ko:['학습 일기: 달력·아이콘 정리, 메모는 「저장」 버튼으로 (100자 이내)']},409],
  ['10.35','2026-12-17',{tr:['Yeni: Günlüğüm (Daha fazla › Günlüğüm) · her gün kaç soru çözdüğün, bildiğin kelimeler, yazma, Çatı Kedisi rekoru ve kendi notun takvimde','“미역국을 먹다” artık “çuvallamak, başarısız olmak” (Aslı Hoca)'],ko:['새 기능: 학습 일기 (더보기 › 학습 일기) · 날마다 푼 문제, 맞힌 단어, 쓰기, 지붕 고양이 기록, 내 메모를 달력으로','미역국을 먹다 터키어 뜻 수정 (아슬르 선생님)']},407],
