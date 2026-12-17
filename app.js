@@ -591,13 +591,14 @@ function renderTab(t){const ko=S.lang==='ko';
    ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz','무료 10자'),'🆓')}
    ${it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))}</div>
    <p class="msec">${L2('Diğer','기타')}</p><div class="mgrid">
+   ${it('jr','📔',L2('Günlüğüm','학습 일기'),L2('Her gün ne öğrendin','날마다 공부한 기록'))}
    ${it('prog','📊',L2('İlerleme','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
    ${it('book','📖',L2('Ansiklopedi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
    ${it('msg','✉️',L2('Duyurular','공지'),L2('Yenilikler ve haberler','업데이트와 소식'))}
    ${it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, dil, hesap','소리, 언어, 계정'))}</div>`;
   $('tabMore').querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo;
    const click=id=>{const x=$(id);if(x)x.click()};
-   if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();
+   if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();
    else if(LEVELS.some(L=>L.id===m)){S.lv=m;S.unit='all';save();HTAB='words';renderHome()}})}}
 function t2quiz(){return L2('Test','테스트')}
 document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -1153,7 +1154,7 @@ function answer(id){
   if(state.kind==='ch'){todayN();if(!S.act.includes(S.dd.d)){S.act=[...S.act,S.dd.d].slice(-2000);save()}}// meydan okuma: yalnızca yoklama, çalışma kaydı yok
   else{const m=S.mem[item.id]||(S.mem[item.id]={c:0,w:0});if(correct)m.c++;else m.w++;
    if(correct)rqRight(item.id);
-   studied(1)}
+   studied(1);try{JR.word(item.id,correct)}catch(e){}}
   if(!state.reAskNow){state.first.push({id:item.id,ok:correct});state.fms+=performance.now()-(state.qt0||performance.now())}
  }
  if(!correct){state.mistakes.set(e.id,e);if(state.kind!=='ch')addRetry(e.id)}
@@ -1602,7 +1603,7 @@ function grQ(g,type){
 function grSet(g,mode){const n=mode==='mix'?10:8;let types=mode==='mix'?['bl','ox','bd','sp','bl','ox','bd','bl','ox','sp']:Array(n).fill(mode);
  const qs=[];let last='';types.forEach(ty=>{let q,k=0;do{q=grQ(g,ty);k++}while(k<8&&JSON.stringify(q.tk||q.n||q.txt)===last);last=JSON.stringify(q.tk||q.n||q.txt);qs.push(q)});return mode==='mix'?qs:qs}
 // ---- ekranlar ----
-function grOpen(id){const g=GRAM.find(x=>x.id===id);if(!g)return;GR={g};show('gram');grIntro()}
+function grOpen(id){const g=GRAM.find(x=>x.id===id);if(!g)return;try{JR.gram(g)}catch(e){}GR={g};show('gram');grIntro()}
 function grBox(){return $('grBody')}
 function grIntro(){const g=GR.g,ko=S.lang==='ko',st=(S.gram&&S.gram[g.id])||{};GR.qs=null;
  $('grTitle').textContent=g.ko;$('grCount').textContent=st.b!=null?'⭐'.repeat(st.st||0)||'':'';$('grProg').style.width='0%';
@@ -1728,7 +1729,7 @@ function crFree(){if((window.SITE_CONFIG||{}).catDaily===false)return true;const
 function crCanAd(){try{return!!(window.Ads&&Ads.canReward())}catch(e){return false}}
 function crUse(){S.cat=S.cat||{};S.cat.day=dayNo();save()}
 function crPlayBtn(ko,again){return crFree()?`<button class="primary" type="button" id="crGo">${again?(ko?'다시 ↻':'Tekrar ↻'):((window.SITE_CONFIG||{}).catDaily===false?(ko?'시작 ▶':'Başla ▶'):(ko?'시작 ▶ <small>(오늘 무료 1판)</small>':'Başla ▶ <small>(bugün 1 ücretsiz tur)</small>'))}</button>`:crCanAd()?`<button class="primary" type="button" id="crAd">${ko?'광고 보고 한 판 더':'Reklam izle, bir tur daha'}</button>`:`<button class="secondary" type="button" disabled>${ko?'오늘 무료 판을 다 했어요 · 내일 또 만나요!':'Bugünkü ücretsiz turu oynadın · yarın yine gel!'}</button>`}
-function crOverlay(k,o){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;CR.ovLast=[k,o];{const v=k==='end'?1:0;if(CR.shP!==v){CR.shP=v;crRot90()}}
+function crOverlay(k,o){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;CR.ovLast=[k,o];if(k==='end'&&o&&o.m)try{JR.max('cat',Math.round(o.m))}catch(e){}{const v=k==='end'?1:0;if(CR.shP!==v){CR.shP=v;crRot90()}}
  if(k==='start')ov.innerHTML=`<div class="crcard"><div class="crcat" style="display:flex;justify-content:center;align-items:flex-end;gap:.2em"><svg viewBox="0 0 40 40" width="1.1em" height="1.1em" style="vertical-align:-.12em"><path d="M26 4A17 17 0 1 0 36 28A14 14 0 1 1 26 4Z" fill="#f6d66b" stroke="#c9a23a" stroke-width="1.5"/><circle cx="16" cy="22" r="2.2" fill="#e8c24f"/><circle cx="22" cy="31" r="1.5" fill="#e8c24f"/></svg><svg viewBox="0 0 44 40" width="1.25em" height="1.15em" style="vertical-align:-.12em"><path d="M6 6L15 13H29L38 6L37 20C40 34 30 38 22 38S4 34 7 20Z" fill="#f0a04b" stroke="#a5602a" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9L14 13M35 9L30 13" stroke="#f7c9a0" stroke-width="2.4" stroke-linecap="round"/><path d="M19 14L20 19M25 14L24 19M22 14V18" stroke="#c96f2c" stroke-width="1.6" stroke-linecap="round"/><path d="M15 29Q22 35 29 29Q22 31 15 29Z" fill="#fff3e3"/><ellipse cx="16" cy="24" rx="2" ry="2.6" fill="#2b1d12"/><ellipse cx="28" cy="24" rx="2" ry="2.6" fill="#2b1d12"/><path d="M20.5 28.5H23.5L22 30Z" fill="#d9707a"/><path d="M5 27L12 28M5 31L12 30M39 27L32 28M39 31L32 30" stroke="#7a4a2a" stroke-width=".9" stroke-linecap="round"/></svg><span style="display:inline-block;width:1.05em;height:1.15em">${typeof art==='function'?art(1,'').replace(/viewBox="[^"]*"/,'viewBox="58 122 66 76" width="100%" height="100%"'):''}</span></div><h3>${ko?'지붕 고양이 타르친':'Çatı Kedisi Tarçın'}</h3><p>${ko?'노을 진 이스탄불, 고양이 <b>타르친</b>과 <b>덩이</b>의 지붕 위 달빛 산책! 빨랫줄마다 덩이가 기다려요.':'İstanbul\'da akşam: kedi <b>Tarçın</b> ile <b>Deongi</b> çatılarda ay ışığı yürüyüşünde! Deongi her çamaşır ipinde bekliyor.'}</p><p>${ko?'터치하면 점프. 덩이 지붕에서 점프하면 문제가 나와요. 맞히면 덩이가 <b>휙 밀어 줘서</b> 아슬아슬 착지, 틀리면 추락!':'Dokun: zıpla. Deongi\'nin çatısında zıplayınca soru gelir. Bilirsen Deongi seni <b>havada iter</b>, son anda konarsın; bilemezsen düşersin!'}</p>
   ${S.cat&&S.cat.best?`<p class="crbest">${ko?'최고 기록':'Rekor'}: ${S.cat.best} m</p>`:''}${crPlayBtn(ko)}</div>`;
  else ov.innerHTML=`<div class="crcard"><div class="crdg">${typeof art==='function'?art(1,''):''}</div><h3>${o.rec&&o.m?(ko?'신기록!':'Yeni rekor!'):(ko?'끝!':'Oyun bitti!')}</h3><div class="crbig">${o.m} m</div><p>${CR.fish?(ko?`단어 <b>${CR.fish}개</b>를 맞혔어요! 덩이: "오늘 산책 최고였어!"`:`<b>${CR.fish} kelime</b> bildin! Deongi: "Harika bir gece yürüyüşüydü!"`):(ko?'이번엔 단어를 못 맞혔어요. 다시 해 봐요!':'Bu sefer kelime bilemedin. Tekrar dene!')}</p><p class="crbest">${ko?'최고 기록':'Rekor'}: ${S.cat.best||0} m</p>
@@ -2033,7 +2034,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
 function crOverlayPause(){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;ov.innerHTML=`<div class="crcard"><h3>${ko?'일시 정지':'Duraklatıldı'}</h3><button class="primary" type="button" id="crRes">${ko?'계속':'Devam'} ▶</button></div>`;$('crRes').onclick=e=>{e.stopPropagation();ov.hidden=true;CR.run=true;CR.last=performance.now();crMus(true)}}
 
 // Premium yazma konuları: şimdilik yalnızca ücretsiz deneme (3 deyim), gerisi kilitli
-const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Dörtlü deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]},{id:'sok',ic:'속',long:true,ko:'속담',tr:'Atasözleri (속담)',trial:5,w:[['가는 말이 고와야 오는 말이 곱다','güzel söz söyleyen güzel söz işitir','giden söz güzel olmalı ki gelen söz de güzel olsun'],['금강산도 식후경','aç ayı oynamaz','Geumgang Dağı bile yemekten sonra seyredilir'],['시작이 반이다','başlamak bitirmenin yarısıdır','başlamak yarısıdır'],['티끌 모아 태산','damlaya damlaya göl olur','toz toplaya toplaya dağ olur'],['누워서 떡 먹기','çocuk oyuncağı, çok kolay olmak','yatarak ttok yemek']]},{id:'gwan',ic:'관',long:true,ko:'관용구',tr:'Deyimler (관용구)',trial:5,w:[['발이 넓다','çevresi geniş olmak','ayağı geniş olmak'],['귀가 얇다','her söze kanmak','kulağı ince olmak'],['입이 무겁다','ağzı sıkı olmak','ağzı ağır olmak'],['눈코 뜰 새 없다','başını kaşıyacak vakti olmamak','gözünü burnunu açacak vakti olmamak'],['미역국을 먹다','sınavda çakmak','yosun çorbası içmek']]}];
+const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Dörtlü deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]},{id:'sok',ic:'속',long:true,ko:'속담',tr:'Atasözleri (속담)',trial:5,w:[['가는 말이 고와야 오는 말이 곱다','güzel söz söyleyen güzel söz işitir','giden söz güzel olmalı ki gelen söz de güzel olsun'],['금강산도 식후경','aç ayı oynamaz','Geumgang Dağı bile yemekten sonra seyredilir'],['시작이 반이다','başlamak bitirmenin yarısıdır','başlamak yarısıdır'],['티끌 모아 태산','damlaya damlaya göl olur','toz toplaya toplaya dağ olur'],['누워서 떡 먹기','çocuk oyuncağı, çok kolay olmak','yatarak ttok yemek']]},{id:'gwan',ic:'관',long:true,ko:'관용구',tr:'Deyimler (관용구)',trial:5,w:[['발이 넓다','çevresi geniş olmak','ayağı geniş olmak'],['귀가 얇다','her söze kanmak','kulağı ince olmak'],['입이 무겁다','ağzı sıkı olmak','ağzı ağır olmak'],['눈코 뜰 새 없다','başını kaşıyacak vakti olmamak','gözünü burnunu açacak vakti olmamak'],['미역국을 먹다','çuvallamak, başarısız olmak','yosun çorbası içmek']]}];
 let YZTAB='free';
 // konulara göre yazma kelimeleri
 const YZT=[{id:'animals',pic:'강아지',ko:'동물',tr:'Hayvanlar',w:[['강아지','köpek yavrusu'],['고양이','kedi'],['토끼','tavşan'],['호랑이','kaplan'],['사자','aslan'],['코끼리','fil'],['원숭이','maymun'],['곰','ayı'],['여우','tilki'],['거북이','kaplumbağa'],['돼지','domuz'],['소','inek'],['말','at'],['양','koyun'],['닭','tavuk'],['오리','ördek'],['개구리','kurbağa'],['판다','panda'],['기린','zürafa'],['펭귄','penguen']]},
@@ -2152,7 +2153,7 @@ function yzDone(){attend();const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=
  if(YZ.topic&&YZ.topic.hg){S.hgw=S.hgw||{};S.hgw[c.word]=1}
  setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0&&!(YZ.topic&&(YZ.topic.hg||YZ.topic.long))){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
 function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else renderYaz()}
-function yzFinish(){if(YZ.topic&&YZ.topic.hg){hgEnd();return}const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;$('yProg').style.width='100%';
+function yzFinish(){if(YZ.topic&&YZ.topic.hg){hgEnd();return}const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;try{JR.add('yz',n)}catch(e){}$('yProg').style.width='100%';
  if(sc)gain(sc);played=true;save();try{gcEv('tr/yaz/'+(YZ.topic?YZ.topic.id:'x'))}catch(e){}try{ONB.onFinish()}catch(e){}
  const st=sc>=n?3:sc>=Math.ceil(n*.6)?2:sc>0?1:0;
  $('yBody').hidden=true;$('yEnd').hidden=false;
@@ -2525,6 +2526,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.35','2026-12-17',{tr:['Yeni: Günlüğüm (Daha fazla › Günlüğüm) · her gün kaç soru çözdüğün, bildiğin kelimeler, yazma, Çatı Kedisi rekoru ve kendi notun takvimde','“미역국을 먹다” artık “çuvallamak, başarısız olmak” (Aslı Hoca)'],ko:['새 기능: 학습 일기 (더보기 › 학습 일기) · 날마다 푼 문제, 맞힌 단어, 쓰기, 지붕 고양이 기록, 내 메모를 달력으로','미역국을 먹다 터키어 뜻 수정 (아슬르 선생님)']},407],
  ['10.34','2026-12-17',{tr:['Yeni eklenen deyim ve yansıma sözlerin sesleri için hazırlık (ek ses paketi)'],ko:['새로 넣은 관용구·의성어 음성용 추가 음성 묶음 준비']},406],
  ['10.33','2026-12-17',{tr:['Yeni bölüm: Yansıma sözler (의성어·의태어) · 5 ücretsiz (멍멍, 주룩주룩, 두근두근…)'],ko:['새 코너: 의성어·의태어 · 무료 5개 (멍멍, 주룩주룩, 두근두근…)']},405],
  ['10.32','2026-12-17',{tr:['Yazma › Premium: 5 ücretsiz deyim (관용구) resimli olarak eklendi'],ko:['쓰기 › 프리미엄: 관용구 무료 5개 (삽화와 함께) 추가']},404],
@@ -3228,6 +3230,51 @@ $('bGuide').onclick=()=>{$('mSet').hidden=true;openGuide(()=>{})};
 document.querySelectorAll('#mSet [data-st]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mSet [data-st]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#mSet [data-sp]').forEach(p=>p.hidden=p.dataset.sp!==b.dataset.st)});
 $('bSetX').onclick=()=>$('bSetOk').click();
 $('mReplay').addEventListener('click',e=>{if(e.target===$('mReplay')||e.target.closest('.rplc,#bRplX'))$('mReplay').hidden=true});
+// ================= Öğrenme günlüğü (yalnızca bu cihazda / kendi hesabında) =================
+const JR=(()=>{
+ const today=()=>dayNo(),get=d=>{if(!S.jr||typeof S.jr!=='object')S.jr={};return S.jr[d]||(S.jr[d]={})};
+ const prune=()=>{const ks=Object.keys(S.jr||{}).map(Number).sort((a,b)=>a-b);while(ks.length>400)delete S.jr[ks.shift()]};
+ const word=(id,ok)=>{const r=get(today());r.q=(r.q||0)+1;if(ok){r.ok=(r.ok||0)+1;r.w=r.w||[];if(!r.w.includes(id)&&r.w.length<80)r.w.push(id)}prune()};
+ const add=(k,v)=>{const r=get(today());r[k]=(r[k]||0)+(v||1);save()};
+ const max=(k,v)=>{const r=get(today());if(!(r[k]>=v)){r[k]=v;save()}};
+ const gram=g=>{const r=get(today());r.g=r.g||[];if(!r.g.includes(g.id))r.g.push(g.id);save()};
+ let sel=today(),mon=null;
+ const dt=d=>new Date(d*864e5),loc=()=>S.lang==='ko'?'ko-KR':'tr-TR';
+ const fmt=(d,o)=>dt(d).toLocaleDateString(loc(),Object.assign({timeZone:'UTC'},o));
+ const lvl=d=>{const r=(S.jr||{})[d],act=S.act.includes(d),gl=S.days.includes(d);if(gl)return 3;if(r&&(r.q||0)>=10)return 2;if(act||r)return 1;return 0};
+ function cal(){const t=dt(mon),y=t.getUTCFullYear(),m=t.getUTCMonth(),first=Date.UTC(y,m,1)/864e5,len=new Date(Date.UTC(y,m+1,0)).getUTCDate(),
+  off=(new Date(first*864e5).getUTCDay()+6)%7,td=today();
+  const wd=[0,1,2,3,4,5,6].map(i=>fmt(4+i,{weekday:'narrow'}));// 1970-01-05 Pazartesi
+  let h=wd.map(w=>`<b>${esc(w)}</b>`).join('')+'<i></i>'.repeat(off);
+  for(let i=0;i<len;i++){const d=first+i,l=lvl(d);h+=`<button type="button" data-jd="${d}" class="jl${l}${d===sel?' on':''}${d===td?' td':''}"${d>td?' disabled':''}>${i+1}</button>`}
+  return h}
+ function day(){const r=(S.jr||{})[sel]||{},ko=S.lang==='ko',chips=[];
+  if(r.q)chips.push(`✅ ${r.ok||0}/${r.q} ${ko?'정답':'doğru'}`);
+  if(r.yz)chips.push(`✍️ ${ko?'쓰기':'Yazma'} ${r.yz}`);
+  if(r.cat)chips.push(`🐱 ${r.cat} m`);
+  (r.g||[]).forEach(id=>{const g=GRAM.find(x=>x.id===id);if(g)chips.push(`📘 ${esc(g.ko)}`)});
+  if(!chips.length&&S.act.includes(sel))chips.push(ko?'🌱 공부한 날':'🌱 Çalıştığın gün');
+  const ws=(r.w||[]).map(id=>BYID.get(id)).filter(Boolean);
+  return `<h3>${esc(fmt(sel,{day:'numeric',month:'long',weekday:'long'}))}</h3>
+   ${chips.length?`<div class="jchips">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:`<p class="jnone">${ko?'이날은 기록이 없어요.':'Bu gün için kayıt yok.'}</p>`}
+   ${ws.length?`<p class="jlab">${ko?'맞힌 단어':'Bildiğin kelimeler'} · ${ws.length}</p><div class="jws">${ws.slice(0,40).map(w=>`<button type="button" class="jw" data-jw="${esc(w.id)}" lang="ko">${esc(w.ko)}</button>`).join('')}${ws.length>40?`<span>+${ws.length-40}</span>`:''}</div>`:''}
+   <p class="jlab">${ko?'한 줄 메모':'Not'}</p><textarea id="jMemo" rows="3" maxlength="400" placeholder="${ko?'오늘 무엇을 배웠나요? 헷갈린 것, 외운 문장…':'Bugün ne öğrendin? Zorlandığın şey, ezberlediğin cümle…'}">${esc(r.m||'')}</textarea>`}
+ function render(){const el=$('jrBody');if(!el)return;const ko=S.lang==='ko',sd=streakDays(),nd=new Set(S.act).size;
+  el.innerHTML=`<div class="jtop"><span>🔥 ${sd} ${ko?'일 연속':'gün üst üste'}</span><span>📅 ${ko?'공부한 날':'Çalıştığın gün'} ${nd}</span></div>
+   <div class="jmon"><button type="button" data-jm="-1" aria-label="‹">‹</button><b>${esc(fmt(mon,{month:'long',year:'numeric'}))}</b><button type="button" data-jm="1" aria-label="›"${mon+40>today()?' disabled':''}>›</button></div>
+   <div class="jcal">${cal()}</div><p class="jleg"><i class="jl1"></i>${ko?'공부함':'Çalıştın'} <i class="jl2"></i>${ko?'10문제+':'10+ soru'} <i class="jl3"></i>${ko?'오늘 목표 달성':'Günlük hedef'}</p>
+   <div class="jday">${day()}</div>`;
+  const m=$('jMemo');if(m)m.oninput=()=>{const r=get(sel),v=m.value.slice(0,400);if(v)r.m=v;else delete r.m;clearTimeout(m._t);m._t=setTimeout(save,400)}}
+ function open(){const t=dt(today());mon=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1)/864e5;sel=today();
+  if(!$('mJr')){const d=document.createElement('div');d.className='modal';d.id='mJr';d.hidden=true;
+   d.innerHTML=`<div class="box jr"><div class="sthead"><h2 id="jrH"></h2><button class="stclose" id="bJrX" type="button" aria-label="x">✕</button></div><div id="jrBody"></div></div>`;
+   (document.querySelector('.modal')||document.body).parentNode.appendChild(d);
+   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('#bJrX')){save();d.hidden=true;return}
+    const b=e.target.closest('[data-jd]');if(b){sel=+b.dataset.jd;render();return}
+    const mm=e.target.closest('[data-jm]');if(mm){const t=dt(mon),k=+mm.dataset.jm;mon=Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+k,1)/864e5;render();return}
+    const w=e.target.closest('[data-jw]');if(w){const x=BYID.get(w.dataset.jw);if(x)speak(sayText(x))}})}
+  $('jrH').textContent=L2('Öğrenme günlüğü','학습 일기');render();$('mJr').hidden=false;try{ev('gunluk')}catch(e){}}
+ return{word,add,max,gram,open}})();
 function openReplay(){$('mReplay').hidden=false}$('bOnbH').onclick=()=>{$('mSet').hidden=true;ONB.lesson()};$('bOnbP').onclick=()=>{$('mSet').hidden=true;ONB.pick()};
 
 let introDone=false;
