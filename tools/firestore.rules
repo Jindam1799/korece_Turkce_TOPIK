@@ -15,5 +15,13 @@ service cloud.firestore {
       allow get, delete: if owner();
       allow create, update: if owner() && valid();
     }
+    // 쿠폰: 문서 이름은 코드의 해시. 처음 등록한 Google 계정만 적히고, 그 뒤로는 바꾸거나 지울 수 없다. 목록 보기는 막힌다.
+    match /coupons/{id} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at == request.time;
+    }
   }
 }

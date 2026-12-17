@@ -17,3 +17,7 @@ export async function tx(game,decide){const u=auth.currentUser;if(!u)throw new E
 export async function removeAccount(){let u=auth.currentUser;if(!u)throw new Error('signed-out');
  if(Date.now()-Date.parse(u.metadata.lastSignInTime)>2*60e3)await A.reauthenticateWithPopup(u,prov());
  u=auth.currentUser;await Promise.all(GAMES.map(g=>F.deleteDoc(ref(u.uid,g))));await A.deleteUser(u)}
+// 쿠폰 1개 = Google 계정 1개: coupons/{id} 문서에 처음 등록한 계정을 적는다 (규칙: 만들기만 가능, 수정·삭제 불가)
+export async function claimCoupon(id){const u=auth.currentUser;if(!u)throw new Error('signed-out');const r=F.doc(db,'coupons',id);
+ const s=await F.getDoc(r);if(s.exists())return s.data().uid===u.uid?'mine':'taken';
+ try{await F.setDoc(r,{uid:u.uid,at:F.serverTimestamp()});return 'new'}catch(e){const s2=await F.getDoc(r);if(s2.exists())return s2.data().uid===u.uid?'mine':'taken';throw e}}

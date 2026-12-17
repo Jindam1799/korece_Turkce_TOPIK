@@ -2555,6 +2555,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.46','2026-12-18',{tr:['Kişisel kupon artık tek bir Google hesabına bağlanıyor'],ko:['개인 쿠폰은 이제 Google 계정 1개에 연결돼요']},419],
 ['10.45','2026-12-18',{tr:['Tam paket: tüm atasözü, deyim ve dilbilgisi cümleleri artık AI sesiyle (kuponla)'],ko:['전체 팩: 속담·관용구·문법 문장 모두 AI 음성으로 (쿠폰)']},418],
 ['10.44','2026-12-18',{tr:['🎁 Kupon kodu: Daha fazla → Kupon kodu. Kodla tam paket açılır: 150 atasözü, 250 deyim, 103 dörtlü deyim, 150 yansıma söz, A1 dilbilgisi ve hepsini yazma'],ko:['🎁 쿠폰 등록: 더 보기 → 쿠폰 등록. 코드로 전체 팩이 열려요: 속담 150, 관용구 250, 사자성어 103, 의성어·의태어 150, A1 문법, 쓰기 전체']},417],
 ['10.43','2026-12-18',{tr:['Tablet ve katlanabilir telefon: ekranın tamamı kullanılıyor, kartlar 3 sütun, oyun klavyesi daha büyük'],ko:['태블릿·폴드: 화면 전체 사용, 카드 3열, 게임 자판 확대']},416],
@@ -3054,6 +3055,7 @@ async function premAudio(v,h,t){if(!window.PREM||!window.PREM_K)return null;cons
  let ix;try{ix=await PAZ.get(ck)}catch(e){return null}if(!ix||!Object.prototype.hasOwnProperty.call(ix,t))return null;
  const bk=ck+'.b';if(!PAZ.has(bk)){const q=dec('p/a/'+bk);PAZ.set(bk,q);q.catch(()=>PAZ.delete(bk));while(PAZ.size>40)PAZ.delete(PAZ.keys().next().value)}
  let buf;try{buf=await PAZ.get(bk)}catch(e){return null}const[o,n]=ix[t];return new Blob([buf.slice(o,o+n)],{type:'audio/mpeg'})}
+const CLOUD_URL='./cloud.js?v=418';
 const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
  // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
  const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:APPLE&&!noKoVoice()?'':AZV[0][0],on=()=>!!cur();
@@ -3291,6 +3293,8 @@ const CP=(()=>{
   const kek=await sub.deriveKey({name:'PBKDF2',salt:enc.encode(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   let meta=null;for(const w of K.k){const x=b64(w);try{meta=JSON.parse(new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:x.slice(0,12)},kek,x.slice(12))));break}catch(e){}}
   if(!meta)throw new Error('bad');
+  if(meta.t==='c'){const m=await import(CLOUD_URL);if(!m.user())throw new Error('login');const id=Array.from(new Uint8Array(await sub.digest('SHA-256',enc.encode('deongi-claim:'+c))),b=>b.toString(16).padStart(2,'0')).join('');
+   let r;try{r=await m.claimCoupon(id)}catch(e){throw new Error('net')}if(r==='taken')throw new Error('taken')}
   const ck=await sub.importKey('raw',b64(meta.k),'AES-GCM',false,['decrypt']);
   const data=new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:bin.slice(0,12)},ck,bin.slice(12)));
   const prev=info();let exp=meta.t==='a'?new Date(meta.u+'T23:59:59').getTime():Date.now()+meta.d*864e5;
@@ -3306,12 +3310,12 @@ const CP=(()=>{
   const i=info(),on=!!window.PREM;$('cpH').textContent=L2('Kupon kodu','쿠폰 등록');
   $('cpBody').innerHTML=`<div class="cpgift">⭐</div>
    ${on?`<p class="cpst on">⭐ ${L2('Premium açık','프리미엄 사용 중')}<br><small>${L2('Son gün: ','마지막 날: ')+fmt(i.exp)} · ${L2(left()+' gün kaldı',left()+'일 남음')}</small></p>`:i&&i.expired?`<p class="cpst off">${L2('Kupon süren doldu','쿠폰 기간이 끝났어요')} (${fmt(i.exp)})</p>`:''}
-   <p class="cpinfo">${L2('Kodu gir, tam paket açılsın: <b>150 atasözü · 250 deyim · 103 dörtlü deyim · 150 yansıma söz · A1 dilbilgisi</b> ve hepsini yazma.','코드를 넣으면 전체 팩이 열려요: <b>속담 150 · 관용구 250 · 사자성어 103 · 의성어·의태어 150 · A1 문법</b>, 그리고 쓰기까지.')}</p>
-   <div class="cprow"><input id="cpIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DG-XXXX-XXXX" maxlength="20"><button id="cpGo" type="button">${L2('Etkinleştir','등록')}</button></div>
+   <p class="cpinfo">${L2('Kişisel kupon tek bir Google hesabında kullanılır. ','개인 쿠폰은 Google 계정 1개에서만 쓸 수 있어요. ')}${L2('Kodu gir, tam paket açılsın: <b>150 atasözü · 250 deyim · 103 dörtlü deyim · 150 yansıma söz · A1 dilbilgisi</b> ve hepsini yazma.','코드를 넣으면 전체 팩이 열려요: <b>속담 150 · 관용구 250 · 사자성어 103 · 의성어·의태어 150 · A1 문법</b>, 그리고 쓰기까지.')}</p>
+   <div class="cprow"><input id="cpIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DG-XXXXX-XXXXX" maxlength="24"><button id="cpGo" type="button">${L2('Etkinleştir','등록')}</button></div>
    <p class="cpmsg" id="cpMsg"></p>`;
   $('cpGo').onclick=async()=>{const m=$('cpMsg'),b=$('cpGo');b.disabled=true;m.className='cpmsg';m.textContent=L2('Kontrol ediliyor…','확인 중…');
-   try{const exp=await redeem($('cpIn').value);m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
-   catch(e){b.disabled=false;m.className='cpmsg bad';m.textContent=e.message==='exp'?L2('Bu kodun süresi dolmuş.','기간이 지난 코드예요.'):/fetch|network|Failed/i.test(e.message)?L2('İnternet bağlantısı gerekli.','인터넷 연결이 필요해요.'):L2('Kod geçersiz. Tekrar kontrol et.','코드가 맞지 않아요. 다시 확인해 주세요.')}};
+   try{if(/^DG/.test(norm($('cpIn').value))){const cm=await import(CLOUD_URL);if(!cm.user()){m.textContent=L2('Kupon Google hesabına bağlanır. Giriş yap…','쿠폰은 Google 계정에 연결돼요. 로그인…');await cm.signIn(S.lang==='ko'?'ko':'tr')}}const exp=await redeem($('cpIn').value);m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
+   catch(e){b.disabled=false;m.className='cpmsg bad';m.textContent=e.message==='exp'?L2('Bu kodun süresi dolmuş.','기간이 지난 코드예요.'):e.message==='taken'?L2('Bu kod başka bir hesapta kullanıldı.','다른 계정에서 이미 쓴 코드예요.'):e.message==='login'||/popup|auth/i.test(e.message)?L2('Google ile giriş gerekli.','Google 로그인이 필요해요.'):e.message==='net'?L2('Sunucuya ulaşılamadı. Biraz sonra tekrar dene.','서버에 연결할 수 없어요. 잠시 뒤 다시 해 주세요.'):/fetch|network|Failed/i.test(e.message)?L2('İnternet bağlantısı gerekli.','인터넷 연결이 필요해요.'):L2('Kod geçersiz. Tekrar kontrol et.','코드가 맞지 않아요. 다시 확인해 주세요.')}};
   $('cpIn').onkeydown=e=>{if(e.key==='Enter')$('cpGo').click()};
   $('mCp').hidden=false}
  document.addEventListener('click',e=>{if(e.target.closest('.ylock:not(.yteach),.grsoon,.grgbody .mitem.lock,#trialNote'))open()});
@@ -4104,7 +4108,7 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  function put(p){const keep={};for(const k of[...LOC,...META])if(k in S)keep[k]=S[k];for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),p,keep);if(!S.autoMig){S.auto=false;S.autoMig=1}
   S.retry=(S.retry||[]).filter(id=>BYID.has(id));for(const k of['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.mem=S.mem||{};S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();S.level=Math.max(S.level||1,levelOf(S.xp))}
  let M=null,mod=null,busy=null,last=0,tm=null,err='',at=0;
- const load=()=>M||(M=import('./cloud.js?v=283').then(m=>mod=m).catch(e=>{M=null;throw e}));
+ const load=()=>M||(M=import(CLOUD_URL).then(m=>mod=m).catch(e=>{M=null;throw e}));
  // 게임 중에는 화면의 기록을 바꾸지 않는다 (저장만 하고, 홈에 돌아오면 받아 온다)
  const idle=()=>!$('home').hidden&&$('mLv').hidden;
  async function run(force){if(!on()||!signed()||navigator.onLine===false)return;const m=await load(),u=m.user();if(!u){mark(false);ui();return}
