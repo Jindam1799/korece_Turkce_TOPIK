@@ -607,6 +607,7 @@ function renderTab(t){const ko=S.lang==='ko';
    ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz','무료 10자'),'🆓')}
    ${it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))}</div>
    <p class="msec">${L2('Diğer','기타')}</p><div class="mgrid">
+   ${it('cp','⭐',L2('Kupon kodu','쿠폰 등록'),window.PREM?L2('Premium açık · '+CP.left()+' gün','프리미엄 · '+CP.left()+'일 남음'):L2('Premium\'u kodla aç','코드로 프리미엄 열기'))}
    ${it('jr','✏',L2('Günlüğüm','학습 일기'),L2('Her gün ne öğrendin','날마다 공부한 기록'))}
    ${it('prog','📊',L2('İlerleme','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
    ${it('book','📖',L2('Ansiklopedi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
@@ -614,7 +615,7 @@ function renderTab(t){const ko=S.lang==='ko';
    ${it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, dil, hesap','소리, 언어, 계정'))}</div>`;
   $('tabMore').querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo;
    const click=id=>{const x=$(id);if(x)x.click()};
-   if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();
+   if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open();
    else if(LEVELS.some(L=>L.id===m)){S.lv=m;S.unit='all';save();HTAB='words';renderHome()}})}}
 function t2quiz(){return L2('Test','테스트')}
 document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -637,7 +638,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()
   g.innerHTML=`<button class="lvc" type="button" data-lvc="__A0"><b>${ko?'A0 · 한글':'A0 · Hangıl'}</b><small>${ko?'자음·모음':'alfabe'}</small><i><u style="width:0"></u></i></button>`+LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
    const sn=L.trial?({SAJA:ko?'사자성어':'Dörtlü deyimler',SOKDAM:ko?'속담':'Atasözleri',GWAN:ko?'관용구':'Deyimler',ONO:ko?'의성어·의태어':'Yansıma sözler',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
   g.querySelectorAll('[data-lvc]').forEach(b=>b.onclick=()=>{const v=b.dataset.lvc;if(v==='__A0'){openHangul();return}S.lv=v;S.unit='all';save();renderHome()})}}
- {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. Tam paket yakında 🔒`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 전체 버전은 곧 공개 🔒`):''}}
+ {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. 🎁 <u>Tam paketi kuponla aç</u>`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 🎁 <u>쿠폰으로 전체 열기</u>`):''}}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
  {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
  renderDayPill();fbLabels();goalHomeCheer();renderScrollBtn();renderHmBtn();
@@ -1568,6 +1569,7 @@ return{
  ${D('ge',168,182,1.15,'tired',`|<path d="M-24 -26 Q-40 -26 -46 -34" stroke="${O}" stroke-width="5"/><g transform="translate(-50 -38) rotate(-30)"><ellipse cx="0" cy="-6" rx="5" ry="6" fill="#c9ced8" stroke="${O}" stroke-width="1.6"/><rect x="-1.5" y="0" width="3" height="22" fill="#c9ced8" stroke="${O}" stroke-width="1"/></g><path d="M-5 -10 q5 -4 10 0" stroke="#2b2018" stroke-width="2" fill="none"/><path d="M-20 -38 q3 6 0 8 q-3 -2 0 -8Z" fill="#7cc4f0"/>`)}
  <path d="M170 76 q6 -8 12 0 q6 8 12 0" stroke="#7c8aa8" stroke-width="2.4" fill="none"/>`)
 }})();
+if(window.PREM&&PREM.pics)for(const k in PREM.pics)if(!SOKPIC[k])SOKPIC[k]=PREM.pics[k];
 // ---------- 문법 (Dilbilgisi) mini oyunları — Aslıhan Erdoğan'ın dilbilgisi notlarına göre; ilk 3 yapı ücretsiz ----------
 // token: '~' ile başlayan parça önceki kelimeye bitişik yazılır. Hedef ek (t) ders başına belirlenir.
 const GR_J=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172?c%28:0};
@@ -1595,6 +1597,7 @@ const GRAM=[
   s:[[['가방','~이','있어요'],'Çanta var.'],[['저기','고양이','~가','있어요'],'Orada bir kedi var.'],[['돈','~이','없어요'],'Param yok.'],[['시간','~이','없어요'],'Vaktim yok.'],[['민수','~가','왔어요'],'Minsu geldi.','누가 왔어요?'],[['비','~가','와요'],'Yağmur yağıyor.'],[['배','~가','고파요'],'Karnım aç.'],[['머리','~가','아파요'],'Başım ağrıyor.'],[['눈','~이','와요'],'Kar yağıyor.'],[['김치','~가','맛있어요'],'Kimçi lezzetli.','뭐가 맛있어요?'],[['다리','~가','아파요'],'Bacağım ağrıyor.','어디가 아파요?'],[['동생','~이','있어요'],'Kardeşim var.'],[['전화','~가','왔어요'],'Telefon geldi (biri aradı).'],[['지갑','~이','없어요'],'Cüzdan yok.']],
   ox:[['저가 할게요.','제가 할게요.','Ben yaparım.'],['나가 먼저 갈게.','내가 먼저 갈게.','Önce ben gideyim.'],['누구가 왔어요?','누가 왔어요?','Kim geldi?']]}
 ];
+if(window.PREM&&Array.isArray(PREM.gram))PREM.gram.forEach(g=>{if(!GRAM.some(x=>x.id===g.id))GRAM.push(Object.assign({ic:'📘',prem:1},g))});
 const GR_FREE=3;
 let GR=null;
 function grJoin(tk,hole){let o='';tk.forEach((x,i)=>{const at=x[0]==='~',w=at?x.slice(1):x,v=i===hole?'<i class="grh">?</i>':esc(w);o+=(at||!o?'':' ')+v});return o}
@@ -1604,7 +1607,16 @@ function grPair(g,t){const P={'이에요':'예요','예요':'이에요','이야'
 function grReg(t){return t==='입니다'?L2('Resmi','격식체'):['이야','야'].includes(t)?L2('Samimi','반말'):L2('Kibar (günlük)','해요체')}
 function grStars(n,tot){const r=n/tot;return r>=.9?3:r>=.7?2:r>=.5?1:0}
 // ---- soru üreticileri ----
-function grQ(g,type){
+// premium yapılar: genel soru üretici (hız turu yok)
+function grQP(g,type){const st=x=>x[0]==='~'?x.slice(1):x;
+ if(type==='bl'){const pool=[];g.s.forEach(s=>s[0].forEach((x,h)=>{if(g.T.includes(st(x)))pool.push([s,h])}));
+  if(pool.length){const[[tk,tr,ctx],h]=pool[Math.random()*pool.length|0],t=st(tk[h]);const o=shuffle([...new Set(g.T.filter(x=>x!==t))]).slice(0,2);return{type,tk,tr,ctx,h,ok:t,opts:shuffle([t,...o]),reg:''}}
+  type='ox'}
+ if(type==='ox'){const[bad,good,tr]=g.ox[Math.random()*g.ox.length|0],r=Math.random()<.5;return{type,txt:r?good:bad,good,tr,ok:r}}
+ const cand=g.s.filter(s=>s[0].length<=6),[tk,tr,ctx]=(cand.length?cand:g.s)[Math.random()*(cand.length||g.s.length)|0];
+ let dis=null;const hi=tk.findIndex(x=>g.T.includes(st(x)));if(hi>=0){const alt=g.T.filter(x=>x!==st(tk[hi]));if(alt.length)dis=(tk[hi][0]==='~'?'~':'')+alt[Math.random()*alt.length|0]}
+ const tiles=shuffle(tk.map((x,i)=>({x,i})).concat(dis?[{x:dis,i:-1}]:[]));return{type:'bd',tk,tr,ctx,tiles,pick:[]}}
+function grQ(g,type){if(g.prem)return grQP(g,type);
  if(type==='sp'){const[n,tr]=GR_N[Math.random()*GR_N.length|0];return{type,n,tr,ok:GR_J(n)?g.sp[0]:g.sp[1]}}
  if(type==='ox'&&g.ox&&Math.random()<.3){const[bad,good,tr]=g.ox[Math.random()*g.ox.length|0],r=Math.random()<.5;return{type,txt:r?good:bad,good,tr,ok:r}}
  const pool=g.s.filter(s=>{const h=grHole(g,s[0]);if(h<0)return false;const t=s[0][h].slice(1);if(type==='ox'&&!grPair(g,t))return false;if(type==='bd'&&s[0].length>6)return false;return true});
@@ -1616,7 +1628,7 @@ function grQ(g,type){
  if(type==='ox'){const r=Math.random()<.5,tk2=tk.slice();if(!r)tk2[h]='~'+grPair(g,t);return{type,tk,txt:grTxt(tk2)+'.',good:grTxt(tk)+'.',tr,ctx,ok:r}}
  // bd: cümle kur
  const dis=grPair(g,t)||(GR_J(prev)?'이에요':'예요');const tiles=shuffle(tk.map((x,i)=>({x,i})).concat([{x:'~'+dis,i:-1}]));return{type,tk,tr,ctx,tiles,pick:[]}}
-function grSet(g,mode){const n=mode==='mix'?10:8;let types=mode==='mix'?['bl','ox','bd','sp','bl','ox','bd','bl','ox','sp']:Array(n).fill(mode);
+function grSet(g,mode){const n=mode==='mix'?10:8;let types=mode==='mix'?['bl','ox','bd','sp','bl','ox','bd','bl','ox','sp']:Array(n).fill(mode);if(!g.sp)types=types.map((x,i)=>x==='sp'?(i%2?'bd':'bl'):x);
  const qs=[];let last='';types.forEach(ty=>{let q,k=0;do{q=grQ(g,ty);k++}while(k<8&&JSON.stringify(q.tk||q.n||q.txt)===last);last=JSON.stringify(q.tk||q.n||q.txt);qs.push(q)});return mode==='mix'?qs:qs}
 // ---- ekranlar ----
 function grOpen(id){const g=GRAM.find(x=>x.id===id);if(!g)return;try{JR.gram(g)}catch(e){}GR={g};show('gram');grIntro()}
@@ -1629,7 +1641,7 @@ function grIntro(){const g=GR.g,ko=S.lang==='ko',st=(S.gram&&S.gram[g.id])||{};G
   <div class="greg">${g.eg.map(e=>`<div><button class="say sm" type="button" data-say="${esc(e[0])}" aria-label="${esc(t('listen'))}">${SPK}</button><span><b lang="ko">${esc(e[0])}</b><small>${esc(e[1])}</small></span></div>`).join('')}</div>
   ${g.tip?`<p class="grtip">${ko?g.tip.ko:g.tip.tr}</p>`:''}</div>
   <button class="primary grgo" type="button" data-gm="mix">🎲 ${L2('Karışık 10 soru','섞어서 10문제')}<small>${st.b!=null?L2('En iyi: ','최고: ')+st.b+'/10':L2('Yıldız topla','별을 모아 보세요')}</small></button>
-  <div class="grmodes">${md('sp','⚡',L2('Hızlı tur','스피드 게임'),L2('30 saniye, ek seç','30초 안에 조사 고르기'))}${md('bl','🧩',L2('Boşluğu doldur','빈칸 채우기'),L2('Doğru eki bul','알맞은 말 찾기'))}${md('bd','🧱',L2('Cümle kur','문장 만들기'),L2('Blokları sırala','블록을 순서대로'))}${md('ox','⭕',L2('Doğru mu?','맞을까요?'),L2('Hatayı yakala','틀린 문장 찾기'))}</div>
+  <div class="grmodes">${g.sp?md('sp','⚡',L2('Hızlı tur','스피드 게임'),L2('30 saniye, ek seç','30초 안에 조사 고르기')):''}${md('bl','🧩',L2('Boşluğu doldur','빈칸 채우기'),L2('Doğru eki bul','알맞은 말 찾기'))}${md('bd','🧱',L2('Cümle kur','문장 만들기'),L2('Blokları sırala','블록을 순서대로'))}${md('ox','⭕',L2('Doğru mu?','맞을까요?'),L2('Hatayı yakala','틀린 문장 찾기'))}</div>
   <p class="grcred">${L2('Aslıhan Erdoğan’ın dilbilgisi notlarına göre hazırlandı','에르도안 아슬르한 선생님의 문법 노트를 바탕으로 만들었어요')}</p>`;
  grBox().scrollTop=0}
 function grStart(mode){const g=GR.g;GR.mode=mode;GR.i=0;GR.ok=0;GR.lock=false;GR.combo=0;
@@ -1688,11 +1700,11 @@ $('grBody').addEventListener('click',e=>{const sp=e.target.closest('[data-say]')
 $('grQuit').onclick=grQuit;
 const GR_OPEN={A:true};
 function grTab(){const ko=S.lang==='ko',st=S.gram||{};
- const card=g=>{const s=st[g.id]||{};return `<button class="mitem grit" type="button" data-gr="${g.id}"><span class="mi">${g.ic}</span><span><b lang="ko">${esc(g.ko)}</b><small>${esc(ko?g.sub.ko:g.tr)}</small></span><span class="tag">${s.st?'⭐'.repeat(s.st):'🆓 '+L2('Ücretsiz','무료')}</span></button>`};
+ const card=g=>{const s=st[g.id]||{};return `<button class="mitem grit" type="button" data-gr="${g.id}"><span class="mi">${g.ic}</span><span><b lang="ko">${esc(g.ko)}</b><small>${esc(ko?g.sub.ko:g.tr)}</small></span><span class="tag">${s.st?'⭐'.repeat(s.st):g.prem?'⭐ Premium':'🆓 '+L2('Ücretsiz','무료')}</span></button>`};
  return `<h2 class="hph">${L2('Dilbilgisi','문법')}</h2><p class="ysub" style="margin:0 2px 6px">${L2('Kısa açıklama, sonra oyun: hızlı tur, boşluk doldurma, cümle kurma, doğru mu?','짧은 설명 뒤에 게임으로: 스피드, 빈칸, 문장 만들기, OX')}</p>
   ${[['A1–A2',/^A/],['B1–B2',/^B/],['C1–C2',/^C/]].map(([nm,rx])=>{const L=GR_LV.filter(l=>rx.test(l[0])),tot=L.reduce((a,l)=>a+l[1],0),free=nm[0]==='A';
-   return `<div class="grgrp${GR_OPEN[nm[0]]?' open':''}" data-grg="${nm[0]}"><button type="button" class="msec grsec" aria-expanded="${!!GR_OPEN[nm[0]]}"><b>${nm}</b> · ${tot} ${L2('yapı','개')}<i class="grcv"></i></button><div class="grgbody">${free?`<p class="grfree">🆓 ${L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>`:''}<div class="mlist">${L.map(l=>{const n=GR_LV.indexOf(l)?l[1]:l[1]-GR_FREE;return `<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${n} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`}).join('')}</div></div></div>`}).join('')}
-  <p class="grsoon">🔒 ${L2('Tam paket · 234 yapı (yakında)','전체 팩 · 문법 234개 (곧 공개)')}</p>
+   return `<div class="grgrp${GR_OPEN[nm[0]]?' open':''}" data-grg="${nm[0]}"><button type="button" class="msec grsec" aria-expanded="${!!GR_OPEN[nm[0]]}"><b>${nm}</b> · ${tot} ${L2('yapı','개')}<i class="grcv"></i></button><div class="grgbody">${free?`<p class="grfree">${window.PREM?'⭐ '+L2('Premium açık · '+GRAM.length+' yapı','프리미엄 · 문법 '+GRAM.length+'개'):'🆓 '+L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>`:''}<div class="mlist">${L.map(l=>{const n=GR_LV.indexOf(l)?l[1]:l[1]-GRAM.length;return `<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${n} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`}).join('')}</div></div></div>`}).join('')}
+  <p class="grsoon">${window.PREM?'⭐ '+L2('A1 dilbilgisi açık · kalan yapılar yakında','A1 문법 열림 · 나머지는 곧 공개'):'🎁 '+L2('Kuponun var mı? Tam paketi aç','쿠폰이 있나요? 전체 팩 열기')}</p>
   <p class="grcred">${L2('Aslıhan Erdoğan’ın dilbilgisi notlarına göre','에르도안 아슬르한 선생님의 문법 노트 기반')}</p>`}
 // ---------- 🐱 지붕 고양이 (Çatı Kedisi): 이스탄불 지붕 횡스크롤 러너 + 단어 고르기 ----------
 const CR={on:false};
@@ -2050,6 +2062,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
 function crOverlayPause(){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;ov.innerHTML=`<div class="crcard"><h3>${ko?'일시 정지':'Duraklatıldı'}</h3><button class="primary" type="button" id="crRes">${ko?'계속':'Devam'} ▶</button></div>`;$('crRes').onclick=e=>{e.stopPropagation();ov.hidden=true;CR.run=true;CR.last=performance.now();crMus(true)}}
 
 // Premium yazma konuları: şimdilik yalnızca ücretsiz deneme (3 deyim), gerisi kilitli
+const YZT_PF=window.PREM&&PREM.yz?[{id:'sajaF',ic:'四',ko:'사자성어 전체',tr:'Tüm dörtlü deyimler',full:1,w:PREM.yz.saja},{id:'sokF',ic:'속',ko:'속담 전체',tr:'Tüm atasözleri',full:1,long:true,w:PREM.yz.sok},{id:'gwanF',ic:'관',ko:'관용구 전체',tr:'Tüm deyimler',full:1,long:true,w:PREM.yz.gwan}]:[];
 const YZT_P=[{id:'saja',pic:'#saja',ko:'사자성어',tr:'Dörtlü deyimler (사자성어)',trial:3,w:[['일석이조','bir taşla iki kuş vurmak','一石二鳥'],['작심삼일','kararında üç gün durabilmek','作心三日'],['동문서답','sorulana alakasız cevap vermek','東問西答']]},{id:'sok',ic:'속',long:true,ko:'속담',tr:'Atasözleri (속담)',trial:5,w:[['가는 말이 고와야 오는 말이 곱다','güzel söz söyleyen güzel söz işitir','giden söz güzel olmalı ki gelen söz de güzel olsun'],['금강산도 식후경','aç ayı oynamaz','Geumgang Dağı bile yemekten sonra seyredilir'],['시작이 반이다','başlamak bitirmenin yarısıdır','başlamak yarısıdır'],['티끌 모아 태산','damlaya damlaya göl olur','toz toplaya toplaya dağ olur'],['누워서 떡 먹기','çocuk oyuncağı, çok kolay olmak','yatarak ttok yemek']]},{id:'gwan',ic:'관',long:true,ko:'관용구',tr:'Deyimler (관용구)',trial:5,w:[['발이 넓다','çevresi geniş olmak','ayağı geniş olmak'],['귀가 얇다','her söze kanmak','kulağı ince olmak'],['입이 무겁다','ağzı sıkı olmak','ağzı ağır olmak'],['눈코 뜰 새 없다','başını kaşıyacak vakti olmamak','gözünü burnunu açacak vakti olmamak'],['미역국을 먹다','çuvallamak, başarısız olmak','yosun çorbası içmek']]}];
 let YZTAB='free';
 // konulara göre yazma kelimeleri
@@ -2096,15 +2109,15 @@ function yzTopics(el,again){const ko=S.lang==='ko',tab=el.id==='tabWrite';
   <div class="ytabs"><button type="button" data-ytab="free" class="${YZTAB==='free'?'on':''}">${ko?'무료':'Ücretsiz'}</button><button type="button" data-ytab="prem" class="${YZTAB==='prem'?'on':''}">⭐ ${ko?'프리미엄':'Premium'}</button></div>
   ${YZTAB==='free'?`<button class="hgbig" type="button" data-hg="1"><span class="hgi" lang="ko">가</span><span><b>${ko?'한글 글자 쓰기':'Hangıl harf yazma'}</b></span><span class="hgp">${hgAll()[0]}/${hgAll()[1]}</span></button><p class="msec">${ko?'단어 쓰기':'Kelime yazma'}</p><div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
   :`<div class="ytgrid">${YZT_P.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">${tp.ic||'四'}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>🆓 ${ko?`무료 체험 ${tp.trial}개`:`Ücretsiz deneme · ${tp.trial}`}</small></button>`).join('')}
-   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm dörtlü deyimler'}</b><small>${ko?'103개 · 곧 공개':'103 · Yakında'}</small></div>
-   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'속담 전체':'Tüm atasözleri'}</b><small>${ko?'150개 · 곧 공개':'150 · Yakında'}</small></div>
-   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'관용구 전체':'Tüm deyimler'}</b><small>${ko?'250개 · 곧 공개':'250 · Yakında'}</small></div>
-   <div class="ytbtn ylock"><span class="yti ytsj">👩‍🏫</span><b>${ko?'선생님 첨삭':'Öğretmen düzeltmesi'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
+   ${YZT_PF.length?YZT_PF.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">${tp.ic}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>⭐ ${tp.w.length} · Premium</small></button>`).join(''):`<div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm dörtlü deyimler'}</b><small>${ko?'103개 · 쿠폰으로 열기':'103 · Kuponla aç'}</small></div>
+   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'속담 전체':'Tüm atasözleri'}</b><small>${ko?'150개 · 쿠폰으로 열기':'150 · Kuponla aç'}</small></div>
+   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'관용구 전체':'Tüm deyimler'}</b><small>${ko?'250개 · 쿠폰으로 열기':'250 · Kuponla aç'}</small></div>`}
+   <div class="ytbtn ylock yteach"><span class="yti ytsj">👩‍🏫</span><b>${ko?'선생님 첨삭':'Öğretmen düzeltmesi'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
    <p class="ysub" style="margin-top:8px">${ko?'그림으로 뜻을 익히고 따라 써 보세요':'Resimle anlamını öğren, sonra yaz'}</p><p class="ytip" style="margin-top:6px">📱 ${ko?'사자성어·속담·관용구는 한 번에 가로로 써요. 태블릿 같은 큰 화면에서 하는 걸 추천해요!':'Deyim ve atasözlerini tek seferde, yatay yazarsın. Tablet gibi büyük bir ekranda yapmanı öneririz!'}</p>`}</div>`;
  el.querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;again()});
  el.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>startYazTopic(b.dataset.yt));{const h=el.querySelector('[data-hg]');if(h)h.onclick=hgBoard}}
-function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id===id);if(!tp)return;
- const list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>tp.long?{id:'yz_'+k,ko:k,tr:m,lit:hz}:{id:'yz_'+k,ko:k,tr:m,hz}));
+function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id===id)||YZT_PF.find(x=>x.id===id);if(!tp)return;
+ let list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>tp.long?{id:'yz_'+k,ko:k,tr:m,lit:hz}:{id:'yz_'+k,ko:k,tr:m,hz}));if(tp.full)list=list.slice(0,10);
  YZ={list,i:0,stage:0,score:0,topic:tp};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
 function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(90,Math.round(r.height))}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
@@ -2542,6 +2555,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.44','2026-12-18',{tr:['🎁 Kupon kodu: Daha fazla → Kupon kodu. Kodla tam paket açılır: 150 atasözü, 250 deyim, 103 dörtlü deyim, 150 yansıma söz, A1 dilbilgisi ve hepsini yazma'],ko:['🎁 쿠폰 등록: 더 보기 → 쿠폰 등록. 코드로 전체 팩이 열려요: 속담 150, 관용구 250, 사자성어 103, 의성어·의태어 150, A1 문법, 쓰기 전체']},417],
 ['10.43','2026-12-18',{tr:['Tablet ve katlanabilir telefon: ekranın tamamı kullanılıyor, kartlar 3 sütun, oyun klavyesi daha büyük'],ko:['태블릿·폴드: 화면 전체 사용, 카드 3열, 게임 자판 확대']},416],
 ['10.42','2026-12-17',{tr:['Kedi ipucu: sahildeki kedinin üstünde “Bana dokun!” balonu, dokununca kedi oyunu açılır'],ko:['고양이 안내: 바닷가 고양이 위에 「나를 눌러 봐!」 말풍선, 누르면 고양이 게임이 열려요']},415],
 ['10.41','2026-12-17',{tr:["Deongi'yi Kurtar: oyuna girerken müzik iPhone'da da çalıyor"],ko:['덩이맨: 들어갈 때 아이폰에서도 음악이 나와요']},414],
@@ -3255,6 +3269,45 @@ document.querySelectorAll('#mSet [data-st]').forEach(b=>b.onclick=()=>{document.
 $('bSetX').onclick=()=>$('bSetOk').click();
 $('mReplay').addEventListener('click',e=>{if(e.target===$('mReplay')||e.target.closest('.rplc,#bRplX'))$('mReplay').hidden=true});
 // ================= Öğrenme günlüğü (yalnızca bu cihazda / kendi hesabında) =================
+// ---------- 🎁 Kupon: kodla tam paketi aç (쿠폰으로 프리미엄 열기) ----------
+const CP=(()=>{
+ const norm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const info=()=>window.PREM_INFO,left=()=>{const i=info();return i?Math.max(0,Math.ceil((i.exp-Date.now())/864e5)):0};
+ const fmt=t=>{const d=new Date(t);return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()};
+ async function redeem(code){
+  const c=norm(code);if(c.length<8)throw new Error('short');
+  const [kr,br]=await Promise.all([fetch('p/keys.json',{cache:'no-store'}),fetch('p/bundle.bin',{cache:'no-store'})]);
+  const K=await kr.json(),bin=new Uint8Array(await br.arrayBuffer()),sub=crypto.subtle,enc=new TextEncoder();
+  const base=await sub.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveKey']);
+  const kek=await sub.deriveKey({name:'PBKDF2',salt:enc.encode(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let meta=null;for(const w of K.k){const x=b64(w);try{meta=JSON.parse(new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:x.slice(0,12)},kek,x.slice(12))));break}catch(e){}}
+  if(!meta)throw new Error('bad');
+  const ck=await sub.importKey('raw',b64(meta.k),'AES-GCM',false,['decrypt']);
+  const data=new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:bin.slice(0,12)},ck,bin.slice(12)));
+  const prev=info();let exp=meta.t==='a'?new Date(meta.u+'T23:59:59').getTime():Date.now()+meta.d*864e5;
+  if(prev&&prev.code===c&&prev.exp)exp=Math.min(exp,prev.exp);
+  if(exp<=Date.now())throw new Error('exp');
+  localStorage.setItem('dgPrem',JSON.stringify({code:c,t:meta.t,at:prev&&prev.code===c?prev.at:Date.now(),exp,data}));
+  try{ev('kupon_'+meta.t)}catch(e){}return exp}
+ function open(){const ko=S.lang==='ko';
+  if(!$('mCp')){const d=document.createElement('div');d.className='modal';d.id='mCp';d.hidden=true;
+   d.innerHTML=`<div class="box cpbox"><div class="sthead"><h2 id="cpH"></h2><button class="stclose" id="bCpX" type="button" aria-label="x">✕</button></div><div id="cpBody"></div></div>`;
+   (document.querySelector('.modal')||document.body).parentNode.appendChild(d);
+   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('#bCpX'))d.hidden=true})}
+  const i=info(),on=!!window.PREM;$('cpH').textContent=L2('Kupon kodu','쿠폰 등록');
+  $('cpBody').innerHTML=`<div class="cpgift">⭐</div>
+   ${on?`<p class="cpst on">⭐ ${L2('Premium açık','프리미엄 사용 중')}<br><small>${L2('Son gün: ','마지막 날: ')+fmt(i.exp)} · ${L2(left()+' gün kaldı',left()+'일 남음')}</small></p>`:i&&i.expired?`<p class="cpst off">${L2('Kupon süren doldu','쿠폰 기간이 끝났어요')} (${fmt(i.exp)})</p>`:''}
+   <p class="cpinfo">${L2('Kodu gir, tam paket açılsın: <b>150 atasözü · 250 deyim · 103 dörtlü deyim · 150 yansıma söz · A1 dilbilgisi</b> ve hepsini yazma.','코드를 넣으면 전체 팩이 열려요: <b>속담 150 · 관용구 250 · 사자성어 103 · 의성어·의태어 150 · A1 문법</b>, 그리고 쓰기까지.')}</p>
+   <div class="cprow"><input id="cpIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DG-XXXX-XXXX" maxlength="20"><button id="cpGo" type="button">${L2('Etkinleştir','등록')}</button></div>
+   <p class="cpmsg" id="cpMsg"></p>`;
+  $('cpGo').onclick=async()=>{const m=$('cpMsg'),b=$('cpGo');b.disabled=true;m.className='cpmsg';m.textContent=L2('Kontrol ediliyor…','확인 중…');
+   try{const exp=await redeem($('cpIn').value);m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
+   catch(e){b.disabled=false;m.className='cpmsg bad';m.textContent=e.message==='exp'?L2('Bu kodun süresi dolmuş.','기간이 지난 코드예요.'):/fetch|network|Failed/i.test(e.message)?L2('İnternet bağlantısı gerekli.','인터넷 연결이 필요해요.'):L2('Kod geçersiz. Tekrar kontrol et.','코드가 맞지 않아요. 다시 확인해 주세요.')}};
+  $('cpIn').onkeydown=e=>{if(e.key==='Enter')$('cpGo').click()};
+  $('mCp').hidden=false}
+ document.addEventListener('click',e=>{if(e.target.closest('.ylock:not(.yteach),.grsoon,.grgbody .mitem.lock,#trialNote'))open()});
+ if(info()&&info().expired&&!S.cpExpSeen){S.cpExpSeen=1;try{save()}catch(e){}setTimeout(()=>{try{open()}catch(e){}},2500)}
+ return{open,left}})();
 const JR=(()=>{
  const today=()=>dayNo(),get=d=>{if(!S.jr||typeof S.jr!=='object')S.jr={};return S.jr[d]||(S.jr[d]={})};
  const prune=()=>{const ks=Object.keys(S.jr||{}).map(Number).sort((a,b)=>a-b);while(ks.length>400)delete S.jr[ks.shift()]};
