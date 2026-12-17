@@ -2555,6 +2555,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.45','2026-12-18',{tr:['Tam paket: tüm atasözü, deyim ve dilbilgisi cümleleri artık AI sesiyle (kuponla)'],ko:['전체 팩: 속담·관용구·문법 문장 모두 AI 음성으로 (쿠폰)']},418],
 ['10.44','2026-12-18',{tr:['🎁 Kupon kodu: Daha fazla → Kupon kodu. Kodla tam paket açılır: 150 atasözü, 250 deyim, 103 dörtlü deyim, 150 yansıma söz, A1 dilbilgisi ve hepsini yazma'],ko:['🎁 쿠폰 등록: 더 보기 → 쿠폰 등록. 코드로 전체 팩이 열려요: 속담 150, 관용구 250, 사자성어 103, 의성어·의태어 150, A1 문법, 쓰기 전체']},417],
 ['10.43','2026-12-18',{tr:['Tablet ve katlanabilir telefon: ekranın tamamı kullanılıyor, kartlar 3 sütun, oyun klavyesi daha büyük'],ko:['태블릿·폴드: 화면 전체 사용, 카드 3열, 게임 자판 확대']},416],
 ['10.42','2026-12-17',{tr:['Kedi ipucu: sahildeki kedinin üstünde “Bana dokun!” balonu, dokununca kedi oyunu açılır'],ko:['고양이 안내: 바닷가 고양이 위에 「나를 눌러 봐!」 말풍선, 누르면 고양이 게임이 열려요']},415],
@@ -3045,6 +3046,14 @@ function speakGT(text){
 // Adreste /audio/ geçmeli: sw.js bu yolu atlar (Range isteği bozulmasın).
 const AZV=[['az:sunhi','선희','Sun-hi','k'],['az:jimin','지민','Ji-min','k'],['az:injoon','인준','In-joon','e']];
 const APPLE=IOSA||/Macintosh/.test(navigator.userAgent);
+// tam paket sesleri: şifreli (p/a/<ses>/<hash>.j|.b), kuponla açılan anahtarla çözülür
+const PAZ=new Map();
+async function premAudio(v,h,t){if(!window.PREM||!window.PREM_K)return null;const sub=crypto.subtle;
+ const dec=async u=>{const r=await fetch(u);if(!r.ok)throw 0;const x=new Uint8Array(await r.arrayBuffer());const k=await sub.importKey('raw',Uint8Array.from(atob(PREM_K),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);return sub.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12))};
+ const ck=v+'/'+h;if(!PAZ.has(ck)){const q=dec('p/a/'+ck+'.j').then(b=>JSON.parse(new TextDecoder().decode(b)));PAZ.set(ck,q);q.catch(()=>PAZ.delete(ck))}
+ let ix;try{ix=await PAZ.get(ck)}catch(e){return null}if(!ix||!Object.prototype.hasOwnProperty.call(ix,t))return null;
+ const bk=ck+'.b';if(!PAZ.has(bk)){const q=dec('p/a/'+bk);PAZ.set(bk,q);q.catch(()=>PAZ.delete(bk));while(PAZ.size>40)PAZ.delete(PAZ.keys().next().value)}
+ let buf;try{buf=await PAZ.get(bk)}catch(e){return null}const[o,n]=ix[t];return new Blob([buf.slice(o,o+n)],{type:'audio/mpeg'})}
 const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
  // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
  const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:APPLE&&!noKoVoice()?'':AZV[0][0],on=()=>!!cur();
@@ -3054,7 +3063,7 @@ const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replac
  const adds=((window.SITE_CONFIG&&SITE_CONFIG.aiVoiceAdd)||[]).map(x=>x.replace(/\/$/,''));
  async function load(v,t){let p=base+'/'+v.slice(3)+'/'+hash(t),key=p+'.bin?t='+encodeURIComponent(t);let c=null;
   try{c=await caches.open('deongi-voice-1');const m=await c.match(key);if(m)return await m.blob()}catch(e){}
-  let ix=null;for(const bs of [base].concat(adds)){const pp=bs+'/'+v.slice(3)+'/'+hash(t);let j=null;try{j=await idx(pp)}catch(e){}if(j&&Object.prototype.hasOwnProperty.call(j,t)){p=pp;ix=j;break}}if(!ix)throw 0;const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
+  let ix=null;for(const bs of [base].concat(adds)){const pp=bs+'/'+v.slice(3)+'/'+hash(t);let j=null;try{j=await idx(pp)}catch(e){}if(j&&Object.prototype.hasOwnProperty.call(j,t)){p=pp;ix=j;break}}if(!ix){const pb=await premAudio(v.slice(3),hash(t),t);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}throw 0}const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
   let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(o,o+n);if(b.byteLength!==n)throw 0;b=new Blob([b],{type:'audio/mpeg'});
   try{if(c)await c.put(key,new Response(b))}catch(e){}return b}
  const get=t=>{const v=cur()||AZV[0][0],k=v+'|'+t;if(!BL.has(k)){const q=load(v,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
@@ -3287,7 +3296,7 @@ const CP=(()=>{
   const prev=info();let exp=meta.t==='a'?new Date(meta.u+'T23:59:59').getTime():Date.now()+meta.d*864e5;
   if(prev&&prev.code===c&&prev.exp)exp=Math.min(exp,prev.exp);
   if(exp<=Date.now())throw new Error('exp');
-  localStorage.setItem('dgPrem',JSON.stringify({code:c,t:meta.t,at:prev&&prev.code===c?prev.at:Date.now(),exp,data}));
+  localStorage.setItem('dgPrem',JSON.stringify({code:c,t:meta.t,at:prev&&prev.code===c?prev.at:Date.now(),exp,k:meta.k,data}));
   try{ev('kupon_'+meta.t)}catch(e){}return exp}
  function open(){const ko=S.lang==='ko';
   if(!$('mCp')){const d=document.createElement('div');d.className='modal';d.id='mCp';d.hidden=true;
