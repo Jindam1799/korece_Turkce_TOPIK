@@ -591,7 +591,7 @@ function renderTab(t){const ko=S.lang==='ko';
    ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz','무료 10자'),'🆓')}
    ${it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))}</div>
    <p class="msec">${L2('Diğer','기타')}</p><div class="mgrid">
-   ${it('jr','📔',L2('Günlüğüm','학습 일기'),L2('Her gün ne öğrendin','날마다 공부한 기록'))}
+   ${it('jr','✏',L2('Günlüğüm','학습 일기'),L2('Her gün ne öğrendin','날마다 공부한 기록'))}
    ${it('prog','📊',L2('İlerleme','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
    ${it('book','📖',L2('Ansiklopedi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
    ${it('msg','✉️',L2('Duyurular','공지'),L2('Yenilikler ve haberler','업데이트와 소식'))}
@@ -2526,6 +2526,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.36','2026-12-17',{tr:['Günlüğüm: daha derli toplu takvim ve simgeler'],ko:['학습 일기: 달력·아이콘 정리']},408],
  ['10.35','2026-12-17',{tr:['Yeni: Günlüğüm (Daha fazla › Günlüğüm) · her gün kaç soru çözdüğün, bildiğin kelimeler, yazma, Çatı Kedisi rekoru ve kendi notun takvimde','“미역국을 먹다” artık “çuvallamak, başarısız olmak” (Aslı Hoca)'],ko:['새 기능: 학습 일기 (더보기 › 학습 일기) · 날마다 푼 문제, 맞힌 단어, 쓰기, 지붕 고양이 기록, 내 메모를 달력으로','미역국을 먹다 터키어 뜻 수정 (아슬르 선생님)']},407],
  ['10.34','2026-12-17',{tr:['Yeni eklenen deyim ve yansıma sözlerin sesleri için hazırlık (ek ses paketi)'],ko:['새로 넣은 관용구·의성어 음성용 추가 음성 묶음 준비']},406],
  ['10.33','2026-12-17',{tr:['Yeni bölüm: Yansıma sözler (의성어·의태어) · 5 ücretsiz (멍멍, 주룩주룩, 두근두근…)'],ko:['새 코너: 의성어·의태어 · 무료 5개 (멍멍, 주룩주룩, 두근두근…)']},405],
@@ -3249,10 +3250,10 @@ const JR=(()=>{
   for(let i=0;i<len;i++){const d=first+i,l=lvl(d);h+=`<button type="button" data-jd="${d}" class="jl${l}${d===sel?' on':''}${d===td?' td':''}"${d>td?' disabled':''}>${i+1}</button>`}
   return h}
  function day(){const r=(S.jr||{})[sel]||{},ko=S.lang==='ko',chips=[];
-  if(r.q)chips.push(`✅ ${r.ok||0}/${r.q} ${ko?'정답':'doğru'}`);
-  if(r.yz)chips.push(`✍️ ${ko?'쓰기':'Yazma'} ${r.yz}`);
+  if(r.q)chips.push(`⭕ ${r.ok||0}/${r.q} ${ko?'정답':'doğru'}`);
+  if(r.yz)chips.push(`✍ ${ko?'쓰기':'Yazma'} ${r.yz}`);
   if(r.cat)chips.push(`🐱 ${r.cat} m`);
-  (r.g||[]).forEach(id=>{const g=GRAM.find(x=>x.id===id);if(g)chips.push(`📘 ${esc(g.ko)}`)});
+  (r.g||[]).forEach(id=>{const g=GRAM.find(x=>x.id===id);if(g)chips.push(`⭐ ${esc(g.ko)}`)});
   if(!chips.length&&S.act.includes(sel))chips.push(ko?'🌱 공부한 날':'🌱 Çalıştığın gün');
   const ws=(r.w||[]).map(id=>BYID.get(id)).filter(Boolean);
   return `<h3>${esc(fmt(sel,{day:'numeric',month:'long',weekday:'long'}))}</h3>
@@ -3260,7 +3261,7 @@ const JR=(()=>{
    ${ws.length?`<p class="jlab">${ko?'맞힌 단어':'Bildiğin kelimeler'} · ${ws.length}</p><div class="jws">${ws.slice(0,40).map(w=>`<button type="button" class="jw" data-jw="${esc(w.id)}" lang="ko">${esc(w.ko)}</button>`).join('')}${ws.length>40?`<span>+${ws.length-40}</span>`:''}</div>`:''}
    <p class="jlab">${ko?'한 줄 메모':'Not'}</p><textarea id="jMemo" rows="3" maxlength="400" placeholder="${ko?'오늘 무엇을 배웠나요? 헷갈린 것, 외운 문장…':'Bugün ne öğrendin? Zorlandığın şey, ezberlediğin cümle…'}">${esc(r.m||'')}</textarea>`}
  function render(){const el=$('jrBody');if(!el)return;const ko=S.lang==='ko',sd=streakDays(),nd=new Set(S.act).size;
-  el.innerHTML=`<div class="jtop"><span>🔥 ${sd} ${ko?'일 연속':'gün üst üste'}</span><span>📅 ${ko?'공부한 날':'Çalıştığın gün'} ${nd}</span></div>
+  el.innerHTML=`<div class="jtop"><span>🔥 ${sd}${ko?'일 연속':' gün üst üste'}</span><span>🌱 ${ko?'공부한 날':'Çalıştığın gün'} ${nd}</span></div>
    <div class="jmon"><button type="button" data-jm="-1" aria-label="‹">‹</button><b>${esc(fmt(mon,{month:'long',year:'numeric'}))}</b><button type="button" data-jm="1" aria-label="›"${mon+40>today()?' disabled':''}>›</button></div>
    <div class="jcal">${cal()}</div><p class="jleg"><i class="jl1"></i>${ko?'공부함':'Çalıştın'} <i class="jl2"></i>${ko?'10문제+':'10+ soru'} <i class="jl3"></i>${ko?'오늘 목표 달성':'Günlük hedef'}</p>
    <div class="jday">${day()}</div>`;
