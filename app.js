@@ -2526,6 +2526,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.41','2026-12-17',{tr:["Deongi'yi Kurtar: oyuna girerken müzik iPhone'da da çalıyor"],ko:['덩이맨: 들어갈 때 아이폰에서도 음악이 나와요']},414],
 ['10.40','2026-12-17',{tr:['Yeni AI sesleri: 림, 사랑해요, deyimler ve örnek cümleler'],ko:['새 AI 음성: 림, 사랑해요, 관용구와 예문']},413],
 ['10.39','2026-12-17',{tr:['Hangıl animasyonu: 림 hecesi artık AI sesiyle (ses yoksa telefonun sesi)'],ko:['한글 원리 애니메이션: 림 소리도 AI 음성으로 (없으면 휴대폰 음성)']},412],
 ['10.38','2026-12-17',{tr:['Günün sorusu rulosu yenilendi: İznik çini bordür, lale süsü, pirinç topuzlar ve yeni kapat düğmesi.'],ko:['오늘의 문제 두루마리 새 디자인: 이즈니크 타일 무늬, 튤립 장식, 황동 손잡이, 새 닫기 버튼.']},411],
@@ -3845,7 +3846,8 @@ const HMM=(()=>{let c=null,master=null,timer=0,next=0,step=0,on=false;
    const m=MEL[(bar*9+s)%MEL.length];if(m!=null)saz(next,f(m),e*1.6);
    next+=e;step++}}
  function vol(){return (S.vol/100)*.55}
- return{start(){if(!S.music||on)return;try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();
+ return{unlock(){try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state!=='running')c.resume();const b=c.createBuffer(1,1,22050),x=c.createBufferSource();x.buffer=b;x.connect(c.destination);x.start(0)}catch(e){}},
+  start(){if(!S.music||on)return;try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();
    master=c.createGain();master.gain.value=0;master.gain.linearRampToValueAtTime(vol(),c.currentTime+.4);master.connect(c.destination);on=true;step=0;next=c.currentTime+.08;timer=setInterval(sched,25);sched()}catch(e){}},
   stop(){if(!on)return;on=false;clearInterval(timer);try{const m=master;m.gain.cancelScheduledValues(c.currentTime);m.gain.setValueAtTime(m.gain.value,c.currentTime);m.gain.linearRampToValueAtTime(0,c.currentTime+.3);setTimeout(()=>{try{m.disconnect()}catch(e){}},400)}catch(e){}}}})();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)HMM.stop();else if(HM&&!$('hman').hidden&&!HM.done)HMM.start()});
@@ -3902,7 +3904,7 @@ function hmWhoosh(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.
 function hmAt(el){try{const a=document.querySelector('.app').getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2]}catch(e){return [innerWidth/2,innerHeight/2]}}
 // giriş animasyonu her zaman ekranın ortasından (düğmenin yeri fark etmez)
 function crEnter(){if(CR.on&&!$('catrun').hidden)return;const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이',crOpen,'cat')}
-function hmEnter(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이맨 🎈',hmOpen)}
+function hmEnter(){try{HMM.unlock()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이맨 🎈',hmOpen)}
 function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이 🏠',hmCloseNow)}
 $('hmQuit').onclick=hmClose;
 // lobide Deongi'nin solunda balon düğmesi
