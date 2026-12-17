@@ -1,6 +1,6 @@
 /* © 2026 JINDAM LANGUAGE LAB (WONJU) · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, yeniden dağıtılamaz. · 무단 복제·재배포 금지 */
 /* 사자성어·속담 · Deyimler ve atasözleri — ÜCRETSİZ DENEME (무료 체험). Tam paket ayrı olarak hazırlanacak; burada yalnızca deneme bölümü var */
-(window.LEVELS=window.LEVELS||[]).push({id:'SAJA',name:'Deyimler (사자성어) · deneme',nameKo:'사자성어 · 무료 체험',trial:true,hzCol:true,full:103,trialTr:'10 deyim (tam pakette 103)',trialKo:'사자성어 10개 (전체 103개)',text:`
+(window.LEVELS=window.LEVELS||[]).push({id:'SAJA',name:'Dörtlü deyimler (사자성어) · deneme',nameKo:'사자성어 · 무료 체험',trial:true,hzCol:true,full:103,trialTr:'10 deyim (tam pakette 103)',trialKo:'사자성어 10개 (전체 103개)',text:`
 #사자성어 (dört heceli deyimler)
 일석이조|bir taşla iki kuş vurmak|운동하면서 영어도 배우니 일석이조예요=hem spor yapıp hem İngilizce öğreniyorum, bir taşla iki kuş|一石二鳥
 동문서답|sorulana alakasız cevap vermek|질문과 상관없는 동문서답을 하다=soruyla ilgisiz cevap vermek|東問西答
@@ -12,11 +12,18 @@
 십중팔구|büyük ihtimalle, onda sekiz dokuz|십중팔구 비가 올 거예요=büyük ihtimalle yağmur yağacak|十中八九
 자업자득|ne ekersen onu biçersin|공부를 안 했으니 자업자득이다=çalışmadın, ne ektiysen onu biçtin|自業自得
 오리무중|her şeyin belirsiz olması, sis içinde|사건은 아직 오리무중이다=olay hâlâ belirsizliğini koruyor|五里霧中
-`},{id:'SOKDAM',litCol:true,name:'Atasözleri (속담) · deneme',nameKo:'속담·관용 표현 · 무료 체험',trial:true,full:206,trialTr:'5 atasözü (tam pakette 206)',trialKo:'속담 5개 (전체 206개)',text:`
+`},{id:'SOKDAM',litCol:true,name:'Atasözleri (속담) · deneme',nameKo:'속담 · 무료 체험',trial:true,full:150,trialTr:'5 atasözü (tam pakette 150)',trialKo:'속담 5개 (전체 150개)',text:`
 #속담 (atasözleri)
 가는 말이 고와야 오는 말이 곱다|güzel söz söyleyen güzel söz işitir|말은 예쁘게 해야 해. 가는 말이 고와야 오는 말이 곱잖아=güzel konuşmalısın, güzel söz söyleyen güzel söz işitir|giden söz güzel olmalı ki gelen söz de güzel olsun
 금강산도 식후경|aç ayı oynamaz|배고파서 아무것도 눈에 안 들어와. 금강산도 식후경이지=açım, hiçbir şey gözüme girmiyor, aç ayı oynamaz|Geumgang Dağı bile yemekten sonra seyredilir
 시작이 반이다|başlamak bitirmenin yarısıdır|망설이지 말고 시작해. 시작이 반이야=tereddüt etme, başla, başlamak işin yarısıdır|başlamak yarısıdır
 티끌 모아 태산|damlaya damlaya göl olur|하루에 천 원씩 모았는데 벌써 백만 원이야=günde bin von biriktirdim, şimdiden bir milyon oldu|toz toplaya toplaya dağ olur
 누워서 떡 먹기|çocuk oyuncağı, çok kolay olmak|이건 누워서 떡 먹기야. 금방 끝날 거야=bu çocuk oyuncağı, hemen biter|yatarak ttok yemek
+`},{id:'GWAN',litCol:true,name:'Deyimler (관용구) · deneme',nameKo:'관용구 · 무료 체험',trial:true,full:250,trialTr:'5 deyim (tam pakette 250)',trialKo:'관용구 5개 (전체 250개)',text:`
+#관용구 (deyimler)
+발이 넓다|çevresi geniş olmak|민수는 발이 넓어서 아는 사람이 정말 많아요=Minsu’nun çevresi geniş, çok insan tanıyor|ayağı geniş olmak
+귀가 얇다|her söze kanmak|저는 귀가 얇아서 광고를 보면 바로 사요=her söze kanarım, reklam görünce hemen satın alırım|kulağı ince olmak
+입이 무겁다|ağzı sıkı olmak|지수는 입이 무거우니까 비밀을 말해도 돼요=Jisu’nun ağzı sıkıdır, ona sır verebilirsin|ağzı ağır olmak
+눈코 뜰 새 없다|başını kaşıyacak vakti olmamak|요즘 일이 많아서 눈코 뜰 새 없어요=bu aralar iş çok, başımı kaşıyacak vaktim yok|gözünü burnunu açacak vakti olmamak
+미역국을 먹다|sınavda çakmak|이번 시험에서 미역국을 먹었어요=bu sınavda çaktım|yosun çorbası içmek
 `});
