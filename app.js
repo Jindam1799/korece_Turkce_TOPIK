@@ -2526,6 +2526,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.37','2026-12-17',{tr:['Günlük tek ekrana sığıyor: kaydırma yok.'],ko:['학습 일기가 한 화면에 들어와요: 스크롤 없이 사용.']},410],
  ['10.36','2026-12-17',{tr:['Günlüğüm: daha derli toplu takvim ve simgeler, notu “Kaydet” ile kaydet (en fazla 100 karakter)'],ko:['학습 일기: 달력·아이콘 정리, 메모는 「저장」 버튼으로 (100자 이내)']},409],
  ['10.35','2026-12-17',{tr:['Yeni: Günlüğüm (Daha fazla › Günlüğüm) · her gün kaç soru çözdüğün, bildiğin kelimeler, yazma, Çatı Kedisi rekoru ve kendi notun takvimde','“미역국을 먹다” artık “çuvallamak, başarısız olmak” (Aslı Hoca)'],ko:['새 기능: 학습 일기 (더보기 › 학습 일기) · 날마다 푼 문제, 맞힌 단어, 쓰기, 지붕 고양이 기록, 내 메모를 달력으로','미역국을 먹다 터키어 뜻 수정 (아슬르 선생님)']},407],
  ['10.34','2026-12-17',{tr:['Yeni eklenen deyim ve yansıma sözlerin sesleri için hazırlık (ek ses paketi)'],ko:['새로 넣은 관용구·의성어 음성용 추가 음성 묶음 준비']},406],
@@ -3258,8 +3259,8 @@ const JR=(()=>{
   const ws=(r.w||[]).map(id=>BYID.get(id)).filter(Boolean);
   return `<h3>${esc(fmt(sel,{day:'numeric',month:'long',weekday:'long'}))}</h3>
    ${chips.length?`<div class="jchips">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:r.m?'':`<p class="jnone">${ko?'이날은 기록이 없어요.':'Bu gün için kayıt yok.'}</p>`}
-   ${ws.length?`<p class="jlab">${ko?'맞힌 단어':'Bildiğin kelimeler'} · ${ws.length}</p><div class="jws">${ws.slice(0,40).map(w=>`<button type="button" class="jw" data-jw="${esc(w.id)}" lang="ko">${esc(w.ko)}</button>`).join('')}${ws.length>40?`<span>+${ws.length-40}</span>`:''}</div>`:''}
-   <p class="jlab">${ko?'한 줄 메모':'Not'}</p><textarea id="jMemo" rows="3" maxlength="100" placeholder="${ko?'오늘 무엇을 배웠나요? 헷갈린 것, 외운 문장…':'Bugün ne öğrendin? Zorlandığın şey, ezberlediğin cümle…'}">${esc(r.m||'')}</textarea><div class="jsv"><small id="jCnt">${(r.m||'').length}/100</small><span id="jOk"></span><button type="button" id="jSave">${ko?'저장':'Kaydet'}</button></div>`}
+   ${ws.length?`<p class="jlab">${ko?'맞힌 단어':'Bildiğin kelimeler'} · ${ws.length}</p><div class="jws">${ws.slice(0,60).map(w=>`<button type="button" class="jw" data-jw="${esc(w.id)}" lang="ko">${esc(w.ko)}</button>`).join('')}${ws.length>60?`<span>+${ws.length-60}</span>`:''}</div>`:''}
+   <div class="jmw"><textarea id="jMemo" rows="2" maxlength="100" placeholder="${ko?'오늘 무엇을 배웠나요? 헷갈린 것, 외운 문장…':'Bugün ne öğrendin? Zorlandığın şey, ezberlediğin cümle…'}">${esc(r.m||'')}</textarea><button type="button" id="jSave">${ko?'저장':'Kaydet'}</button></div><div class="jsv"><small id="jCnt">${(r.m||'').length}/100</small><span id="jOk"></span></div>`}
  function render(){const el=$('jrBody');if(!el)return;const ko=S.lang==='ko',sd=streakDays(),nd=new Set(S.act).size;
   el.innerHTML=`<div class="jtop"><span>🔥 ${sd}${ko?'일 연속':' gün üst üste'}</span><span>🌱 ${ko?'공부한 날':'Çalıştığın gün'} ${nd}</span></div>
    <div class="jmon"><button type="button" data-jm="-1" aria-label="‹">‹</button><b>${esc(fmt(mon,{month:'long',year:'numeric'}))}</b><button type="button" data-jm="1" aria-label="›"${mon+40>today()?' disabled':''}>›</button></div>
