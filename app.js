@@ -2526,6 +2526,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.39','2026-12-17',{tr:['Hangıl animasyonu: 림 hecesi artık AI sesiyle (ses yoksa telefonun sesi)'],ko:['한글 원리 애니메이션: 림 소리도 AI 음성으로 (없으면 휴대폰 음성)']},412],
 ['10.38','2026-12-17',{tr:['Günün sorusu rulosu yenilendi: İznik çini bordür, lale süsü, pirinç topuzlar ve yeni kapat düğmesi.'],ko:['오늘의 문제 두루마리 새 디자인: 이즈니크 타일 무늬, 튤립 장식, 황동 손잡이, 새 닫기 버튼.']},411],
 ['10.37','2026-12-17',{tr:['Günlük tek ekrana sığıyor: kaydırma yok.'],ko:['학습 일기가 한 화면에 들어와요: 스크롤 없이 사용.']},410],
  ['10.36','2026-12-17',{tr:['Günlüğüm: daha derli toplu takvim ve simgeler, notu “Kaydet” ile kaydet (en fazla 100 karakter)'],ko:['학습 일기: 달력·아이콘 정리, 메모는 「저장」 버튼으로 (100자 이내)']},409],
@@ -3479,7 +3480,7 @@ const ONB=(()=>{
    `<button class="onbgo alt" data-onb="again">↺</button><button class="onbgo" data-onb="next" disabled>${L2('Devam ›','다음 ›')}</button>`);
   talk(w.a[0],w.a[1]);play()}
  function play(){const w=WB[st.wi];tl.forEach(clearTimeout);tl=[];const bl=[...$('onb').querySelectorAll('.onbblk')];bl.forEach(b=>{b.classList.remove('mg');b.querySelectorAll('.onbj').forEach(j=>j.classList.remove('in'))});$o('.onbeq').classList.remove('in');$o('[data-onb=next]').disabled=true;
-  let t=900;w.b.forEach((B,bi)=>{const js=[...bl[bi].querySelectorAll('.onbj')];js.forEach((j,k)=>at(t+k*650,()=>j.classList.add('in')));t+=js.length*650+500;at(t,()=>{bl[bi].classList.add('mg');if(B.dev)devSay(B.s);else try{speak(B.s,true)}catch(e){}});t+=B.dev?2400:1300});
+  let t=900;w.b.forEach((B,bi)=>{const js=[...bl[bi].querySelectorAll('.onbj')];js.forEach((j,k)=>at(t+k*650,()=>j.classList.add('in')));t+=js.length*650+500;at(t,()=>{bl[bi].classList.add('mg');try{speak(B.s,true)}catch(e){devSay(B.s)}});t+=B.dev?2400:1300});
   at(t,()=>{const q=$o('.onbeq');q.textContent=`${w.r} → ${w.m}!`;q.classList.add('in');try{speak(w.k,true)}catch(e){}talk(w.z[0],w.z[1],w.an);$o('[data-onb=next]').disabled=false})}
  // AI sesi olmayan hece (림): cihaz sesiyle oku, sonraki ses onu kesmesin diye daha uzun bekle
  function devSay(x){try{const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='ko-KR';const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;u.rate=.85;ss.speak(u)}catch(e){try{speak(x,true)}catch(_){}}}
