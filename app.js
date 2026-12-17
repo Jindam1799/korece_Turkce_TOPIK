@@ -512,10 +512,25 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   k.st='startle';k.t=.12;k.sy=k.y}}
  function mount(el,n,mascot){host=el;masc=mascot||null;list=[];const sv=el&&el.querySelector('svg');if(!sv)return;
   if(ov)ov.remove();ov=document.createElementNS(NS,'svg');ov.setAttribute('class','catov');ov.setAttribute('preserveAspectRatio',sv.getAttribute('preserveAspectRatio')||'xMidYMax slice');ov.setAttribute('viewBox',sv.getAttribute('viewBox'));
-  (masc&&masc.parentElement===el.parentElement?masc:el).after(ov);const vb=sv.viewBox.baseVal;
+  (masc&&masc.parentElement===el.parentElement?masc:el).after(ov);const vb=sv.viewBox.baseVal;hint=null;
   clearTimeout(spawnT);maxN=1+(Math.random()<.6?1:0)+0;const cnt=Math.random()<.25?1:maxN;for(let i=0;i<cnt;i++)add(vb.x+vb.width*(.2+.6*Math.random()),'sit');if(list.length<maxN)schedule();
   if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
- let spawnT=0,maxN=2;
+ let spawnT=0,maxN=2,hint=null;
+ // kedi oyununu bilmeyenlere: kedinin üstünde "Bana dokun!" balonu (oyuna 3 kez girene kadar, 14 sn'de 7 sn görünür)
+ function mkHint(){const g=document.createElementNS(NS,'g');g.setAttribute('class','chint');g.setAttribute('pointer-events','none');const ko=S.lang==='ko',t=ko?'나를 눌러 봐!':'Bana dokun!',w=ko?82:76;
+  g.innerHTML=`<ellipse class="chr" cx="0" cy="2" rx="20" ry="5" fill="none" stroke="#fff" stroke-width="2.5"/><g class="chb"><g transform="translate(0 -7)"><rect x="${-w/2}" y="-24" width="${w}" height="22" rx="11" fill="#fffaf0" stroke="#d7263d" stroke-width="1.8"/><path d="M-5 -2.6L0 5L5 -2.6Z" fill="#fffaf0" stroke="#d7263d" stroke-width="1.8" stroke-linejoin="round"/><path d="M-6.2 -3.4H6.2" stroke="#fffaf0" stroke-width="2.6"/>
+   <g transform="translate(${-w/2+12} -13)" fill="#d7263d"><ellipse cx="0" cy="1.8" rx="3.4" ry="2.8"/><circle cx="-3.4" cy="-1.9" r="1.3"/><circle cx="-1.2" cy="-3.5" r="1.3"/><circle cx="1.2" cy="-3.5" r="1.3"/><circle cx="3.4" cy="-1.9" r="1.3"/></g>
+   <text x="0" y="-9" text-anchor="start" font-size="11" font-weight="900" fill="#7a1e14" font-family="Noto Sans KR,Nunito,sans-serif">${t}</text></g></g>`;ov.appendChild(g);
+  try{const tx=g.querySelector('text'),tl=tx.getComputedTextLength()||w-30,W=tl+34,r=g.querySelector('rect');r.setAttribute('x',-W/2);r.setAttribute('width',W);tx.setAttribute('x',-W/2+24);g.querySelector('.chb g g').setAttribute('transform',`translate(${-W/2+13} -13)`)}catch(e){}
+  return g}
+ function hintTick(now,vb){const want=(S.crIn||0)<3&&!$('home').hidden&&(typeof HTAB==='undefined'||HTAB==='home')&&!document.querySelector('.modal:not([hidden])');
+  const k=want&&list.find(k=>k.st!=='top'&&k.st!=='arc'&&k.x>vb.x+30&&k.x<vb.x+vb.width-30);
+  const c=(now/1000)%14,vis=k&&c<7?Math.min(1,c*3,(7-c)*3):0;
+  if(!vis){if(hint)hint.setAttribute('opacity',0);return}
+  if(!hint||!hint.isConnected)hint=mkHint();else if(ov.lastChild!==hint)ov.appendChild(hint);
+  const bob=Math.sin(now/180)*2.2,pr=(now/900)%1;hint.setAttribute('opacity',vis.toFixed(2));hint.setAttribute('transform',`translate(${k.x.toFixed(1)} ${k.y.toFixed(1)})`);
+  let sc=1;try{sc=1.05/(ov.getScreenCTM().a||1)}catch(e){}hint.querySelector('.chb').setAttribute('transform',`translate(0 ${(-38*k.s+bob*sc).toFixed(1)}) scale(${sc.toFixed(3)})`);
+  const r=hint.querySelector('.chr');r.setAttribute('rx',(16+pr*16).toFixed(1));r.setAttribute('ry',(4+pr*4).toFixed(1));r.setAttribute('opacity',(1-pr).toFixed(2))}
  function add(x,st,dir){const c=COL[(Math.random()*COL.length)|0],e=document.createElementNS(NS,'g');e.innerHTML=body(c);e.style.cursor='pointer';e.style.pointerEvents='auto';ov.appendChild(e);
   const k={e,x,y:688,base:688,dir:dir||(Math.random()<.5?-1:1),v:st==='walk'?20+Math.random()*14:0,st,t:st==='walk'?3+Math.random()*4:1+Math.random()*2,vy:0,ph:Math.random()*6,s:1.1+Math.random()*.3,meow:0};
   e.addEventListener('pointerdown',ev=>{ev.stopPropagation();k.meow=1.4;if(!$('home').hidden&&(typeof HTAB==='undefined'||HTAB==='home'))setTimeout(()=>{try{crEnter()}catch(er){}},420);if(k.st==='top'){knock();return}if(k.st!=='jump'&&k.st!=='arc'){k.st='jump';k.vy=-260;k.v=k.dir*40;k.base=688}});list.push(k);return k}
@@ -555,6 +570,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
    k.e.querySelector('.ctail').setAttribute('transform',`rotate(${(Math.sin(k.ph*(k.st==='top'?1.4:.6))*12).toFixed(1)} -13 -9)`);
    k.e.querySelector('.ckb').setAttribute('transform',k.st==='nap'?`translate(0 ${(4+Math.sin(k.ph*1.5)*.4).toFixed(2)}) scale(1.05 ${(.78+Math.sin(k.ph*1.5)*.02).toFixed(3)})`:sit?'translate(0 1.5) scale(1 .94)':'');
    if(k.meow>0)k.meow-=dt;const m=k.e.querySelector('.cmeow');m.setAttribute('opacity',Math.max(0,Math.min(1,k.meow*2)).toFixed(2));m.setAttribute('transform',k.dir<0?'scale(-1 1) translate(-32 0)':'')}
+  try{hintTick(now,vb)}catch(e){}
   if(list.some(k=>k.gone)){list=list.filter(k=>{if(k.gone){k.e.remove();return false}return true});schedule()}
   raf=requestAnimationFrame(loop)}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&host&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}});
@@ -2526,6 +2542,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.42','2026-12-17',{tr:['Kedi ipucu: sahildeki kedinin üstünde “Bana dokun!” balonu, dokununca kedi oyunu açılır'],ko:['고양이 안내: 바닷가 고양이 위에 「나를 눌러 봐!」 말풍선, 누르면 고양이 게임이 열려요']},415],
 ['10.41','2026-12-17',{tr:["Deongi'yi Kurtar: oyuna girerken müzik iPhone'da da çalıyor"],ko:['덩이맨: 들어갈 때 아이폰에서도 음악이 나와요']},414],
 ['10.40','2026-12-17',{tr:['Yeni AI sesleri: 림, 사랑해요, deyimler ve örnek cümleler'],ko:['새 AI 음성: 림, 사랑해요, 관용구와 예문']},413],
 ['10.39','2026-12-17',{tr:['Hangıl animasyonu: 림 hecesi artık AI sesiyle (ses yoksa telefonun sesi)'],ko:['한글 원리 애니메이션: 림 소리도 AI 음성으로 (없으면 휴대폰 음성)']},412],
@@ -3903,7 +3920,7 @@ function hmWhoosh(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.
  [523.3,659.3,784,1046.5].forEach((fr,i)=>{const o=c.createOscillator(),og=c.createGain(),s0=t+.55+i*.06;o.type='sine';o.frequency.value=fr;og.gain.setValueAtTime(.0001,s0);og.gain.exponentialRampToValueAtTime(.08,s0+.01);og.gain.exponentialRampToValueAtTime(.0001,s0+.35);o.connect(og);og.connect(c.destination);o.start(s0);o.stop(s0+.4)})}catch(e){}}
 function hmAt(el){try{const a=document.querySelector('.app').getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2]}catch(e){return [innerWidth/2,innerHeight/2]}}
 // giriş animasyonu her zaman ekranın ortasından (düğmenin yeri fark etmez)
-function crEnter(){if(CR.on&&!$('catrun').hidden)return;const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이',crOpen,'cat')}
+function crEnter(){if(CR.on&&!$('catrun').hidden)return;S.crIn=(S.crIn||0)+1;try{save()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이',crOpen,'cat')}
 function hmEnter(){try{HMM.unlock()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이맨 🎈',hmOpen)}
 function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이 🏠',hmCloseNow)}
 $('hmQuit').onclick=hmClose;
