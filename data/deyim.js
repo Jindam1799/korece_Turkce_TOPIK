@@ -26,4 +26,11 @@
 입이 무겁다|ağzı sıkı olmak|지수는 입이 무거우니까 비밀을 말해도 돼요=Jisu’nun ağzı sıkıdır, ona sır verebilirsin|ağzı ağır olmak
 눈코 뜰 새 없다|başını kaşıyacak vakti olmamak|요즘 일이 많아서 눈코 뜰 새 없어요=bu aralar iş çok, başımı kaşıyacak vaktim yok|gözünü burnunu açacak vakti olmamak
 미역국을 먹다|sınavda çakmak|이번 시험에서 미역국을 먹었어요=bu sınavda çaktım|yosun çorbası içmek
+`},{id:'ONO',name:'Yansıma sözler (의성어·의태어) · deneme',nameKo:'의성어·의태어 · 무료 체험',trial:true,full:150,trialTr:'5 yansıma söz (tam pakette 150)',trialKo:'의성어·의태어 5개 (전체 150개)',text:`
+#의성어·의태어 (yansıma sözler)
+멍멍|hav hav (köpek sesi)|강아지가 멍멍 짖어요=köpek yavrusu hav hav havlıyor
+주룩주룩|şarıl şarıl (yağmur)|비가 주룩주룩 내려요=yağmur şarıl şarıl yağıyor
+두근두근|küt küt (kalp)|가슴이 두근두근 뛰어요=kalbim küt küt atıyor
+반짝반짝|ışıl ışıl|밤하늘에 별이 반짝반짝 빛나요=gece gökyüzünde yıldızlar ışıl ışıl parlıyor
+깡충깡충|zıp zıp|토끼가 깡충깡충 뛰어요=tavşan zıp zıp zıplıyor
 `});

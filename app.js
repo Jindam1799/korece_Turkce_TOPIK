@@ -38,7 +38,7 @@ for(const G of GROUPS){const parts=G.parts.map(id=>LEVELS.find(L=>L.id===id)).fi
    part.forEach(w=>{w.unit=nu.key;w.ui=units.length-1;w.grp=G.id;words.push(w)})}}
  parts.forEach(P=>LEVELS.splice(LEVELS.indexOf(P),1));LEVELS.push({id:G.id,name:G.name,units,words})}
 LEVELS.forEach(L=>L.words.forEach(w=>{if(!w.grp)w.grp=L.id}));
-const ORDER=['A1-A2','B1-B2','C1-C2','TOPIK1','TOPIK2','HANJA','SAJA','SOKDAM','GWAN'];
+const ORDER=['A1-A2','B1-B2','C1-C2','TOPIK1','TOPIK2','HANJA','SAJA','SOKDAM','GWAN','ONO'];
 LEVELS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const ALL=LEVELS.flatMap(L=>L.words);
 const lvOf=w=>(w.parent||w).grp;
@@ -587,6 +587,7 @@ function renderTab(t){const ko=S.lang==='ko';
    ${it('SOKDAM','💬',L2('Atasözleri','속담'),L2('Kore atasözleri','한국 속담'),'🆓')}
    ${it('GWAN','口',L2('Deyimler','관용구'),L2('Kore deyimleri','한국 관용 표현'),'🆓')}
    ${it('SAJA','四',L2('Dörtlü deyimler','사자성어'),L2('Dört heceli deyimler','네 글자 사자성어'),'🆓')}
+   ${it('ONO','♪',L2('Yansıma sözler','의성어·의태어'),L2('Ses ve hareket sözleri','소리·모양 흉내말'),'🆓')}
    ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz','무료 10자'),'🆓')}
    ${it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))}</div>
    <p class="msec">${L2('Diğer','기타')}</p><div class="mgrid">
@@ -615,9 +616,9 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()
  $('selLv').innerHTML=`<option value="__A0">${S.lang==='ko'?'A0 · 한글 (자음·모음)':'A0 · Hangıl (alfabe)'}</option>`+LEVELS.map(L=>`<option value="${esc(L.id)}"${L.id===S.lv?' selected':''}>${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${L.words.length}</option>`).join('');
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}${curLevel().full?` · +${curLevel().full-curLevel().words.length}`:''}</option>`:'');
- {const g=$('lvGrid');if(g){const ko=S.lang==='ko',tag={SAJA:'🆓',SOKDAM:'🆓',GWAN:'🆓'};
+ {const g=$('lvGrid');if(g){const ko=S.lang==='ko',tag={SAJA:'🆓',SOKDAM:'🆓',GWAN:'🆓',ONO:'🆓'};
   g.innerHTML=`<button class="lvc" type="button" data-lvc="__A0"><b>${ko?'A0 · 한글':'A0 · Hangıl'}</b><small>${ko?'자음·모음':'alfabe'}</small><i><u style="width:0"></u></i></button>`+LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
-   const sn=L.trial?({SAJA:ko?'사자성어':'Dörtlü deyimler',SOKDAM:ko?'속담':'Atasözleri',GWAN:ko?'관용구':'Deyimler',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
+   const sn=L.trial?({SAJA:ko?'사자성어':'Dörtlü deyimler',SOKDAM:ko?'속담':'Atasözleri',GWAN:ko?'관용구':'Deyimler',ONO:ko?'의성어·의태어':'Yansıma sözler',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
   g.querySelectorAll('[data-lvc]').forEach(b=>b.onclick=()=>{const v=b.dataset.lvc;if(v==='__A0'){openHangul();return}S.lv=v;S.unit='all';save();renderHome()})}}
  {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. Tam paket yakında 🔒`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 전체 버전은 곧 공개 🔒`):''}}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
@@ -2524,6 +2525,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.33','2026-12-17',{tr:['Yeni bölüm: Yansıma sözler (의성어·의태어) · 5 ücretsiz (멍멍, 주룩주룩, 두근두근…)'],ko:['새 코너: 의성어·의태어 · 무료 5개 (멍멍, 주룩주룩, 두근두근…)']},405],
  ['10.32','2026-12-17',{tr:['Yazma › Premium: 5 ücretsiz deyim (관용구) resimli olarak eklendi'],ko:['쓰기 › 프리미엄: 관용구 무료 5개 (삽화와 함께) 추가']},404],
  ['10.31','2026-12-17',{tr:['Ücretsiz 5 deyime Deongi’li resimler eklendi'],ko:['무료 관용구 5개에 덩이 삽화 추가']},403],
  ['10.30','2026-12-17',{tr:['Yeni bölüm: Deyimler (관용구) · 5 ücretsiz deyim (발이 넓다, 귀가 얇다…)','Atasözleri ve deyimler artık ayrı bölümlerde; 사자성어 artık “Dörtlü deyimler”'],ko:['새 코너: 관용구 · 무료 5개 (발이 넓다, 귀가 얇다…)','속담과 관용구를 따로 나눔, 사자성어 터키어 이름은 “Dörtlü deyimler”']},402],
