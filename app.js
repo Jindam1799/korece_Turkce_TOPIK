@@ -2542,6 +2542,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.43','2026-12-18',{tr:['Tablet ve katlanabilir telefon: ekranın tamamı kullanılıyor, kartlar 3 sütun, oyun klavyesi daha büyük'],ko:['태블릿·폴드: 화면 전체 사용, 카드 3열, 게임 자판 확대']},416],
 ['10.42','2026-12-17',{tr:['Kedi ipucu: sahildeki kedinin üstünde “Bana dokun!” balonu, dokununca kedi oyunu açılır'],ko:['고양이 안내: 바닷가 고양이 위에 「나를 눌러 봐!」 말풍선, 누르면 고양이 게임이 열려요']},415],
 ['10.41','2026-12-17',{tr:["Deongi'yi Kurtar: oyuna girerken müzik iPhone'da da çalıyor"],ko:['덩이맨: 들어갈 때 아이폰에서도 음악이 나와요']},414],
 ['10.40','2026-12-17',{tr:['Yeni AI sesleri: 림, 사랑해요, deyimler ve örnek cümleler'],ko:['새 AI 음성: 림, 사랑해요, 관용구와 예문']},413],
