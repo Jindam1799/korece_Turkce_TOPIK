@@ -2526,7 +2526,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['10.36','2026-12-17',{tr:['Günlüğüm: daha derli toplu takvim ve simgeler'],ko:['학습 일기: 달력·아이콘 정리']},408],
+ ['10.36','2026-12-17',{tr:['Günlüğüm: daha derli toplu takvim ve simgeler, notu “Kaydet” ile kaydet (en fazla 100 karakter)'],ko:['학습 일기: 달력·아이콘 정리, 메모는 「저장」 버튼으로 (100자 이내)']},409],
  ['10.35','2026-12-17',{tr:['Yeni: Günlüğüm (Daha fazla › Günlüğüm) · her gün kaç soru çözdüğün, bildiğin kelimeler, yazma, Çatı Kedisi rekoru ve kendi notun takvimde','“미역국을 먹다” artık “çuvallamak, başarısız olmak” (Aslı Hoca)'],ko:['새 기능: 학습 일기 (더보기 › 학습 일기) · 날마다 푼 문제, 맞힌 단어, 쓰기, 지붕 고양이 기록, 내 메모를 달력으로','미역국을 먹다 터키어 뜻 수정 (아슬르 선생님)']},407],
  ['10.34','2026-12-17',{tr:['Yeni eklenen deyim ve yansıma sözlerin sesleri için hazırlık (ek ses paketi)'],ko:['새로 넣은 관용구·의성어 음성용 추가 음성 묶음 준비']},406],
  ['10.33','2026-12-17',{tr:['Yeni bölüm: Yansıma sözler (의성어·의태어) · 5 ücretsiz (멍멍, 주룩주룩, 두근두근…)'],ko:['새 코너: 의성어·의태어 · 무료 5개 (멍멍, 주룩주룩, 두근두근…)']},405],
@@ -3257,15 +3257,16 @@ const JR=(()=>{
   if(!chips.length&&S.act.includes(sel))chips.push(ko?'🌱 공부한 날':'🌱 Çalıştığın gün');
   const ws=(r.w||[]).map(id=>BYID.get(id)).filter(Boolean);
   return `<h3>${esc(fmt(sel,{day:'numeric',month:'long',weekday:'long'}))}</h3>
-   ${chips.length?`<div class="jchips">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:`<p class="jnone">${ko?'이날은 기록이 없어요.':'Bu gün için kayıt yok.'}</p>`}
+   ${chips.length?`<div class="jchips">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:r.m?'':`<p class="jnone">${ko?'이날은 기록이 없어요.':'Bu gün için kayıt yok.'}</p>`}
    ${ws.length?`<p class="jlab">${ko?'맞힌 단어':'Bildiğin kelimeler'} · ${ws.length}</p><div class="jws">${ws.slice(0,40).map(w=>`<button type="button" class="jw" data-jw="${esc(w.id)}" lang="ko">${esc(w.ko)}</button>`).join('')}${ws.length>40?`<span>+${ws.length-40}</span>`:''}</div>`:''}
-   <p class="jlab">${ko?'한 줄 메모':'Not'}</p><textarea id="jMemo" rows="3" maxlength="400" placeholder="${ko?'오늘 무엇을 배웠나요? 헷갈린 것, 외운 문장…':'Bugün ne öğrendin? Zorlandığın şey, ezberlediğin cümle…'}">${esc(r.m||'')}</textarea>`}
+   <p class="jlab">${ko?'한 줄 메모':'Not'}</p><textarea id="jMemo" rows="3" maxlength="100" placeholder="${ko?'오늘 무엇을 배웠나요? 헷갈린 것, 외운 문장…':'Bugün ne öğrendin? Zorlandığın şey, ezberlediğin cümle…'}">${esc(r.m||'')}</textarea><div class="jsv"><small id="jCnt">${(r.m||'').length}/100</small><span id="jOk"></span><button type="button" id="jSave">${ko?'저장':'Kaydet'}</button></div>`}
  function render(){const el=$('jrBody');if(!el)return;const ko=S.lang==='ko',sd=streakDays(),nd=new Set(S.act).size;
   el.innerHTML=`<div class="jtop"><span>🔥 ${sd}${ko?'일 연속':' gün üst üste'}</span><span>🌱 ${ko?'공부한 날':'Çalıştığın gün'} ${nd}</span></div>
    <div class="jmon"><button type="button" data-jm="-1" aria-label="‹">‹</button><b>${esc(fmt(mon,{month:'long',year:'numeric'}))}</b><button type="button" data-jm="1" aria-label="›"${mon+40>today()?' disabled':''}>›</button></div>
    <div class="jcal">${cal()}</div><p class="jleg"><i class="jl1"></i>${ko?'공부함':'Çalıştın'} <i class="jl2"></i>${ko?'10문제+':'10+ soru'} <i class="jl3"></i>${ko?'오늘 목표 달성':'Günlük hedef'}</p>
    <div class="jday">${day()}</div>`;
-  const m=$('jMemo');if(m)m.oninput=()=>{const r=get(sel),v=m.value.slice(0,400);if(v)r.m=v;else delete r.m;clearTimeout(m._t);m._t=setTimeout(save,400)}}
+  const m=$('jMemo');if(m){const cnt=$('jCnt'),ok=$('jOk');m.oninput=()=>{cnt.textContent=m.value.length+'/100';ok.textContent=''};
+   $('jSave').onclick=()=>{const r=get(sel),v=m.value.trim().slice(0,100);if(v)r.m=v;else delete r.m;save();render();const k=$('jOk');if(k)k.textContent=L2('Kaydedildi ✓','저장했어요 ✓')}}}
  function open(){const t=dt(today());mon=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1)/864e5;sel=today();
   if(!$('mJr')){const d=document.createElement('div');d.className='modal';d.id='mJr';d.hidden=true;
    d.innerHTML=`<div class="box jr"><div class="sthead"><h2 id="jrH"></h2><button class="stclose" id="bJrX" type="button" aria-label="x">✕</button></div><div id="jrBody"></div></div>`;
