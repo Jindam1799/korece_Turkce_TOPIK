@@ -2555,6 +2555,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.47','2026-12-18',{tr:['Atasözleri 76–150: Aslı Hoca’nın düzeltmeleri eklendi (tam paket)'],ko:['속담 76–150: 아슬르 선생님 검수 반영 (전체 팩)']},420],
 ['10.46','2026-12-18',{tr:['Kişisel kupon artık tek bir Google hesabına bağlanıyor'],ko:['개인 쿠폰은 이제 Google 계정 1개에 연결돼요']},419],
 ['10.45','2026-12-18',{tr:['Tam paket: tüm atasözü, deyim ve dilbilgisi cümleleri artık AI sesiyle (kuponla)'],ko:['전체 팩: 속담·관용구·문법 문장 모두 AI 음성으로 (쿠폰)']},418],
 ['10.44','2026-12-18',{tr:['🎁 Kupon kodu: Daha fazla → Kupon kodu. Kodla tam paket açılır: 150 atasözü, 250 deyim, 103 dörtlü deyim, 150 yansıma söz, A1 dilbilgisi ve hepsini yazma'],ko:['🎁 쿠폰 등록: 더 보기 → 쿠폰 등록. 코드로 전체 팩이 열려요: 속담 150, 관용구 250, 사자성어 103, 의성어·의태어 150, A1 문법, 쓰기 전체']},417],
@@ -3319,6 +3320,10 @@ const CP=(()=>{
   $('cpIn').onkeydown=e=>{if(e.key==='Enter')$('cpGo').click()};
   $('mCp').hidden=false}
  document.addEventListener('click',e=>{if(e.target.closest('.ylock:not(.yteach),.grsoon,.grgbody .mitem.lock,#trialNote'))open()});
+ // paket güncellenince (öğretmen düzeltmeleri) günde bir kez yeni paketi indirip saklar; bir sonraki açılışta geçerli olur
+ setTimeout(async()=>{try{if(!window.PREM_K||navigator.onLine===false)return;const rec=JSON.parse(localStorage.getItem('dgPrem')||'null');if(!rec||rec.exp<=Date.now()||(rec.chk||0)>Date.now()-864e5)return;
+  const x=new Uint8Array(await (await fetch('p/bundle.bin',{cache:'no-store'})).arrayBuffer()),k=await crypto.subtle.importKey('raw',b64(PREM_K),'AES-GCM',false,['decrypt']);
+  const d=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12)));rec.chk=Date.now();if(d!==rec.data)rec.data=d;localStorage.setItem('dgPrem',JSON.stringify(rec))}catch(e){}},8000);
  if(info()&&info().expired&&!S.cpExpSeen){S.cpExpSeen=1;try{save()}catch(e){}setTimeout(()=>{try{open()}catch(e){}},2500)}
  return{open,left}})();
 const JR=(()=>{
