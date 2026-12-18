@@ -277,6 +277,8 @@ function svgImg(s,w,h){return new Promise((res,rej)=>{s=s.replace(/^<svg/,`<svg 
  const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 const CARD_URL='https://jindam1799.github.io/korece_Turkce_TOPIK/';
+// paylaşılan bağlantı: Play'de yayındaysa (config playLive) mağaza sayfası, değilse web
+function shareLink(src){const C=window.SITE_CONFIG||{};return C.playLive&&C.storeUrl?C.storeUrl+(C.storeUrl.includes('?')?'&':'?')+'referrer=utm_source%3D'+(src||'share'):CARD_URL}
 // Küçük QR kodlayıcı: bayt modu, hata düzeltme M, sürüm 1–6 (≈106 bayta kadar)
 function qrMatrix(text){
  const data=[...new TextEncoder().encode(text)];
@@ -383,7 +385,7 @@ async function makeShareCard(kind){
  const fT=py+(kind==='me'?538:372),fB=py+ph-34,fH=fB-fT;
  g.strokeStyle='#e8d9b4';g.lineWidth=3;g.setLineDash([10,9]);g.beginPath();g.moveTo(px+44,fT);g.lineTo(px+pw-44,fT);g.stroke();g.setLineDash([]);
  let qx=px+pw-48,qs=0;
- try{const Q=qrMatrix(CARD_URL);if(Q){const n=Q.length,u=Math.max(2,Math.floor((fH-22)/(n+2)));qs=u*(n+2);qx=Math.round(px+pw-48-qs);const qy=Math.round(fT+(fH-qs)/2);
+ try{const Q=qrMatrix(shareLink('card'));if(Q){const n=Q.length,u=Math.max(2,Math.floor((fH-22)/(n+2)));qs=u*(n+2);qx=Math.round(px+pw-48-qs);const qy=Math.round(fT+(fH-qs)/2);
   g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=3;rrect(g,qx-5,qy-5,qs+10,qs+10,12);g.fill();g.stroke();
   g.fillStyle='#1f2d4a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
  const lx=px+48,mw2=qx-lx-28,cy=fT+fH/2;g.textAlign='left';
@@ -402,8 +404,8 @@ async function openShare(kind){const m=$('shMsg');m.textContent='';m.className='
  m.textContent=''}
 $('shGo').onclick=async()=>{if(!shBlob)return;const f=new File([shBlob],'deongi.png',{type:'image/png'}),m=$('shMsg');
  // Instagram yalnızca resmi alır: bağlantıyı panoya kopyala, hikâyede 'Bağlantı' çıkartmasına yapıştırılsın
- try{navigator.clipboard&&navigator.clipboard.writeText(CARD_URL).then(()=>{m.textContent=L2('Bağlantı kopyalandı! Instagram hikâyesinde Çıkartma → Bağlantı → Yapıştır','링크를 복사했어요! 인스타 스토리에서 스티커 → 링크 → 붙여넣기');m.className='hfb ok'}).catch(()=>{})}catch(e){}
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum!','덩이와 한국어 공부 중!'),url:CARD_URL});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{navigator.clipboard&&navigator.clipboard.writeText(shareLink('card')).then(()=>{m.textContent=L2('Bağlantı kopyalandı! Instagram hikâyesinde Çıkartma → Bağlantı → Yapıştır','링크를 복사했어요! 인스타 스토리에서 스티커 → 링크 → 붙여넣기');m.className='hfb ok'}).catch(()=>{})}catch(e){}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:L2('Deongi ile Korece öğreniyorum!','덩이와 한국어 공부 중!'),url:shareLink('card')});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=shUrl;a.download='deongi.png';document.body.appendChild(a);a.click();a.remove();
  m.textContent=L2('Resim kaydedildi.','이미지를 저장했어요.');m.className='hfb ok'};
 $('shClose').onclick=()=>{$('mShare').hidden=true};
@@ -3059,7 +3061,7 @@ async function premAudio(v,h,t){if(!window.PREM||!window.PREM_K)return null;cons
  let ix;try{ix=await PAZ.get(ck)}catch(e){return null}if(!ix||!Object.prototype.hasOwnProperty.call(ix,t))return null;
  const bk=ck+'.b';if(!PAZ.has(bk)){const q=dec('p/a/'+bk);PAZ.set(bk,q);q.catch(()=>PAZ.delete(bk));while(PAZ.size>40)PAZ.delete(PAZ.keys().next().value)}
  let buf;try{buf=await PAZ.get(bk)}catch(e){return null}const[o,n]=ix[t];return new Blob([buf.slice(o,o+n)],{type:'audio/mpeg'})}
-const CLOUD_URL='./cloud.js?v=423';
+const CLOUD_URL='./cloud.js?v=424';
 const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
  // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
  const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:APPLE&&!noKoVoice()?'':AZV[0][0],on=()=>!!cur();
@@ -3637,7 +3639,7 @@ const ONB=(()=>{
   frame(5,LN,`<div class="onbbig">${L2('Kore alfabesini okuyabiliyorsun!','한글을 읽을 수 있어요!')}</div><p class="onbsub">${L2(`12 harf, ${st.bonus?6:5} kelime${st.bonus?', 5 heceli kelime bile':''}!`,`12글자, 단어 ${st.bonus?6:5}개${st.bonus?', 다섯 글자 단어까지':''}!`)}</p><div class="onbab">${AB.map(x=>`<button class="${x[0]==='ㅡ'?'hot':''}" data-onb="t" data-i="${AB.indexOf(x)}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>`,
    `<button class="onbgo alt" data-onb="share">${L2('Paylaş','공유')}</button><button class="onbgo" data-onb="end">${L2('Tamam ›','완료 ›')}</button>`);
   talk('Hangıl\'ın temel mantığını öğrendin! Diğer harfler de aynı şekilde çalışıyor. A0 Hangıl bölümünde hepsi var.','한글의 기본 원리를 배웠어요! 다른 글자도 똑같이 움직여요. A0 한글에 모두 있어요.','a-spin')}
- async function share(){ev('ilk/paylas');const u=(typeof CARD_URL!=='undefined'&&CARD_URL)||location.href.split('#')[0];const tx=L2('3 dakikada Hangıl okumayı başardım: 피자, 택시, 크림, 크리스마스! Sen de dene, ücretsiz:','3분 만에 한글 읽기 성공: 피자, 택시, 크림, 크리스마스! 너도 해 봐, 무료야:');
+ async function share(){ev('ilk/paylas');const u=shareLink('hangul');const tx=L2('3 dakikada Hangıl okumayı başardım: 피자, 택시, 크림, 크리스마스! Sen de dene, ücretsiz:','3분 만에 한글 읽기 성공: 피자, 택시, 크림, 크리스마스! 너도 해 봐, 무료야:');
   try{if(navigator.share){await navigator.share({text:tx,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(tx+' '+u);alert(L2('Bağlantı kopyalandı!','링크를 복사했어요!'))}catch(e){}}
  function close(skip){if(!st)return;clr();const m=st.mode,f=st.onEnd,done=st.step>=4;
