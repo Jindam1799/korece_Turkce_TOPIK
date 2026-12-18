@@ -7,6 +7,6 @@
  if(!rec||rec.exp<=now||!rec.data)return;
  var P;try{P=JSON.parse(rec.data)}catch(e){return}
  window.PREM=P;window.PREM_K=rec.k||null;
- var names={SAJA:['Dörtlü deyimler (사자성어)','사자성어'],SOKDAM:['Atasözleri (속담)','속담'],GWAN:['Deyimler (관용구)','관용구'],ONO:['Yansıma sözler (의성어·의태어)','의성어·의태어']};
+ var names={SAJA:['Dörtlü deyimler (사자성어)','사자성어'],SOKDAM:['Atasözleri (속담)','속담'],GWAN:['Deyimler (관용구)','관용구'],ONO:['Yansıma sözler (의성어·의태어)','의성어·의태어'],TOPIK2:['TOPIK Ⅱ','TOPIK Ⅱ'],HANJA:['Hanca (漢字)','한자 (漢字)']};
  (window.LEVELS||[]).forEach(function(L){if(P.lv&&P.lv[L.id]){L.text=P.lv[L.id];L.trial=false;L.prem=true;if(names[L.id]){L.name=names[L.id][0];L.nameKo=names[L.id][1]}}});
 })();

@@ -636,7 +636,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}${curLevel().full?` · +${curLevel().full-curLevel().words.length}`:''}</option>`:'');
  {const g=$('lvGrid');if(g){const ko=S.lang==='ko',tag={SAJA:'🆓',SOKDAM:'🆓',GWAN:'🆓',ONO:'🆓'};
   g.innerHTML=`<button class="lvc" type="button" data-lvc="__A0"><b>${ko?'A0 · 한글':'A0 · Hangıl'}</b><small>${ko?'자음·모음':'alfabe'}</small><i><u style="width:0"></u></i></button>`+LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
-   const sn=L.trial?({SAJA:ko?'사자성어':'Dörtlü deyimler',SOKDAM:ko?'속담':'Atasözleri',GWAN:ko?'관용구':'Deyimler',ONO:ko?'의성어·의태어':'Yansıma sözler',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
+   const sn=(L.trial||L.prem)?({SAJA:ko?'사자성어':'Dörtlü deyimler',SOKDAM:ko?'속담':'Atasözleri',GWAN:ko?'관용구':'Deyimler',ONO:ko?'의성어·의태어':'Yansıma sözler',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:L.prem?`<span class="lt lp">⭐ ${ko?'프리미엄':'Premium'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
   g.querySelectorAll('[data-lvc]').forEach(b=>b.onclick=()=>{const v=b.dataset.lvc;if(v==='__A0'){openHangul();return}S.lv=v;S.unit='all';save();renderHome()})}}
  {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. 🎁 <u>Tam paketi kuponla aç</u>`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 🎁 <u>쿠폰으로 전체 열기</u>`):''}}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
@@ -2555,6 +2555,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.49','2026-12-18',{tr:['Tam paket artık TOPIK II (3.500 kelime) ve Hanca (400) içeriyor; açılan bölümlerde ⭐ Premium işareti'],ko:['전체 팩에 TOPIK Ⅱ(3,500단어)와 한자(400자) 추가, 열린 단원에 ⭐ 프리미엄 표시']},422],
 ['10.48','2026-12-18',{tr:['Kupon kodu: DG- hazır, sadece 10 harf/rakam yaz; tire ve büyük harf kendiliğinden'],ko:['쿠폰 입력: DG-는 미리 들어가 있고 10자만 입력, 하이픈·대문자 자동']},421],
 ['10.47','2026-12-18',{tr:['Atasözleri 76–150: Aslı Hoca’nın düzeltmeleri eklendi (tam paket)'],ko:['속담 76–150: 아슬르 선생님 검수 반영 (전체 팩)']},420],
 ['10.46','2026-12-18',{tr:['Kişisel kupon artık tek bir Google hesabına bağlanıyor'],ko:['개인 쿠폰은 이제 Google 계정 1개에 연결돼요']},419],
@@ -3331,6 +3332,16 @@ const CP=(()=>{
  setTimeout(async()=>{try{if(!window.PREM_K||navigator.onLine===false)return;const rec=JSON.parse(localStorage.getItem('dgPrem')||'null');if(!rec||rec.exp<=Date.now()||(rec.chk||0)>Date.now()-864e5)return;
   const x=new Uint8Array(await (await fetch('p/bundle.bin',{cache:'no-store'})).arrayBuffer()),k=await crypto.subtle.importKey('raw',b64(PREM_K),'AES-GCM',false,['decrypt']);
   const d=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12)));rec.chk=Date.now();if(d!==rec.data)rec.data=d;localStorage.setItem('dgPrem',JSON.stringify(rec))}catch(e){}},8000);
+ // kupon açıldıktan sonraki ilk açılışta: hoş geldin penceresi (ne açıldı, nerede)
+ function welcome(){const i=info(),ko=S.lang==='ko';open();$('cpH').textContent=L2('Premium açıldı!','프리미엄이 열렸어요!');
+  $('cpBody').innerHTML=`<div class="cpgift">⭐</div><p class="cpst on">${L2('Son gün: ','마지막 날: ')+fmt(i.exp)} · ${L2(left()+' gün',left()+'일')}</p>
+   <ul class="cpwl"><li>📖 <b>${L2('Kelime','단어')}</b> · ${L2('TOPIK II 3.500 kelime, Hanca 400, 155 atasözü, 250 deyim, 103 dörtlü deyim, 150 yansıma söz','TOPIK Ⅱ 3,500단어, 한자 400자, 속담 155, 관용구 250, 사자성어 103, 의성어·의태어 150')}</li>
+   <li>✍ <b>${L2('Yazma','쓰기')}</b> · ${L2('Premium sekmesinde tüm atasözleri, deyimler ve dörtlü deyimler','프리미엄 탭에서 속담·관용구·사자성어 전체 쓰기')}</li>
+   <li>📊 <b>${L2('Dilbilgisi','문법')}</b> · ${L2('A1 dilbilgisi 18 yapı, oyunlarla','A1 문법 18개, 게임으로')}</li>
+   <li>🔊 ${L2('Hepsi yapay zekâ sesiyle','모두 AI 음성으로')}</li></ul>
+   <button class="primary" type="button" id="cpOk" style="width:100%">${L2('Hadi başlayalım!','시작해요!')}</button>`;
+  $('cpOk').onclick=()=>{$('mCp').hidden=true}}
+ try{const rec=JSON.parse(localStorage.getItem('dgPrem')||'null');if(window.PREM&&rec&&!rec.wl){let n=0;const t=setInterval(()=>{try{if(++n>120)return clearInterval(t);const it=$('intro');if($('home').hidden||(it&&!it.hidden&&it.isConnected)||document.querySelector('.modal:not([hidden])')||(window.CR&&CR.on))return;clearInterval(t);rec.wl=1;localStorage.setItem('dgPrem',JSON.stringify(rec));welcome()}catch(e){}},1000)}}catch(e){}
  if(info()&&info().expired&&!S.cpExpSeen){S.cpExpSeen=1;try{save()}catch(e){}setTimeout(()=>{try{open()}catch(e){}},2500)}
  return{open,left}})();
 const JR=(()=>{
