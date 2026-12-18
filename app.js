@@ -2555,6 +2555,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.48','2026-12-18',{tr:['Kupon kodu: DG- hazır, sadece 10 harf/rakam yaz; tire ve büyük harf kendiliğinden'],ko:['쿠폰 입력: DG-는 미리 들어가 있고 10자만 입력, 하이픈·대문자 자동']},421],
 ['10.47','2026-12-18',{tr:['Atasözleri 76–150: Aslı Hoca’nın düzeltmeleri eklendi (tam paket)'],ko:['속담 76–150: 아슬르 선생님 검수 반영 (전체 팩)']},420],
 ['10.46','2026-12-18',{tr:['Kişisel kupon artık tek bir Google hesabına bağlanıyor'],ko:['개인 쿠폰은 이제 Google 계정 1개에 연결돼요']},419],
 ['10.45','2026-12-18',{tr:['Tam paket: tüm atasözü, deyim ve dilbilgisi cümleleri artık AI sesiyle (kuponla)'],ko:['전체 팩: 속담·관용구·문법 문장 모두 AI 음성으로 (쿠폰)']},418],
@@ -3286,6 +3287,7 @@ const CP=(()=>{
  const norm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  const info=()=>window.PREM_INFO,left=()=>{const i=info();return i?Math.max(0,Math.ceil((i.exp-Date.now())/864e5)):0};
  const fmt=t=>{const d=new Date(t);return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()};
+ const full=()=>{const r=norm(($('cpIn')||{}).value);return /^AKADEMI/.test(r)?r:/^DG/.test(r)&&r.length>10?r:'DG'+r};
  async function redeem(code){
   const c=norm(code);if(c.length<8)throw new Error('short');
   const [kr,br]=await Promise.all([fetch('p/keys.json',{cache:'no-store'}),fetch('p/bundle.bin',{cache:'no-store'})]);
@@ -3312,12 +3314,17 @@ const CP=(()=>{
   $('cpBody').innerHTML=`<div class="cpgift">⭐</div>
    ${on?`<p class="cpst on">⭐ ${L2('Premium açık','프리미엄 사용 중')}<br><small>${L2('Son gün: ','마지막 날: ')+fmt(i.exp)} · ${L2(left()+' gün kaldı',left()+'일 남음')}</small></p>`:i&&i.expired?`<p class="cpst off">${L2('Kupon süren doldu','쿠폰 기간이 끝났어요')} (${fmt(i.exp)})</p>`:''}
    <p class="cpinfo">${L2('Kişisel kupon tek bir Google hesabında kullanılır. ','개인 쿠폰은 Google 계정 1개에서만 쓸 수 있어요. ')}${L2('Kodu gir, tam paket açılsın: <b>150 atasözü · 250 deyim · 103 dörtlü deyim · 150 yansıma söz · A1 dilbilgisi</b> ve hepsini yazma.','코드를 넣으면 전체 팩이 열려요: <b>속담 150 · 관용구 250 · 사자성어 103 · 의성어·의태어 150 · A1 문법</b>, 그리고 쓰기까지.')}</p>
-   <div class="cprow"><input id="cpIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DG-XXXXX-XXXXX" maxlength="24"><button id="cpGo" type="button">${L2('Etkinleştir','등록')}</button></div>
+   <div class="cprow"><label class="cpfield"><span id="cpPre">DG-</span><input id="cpIn" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="XXXXX-XXXXX" maxlength="20"></label><button id="cpGo" type="button">${L2('Etkinleştir','등록')}</button></div>
    <p class="cpmsg" id="cpMsg"></p>`;
   $('cpGo').onclick=async()=>{const m=$('cpMsg'),b=$('cpGo');b.disabled=true;m.className='cpmsg';m.textContent=L2('Kontrol ediliyor…','확인 중…');
-   try{if(/^DG/.test(norm($('cpIn').value))){const cm=await import(CLOUD_URL);if(!cm.user()){m.textContent=L2('Kupon Google hesabına bağlanır. Giriş yap…','쿠폰은 Google 계정에 연결돼요. 로그인…');await cm.signIn(S.lang==='ko'?'ko':'tr')}}const exp=await redeem($('cpIn').value);m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
+   try{if(/^DG/.test(full())){const cm=await import(CLOUD_URL);if(!cm.user()){m.textContent=L2('Kupon Google hesabına bağlanır. Giriş yap…','쿠폰은 Google 계정에 연결돼요. 로그인…');await cm.signIn(S.lang==='ko'?'ko':'tr')}}const exp=await redeem(full());m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
    catch(e){b.disabled=false;m.className='cpmsg bad';m.textContent=e.message==='exp'?L2('Bu kodun süresi dolmuş.','기간이 지난 코드예요.'):e.message==='taken'?L2('Bu kod başka bir hesapta kullanıldı.','다른 계정에서 이미 쓴 코드예요.'):e.message==='login'||/popup|auth/i.test(e.message)?L2('Google ile giriş gerekli.','Google 로그인이 필요해요.'):e.message==='net'?L2('Sunucuya ulaşılamadı. Biraz sonra tekrar dene.','서버에 연결할 수 없어요. 잠시 뒤 다시 해 주세요.'):/fetch|network|Failed/i.test(e.message)?L2('İnternet bağlantısı gerekli.','인터넷 연결이 필요해요.'):L2('Kod geçersiz. Tekrar kontrol et.','코드가 맞지 않아요. 다시 확인해 주세요.')}};
-  $('cpIn').onkeydown=e=>{if(e.key==='Enter')$('cpGo').click()};
+  // DG- hazır gelir; küçük harf büyür, tire kendiliğinden eklenir (5-5). Akademi kodu yazılırsa önek gizlenir
+  const inp=$('cpIn'),pre=$('cpPre');
+  inp.oninput=()=>{let r=norm(inp.value);const ak=/^AKADEMI/.test(r);if(!ak&&/^DG/.test(r)&&r.length>10)r=r.slice(2);
+   let v;if(ak){r=r.slice(0,17);v=r.slice(0,7)+(r.length>7?'-'+r.slice(7,12):'')+(r.length>12?'-'+r.slice(12):'')}else{r=r.slice(0,10);v=r.slice(0,5)+(r.length>5?'-'+r.slice(5):'')}
+   pre.hidden=ak;inp.maxLength=ak?19:11;if(inp.value!==v)inp.value=v;$('cpMsg').textContent=''};
+  inp.onkeydown=e=>{if(e.key==='Enter')$('cpGo').click()};
   $('mCp').hidden=false}
  document.addEventListener('click',e=>{if(e.target.closest('.ylock:not(.yteach),.grsoon,.grgbody .mitem.lock,#trialNote'))open()});
  // paket güncellenince (öğretmen düzeltmeleri) günde bir kez yeni paketi indirip saklar; bir sonraki açılışta geçerli olur
