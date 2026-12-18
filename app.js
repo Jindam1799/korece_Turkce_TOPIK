@@ -1572,6 +1572,8 @@ return{
  <path d="M170 76 q6 -8 12 0 q6 8 12 0" stroke="#7c8aa8" stroke-width="2.4" fill="none"/>`)
 }})();
 if(window.PREM&&PREM.pics)for(const k in PREM.pics)if(!SOKPIC[k])SOKPIC[k]=PREM.pics[k];
+// 프리미엄 그림은 따로 받아서(p/pics.bin: gzip+AES) 메모리에만 둔다 — 기기 저장공간을 차지하지 않게
+if(window.PREM_K&&typeof DecompressionStream!=='undefined')(async()=>{try{const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),x=new Uint8Array(await (await fetch('p/pics.bin')).arrayBuffer()),k=await crypto.subtle.importKey('raw',u(PREM_K),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12)),P=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text());for(const n in P)SOKPIC[n]=P[n];window.PREM_PICS=1}catch(e){}})();
 // ---------- 문법 (Dilbilgisi) mini oyunları — Aslıhan Erdoğan'ın dilbilgisi notlarına göre; ilk 3 yapı ücretsiz ----------
 // token: '~' ile başlayan parça önceki kelimeye bitişik yazılır. Hedef ek (t) ders başına belirlenir.
 const GR_J=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172?c%28:0};
@@ -2557,6 +2559,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.53','2026-12-18',{tr:['Premium resimler artık ayrı yükleniyor: telefonda daha az yer kaplar, uygulama daha hızlı açılır.'],ko:['프리미엄 그림을 따로 불러와요: 폰 저장공간을 덜 쓰고 앱이 더 빨리 열려요.']},427],
 ['10.52','2026-12-18',{tr:['Google ile girişte gizlilik onay kutusu eklendi.','Kupon girerken önce giriş ekranı açılır.'],ko:['Google 로그인 전에 개인정보 동의 체크가 생겼어요.','쿠폰을 넣을 때 로그인 화면이 먼저 열려요.']},426],
 ['10.51','2026-12-18',{tr:['Testte yanlış seçtiğin cevabın hangi Korece kelime olduğu gösteriliyor (dokun, dinle)'],ko:['퀴즈에서 틀리게 고른 답이 어떤 한국어 단어의 뜻인지 보여 줘요 (누르면 들려요)']},425],
 ['10.50','2026-12-18',{tr:['İlerlemeyi sıfırla kuponu da kaldırır; kişisel kuponun süresi ilk kayıt gününden sayılır'],ko:['기록 초기화하면 쿠폰도 해제돼요. 개인 쿠폰 기간은 처음 등록한 날부터 계산돼요']},423],
