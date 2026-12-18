@@ -2557,6 +2557,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.52','2026-12-18',{tr:['Google ile girişte gizlilik onay kutusu eklendi.','Kupon girerken önce giriş ekranı açılır.'],ko:['Google 로그인 전에 개인정보 동의 체크가 생겼어요.','쿠폰을 넣을 때 로그인 화면이 먼저 열려요.']},426],
 ['10.51','2026-12-18',{tr:['Testte yanlış seçtiğin cevabın hangi Korece kelime olduğu gösteriliyor (dokun, dinle)'],ko:['퀴즈에서 틀리게 고른 답이 어떤 한국어 단어의 뜻인지 보여 줘요 (누르면 들려요)']},425],
 ['10.50','2026-12-18',{tr:['İlerlemeyi sıfırla kuponu da kaldırır; kişisel kuponun süresi ilk kayıt gününden sayılır'],ko:['기록 초기화하면 쿠폰도 해제돼요. 개인 쿠폰 기간은 처음 등록한 날부터 계산돼요']},423],
 ['10.49','2026-12-18',{tr:['Tam paket artık TOPIK II (3.500 kelime) ve Hanca (400) içeriyor; açılan bölümlerde ⭐ Premium işareti'],ko:['전체 팩에 TOPIK Ⅱ(3,500단어)와 한자(400자) 추가, 열린 단원에 ⭐ 프리미엄 표시']},422],
@@ -3322,7 +3323,7 @@ const CP=(()=>{
    <div class="cprow"><label class="cpfield"><span id="cpPre">DG-</span><input id="cpIn" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="XXXXX-XXXXX" maxlength="20"></label><button id="cpGo" type="button">${L2('Etkinleştir','등록')}</button></div>
    <p class="cpmsg" id="cpMsg"></p>`;
   $('cpGo').onclick=async()=>{const m=$('cpMsg'),b=$('cpGo');b.disabled=true;m.className='cpmsg';m.textContent=L2('Kontrol ediliyor…','확인 중…');
-   try{if(/^DG/.test(full())){const cm=await import(CLOUD_URL);if(!cm.user()){m.textContent=L2('Kupon Google hesabına bağlanır. Giriş yap…','쿠폰은 Google 계정에 연결돼요. 로그인…');await cm.signIn(S.lang==='ko'?'ko':'tr')}}const exp=await redeem(full());m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
+   try{if(/^DG/.test(full())){const cm=await import(CLOUD_URL);if(!cm.user()){b.disabled=false;m.textContent='';$('mCp').hidden=true;$('bCloud').click();$('clMsg').textContent=L2('Kupon Google hesabına bağlanır. Önce giriş yap, sonra kodu tekrar gir.','쿠폰은 Google 계정에 연결돼요. 먼저 로그인한 다음 코드를 다시 넣어 주세요.');return}}const exp=await redeem(full());m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
    catch(e){b.disabled=false;m.className='cpmsg bad';m.textContent=e.message==='exp'?L2('Bu kodun süresi dolmuş.','기간이 지난 코드예요.'):e.message==='taken'?L2('Bu kod başka bir hesapta kullanıldı.','다른 계정에서 이미 쓴 코드예요.'):e.message==='login'||/popup|auth/i.test(e.message)?L2('Google ile giriş gerekli.','Google 로그인이 필요해요.'):e.message==='net'?L2('Sunucuya ulaşılamadı. Biraz sonra tekrar dene.','서버에 연결할 수 없어요. 잠시 뒤 다시 해 주세요.'):/fetch|network|Failed/i.test(e.message)?L2('İnternet bağlantısı gerekli.','인터넷 연결이 필요해요.'):L2('Kod geçersiz. Tekrar kontrol et.','코드가 맞지 않아요. 다시 확인해 주세요.')}};
   // DG- hazır gelir; küçük harf büyür, tire kendiliğinden eklenir (5-5). Akademi kodu yazılırsa önek gizlenir
   const inp=$('cpIn'),pre=$('cpPre');
@@ -4164,11 +4165,12 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
   $('clT').textContent=T('Google ile kaydet','Google로 기록 저장');$('clOut').hidden=s;$('clIn').hidden=!s;
   $('clP').innerHTML=T('Giriş yaparsan kaydın Google hesabına bağlanır. Telefon değiştirsen de kaldığın yerden devam edersin.','로그인하면 기록이 Google 계정에 저장돼요. 폰을 바꿔도 이어서 할 수 있어요.');
   $('clL').innerHTML=T('<li>Bu telefondaki kaydın silinmez, hesabınla birleşir.</li><li>Google\'dan adın, e-postan ve profil fotoğrafı bağlantın alınır; yalnızca giriş için kullanılır.</li><li>Öğrenme kaydın <b>Almanya\'daki</b> Google Firebase sunucusunda saklanır.</li><li>İstediğin zaman hesabını ve kaydını silebilirsin.</li><li>18 yaşından küçüksen velinden izin al.</li>','<li>이 폰의 기록은 지워지지 않고 계정 기록과 합쳐져요.</li><li>Google에서 이름, 이메일, 프로필 사진 주소를 받고 로그인에만 써요.</li><li>학습 기록은 <b>독일에 있는</b> Google Firebase 서버에 저장돼요.</li><li>언제든지 계정과 기록을 지울 수 있어요.</li><li>18세 미만이면 보호자에게 허락을 받아 주세요.</li>');
-  $('clGo').textContent=T('Kabul ediyorum, Google ile devam et','동의하고 Google로 계속하기');$('clPriv').textContent=T('Gizlilik Politikası','개인정보처리방침');
+  $('clGo').textContent=T('Google ile devam et','Google로 계속하기');$('clOkT').textContent=T('Gizlilik Politikası\'nı okudum. Adımın, e-postamın ve öğrenme kaydımın Almanya\'daki sunucuda saklanmasına açıkça rıza veriyorum.','개인정보처리방침을 읽었고, 내 이름·이메일·학습 기록이 독일 서버에 저장되는 것에 동의해요.');if(!busyGo)$('clGo').disabled=!mod||!$('clOk').checked;$('clPriv').textContent=T('Gizlilik Politikası','개인정보처리방침');
   $('clWho').textContent=u?u.email||'':'';$('clAt').textContent=err?T('Son kayıt başarısız. Tekrar denenecek.','마지막 저장에 실패했어요. 다시 시도할게요.')+' ('+err.slice(0,40)+')':at?T('Kaydedildi ✓ ','저장했어요 ✓ ')+new Date(at).toLocaleTimeString(S.lang==='ko'?'ko-KR':'tr-TR',{hour:'2-digit',minute:'2-digit'}):T('Kaydediliyor…','저장하는 중…');
   $('clNow').textContent=T('Şimdi kaydet','지금 저장');$('clBye').textContent=T('Çıkış yap','로그아웃');$('clDel').textContent=T('Hesabı ve buluttaki kaydı sil','계정과 저장된 기록 삭제');$('clClose').textContent=T('Kapat','닫기')}
- const msg=t=>{$('clMsg').textContent=t||''},lock=async(b,f)=>{if(b.disabled)return;b.disabled=true;msg('');try{await f()}catch(e){msg(say(e))}finally{b.disabled=!1;ui()}};
- function open(){$('mCl').hidden=false;msg('');ui();$('clGo').disabled=!mod;load().then(()=>{$('clGo').disabled=false;if(signed())sync();ui()}).catch(e=>msg(say(e)))}
+ var busyGo=0;$('clOk').onchange=()=>ui();
+ const msg=t=>{$('clMsg').textContent=t||''},lock=async(b,f)=>{if(b.disabled)return;b.disabled=true;if(b.id==='clGo')busyGo=1;msg('');try{await f()}catch(e){msg(say(e))}finally{b.disabled=!1;busyGo=0;ui()}};
+ function open(){$('mCl').hidden=false;msg('');$('clOk').checked=false;ui();load().then(()=>{ui();if(signed())sync();ui()}).catch(e=>msg(say(e)))}
  $('bCloud').onclick=open;$('clClose').onclick=()=>{$('mCl').hidden=true};
  $('clGo').onclick=()=>lock($('clGo'),async()=>{const p=mod.signIn(S.lang);await p;mark(true);ui();await sync(true);renderHome();if(!err)msg(T('Hazır! Kaydın artık hesabında 🌱','완료! 이제 기록이 계정에 저장돼요 🌱'))});
  $('clNow').onclick=()=>lock($('clNow'),()=>sync(true));
