@@ -1199,7 +1199,7 @@ function renderFeedback(){
  $('fWord').textContent=e.ko;$('fWord').insertAdjacentHTML('beforeend',numTag(e));$('fMean').textContent=e.tr;
  const w=e.parent||e;
  $('fPairs').innerHTML=(w.lit&&!state.offerBonus?`<span class="note">(${esc(w.lit)}) → ${esc(w.tr)}</span>`:'')+(w.note&&!state.offerBonus?`<span class="note">${esc(w.note)}</span>`:'')+(!state.offerBonus?w.pairs:[]).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('');
- $('fMine').hidden=!state.chosen;if(state.chosen)$('fMine').textContent=t('mine')+state.chosen.tr;
+ $('fMine').hidden=!state.chosen;if(state.chosen){const c=state.chosen,ck=sayText(c.parent||c)||c.ko;$('fMine').innerHTML=`${esc(t('mine'))}<b>${esc(c.tr)}</b> = <button type="button" class="fmko" data-say="${esc(ck)}">🔊 ${esc(c.ko)}</button>`;const bt=$('fMine').querySelector('.fmko');if(bt)bt.onclick=ev=>{ev.stopPropagation();speak(bt.dataset.say,true)}}
  $('fNote').textContent=state.offerBonus?t('askBonus'):correct?t('sayIt'):'';
  const last=state.index===state.queue.length-1;
  $('fNext').textContent=state.offerBonus?t('bonusBtn'):last?t('seeRes'):t('next');
@@ -2557,6 +2557,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.51','2026-12-18',{tr:['Testte yanlış seçtiğin cevabın hangi Korece kelime olduğu gösteriliyor (dokun, dinle)'],ko:['퀴즈에서 틀리게 고른 답이 어떤 한국어 단어의 뜻인지 보여 줘요 (누르면 들려요)']},425],
 ['10.50','2026-12-18',{tr:['İlerlemeyi sıfırla kuponu da kaldırır; kişisel kuponun süresi ilk kayıt gününden sayılır'],ko:['기록 초기화하면 쿠폰도 해제돼요. 개인 쿠폰 기간은 처음 등록한 날부터 계산돼요']},423],
 ['10.49','2026-12-18',{tr:['Tam paket artık TOPIK II (3.500 kelime) ve Hanca (400) içeriyor; açılan bölümlerde ⭐ Premium işareti'],ko:['전체 팩에 TOPIK Ⅱ(3,500단어)와 한자(400자) 추가, 열린 단원에 ⭐ 프리미엄 표시']},422],
 ['10.48','2026-12-18',{tr:['Kupon kodu: DG- hazır, sadece 10 harf/rakam yaz; tire ve büyük harf kendiliğinden'],ko:['쿠폰 입력: DG-는 미리 들어가 있고 10자만 입력, 하이픈·대문자 자동']},421],
@@ -3061,7 +3062,7 @@ async function premAudio(v,h,t){if(!window.PREM||!window.PREM_K)return null;cons
  let ix;try{ix=await PAZ.get(ck)}catch(e){return null}if(!ix||!Object.prototype.hasOwnProperty.call(ix,t))return null;
  const bk=ck+'.b';if(!PAZ.has(bk)){const q=dec('p/a/'+bk);PAZ.set(bk,q);q.catch(()=>PAZ.delete(bk));while(PAZ.size>40)PAZ.delete(PAZ.keys().next().value)}
  let buf;try{buf=await PAZ.get(bk)}catch(e){return null}const[o,n]=ix[t];return new Blob([buf.slice(o,o+n)],{type:'audio/mpeg'})}
-const CLOUD_URL='./cloud.js?v=424';
+const CLOUD_URL='./cloud.js?v=425';
 const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
  // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
  const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:APPLE&&!noKoVoice()?'':AZV[0][0],on=()=>!!cur();
