@@ -2298,7 +2298,7 @@ $('nameSet').addEventListener('input',e=>{S.name=e.target.value.trim();S.named=t
 $('bSet').onclick=()=>{renderSettings();$('mSet').hidden=false};
 $('bSetOk').onclick=()=>{$('mSet').hidden=true;if(nameIntro)setTimeout(()=>cheer(),350)};
 $('bReset').onclick=()=>{
- if(!confirm(L2('Tüm ilerlemen (seviye, kelimeler, besin) sıfırlanacak. Emin misin?','레벨, 단어, 양분 기록이 모두 초기화돼요. 정말 초기화할까요?')))return;DBK.put(true);
+ if(!confirm(L2('Tüm ilerlemen (seviye, kelimeler, besin) sıfırlanacak. Emin misin?','레벨, 단어, 양분 기록이 모두 초기화돼요. 정말 초기화할까요?')))return;DBK.put(true);try{localStorage.removeItem('dgPrem')}catch(e){}window.PREM=null;window.PREM_K=null;
  Object.assign(S,{xp:0,level:1,pet:'',route:'',branch:'',mem:{},retry:[],best:0,
   // günün sorusu, 덩이맨, seri, günlük hedef, çalışma günleri/süresi ve tekrar takvimi de sıfırlanır (hedef ayarı korunur)
   gq:null,gqn:0,gqp:0,hm:null,hmw:0,days:[],dd:{d:dayNo(),n:0},act:[],tsec:0,since:dayNo(),rq:{},wiped:1,
@@ -2555,6 +2555,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.50','2026-12-18',{tr:['İlerlemeyi sıfırla kuponu da kaldırır; kişisel kuponun süresi ilk kayıt gününden sayılır'],ko:['기록 초기화하면 쿠폰도 해제돼요. 개인 쿠폰 기간은 처음 등록한 날부터 계산돼요']},423],
 ['10.49','2026-12-18',{tr:['Tam paket artık TOPIK II (3.500 kelime) ve Hanca (400) içeriyor; açılan bölümlerde ⭐ Premium işareti'],ko:['전체 팩에 TOPIK Ⅱ(3,500단어)와 한자(400자) 추가, 열린 단원에 ⭐ 프리미엄 표시']},422],
 ['10.48','2026-12-18',{tr:['Kupon kodu: DG- hazır, sadece 10 harf/rakam yaz; tire ve büyük harf kendiliğinden'],ko:['쿠폰 입력: DG-는 미리 들어가 있고 10자만 입력, 하이픈·대문자 자동']},421],
 ['10.47','2026-12-18',{tr:['Atasözleri 76–150: Aslı Hoca’nın düzeltmeleri eklendi (tam paket)'],ko:['속담 76–150: 아슬르 선생님 검수 반영 (전체 팩)']},420],
@@ -3058,7 +3059,7 @@ async function premAudio(v,h,t){if(!window.PREM||!window.PREM_K)return null;cons
  let ix;try{ix=await PAZ.get(ck)}catch(e){return null}if(!ix||!Object.prototype.hasOwnProperty.call(ix,t))return null;
  const bk=ck+'.b';if(!PAZ.has(bk)){const q=dec('p/a/'+bk);PAZ.set(bk,q);q.catch(()=>PAZ.delete(bk));while(PAZ.size>40)PAZ.delete(PAZ.keys().next().value)}
  let buf;try{buf=await PAZ.get(bk)}catch(e){return null}const[o,n]=ix[t];return new Blob([buf.slice(o,o+n)],{type:'audio/mpeg'})}
-const CLOUD_URL='./cloud.js?v=418';
+const CLOUD_URL='./cloud.js?v=423';
 const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
  // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
  const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:APPLE&&!noKoVoice()?'':AZV[0][0],on=()=>!!cur();
@@ -3297,11 +3298,11 @@ const CP=(()=>{
   const kek=await sub.deriveKey({name:'PBKDF2',salt:enc.encode(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   let meta=null;for(const w of K.k){const x=b64(w);try{meta=JSON.parse(new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:x.slice(0,12)},kek,x.slice(12))));break}catch(e){}}
   if(!meta)throw new Error('bad');
-  if(meta.t==='c'){const m=await import(CLOUD_URL);if(!m.user())throw new Error('login');const id=Array.from(new Uint8Array(await sub.digest('SHA-256',enc.encode('deongi-claim:'+c))),b=>b.toString(16).padStart(2,'0')).join('');
-   let r;try{r=await m.claimCoupon(id)}catch(e){throw new Error('net')}if(r==='taken')throw new Error('taken')}
+  let claimAt=0;if(meta.t==='c'&&!meta.x){const m=await import(CLOUD_URL);if(!m.user())throw new Error('login');const id=Array.from(new Uint8Array(await sub.digest('SHA-256',enc.encode('deongi-claim:'+c))),b=>b.toString(16).padStart(2,'0')).join('');
+   let r;try{r=await m.claimCoupon(id)}catch(e){throw new Error('net')}if(r.r==='taken')throw new Error('taken');claimAt=r.at||0}
   const ck=await sub.importKey('raw',b64(meta.k),'AES-GCM',false,['decrypt']);
   const data=new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:bin.slice(0,12)},ck,bin.slice(12)));
-  const prev=info();let exp=meta.t==='a'?new Date(meta.u+'T23:59:59').getTime():Date.now()+meta.d*864e5;
+  const prev=info();let exp=meta.t==='a'?new Date(meta.u+'T23:59:59').getTime():(claimAt||Date.now())+meta.d*864e5;
   if(prev&&prev.code===c&&prev.exp)exp=Math.min(exp,prev.exp);
   if(exp<=Date.now())throw new Error('exp');
   localStorage.setItem('dgPrem',JSON.stringify({code:c,t:meta.t,at:prev&&prev.code===c?prev.at:Date.now(),exp,k:meta.k,data}));

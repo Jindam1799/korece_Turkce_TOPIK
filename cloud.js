@@ -19,5 +19,6 @@ export async function removeAccount(){let u=auth.currentUser;if(!u)throw new Err
  u=auth.currentUser;await Promise.all(GAMES.map(g=>F.deleteDoc(ref(u.uid,g))));await A.deleteUser(u)}
 // 쿠폰 1개 = Google 계정 1개: coupons/{id} 문서에 처음 등록한 계정을 적는다 (규칙: 만들기만 가능, 수정·삭제 불가)
 export async function claimCoupon(id){const u=auth.currentUser;if(!u)throw new Error('signed-out');const r=F.doc(db,'coupons',id);
- const s=await F.getDoc(r);if(s.exists())return s.data().uid===u.uid?'mine':'taken';
- try{await F.setDoc(r,{uid:u.uid,at:F.serverTimestamp()});return 'new'}catch(e){const s2=await F.getDoc(r);if(s2.exists())return s2.data().uid===u.uid?'mine':'taken';throw e}}
+ const look=s=>{const d=s.data()||{},at=d.at&&d.at.toMillis?d.at.toMillis():0;return{r:d.uid===u.uid?'mine':'taken',at}};
+ const s=await F.getDoc(r);if(s.exists())return look(s);
+ try{await F.setDoc(r,{uid:u.uid,at:F.serverTimestamp()});return{r:'new',at:Date.now()}}catch(e){const s2=await F.getDoc(r);if(s2.exists())return look(s2);throw e}}
