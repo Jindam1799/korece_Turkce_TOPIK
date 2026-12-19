@@ -1574,7 +1574,7 @@ return{
 if(window.PREM&&PREM.pics)for(const k in PREM.pics)if(!SOKPIC[k])SOKPIC[k]=PREM.pics[k];
 // 프리미엄 그림은 따로 받아서(p/pics.bin: gzip+AES) 메모리에만 둔다 — 기기 저장공간을 차지하지 않게
 if(window.PREM_K&&typeof DecompressionStream!=='undefined')(async()=>{try{const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),x=new Uint8Array(await (await fetch('p/pics.bin')).arrayBuffer()),k=await crypto.subtle.importKey('raw',u(PREM_K),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12)),P=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text());for(const n in P)SOKPIC[n]=P[n];window.PREM_PICS=1}catch(e){}})();
-// ---------- 문법 (Dilbilgisi) mini oyunları — Aslıhan Erdoğan'ın dilbilgisi notlarına göre; ilk 3 yapı ücretsiz ----------
+// ---------- 문법 (Dilbilgisi) mini oyunları — Jindam Wonju Kim ve Aslıhan Erdoğan birlikte hazırladı; ilk 3 yapı ücretsiz ----------
 // token: '~' ile başlayan parça önceki kelimeye bitişik yazılır. Hedef ek (t) ders başına belirlenir.
 const GR_J=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172?c%28:0};
 const GR_LV=[['A1',43,'이/가 아니다 · 에 있다 · 을/를 · -고 싶다 · -(으)ㄹ 거예요'],['A2',38,'-아/어 보다 · -는 것 같다 · -(으)ㄹ게요 · -지 말다'],['B1',43,'-잖아요 · -기 위해서 · -나 보다 · -더라고요'],['B2',40,'-(으)ㄹ까 봐 · -자마자 · -는 데다가 · 피동사'],['C1-C2',70,'-기 마련이다 · -고 말다 · -는 바람에 · -(으)ㄹ 리가 없다']];
@@ -1646,7 +1646,7 @@ function grIntro(){const g=GR.g,ko=S.lang==='ko',st=(S.gram&&S.gram[g.id])||{};G
   ${g.tip?`<p class="grtip">${ko?g.tip.ko:g.tip.tr}</p>`:''}</div>
   <button class="primary grgo" type="button" data-gm="mix">🎲 ${L2('Karışık 10 soru','섞어서 10문제')}<small>${st.b!=null?L2('En iyi: ','최고: ')+st.b+'/10':L2('Yıldız topla','별을 모아 보세요')}</small></button>
   <div class="grmodes">${g.sp?md('sp','⚡',L2('Hızlı tur','스피드 게임'),L2('30 saniye, ek seç','30초 안에 조사 고르기')):''}${md('bl','🧩',L2('Boşluğu doldur','빈칸 채우기'),L2('Doğru eki bul','알맞은 말 찾기'))}${md('bd','🧱',L2('Cümle kur','문장 만들기'),L2('Blokları sırala','블록을 순서대로'))}${md('ox','⭕',L2('Doğru mu?','맞을까요?'),L2('Hatayı yakala','틀린 문장 찾기'))}</div>
-  <p class="grcred">${L2('Aslıhan Erdoğan’ın dilbilgisi notlarına göre hazırlandı','에르도안 아슬르한 선생님의 문법 노트를 바탕으로 만들었어요')}</p>`;
+  <p class="grcred">${L2('Hazırlayanlar: Jindam Wonju Kim ve Aslıhan Erdoğan','Jindam Wonju Kim · Aslıhan Erdoğan 함께 만들었어요')}</p>`;
  grBox().scrollTop=0}
 function grStart(mode){const g=GR.g;GR.mode=mode;GR.i=0;GR.ok=0;GR.lock=false;GR.combo=0;
  if(mode==='sp'){GR.sp={t:30,sc:0,best:((S.gram||{})[g.id]||{}).sp||0};GR.q=grQ(g,'sp');grSpeed();clearInterval(GR.tm);GR.tm=setInterval(()=>{if(!GR||GR.mode!=='sp'){return}GR.sp.t-=.1;if(GR.sp.t<=0){GR.sp.t=0;grSpeedEnd()}else grSpBar()},100);return}
@@ -1709,7 +1709,7 @@ function grTab(){const ko=S.lang==='ko',st=S.gram||{};
   ${[['A1–A2',/^A/],['B1–B2',/^B/],['C1–C2',/^C/]].map(([nm,rx])=>{const L=GR_LV.filter(l=>rx.test(l[0])),tot=L.reduce((a,l)=>a+l[1],0),free=nm[0]==='A';
    return `<div class="grgrp${GR_OPEN[nm[0]]?' open':''}" data-grg="${nm[0]}"><button type="button" class="msec grsec" aria-expanded="${!!GR_OPEN[nm[0]]}"><b>${nm}</b> · ${tot} ${L2('yapı','개')}<i class="grcv"></i></button><div class="grgbody">${free?`<p class="grfree">${window.PREM?'⭐ '+L2('Premium açık · '+GRAM.length+' yapı','프리미엄 · 문법 '+GRAM.length+'개'):'🆓 '+L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>`:''}<div class="mlist">${L.map(l=>{const n=GR_LV.indexOf(l)?l[1]:l[1]-GRAM.length;return `<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${n} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`}).join('')}</div></div></div>`}).join('')}
   <p class="grsoon">${window.PREM?'⭐ '+L2('A1 dilbilgisi açık · kalan yapılar yakında','A1 문법 열림 · 나머지는 곧 공개'):'🎁 '+L2('Kuponun var mı? Tam paketi aç','쿠폰이 있나요? 전체 팩 열기')}</p>
-  <p class="grcred">${L2('Aslıhan Erdoğan’ın dilbilgisi notlarına göre','에르도안 아슬르한 선생님의 문법 노트 기반')}</p>`}
+  <p class="grcred">${L2('Jindam Wonju Kim ve Aslıhan Erdoğan','Jindam Wonju Kim · Aslıhan Erdoğan')}</p>`}
 // ---------- 🐱 지붕 고양이 (Çatı Kedisi): 이스탄불 지붕 횡스크롤 러너 + 단어 고르기 ----------
 const CR={on:false};
 function crTier(id){const L=lvById(id);return(L?L.words:[]).filter(w=>!w.parent&&w.ko.length<=6&&w.tr&&w.tr.length<=40)}
@@ -2559,6 +2559,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.56','2026-12-19',{tr:['Dilbilgisi: hazırlayanlar Jindam Wonju Kim ve Aslıhan Erdoğan'],ko:['문법: 만든 사람 Jindam Wonju Kim · Aslıhan Erdoğan']},430],
 ['10.55','2026-12-19',{tr:['Sıfırlamadan sonra kupon içeriği hemen kapanıyor (uygulama yeniden yüklenir)'],ko:['초기화하면 쿠폰 콘텐츠가 바로 잠겨요 (앱 새로고침)']},429],
 ['10.54','2026-12-19',{tr:['TOPIK Ⅰ: ilk 500 kelime ücretsiz, tam liste (2000) Premium/kupon ile.'],ko:['TOPIK Ⅰ: 처음 500단어 무료, 전체(2000개)는 프리미엄·쿠폰으로.']},428],
 ['10.53','2026-12-18',{tr:['Premium resimler artık ayrı yükleniyor: telefonda daha az yer kaplar, uygulama daha hızlı açılır.'],ko:['프리미엄 그림을 따로 불러와요: 폰 저장공간을 덜 쓰고 앱이 더 빨리 열려요.']},427],
