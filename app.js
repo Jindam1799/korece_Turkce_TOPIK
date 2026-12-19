@@ -2302,13 +2302,13 @@ $('nameSet').addEventListener('input',e=>{S.name=e.target.value.trim();S.named=t
 $('bSet').onclick=()=>{renderSettings();$('mSet').hidden=false};
 $('bSetOk').onclick=()=>{$('mSet').hidden=true;if(nameIntro)setTimeout(()=>cheer(),350)};
 $('bReset').onclick=()=>{
- if(!confirm(L2('Tüm ilerlemen (seviye, kelimeler, besin) sıfırlanacak. Emin misin?','레벨, 단어, 양분 기록이 모두 초기화돼요. 정말 초기화할까요?')))return;DBK.put(true);try{localStorage.removeItem('dgPrem')}catch(e){}window.PREM=null;window.PREM_K=null;
+ if(!confirm(L2('Tüm ilerlemen (seviye, kelimeler, besin) sıfırlanacak. Emin misin?','레벨, 단어, 양분 기록이 모두 초기화돼요. 정말 초기화할까요?')))return;const hadP=!!(window.PREM||window.PREM_K);DBK.put(true);try{localStorage.removeItem('dgPrem')}catch(e){}window.PREM=null;window.PREM_K=null;
  Object.assign(S,{xp:0,level:1,pet:'',route:'',branch:'',mem:{},retry:[],best:0,
   // günün sorusu, 덩이맨, seri, günlük hedef, çalışma günleri/süresi ve tekrar takvimi de sıfırlanır (hedef ayarı korunur)
   gq:null,gqn:0,gqp:0,hm:null,hmw:0,days:[],dd:{d:dayNo(),n:0},act:[],tsec:0,since:dayNo(),rq:{},wiped:1,
    // yol da baştan: seviye ve hedef yeniden seçilir
    path:null,pathI:0,pathAsked:0,pathDay:0,pathRun:null,rtnDay:0,obH:0,obDay:0});goalJust=false;
- save();$('mSet').hidden=true;renderHome();try{CATS.mount($('scene'),2,$('mascot'))}catch(e){}setTimeout(()=>{try{ONB.pick()}catch(e){}},400)};
+ save();$('mSet').hidden=true;if(hadP){location.reload();return}renderHome();try{CATS.mount($('scene'),2,$('mascot'))}catch(e){}setTimeout(()=>{try{ONB.pick()}catch(e){}},400)};
 
 // ---------- iletişim bağlantıları ----------
 function chromeURL(u){return /Android/i.test(navigator.userAgent)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end':u}
@@ -2559,6 +2559,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.55','2026-12-19',{tr:['Sıfırlamadan sonra kupon içeriği hemen kapanıyor (uygulama yeniden yüklenir)'],ko:['초기화하면 쿠폰 콘텐츠가 바로 잠겨요 (앱 새로고침)']},429],
 ['10.54','2026-12-19',{tr:['TOPIK Ⅰ: ilk 500 kelime ücretsiz, tam liste (2000) Premium/kupon ile.'],ko:['TOPIK Ⅰ: 처음 500단어 무료, 전체(2000개)는 프리미엄·쿠폰으로.']},428],
 ['10.53','2026-12-18',{tr:['Premium resimler artık ayrı yükleniyor: telefonda daha az yer kaplar, uygulama daha hızlı açılır.'],ko:['프리미엄 그림을 따로 불러와요: 폰 저장공간을 덜 쓰고 앱이 더 빨리 열려요.']},427],
 ['10.52','2026-12-18',{tr:['Google ile girişte gizlilik onay kutusu eklendi.','Kupon girerken önce giriş ekranı açılır.'],ko:['Google 로그인 전에 개인정보 동의 체크가 생겼어요.','쿠폰을 넣을 때 로그인 화면이 먼저 열려요.']},426],
