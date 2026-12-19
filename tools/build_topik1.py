@@ -53,6 +53,7 @@ for w in order:
     if w in TR and w in known: tr=TR[w]  # elle verilen anlam önceliklidir
     pr=PAIRS.get(w,pr)
     out.append(f'{w}|{tr}|{pr}' if pr else f'{w}|{tr}')
+# NOT: tam liste deongi_premium/src/full/topik1.js; data/topik1.js yalnızca ilk 500 (elle bölündü).
 js="/* TOPIK Ⅰ kelimeleri (1671). Anlamların bir kısmı Aslı'nın kontrol ettiği seviyelerden alınmıştır.\n   tools/build_topik1.py ile üretilir — elle düzenlemeyin. */\n(window.LEVELS=window.LEVELS||[]).push({id:'TOPIK1',name:'TOPIK Ⅰ',nameKo:'TOPIK Ⅰ',text:`\n"+'\n'.join(out)+"\n`});\n"
 open(P('data/topik1.js'),'w',encoding='utf-8').write(js)
 print(len(words),'kelime ·',n_known,'mevcut anlam ·',sum(1 for l in out if l.count('|')>=2),'eş kelimeli')
