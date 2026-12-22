@@ -331,7 +331,7 @@ async function makeShareCard(kind){
  try{await document.fonts.ready}catch(e){}
  const F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',ST=kind==='me'?1186:1352,SH=ST+80;// ST: alt yaprağın üst kenarı
  g.fillStyle='#bfe2f2';g.fillRect(0,0,W,H);
- try{const bg=await svgImg(DSC.istSVG(sceneMode).trim(),W,SH);g.drawImage(bg,0,0,W,SH)}catch(e){}
+ try{const bg=await svgImg((DSC.istSVG0||DSC.istSVG)(sceneMode).trim(),W,SH);g.drawImage(bg,0,0,W,SH)}catch(e){}
  // Deongi
  try{let a=art().trim().replace(/\sclass="[^"]*"/,'').replace(/^(<svg[^>]*>)/,'$1<style>.expression-happy,.expression-lift,.expression-land{display:none}</style>');
   // boş kenarları kırp (gerçek çizim kutusu), sonra büyük çiz
@@ -577,8 +577,8 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   raf=requestAnimationFrame(loop)}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&host&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}});
  return{mount,knock}})();
-let sceneMode=DSC.istMode();$('scene').innerHTML=DSC.istSVG(sceneMode);DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'));
-setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').innerHTML=DSC.istSVG(m);DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'))}},120000);
+let sceneMode=DSC.istMode();$('scene').innerHTML=(DSC.istSVG0||DSC.istSVG)(sceneMode);DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'));
+setInterval(()=>{const m=DSC.istMode();if(m!==sceneMode){sceneMode=m;$('scene').innerHTML=(DSC.istSVG0||DSC.istSVG)(m);DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'))}},120000);
 
 // ---------- ana sayfa ----------
 const curLevel=()=>lvById(S.lv);
@@ -1725,7 +1725,7 @@ function crSky(g,W,H){if(!CR.bgSky||CR.bgSky.w!==W||CR.bgSky.h!==H){const c=docu
   x.fillStyle='#fff6d6';x.beginPath();x.arc(mx,my,mr,0,7);x.fill();x.fillStyle='#e8dcb0';x.globalAlpha=.5;x.beginPath();x.arc(mx-mr*.3,my-mr*.2,mr*.18,0,7);x.arc(mx+mr*.25,my+mr*.3,mr*.12,0,7);x.fill();x.globalAlpha=1;
   // clouds
   x.fillStyle='#f6b9a0';x.globalAlpha=.35;for(let i=0;i<5;i++){const cx=(i*W*.27+40)%W,cy=H*(.3+.06*(i%3));x.beginPath();x.ellipse(cx,cy,W*.09,H*.018,0,0,7);x.ellipse(cx+W*.05,cy-H*.012,W*.06,H*.016,0,0,7);x.fill()}x.globalAlpha=1;
-  c.w=W;c.h=H;CR.bgSky=c}
+  if(window.PC)PC.bake(c,{line:.2,st:.62,k:2.9,wob:.7});c.w=W;c.h=H;CR.bgSky=c}
  g.drawImage(CR.bgSky,0,0)}
 // uzak katman: cami siluetleri, Galata Kulesi, Boğaz ve köprü (bir kez çizilip kaydırılır)
 function crFar(H,s){const TW=Math.round(1400*s),c=document.createElement('canvas');c.width=TW;c.height=H;const x=c.getContext('2d'),base=H*.6;
@@ -1847,6 +1847,7 @@ function crDeongiAt(g,X,Y,s,txt,bal){const now=performance.now()/1000,OL='#6b4a2
  const k=.72*s,hop=cheer?-Math.abs(Math.sin(now*9))*6*s:0,sq=1+Math.sin(now*4.4)*.025;
  g.save();g.translate(0,hop);g.rotate(Math.sin(now*2.2)*.05);g.scale(k/sq,k*sq);g.translate(-90,-188);
  g.fillStyle='#8a6a40';g.fill(SP.o);g.fillStyle='#b89360';g.fill(SP.i);g.globalAlpha=.8;g.fillStyle='#d4b383';g.fill(SP.h);g.globalAlpha=1;
+ if(window.PC){g.save();g.clip(SP.i);crHatch(g,40,90,100,100,1/k);g.restore()}
  g.lineCap='round';g.strokeStyle='#ead3a8';g.lineWidth=4;g.stroke(SP.sm);g.globalAlpha=.6;g.strokeStyle='#8a6a40';g.lineWidth=1.6;g.stroke(SP.ln);g.globalAlpha=1;
  const blink=(now+X*.01)%4<.13,ink='#38442d';
  if(cheer){g.globalAlpha=.8;g.fillStyle='#eaa28d';g.beginPath();g.ellipse(71,153,6,3.5,0,0,7);g.ellipse(109,153,6,3.5,0,0,7);g.fill();g.globalAlpha=1}
@@ -1924,8 +1925,13 @@ function crDeongi(g,s){const ko=S.lang==='ko',X0=CR.W*.55-CR.cam,Y0=CR.H*.66-6*s
   const bob=CR.dCheer>0&&r.st.done?Math.abs(Math.sin(now*14))*-10*s:CR.dSad>0&&r.st.done?Math.sin(now*30)*2*s:0;
   crDeongiAt(g,dx,dy+4*s+bob,s*1.1,txt,false)}
  }
-function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
- if(!CR.far||CR.farH!==H){CR.far=crFar(H,s);CR.mid=crMid(H,s);CR.farH=H}
+// 색연필 결: 건물과 고양이에 얹는 반투명 타일 (그림에 붙어서 같이 움직여요)
+function crHatch(g,x,y,w,h,z){if(!window.PC||CR.pcSlow)return;if(!z){const L=Math.max(0,-x-40);x+=L-(L%317);w=Math.min(w-(L-(L%317)),CR.W+400)}const c=PC.hatch(),p=CR.pcPat||(CR.pcPat=g.createPattern(c,'repeat'));g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x,y);if(z)g.scale(z*.6,z*.6);else g.scale(.62,.62);g.fillStyle=p;const q=z?z*.6:.62;g.fillRect(0,0,w/q,h/q);g.restore()}
+function crCatPC(g,s,c){if(!window.PC){crCat(g,0,0,s,c);return}const d=Math.min(2,devicePixelRatio||1)*1.2,z=Math.ceil(170*s),o=CR.catCv||(CR.catCv=document.createElement('canvas')),n=Math.ceil(z*d);if(o.width!==n)o.width=o.height=n;const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,n,n);x.setTransform(d,0,0,d,n/2,n*.74);crCat(x,0,0,s,c);x.globalCompositeOperation='source-atop';x.setTransform(1,0,0,1,0,0);x.scale(.62*d,.62*d);x.fillStyle=CR.pcPat||(CR.pcPat=x.createPattern(PC.hatch(),'repeat'));x.fillRect(0,0,n,n);x.globalCompositeOperation='source-over';g.drawImage(o,-z/2,-z*.74,z,z)}
+function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;
+ // 느린 기기에서는 건물 결을 자동으로 빼요
+ {const t=performance.now(),d=t-(CR.pcT||t);CR.pcT=t;if(d>0&&d<200){CR.pcA=(CR.pcA||17)*.97+d*.03;if(CR.pcA>30)CR.pcSlow=true}}crSky(g,W,H);
+ if(!CR.far||CR.farH!==H){CR.far=crFar(H,s);CR.mid=crMid(H,s);if(window.PC){PC.bake(CR.far,{st:.7,k:2.7,wob:.8});PC.bake(CR.mid,{st:.8,k:2.5,wob:.9})}CR.farH=H}
  crLayer(g,CR.far,CR.cam*.12,W,0);
  // uçan martılar
  const now=performance.now()/1000;g.strokeStyle='#1f2a5a';g.lineWidth=1.6;for(let i=0;i<4;i++){const bx=((i*311-CR.cam*.22-now*30*(1+i*.2))%(W+200)+W+200)%(W+200)-100,by=H*(.22+i*.06)+Math.sin(now*2+i)*6,f=Math.sin(now*8+i*2)*5*s;g.beginPath();g.moveTo(bx-9*s,by-f);g.quadraticCurveTo(bx-4*s,by-4*s,bx,by);g.quadraticCurveTo(bx+4*s,by-4*s,bx+9*s,by-f);g.stroke()}
@@ -1935,7 +1941,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
  const want=CR.quiz&&!CR.quiz.done?1.12:1;CR.zoom=(CR.zoom||1)+(want-(CR.zoom||1))*.08;const c=CR.cat,cx=c.x,cy=c.y-30*s;
  if(CR.shake>0){g.translate((Math.random()-.5)*10*s*CR.shake*3,(Math.random()-.5)*10*s*CR.shake*3)}
  g.translate(cx,cy);g.scale(CR.zoom,CR.zoom);g.translate(-cx,-cy);
- for(const r of CR.roofs){const X=r.x-CR.cam;if(X>W+40||X+r.w<-40)continue;crBuilding(g,r,X,H,s)}
+ for(const r of CR.roofs){const X=r.x-CR.cam;if(X>W+40||X+r.w<-40)continue;crBuilding(g,r,X,H,s);crHatch(g,X,r.y,r.w,H-r.y)}
  for(const p of CR.pfx){if(p.k!=='smoke')continue;const a=1-p.t/p.life;g.fillStyle=`rgba(220,215,235,${a*.45})`;g.beginPath();g.arc(p.x-CR.cam,p.y,p.r*(1+p.t*1.6),0,7);g.fill()}
  crDeongi(g,s);
  // hız çizgileri
@@ -1946,7 +1952,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;crSky(g,W,H);
  // kedi: squash & stretch, kenarda sallanma, düşerken dönme
  g.save();g.translate(cx,c.y-6*s);let sx=1,sy=1;if(c.sq>0){sx=1+c.sq*.5;sy=1-c.sq*.5}else if(c.sq<0){sx=1+c.sq*.4;sy=1-c.sq*.6}else if(!c.gr){const st=Math.max(-1,Math.min(1,-c.vy/(CR.jv||1)));sy=1+st*.08;sx=1-st*.06}
  if(c.teeter>0){const t=(1-c.teeter)*1.1,an=-.42*Math.exp(-3.2*t)*Math.cos(9*t),px=16*s;g.translate(px,6*s);g.rotate(an);g.translate(-px,-6*s)}if(c.flip>0){const p=1-c.flip/.7,e=p<.5?2*p*p:1-2*(1-p)*(1-p);g.translate(0,-22*s);g.rotate(-e*Math.PI*2);g.translate(0,22*s)}if(c.dead){g.translate(0,-20*s);g.rotate(c.rot);g.translate(0,20*s)}
- g.scale(sx,sy);crCat(g,0,0,s,c);g.restore();
+ g.scale(sx,sy);crCatPC(g,s,c);g.restore();
  
  for(const p of CR.pfx){if(p.k==='peb'){g.fillStyle='#6b4a3a';g.fillRect(p.x-CR.cam-p.r,p.y-p.r,p.r*2,p.r*2)}
   else if(p.k==='phew'){const a=Math.min(1,(1-p.t/p.life)*2.2),sc=p.t<.15?.4+p.t/.15*.75:1.15-Math.min(.15,(p.t-.15)*.6);g.save();g.globalAlpha=a;g.translate(p.x-CR.cam,p.y);g.scale(sc,sc);g.font=`900 ${Math.max(18,24*s)}px "Nunito","Noto Sans KR",sans-serif`;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#2b2018';g.fillStyle='#fff3c4';const T=S.lang==='ko'?'휴~ 간신히!':'Az kalsın!';g.strokeText(T,0,0);g.fillText(T,0,0);g.restore()}
@@ -3115,7 +3121,7 @@ renderNotices();
 S.level=Math.max(S.level,levelOf(S.xp));
 applyLang();
 
-$('iScene').innerHTML=DSC.istSVG('auto');DSC.istFit($('iScene'));$('iMascot').innerHTML=art();
+$('iScene').innerHTML=(DSC.istSVG0||DSC.istSVG)('auto');DSC.istFit($('iScene'));$('iMascot').innerHTML=art();
 /* ── 오프닝 안내 (덩이의 소개) ── */
 const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla!", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩이</b>'ye hoş geldiniz!", "jump"], ["wonju", "<b>덩이</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık.", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩이</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작!", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "여러분 안녕하세요. <b>덩이</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩이</b>는 튀르키예에 살면서 한국어 공부에 마음을 쏟는 모든 분들을 위해 제가 만든 한국어 학습 앱입니다.", "wave"], ["roof", "<b>한국어 공부 여정에 필요한 모든 것을 한곳에 넣었습니다.</b> 이 모토로 출발해서 앱의 내용을 학습 목적에 따라 나눴어요.", "squish"], ["levels", "한국어를 처음 시작하거나 취미로 배우는 분들을 위해 <b>A1, A2, B1, B2, C1, C2</b> 단어를 준비했습니다.", "bounce"], ["topik", "TOPIK을 준비하거나 한국에서 공부하고 일하고 싶은 분들을 위해 <b>TOPIK Ⅰ</b>과 <b>TOPIK Ⅱ</b> 단어를 만들었어요.", "jump"], ["hanja", "고급 한국어를 배우고 TOPIK Ⅱ 5, 6급을 목표로 하는 분들을 위해 <b>한자</b> 공부도 넣었습니다.", "wiggle"], ["grow", "게다가 내용은 계속 업데이트될 거고요. 날마다 저희가 개선하고 수정하고 있습니다.", "spin"], ["all", "한국어 공부에 필요한 이렇게 풍부한 내용을 한곳에서 보기가 쉽지 않거든요. 특히 튀르키예어로 된 자료는 많이 없을 거예요.", "wave"], ["end", "자, 이제 여러분이 한국어 탐험을 할 차례입니다. 한국어 여정의 친구가 되어 드리겠습니다. <b>덩이!</b>", "spin"]]}};
 let gdLang=null;
@@ -3780,7 +3786,7 @@ let HMA=null;
 function hmSceneSVG(){
  const bal=HMB.map(([x,y],i)=>`<g class="hmbal" data-b="${i}" style="animation-delay:${(-i*.37).toFixed(2)}s"><path d="M${x} ${y+17}Q${x*.55} ${y*.45+12} 0 0" stroke="#4b5a72" stroke-width="1.3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.6"/><path d="M${x-3} ${y+17}l3 5 3-5z" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.2"/><ellipse cx="${x-5}" cy="${y-7}" rx="4" ry="6" fill="#fff" opacity=".5"/></g>`).join('');
  const deo=art(1,'','','').replace(/viewBox="[^"]*"/,'viewBox="58 116 66 82"').replace(/^<svg/,'<svg x="-36" y="38" width="72" height="90"');
- const ist=DSC.istSVG(sceneMode).trim().replace(/^<svg[^>]*>/,'<svg id="hmIst" x="-150" y="-40" width="600" height="420" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">');
+ const ist=(DSC.istSVG0||DSC.istSVG)(sceneMode).trim().replace(/^<svg[^>]*>/,'<svg id="hmIst" x="-150" y="-40" width="600" height="420" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">');
  const sweat=[[-30,62],[33,58],[-38,82],[40,80],[-24,46],[28,44]].map(([x,y],i)=>`<path class="hmsw" data-s="${i}" d="M${x} ${y}c-3 5 -5 8 -5 11a5 5 0 0 0 10 0c0 -3 -2 -6 -5 -11z" fill="#7cc8f2" stroke="#2f7fb8" stroke-width="1.2" style="animation-delay:${(i*.23).toFixed(2)}s"/>`).join('');
  return `<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" class="hmsvg" aria-hidden="true">
   <defs><linearGradient id="hmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3ec"/><stop offset=".75" stop-color="#d6eef9"/></linearGradient></defs>
