@@ -69,9 +69,9 @@ function walk(n,svg){let runN=[];const flush=()=>{swap(runN,svg);runN=[]};for(co
 const done=new WeakSet();
 /* 색연필로 바꿀 그림: 덩이·식물 친구, 인물, 단어 그림, 덩이맨 소품 */
 function todo(svg){return svg.closest('[data-pc],#cPic,#yPic,#qPic,#daily,.ytbtn')||svg.querySelector('.plant-body,.pp')||svg.classList.contains('pic')||/^0 0 120 120$/.test(svg.getAttribute('viewBox')||'')&&svg.children.length>1}
-/* 색연필로 바꾸는 화면: 덩이 이야기, 애니메이션(소개·한글 레슨), 속담·사자성어 그림, 쓰기 그림 (지붕 고양이는 app.js).
-   홈·첫 화면·덩이맨·식물 도감·레벨업은 원래 그림 */
-const ZONE='#story,#guide,#onb,#cPic,#yPic,#qPic,#daily,.ytbtn,[data-pc]',OUT='#scene,#mascot,#iScene,.catov,#intro,#bScroll,#bHman,#mShare,#hman,#mBook,#mLv';
+/* 색연필로 바꾸는 화면: 덩이 이야기, 속담·사자성어 그림, 쓰기 그림 (지붕 고양이는 app.js).
+   홈·첫 화면·애니메이션·덩이맨·식물 도감·레벨업은 원래 그림 */
+const ZONE='#story,#cPic,#yPic,#qPic,#daily,.ytbtn,[data-pc]',OUT='#scene,#mascot,#iScene,.catov,#intro,#bScroll,#bHman,#mShare,#hman,#mBook,#mLv,#guide,#onb';
 const inZone=s=>s.closest&&s.closest(ZONE)&&!s.closest(OUT);
 function scan(root){if(root.nodeType===1&&root.ownerSVGElement&&root.localName!=='svg')return;const L=root.nodeType===1?(root.localName==='svg'?[root]:[]).concat([...root.querySelectorAll('svg')]):[];
  for(const s of L){if(done.has(s)||s===meas||s.closest('.ei')||!inZone(s))continue;if(s.parentNode&&s.parentNode.closest&&s.parentNode.closest('svg')&&s.parentNode.closest('svg')!==s){if(todo(s)){done.add(s);walk(s,s)}continue}
@@ -93,6 +93,8 @@ const D0=window.DSC;if(D0){const ist0=D0.istSVG,kor0=D0.koreaSVG,map0=D0.mapSVG,
  D0.koreaSVG=function(windy,extra){try{return onBg(parse(kor0(windy,'')),windy?'korea_wind':'korea',0,0,1000,700,extra||'',k=>/(^|\s)(cloud|cloudrun|gull|petal\w*)(\s|$)/.test(cls(k)))}catch(e){return kor0(windy,extra)}};
 }
 window.PC={bake,hatch,scan,on:true};
+// 이야기 배경을 미리 받아 두면 장면이 바뀔 때 빈 배경이 보이지 않아요
+setTimeout(()=>{for(const f of['ist_day','ist_dusk','ist_sunset','korea','korea_wind','map']){const i=new Image();i.decoding='async';i.src='art/'+f+'.webp';(window.PCPRE=window.PCPRE||[]).push(i)}},300);
 // 이야기 화면 아래쪽 바닥에도 같은 결을 깔아요
 function floor(){try{const s=document.createElement('style');s.textContent='.stfloor{background-image:url('+hatch().toDataURL('image/png')+')!important;background-size:300px 300px}';document.head.appendChild(s)}catch(e){}}
 const go=()=>{floor();scan(document.body);new MutationObserver(ms=>{for(const m of ms)if(m.type==='attributes'&&!m.target.hidden)later(m.target)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.localName!=='image')later(n.ownerSVGElement&&!n.isConnected?document.body:n)}).observe(document.body,{childList:true,subtree:true})};

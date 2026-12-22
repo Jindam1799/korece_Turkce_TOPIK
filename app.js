@@ -3183,7 +3183,7 @@ function gdShow(n){
 }
 function gdApplyLang(){const g=gdT();$('gdLang').innerHTML=Object.keys(GD).map(k=>`<button data-gl="${k}" class="${k===gdLang?'on':''}">${k==='ko'?'한':k.toUpperCase()}</button>`).join('');$('gdMute').textContent=S.gdMute?'🔇':'🔊';$('gdMute').hidden=!GD_VOICE[gdLang];$('gdSkip').textContent=g.ui.skip;$('gdNext').textContent=g.ui.tap;$('gdGoB').innerHTML=esc(g.ui.start)+SPROUT;$('gdDots').innerHTML=g.s.map(()=>'<i></i>').join('')}
 function openGuide(done){try{document.querySelector('#gdBub .gname').textContent='덩이'}catch(e){}
- gdDone=done||null;gdLang=GD[S.lang]?S.lang:Object.keys(GD)[0];$('gdScene').innerHTML=DSC.istSVG('auto');DSC.istFit($('gdScene'));$('gdM').innerHTML=art();gdApplyLang();$('guide').hidden=false;requestAnimationFrame(()=>$('guide').classList.add('in'));gdShow(0);
+ gdDone=done||null;gdLang=GD[S.lang]?S.lang:Object.keys(GD)[0];$('gdScene').innerHTML=(DSC.istSVG0||DSC.istSVG)('auto');DSC.istFit($('gdScene'));$('gdM').innerHTML=art();gdApplyLang();$('guide').hidden=false;requestAnimationFrame(()=>$('guide').classList.add('in'));gdShow(0);
 }
 function closeGuide(){
  if($('guide').hidden)return;clearInterval(gdTy);gdTy=null;gdStopVoice();S.guideSeen=true;save();
@@ -3443,7 +3443,7 @@ const ONB=(()=>{
  const $o=q=>$('onb').querySelector(q);
  function el(){let d=$('onb');if(d)return d;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);d=document.createElement('div');d.id='onb';d.hidden=true;
   d.innerHTML=`<div class="onbsc"><div class="onbscn"></div><div class="onbtop"><div class="onbdots"></div><button class="onbskip" data-onb="skip"></button></div><div class="onbmw"><div class="gm"></div></div><div class="onbbub"><span class="onbnm">덩이</span><span class="onbtx"></span></div></div><div class="onbpn"><div class="onbct"></div><div class="onbbtns"></div></div>`;
-  document.body.appendChild(d);d.addEventListener('click',click);try{$o('.onbscn').innerHTML=DSC.istSVG('auto');DSC.istFit($o('.onbscn'))}catch(e){}return d}
+  document.body.appendChild(d);d.addEventListener('click',click);try{$o('.onbscn').innerHTML=(DSC.istSVG0||DSC.istSVG)('auto');DSC.istFit($o('.onbscn'))}catch(e){}return d}
  const clr=()=>{tl.forEach(clearTimeout);tl=[];clearInterval(ty);ty=null};const at=(ms,f)=>tl.push(setTimeout(()=>{if(st)f()},ms));
  function anim(a){const m=$o('.gm');if(!m||!a)return;m.classList.remove('a-jump','a-spin','a-bounce','a-wiggle','a-wave');void m.offsetWidth;m.classList.add(a)}
  function talk(tr,ko,a){const h=L2(tr,ko),t=$o('.onbtx'),m=$o('.gm');clearInterval(ty);if(a)anim(a);const plain=h.replace(/<[^>]+>/g,'');let i=0;m.classList.add('talk');t.innerHTML='';
