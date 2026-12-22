@@ -283,7 +283,7 @@
 학업|öğrenim, eğitim hayatı|학업에 열중하다=öğrenime yoğunlaşmak;학업 성적=ders başarısı
 감상문|izlenim yazısı, bir eser hakkındaki duygu ve düşünceleri anlatan yazı|감상문을 쓰다=değerlendirme yazısı yazmak;독서 감상문=kitap değerlendirmesi
 심사|değerlendirme, inceleme (jüri)|서류 심사=evrak incelemesi;심사 위원=jüri üyesi
--학|-bilim, bilim dalı (ör. 경제학)|경제학=iktisat;언어학=dilbilim
+-학|-bilim, bilim dalı|경제학=iktisat;언어학=dilbilim
 깨우치다|farkına varmak, idrak etmek, kavramak|잘못을 깨우치다=hatasını idrak etmek;진리를 깨우치다=gerçeği idrak etmek
 진로|kariyer yolu, mesleki yönelim|진로를 정하다=kariyer yolunu belirlemek;진로 상담=kariyer danışmanlığı
 사교육|özel ders (okul dışı)|사교육비=özel ders masrafı;사교육에 의존하다=özel derse bağımlı olmak
@@ -921,7 +921,7 @@
 효과|etki, fayda|효과가 있다=etkili olmak;효과를 보다=fayda görmek
 논리|mantık|논리적=mantıklı;논리가 부족하다=mantığı zayıf olmak
 주시|yakından gözlemleme, dikkatle izleme|주시하다=yakından izlemek;사태를 주시하다=durumu dikkatle izlemek
-구조|yapı, düzen, sistem, kurtarmak (구조하다)|사회 구조=toplumsal yapı;인명 구조=insan kurtarma
+구조|yapı, düzen, sistem; kurtarma|사회 구조=toplumsal yapı;인명 구조=insan kurtarma
 의식|bilinç, farkındalık|의식이 바뀌다=bilinç değişmek;환경 의식=çevre bilinci
 만하다|değer olmak, yapmaya değmek|볼 만하다=görmeye değer olmak;먹을 만하다=yemeye değer olmak
 단계|aşama, evre, adım|단계를 거치다=aşamalardan geçmek;첫 단계=ilk aşama
