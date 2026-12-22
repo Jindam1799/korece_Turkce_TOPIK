@@ -1927,10 +1927,13 @@ function crDeongi(g,s){const ko=S.lang==='ko',X0=CR.W*.55-CR.cam,Y0=CR.H*.66-6*s
  }
 // 색연필 결: 건물과 고양이에 얹는 반투명 타일 (그림에 붙어서 같이 움직여요)
 function crHatch(g,x,y,w,h,z){if(!window.PC||CR.pcSlow)return;if(!z){const L=Math.max(0,-x-40);x+=L-(L%317);w=Math.min(w-(L-(L%317)),CR.W+400)}const c=PC.hatch(),p=CR.pcPat||(CR.pcPat=g.createPattern(c,'repeat'));g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x,y);if(z)g.scale(z*.6,z*.6);else g.scale(.62,.62);g.fillStyle=p;const q=z?z*.6:.62;g.fillRect(0,0,w/q,h/q);g.restore()}
+// 건물·지붕 소품·연기·빨랫줄·덩이를 한 겹에 그린 뒤, 그 겹에만 색연필 결을 입혀요 (배경 하늘은 그대로)
+function crPCLayer(g){if(!window.PC||CR.pcSlow)return g;const cv=g.canvas,o=CR.pcL||(CR.pcL=document.createElement('canvas'));if(o.width!==cv.width||o.height!==cv.height){o.width=cv.width;o.height=cv.height;CR.pcLg=o.getContext('2d')}const x=CR.pcLg;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,o.width,o.height);x.setTransform(g.getTransform());return x}
+function crPCFlush(g,x){if(x===g)return;const d=g.canvas.width/CR.W,p=CR.pcPatL||(CR.pcPatL=x.createPattern(PC.hatch(),'repeat'));x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';try{p.setTransform(new DOMMatrix().translate(-(CR.cam*d)%(512*.62*d),0).scale(.62*d))}catch(e){}x.fillStyle=p;x.fillRect(0,0,x.canvas.width,x.canvas.height);x.restore();g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(x.canvas,0,0);g.restore()}
 function crCatPC(g,s,c){if(!window.PC){crCat(g,0,0,s,c);return}const d=Math.min(2,devicePixelRatio||1)*1.2,z=Math.ceil(170*s),o=CR.catCv||(CR.catCv=document.createElement('canvas')),n=Math.ceil(z*d);if(o.width!==n)o.width=o.height=n;const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,n,n);x.setTransform(d,0,0,d,n/2,n*.74);crCat(x,0,0,s,c);x.globalCompositeOperation='source-atop';x.setTransform(1,0,0,1,0,0);x.scale(.62*d,.62*d);x.fillStyle=CR.pcPat||(CR.pcPat=x.createPattern(PC.hatch(),'repeat'));x.fillRect(0,0,n,n);x.globalCompositeOperation='source-over';g.drawImage(o,-z/2,-z*.74,z,z)}
 function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;
- // 느린 기기에서는 건물 결을 자동으로 빼요
- {const t=performance.now(),d=t-(CR.pcT||t);CR.pcT=t;if(d>0&&d<200){CR.pcA=(CR.pcA||17)*.97+d*.03;if(CR.pcA>30)CR.pcSlow=true}}crSky(g,W,H);
+ // 아주 느린 기기(초당 24프레임 아래가 몇 초 이어질 때)에서만 결을 빼요
+ {const t=performance.now(),d=t-(CR.pcT||t);CR.pcT=t;if(!CR.run||CR.quiz){CR.pcN=0}else if(d>0&&d<120){CR.pcN=(CR.pcN||0)+1;CR.pcA=CR.pcN<60?16:CR.pcA*.98+d*.02;if(CR.pcN>240&&CR.pcA>42)CR.pcSlow=true}}crSky(g,W,H);
  if(!CR.far||CR.farH!==H){CR.far=crFar(H,s);CR.mid=crMid(H,s);if(window.PC){PC.bake(CR.far,{st:.7,k:2.7,wob:.8});PC.bake(CR.mid,{st:.8,k:2.5,wob:.9})}CR.farH=H}
  crLayer(g,CR.far,CR.cam*.12,W,0);
  // uçan martılar
@@ -1941,9 +1944,10 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;
  const want=CR.quiz&&!CR.quiz.done?1.12:1;CR.zoom=(CR.zoom||1)+(want-(CR.zoom||1))*.08;const c=CR.cat,cx=c.x,cy=c.y-30*s;
  if(CR.shake>0){g.translate((Math.random()-.5)*10*s*CR.shake*3,(Math.random()-.5)*10*s*CR.shake*3)}
  g.translate(cx,cy);g.scale(CR.zoom,CR.zoom);g.translate(-cx,-cy);
- for(const r of CR.roofs){const X=r.x-CR.cam;if(X>W+40||X+r.w<-40)continue;crBuilding(g,r,X,H,s);crHatch(g,X,r.y,r.w,H-r.y)}
- for(const p of CR.pfx){if(p.k!=='smoke')continue;const a=1-p.t/p.life;g.fillStyle=`rgba(220,215,235,${a*.45})`;g.beginPath();g.arc(p.x-CR.cam,p.y,p.r*(1+p.t*1.6),0,7);g.fill()}
- crDeongi(g,s);
+ {const L=crPCLayer(g);
+ for(const r of CR.roofs){const X=r.x-CR.cam;if(X>W+40||X+r.w<-40)continue;crBuilding(L,r,X,H,s)}
+ for(const p of CR.pfx){if(p.k!=='smoke')continue;const a=1-p.t/p.life;L.fillStyle=`rgba(220,215,235,${a*.45})`;L.beginPath();L.arc(p.x-CR.cam,p.y,p.r*(1+p.t*1.6),0,7);L.fill()}
+ crDeongi(L,s);crPCFlush(g,L)}
  // hız çizgileri
  if(CR.v>380*s||c.boost>0){g.strokeStyle='#ffffff55';g.lineWidth=2;for(let i=0;i<5;i++){const ly=c.y-12*s-i*9*s,len=(30+((now*900+i*37)%40))*s;g.beginPath();g.moveTo(cx-30*s-len,ly);g.lineTo(cx-26*s,ly);g.stroke()}}
  
