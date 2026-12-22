@@ -2474,6 +2474,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.60','2026-12-22',{tr:['Yeni uygulama simgesi','Gizlilik politikası güncellendi'],ko:['새 앱 아이콘','개인정보처리방침 연령 문구 수정']},438],
 ['10.59','2026-12-22',{tr:['Çatı Kedisi yenilendi: kiremit desenli çatılar, kemerli pencereler, balkonlar, saksılar, renkli ışık zincirleri, tüten bacalar, çatıda kara kedi ve bayraklı Galata Kulesi'],ko:['지붕 고양이 새 단장: 기와 무늬 지붕, 아치 창문, 발코니, 화분, 알록달록 전구 줄, 연기 나는 굴뚝, 지붕 위 검은 고양이, 깃발 단 갈라타 탑']},433],
 ['10.58','2026-12-22',{tr:['Çatı Kedisi: binalar düz masal kitabı tarzında, Deongi\'nin ağzı bıyığın altında','Ücretsiz resimlerde Deongi\'nin kolları düzeltildi'],ko:['지붕 고양이: 건물을 동화책 그림체로, 덩이 입을 콧수염 아래로','무료 그림의 덩이 팔 수정']},432],
 ['10.57','2026-12-22',{tr:['Resimler yenilendi: daha yumuşak, düz (flat) masal kitabı tarzı; Deongi\'nin ağzı artık bıyığın altında görünüyor'],ko:['그림 새 단장: 굵은 테두리 없는 동화책 그림체, 덩이 입이 콧수염 아래로']},431],
