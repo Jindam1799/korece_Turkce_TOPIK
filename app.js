@@ -626,10 +626,10 @@ $('hCont').onclick=()=>$('bStart').click();
 function seasonNow(){try{const q=new URLSearchParams(location.search).get('season');if(q==='xmas'||q==='ny')return q}catch(e){}const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11&&(n===24||n===25)?'xmas':(m===11&&n>25)||(m===0&&n<3)?'ny':''}
 let seaDone='',seaSaid=false;
 function renderSeason(){const e=$('season'),k=seasonNow();if(!e||k===seaDone)return;seaDone=k;seaSaid=false;e.hidden=!k;if(!k){e.innerHTML='';return}
- const C=['#e5484d','#ffd54a','#4caf6e','#58a6e8'],Y=x=>8+20*Math.sin(Math.PI*((x%100)/100));let g='',f='';
- for(let i=0;i<16;i++){const x=12.5+i*25,y=Y(x);g+=`<g class="bl${i%2?' b2':''}"><circle cx="${x}" cy="${(y+6).toFixed(1)}" r="8" fill="${C[i%4]}" opacity=".28"/><rect x="${x-1.6}" y="${(y-1).toFixed(1)}" width="3.2" height="4" fill="#2f5d46"/><ellipse cx="${x}" cy="${(y+6.5).toFixed(1)}" rx="3.6" ry="4.8" fill="${C[i%4]}"/></g>`}
+ const C=['#e5484d','#ffd54a','#4caf6e','#58a6e8'],Y=x=>{const t=(x%200)/200;return 50+72*t*(1-t)*1.35};let g='',f='';
+ for(let i=0;i<16;i++){const x=12.5+i*25,y=Y(x);g+=`<g class="bl${i%2?' b2':''}"><circle cx="${x}" cy="${(y+7).toFixed(1)}" r="10" fill="${C[i%4]}" opacity=".28"/><rect x="${x-1.6}" y="${(y-1).toFixed(1)}" width="3.2" height="4" fill="#2f5d46"/><ellipse cx="${x}" cy="${(y+7.5).toFixed(1)}" rx="4.2" ry="5.8" fill="${C[i%4]}"/></g>`}
  for(let i=0;i<16;i++){const r=3+(i*7%4),t=7+(i*5%6);f+=`<i style="left:${(i*37+5)%100}%;width:${r}px;height:${r}px;animation-duration:${t}s;animation-delay:-${(i*2.3%t).toFixed(1)}s"></i>`}
- e.innerHTML=f+`<svg class="sgar" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0 8${[0,1,2,3].map(i=>`Q${i*100+50} 48 ${i*100+100} 8`).join('')}" fill="none" stroke="#2f5d46" stroke-width="2"/>${g}</svg>`+
+ e.innerHTML=f+`<svg class="sgar" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M200 0V50M0 50Q100 98.6 200 50Q300 98.6 400 50" fill="none" stroke="#3f7d5c" stroke-width="2"/>${g}<path d="M200 41l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z" fill="#ffd54a"/></svg>`+
  `<svg class="stree" viewBox="0 0 70 96"><ellipse cx="35" cy="92" rx="24" ry="3.5" fill="#000" opacity=".15"/><rect x="30" y="76" width="10" height="15" rx="2" fill="#7a4a28"/><path d="M35 40L64 78Q35 86 6 78z" fill="#2f7d4f"/><path d="M35 24L57 57Q35 65 13 57z" fill="#378d5a"/><path d="M35 9L50 36Q35 43 20 36z" fill="#43a069"/><path d="M35 1l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#ffd54a"/>${[[28,33,0],[42,30,1],[22,53,3],[36,50,0],[48,54,1],[14,74,1],[27,70,3],[41,73,0],[55,73,3]].map(([x,y,c],i)=>`<circle class="bl${i%2?' b2':''}" cx="${x}" cy="${y}" r="3" fill="${C[c]}"/>`).join('')}</svg>`}
 const SEA_SAY={xmas:['메리 크리스마스!','Mutlu Noeller!','excited'],ny:['새해 복 많이 받으세요! 🎉','Mutlu yıllar!','excited']};
 function renderHome(){try{renderSeason()}catch(e){}try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()}catch(e){}
@@ -2487,6 +2487,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.65','2026-12-24',{tr:['Yılbaşı ışıkları daha aşağıya alındı, artık düğmelerin arkasında kalmıyor'],ko:['연말 전구를 더 아래로 늘어뜨려서 버튼에 가려지지 않아요']},443],
 ['10.64','2026-12-24',{tr:['Ana sayfada yılbaşı süsü: ışıklar, kar ve küçük bir çam ağacı. Deongi’den Noel ve yeni yıl selamı (2 Ocak’a kadar)'],ko:['메인 화면 연말 장식: 전구, 눈, 작은 트리. 덩이가 크리스마스와 새해 인사를 해요 (1월 2일까지)']},442],
 ['10.63','2026-12-23',{tr:['“Kupon kodu” artık “Ücretsiz deneme kodu” adını taşıyor. Eldeki kodlar aynen çalışır'],ko:['“쿠폰 등록”의 이름이 “무료 체험 코드”로 바뀌었어요. 가지고 있는 코드는 그대로 쓸 수 있어요']},441],
 ['10.62','2026-12-23',{tr:['Resimlerin köşesine küçük © Deongi yazısı eklendi'],ko:['그림 구석에 작은 © Deongi 표시를 넣었어요']},440],
