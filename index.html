@@ -382,6 +382,11 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .cheer .dqgo{display:inline-block;margin-top:6px;padding:4px 11px;border-radius:999px;background:#b33a2e;color:#fff;font:900 12.5px/1.2 Nunito,"Noto Sans KR",sans-serif}.cheer.dq{border-color:#b33a2e;animation:dqwig 2.4s ease-in-out infinite}@keyframes dqwig{0%,88%,100%{rotate:0deg}92%{rotate:-2deg}96%{rotate:2deg}}
 .cheer small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
 .habitat{flex:1;min-height:0;position:relative;display:grid;place-items:end center;background:#bfe2f2;overflow:hidden}
+/* yılbaşı süsü (24 Aralık – 2 Ocak): renderSeason() */
+.season{position:absolute;inset:0;overflow:hidden;pointer-events:none}.season .sgar{position:absolute;left:0;top:0;width:100%;height:46px}.season .stree{position:absolute;right:3%;bottom:7%;height:21%;max-height:84px;width:auto}
+.season .bl{animation:sbl 1.8s ease-in-out infinite}.season .bl.b2{animation-delay:-.9s}@keyframes sbl{50%{opacity:.35}}
+.season i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 2px rgba(60,90,140,.45);animation:sfl linear infinite}@keyframes sfl{to{transform:translate3d(18px,560px,0)}}
+@media (prefers-reduced-motion:reduce){.season i{display:none}.season .bl{animation:none}}
 .scene{position:absolute;inset:0}.scene svg{width:100%;height:100%;display:block}
 .scene .bal{animation:float 7s ease-in-out infinite}.scene .bal:nth-of-type(2){animation-duration:9s;animation-delay:-3s}.scene .bal:nth-of-type(3){animation-duration:8s;animation-delay:-5s}
 .scene .ferry{animation:sail 40s linear infinite}
@@ -1065,7 +1070,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
   </div>
   <div class="hpanel" data-hp="home">
   <div class="companion">
-   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><div class="mascot" id="mascot"></div><button class="scrollbtn" id="bScroll" type="button" hidden></button><button class="scrollbtn hmbtn" id="bHman" type="button" hidden></button><button class="cheer" id="cheer" aria-live="polite"></button></div>
+   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><div class="season" id="season" aria-hidden="true" hidden></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><div class="mascot" id="mascot"></div><button class="scrollbtn" id="bScroll" type="button" hidden></button><button class="scrollbtn hmbtn" id="bHman" type="button" hidden></button><button class="cheer" id="cheer" aria-live="polite"></button></div>
    <div class="cinfo">
     <div class="crow"><button class="cname nbtn" id="nameTag" type="button"><span id="cName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z" fill="#ffd54a" stroke="#245aa0" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5" stroke="#245aa0" stroke-width="2"/></svg><span class="nthint" id="ntHint"></span></button><span class="tag" id="cLv"></span></div>
     <div class="bar"><i id="xpBar"></i></div>
@@ -1405,28 +1410,28 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="icons.js?v=441"></script>
-<script src="config.js?v=441"></script>
-<script src="char.js?v=441"></script>
-<script src="data/a12.js?v=441"></script>
-<script src="data/b11.js?v=441"></script>
-<script src="data/b12.js?v=441"></script>
-<script src="data/b21.js?v=441"></script>
-<script src="data/b22.js?v=441"></script>
-<script src="data/c12.js?v=441"></script>
-<script src="data/topik1.js?v=441"></script>
-<script src="data/topik2.js?v=441"></script>
-<script src="data/hanja.js?v=441"></script>
-<script src="data/deyim.js?v=441"></script>
-<script src="data/new_words.js?v=441"></script>
-<script src="data/a0.js?v=441"></script>
-<script src="data/daily.js?v=441"></script>
-<script src="data/nouns.js?v=441"></script>
-<script src="scenes.js?v=441"></script>
-<script src="pencil.js?v=441"></script>
-<script src="ads.js?v=441"></script>
-<script src="prem.js?v=441"></script>
-<script src="app.js?v=441"></script>
+<script src="icons.js?v=442"></script>
+<script src="config.js?v=442"></script>
+<script src="char.js?v=442"></script>
+<script src="data/a12.js?v=442"></script>
+<script src="data/b11.js?v=442"></script>
+<script src="data/b12.js?v=442"></script>
+<script src="data/b21.js?v=442"></script>
+<script src="data/b22.js?v=442"></script>
+<script src="data/c12.js?v=442"></script>
+<script src="data/topik1.js?v=442"></script>
+<script src="data/topik2.js?v=442"></script>
+<script src="data/hanja.js?v=442"></script>
+<script src="data/deyim.js?v=442"></script>
+<script src="data/new_words.js?v=442"></script>
+<script src="data/a0.js?v=442"></script>
+<script src="data/daily.js?v=442"></script>
+<script src="data/nouns.js?v=442"></script>
+<script src="scenes.js?v=442"></script>
+<script src="pencil.js?v=442"></script>
+<script src="ads.js?v=442"></script>
+<script src="prem.js?v=442"></script>
+<script src="app.js?v=442"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
