@@ -609,7 +609,7 @@ function renderTab(t){const ko=S.lang==='ko';
    ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz','무료 10자'),'🆓')}
    ${it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))}</div>
    <p class="msec">${L2('Diğer','기타')}</p><div class="mgrid">
-   ${it('cp','⭐',L2('Kupon kodu','쿠폰 등록'),window.PREM?L2('Premium açık · '+CP.left()+' gün','프리미엄 · '+CP.left()+'일 남음'):L2('Premium\'u kodla aç','코드로 프리미엄 열기'))}
+   ${it('cp','⭐',L2('Ücretsiz deneme kodu','무료 체험 코드'),window.PREM?L2('Premium açık · '+CP.left()+' gün','프리미엄 · '+CP.left()+'일 남음'):L2('Premium\'u kodla aç','코드로 프리미엄 열기'))}
    ${it('jr','✏',L2('Günlüğüm','학습 일기'),L2('Her gün ne öğrendin','날마다 공부한 기록'))}
    ${it('prog','📊',L2('İlerleme','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
    ${it('book','📖',L2('Ansiklopedi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
@@ -640,7 +640,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()
   g.innerHTML=`<button class="lvc" type="button" data-lvc="__A0"><b>${ko?'A0 · 한글':'A0 · Hangıl'}</b><small>${ko?'자음·모음':'alfabe'}</small><i><u style="width:0"></u></i></button>`+LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
    const sn=(L.trial||L.prem)?({SAJA:ko?'사자성어':'Dörtlü deyimler',SOKDAM:ko?'속담':'Atasözleri',GWAN:ko?'관용구':'Deyimler',ONO:ko?'의성어·의태어':'Yansıma sözler',TOPIK1:'TOPIK Ⅰ',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:L.prem?`<span class="lt lp">⭐ ${ko?'프리미엄':'Premium'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
   g.querySelectorAll('[data-lvc]').forEach(b=>b.onclick=()=>{const v=b.dataset.lvc;if(v==='__A0'){openHangul();return}S.lv=v;S.unit='all';save();renderHome()})}}
- {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. 🎁 <u>Tam paketi kuponla aç</u>`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 🎁 <u>쿠폰으로 전체 열기</u>`):''}}
+ {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. 🎁 <u>Tam paketi deneme koduyla aç</u>`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 🎁 <u>체험 코드로 전체 열기</u>`):''}}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
  {const due=dueIds().length;$('bReview').textContent=due?t('review',due):S.retry.length?L2('Tekrar ✓','복습 ✓'):t('review',0);$('bReview').disabled=!S.retry.length;$('bReview').classList.toggle('rvdone',!due&&!!S.retry.length)}
  renderDayPill();fbLabels();goalHomeCheer();renderScrollBtn();renderHmBtn();
@@ -1606,7 +1606,7 @@ function grTab(){const ko=S.lang==='ko',st=S.gram||{};
  return `<h2 class="hph">${L2('Dilbilgisi','문법')}</h2><p class="ysub" style="margin:0 2px 6px">${L2('Kısa açıklama, sonra oyun: hızlı tur, boşluk doldurma, cümle kurma, doğru mu?','짧은 설명 뒤에 게임으로: 스피드, 빈칸, 문장 만들기, OX')}</p>
   ${[['A1–A2',/^A/],['B1–B2',/^B/],['C1–C2',/^C/]].map(([nm,rx])=>{const L=GR_LV.filter(l=>rx.test(l[0])),tot=L.reduce((a,l)=>a+l[1],0),free=nm[0]==='A';
    return `<div class="grgrp${GR_OPEN[nm[0]]?' open':''}" data-grg="${nm[0]}"><button type="button" class="msec grsec" aria-expanded="${!!GR_OPEN[nm[0]]}"><b>${nm}</b> · ${tot} ${L2('yapı','개')}<i class="grcv"></i></button><div class="grgbody">${free?`<p class="grfree">${window.PREM?'⭐ '+L2('Premium açık · '+GRAM.length+' yapı','프리미엄 · 문법 '+GRAM.length+'개'):'🆓 '+L2('Ücretsiz deneme · ilk 3 yapı','무료 체험 · 처음 3개')}</p><div class="mlist">${GRAM.map(card).join('')}</div>`:''}<div class="mlist">${L.map(l=>{const n=GR_LV.indexOf(l)?l[1]:l[1]-GRAM.length;return `<div class="mitem lock"><span class="mi grlv">${l[0]}</span><span><b>${l[0]} · ${n} ${L2('yapı','개')}</b><small lang="ko">${esc(l[2])}</small></span><span class="tag">🔒</span></div>`}).join('')}</div></div></div>`}).join('')}
-  <p class="grsoon">${window.PREM?'⭐ '+L2('A1 dilbilgisi açık · kalan yapılar yakında','A1 문법 열림 · 나머지는 곧 공개'):'🎁 '+L2('Kuponun var mı? Tam paketi aç','쿠폰이 있나요? 전체 팩 열기')}</p>
+  <p class="grsoon">${window.PREM?'⭐ '+L2('A1 dilbilgisi açık · kalan yapılar yakında','A1 문법 열림 · 나머지는 곧 공개'):'🎁 '+L2('Deneme kodun var mı? Tam paketi aç','무료 체험 코드가 있나요? 전체 팩 열기')}</p>
   <p class="grcred">${L2('Jindam Wonju Kim ve Aslıhan Erdoğan','Jindam Wonju Kim · Aslıhan Erdoğan')}</p>`}
 // ---------- 🐱 지붕 고양이 (Çatı Kedisi): 이스탄불 지붕 횡스크롤 러너 + 단어 고르기 ----------
 const CR={on:false};
@@ -2031,9 +2031,9 @@ function yzTopics(el,again){const ko=S.lang==='ko',tab=el.id==='tabWrite';
   <div class="ytabs"><button type="button" data-ytab="free" class="${YZTAB==='free'?'on':''}">${ko?'무료':'Ücretsiz'}</button><button type="button" data-ytab="prem" class="${YZTAB==='prem'?'on':''}">⭐ ${ko?'프리미엄':'Premium'}</button></div>
   ${YZTAB==='free'?`<button class="hgbig" type="button" data-hg="1"><span class="hgi" lang="ko">가</span><span><b>${ko?'한글 글자 쓰기':'Hangıl harf yazma'}</b></span><span class="hgp">${hgAll()[0]}/${hgAll()[1]}</span></button><p class="msec">${ko?'단어 쓰기':'Kelime yazma'}</p><div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
   :`<div class="ytgrid">${YZT_P.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">${tp.ic||'四'}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>🆓 ${ko?`무료 체험 ${tp.trial}개`:`Ücretsiz deneme · ${tp.trial}`}</small></button>`).join('')}
-   ${YZT_PF.length?YZT_PF.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">${tp.ic}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>⭐ ${tp.w.length} · Premium</small></button>`).join(''):`<div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm dörtlü deyimler'}</b><small>${ko?'103개 · 쿠폰으로 열기':'103 · Kuponla aç'}</small></div>
-   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'속담 전체':'Tüm atasözleri'}</b><small>${ko?'150개 · 쿠폰으로 열기':'150 · Kuponla aç'}</small></div>
-   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'관용구 전체':'Tüm deyimler'}</b><small>${ko?'250개 · 쿠폰으로 열기':'250 · Kuponla aç'}</small></div>`}
+   ${YZT_PF.length?YZT_PF.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">${tp.ic}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>⭐ ${tp.w.length} · Premium</small></button>`).join(''):`<div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'사자성어 전체':'Tüm dörtlü deyimler'}</b><small>${ko?'103개 · 체험 코드로 열기':'103 · Deneme koduyla aç'}</small></div>
+   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'속담 전체':'Tüm atasözleri'}</b><small>${ko?'150개 · 체험 코드로 열기':'150 · Deneme koduyla aç'}</small></div>
+   <div class="ytbtn ylock"><span class="yti ytsj">🔒</span><b>${ko?'관용구 전체':'Tüm deyimler'}</b><small>${ko?'250개 · 체험 코드로 열기':'250 · Deneme koduyla aç'}</small></div>`}
    <div class="ytbtn ylock yteach"><span class="yti ytsj">👩‍🏫</span><b>${ko?'선생님 첨삭':'Öğretmen düzeltmesi'}</b><small>${ko?'곧 공개':'Yakında'}</small></div></div>
    <p class="ysub" style="margin-top:8px">${ko?'그림으로 뜻을 익히고 따라 써 보세요':'Resimle anlamını öğren, sonra yaz'}</p><p class="ytip" style="margin-top:6px">📱 ${ko?'사자성어·속담·관용구는 한 번에 가로로 써요. 태블릿 같은 큰 화면에서 하는 걸 추천해요!':'Deyim ve atasözlerini tek seferde, yatay yazarsın. Tablet gibi büyük bir ekranda yapmanı öneririz!'}</p>`}</div>`;
  el.querySelectorAll('[data-ytab]').forEach(b=>b.onclick=()=>{YZTAB=b.dataset.ytab;again()});
@@ -2477,6 +2477,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.63','2026-12-23',{tr:['“Kupon kodu” artık “Ücretsiz deneme kodu” adını taşıyor. Eldeki kodlar aynen çalışır'],ko:['“쿠폰 등록”의 이름이 “무료 체험 코드”로 바뀌었어요. 가지고 있는 코드는 그대로 쓸 수 있어요']},441],
 ['10.62','2026-12-23',{tr:['Resimlerin köşesine küçük © Deongi yazısı eklendi'],ko:['그림 구석에 작은 © Deongi 표시를 넣었어요']},440],
 ['10.61','2026-12-22',{tr:['Günün sorusu: şıklardaki ipucu veren parantezler kaldırıldı; Korece adlar açıklamada'],ko:['오늘의 퀴즈: 정답이 티 나던 보기의 괄호를 모두 지우고, 한글 이름은 풀이에서 보여 줘요']},439],
 ['10.60','2026-12-22',{tr:['Yeni uygulama simgesi','Gizlilik politikası güncellendi'],ko:['새 앱 아이콘','개인정보처리방침 연령 문구 수정']},438],
@@ -3246,14 +3247,14 @@ const CP=(()=>{
    d.innerHTML=`<div class="box cpbox"><div class="sthead"><h2 id="cpH"></h2><button class="stclose" id="bCpX" type="button" aria-label="x">✕</button></div><div id="cpBody"></div></div>`;
    (document.querySelector('.modal')||document.body).parentNode.appendChild(d);
    d.addEventListener('click',e=>{if(e.target===d||e.target.closest('#bCpX'))d.hidden=true})}
-  const i=info(),on=!!window.PREM;$('cpH').textContent=L2('Kupon kodu','쿠폰 등록');
+  const i=info(),on=!!window.PREM;$('cpH').textContent=L2('Ücretsiz deneme kodu','무료 체험 코드');
   $('cpBody').innerHTML=`<div class="cpgift">⭐</div>
-   ${on?`<p class="cpst on">⭐ ${L2('Premium açık','프리미엄 사용 중')}<br><small>${L2('Son gün: ','마지막 날: ')+fmt(i.exp)} · ${L2(left()+' gün kaldı',left()+'일 남음')}</small></p>`:i&&i.expired?`<p class="cpst off">${L2('Kupon süren doldu','쿠폰 기간이 끝났어요')} (${fmt(i.exp)})</p>`:''}
-   <p class="cpinfo">${L2('Kişisel kupon tek bir Google hesabında kullanılır. ','개인 쿠폰은 Google 계정 1개에서만 쓸 수 있어요. ')}${L2('Kodu gir, tam paket açılsın: <b>150 atasözü · 250 deyim · 103 dörtlü deyim · 150 yansıma söz · A1 dilbilgisi</b> ve hepsini yazma.','코드를 넣으면 전체 팩이 열려요: <b>속담 150 · 관용구 250 · 사자성어 103 · 의성어·의태어 150 · A1 문법</b>, 그리고 쓰기까지.')}</p>
+   ${on?`<p class="cpst on">⭐ ${L2('Premium açık','프리미엄 사용 중')}<br><small>${L2('Son gün: ','마지막 날: ')+fmt(i.exp)} · ${L2(left()+' gün kaldı',left()+'일 남음')}</small></p>`:i&&i.expired?`<p class="cpst off">${L2('Deneme süren doldu','무료 체험 기간이 끝났어요')} (${fmt(i.exp)})</p>`:''}
+   <p class="cpinfo">${L2('Kişisel deneme kodu tek bir Google hesabında kullanılır. ','개인 체험 코드는 Google 계정 1개에서만 쓸 수 있어요. ')}${L2('Kodu gir, tam paket açılsın: <b>150 atasözü · 250 deyim · 103 dörtlü deyim · 150 yansıma söz · A1 dilbilgisi</b> ve hepsini yazma.','코드를 넣으면 전체 팩이 열려요: <b>속담 150 · 관용구 250 · 사자성어 103 · 의성어·의태어 150 · A1 문법</b>, 그리고 쓰기까지.')}</p>
    <div class="cprow"><label class="cpfield"><span id="cpPre">DG-</span><input id="cpIn" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="XXXXX-XXXXX" maxlength="20"></label><button id="cpGo" type="button">${L2('Etkinleştir','등록')}</button></div>
    <p class="cpmsg" id="cpMsg"></p>`;
   $('cpGo').onclick=async()=>{const m=$('cpMsg'),b=$('cpGo');b.disabled=true;m.className='cpmsg';m.textContent=L2('Kontrol ediliyor…','확인 중…');
-   try{if(/^DG/.test(full())){const cm=await import(CLOUD_URL);if(!cm.user()){b.disabled=false;m.textContent='';$('mCp').hidden=true;$('bCloud').click();$('clMsg').textContent=L2('Kupon Google hesabına bağlanır. Önce giriş yap, sonra kodu tekrar gir.','쿠폰은 Google 계정에 연결돼요. 먼저 로그인한 다음 코드를 다시 넣어 주세요.');return}}const exp=await redeem(full());m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
+   try{if(/^DG/.test(full())){const cm=await import(CLOUD_URL);if(!cm.user()){b.disabled=false;m.textContent='';$('mCp').hidden=true;$('bCloud').click();$('clMsg').textContent=L2('Deneme kodu Google hesabına bağlanır. Önce giriş yap, sonra kodu tekrar gir.','체험 코드는 Google 계정에 연결돼요. 먼저 로그인한 다음 코드를 다시 넣어 주세요.');return}}const exp=await redeem(full());m.className='cpmsg ok';m.textContent=L2('Açıldı! Son gün: ','열렸어요! 마지막 날: ')+fmt(exp);setTimeout(()=>location.reload(),1200)}
    catch(e){b.disabled=false;m.className='cpmsg bad';m.textContent=e.message==='exp'?L2('Bu kodun süresi dolmuş.','기간이 지난 코드예요.'):e.message==='taken'?L2('Bu kod başka bir hesapta kullanıldı.','다른 계정에서 이미 쓴 코드예요.'):e.message==='login'||/popup|auth/i.test(e.message)?L2('Google ile giriş gerekli.','Google 로그인이 필요해요.'):e.message==='net'?L2('Sunucuya ulaşılamadı. Biraz sonra tekrar dene.','서버에 연결할 수 없어요. 잠시 뒤 다시 해 주세요.'):/fetch|network|Failed/i.test(e.message)?L2('İnternet bağlantısı gerekli.','인터넷 연결이 필요해요.'):L2('Kod geçersiz. Tekrar kontrol et.','코드가 맞지 않아요. 다시 확인해 주세요.')}};
   // DG- hazır gelir; küçük harf büyür, tire kendiliğinden eklenir (5-5). Akademi kodu yazılırsa önek gizlenir
   const inp=$('cpIn'),pre=$('cpPre');
