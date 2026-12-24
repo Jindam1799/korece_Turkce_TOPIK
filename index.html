@@ -754,7 +754,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .lk.kk .ic{background:#fee500;color:#3a1d1d}
 .lk.kk small.ok{color:var(--green);font-weight:800}
 .lk.yt .ic{background:#ff0033;color:#fff}.lk.yt .ic svg{width:22px;height:22px}
-.lk.ml,.lk.ig,.lk.kk,.lk.yt{grid-column:1/-1}.lk.ml .ic{background:var(--green);color:#fff}
+.lk.wb .ic{background:#245aa0;color:#fff}.lk.ml,.lk.ig,.lk.kk,.lk.yt,.lk.wb{grid-column:1/-1}.lk.ml .ic{background:var(--green);color:#fff}
 .note{font-size:14px}
 .nver{border-left:3px solid var(--green);padding:4px 0 4px 12px;margin:10px 0}
 #mNotes .box{padding-top:0}.nhead{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 8px;margin-bottom:2px}.nhead h2{margin:0}
@@ -799,7 +799,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .icon.dot{position:relative}.icon.dot::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#e0503a;border:2px solid #fff}
 #mWel .ntc{margin:6px 0}
 #mWel .fb-note{font-size:12.5px;line-height:1.4;padding:7px 11px;margin:6px 0 0}
-#mWel .links{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 8px}
+#mWel .links .lk.as{display:none}#mWel .links{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 8px}
 #mWel .links .lk{grid-column:auto;flex-direction:column;justify-content:center;gap:3px;min-height:0;padding:7px 4px;text-align:center}
 #mWel .links .lk .ic{width:26px;height:26px}#mWel .links .lk .ic svg{width:15px;height:15px}
 #mWel .links .lk .tx b{font-size:11.5px;line-height:1.2}#mWel .links .lk small,#mWel .igs{display:none}
@@ -1032,6 +1032,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .box.rpl .rplg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}.rplc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:126px;border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:12px 8px;font:inherit;color:var(--ink);cursor:pointer;text-align:center}.rplc b{font:800 14px/1.3 Nunito,"Noto Sans KR",sans-serif}.rplc .rpi{width:52px;height:52px;border-radius:16px;background:#e8f0fa;display:flex;align-items:center;justify-content:center;font-size:26px}.rplc .rpk{font:900 26px "Noto Sans KR",sans-serif;color:var(--green)}.rplc:active{transform:scale(.97)}
 .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 4px}.mtile{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:84px;border:0;background:#fff;border-radius:16px;padding:10px 4px 8px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 0 var(--line)}.mtile .mi{width:40px;height:40px;border-radius:12px;background:#e8f0fa;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:var(--green)}.mtile b{font:800 12px/1.2 Nunito,"Noto Sans KR",sans-serif;text-align:center}.mtile .tag{position:absolute;top:4px;right:4px;font-size:10px;font-weight:900;background:#fff3ea;color:#a2512b;border-radius:99px;padding:1px 5px}.mtile:active{transform:scale(.96)}
 .box.set .biz{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.box.set .biz>b{font-size:13px}.box.set .biz>br,.box.set .biz>span[data-t=bizText]{display:none}.box.set .biz .links{display:flex;gap:6px;margin:0;flex:1;justify-content:flex-end;flex-wrap:nowrap}.box.set .biz .lk{min-height:0;padding:5px;border-radius:12px;width:auto}.box.set .biz .lk .tx{display:none}.box.set .biz .lk .ic{width:30px;height:30px}
+.box.set .biz .links{flex:1 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.box.set .biz .lk{grid-column:auto;flex-direction:column;justify-content:flex-start;gap:3px;box-shadow:none;background:none;padding:2px 0}.box.set .biz .lk::after{content:attr(data-c);font:700 10.5px/1.2 Nunito,"Noto Sans KR",sans-serif;color:var(--ink);white-space:nowrap}
 .box.set .stp[data-sp=acc] h3{margin:8px 0 4px}
 </style>
 </head>
@@ -1410,28 +1411,28 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="icons.js?v=443"></script>
-<script src="config.js?v=443"></script>
-<script src="char.js?v=443"></script>
-<script src="data/a12.js?v=443"></script>
-<script src="data/b11.js?v=443"></script>
-<script src="data/b12.js?v=443"></script>
-<script src="data/b21.js?v=443"></script>
-<script src="data/b22.js?v=443"></script>
-<script src="data/c12.js?v=443"></script>
-<script src="data/topik1.js?v=443"></script>
-<script src="data/topik2.js?v=443"></script>
-<script src="data/hanja.js?v=443"></script>
-<script src="data/deyim.js?v=443"></script>
-<script src="data/new_words.js?v=443"></script>
-<script src="data/a0.js?v=443"></script>
-<script src="data/daily.js?v=443"></script>
-<script src="data/nouns.js?v=443"></script>
-<script src="scenes.js?v=443"></script>
-<script src="pencil.js?v=443"></script>
-<script src="ads.js?v=443"></script>
-<script src="prem.js?v=443"></script>
-<script src="app.js?v=443"></script>
+<script src="icons.js?v=444"></script>
+<script src="config.js?v=444"></script>
+<script src="char.js?v=444"></script>
+<script src="data/a12.js?v=444"></script>
+<script src="data/b11.js?v=444"></script>
+<script src="data/b12.js?v=444"></script>
+<script src="data/b21.js?v=444"></script>
+<script src="data/b22.js?v=444"></script>
+<script src="data/c12.js?v=444"></script>
+<script src="data/topik1.js?v=444"></script>
+<script src="data/topik2.js?v=444"></script>
+<script src="data/hanja.js?v=444"></script>
+<script src="data/deyim.js?v=444"></script>
+<script src="data/new_words.js?v=444"></script>
+<script src="data/a0.js?v=444"></script>
+<script src="data/daily.js?v=444"></script>
+<script src="data/nouns.js?v=444"></script>
+<script src="scenes.js?v=444"></script>
+<script src="pencil.js?v=444"></script>
+<script src="ads.js?v=444"></script>
+<script src="prem.js?v=444"></script>
+<script src="app.js?v=444"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

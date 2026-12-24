@@ -7,7 +7,7 @@ const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path class="
 const CH=window.FOREST_CHAR;
 const CFG=window.SITE_CONFIG||{};
 const OWNER=CFG.owner||'JINDAM LANGUAGE LAB (WONJU)';
-const CONTACT=(CFG.contact||'').trim(),KAKAO=(CFG.kakao||'').trim(),KAKAO_OPEN=(CFG.kakaoOpen||'').trim(),ASLI_YT=(CFG.asliYoutube||'').trim(),INSTA=(CFG.instagram||'').trim().replace(/^@/,'');
+const CONTACT=(CFG.contact||'').trim(),KAKAO=(CFG.kakao||'').trim(),KAKAO_OPEN=(CFG.kakaoOpen||'').trim(),ASLI_YT=(CFG.asliYoutube||'').trim(),DEO_YT=(CFG.youtube||'').trim(),WEB=(CFG.web||'').trim(),INSTA=(CFG.instagram||'').trim().replace(/^@/,'');
 
 // ---------- kelimeler ----------
 const isVerb=tr=>/m[ae]k(\b|\s|\)|,|$)/i.test(tr);
@@ -2242,9 +2242,11 @@ $('bReset').onclick=()=>{
 function chromeURL(u){return /Android/i.test(navigator.userAgent)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end':u}
 function renderLinks(){
  const h=[];
- if(INSTA)h.push(`<a class="lk ig" href="${esc(chromeURL('https://www.instagram.com/'+encodeURIComponent(INSTA)+'/'))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><span class="tx"><b>Instagram<span class="igs"> · ${t('igSub')}</span></b><small>@${esc(INSTA)}</small></span></a>`);
- if(ASLI_YT){const hd=(ASLI_YT.match(/@[\w.-]+/)||[''])[0];h.push(`<a class="lk yt" href="${esc(chromeURL(ASLI_YT))}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="tx"><b>YouTube<span class="igs"> · ${S.lang==='ko'?'아슬르 선생님 채널':'Aslı ile Korece'}</span></b><small>${esc(hd||'YouTube')}</small></span></a>`)}
- if(CONTACT)h.push(`<a class="lk ml" href="${esc('mailto:'+CONTACT+'?subject='+encodeURIComponent('[Deongi TR] '+(S.lang==='ko'?'문의':'Soru')))}" rel="noopener"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="tx"><b>E-mail</b><small>${esc(CONTACT)}</small></span></a>`);
+ if(WEB)h.push(`<a class="lk wb" data-c="${L2('Web sitesi','홈페이지')}" href="${esc(chromeURL(WEB+(S.lang==='ko'?'?dil=ko':'')))}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg></span><span class="tx"><b>${L2('Web sitesi','홈페이지')}<span class="igs"> · ${L2('Deongi hakkında her şey','덩이 소식과 책')}</span></b><small>${esc(WEB.replace(/^https?:\/\/|\/$/g,''))}</small></span></a>`);
+ if(DEO_YT)h.push(`<a class="lk yt" data-c="Deongi" href="${esc(chromeURL(DEO_YT))}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.5v9l7.5-4.500z" fill="currentColor"/></svg></span><span class="tx"><b>YouTube<span class="igs"> · ${L2('Deongi kanalı','덩이 채널')}</span></b><small>${esc((DEO_YT.match(/@[\w.-]+/)||['YouTube'])[0])}</small></span></a>`);
+ if(INSTA)h.push(`<a class="lk ig" data-c="Instagram" href="${esc(chromeURL('https://www.instagram.com/'+encodeURIComponent(INSTA)+'/'))}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><span class="tx"><b>Instagram<span class="igs"> · ${t('igSub')}</span></b><small>@${esc(INSTA)}</small></span></a>`);
+ if(ASLI_YT){const hd=(ASLI_YT.match(/@[\w.-]+/)||[''])[0];h.push(`<a class="lk yt as" data-c="${L2('Aslı Hoca','아슬르 쌤')}" href="${esc(chromeURL(ASLI_YT))}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span class="tx"><b>YouTube<span class="igs"> · ${S.lang==='ko'?'아슬르 선생님 채널':'Aslı ile Korece'}</span></b><small>${esc(hd||'YouTube')}</small></span></a>`)}
+ if(CONTACT)h.push(`<a class="lk ml" data-c="E-mail" href="${esc('mailto:'+CONTACT+'?subject='+encodeURIComponent('[Deongi TR] '+(S.lang==='ko'?'문의':'Soru')))}" rel="noopener"><span class="ic"><svg><use href="#i-mail"/></svg></span><span class="tx"><b>E-mail</b><small>${esc(CONTACT)}</small></span></a>`);
  ['links','linksW','linksN'].forEach(id=>{const e=$(id);if(e)e.innerHTML=h.join('')});
  if(ASLI_YT&&$('asliYt')){const a=$('asliYt');a.href=chromeURL(ASLI_YT);a.hidden=false;const m=ASLI_YT.match(/@[\w.-]+/);if(m)a.querySelector('span').innerHTML='<i class="ytp">YouTube · </i>'+esc(m[0])}
 }
@@ -2487,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.66','2026-12-24',{tr:['Yeni adreslerimiz: deongi.com, YouTube ve Instagram @deongikorece, e-posta info@deongi.com'],ko:['새 주소: 홈페이지 deongi.com, 유튜브·인스타그램 @deongikorece, 이메일 info@deongi.com']},444],
 ['10.65','2026-12-24',{tr:['Yılbaşı ışıkları daha aşağıya alındı, artık düğmelerin arkasında kalmıyor'],ko:['연말 전구를 더 아래로 늘어뜨려서 버튼에 가려지지 않아요']},443],
 ['10.64','2026-12-24',{tr:['Ana sayfada yılbaşı süsü: ışıklar, kar ve küçük bir çam ağacı. Deongi’den Noel ve yeni yıl selamı (2 Ocak’a kadar)'],ko:['메인 화면 연말 장식: 전구, 눈, 작은 트리. 덩이가 크리스마스와 새해 인사를 해요 (1월 2일까지)']},442],
 ['10.63','2026-12-23',{tr:['“Kupon kodu” artık “Ücretsiz deneme kodu” adını taşıyor. Eldeki kodlar aynen çalışır'],ko:['“쿠폰 등록”의 이름이 “무료 체험 코드”로 바뀌었어요. 가지고 있는 코드는 그대로 쓸 수 있어요']},441],

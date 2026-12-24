@@ -6,10 +6,12 @@
  */
 window.SITE_CONFIG = {
   owner: 'JINDAM LANGUAGE LAB (WONJU)',
-  contact: 'wkim5298@gmail.com',
+  contact: 'info@deongi.com',
   kakao: 'wj5298',
   kakaoOpen: 'https://open.kakao.com/o/szRGcEYi',
-  instagram: 'turkce_gunlugum52',
+  instagram: 'deongikorece',
+  youtube: 'https://www.youtube.com/@deongikorece',   // 덩이 공식 채널
+  web: 'https://deongi.com/',                          // 덩이 홈페이지
   asliYoutube: 'https://www.youtube.com/@gumguri_korean',
   // Google Play'de herkese açık yayın başlayınca true yapın: Android'de web'den açanlara "Google Play'de indir" çubuğu görünür
   // 공유 카드 QR/링크: playLive:true 이고 storeUrl 이 있으면 Google Play 페이지로, 아니면 웹에서 고양이 게임 바로 시작(#cat)
