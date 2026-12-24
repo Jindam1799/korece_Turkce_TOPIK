@@ -2489,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.68','2026-12-24',{tr:['60 yeni Premium deyim resmi (126–185)'],ko:['프리미엄 관용구 새 그림 60장 (126–185번)']},446],
 ['10.67','2026-12-24',{tr:['41 yeni resim: 5 ücretsiz yansıma söz (멍멍, 주룩주룩…) ve Premium deyimler (90–125)'],ko:['새 그림 41장: 무료 의성어·의태어 5개(멍멍, 주룩주룩…)와 프리미엄 관용구 90–125번']},445],
 ['10.66','2026-12-24',{tr:['Yeni adreslerimiz: deongi.com, YouTube ve Instagram @deongikorece, e-posta info@deongi.com'],ko:['새 주소: 홈페이지 deongi.com, 유튜브·인스타그램 @deongikorece, 이메일 info@deongi.com']},444],
 ['10.65','2026-12-24',{tr:['Yılbaşı ışıkları daha aşağıya alındı, artık düğmelerin arkasında kalmıyor'],ko:['연말 전구를 더 아래로 늘어뜨려서 버튼에 가려지지 않아요']},443],
