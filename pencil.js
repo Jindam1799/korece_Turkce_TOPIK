@@ -67,7 +67,7 @@ function swap(nodes,svg){if(!nodes.length)return;const b=box(nodes);if(!b||b.wid
  if(cache.has(key))put(cache.get(key));else paint(key,src,W,H,{r:k*w>420?2:1}).then(put).catch(()=>{})}
 function walk(n,svg){let runN=[];const flush=()=>{swap(runN,svg);runN=[]};for(const c of[...n.children]){if(SKIP[c.localName]){if(c.localName==='text'||c.localName==='image')flush();continue}if(live(c)){flush();if(!/expression-|pface|stache|ctail|clegs|czz|cmeow/.test(cls(c)))walk(c,svg)}else runN.push(c)}flush()}
 const done=new WeakSet();
-/* 색연필로 바꿀 그림: 덩이·식물 친구, 인물, 단어 그림, 덩이맨 소품 */
+/* 색연필로 바꿀 그림: 덩이·식물 친구, 인물, 단어 그림, 풍선 탄 덩이 소품 */
 function todo(svg){return svg.closest('[data-pc],#cPic,#yPic,#qPic,#daily,.ytbtn')||svg.querySelector('.plant-body,.pp')||svg.classList.contains('pic')||/^0 0 120 120$/.test(svg.getAttribute('viewBox')||'')&&svg.children.length>1}
 /* 색연필로 바꾸는 화면: 속담·사자성어 그림, 쓰기 그림 (지붕 고양이는 app.js).
    그 밖의 화면은 원래 그림 */

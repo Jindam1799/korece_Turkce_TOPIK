@@ -597,7 +597,7 @@ function renderTab(t){const ko=S.lang==='ko';
  if(t==='gram'){$('tabGram').innerHTML=grTab();$('tabGram').querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grOpen(b.dataset.gr));$('tabGram').querySelectorAll('.grgrp>.grsec').forEach(b=>b.onclick=()=>{const d=b.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);GR_OPEN[d.dataset.grg]=o})}
  if(t==='more'){const it=(id,i,b,s,tag)=>`<button class="mtile" type="button" data-mo="${id}" title="${esc(s)}">${tag?`<span class="tag">${tag}</span>`:''}<span class="mi">${i}</span><b>${b}</b></button>`;
   $('tabMore').innerHTML=`<h2 class="hph">${L2('Daha fazla','더보기')}</h2><p class="msec">${L2('Oyunlar','게임')}</p><div class="mgrid">
-   ${it('hman','🎈',L2("Deongi'yi Kurtar",'덩이맨'),L2('Her gün bir kelime','매일 단어 하나'))}
+   ${it('hman','🎈',L2("Deongi'yi Kurtar",'풍선 탄 덩이'),L2('Her gün bir kelime','매일 단어 하나'))}
    ${it('daily','📜',L2('Günün sorusu','오늘의 퀴즈'),L2('Her gün yeni bir soru','매일 새 문제'))}
    ${it('cat','🐱',L2('Çatı Kedisi','지붕 고양이'),L2('Günün mini oyunu','오늘의 미니게임'),crFree()?'🆓':'')}
    ${it('a0','ㄱ',L2('Hangıl','한글'),L2('Harfler ve sesler','글자와 소리'))}</div>
@@ -2239,7 +2239,7 @@ $('bSetOk').onclick=()=>{$('mSet').hidden=true;if(nameIntro)setTimeout(()=>cheer
 $('bReset').onclick=()=>{
  if(!confirm(L2('Tüm ilerlemen (seviye, kelimeler, besin) sıfırlanacak. Emin misin?','레벨, 단어, 양분 기록이 모두 초기화돼요. 정말 초기화할까요?')))return;const hadP=!!(window.PREM||window.PREM_K);DBK.put(true);try{localStorage.removeItem('dgPrem')}catch(e){}window.PREM=null;window.PREM_K=null;
  Object.assign(S,{xp:0,level:1,pet:'',route:'',branch:'',mem:{},retry:[],best:0,
-  // günün sorusu, 덩이맨, seri, günlük hedef, çalışma günleri/süresi ve tekrar takvimi de sıfırlanır (hedef ayarı korunur)
+  // günün sorusu, 풍선 탄 덩이, seri, günlük hedef, çalışma günleri/süresi ve tekrar takvimi de sıfırlanır (hedef ayarı korunur)
   gq:null,gqn:0,gqp:0,hm:null,hmw:0,days:[],dd:{d:dayNo(),n:0},act:[],tsec:0,since:dayNo(),rq:{},wiped:1,
    // yol da baştan: seviye ve hedef yeniden seçilir
    path:null,pathI:0,pathAsked:0,pathDay:0,pathRun:null,rtnDay:0,obH:0,obDay:0});goalJust=false;
@@ -2492,7 +2492,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['10.74','2026-12-25',{tr:['Deongi\'yi Kurtar oyununun Korece adı değişti: 풍선 탄 덩이 (balondaki Deongi)'],ko:['덩이맨의 새 이름: 풍선 탄 덩이']},452],
+['10.74','2026-12-25',{tr:['Deongi\'yi Kurtar oyununun Korece adı değişti: 풍선 탄 덩이 (balondaki Deongi)'],ko:['덩이맨의 새 이름: 풍선 탄 덩이']},453],
 ['10.73','2026-12-25',{tr:['“Bugün 5 dakika” kartının Korece cümlesi daha doğal'],ko:['「오늘의 5분」 문장을 자연스럽게 고쳤어요']},451],
 ['10.72','2026-12-25',{tr:['Geleneksel desenler geldi: İznik lalesi, karanfil, Selçuklu yıldızı, kilim, nazar boncuğu ve çintemani şeritleri pencereleri süslüyor','Bitki rehberi baştan çizildi: bütün bitkiler artık kuru boya resmi, kesilen resim yok','İlerleme tablosu sadeleşti: tek yüzde, tek çubuk; seviyeyi dokunarak değiştir'],ko:['튀르키예 전통 무늬: 이즈니크 튤립, 카네이션, 셀주크 별, 킬림, 나자르, 친테마니 띠가 창을 꾸며요','식물 도감을 색연필 그림으로 모두 새로 그렸어요. 잘린 그림도 없어요','진도표가 깔끔해졌어요: 퍼센트 하나, 막대 하나. 단계는 눌러서 바꿔요']},450],
 ['10.71','2026-12-25',{tr:['Dört heceli deyimlerin hepsi artık resimli! (93 yeni Premium resim)'],ko:['사자성어 그림 완성! (프리미엄 새 그림 93장)']},449],
@@ -2525,7 +2525,7 @@ const NOTES=[
 ['10.44','2026-12-18',{tr:['🎁 Kupon kodu: Daha fazla → Kupon kodu. Kodla tam paket açılır: 150 atasözü, 250 deyim, 103 dörtlü deyim, 150 yansıma söz, A1 dilbilgisi ve hepsini yazma'],ko:['🎁 쿠폰 등록: 더 보기 → 쿠폰 등록. 코드로 전체 팩이 열려요: 속담 150, 관용구 250, 사자성어 103, 의성어·의태어 150, A1 문법, 쓰기 전체']},417],
 ['10.43','2026-12-18',{tr:['Tablet ve katlanabilir telefon: ekranın tamamı kullanılıyor, kartlar 3 sütun, oyun klavyesi daha büyük'],ko:['태블릿·폴드: 화면 전체 사용, 카드 3열, 게임 자판 확대']},416],
 ['10.42','2026-12-17',{tr:['Kedi ipucu: sahildeki kedinin üstünde “Bana dokun!” balonu, dokununca kedi oyunu açılır'],ko:['고양이 안내: 바닷가 고양이 위에 「나를 눌러 봐!」 말풍선, 누르면 고양이 게임이 열려요']},415],
-['10.41','2026-12-17',{tr:["Deongi'yi Kurtar: oyuna girerken müzik iPhone'da da çalıyor"],ko:['덩이맨: 들어갈 때 아이폰에서도 음악이 나와요']},414],
+['10.41','2026-12-17',{tr:["Deongi'yi Kurtar: oyuna girerken müzik iPhone'da da çalıyor"],ko:['풍선 탄 덩이: 들어갈 때 아이폰에서도 음악이 나와요']},414],
 ['10.40','2026-12-17',{tr:['Yeni AI sesleri: 림, 사랑해요, deyimler ve örnek cümleler'],ko:['새 AI 음성: 림, 사랑해요, 관용구와 예문']},413],
 ['10.39','2026-12-17',{tr:['Hangıl animasyonu: 림 hecesi artık AI sesiyle (ses yoksa telefonun sesi)'],ko:['한글 원리 애니메이션: 림 소리도 AI 음성으로 (없으면 휴대폰 음성)']},412],
 ['10.38','2026-12-17',{tr:['Günün sorusu rulosu yenilendi: İznik çini bordür, lale süsü, pirinç topuzlar ve yeni kapat düğmesi.'],ko:['오늘의 문제 두루마리 새 디자인: 이즈니크 타일 무늬, 튤립 장식, 황동 손잡이, 새 닫기 버튼.']},411],
@@ -2567,7 +2567,7 @@ const NOTES=[
  ['10.2','2026-12-12',{tr:['Yeni başlayanlar için ilk ders: hedefini seç (dizi, K-pop, TOPIK, seyahat), 12 harf öğren ve 3 dakikada ilk Korece kelimelerini oku (피자, 택시, 크림). ㅡ = ı!'],ko:['처음 온 사람을 위한 첫 레슨: 목표 고르기(드라마·K-pop·TOPIK·여행) → 12글자 배우기 → 3분 만에 첫 단어 읽기(피자, 택시, 크림). ㅡ = ı!']},373],
  ['10.1','2026-12-11',{tr:['Çatı Kedisi: telefon dikken sonuç kartı ekrana sığıyor (kaydırma çubuğu yok, Paylaş ve Çık düğmeleri görünüyor)'],ko:['지붕 고양이: 휴대폰을 세워서 할 때 결과 카드가 화면에 딱 맞게 (스크롤 없이 공유·나가기 버튼까지 보여요)']},372],
  ['10.0','2026-12-11',{tr:["Çatı Kedisi (Android): ekranın üstündeki siyah uyarı artık çıkmıyor","Telefon dik dururken de oyun yan çevrilmiş olarak açılıyor (otomatik döndürme kapalı olsa bile)","Kısa dokunuşta da tam zıplama; hızlanınca da çatılar arası geçilebiliyor; çatı kenarına iniş daha toleranslı","Zıplama sesi daha yüksek, düşerken yeni ses","Güncelleme notlarında sürüm numarası (v371 gibi)"],ko:['지붕 고양이(안드로이드): 화면 위 검은 안내창이 더 이상 안 떠요','휴대폰을 세워 둬도 게임 화면이 가로로 돌아가서 바로 할 수 있어요 (자동 회전이 꺼져 있어도)','살짝 눌러도 항상 끝까지 점프, 빨라져도 지붕 사이를 건널 수 있게 지붕 넓이 조정, 지붕 끝 착지를 넉넉하게','점프 소리를 더 크게, 떨어질 때 "휘이잉 쿵" 소리 추가','업데이트 노트에 버전 번호(v371 같은) 표시']},371],
- ['9.99','2026-12-11',{tr:["Balon oyunu (Deongi'yi kurtar): Hangıl harf tuşları daha büyük"],ko:['덩이맨: 한글 자모 자판을 더 크게']},366],
+ ['9.99','2026-12-11',{tr:["Balon oyunu (Deongi'yi kurtar): Hangıl harf tuşları daha büyük"],ko:['풍선 탄 덩이: 한글 자모 자판을 더 크게']},366],
  ['9.98','2026-12-11',{tr:["Test seçenekleri daha öğretici: doğru cevapla aynı türde (isim, fiil, ifade), benzer biçim ve uzunlukta"],ko:['퀴즈 보기가 엉뚱하지 않게: 정답과 같은 종류(명사·동사·표현), 비슷한 모양과 길이의 보기가 나와요']},365],
  ['9.97','2026-12-11',{tr:["Dilbilgisi sekmesi seviyelere ayrıldı (A1, A2, B1, B2, C1–C2); dokunarak açıp kapatabilirsin","Kartların arka yüzünde de deyim ve atasözü resimleri","Dilbilgisi ekranının boş görünmesi düzeltildi"],ko:['문법 탭을 A1, A2, B1, B2, C1–C2 단계별로 나누고, 눌러서 접고 펼 수 있어요','플래시카드 뒷면에도 사자성어·속담 그림','문법 화면이 하얗게 비어 보이던 문제 수정']},363],
  ['9.96','2026-12-11',{tr:["Sayı kelimelerine (sayı) etiketi: testlerde, kartlarda ve listelerde"],ko:['숫자 단어에 (숫자) 표시: 퀴즈, 카드, 목록 모두']},358],
@@ -2617,21 +2617,21 @@ const NOTES=[
  ['9.52','2026-12-04',{tr:['Doğru/yanlış efekt sesleri geri geldi'],ko:['정답·오답 효과음 다시 나옴']}],
  ['9.51','2026-12-04',{tr:['Fon müziği artık hazır kaydedilmiş dosyalardan çalar: zayıf telefonlarda takılma ve cızırtı yok, uygulama daha akıcı, müzik biraz daha net duyulur'],ko:['배경 음악을 미리 녹음한 파일로 재생: 저사양 폰에서 끊김·지직거림 없음, 앱이 더 가볍고 음악이 조금 더 잘 들림']}],
  ['9.50','2026-12-04',{tr:['Dokununca çıkan mavi vurgu ve sürükleme kaldırıldı','Chrome artık sayfayı çevirmeyi önermez'],ko:['누를 때 생기는 파란 강조·끌기 현상 없앰','크롬 번역 제안 팝업이 뜨지 않게']}],
- ['9.49','2026-12-04',{tr:["Deongi'yi Kurtar: klavye panelinin köşelerindeki beyaz boşluk giderildi"],ko:['덩이맨: 자판 패널 모서리의 흰 틈 없앰']}],
- ['9.48','2026-12-04',{tr:["Deongi'yi Kurtar: klavye alanı sahnenin üzerine yumuşak köşeli bir panel olarak oturur, kapat düğmesi daha zarif"],ko:['덩이맨: 자판 영역이 장면 위에 둥근 모서리 패널로 자연스럽게 얹히고, 닫기 버튼은 반투명으로 더 깔끔하게']}],
- ['9.47','2026-12-04',{tr:["Deongi'yi Kurtar: başlık yazısı kaldırıldı, sahne ekranın en üstüne kadar uzanır; geçiş efektinde yazı yok"],ko:['덩이맨: 제목 글자 없애고 장면이 화면 맨 위까지 채움, 화면 전환 효과의 글자도 없앰']}],
+ ['9.49','2026-12-04',{tr:["Deongi'yi Kurtar: klavye panelinin köşelerindeki beyaz boşluk giderildi"],ko:['풍선 탄 덩이: 자판 패널 모서리의 흰 틈 없앰']}],
+ ['9.48','2026-12-04',{tr:["Deongi'yi Kurtar: klavye alanı sahnenin üzerine yumuşak köşeli bir panel olarak oturur, kapat düğmesi daha zarif"],ko:['풍선 탄 덩이: 자판 영역이 장면 위에 둥근 모서리 패널로 자연스럽게 얹히고, 닫기 버튼은 반투명으로 더 깔끔하게']}],
+ ['9.47','2026-12-04',{tr:["Deongi'yi Kurtar: başlık yazısı kaldırıldı, sahne ekranın en üstüne kadar uzanır; geçiş efektinde yazı yok"],ko:['풍선 탄 덩이: 제목 글자 없애고 장면이 화면 맨 위까지 채움, 화면 전환 효과의 글자도 없앰']}],
  ['9.46','2026-12-04',{tr:['Duyuru: Google Play uygulamasının yeni sürümü (Samsung\'da Chrome ile açılır)','Samsung koyu renk çözümü artık sadece Samsung telefonlarda görünür'],ko:['공지: 구글 플레이 앱 새 버전 안내 (삼성폰에서 크롬으로 열림)','삼성 다크 모드 해결법 공지는 이제 삼성폰에서만 보여요']}],
  ['9.45','2026-12-04',{tr:['İlerleme tablosu: kelimeler iki sütunda, daha büyük yazıyla','Bir üniteyi açınca diğerleri otomatik kapanır'],ko:['진도표: 단어를 2열 타일로, 글씨 더 크게','단원을 열면 다른 단원은 자동으로 접힘']}],
  ['9.44','2026-12-04',{tr:["Samsung Internet'ten ilk kez gelenler otomatik olarak Chrome'da açılır (karanlık mod sorunu olmasın)","Bitki rehberi sadeleştirildi"],ko:['삼성 인터넷으로 처음 들어온 사람은 크롬으로 자동 전환 (다크 모드 문제 방지)','식물 도감 간결하게 정리']}],
- ['9.43','2026-12-04',{tr:["Günün Quiz'i artık rulonun içinde: ruloya dokununca açılır, soruyu orada çözersin","Deongi'yi Kurtar'a girerken ve çıkarken balon girdaplı geçiş efekti","Giriş ekranında sürüm ve tarih"],ko:['오늘의 퀴즈를 두루마리 안에서: 누르면 두루마리가 펼쳐지고 그 안에서 풀어요','덩이맨에 들어가고 나올 때 풍선 소용돌이 화면 전환','시작 화면에 버전과 날짜 표시']}],
+ ['9.43','2026-12-04',{tr:["Günün Quiz'i artık rulonun içinde: ruloya dokununca açılır, soruyu orada çözersin","Deongi'yi Kurtar'a girerken ve çıkarken balon girdaplı geçiş efekti","Giriş ekranında sürüm ve tarih"],ko:['오늘의 퀴즈를 두루마리 안에서: 누르면 두루마리가 펼쳐지고 그 안에서 풀어요','풍선 탄 덩이에 들어가고 나올 때 풍선 소용돌이 화면 전환','시작 화면에 버전과 날짜 표시']}],
  ['9.42','2026-12-04',{tr:["Paylaşım kartlarında QR kodu: kartı gören arkadaşın tarayıp Deongi'ye gelebilir","Kart paylaşılırken bağlantı otomatik kopyalanır; Instagram hikâyesinde Bağlantı çıkartmasına yapıştırabilirsin","Meydan okuma bağlantısı çok daha kısa"],ko:['공유 카드에 QR 코드: 카드를 본 친구가 찍어서 덩이로 올 수 있어요','카드를 공유하면 링크가 자동 복사돼요. 인스타 스토리의 링크 스티커에 붙여 넣으세요','도전장 링크가 훨씬 짧아졌어요']}],
  ['9.41','2026-12-04',{tr:["Testte yanlış kelime artık aynı turda tekrar sorulmaz; tur bitince Tekrar listesinden çalışırsın","Meydan okuma bağlantısı açılınca giriş ekranı atlanır, 'Kabul ediyor musun?' penceresi gelir","Meydan okuma saf yarışmadır: eş kelime sorusu yok, besin ve çalışma sayısına eklenmez (yalnızca o günkü yoklama)"],ko:['퀴즈에서 틀린 단어는 같은 판에 다시 나오지 않고, 끝난 뒤 복습에서 풀어요','도전장 링크로 열면 인트로 없이 "받아들일까요?" 창이 바로 떠요','도전장은 승부 전용: 짝꿍어휘 문제 없음, 양분·공부 수에 넣지 않음 (출석만 기록)']}],
  ['9.40','2026-12-03',{tr:["Meydan okuma yalnızca testin tüm sorularını ilk denemede doğru yaptığında gönderilebilir"],ko:['도전장은 퀴즈 문제를 처음 시도에 모두 맞혔을 때만 보낼 수 있어요']}],
- ['9.39','2026-12-03',{tr:["Günün Quiz'i ve Deongi'yi Kurtar artık bonus oyun: besin vermez, günlük hedefe sayılmaz","Rulo her zaman Deongi'nin sağında; balon patlayınca ses ve sarsıntı, doğru harfte 뾰로롱"],ko:['오늘의 퀴즈와 덩이맨은 보너스 게임: 양분을 주지 않고 오늘의 목표에도 세지 않아요','두루마리가 항상 덩이 오른쪽에, 풍선이 터지면 소리와 흔들림, 맞히면 뾰로롱']}],
- ['9.38','2026-12-03',{tr:["Deongi'yi Kurtar: sahne ekranı kenardan kenara doldurur, balonlar hiç kesilmez; heyecanlı Türk ezgisi (Hicaz, saz + darbuka, yanlışlarda hızlanır), sonuç penceresinde müzik durur"],ko:['덩이맨: 장면이 화면을 꽉 채우고 풍선이 잘리지 않아요. 긴박하고 신나는 튀르키예풍 음악(히자즈, 사즈+다르부카, 틀릴수록 빨라짐), 정답 팝업에선 음악이 멈춰요']}],
- ['9.37','2026-12-03',{tr:["Seri sayıları kaldırıldı: ana ekranda yalnızca bugünkü hedef, testte 'üst üste doğru' ve 'en uzun seri' yok, Deongi'yi Kurtar'da kupa sayısı yok"],ko:['연속 숫자 없앰: 홈에는 오늘의 목표만, 퀴즈의 연속 정답·최고 연속, 덩이맨 🏆 숫자 삭제']}],
- ['9.36','2026-12-03',{tr:["İlerlemeyi sıfırla artık günün sorusunu, Deongi'yi Kurtar'ı, seriyi, günlük hedefi, çalışma günlerini/süresini ve tekrar takvimini de sıfırlar","덩이맨: bulunan harfler hecedeki yerinde gösterilir (ör. 받침 en altta)"],ko:['기록 초기화를 누르면 오늘의 퀴즈, 덩이맨, 연속 학습일, 오늘의 목표, 공부한 날·시간, 복습 일정도 모두 초기화돼요','덩이맨: 찾은 자모가 글자 안의 원래 자리(받침은 맨 아래)에 보여요']}],
- ['9.35','2026-12-03',{tr:["Deongi'yi Kurtar 🎈 (günde 1 kelime, bonus mini oyun): Deongi'nin solundaki balonlara dokun. Korece kelimeyi harf harf (ㄱ, ㅏ…) tahmin et; her yanlışta bir balon patlar. Son balonda Türkçe ipucu gelir. 6 balon da patlarsa Deongi suya düşer!"],ko:['덩이맨 🎈 (하루 1단어 보너스 미니게임): 덩이 왼쪽 풍선을 눌러요. 한국어 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 하나씩 터지고, 마지막 풍선에서 튀르키예어 힌트가 나와요. 풍선 6개가 다 터지면 덩이가 물에 빠져요!']}],
+ ['9.39','2026-12-03',{tr:["Günün Quiz'i ve Deongi'yi Kurtar artık bonus oyun: besin vermez, günlük hedefe sayılmaz","Rulo her zaman Deongi'nin sağında; balon patlayınca ses ve sarsıntı, doğru harfte 뾰로롱"],ko:['오늘의 퀴즈와 풍선 탄 덩이는 보너스 게임: 양분을 주지 않고 오늘의 목표에도 세지 않아요','두루마리가 항상 덩이 오른쪽에, 풍선이 터지면 소리와 흔들림, 맞히면 뾰로롱']}],
+ ['9.38','2026-12-03',{tr:["Deongi'yi Kurtar: sahne ekranı kenardan kenara doldurur, balonlar hiç kesilmez; heyecanlı Türk ezgisi (Hicaz, saz + darbuka, yanlışlarda hızlanır), sonuç penceresinde müzik durur"],ko:['풍선 탄 덩이: 장면이 화면을 꽉 채우고 풍선이 잘리지 않아요. 긴박하고 신나는 튀르키예풍 음악(히자즈, 사즈+다르부카, 틀릴수록 빨라짐), 정답 팝업에선 음악이 멈춰요']}],
+ ['9.37','2026-12-03',{tr:["Seri sayıları kaldırıldı: ana ekranda yalnızca bugünkü hedef, testte 'üst üste doğru' ve 'en uzun seri' yok, Deongi'yi Kurtar'da kupa sayısı yok"],ko:['연속 숫자 없앰: 홈에는 오늘의 목표만, 퀴즈의 연속 정답·최고 연속, 풍선 탄 덩이 🏆 숫자 삭제']}],
+ ['9.36','2026-12-03',{tr:["İlerlemeyi sıfırla artık günün sorusunu, Deongi'yi Kurtar'ı, seriyi, günlük hedefi, çalışma günlerini/süresini ve tekrar takvimini de sıfırlar","풍선 탄 덩이: bulunan harfler hecedeki yerinde gösterilir (ör. 받침 en altta)"],ko:['기록 초기화를 누르면 오늘의 퀴즈, 풍선 탄 덩이, 연속 학습일, 오늘의 목표, 공부한 날·시간, 복습 일정도 모두 초기화돼요','풍선 탄 덩이: 찾은 자모가 글자 안의 원래 자리(받침은 맨 아래)에 보여요']}],
+ ['9.35','2026-12-03',{tr:["Deongi'yi Kurtar 🎈 (günde 1 kelime, bonus mini oyun): Deongi'nin solundaki balonlara dokun. Korece kelimeyi harf harf (ㄱ, ㅏ…) tahmin et; her yanlışta bir balon patlar. Son balonda Türkçe ipucu gelir. 6 balon da patlarsa Deongi suya düşer!"],ko:['풍선 탄 덩이 🎈 (하루 1단어 보너스 미니게임): 덩이 왼쪽 풍선을 눌러요. 한국어 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 하나씩 터지고, 마지막 풍선에서 튀르키예어 힌트가 나와요. 풍선 6개가 다 터지면 덩이가 물에 빠져요!']}],
  ['9.34','2026-12-03',{tr:["Rulo: ✕ düğmesine ya da tahta çubuklara dokunarak soruyu çözmeden de kapatabilirsin"],ko:['두루마리: ✕ 버튼이나 나무 막대를 눌러 문제를 풀지 않아도 닫을 수 있어요']}],
  ['9.33','2026-12-03',{tr:["Günün sorusunu çözdükten sonra Deongi'nin yanında bir rulo 📜 belirir: dokun, rulo açılsın; soruyu tekrar çöz ve açıklamayı oku (kayıt değişmez)"],ko:['오늘의 문제를 풀면 덩이 옆에 두루마리 📜가 나타나요. 누르면 두루마리가 펼쳐지며 문제를 다시 풀고 해설을 볼 수 있어요 (기록은 그대로)']}],
  ['9.32','2026-12-03',{tr:["Günün Quiz'i artık günde 1 soru; konu her gün rastgele (atasözü, deyim, Kore kültürü ya da Türkiye–Kore). Deongi'nin konuşma balonuna dokun ve başla!"],ko:['오늘의 퀴즈는 하루 1문제, 주제는 날마다 무작위 (속담·사자성어·한국 상식·튀르키예-한국). 덩이 말풍선을 누르면 시작!']}],
@@ -2909,7 +2909,7 @@ function cheer(tap,line){
  if(!tap&&!line&&!seaSaid&&SEA_SAY[seaDone]){seaSaid=true;line=SEA_SAY[seaDone]}
  if(line)[ko,tr,act]=line;
  let inv=false,invH=false;if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
- else if(!tap&&!line&&hmInviteOn()){inv=invH=true;[ko,tr,act]=['풍선이 날 기다려! 오늘의 덩이맨 할래?','Balonlar beni bekliyor! Bugünün Deongi oyununu oynayalım mı?','excited']}
+ else if(!tap&&!line&&hmInviteOn()){inv=invH=true;[ko,tr,act]=['풍선이 날 기다려! 오늘의 풍선 탄 덩이 할래?','Balonlar beni bekliyor! Bugünün Deongi oyununu oynayalım mı?','excited']}
  ko=ko.split('{N}').join(PN());tr=tr.split('{N}').join(PN());
  b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">${invH?'🎈':'📜'} ${L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);b.classList.toggle('hm',invH);
  b.style.bottom=cheerY()+'px';requestAnimationFrame(()=>{b.style.bottom=cheerY()+'px'});
@@ -3094,15 +3094,15 @@ const NOTICES=[
 <li><b>🪪 Deongi kartım</b> — Ayarlar'dan ya da hedef halkasından: öğrendiğin kelimeler, çalıştığın günler ve süre tek kartta. Kartta <b>QR kodu</b> var; paylaşınca bağlantı da kopyalanır, Instagram hikâyesinde <b>Bağlantı çıkartmasına</b> yapıştırabilirsin.</li>
 <li><b>💬 Görüş bildir</b> — Ayarlar'dan Instagram ya da e-postayla bize yaz. Testte bir kelimede hata görürsen <b>⚑ Bu kelimede hata mı var?</b> ile bildir.</li>
 </ul><p>Günün Quiz'i ve Deongi'yi Kurtar <b>bonus oyunlardır</b>: besin vermez, hedefe sayılmaz. Sadece eğlen! 😊</p>`},
-  ko:{t:'새 기능: 오늘의 퀴즈, 덩이맨 그리고 더 많은 것 🎉',b:`<p>오늘 덩이에 새 기능이 많이 생겼어요:</p><ul>
+  ko:{t:'새 기능: 오늘의 퀴즈, 풍선 탄 덩이 그리고 더 많은 것 🎉',b:`<p>오늘 덩이에 새 기능이 많이 생겼어요:</p><ul>
 <li><b>📜 오늘의 퀴즈</b> — 덩이 <b>오른쪽 두루마리</b>를 눌러요. 매일 모두에게 같은 1문제: 한국과 튀르키예의 역사, 예술, 문화, 인물, 사회·정치에 관한 재미있는 상식. 푼 뒤에도 두루마리를 펼쳐 해설을 다시 볼 수 있어요.</li>
-<li><b>🎈 덩이맨</b> — 덩이 <b>왼쪽 풍선</b>을 눌러요. 오늘의 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 터지고 덩이가 내려가요! 마지막 풍선에서 튀르키예어 힌트가 나와요.</li>
+<li><b>🎈 풍선 탄 덩이</b> — 덩이 <b>왼쪽 풍선</b>을 눌러요. 오늘의 단어를 자모로 맞혀요. 틀릴 때마다 풍선이 터지고 덩이가 내려가요! 마지막 풍선에서 튀르키예어 힌트가 나와요.</li>
 <li><b>🎯 오늘의 목표</b> — 오른쪽 위 동그라미가 오늘 퀴즈를 몇 문제 풀었는지 보여 줘요. 목표는 하루 20문제예요.</li>
 <li><b>↺ 똑똑한 복습</b> — 틀린 단어는 <b>복습</b> 목록으로 가고, 내일과 3일 뒤에 다시 나와요. 3번 맞히면 목록에서 빠져요. 때가 된 단어 1~2개는 일반 퀴즈에도 섞여요.</li>
 <li><b>⚔️ 도전장</b> — 퀴즈를 <b>10/10</b>으로 끝내면 같은 10문제를 링크로 친구에게 보내 승부해요.</li>
 <li><b>🪪 내 덩이 카드</b> — 설정이나 목표 고리에서: 익힌 단어, 공부한 날, 공부 시간을 한 장에. 카드에 <b>QR 코드</b>가 있고, 공유하면 링크도 복사돼서 인스타 스토리 <b>링크 스티커</b>에 붙일 수 있어요.</li>
 <li><b>💬 의견 보내기</b> — 설정에서 인스타그램이나 이메일로 보내요. 퀴즈에서 단어 오류를 보면 <b>⚑ 이 단어에 오류가 있나요?</b>로 알려 주세요.</li>
-</ul><p>오늘의 퀴즈와 덩이맨은 <b>보너스 게임</b>이라 양분과 목표에는 들어가지 않아요. 즐겁게만 해요! 😊</p>`}}
+</ul><p>오늘의 퀴즈와 풍선 탄 덩이는 <b>보너스 게임</b>이라 양분과 목표에는 들어가지 않아요. 즐겁게만 해요! 😊</p>`}}
 ];
 function ntcSeen(){return S.ntcSeen||(S.ntcSeen=[])}
 function renderNotices(){try{const ko=S.lang==='ko',seen=ntcSeen(),list=NOTICES.filter(n=>!n.only||n.only());
@@ -3689,7 +3689,7 @@ const ONB=(()=>{
   if(S.path){adv();const{pl,i,x}=cur(),pr=x?prog(x):null,pc=pr==null?'':` · %${Math.round(pr*100)}`,pk=pr==null?'':` · ${Math.round(pr*100)}%`;it.push(x?(S.pathDay===d?{k:'step',ok:true,t:L2('Bugünkü adım tamam','오늘의 한 칸 완료'),s:L2(`Sıradaki: ${MD[mode(x)][0]}${x.t[0]}${pc} · şimdi biraz daha devam edebilirsin`,`다음: ${MD[mode(x)][1]}${x.t[1]}${pk} · 지금 더 해도 돼요`),more:1}:{k:'step',ok:false,t:L2(x.t[0],x.t[1]),s:L2(`${MD[mode(x)][0]}Adım ${i+1}/${pl.length}${pc}`,`${MD[mode(x)][1]}${i+1}/${pl.length}칸${pk}`)}):{k:'done',ok:true,t:L2('Yol haritanı baştan sona tamamladın!','길을 모두 완주했어요!'),s:''})}
   else it.push({k:'pick',ok:false,t:L2('Kendi yol haritanı belirle','나만의 길 정하기'),s:L2('Seviye + hedef = sana özel plan','레벨 + 목표 = 나만의 계획')});
   if(window.DAILY)it.push({k:'daily',ok:dqDone(),t:L2('Günün sorusu','오늘의 퀴즈'),s:L2('Her gün 1 soru','매일 1문제')});
-  const due=dueIds().length;it.push(due?{k:'review',ok:false,t:L2(`Tekrar: ${due} kelime`,`복습: ${due}단어`),s:L2('Unutmadan önce','잊기 전에')}:{k:'hman',ok:hmDone(),t:L2("Deongi'yi kurtar",'덩이맨'),s:L2('Günün kelime oyunu','오늘의 단어 게임')});
+  const due=dueIds().length;it.push(due?{k:'review',ok:false,t:L2(`Tekrar: ${due} kelime`,`복습: ${due}단어`),s:L2('Unutmadan önce','잊기 전에')}:{k:'hman',ok:hmDone(),t:L2("Deongi'yi kurtar",'풍선 탄 덩이'),s:L2('Günün kelime oyunu','오늘의 단어 게임')});
   return it}
  function card(){try{const c=$('hCont');if(!c)return;el();let k=$('obDay');if(!k){k=document.createElement('button');k.type='button';k.id='obDay';c.parentNode.insertBefore(k,c);k.onclick=()=>{ev('rutin/ac');openDay()}}
   const d=dayNo(),it=items(),n=it.filter(x=>x.ok).length,all=n===it.length,sk=streakDays();
@@ -3807,7 +3807,7 @@ $('mScroll').addEventListener('click',e=>{if(e.target.id==='mScroll'||e.target.c
  const b=e.target.closest('[data-j]');if(b){dqAnswer(+b.dataset.j);return}
  const sp=e.target.closest('[data-say]');if(sp){speak(sp.dataset.say,true);return}
  if(e.target.closest('.dqok'))closeScroll()});
-// ---------- 덩이맨 (Deongi'yi Kurtar): harf (자모) tahmin et; her yanlışta bir balon patlar, son balonda Türkçe ipucu ----------
+// ---------- 풍선 탄 덩이 (Deongi'yi Kurtar): harf (자모) tahmin et; her yanlışta bir balon patlar, son balonda Türkçe ipucu ----------
 const HM_VS={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
 const HM_KEYS=[['ㅂ','ㅈ','ㄷ','ㄱ','ㅅ','ㅛ','ㅕ','ㅑ','ㅐ','ㅔ'],['ㅁ','ㄴ','ㅇ','ㄹ','ㅎ','ㅗ','ㅓ','ㅏ','ㅣ'],['ㅋ','ㅌ','ㅊ','ㅍ','ㅠ','ㅜ','ㅡ'],['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ','ㅒ','ㅖ']];
 const HM_MAX=6,HM_COL=['#e8554e','#f0a030','#ffd54a','#5cb85c','#4aa3df','#9b6bd6'];
@@ -3863,7 +3863,7 @@ function hmSceneUpdate(popIdx){const left=HM_MAX-HM.bad.length;
  $('hmRope').style.display=left>0||HM.win?'':'none';
  $('hmDeo').classList.toggle('happy',HM.done&&HM.win)}
 function hmUI(){const left=HM_MAX-HM.bad.length,showHint=!HM.done&&left<=1;
- $('hmTitle').textContent=L2("Deongi'yi Kurtar",'덩이맨');$('hmWins').textContent='';
+ $('hmTitle').textContent=L2("Deongi'yi Kurtar",'풍선 탄 덩이');$('hmWins').textContent='';
  const sylTxt=[...HM.ko],bx=HM.syl.map((p,i)=>{const all=[p.c,...p.v,...p.j];
   if(all.every(x=>HM.got.has(x)))return `<span class="hmbox full" lang="ko">${esc(sylTxt[i])}</span>`;
   if(HM.done&&HM.show&&!hmOffer())return `<span class="hmbox rev" lang="ko">${esc(sylTxt[i])}</span>`;
@@ -3896,7 +3896,7 @@ let hmAC=null;function hmSplashSfx(){if(S.sfx===false)return;try{const c=hmAC||(
  const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.85);src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);
  [0,.12,.22,.36].forEach((dt,i)=>{const o=c.createOscillator(),og=c.createGain(),s0=t+.18+dt,f0=700-i*90;o.type='sine';o.frequency.setValueAtTime(f0,s0);o.frequency.exponentialRampToValueAtTime(f0*1.9,s0+.08);
   og.gain.setValueAtTime(.0001,s0);og.gain.exponentialRampToValueAtTime(.16,s0+.01);og.gain.exponentialRampToValueAtTime(.0001,s0+.11);o.connect(og);og.connect(c.destination);o.start(s0);o.stop(s0+.13)})}catch(e){}}
-// 덩이맨 müziği: Hicaz makamında saz + darbuka (9/8 aksak), yanlış sayısı arttıkça hızlanır. Sonuç penceresinde susar.
+// 풍선 탄 덩이 müziği: Hicaz makamında saz + darbuka (9/8 aksak), yanlış sayısı arttıkça hızlanır. Sonuç penceresinde susar.
 const HMM=(()=>{let c=null,master=null,timer=0,next=0,step=0,on=false;
  const HZ=[0,1,4,5,7,8,10,12,13,16],root=146.83;// D3 tabanlı Hicaz (D Eb F# G A Bb C D Eb F#)
  const MEL=[7,null,8,7,5,null,4,5,4, 2,null,4,5,7,null,5,4,2, 0,2,1,null,0,null,2,4,5, 7,8,9,8,7,5,4,2,1];
@@ -3974,13 +3974,13 @@ function hmWhoosh(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.
 function hmAt(el){try{const a=document.querySelector('.app').getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2]}catch(e){return [innerWidth/2,innerHeight/2]}}
 // giriş animasyonu her zaman ekranın ortasından (düğmenin yeri fark etmez)
 function crEnter(){if(CR.on&&!$('catrun').hidden)return;S.crIn=(S.crIn||0)+1;try{save()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이',crOpen,'cat')}
-function hmEnter(){try{HMM.unlock()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이맨 🎈',hmOpen)}
+function hmEnter(){try{HMM.unlock()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'풍선 탄 덩이 🎈',hmOpen)}
 function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이 🏠',hmCloseNow)}
 $('hmQuit').onclick=hmClose;
 // lobide Deongi'nin solunda balon düğmesi
 function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&&window.NOUNS.length);b.hidden=!on;if(!on)return;
  b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'<span class="ck new">?</span>');
- b.setAttribute('aria-label',L2("Deongi'yi Kurtar",'덩이맨'));
+ b.setAttribute('aria-label',L2("Deongi'yi Kurtar",'풍선 탄 덩이'));
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();if(!mr.width||!hr.width)return;
   b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
