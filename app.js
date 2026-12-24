@@ -2492,6 +2492,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.73','2026-12-25',{tr:['“Bugün 5 dakika” kartının Korece cümlesi daha doğal'],ko:['「오늘의 5분」 문장을 자연스럽게 고쳤어요']},451],
 ['10.72','2026-12-25',{tr:['Geleneksel desenler geldi: İznik lalesi, karanfil, Selçuklu yıldızı, kilim, nazar boncuğu ve çintemani şeritleri pencereleri süslüyor','Bitki rehberi baştan çizildi: bütün bitkiler artık kuru boya resmi, kesilen resim yok','İlerleme tablosu sadeleşti: tek yüzde, tek çubuk; seviyeyi dokunarak değiştir'],ko:['튀르키예 전통 무늬: 이즈니크 튤립, 카네이션, 셀주크 별, 킬림, 나자르, 친테마니 띠가 창을 꾸며요','식물 도감을 색연필 그림으로 모두 새로 그렸어요. 잘린 그림도 없어요','진도표가 깔끔해졌어요: 퍼센트 하나, 막대 하나. 단계는 눌러서 바꿔요']},450],
 ['10.71','2026-12-25',{tr:['Dört heceli deyimlerin hepsi artık resimli! (93 yeni Premium resim)'],ko:['사자성어 그림 완성! (프리미엄 새 그림 93장)']},449],
 ['10.70','2026-12-25',{tr:['YouTube bağlantısı düzeltildi: @deongi-korece'],ko:['유튜브 주소를 고쳤어요: @deongi-korece']},448],
@@ -3676,7 +3677,7 @@ const ONB=(()=>{
   ['Deongi bugün nedense çok meraklı: Yeni kelimeler öğreneceğiz, değil mi?','덩이가 오늘따라 궁금한 게 많아요: 새 단어 배울 거죠?'],
   ['Bir bardak çay demlenirken Korece! Deongi bardağı hazırladı.','차 한 잔 우러나는 동안 한국어! 덩이가 컵을 준비했어요.'],
   ['Deongi yalnız olduğu için sıkılıyor. Biraz eğlenip biraz öğrenelim mi?','덩이가 혼자라 심심해요. 조금 놀고, 조금 배울까요?'],
-  ['Bugün ihmal edersen Deongi küser. Sadece 5 dakikalığına gelirsen çiçek açar!','오늘 빼먹으면 덩이가 삐져요. 5분만 오면 꽃이 펴요!'],
+  ['Bugün ihmal edersen Deongi küser. Sadece 5 dakikalığına gelirsen çiçek açar!','오늘 안 오면 덩이가 삐져요. 5분만 같이 공부하면 금방 활짝 웃어요!'],
   ['Deongi yapraklarını sallıyor: “Merhaba! 안녕!” Şimdi sıra sende.','덩이가 잎을 흔들어요: “Merhaba! 안녕!” 이제 당신 차례예요.'],
   ['Tarçın çatıda bekliyor, Deongi ise kelime kartlarını hazırladı. Haydi!','타르친은 지붕에서 기다리고, 덩이는 단어 카드를 준비했어요. 가요!']];
  const FUNY=[['Deongi suyunu içti, neşeyle sallanıyor. Yarın yine gel!','덩이가 물을 마시고 신나게 살랑거려요. 내일 또 와요!'],

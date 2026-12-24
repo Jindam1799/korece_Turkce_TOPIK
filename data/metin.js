@@ -343,7 +343,7 @@ window.MTK=[
 {
 "s": "3. Deongi'nin günlük sözleri",
 "tr": "Bugün ihmal edersen Deongi küser. Sadece 5 dakikalığına gelirsen çiçek açar!",
-"ko": "오늘 빼먹으면 덩이가 삐져요. 5분만 오면 꽃이 펴요!"
+"ko": "오늘 안 오면 덩이가 삐져요. 5분만 같이 공부하면 금방 활짝 웃어요!"
 },
 {
 "s": "3. Deongi'nin günlük sözleri",
