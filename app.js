@@ -1283,21 +1283,28 @@ function finishCards(){played=true;save();if(!deck.unit||deck.done||deck.i>=15)t
 
 // ---------- ilerleme tablosu ----------
 function status(w){if(S.retry.includes(w.id))return 'rv';const m=S.mem[w.id];return m&&m.c>0?'ok':m?'rv':'no'}
-let progLv=null,openUnits=new Set();
+let progLv=null,openUnits=new Set(),progOpen=false;
+const lvBadge=n=>{const m=n.match(/^(.*?) · (.+)$/);return m?`${esc(m[1])} <em>${esc(m[2])}</em>`:esc(n)};// "TOPIK Ⅰ · 무료 500" → ad + küçük etiket
+const segBar=(ok,rv,n)=>`<i class="ok" style="width:${ok/n*100}%"></i><i class="rv" style="width:${rv/n*100}%"></i>`;
+const pctOf=(n,all)=>n?Math.max(1,Math.floor(n/all*100)):0;
 function renderProg(){
- progLv=progLv||S.lv;
- const all=ALL.filter(w=>status(w)==='ok').length;
+ progLv=progLv||S.lv;const ko=S.lang==='ko';
+ const all=ALL.filter(w=>status(w)==='ok').length,L=lvById(progLv),nm=x=>ko&&x.nameKo?x.nameKo:x.name;
  $('pTotal').textContent=`${all} / ${ALL.length}`;
- $('pTabs').innerHTML=LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length;return `<button data-pl="${esc(L.id)}" aria-pressed="${L.id===progLv}">${esc(S.lang==='ko'&&L.nameKo?L.nameKo:L.name)} · ${Math.round(n/L.words.length*100)}%</button>`}).join('');
- const L=lvById(progLv);
+ const lo=L.words.filter(w=>status(w)==='ok').length,lr=L.words.filter(w=>status(w)==='rv').length,N=L.words.length;
+ $('pName').innerHTML=lvBadge(nm(L));$('pPct').textContent=pctOf(lo,N)+'%';$('pSeg').innerHTML=segBar(lo,lr,N);
+ $('pLeg').innerHTML=[['ok','stLearned',lo],['rv','stReview',lr],['no','stNew',N-lo-lr]].map(([c,k,n])=>`<span><i class="st ${c}"></i>${esc(t(k))} <b>${n}</b></span>`).join('');
+ $('pSel').setAttribute('aria-expanded',progOpen);$('pTabs').hidden=!progOpen;$('pList').hidden=progOpen;
+ if(progOpen)$('pTabs').innerHTML=LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,p=pctOf(n,L.words.length);return `<button type="button" data-pl="${esc(L.id)}" aria-pressed="${L.id===progLv}"><span>${lvBadge(nm(L))}</span><span class="pbar"><i style="width:${p}%"></i></span><small>${p}%</small></button>`}).join('');
  $('pList').innerHTML=L.units.map(u=>{
-  const st=u.words.map(status),ok=st.filter(x=>x==='ok').length,rv=st.filter(x=>x==='rv').length,k=L.id+'|'+u.key,open=openUnits.has(k);
-  return `<div class="unit${open?' open':''}" data-u="${esc(k)}"><button><b>${esc(t('unitN',u.key))}</b><small>✓ ${ok}${rv?` · ↺ ${rv}`:''} / ${u.words.length}</small><span class="pbar"><i style="width:${ok/u.words.length*100}%"></i></span></button>
+  const st=u.words.map(status),n=u.words.length,ok=st.filter(x=>x==='ok').length,rv=st.filter(x=>x==='rv').length,k=L.id+'|'+u.key,open=openUnits.has(k),nt=t('unitN',u.key),m=nt.match(/^(.*?) \((.+)\)$/);
+  return `<div class="unit${open?' open':''}${ok===n?' done':''}" data-u="${esc(k)}"><button aria-expanded="${open}"><b>${esc(m?m[1]:nt)}${m?`<small>${esc(m[2])}</small>`:''}</b><small>${ok===n?`✓ ${n}`:`${rv?`<span class="r">↺ ${rv}</span> · `:''}${ok?`<b>${ok}</b>`:0} / ${n}`}</small>${(ok&&ok<n)||rv?`<span class="pseg">${segBar(ok,rv,n)}</span>`:''}</button>
   <div class="ws">${open?u.words.map((w,i)=>{const m=S.mem[w.id];return `<div class="wrow" data-w="${esc(w.id)}"><i class="st ${st[i]}"></i><b>${esc(w.ko)}${numTag(w)}</b><span>${w.lit?`<i class="wlit">(${esc(w.lit)})</i> `:''}${esc(w.tr)}</span>${m?`<small>${m.c}✓ ${m.w}✗</small>`:''}</div>`}).join(''):''}</div></div>`}).join('');
 }
-$('bProg').onclick=()=>{progLv=S.lv;show('prog');renderProg()};
+$('bProg').onclick=()=>{progLv=S.lv;progOpen=false;show('prog');renderProg()};
 $('pQuit').onclick=()=>{show('home');renderHome()};
-$('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){progLv=b.dataset.pl;renderProg();$('pList').scrollTop=0}});
+$('pSel').onclick=()=>{progOpen=!progOpen;renderProg()};
+$('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){progLv=b.dataset.pl;progOpen=false;renderProg();$('pList').scrollTop=0}});
 $('pList').addEventListener('click',e=>{
  const r=e.target.closest('.wrow');if(r){speak(sayText(BYID.get(r.dataset.w)),true);return}
  const u=e.target.closest('.unit>button');if(u){const k=u.parentElement.dataset.u,was=openUnits.has(k),pl=$('pList'),y=pl.scrollTop;
@@ -2260,46 +2267,42 @@ document.querySelectorAll('.logo-seed').forEach(el=>el.innerHTML=logoSVG());
 
 // ---------- bitki rehberi (도감) ----------
 let bookFam=null;
-function svgAt(pet,lv,route,branch,lock){CH.setProfile({routes:route?{[pet]:route}:{},branches:branch?{[pet]:branch}:{}});return CH.creatureSVG(pet,route||null,lv,undefined,lock,branch||null)}
+// 색연필 그림(dogam/, tools/dogam.py): c- = 색, s- = 그림자
+const bkImg=(n,lock)=>`<img src="dogam/${lock?'s':'c'}-${n}.webp?v=1" alt="" loading="lazy" decoding="async">`;
+const bkAt=(pet,lv,route,branch,lock)=>bkImg(lv<2?'seed':lv<3?'sprout':lv<4?pet+'-3':lv<10?pet+'-6':lv<15?route:lv<20?branch+'-15':branch+'-20',lock);
 function renderBook(){
- $('bkMascot').innerHTML=art();
  const L=S.level,stageIdx=L>=20?6:L>=15?5:L>=10?4:L>=4?3:L>=3?2:L>=2?1:0,mins=[1,2,3,4,10,15,20];
  const P=t('path'),IC=['🌰','🌱','🌿','🌳','✨','🔮','👑'];
  $('bkShort').textContent=S.lang==='ko'?'바람을 타고 이스탄불에 온 작은 씨앗. 네가 한국어를 배울수록 덩이가 자라요! 🌱':"Rüzgârla İstanbul'a gelen küçük bir tohum. Sen Korece öğrendikçe Deongi büyür! 🌱";
  $('bkMore').textContent=S.lang==='ko'?'이야기 더 보기 ›':'Hikâyenin devamı ›';
  // her aşamanın gerçek bitki çizimi (ulaşılmamış aşamalar gölge)
  {const f=S.pet||bookFam||Object.keys(CH.GROWTH)[0],rs=CH.GROWTH[f].routes,r=(S.pet===f&&S.route)||rs[0].id,rb=(rs.find(x=>x.id===r)||rs[0]).branches,br=(S.pet===f&&S.branch)||rb[0].id;
-  const SV=[()=>svgAt('tree',1),()=>svgAt('tree',2),()=>svgAt(f,3),()=>svgAt(f,6),i=>svgAt(f,10,r,null,i),i=>svgAt(f,15,r,br,i),i=>svgAt(f,20,r,br,i)];
-  $('bkPath').innerHTML=P.map(([lv],i)=>{const got=L>=mins[i];let sv='';try{sv=i<4?(got?SV[i]():CH.creatureSVG(i<2?'tree':f,null,[1,2,3,6][i],undefined,true,null)):SV[i](!got)}catch(e){}
-   return `<div class="ps${got?' on':''}${i===stageIdx?' now':''}"><i>${sv}</i><span>${esc(lv)}</span></div>`}).join('');
-  try{CH.setProfile({routes:S.pet&&S.route?{[S.pet]:S.route}:{},branches:S.pet&&S.branch?{[S.pet]:S.branch}:{}})}catch(e){}}
- requestAnimationFrame(bookCrop);
+  $('bkPath').innerHTML=P.map(([lv],i)=>{const got=L>=mins[i];
+   return `<div class="ps${got?' on':''}${i===stageIdx?' now':''}"><i>${bkAt(f,[1,2,3,6,10,15,20][i],r,br,!got)}</i><span>${esc(lv)}</span></div>`}).join('');
+  $('bkMascot').innerHTML=!S.stache?art():bkAt(S.pet||f,S.pet||L<3?L:2,r,br,false)}
  {const c=P[stageIdx],nx=P[stageIdx+1];$('bkNow').innerHTML=`<b>${esc(c[1])}</b> · ${esc(c[2])}`+(nx?`<small>${S.lang==='ko'?'다음':'Sonraki'}: ${esc(nx[0])} · ${esc(nx[1])} — ${esc(nx[2])}</small>`:'')}
  const fams=Object.keys(CH.GROWTH);bookFam=bookFam||S.pet||fams[0];
  $('bkFam').innerHTML=fams.map(f=>`<button data-bf="${f}" aria-pressed="${f===bookFam}">${esc(TX[S.lang].fam[f])}${f===S.pet?' ★':''}</button>`).join('');
  const mine=bookFam===S.pet;
  $('bkFamTxt').textContent=t('famTxt',TX[S.lang].fam[bookFam],mine);
- const card=(svg,name,sub,ok)=>`<div class="ccard ${ok?'mine':'lock'}">${svg}<b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
+ const card=(svg,name,sub,ok,q)=>`<div class="ccard ${ok?'mine':'lock'}${q?' q':''}">${svg}<b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
  const reach=(lv,route,branch)=>mine&&L>=lv&&(!route||S.route===route)&&(!branch||S.branch===branch);
  let h=`<div class="sep">Lv.3 · Lv.6</div>`;
- h+=card(svgAt(bookFam,3,null,null,!reach(3)),TX[S.lang].fam[bookFam],t('lvReq',3),reach(3));
- h+=card(svgAt(bookFam,6,null,null,!reach(6)),t('growing',TX[S.lang].fam[bookFam]),t('lvReq',6),reach(6));
+ h+=card(bkAt(bookFam,3,null,null,!reach(3)),TX[S.lang].fam[bookFam],t('lvReq',3),reach(3));
+ h+=card(bkAt(bookFam,6,null,null,!reach(6)),t('growing',TX[S.lang].fam[bookFam]),t('lvReq',6),reach(6));
  h+=`<div class="sep">Lv.10</div>`;
  const routes=CH.GROWTH[bookFam].routes;
- routes.forEach(r=>{const ok=reach(10,r.id);h+=card(svgAt(bookFam,10,r.id,null,!ok),TX[S.lang].route[r.id],t('lvReq',10),ok)});
+ routes.forEach(r=>{const ok=reach(10,r.id);h+=card(bkAt(bookFam,10,r.id,null,!ok),TX[S.lang].route[r.id],t('lvReq',10),ok)});
  routes.forEach(r=>{h+=`<div class="sep">${esc(TX[S.lang].route[r.id])} · Lv.15 / Lv.20</div>`;
   r.branches.forEach((b,i)=>{
    const n15=S.lang==='ko'?b.name:t('magic',TX.tr.route[r.id])+' '+(i+1),n20=S.lang==='ko'?b.final:t('legend',TX.tr.route[r.id])+' '+(i+1);
    const o15=reach(15,r.id,b.id),o20=reach(20,r.id,b.id);
-   h+=card(svgAt(bookFam,15,r.id,b.id,!o15),o15?n15:'?',t('lvReq',15),o15);
-   h+=card(svgAt(bookFam,20,r.id,b.id,!o20),o20?n20:'?',t('lvReq',20),o20);
+   h+=card(bkAt(bookFam,15,r.id,b.id,!o15),o15?n15:'?',t('lvReq',15),o15,1);
+   h+=card(bkAt(bookFam,20,r.id,b.id,!o20),o20?n20:'?',t('lvReq',20),o20,1);
   })});
  $('bkGrid').innerHTML=h;
 }
-// çizimleri kenar boşluğu olmadan kutuya sığdır (görünür olduktan sonra ölçülür)
-function bookCrop(){if($('mBook').hidden)return;document.querySelectorAll('#bkMascot svg,#bkPath i svg').forEach(sv=>{try{const bb=sv.getBBox();if(!bb.width)return;
- const m=Math.max(bb.width,bb.height)*.08;sv.setAttribute('viewBox',`${(bb.x-m).toFixed(1)} ${(bb.y-m).toFixed(1)} ${(bb.width+2*m).toFixed(1)} ${(bb.height+2*m).toFixed(1)}`)}catch(e){}})}
-function openBook(){bookFam=S.pet||null;$('mBook').querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));renderBook();$('mBook').hidden=false;$('mBook').querySelector('.box').scrollTop=0;requestAnimationFrame(bookCrop)}
+function openBook(){bookFam=S.pet||null;$('mBook').querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));renderBook();$('mBook').hidden=false;$('mBook').querySelector('.box').scrollTop=0}
 $('bBook').onclick=openBook;$('mascot').addEventListener('click',()=>{CATS.knock();cheer(true)});$('nameTag').addEventListener('click',openName);
 $('bBookX').onclick=()=>{$('mBook').hidden=true};
 $('bkFam').addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(b){bookFam=b.dataset.bf;renderBook()}});
@@ -2489,6 +2492,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.72','2026-12-25',{tr:['Geleneksel desenler geldi: İznik lalesi, karanfil, Selçuklu yıldızı, kilim, nazar boncuğu ve çintemani şeritleri pencereleri süslüyor','Bitki rehberi baştan çizildi: bütün bitkiler artık kuru boya resmi, kesilen resim yok','İlerleme tablosu sadeleşti: tek yüzde, tek çubuk; seviyeyi dokunarak değiştir'],ko:['튀르키예 전통 무늬: 이즈니크 튤립, 카네이션, 셀주크 별, 킬림, 나자르, 친테마니 띠가 창을 꾸며요','식물 도감을 색연필 그림으로 모두 새로 그렸어요. 잘린 그림도 없어요','진도표가 깔끔해졌어요: 퍼센트 하나, 막대 하나. 단계는 눌러서 바꿔요']},450],
 ['10.71','2026-12-25',{tr:['Dört heceli deyimlerin hepsi artık resimli! (93 yeni Premium resim)'],ko:['사자성어 그림 완성! (프리미엄 새 그림 93장)']},449],
 ['10.70','2026-12-25',{tr:['YouTube bağlantısı düzeltildi: @deongi-korece'],ko:['유튜브 주소를 고쳤어요: @deongi-korece']},448],
 ['10.69','2026-12-24',{tr:['250 deyimin hepsi artık resimli! (65 yeni Premium resim)'],ko:['관용구 250개 그림 완성! (프리미엄 새 그림 65장)']},447],

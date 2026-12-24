@@ -1,0 +1,23 @@
+/* 창: 위쪽 타일 띠 + 은은한 별무늬 바탕 */
+.modal>.box{--bt:20px;--bx:20px;background:var(--m-wm) 50% 0/56px,#fffdf7;padding-bottom:16px}
+.modal>.box::before{content:"";display:block;flex:none;position:sticky;top:calc(var(--bt)*-1);z-index:3;height:24px;margin:calc(var(--bt)*-1) calc(var(--bx)*-1) 12px;background:var(--band) 50% 0/auto 24px repeat-x}
+@media(max-height:720px){.modal>.box{--bt:16px;--bx:16px}}
+#mWel>.box{--bt:16px;--bx:14px}#mNotes>.box{--bt:0px}#mJr>.box{--bt:0px;--bx:14px}
+#mNotes>.box::before,#mJr>.box::before,.box.set::before,#mCp>.box::before{margin-bottom:0}
+.modal>.box .sthead,.modal>.box .nhead{top:calc(24px - var(--bt));background:#fffdf7}
+#mBook{--band:var(--m-kar)}#prog{--band:var(--m-sel)}#mJr{--band:var(--m-kil)}#mCp{--band:var(--m-naz)}#mSet,#mBak{--band:var(--m-cin)}#mDay,#mDay5{--band:var(--m-sel)}#mShare,#mName{--band:var(--m-kar)}
+/* 제목 앞 별, 큰 단추 양끝 튤립 */
+.modal>.box h3::before,#tabMore .msec::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--m-mini) 0 0/100%}
+.modal>.box .primary{background:var(--m-btn) 10px 50%/26px 22px no-repeat,var(--m-btn) calc(100% - 10px) 50%/26px 22px no-repeat,var(--green);box-shadow:inset 0 0 0 1.5px var(--green),inset 0 0 0 2.8px #d6ac52;padding-left:40px;padding-right:40px}
+.modal>.box .btns .primary,.modal>.box .btn3 .primary{background:var(--green);padding:8px 6px}
+.stclose,.nx{border:1.5px solid #d6ac52!important;background:#fff!important;color:var(--green)!important}
+/* 진도표 */
+#prog .pcard{position:relative;padding-top:36px;overflow:hidden}#prog .pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--band) 50% 0/auto 24px repeat-x}
+/* 더보기 */
+.hph::after{content:"";display:block;height:20px;margin:8px -2px 0;border-radius:6px;background:var(--m-lale) 0 0/auto 20px repeat-x}
+#mShare>.box::before{align-self:stretch}.box.set a.chip{color:inherit;text-decoration:none}#mBook .whead .icon{border-color:#d6ac52;color:var(--green)}
+/* 도감 그림 */
+.ccard img{width:100%;max-width:96px;height:108px;object-fit:contain;display:block}.smascot img{width:100%;height:100%;object-fit:contain;display:block}#bkPath i img{width:82%;height:82%;object-fit:contain;display:block}
+#bkGrid{grid-template-columns:repeat(12,minmax(0,1fr))}#bkGrid .ccard{grid-column:span 4}#bkGrid .ccard.q{grid-column:span 3}#bkGrid .ccard.q img{height:88px}#bkGrid .ccard.q b{font-size:11.5px}#mBook .cgrid{gap:8px 6px}
+.hph::after{background-image:var(--band);background-position:50% 0}#tabWrite .hph{--band:var(--m-kil)}#tabGram .hph{--band:var(--m-sel)}#tabMore .hph{--band:var(--m-kar)}#tabGram .hph::after{margin-bottom:8px}
+.modal>.box .bkrow .primary,.modal>.box .nmbtns .primary{background:var(--green);padding-left:10px;padding-right:10px}
