@@ -1,5 +1,6 @@
 # 튀르키예 전통 무늬 띠 → index.html 의 <style id="motif"> 를 다시 만듦.  실행: python3 tools/motif.py
-import re,math,urllib.parse
+import re,math,os,urllib.parse
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 N,G,C,R,T='#1d4a86','#d6ac52','#fff4dc','#c8402f','#2f9c95'
 def svg(w,h,b):return f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' width='{w}' height='{h}'>{b}</svg>"
 def uri(s):return 'url("data:image/svg+xml,'+urllib.parse.quote(s,safe=" ='/:;,.()-")+'")'
@@ -34,8 +35,8 @@ mini=svg(16,16,star(8,8,7.6,N)+star(8,8,5.2,C)+star(8,8,2.6,R))
 wm=svg(56,56,''.join(star(x,y,15,'none',"stroke='#1d4a86' stroke-width='1'")+star(x,y,7,'none',"stroke='#1d4a86' stroke-width='.8'") for x,y in[(28,28)])+"<path d='M28 13V0M28 43V56M13 28H0M43 28H56M17.400 17.400L0 0M38.600 17.400L56 0M17.400 38.600L0 56M38.600 38.600L56 56' stroke='#1d4a86' stroke-width='.8'/>").replace("height='56'>","height='56' opacity='.055'>",1)
 div=svg(200,20,f"<g stroke='{G}' stroke-width='1.2' fill='none'><path d='M6 10H76M124 10H194M76 10q5-6 10 0M124 10q-5-6-10 0'/></g><circle cx='6' cy='10' r='2' fill='{G}'/><circle cx='194' cy='10' r='2' fill='{G}'/><g transform='translate(80 0)'>{LALE}</g>")
 V={k:uri(v) for k,v in dict(lale=lale,kar=kar,sel=sel,kil=kil,naz=naz,cin=cin,btn=btn,mini=mini,wm=wm,div=div).items()}
-CSS=':root{'+';'.join(f'--m-{k}:{v}' for k,v in V.items())+';--band:var(--m-lale)}\n'+open('tools/motif.css').read()
+CSS=':root{'+';'.join(f'--m-{k}:{v}' for k,v in V.items())+';--band:var(--m-lale)}\n'+open(ROOT+'tools/motif.css').read()
 if __name__=='__main__':
-    s=open('index.html').read();blk='<style id="motif">/* tools/motif.py 로 만듦 */\n'+CSS+'</style>'
+    s=open(ROOT+'index.html').read();blk='<style id="motif">/* tools/motif.py 로 만듦 */\n'+CSS+'</style>'
     s=re.sub(r'<style id="motif">.*?</style>',lambda m:blk,s,flags=re.S) if '<style id="motif">' in s else s.replace('</head>',blk+'\n</head>',1)
-    open('index.html','w').write(s);print(len(blk))
+    open(ROOT+'index.html','w').write(s);print(len(blk))
