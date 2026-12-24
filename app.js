@@ -2489,6 +2489,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.71','2026-12-25',{tr:['Dört heceli deyimlerin hepsi artık resimli! (93 yeni Premium resim)'],ko:['사자성어 그림 완성! (프리미엄 새 그림 93장)']},449],
 ['10.70','2026-12-25',{tr:['YouTube bağlantısı düzeltildi: @deongi-korece'],ko:['유튜브 주소를 고쳤어요: @deongi-korece']},448],
 ['10.69','2026-12-24',{tr:['250 deyimin hepsi artık resimli! (65 yeni Premium resim)'],ko:['관용구 250개 그림 완성! (프리미엄 새 그림 65장)']},447],
 ['10.68','2026-12-24',{tr:['60 yeni Premium deyim resmi (126–185)'],ko:['프리미엄 관용구 새 그림 60장 (126–185번)']},446],
