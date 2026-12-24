@@ -2492,6 +2492,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.76','2026-12-25',{tr:['Balon oyununda kazanma penceresinin koyu arka planı artık tüm ekranı kaplıyor'],ko:['풍선 게임: 이겼을 때 나오는 창의 어두운 배경이 화면 끝까지 덮여요']},455],
 ['10.75','2026-12-25',{tr:['Yansıma sözlere 66 yeni resim (Premium): hayvanlar, doğa, insan ve eşya sesleri'],ko:['의성어·의태어 새 그림 66장 (프리미엄): 동물, 자연, 사람 소리, 물건 소리']},454],
 ['10.74','2026-12-25',{tr:['Deongi\'yi Kurtar oyununun Korece adı değişti: 풍선 탄 덩이 (balondaki Deongi)'],ko:['덩이맨의 새 이름: 풍선 탄 덩이']},453],
 ['10.73','2026-12-25',{tr:['“Bugün 5 dakika” kartının Korece cümlesi daha doğal'],ko:['「오늘의 5분」 문장을 자연스럽게 고쳤어요']},451],
