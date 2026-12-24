@@ -2489,10 +2489,11 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.70','2026-12-25',{tr:['YouTube bağlantısı düzeltildi: @deongi-korece'],ko:['유튜브 주소를 고쳤어요: @deongi-korece']},448],
 ['10.69','2026-12-24',{tr:['250 deyimin hepsi artık resimli! (65 yeni Premium resim)'],ko:['관용구 250개 그림 완성! (프리미엄 새 그림 65장)']},447],
 ['10.68','2026-12-24',{tr:['60 yeni Premium deyim resmi (126–185)'],ko:['프리미엄 관용구 새 그림 60장 (126–185번)']},446],
 ['10.67','2026-12-24',{tr:['41 yeni resim: 5 ücretsiz yansıma söz (멍멍, 주룩주룩…) ve Premium deyimler (90–125)'],ko:['새 그림 41장: 무료 의성어·의태어 5개(멍멍, 주룩주룩…)와 프리미엄 관용구 90–125번']},445],
-['10.66','2026-12-24',{tr:['Yeni adreslerimiz: deongi.com, YouTube ve Instagram @deongikorece, e-posta info@deongi.com'],ko:['새 주소: 홈페이지 deongi.com, 유튜브·인스타그램 @deongikorece, 이메일 info@deongi.com']},444],
+['10.66','2026-12-24',{tr:['Yeni adreslerimiz: deongi.com, Instagram @deongikorece, YouTube @deongi-korece, e-posta info@deongi.com'],ko:['새 주소: 홈페이지 deongi.com, 유튜브·인스타그램 @deongikorece, 이메일 info@deongi.com']},444],
 ['10.65','2026-12-24',{tr:['Yılbaşı ışıkları daha aşağıya alındı, artık düğmelerin arkasında kalmıyor'],ko:['연말 전구를 더 아래로 늘어뜨려서 버튼에 가려지지 않아요']},443],
 ['10.64','2026-12-24',{tr:['Ana sayfada yılbaşı süsü: ışıklar, kar ve küçük bir çam ağacı. Deongi’den Noel ve yeni yıl selamı (2 Ocak’a kadar)'],ko:['메인 화면 연말 장식: 전구, 눈, 작은 트리. 덩이가 크리스마스와 새해 인사를 해요 (1월 2일까지)']},442],
 ['10.63','2026-12-23',{tr:['“Kupon kodu” artık “Ücretsiz deneme kodu” adını taşıyor. Eldeki kodlar aynen çalışır'],ko:['“쿠폰 등록”의 이름이 “무료 체험 코드”로 바뀌었어요. 가지고 있는 코드는 그대로 쓸 수 있어요']},441],

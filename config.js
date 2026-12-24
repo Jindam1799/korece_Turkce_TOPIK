@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
   kakao: 'wj5298',
   kakaoOpen: 'https://open.kakao.com/o/szRGcEYi',
   instagram: 'deongikorece',
-  youtube: 'https://www.youtube.com/@deongikorece',   // 덩이 공식 채널
+  youtube: 'https://www.youtube.com/@deongi-korece',   // 덩이 공식 채널
   web: 'https://deongi.com/',                          // 덩이 홈페이지
   asliYoutube: 'https://www.youtube.com/@gumguri_korean',
   // Google Play'de herkese açık yayın başlayınca true yapın: Android'de web'den açanlara "Google Play'de indir" çubuğu görünür
