@@ -2492,6 +2492,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.75','2026-12-25',{tr:['Yansıma sözlere 66 yeni resim (Premium): hayvanlar, doğa, insan ve eşya sesleri'],ko:['의성어·의태어 새 그림 66장 (프리미엄): 동물, 자연, 사람 소리, 물건 소리']},454],
 ['10.74','2026-12-25',{tr:['Deongi\'yi Kurtar oyununun Korece adı değişti: 풍선 탄 덩이 (balondaki Deongi)'],ko:['덩이맨의 새 이름: 풍선 탄 덩이']},453],
 ['10.73','2026-12-25',{tr:['“Bugün 5 dakika” kartının Korece cümlesi daha doğal'],ko:['「오늘의 5분」 문장을 자연스럽게 고쳤어요']},451],
 ['10.72','2026-12-25',{tr:['Geleneksel desenler geldi: İznik lalesi, karanfil, Selçuklu yıldızı, kilim, nazar boncuğu ve çintemani şeritleri pencereleri süslüyor','Bitki rehberi baştan çizildi: bütün bitkiler artık kuru boya resmi, kesilen resim yok','İlerleme tablosu sadeleşti: tek yüzde, tek çubuk; seviyeyi dokunarak değiştir'],ko:['튀르키예 전통 무늬: 이즈니크 튤립, 카네이션, 셀주크 별, 킬림, 나자르, 친테마니 띠가 창을 꾸며요','식물 도감을 색연필 그림으로 모두 새로 그렸어요. 잘린 그림도 없어요','진도표가 깔끔해졌어요: 퍼센트 하나, 막대 하나. 단계는 눌러서 바꿔요']},450],
