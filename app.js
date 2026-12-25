@@ -2528,6 +2528,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.88','2026-12-25',{tr:['Deyim ve atasözü resimlerine dokununca resim büyüyor (soruda süre durur)','Uygulama açılırken 0’dan 100’e sayaç','Düğmelere basınca hafifçe içeri giriyor'],ko:['사자성어·속담·관용구 그림을 누르면 크게 볼 수 있어요 (퀴즈 시간은 멈춰요)','앱을 열 때 0부터 100까지 숫자가 굴러가요','버튼을 누르면 살짝 눌려요']},468],
  ['10.87','2026-12-25',{tr:['Yazma: harfler karenin tam ortasında','Çizgi sırası yardımı kapalıyken de doğru sırayla yazmak gerekiyor; 3 kez yanılırsan ok görünür'],ko:['쓰기: 글자가 칸 한가운데에 와요','획순 도움을 꺼도 획 순서대로 써야 맞아요. 세 번 틀리면 화살표가 나와요']},467],
  ['10.86','2026-12-25',{tr:['Yazma: ücretsiz dörtlü deyimler 3’ten 10’a çıktı, hepsi resimli'],ko:['쓰기: 무료 사자성어가 3개에서 10개로 늘었어요. 모두 그림이 있어요']},466],
  ['10.85','2026-12-25',{tr:['Yazma: çizgi kılavuzu artık köşeli değil, gerçek el yazısı gibi kavisli (ㄱ ㅋ ㅅ ㅈ ㅊ). Parmağınla çizdiğin çizgi de daha pürüzsüz'],ko:['쓰기: ㄱ ㅋ ㅅ ㅈ ㅊ 획 안내가 각지지 않고 손글씨처럼 둥글게 내려와요. 손가락으로 쓴 선도 더 매끄러워요']},465],
@@ -4107,6 +4108,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
  const SCR=[['catrun','crQuit'],['result','rHome'],['hman','hmQuit'],['daily','dqQuit'],['review','rvQuit'],['prog','pQuit'],['cards','cQuit'],['yaz','yQuit'],['game','bQuit'],['hlesson','hlBack'],['hangul','hBack']];
  const vis=id=>{const e=$(id);return e&&!e.hidden};
  function backStep(){
+  if($('mPic')&&!$('mPic').hidden){picClose();return true}
   if(vis('intro'))return false;
   if(vis('story')){try{stEnd()}catch(e){$('story').hidden=true}return true}
   if(vis('guide')){try{closeGuide()}catch(e){$('guide').hidden=true}return true}
@@ -4217,4 +4219,30 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navig
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(Date.now()-t0<12000||document.hidden)go();else pend=true});
  document.addEventListener('visibilitychange',()=>{if(pend&&document.hidden)go()});
  navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
+
+// ---------- resmi büyüt: 사자성어/속담/관용구 resmine dokununca büyük açılır; sorudaki süre durur ----------
+{let zt=0,zs=null;const zc=()=>{const m=$('mPic');if(!m||m.hidden)return;m.hidden=true;m.innerHTML='';if(zs&&zs===state&&state.phase==='zoom'){state.phase='q';state.deadline+=performance.now()-zt}zs=null};window.picClose=zc;
+ const zo=(src,ko)=>{if(!src||!src.innerHTML)return;let m=$('mPic');if(!m){m=document.createElement('div');m.className='modal';m.id='mPic';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');(document.querySelector('.app')||document.body).appendChild(m);m.addEventListener('click',e=>{const p=e.target.closest('.pzi');if(!p){zc();return}const q=p.getBoundingClientRect(),fx=(e.clientX-q.left)/q.width,fy=(e.clientY-q.top)/q.height,on=p.classList.toggle('on');p.parentNode.classList.toggle('z2',on);if(on){p.scrollLeft=p.scrollWidth*fx-p.clientWidth/2;p.scrollTop=p.scrollHeight*fy-p.clientHeight/2}})}
+  m.setAttribute('aria-label',ko);m.innerHTML=`<div class="pzb"><div class="pzi">${src.innerHTML}</div><b lang="ko">${esc(ko)}</b><small>${L2('Daha da büyütmek için resme bir daha dokun','그림을 한 번 더 누르면 더 커져요')}</small><button type="button" class="pzx" aria-label="${L2('Kapat','닫기')}">×</button></div>`;m.hidden=false;m.querySelector('.pzx').focus({preventScroll:true});
+  if(state&&state.phase==='q'&&!$('game').hidden){zs=state;zt=performance.now();state.phase='zoom'}};
+ const zb=(id,ok,ko)=>{const el=$(id);el.classList.add('pzt');el.removeAttribute('aria-hidden');el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label',L2('Resmi büyüt','그림 크게 보기'));const f=e=>{if(!ok())return;e.stopPropagation();e.preventDefault();zo(el,ko())};el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')f(e)})};
+ zb('qPic',()=>state&&(state.phase==='q'||state.phase==='fb'),()=>sayText(state.entry));zb('cPic',()=>deck,()=>sayText(deck.list[deck.i]));zb('yPic',()=>YZ&&$('yPic').classList.contains('ycomic'),()=>YZ.cur?YZ.cur.word:'');
+ document.addEventListener('keydown',e=>{const m=$('mPic');if(!m||m.hidden)return;if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();zc()}},true)}
+// ---------- logoya uzun basınca: balonlu Deongi (sürpriz; tanıtılmaz) ----------
+function DEONGI_BALON(o){ // 덩이가 풍선을 타고 날아감 (로고를 길게 누르면)
+ if(document.querySelector('.dgegg'))return;
+ var still=matchMedia('(prefers-reduced-motion:reduce)').matches,N='http://www.w3.org/2000/svg',d=document.createElement('div');d.className='dgegg';d.setAttribute('aria-hidden','true');
+ function bl(x,y,c,k){return '<g transform="translate('+x+' '+y+') rotate('+k+')"><path d="M0 34C-24 14 -26 -24 0 -26C26 -24 24 14 0 34Z" fill="'+c+'"/><path d="M-5 40L0 33L5 40Z" fill="'+c+'"/><path d="M-11 -12Q-9 -19 -3 -20" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"/></g>'}
+ var A='<path d="M91 96C52 107 48 152 67 177C87 201 121 178 126 148C128 124 110 103 91 96Z" fill="#8a6a40"/><path d="M91 100C56 110 53 151 70 174C88 196 117 176 121 148C123 126 107 106 91 100Z" fill="#b89360"/><path d="M84 106C66 118 60 140 66 158Q72 130 92 108Z" fill="#d4b383" opacity=".8"/><path d="M89 108Q79 118 75.5 130" stroke="#ead3a8" stroke-width="4" fill="none" stroke-linecap="round"/><g class="dgz"><circle cx="80" cy="144" r="4.7" fill="#38442d"/><circle cx="100" cy="144" r="4.7" fill="#38442d"/></g><ellipse cx="70" cy="153" rx="6" ry="3.5" fill="#eaa28d" opacity=".8"/><ellipse cx="110" cy="153" rx="6" ry="3.5" fill="#eaa28d" opacity=".8"/><path d="M82 164q8 11 16 0Z" fill="#79473f"/><g class="dgb"><path d="M90 153C84.2 149 75 149 68.1 153C63.5 156 59 156 56.6 151C54.3 157 59 163 68.1 162C76.2 161 84.2 159 90 158ZM90 153C95.7 149 105 149 111.8 153C116.4 156 121 156 123.3 151C125.6 157 121 163 111.8 162C103.8 161 95.7 159 90 158Z" fill="#3a2a1f"/></g>';
+ d.innerHTML='<div class="dgu"><p>'+o.a+'</p><svg xmlns="'+N+'" viewBox="0 0 180 230"><g fill="none" stroke="#7c8aa3" stroke-width="1.6"><path d="M48 72Q60 110 91 130"/><path d="M92 54V130"/><path d="M136 74Q122 110 91 130"/></g>'+bl(48,38,'#d8202f',-10)+bl(136,40,'#0b4da2',10)+bl(92,28,'#f6c94a',0)+'<g transform="translate(0 32)">'+A+'</g></svg></div>';
+ for(var i=0;i<(still?0:9);i++){var b=document.createElementNS(N,'svg');b.setAttribute('viewBox','-30 -30 60 76');b.setAttribute('class','dgk');b.innerHTML=bl(0,0,['#d8202f','#0b4da2','#f6c94a','#7ab4e6'][i%4],0);b.style.cssText='left:'+(4+i*11)+'%;width:'+(22+i*7%18)+'px;animation-delay:'+(i*37%10/8)+'s';d.appendChild(b)}
+ document.body.appendChild(d);setTimeout(function(){d.remove()},still?2600:6200)}
+function DEONGI_UZUN(el,cb){ // 0.65초 동안 누르면 cb. 손가락이 움직이면 취소
+ var t=0,p=null,ok=false;function x(){clearTimeout(t);t=0;el.classList.remove('dgbas')}
+ el.addEventListener('pointerdown',function(e){if(e.button)return;ok=false;p=[e.clientX,e.clientY];x();el.classList.add('dgbas');t=setTimeout(function(){x();ok=true;cb()},650)});
+ el.addEventListener('pointermove',function(e){if(t&&Math.hypot(e.clientX-p[0],e.clientY-p[1])>12)x()});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(n){el.addEventListener(n,x)});
+ el.addEventListener('contextmenu',function(e){e.preventDefault()});el.addEventListener('dragstart',function(e){e.preventDefault()});
+ el.addEventListener('click',function(e){if(ok){ok=false;e.preventDefault();e.stopPropagation()}},true)}
+DEONGI_UZUN($('brandL'),()=>{try{BGM.sfx('ok')}catch(e){}DEONGI_BALON({a:L2('Sırrımı buldun!','비밀을 찾았네요!')})});
 }
