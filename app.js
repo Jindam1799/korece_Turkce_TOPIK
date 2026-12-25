@@ -590,7 +590,8 @@ const HSUB={words:'learn',write:'learn',gram:'learn'},SPEC=['SOKDAM','GWAN','SAJ
 function setTab(t){HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerY()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
  const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
- document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(sub||t)));renderTab(t)}
+ document.querySelectorAll('#tabBar [data-tab]').forEach((b,i)=>{const on=b.dataset.tab===(sub||t);b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('tabBar').style.setProperty('--ti',i)}else b.removeAttribute('aria-current')});renderTab(t)}
+$('tabBar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('tabBar').querySelectorAll('.go').forEach(x=>x.classList.remove('go'));void b.offsetWidth;b.classList.add('go')});
 $('tabBack').onclick=()=>setTab(HSUB[HTAB]||'home');
 function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
  const lb={home:L2('Ana sayfa','홈'),learn:L2('Öğren','배우기'),play:L2('Oyunlar','게임'),more:L2('Menü','메뉴')},st={words:grp==='spec'?L2('Atasözü, Deyim ve Yansıma Sözcükler','속담·관용구·의성어'):grp==='hanja'?L2('Hanca','한자'):L2('Kelime','단어'),write:L2('Yazma','쓰기'),gram:L2('Dil bilgisi','문법')};
@@ -2528,6 +2529,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.90','2026-12-26',{tr:['Alt menü: seçtiğin yere kayan vurgu ve hareketli simgeler'],ko:['아래 메뉴: 고른 곳으로 미끄러지는 표시와 움직이는 아이콘']},470],
  ['10.89','2026-12-25',{tr:['Küçük düğmelere dokunmak kolaylaştı','Kod ve kayıt işlemlerinde bekleme göstergesi'],ko:['작은 버튼도 누르기 쉬워졌어요','코드 확인과 기록 저장 중에는 돌아가는 표시가 나와요']},469],
  ['10.88','2026-12-25',{tr:['Deyim ve atasözü resimlerine dokununca resim büyüyor (soruda süre durur)','Uygulama açılırken 0’dan 100’e sayaç','Düğmelere basınca hafifçe içeri giriyor'],ko:['사자성어·속담·관용구 그림을 누르면 크게 볼 수 있어요 (퀴즈 시간은 멈춰요)','앱을 열 때 0부터 100까지 숫자가 굴러가요','버튼을 누르면 살짝 눌려요']},468],
  ['10.87','2026-12-25',{tr:['Yazma: harfler karenin tam ortasında','Çizgi sırası yardımı kapalıyken de doğru sırayla yazmak gerekiyor; 3 kez yanılırsan ok görünür'],ko:['쓰기: 글자가 칸 한가운데에 와요','획순 도움을 꺼도 획 순서대로 써야 맞아요. 세 번 틀리면 화살표가 나와요']},467],
