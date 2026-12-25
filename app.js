@@ -2530,6 +2530,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.06','2026-12-26',{tr:['Zıpla Deongi: yeni, neşeli Türk ezgisi ve her hareket için ses','Doğru cevapta hemen yükselirsin; yanlışta yol açılır ama dalga hızlanır, üst üste iki yanlışta dev dalga gelir'],ko:['덩이점프에 새로 만든 밝은 터키풍 음악과 동작마다 다른 효과음','맞히면 바로 솟아올라요. 틀려도 길은 열리지만 파도가 빨라지고, 연달아 두 번 틀리면 큰 파도가 와요']},477],
 ['11.05','2026-12-26',{tr:['Zıpla Deongi artık hemen açılır: resimler önceden hazırlanır ve yumuşakça belirir','Zıpla Deongi soruları artık üstte, şıklar yan yana: zıplarken yanlışlıkla cevap seçilmez','Zıpla Deongi’ye girerken ve çıkarken geçiş efekti'],ko:['덩이점프가 바로 열려요. 그림을 미리 준비해 두고 부드럽게 나타나요','덩이점프 문제가 위쪽에 가로로 나와요. 점프하던 손가락이 답을 누르지 않아요','덩이점프도 들어가고 나올 때 화면 전환 효과가 나와요']},476],
 ['11.04','2026-12-26',{tr:['Çatı Kedisi artık sadece kendi düğmesiyle açılır; gezen kedilere dokununca yalnızca zıplarlar'],ko:['지붕 고양이는 이제 전용 단추로만 시작돼요. 돌아다니는 고양이를 누르면 폴짝 뛰기만 해요']},475],
  ['11.03','2026-12-26',{tr:['Zıpla Deongi: dalga gittikçe hızlanıyor, her basamağın bir görevi var: lokum, dondurma ve fırtınaya dikkat! Rekorunu kart olarak paylaş','Ana sayfada sağ üstte Çatı Kedisi düğmesi'],ko:['덩이점프: 파도가 점점 빨라져요. 로쿰, 돈두르마, 폭풍 구름을 조심해요! 기록을 카드로 자랑할 수 있어요','첫 화면 오른쪽 위에 지붕 고양이 단추가 생겼어요']},474],
@@ -4073,7 +4074,7 @@ function djOpen(){if(!$('djump').hidden)return;$('cheer').classList.remove('show
  const back=()=>{show('home');renderHome()};
  load.then(()=>{if($('djump').hidden)return;DJUMP.open({lang:()=>S.lang,esc,words:()=>ws,units:()=>lv.units.map(u=>({key:u.key,n:ws.filter(w=>w.unit===u.key).length})).filter(u=>u.n>=12),
   unitName:k=>{const m=k.match(/^(.*?)\s*\((.*)\)\s*$/);return m?(S.lang==='ko'?m[1]:m[2]):k},weight:w=>{const m=S.mem[w.id];return(m?m.c*2-m.w:-1)+Math.random()*2},set:()=>S.dj,save,
-  speak:t=>{try{speak(t,true)}catch(e){}},sfx:k=>{try{BGM.sfx(k)}catch(e){}},tick:()=>{try{BGM.sfx('land')}catch(e){}},vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,
+  speak:t=>{try{speak(t,true)}catch(e){}},sfx:k=>{try{BGM.sfx(k)}catch(e){}},sesVar:()=>S.sfx!==false,vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,
   mark:(w,ok)=>{const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});if(ok)m.c++;else m.w++;attend();try{JR.word(w.id,ok)}catch(e){}if(ok){rqRight(w.id);gain(1)}else{addRetry(w.id);save()}},
   done:m=>{try{JR.max('dj',m)}catch(e){}save()},magaza:()=>!!((window.SITE_CONFIG||{}).playLive&&(window.SITE_CONFIG||{}).storeUrl),link:djLink,qr:()=>qrMatrix(djLink()),quit:()=>{try{speechSynthesis.cancel()}catch(e){}if(djGec)return;djGec=1;const f=()=>{djGec=0;back()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}})}).catch(back)}
 $('bCatG').addEventListener('click',e=>{e.stopPropagation();crEnter()});$('bCatG').addEventListener('pointerdown',e=>e.stopPropagation());
