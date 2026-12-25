@@ -10,7 +10,11 @@ let p,pl,items,parts,cam,sea,gen,score,run,quiz,qT=0,key={l:0,r:0,j:0},buf=0,sha
 const L=(tr,ko)=>A.lang()==='ko'?ko:tr;
 const PLACES=[[63,'Galata Kulesi kadar yükseldin!','갈라타 탑만큼 올라왔어요!'],[237,'Seul’deki Namsan Kulesi kadar!','서울 남산타워만큼 높아요!'],[369,'Çamlıca Kulesi kadar!','이스탄불 참르자 탑만큼 높아요!'],[555,'Lotte Kulesi kadar!','롯데월드타워만큼 높아요!'],[1000,'1000 m! Yıldızlara dokundun!','1000m! 별에 닿았어요!']];
 /* ---------- 그림 불러오기 ---------- */
-let ready=null;function load(){return ready||(ready=Promise.all(NAMES.map(n=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{I[n]=m;ok()};m.onerror=no;m.src='jump/'+n+'.webp?v=5'}))).catch(e=>{ready=null;throw e}))}
+// 먼저: 첫 화면에 필요한 그림. 나중: 높은 하늘 b2~b5 (뒤에서 불러오고, 오기 전에는 비슷한 색)
+const SON=['b2','b3','b4','b5'],GOK={b0:['#e0f0f3','#a2d5eb'],b1:['#cde8f4','#d7eef7'],b2:['#f7e2c6','#d2e6ee'],b3:['#8b85a7','#eac9ac'],b4:['#4a4f82','#535798'],b5:['#42487d','#41487e']};
+const al=n=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{const k=()=>{m.t0=performance.now();I[n]=m;ok()};m.decode?m.decode().then(k,k):k()};m.onerror=no;m.src='jump/'+n+'.webp?v=6'}),tek=n=>al(n).catch(()=>new Promise(o=>setTimeout(o,700)).then(()=>al(n)));
+let ready=null,late=null;function load(){return ready||(ready=Promise.all(NAMES.filter(n=>!SON.includes(n)).concat('kapak').map(tek)).then(()=>{hepsi().catch(()=>{})}).catch(e=>{ready=null;throw e}))}
+function hepsi(){return late||(late=Promise.all(SON.map(n=>I[n]?0:tek(n))).catch(e=>{late=null;throw e}))}
 /* ---------- 문제 ---------- */
 const base=t=>String(t).toLocaleLowerCase('tr').replace(/\([^)]*\)/g,' ').split(/[,;\/]/).map(x=>x.replace(/[.!?…]/g,'').replace(/\s+/g,' ').trim()).filter(Boolean);
 const clash=(a,b)=>a.ko===b.ko||base(a.tr).some(x=>base(b.tr).includes(x));
@@ -30,14 +34,19 @@ function ask(kind,obj){st='quiz';key.l=key.r=key.j=0;const q=quiz=make(kind);q.o
  b.innerHTML=`<p class="djh">${kind==='davul'?L('Dinle ve anlamını seç · süper zıplama!','듣고 뜻을 골라요 · 맞히면 슈퍼점프!'):q.k==='tk'?L('Korecesi hangisi?','한국어로 무엇일까요?'):L('Anlamı ne?','무슨 뜻일까요?')}</p><div class="djt">${top}${ses?`<button type="button" class="djs" id="djSay" aria-label="${L('Dinle','듣기')}"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15 9a4 4 0 0 1 0 6M17.500 6.500a7.500 7.500 0 0 1 0 11"/></svg></button>`:''}${q.k==='dinle'?`<button type="button" class="djg" id="djShow">${L('Yazıyı göster','글자 보기')}</button>`:''}</div><div class="djo">${q.O.map((o,i)=>`<button type="button" data-i="${i}"${q.k==='tk'?' lang="ko"':''}>${A.esc(q.k==='tk'?o.ko:o.tr)}</button>`).join('')}</div><div class="djr" id="djR" aria-live="polite"></div>`;
  if(ses){A.speak(q.q.ko);$('djSay').onclick=()=>A.speak(q.q.ko)}
  if(q.k==='dinle')$('djShow').onclick=e=>{$('djHid').textContent=q.q.ko;e.currentTarget.remove()};
- b.querySelectorAll('.djo button').forEach(x=>x.onclick=()=>answer(+x.dataset.i))}
+ b.querySelectorAll('.djo button').forEach(x=>x.onclick=()=>{if(!q.kil)answer(+x.dataset.i)});sig(b.querySelector('.djo'));$('djump').classList.add('soru');kilit(q,b.querySelector('.djo'))}
+// 보기 3개를 가로로: 가장 긴 낱말이 칸에 들어가는 글자 크기. 너무 작아지면 세로로
+let olc=null;function sig(o){const B=[...o.children],w=B[0].clientWidth-10,x=olc||(olc=document.createElement('canvas').getContext('2d'));x.font='800 100px Nunito,"Noto Sans KR",sans-serif';let m=1;for(const b of B)for(const s of b.textContent.split(/\s+/))m=Math.max(m,x.measureText(s).width);
+ let f=Math.min(18,Math.floor(w/m*980)/10);if(f<13){o.classList.add('dik');f=17}B.forEach(b=>b.style.fontSize=f+'px')}
+// 점프하던 손가락이 답을 누르지 않게: 0.5초 동안 잠그고, 그 사이 또 누르면 손을 뗀 뒤 0.3초 더 (길어야 1.8초)
+let par=new Set(),son0=0;function kilit(q,o){q.kil=1;o.classList.add('kil');const t0=performance.now(),f=()=>{if(quiz!==q)return;const n=performance.now();if(n-t0<1800&&(n-t0<500||par.size||n-son0<300))return setTimeout(f,60);q.kil=0;o.classList.remove('kil')};f()}
 function answer(i){const q=quiz;if(!q||q.done!=null)return;const ok=q.O[i]===q.q;q.done=ok;run.n++;A.mark(q.w,ok);
  $('djQ').querySelectorAll('.djo button').forEach((x,k)=>{x.disabled=true;x.className=q.O[k]===q.q?'ok':k===i?'no':'dim'});if($('djHid'))$('djHid').textContent=q.q.ko;if($('djShow'))$('djShow').remove();
  if(ok){run.ok++;run.bad=run.bad.filter(w=>w.id!==q.w.id);A.sfx('ok')}else{A.sfx('no');if(!run.bad.some(w=>w.id===q.w.id))run.bad.push(q.w);if(!run.miss.some(w=>w.id===q.w.id))run.miss.push(q.w)}
  const c=ok&&q.pair?q.pair:q.q;
  $('djR').innerHTML=`<p>${ok?L('Doğru! Sen de söyle:','맞았어요! 따라 말해요:'):L('Doğrusu:','정답은:')}</p><b lang="ko">${A.esc(c.ko)}</b><span>${A.esc(c.tr)}</span>${!ok&&q.pair&&q.pair!==q.q?`<small><i lang="ko">${A.esc(q.pair.ko)}</i> = ${A.esc(q.pair.tr)}</small>`:''}<button type="button" class="djn" id="djN">${L('Devam','계속')} ▶</button>`;
  $('djN').onclick=close;setTimeout(()=>{if(quiz===q)A.speak(c.ko)},ok?520:420);clearTimeout(qT);qT=setTimeout(()=>{if(quiz===q)close()},ok?3400:4600)}
-function close(){clearTimeout(qT);const q=quiz;if(!q||q.done==null)return;quiz=null;$('djQ').hidden=true;st='play';last=performance.now();music(.42);buf=0;
+function close(){clearTimeout(qT);const q=quiz;if(!q||q.done==null)return;quiz=null;$('djQ').hidden=true;$('djump').classList.remove('soru');st='play';last=performance.now();music(.42);buf=0;
  if(q.src==='kapi'){if(q.done){openGate(q.obj);boost(15,false)}else{q.obj.no=1;p.vy=2;flood()}}
  else if(q.done){boost(45+run.sup*5,true);run.sup=Math.min(8,run.sup+1)}else{p.on=null;p.vy=-9;flood(.1)}}
 function openGate(o){o.dead=1;for(let i=0;i<10;i++)parts.push({k:'naz',x:18+i*40.4,y:o.y,vx:R(-2.5,2.5),vy:R(-6,-2),r:0,vr:R(-.2,.2),t:0,l:1.3})}
@@ -58,7 +67,7 @@ function grow(){while(gen.y>cam-260){const d=Math.min(1,score/700);let gap=R(62,
   if(k==='s'&&!gate&&m>50&&Math.random()<.24){const fx=x+w/2>200?R(4,Math.max(5,x-118)):R(Math.min(295,x+w+18),296);if(Math.abs(fx+50-(x+w/2))>(w+100)/2+8){add(fx,y-R(4,16),100,'firtina');const c=pl[pl.length-1];for(let j=-1;j<2;j++)items.push({k:'lale',x:clamp(fx+50+j*28,16,W-16),y:c.y-36,t:R(0,6)})}}
   gen.y=y;gen.x=x+w/2;gen.last=k}}
 function reset(){score=0;cam=0;shake=0;msgs=[];pl=[];items=[];parts=[];gen={y:0,x:200,gate:GATE,drum:55,last:'s'};run={sim:0,t:0,sev:0,n:0,ok:0,bad:[],miss:[],recent:[],lale:0,tot:0,sup:0,fast:0,pi:0};
- pl.push({x:-10,y:0,w:420,k:'yer',x0:-10,vx:0,t:0,b:0,off:0});p={x:200,y:0,vx:0,vy:0,f:1,on:pl[0],w:0,sq:0,co:0,bo:null};cam=-(H*.72);sea=66;quiz=null;$('djQ').hidden=true;grow();hud()}
+ pl.push({x:-10,y:0,w:420,k:'yer',x0:-10,vx:0,t:0,b:0,off:0});p={x:200,y:0,vx:0,vy:0,f:1,on:pl[0],w:0,sq:0,co:0,bo:null};cam=-(H*.72);sea=66;quiz=null;$('djQ').hidden=true;$('djump').classList.remove('soru');grow();hud()}
 function jump(){buf=9}
 function step(){T++;run.t++;
  for(const o of pl){if(o.vx){o.x+=o.vx;if(Math.abs(o.x-o.x0)>95||o.x<4||o.x+o.w>W-4){o.vx=-o.vx;o.x=clamp(o.x,4,W-4-o.w)}}o.b*=.84;if(o.k==='simit'){if(o.t>0&&++o.t===44){o.off=1;if(p.on===o){p.on=null;p.co=0;p.vy=1}A.sfx('land');for(let i=0;i<9;i++)parts.push({k:'kir',x:o.x+R(8,84),y:o.y+R(2,18),vx:R(-1.5,1.5),vy:R(-2,1),t:0,l:.9,r:R(2,5)})}if(o.t>200){o.t=0;o.off=0}}}
@@ -86,11 +95,12 @@ const ROL={kilim:['Kilim: daha yükseğe zıplatır!','킬림: 더 높이 튀어
 function tani(o){const c=A.set(),q=ROL[o.k];if(!q||msgs.length&&msgs[0].a<.9)return;c.r=c.r||{};if(c.r[o.k])return;c.r[o.k]=1;say(q[0]&&L(q[0],q[1]),'#fff3b8')}
 function leap(){const o=p.on||p.son,k=o&&o.k==='kilim',low=o&&o.k==='lokum';buf=0;p.co=0;p.on=null;p.vy=k?JV*1.32:low?JV*.74:JV;p.sq=k?-.4:low?.25:-.28;if(low)for(let i=0;i<7;i++)parts.push({k:'iz',x:p.x+R(-16,16),y:p.y,vx:R(-.8,.8),vy:R(-1,.6),t:0,l:.6,c:pick(['#f590b5','#fff','#f9c6d8'])});if(k){o.b=14;for(let i=0;i<8;i++)parts.push({k:'iz',x:p.x+R(-20,20),y:p.y,vx:R(-1.5,1.5),vy:R(-3,-1),t:0,l:.5,c:pick(['#ffd54a','#c8202c','#fff'])})}A.sfx(k?'leap':'jump')}
 /* ---------- 그리기 ---------- */
-const im=(n,x,y,w,h)=>g.drawImage(I[n],x,y,w,h);
+const im=(n,x,y,w,h)=>{if(I[n])g.drawImage(I[n],x,y,w,h)};
+function gok(n,y,h){const m=I[n],a=m?Math.min(1,(performance.now()-m.t0)/450):0;if(a<1){const q=g.createLinearGradient(0,y,0,y+h);q.addColorStop(0,GOK[n][0]);q.addColorStop(1,GOK[n][1]);g.fillStyle=q;g.fillRect(0,y,W,h)}if(m){g.globalAlpha=a;g.drawImage(m,0,y,W,h);g.globalAlpha=1}}
 // 하얀 테두리가 있는 그림: 원래 크기(ow,oh) 둘레에 6칸 여백
-const ims=(n,x,y,w,h,ow,oh)=>{const a=w/ow*6,b=h/oh*6;g.drawImage(I[n],x-a,y-b,w+a*2,h+b*2)};
+const ims=(n,x,y,w,h,ow,oh)=>{const a=w/ow*6,b=h/oh*6;if(I[n])g.drawImage(I[n],x-a,y-b,w+a*2,h+b*2)};
 function draw(){if(!I.b0||!p)return;g.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,0);const sx=shake>0?R(-4,4)*shake*2:0;
- const up=-(cam+H*.72)*.3,bh=900;for(let i=Math.max(0,Math.floor(up/bh));i<=Math.floor((up+H)/bh);i++)im('b'+Math.min(5,i),0,H-(i+1)*bh+up,W,bh+1);
+ const up=-(cam+H*.72)*.3,bh=900;for(let i=Math.max(0,Math.floor(up/bh));i<=Math.floor((up+H)/bh);i++)gok('b'+Math.min(5,i),H-(i+1)*bh+up,bh+1);
  g.save();g.beginPath();g.rect(0,0,W,H);g.clip();g.translate(sx,-cam);
  for(const o of pl){if(o.k==='yer'){ims('iskele',0,o.y-12+o.b*.5,W,110,400,110);ims('saksi',6,o.y-46+o.b*.5,50,46.7,60,56);ims('saksi',344,o.y-46+o.b*.5,50,46.7,60,56);continue}const y=o.y+o.b;if(o.off){continue}const h={hali:40,simit:36,davul:50,lokum:34,buz:36,firtina:46}[o.k]||26,dy={hali:-9,simit:-4,davul:-7,lokum:-5,buz:-5,firtina:-8}[o.k]||-3,j=o.k==='simit'&&o.t?Math.sin(o.t*1.7)*2.2:0;g.globalAlpha=(o.k==='davul'||o.k==='firtina')&&o.u?.55:1;ims(o.img,o.x+j,y+dy+(o.k==='hali'?Math.sin(T*.07+o.x0)*2:0),o.w,h,o.w,h);g.globalAlpha=1;if(o.k==='hali'){g.strokeStyle='#fff';g.lineWidth=5.5;g.lineCap=g.lineJoin='round';for(let z=0;z<2;z++){g.beginPath();const a=o.x-8,b2=o.x+o.w+8,m=y+7;g.moveTo(a,m-5);g.lineTo(a-6,m);g.lineTo(a,m+5);g.moveTo(b2,m-5);g.lineTo(b2+6,m);g.lineTo(b2,m+5);g.stroke();g.strokeStyle='#7a3a9a';g.lineWidth=2.8}}}
  for(const o of items){if(o.k==='lale')ims('lale',o.x-14,o.y-20+Math.sin(T*.06+o.t)*3,28,39,30,42);else{ims('kapi',0,o.y-20,W,40,400,40);g.font='800 15px Nunito,"Noto Sans KR",sans-serif';g.textAlign='center';const t=o.no?L('Yeniden dene!','다시 도전!'):o.n+' m';const w=g.measureText(t).width+22;g.fillStyle=o.no?'#c81a28':'#0b3b80';g.beginPath();g.roundRect?g.roundRect(200-w/2,o.y-45,w,25,12):g.rect(200-w/2,o.y-45,w,25);g.fill();g.fillStyle='#fff';g.fillText(t,200,o.y-27)}}
@@ -107,25 +117,25 @@ function hud(){$('djM').textContent=score+' m';$('djL').textContent=run?run.lale
 /* ---------- 창 ---------- */
 function ov(h){const o=$('djO');o.innerHTML=`<div class="djcard">${h}</div>`;o.hidden=false;$('djPad').hidden=true}
 function menu(){st='menu';reset();music(0);const c=A.set(),un=A.units();
- ov(`<img src="jump/kapak.webp?v=5" alt="" class="djk"><h2>${L('Zıpla Deongi','덩이점프')}</h2><p>${L('Dalga gittikçe hızlanır! Nazar boncukları her 100 metrede yolu keser. Kelimeyi bilirsen açılır.','파도는 점점 빨라져요! 100m마다 나자르 구슬이 길을 막아요. 단어를 맞히면 열려요.')}</p>
+ ov(`<img src="jump/kapak.webp?v=6" alt="" width="768" height="480" class="djk" onload="this.classList.add('ok')"><h2>${L('Zıpla Deongi','덩이점프')}</h2><p>${L('Dalga gittikçe hızlanır! Nazar boncukları her 100 metrede yolu keser. Kelimeyi bilirsen açılır.','파도는 점점 빨라져요! 100m마다 나자르 구슬이 길을 막아요. 단어를 맞히면 열려요.')}</p>
  <label class="djl">${L('Konu','주제')} · TOPIK Ⅰ<select id="djT"><option value="">${L('Hepsi','모두')} (${A.words().length})</option>${un.map(u=>`<option value="${A.esc(u.key)}"${c.t===u.key?' selected':''}>${A.esc(A.unitName(u.key))} (${u.n})</option>`).join('')}</select></label>
  <div class="djsp" role="group" aria-label="${L('Hız','빠르기')}"><button type="button" data-s="1" aria-pressed="${!!c.s}">${L('Sakin','천천히')}</button><button type="button" data-s="0" aria-pressed="${!c.s}">${L('Normal','보통')}</button></div>
  ${c.b?`<p class="djb">${L('Rekorun','내 최고 기록')}: <b>${c.b} m</b></p>`:''}<button type="button" class="primary" id="djGo">${L('Devam','다음')} ▶</button>`);
  $('djT').onchange=e=>{A.set().t=e.target.value;A.save()};document.querySelectorAll('.djsp button').forEach(b=>b.onclick=()=>{A.set().s=+b.dataset.s;A.save();document.querySelectorAll('.djsp button').forEach(x=>x.setAttribute('aria-pressed',x===b))});$('djGo').onclick=anlat}
 /* 시작하기 전: 발판 8가지 설명 */
-function anlat(){const li=x=>x.map(a=>`<li><img src="jump/${a[0]}.webp?v=5" alt=""><span><b>${a[1]}</b>${a[2]}</span></li>`).join('');
+function anlat(){const li=x=>x.map(a=>`<li><img src="jump/${a[0]}.webp?v=6" alt=""><span><b>${a[1]}</b>${a[2]}</span></li>`).join('');
  ov(`<h2>${L('Basamakları tanı','발판을 알아봐요')}</h2><p class="djgr iy">${L('Yardım eder','도와주는 발판')}</p><ul class="djro">${li([['c72',L('Çini','타일'),L('Sağlam, güvenli','튼튼하고 안전해요')],['k72',L('Kilim','킬림'),L('Yükseğe zıplatır','높이 튀어 올라요')],['hali',L('Uçan halı','양탄자'),L('Sağa sola gider','좌우로 움직여요')],['davul',L('Davul','북'),L('Dinle, bil, uç!','듣고 맞히면 슈퍼점프!')]])}</ul><p class="djgr di">${L('Dikkat et','조심할 발판')}</p><ul class="djro">${li([['simit',L('Simit','시미트'),L('Basınca kırılır','밟으면 부서져요')],['lokum',L('Lokum','로쿰'),L('Yapışır, alçak zıplarsın','끈적해서 낮게 뛰어요')],['buz',L('Dondurma','돈두르마'),L('Kayarsın','미끄러져요')],['firtina',L('Fırtına','폭풍 구름'),L('Dalgayı hızlandırır','파도가 빨라져요')]])}</ul><p class="djip">${L('Lale topla: 20 lalede 30 m uçarsın. Kırmızı düğmeyi basılı tut: daha yükseğe!','튤립 20송이를 모으면 30m 날아요. 빨간 단추를 길게 누르면 더 높이!')}</p><button type="button" class="primary" id="djGo">${L('Zıpla!','출발!')} ▶</button>`);
- $('djGo').onclick=play}
+ const go=$('djGo');go.onclick=async()=>{if(!I.hazir){go.disabled=true;go.classList.add('bekle');try{await load()}catch(e){return hata()}if(!on||!go.isConnected)return}play()}}
 function play(){reset();$('djO').hidden=true;$('djPad').hidden=false;st='play';last=performance.now();try{if(mus)mus.playbackRate=1}catch(e){}music(.42);say(L('▲ basılı tut: daha yükseğe!','▲를 길게 누르면 더 높이!'))}
-function pause(){if(st!=='play'&&st!=='quiz')return;if(st==='quiz'){if(quiz&&quiz.done!=null)close();else{ov(`<h2>${L('Durduruldu','잠깐 쉬어요')}</h2><button type="button" class="primary" id="djDv">${L('Devam','계속')} ▶</button><button type="button" class="secondary" id="djE">${L('Oyundan çık','그만하기')}</button>`);$('djQ').hidden=true;music(0);$('djDv').onclick=()=>{$('djO').hidden=true;$('djPad').hidden=false;$('djQ').hidden=false;music(.16)};$('djE').onclick=quit;return}}
+function pause(){if(st!=='play'&&st!=='quiz')return;if(st==='quiz'){if(quiz&&quiz.done!=null)close();else{ov(`<h2>${L('Durduruldu','잠깐 쉬어요')}</h2><button type="button" class="primary" id="djDv">${L('Devam','계속')} ▶</button><button type="button" class="secondary" id="djE">${L('Oyundan çık','그만하기')}</button>`);$('djQ').hidden=true;$('djump').classList.remove('soru');music(0);$('djDv').onclick=()=>{$('djO').hidden=true;$('djPad').hidden=false;$('djQ').hidden=false;music(.16)};$('djE').onclick=quit;return}}
  st='pause';key.l=key.r=key.j=0;music(0);ov(`<h2>${L('Durduruldu','잠깐 쉬어요')}</h2><button type="button" class="primary" id="djDv">${L('Devam','계속')} ▶</button><button type="button" class="secondary" id="djE">${L('Oyundan çık','그만하기')}</button>`);$('djDv').onclick=()=>{$('djO').hidden=true;$('djPad').hidden=false;st='play';last=performance.now();music(.42)};$('djE').onclick=quit}
 function over(){if(st==='over')return;st='over';A.sfx('fall');music(0);const c=A.set(),rec=score>(c.b||0);if(rec)c.b=score;c.n=(c.n||0)+1;A.done(score);const r=run;
  setTimeout(()=>{if(on&&st==='over')son(rec,c,r)},900)}
-function son(rec,c,r){ov(`<img src="jump/${rec?'d5':'d6'}.webp?v=5" alt="" class="djd"><h2>${score} m</h2><p class="djb">${rec?L('Yeni rekor!','최고 기록이에요!'):L('Rekorun','내 최고 기록')+': <b>'+c.b+' m</b>'}</p><p>${L(`${r.n} sorudan ${r.ok} doğru · ${r.tot} lale`,`${r.n}문제 중 ${r.ok}개 정답 · 튤립 ${r.tot}송이`)}</p>${r.miss.length?`<div class="djmi"><p>${L('Bir daha bak','다시 볼 단어')}</p>${r.miss.slice(0,6).map((w,i)=>`<button type="button" data-w="${i}"><b lang="ko">${A.esc(w.ko)}</b><span>${A.esc(w.tr)}</span></button>`).join('')}</div>`:''}<button type="button" class="primary" id="djGo">${L('Tekrar','한 번 더')} ↻</button><button type="button" class="djpay" id="djSh">${PAY}${L('Rekorunu paylaş','기록 자랑하기')}</button><div class="djrow"><button type="button" class="secondary" id="djMn">${L('Ayarlar','설정')}</button><button type="button" class="secondary" id="djE">${L('Çık','나가기')}</button></div>`);
+function son(rec,c,r){ov(`<img src="jump/${rec?'d5':'d6'}.webp?v=6" alt="" class="djd"><h2>${score} m</h2><p class="djb">${rec?L('Yeni rekor!','최고 기록이에요!'):L('Rekorun','내 최고 기록')+': <b>'+c.b+' m</b>'}</p><p>${L(`${r.n} sorudan ${r.ok} doğru · ${r.tot} lale`,`${r.n}문제 중 ${r.ok}개 정답 · 튤립 ${r.tot}송이`)}</p>${r.miss.length?`<div class="djmi"><p>${L('Bir daha bak','다시 볼 단어')}</p>${r.miss.slice(0,6).map((w,i)=>`<button type="button" data-w="${i}"><b lang="ko">${A.esc(w.ko)}</b><span>${A.esc(w.tr)}</span></button>`).join('')}</div>`:''}<button type="button" class="primary" id="djGo">${L('Tekrar','한 번 더')} ↻</button><button type="button" class="djpay" id="djSh">${PAY}${L('Rekorunu paylaş','기록 자랑하기')}</button><div class="djrow"><button type="button" class="secondary" id="djMn">${L('Ayarlar','설정')}</button><button type="button" class="secondary" id="djE">${L('Çık','나가기')}</button></div>`);
   $('djGo').onclick=play;$('djSh').onclick=()=>paylas(score,r,rec);$('djMn').onclick=menu;$('djE').onclick=quit;document.querySelectorAll('.djmi button').forEach(b=>b.onclick=()=>A.speak(r.miss[+b.dataset.w].ko))}
 const PAY='<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg>';
 /* 자랑하기 카드 1080x1350: 올라간 높이의 하늘, 덩이, 기록, QR */
-async function kart(m,r){const w=1080,h=1350,s=1000,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',z=Math.min(5,Math.floor(m*PX*.3/900)),b=I['b'+z],k=w/b.width;
+async function kart(m,r){await hepsi();const w=1080,h=1350,s=1000,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),F='Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif',z=Math.min(5,Math.floor(m*PX*.3/900)),b=I['b'+z],k=w/b.width;
  try{await document.fonts.ready}catch(e){}
  x.drawImage(b,0,z?-(b.height*k-s)*.45:s-b.height*k*.93,w,b.height*k);
  const sp=(n,X,Y,W2,ow,oh,rot)=>{const q=W2/ow,a=6*q;x.save();x.translate(X,Y);if(rot)x.rotate(rot);x.drawImage(I[n],-W2/2-a,-oh*q/2-a,W2+a*2,oh*q+a*2);x.restore()};
@@ -146,19 +156,21 @@ async function paylas(m,r,rec){const geri=()=>son(rec,A.set(),r);
   if(can){try{await navigator.share({files:[f],text:tx+'\n'+ln});return}catch(e){if(e&&e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=u;a.download='zipla-deongi.png';document.body.appendChild(a);a.click();a.remove();ms.textContent=L('Resim kaydedildi.','그림을 저장했어요.')}}
 function music(v){try{if(!mus){if(!v)return;mus=new Audio('music/dere.mp3');mus.loop=true}const V=v*A.vol();if(V>0){mus.volume=Math.min(1,V);if(mus.paused){const q=mus.play();if(q&&q.catch)q.catch(()=>{})}}else mus.pause()}catch(e){}}
-function quit(){if(!on)return;on=false;cancelAnimationFrame(raf);clearTimeout(qT);quiz=null;music(0);key.l=key.r=key.j=0;$('djO').hidden=true;$('djQ').hidden=true;A.quit()}
+function quit(){if(!on)return;on=false;cancelAnimationFrame(raf);clearTimeout(qT);quiz=null;music(0);key.l=key.r=key.j=0;$('djO').hidden=true;$('djQ').hidden=true;$('djump').classList.remove('soru');A.quit()}
 /* ---------- 조작 ---------- */
 let wired=false;function wire(){if(wired)return;wired=true;
+ addEventListener('pointerdown',e=>{par.add(e.pointerId);son0=performance.now()},true);['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{par.delete(e.pointerId);son0=performance.now()},true));
  document.querySelectorAll('#djPad [data-k]').forEach(b=>{const k=b.dataset.k,dn=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('on');if(st!=='play')return;key[k]=1;if(k==='j')jump()},up=()=>{b.classList.remove('on');key[k]=0};b.addEventListener('pointerdown',dn);['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,up));
   // 왼쪽·오른쪽 단추 사이로 손가락을 밀어도 바뀜
   if(k!=='j')b.addEventListener('pointermove',e=>{if(!key.l&&!key.r)return;const r=$('djPad').querySelector('[data-k=r]').getBoundingClientRect(),n=e.clientX>r.left-4?'r':'l';if(!key[n]){key.l=key.r=0;key[n]=1;document.querySelectorAll('#djPad .dir').forEach(x=>x.classList.toggle('on',x.dataset.k===n))}});
   b.addEventListener('contextmenu',e=>e.preventDefault());if(k!=='j')b.addEventListener('pointerup',()=>{key.l=key.r=0;document.querySelectorAll('#djPad .dir').forEach(x=>x.classList.remove('on'))})});
  const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',Space:'j',KeyW:'j'};
- addEventListener('keydown',e=>{if(!on)return;if(st==='quiz'&&quiz&&$('djO').hidden){if(quiz.done==null&&/^(Digit|Numpad)[1-3]$/.test(e.code)){e.preventDefault();answer(+e.code.slice(-1)-1)}else if(quiz.done!=null&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();close()}e.stopPropagation();return}if(e.code==='Escape'){e.preventDefault();e.stopPropagation();pause();return}const k=KM[e.code];if(k&&st==='play'){e.preventDefault();e.stopPropagation();key[k]=1;if(k==='j'&&!e.repeat)jump()}},true);
+ addEventListener('keydown',e=>{if(!on)return;if(st==='quiz'&&quiz&&$('djO').hidden){if(quiz.done==null&&!quiz.kil&&/^(Digit|Numpad)[1-3]$/.test(e.code)){e.preventDefault();answer(+e.code.slice(-1)-1)}else if(quiz.done!=null&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();close()}e.stopPropagation();return}if(e.code==='Escape'){e.preventDefault();e.stopPropagation();pause();return}const k=KM[e.code];if(k&&st==='play'){e.preventDefault();e.stopPropagation();key[k]=1;if(k==='j'&&!e.repeat)jump()}},true);
  addEventListener('keyup',e=>{const k=KM[e.code];if(k)key[k]=0});
  addEventListener('blur',()=>{key.l=key.r=key.j=0});document.addEventListener('visibilitychange',()=>{if(on&&document.hidden){if(st==='play')pause();else music(0)}});
  new ResizeObserver(()=>{if(on)size()}).observe($('djump'));$('djX').onclick=()=>{if(st==='menu'||st==='over'||!$('djO').hidden)quit();else pause()};$('djQn').onclick=quit}
-async function open(api){A=api;on=true;cv=$('djC');g=cv.getContext('2d');wire();$('djO').hidden=false;$('djO').innerHTML=`<div class="djwait"><i></i></div>`;$('djPad').hidden=true;st='load';size();
- try{await load()}catch(e){if(on){ov(`<h2>${L('Resimler açılamadı','그림을 불러오지 못했어요')}</h2><p>${L('İnternetini kontrol edip tekrar dene.','인터넷을 확인하고 다시 해 주세요.')}</p><button type="button" class="primary" id="djE">${L('Tamam','확인')}</button>`);$('djE').onclick=quit}return}
- if(!on)return;size();menu();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
-return{open,quit,_:()=>({st,p,score,sea,cam,quiz,run,items,pl,H,key,step,jump,ask,answer,close,make,reset,play,set:()=>A.set()})}})();
+function hata(){if(!on)return;ov(`<h2>${L('Resimler açılamadı','그림을 불러오지 못했어요')}</h2><p>${L('İnternetini kontrol edip tekrar dene.','인터넷을 확인하고 다시 해 주세요.')}</p><button type="button" class="primary" id="djE">${L('Tamam','확인')}</button>`);$('djE').onclick=quit}
+// 메뉴는 바로 보이고, 그림이 다 오면 뒤의 하늘이 한 번에 부드럽게 나타남
+function open(api){A=api;on=true;cv=$('djC');g=cv.getContext('2d');wire();$('djPad').hidden=true;cv.classList.toggle('yok',!I.hazir);size();menu();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+ load().then(()=>{I.hazir=1;requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.remove('yok')))},hata)}
+return{open,quit,load:()=>load().then(()=>{I.hazir=1}),_:()=>({st,p,score,sea,cam,quiz,run,items,pl,H,key,step,jump,ask,answer,close,make,reset,play,set:()=>A.set()})}})();

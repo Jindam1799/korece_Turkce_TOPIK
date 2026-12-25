@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # 덩이점프 그림: SVG -> pencil.js 색연필 질감 -> jump/*.webp   (실행: python3 tools/jump_art.py [이름])
+import io
+from PIL import Image
 import base64,math,random,sys,pathlib
 from playwright.sync_api import sync_playwright
 R=pathlib.Path(__file__).resolve().parent.parent;OUT=R/'jump'
@@ -97,13 +99,13 @@ SOL={'b0':.36,'b1':.34,'b2':.32,'b3':.16}  # 배경을 연하게 (발판이 또�
 JS='''async([w,h,k,b,bg,o])=>{const P=o.stk?6:0,W=Math.round((w+P*2)*k),H=Math.round((h+P*2)*k),im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${-P} ${-P} ${w+P*2} ${h+P*2}">${b}</svg>`);await im.decode();
  const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c},c=mk(),g=c.getContext('2d');g.drawImage(im,0,0,W,H);PC.bake(c,Object.assign({wob:1.6,line:.6,k:2.3},o.stk?{wob:.9,line:.85,k:3.6,st:.5}:{},o));
  if(o.sol){g.fillStyle='rgba(255,255,255,'+o.sol+')';g.fillRect(0,0,W,H)}
- if(!o.stk)return c.toDataURL('image/webp',bg?.7:.88);
+ if(!o.stk)return c.toDataURL('image/png');
  const w2=mk(),x=w2.getContext('2d'),R=o.stk*k;for(let i=0;i<28;i++)x.drawImage(c,Math.cos(i*Math.PI/14)*R,Math.sin(i*Math.PI/14)*R);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,W,H);
- const f=mk(),y=f.getContext('2d');y.shadowColor='rgba(10,26,60,.6)';y.shadowBlur=2.2*k;y.shadowOffsetY=1.8*k;y.drawImage(w2,0,0);y.shadowColor='transparent';y.drawImage(w2,0,0);y.drawImage(c,0,0);return f.toDataURL('image/webp',.9)}'''
+ const f=mk(),y=f.getContext('2d');y.shadowColor='rgba(10,26,60,.6)';y.shadowBlur=2.2*k;y.shadowOffsetY=1.8*k;y.drawImage(w2,0,0);y.shadowColor='transparent';y.drawImage(w2,0,0);y.drawImage(c,0,0);return f.toDataURL('image/png')}'''
 if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch();g=b.new_page();g.set_content('<body></body>');g.add_script_tag(path=str(R/'pencil.js'))
         for n,a in ART.items():
             if len(sys.argv)>1 and n not in sys.argv[1:]:continue
-            a=list(a);a[5]=dict(a[5],**({'stk':1.7 if n[0]=='d' and n[1:].isdigit() or n in('lale','kapi') else 2.6} if n in STK else {}),**({'sol':SOL[n]} if n in SOL else {}));d=g.evaluate(JS,a);(OUT/f'{n}.webp').write_bytes(base64.b64decode(d.split(',')[1]))
+            a=list(a);a[5]=dict(a[5],**({'stk':1.7 if n[0]=='d' and n[1:].isdigit() or n in('lale','kapi') else 2.6} if n in STK else {}),**({'sol':SOL[n]} if n in SOL else {}));d=g.evaluate(JS,a);Image.open(io.BytesIO(base64.b64decode(d.split(',')[1]))).save(OUT/f'{n}.webp',quality=38 if n[0]=='b' and n[1:].isdigit() else 45 if n in('su','su1','su2') else 55,method=6,alpha_quality=85)
     print(sum(f.stat().st_size for f in OUT.glob('*.webp'))//1024,'KB',len(ART))
