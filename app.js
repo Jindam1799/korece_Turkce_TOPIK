@@ -613,7 +613,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
   +it('spec','💬',L2('Atasözü, Deyim ve Yansıma Sözcükler','속담·관용구·의성어'),L2('Resimlerle öğren. Dörtlü deyimler de burada','사자성어도 여기 있어요. 그림으로 배워요')))}
  if(t==='play'){el=$('tabPlay');let d1=false,d2=false;try{d1=dqDone();d2=hmDone()}catch(e){}el.innerHTML=hd(lb.play,L2('Oynayarak öğren','놀면서 배워요'))+ls(
    it('hman','🎈',L2("Deongi'yi Kurtar",'풍선 탄 덩이'),L2('Harfleri tahmin et, günün kelimesini bul','자모를 맞혀서 오늘의 단어 찾기'),ok(d2))
-  +it('djump','<img src="jump/d3.webp?v=2" alt="" width="34" height="33">',L2('Zıpla Deongi','덩이점프'),L2('İstanbul göklerine zıpla, kelimelerle yolu aç','이스탄불 하늘로 점프! TOPIK Ⅰ 단어로 길 열기'),(S.dj&&S.dj.b)?S.dj.b+' m':L2('Yeni','새 게임'))
+  +it('djump','<img src="jump/d3.webp?v=3" alt="" width="34" height="33">',L2('Zıpla Deongi','덩이점프'),L2('İstanbul göklerine zıpla, kelimelerle yolu aç','이스탄불 하늘로 점프! TOPIK Ⅰ 단어로 길 열기'),(S.dj&&S.dj.b)?S.dj.b+' m':L2('Yeni','새 게임'))
   +it('daily','📜',L2('Günün sorusu','오늘의 문제'),L2('Kore ve Türkiye üzerine her gün bir soru','한국과 튀르키예에 관한 문제가 매일 하나'),ok(d1))
   +it('cat','🐱',L2('Çatı Kedisi','지붕 고양이'),L2('Çatıdan çatıya atla, doğru anlamı seç','지붕을 달리며 알맞은 뜻 고르기'),crFree()?L2('Bugün ücretsiz','오늘 무료'):''))}
  if(t==='more'){el=$('tabMore');el.innerHTML=hd(lb.more)+`<div class="mlang"><span>${L2('Dil','언어')}</span><div class="lang"><button data-lang="tr" aria-pressed="${!ko}">Türkçe</button><button data-lang="ko" aria-pressed="${ko}">한국어</button></div></div>`
@@ -2530,6 +2530,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.01','2026-12-26',{tr:['Zıpla Deongi: başlangıçta ahşap iskele, altında dalgalar'],ko:['덩이점프: 나무 부두에서 출발해요. 아래에서 파도가 찰랑거려요']},472],
  ['11.00','2026-12-26',{tr:['Yeni oyun: Zıpla Deongi! TOPIK Ⅰ kelimeleriyle İstanbul göklerine zıpla (Oyunlar ya da ana sayfa)'],ko:['새 게임 덩이점프! TOPIK Ⅰ 단어로 이스탄불 하늘까지 점프해요 (게임 탭이나 첫 화면에서)']},471],
  ['10.90','2026-12-26',{tr:['Alt menü: seçtiğin yere kayan vurgu ve hareketli simgeler'],ko:['아래 메뉴: 고른 곳으로 미끄러지는 표시와 움직이는 아이콘']},470],
  ['10.89','2026-12-25',{tr:['Küçük düğmelere dokunmak kolaylaştı','Kod ve kayıt işlemlerinde bekleme göstergesi'],ko:['작은 버튼도 누르기 쉬워졌어요','코드 확인과 기록 저장 중에는 돌아가는 표시가 나와요']},469],
@@ -4055,7 +4056,7 @@ function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();if(!mr.width||!hr.width)return;
   b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px';renderDjBtn(Math.max(64,cheerY()-78)+94,Math.max(6,mr.left-hr.left+mr.width/2-52-62))}catch(e){}})}
 // ---------- 덩이점프: 로비 단추와 여는 곳. 게임은 jump.js (처음 열 때 불러옴) ----------
-function renderDjBtn(bot,left){const b=$('bJump');if(!b)return;b.hidden=false;const n=L2('Zıpla Deongi','덩이점프');b.innerHTML=`<img src="jump/lobi.webp?v=2" alt="" width="64" height="64"><em class="sblb">${n}</em>`;b.setAttribute('aria-label',n);b.style.left=left+'px';b.style.bottom=bot+'px'}
+function renderDjBtn(bot,left){const b=$('bJump');if(!b)return;b.hidden=false;const n=L2('Zıpla Deongi','덩이점프');b.innerHTML=`<img src="jump/lobi.webp?v=3" alt="" width="64" height="64"><em class="sblb">${n}</em>`;b.setAttribute('aria-label',n);b.style.left=left+'px';b.style.bottom=bot+'px'}
 let djL=null;function djOpen(){if(!$('djump').hidden)return;$('cheer').classList.remove('show','dq','hm');
  const load=djL||(djL=new Promise((ok,no)=>{if(window.DJUMP)return ok();const x=document.createElement('script');x.src='jump.js?v='+BUILD;x.onload=ok;x.onerror=()=>{djL=null;no()};document.head.appendChild(x)}));
  show('djump');S.dj=S.dj||{};const lv=LEVELS.find(l=>l.id==='TOPIK1')||LEVELS[0],ws=lv.words.filter(w=>w.ko.length<=12&&w.tr.length<=46);

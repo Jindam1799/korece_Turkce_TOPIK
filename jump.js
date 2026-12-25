@@ -4,13 +4,13 @@
 window.DJUMP=(()=>{'use strict';
 const $=id=>document.getElementById(id),W=400,G=.45,JV=-10.2,MV=4.6,PX=7,GATE=100,LALE=20;
 const pick=a=>a[Math.random()*a.length|0],R=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const NAMES=['d0','d1','d2','d3','d4','d5','d6','c72','c100','c140','k72','k100','k140','t72','t100','t140','hali','simit','davul','lale','kapi','naz','su1','su2','su','b0','b1','b2','b3','b4','b5'];
+const NAMES=['d0','d1','d2','d3','d4','d5','d6','c72','c100','c140','k72','k100','k140','t72','t100','t140','hali','simit','davul','lale','kapi','naz','iskele','saksi','su1','su2','su','b0','b1','b2','b3','b4','b5'];
 let A,I={},cv,g,DPR=1,SC=1,H=800,OX=0,on=false,raf=0,last=0,acc=0,st='menu',mus=null,T=0;
 let p,pl,items,parts,cam,sea,gen,score,run,quiz,qT=0,key={l:0,r:0,j:0},buf=0,shake=0,msgs=[];
 const L=(tr,ko)=>A.lang()==='ko'?ko:tr;
 const PLACES=[[63,'Galata Kulesi kadar yükseldin!','갈라타 탑만큼 올라왔어요!'],[237,'Seul’deki Namsan Kulesi kadar!','서울 남산타워만큼 높아요!'],[369,'Çamlıca Kulesi kadar!','이스탄불 참르자 탑만큼 높아요!'],[555,'Lotte Kulesi kadar!','롯데월드타워만큼 높아요!'],[1000,'1000 m! Yıldızlara dokundun!','1000m! 별에 닿았어요!']];
 /* ---------- 그림 불러오기 ---------- */
-let ready=null;function load(){return ready||(ready=Promise.all(NAMES.map(n=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{I[n]=m;ok()};m.onerror=no;m.src='jump/'+n+'.webp?v=2'}))).catch(e=>{ready=null;throw e}))}
+let ready=null;function load(){return ready||(ready=Promise.all(NAMES.map(n=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{I[n]=m;ok()};m.onerror=no;m.src='jump/'+n+'.webp?v=3'}))).catch(e=>{ready=null;throw e}))}
 /* ---------- 문제 ---------- */
 const base=t=>String(t).toLocaleLowerCase('tr').replace(/\([^)]*\)/g,' ').split(/[,;\/]/).map(x=>x.replace(/[.!?…]/g,'').replace(/\s+/g,' ').trim()).filter(Boolean);
 const clash=(a,b)=>a.ko===b.ko||base(a.tr).some(x=>base(b.tr).includes(x));
@@ -55,7 +55,7 @@ function grow(){while(gen.y>cam-260){const d=Math.min(1,score/1500);let gap=R(62
   add(x,y,w,k);if(k!=='davul'&&Math.random()<.5){const n=1+(Math.random()*3|0);for(let j=0;j<n;j++)items.push({k:'lale',x:clamp(x+w/2+(j-(n-1)/2)*30,16,W-16),y:y-34-(j%2)*6,t:R(0,6)})}
   gen.y=y;gen.x=x+w/2;gen.last=k}}
 function reset(){score=0;cam=0;shake=0;msgs=[];pl=[];items=[];parts=[];gen={y:0,x:200,gate:GATE,drum:55,last:'s'};run={n:0,ok:0,bad:[],miss:[],recent:[],lale:0,tot:0,sup:0,fast:0,pi:0};
- pl.push({x:-10,y:0,w:420,k:'yer',x0:-10,vx:0,t:0,b:0,off:0});p={x:200,y:0,vx:0,vy:0,f:1,on:pl[0],w:0,sq:0,co:0,bo:null};cam=-(H*.72);sea=H*.28+110;quiz=null;$('djQ').hidden=true;grow();hud()}
+ pl.push({x:-10,y:0,w:420,k:'yer',x0:-10,vx:0,t:0,b:0,off:0});p={x:200,y:0,vx:0,vy:0,f:1,on:pl[0],w:0,sq:0,co:0,bo:null};cam=-(H*.72);sea=66;quiz=null;$('djQ').hidden=true;grow();hud()}
 function jump(){buf=9}
 function step(){T++;
  for(const o of pl){if(o.vx){o.x+=o.vx;if(Math.abs(o.x-o.x0)>95||o.x<4||o.x+o.w>W-4){o.vx=-o.vx;o.x=clamp(o.x,4,W-4-o.w)}}o.b*=.84;if(o.k==='simit'){if(o.t>0&&++o.t===44){o.off=1;if(p.on===o){p.on=null;p.co=0;p.vy=1}A.sfx('land');for(let i=0;i<9;i++)parts.push({k:'kir',x:o.x+R(8,84),y:o.y+R(2,18),vx:R(-1.5,1.5),vy:R(-2,1),t:0,l:.9,r:R(2,5)})}if(o.t>200){o.t=0;o.off=0}}}
@@ -71,7 +71,7 @@ function step(){T++;
  for(const o of items)if(o.k==='lale'&&!o.dead&&Math.abs(o.x-p.x)<27&&Math.abs(o.y-(p.y-26))<36){o.dead=1;run.lale++;run.tot++;for(let i=0;i<6;i++)parts.push({k:'iz',x:o.x,y:o.y,vx:R(-2,2),vy:R(-2.5,1),t:0,l:.6,c:pick(['#e23b3f','#ffd54a','#fff'])});A.tick(run.lale);if(run.lale>=LALE&&!p.bo){run.lale=0;say(L('Lale bahçesi! 30 m','튤립 꽃밭! 30m'),'#ffe08a');boost(30,false)}hud()}
  const tc=p.y-H*.46;if(tc<cam)cam+=(tc-cam)*(p.bo?.22:.13);grow();
  const m=Math.max(0,Math.floor(-p.y/PX));if(m>score){score=m;hud();while(run.pi<PLACES.length&&score>=PLACES[run.pi][0]){say(L(PLACES[run.pi][1],PLACES[run.pi][2]),'#fff3b8');run.pi++}}
- if(score>6){const z=A.set().s?.6:1;sea-=(Math.min(1.45,.34+score/1300)+run.fast)*z}sea=Math.min(sea,cam+H+150);
+ if(score>20){const z=(A.set().s?.6:1)*Math.min(1,.4+score/220);sea-=(Math.min(1.45,.34+score/1300)+run.fast)*z}sea=Math.min(sea,cam+H+150);
  pl=pl.filter(o=>o.y<cam+H+220);items=items.filter(o=>!o.dead&&o.y<cam+H+80);
  for(const a of parts){a.t+=1/60;a.x+=a.vx;a.y+=a.vy;if(a.k!=='iz')a.vy+=.25;if(a.vr)a.r+=a.vr}parts=parts.filter(a=>a.t<a.l);if(parts.length>90)parts.splice(0,parts.length-90);
  for(const a of msgs)a.a+=1/60;msgs=msgs.filter(a=>a.a<2.2);if(shake>0)shake-=1/60;
@@ -84,13 +84,13 @@ const ims=(n,x,y,w,h,ow,oh)=>{const a=w/ow*6,b=h/oh*6;g.drawImage(I[n],x-a,y-b,w
 function draw(){if(!I.b0||!p)return;g.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,0);const sx=shake>0?R(-4,4)*shake*2:0;
  const up=-(cam+H*.72)*.3,bh=900;for(let i=Math.max(0,Math.floor(up/bh));i<=Math.floor((up+H)/bh);i++)im('b'+Math.min(5,i),0,H-(i+1)*bh+up,W,bh+1);
  g.save();g.beginPath();g.rect(0,0,W,H);g.clip();g.translate(sx,-cam);
- for(const o of pl){if(o.k==='yer')continue;const y=o.y+o.b;if(o.off){continue}const h={hali:40,simit:36,davul:50}[o.k]||26,dy={hali:-9,simit:-4,davul:-7}[o.k]||-3,j=o.k==='simit'&&o.t?Math.sin(o.t*1.7)*2.2:0;g.globalAlpha=o.k==='davul'&&o.u?.55:1;ims(o.img,o.x+j,y+dy+(o.k==='hali'?Math.sin(T*.07+o.x0)*2:0),o.w,h,o.w,h);g.globalAlpha=1}
+ for(const o of pl){if(o.k==='yer'){ims('iskele',0,o.y-12+o.b*.5,W,110,400,110);ims('saksi',6,o.y-46+o.b*.5,50,46.7,60,56);ims('saksi',344,o.y-46+o.b*.5,50,46.7,60,56);continue}const y=o.y+o.b;if(o.off){continue}const h={hali:40,simit:36,davul:50}[o.k]||26,dy={hali:-9,simit:-4,davul:-7}[o.k]||-3,j=o.k==='simit'&&o.t?Math.sin(o.t*1.7)*2.2:0;g.globalAlpha=o.k==='davul'&&o.u?.55:1;ims(o.img,o.x+j,y+dy+(o.k==='hali'?Math.sin(T*.07+o.x0)*2:0),o.w,h,o.w,h);g.globalAlpha=1}
  for(const o of items){if(o.k==='lale')ims('lale',o.x-14,o.y-20+Math.sin(T*.06+o.t)*3,28,39,30,42);else{ims('kapi',0,o.y-20,W,40,400,40);g.font='800 15px Nunito,"Noto Sans KR",sans-serif';g.textAlign='center';const t=o.no?L('Yeniden dene!','다시 도전!'):o.n+' m';const w=g.measureText(t).width+22;g.fillStyle=o.no?'#c81a28':'#0b3b80';g.beginPath();g.roundRect?g.roundRect(200-w/2,o.y-45,w,25,12):g.rect(200-w/2,o.y-45,w,25);g.fill();g.fillStyle='#fff';g.fillText(t,200,o.y-27)}}
  for(const a of parts){g.globalAlpha=1-a.t/a.l;if(a.k==='naz'){g.save();g.translate(a.x,a.y);g.rotate(a.r);im('naz',-14,-14,28,28);g.restore()}else{g.fillStyle=a.c||'#c9782c';g.beginPath();g.arc(a.x,a.y,a.r||4,0,7);g.fill()}}g.globalAlpha=1;
  let n=st==='over'?'d6':p.bo?'d5':p.on?(p.vx?(Math.floor(p.w)%2?'d1':'d2'):'d0'):p.vy<0?'d3':'d4';if(st==='win')n='d5';const q=p.sq,bob=p.on&&!p.vx?Math.sin(T*.08)*.015:0;
  g.save();g.translate(p.x,p.y+(p.on?p.on.b:0));g.rotate(p.bo?Math.sin(T*.4)*.05:p.vx*.012);g.scale((1+q*.5)*(p.f<0?-1:1),1-q*.6+bob);ims(n,-38,-67,76,72.6,136,130);g.restore();
  g.restore();
- const y=sea-cam;if(y<H+40){g.save();g.beginPath();g.rect(0,0,W,H);g.clip();const a=(T*.9)%W,b=(T*.6)%W,k=Math.sin(T*.05)*3;g.globalAlpha=.92;for(const d of[-W,0])im('su1',a+d,y-20+k,W+1,80);for(const d of[0,W])im('su2',d-b,y+8-k,W+1,80);g.globalAlpha=1;for(let v=y+74;v<H+4;v+=398)im('su',0,v,W,400);g.restore()}
+ const y=sea-cam+Math.sin(T*.036)*8;if(y<H+50){g.save();g.beginPath();g.rect(0,0,W,H);g.clip();const a=(T*.9)%W,b=(T*.6)%W,k=Math.sin(T*.05)*3;g.globalAlpha=.92;for(const d of[-W,0])im('su1',a+d,y-20+k,W+1,80);for(const d of[0,W])im('su2',d-b,y+8-k,W+1,80);g.globalAlpha=1;for(let v=y+74;v<H+4;v+=398)im('su',0,v,W,400);g.restore()}
  for(const a of msgs){g.globalAlpha=Math.min(1,a.a*6,(2.2-a.a)*3);g.font='900 23px Nunito,"Noto Sans KR",sans-serif';g.textAlign='center';let f=23;while(g.measureText(a.t).width>W-30&&f>13)g.font=`900 ${--f}px Nunito,"Noto Sans KR",sans-serif`;g.lineWidth=6;g.lineJoin='round';g.strokeStyle='#0b2a5c';g.strokeText(a.t,W/2,H*.24-a.a*10);g.fillStyle=a.c;g.fillText(a.t,W/2,H*.24-a.a*10);g.globalAlpha=1}}
 function size(){const b=$('djump'),w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;DPR=Math.min(2,devicePixelRatio||1);SC=Math.min(w/W,h/520);const h0=H;H=h/SC;OX=(w-W*SC)/2;cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);b.classList.toggle('yan',w>h);if(p&&h0!==H){cam=Math.min(p.y-H*.46,cam);if(score<1&&p.on)cam=-(H*.72)}g.fillStyle='#2a63a8';g.setTransform(1,0,0,1,0,0);g.fillRect(0,0,cv.width,cv.height)}
 function loop(now){if(!on)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(st==='play'){acc+=dt;let k=0;while(acc>=1/60&&st==='play'&&k++<4){acc-=1/60;step()}}else{acc=0;if(st!=='pause'){T++;for(const a of parts){a.t+=dt;a.y+=a.vy}parts=parts.filter(a=>a.t<a.l)}}draw()}
@@ -98,7 +98,7 @@ function hud(){$('djM').textContent=score+' m';$('djL').textContent=run?run.lale
 /* ---------- 창 ---------- */
 function ov(h){const o=$('djO');o.innerHTML=`<div class="djcard">${h}</div>`;o.hidden=false;$('djPad').hidden=true}
 function menu(){st='menu';reset();music(0);const c=A.set(),un=A.units();
- ov(`<img src="jump/kapak.webp?v=2" alt="" class="djk"><h2>${L('Zıpla Deongi','덩이점프')}</h2><p>${L('Taşların üstüne zıpla, denizden kaç! Nazar boncukları her 100 metrede yolu keser. Kelimeyi bilirsen açılır.','발판을 밟고 올라가며 바닷물을 피해요! 100m마다 나자르 구슬이 길을 막아요. 단어를 맞히면 열려요.')}</p>
+ ov(`<img src="jump/kapak.webp?v=3" alt="" class="djk"><h2>${L('Zıpla Deongi','덩이점프')}</h2><p>${L('Taşların üstüne zıpla, denizden kaç! Nazar boncukları her 100 metrede yolu keser. Kelimeyi bilirsen açılır.','발판을 밟고 올라가며 바닷물을 피해요! 100m마다 나자르 구슬이 길을 막아요. 단어를 맞히면 열려요.')}</p>
  <label class="djl">${L('Konu','주제')} · TOPIK Ⅰ<select id="djT"><option value="">${L('Hepsi','모두')} (${A.words().length})</option>${un.map(u=>`<option value="${A.esc(u.key)}"${c.t===u.key?' selected':''}>${A.esc(A.unitName(u.key))} (${u.n})</option>`).join('')}</select></label>
  <div class="djsp" role="group" aria-label="${L('Hız','빠르기')}"><button type="button" data-s="1" aria-pressed="${!!c.s}">${L('Sakin','천천히')}</button><button type="button" data-s="0" aria-pressed="${!c.s}">${L('Normal','보통')}</button></div>
  ${c.b?`<p class="djb">${L('Rekorun','내 최고 기록')}: <b>${c.b} m</b></p>`:''}<button type="button" class="primary" id="djGo">${L('Başla','시작')} ▶</button>`);
@@ -107,7 +107,7 @@ function play(){reset();$('djO').hidden=true;$('djPad').hidden=false;st='play';l
 function pause(){if(st!=='play'&&st!=='quiz')return;if(st==='quiz'){if(quiz&&quiz.done!=null)close();else{ov(`<h2>${L('Durduruldu','잠깐 쉬어요')}</h2><button type="button" class="primary" id="djDv">${L('Devam','계속')} ▶</button><button type="button" class="secondary" id="djE">${L('Oyundan çık','그만하기')}</button>`);$('djQ').hidden=true;music(0);$('djDv').onclick=()=>{$('djO').hidden=true;$('djPad').hidden=false;$('djQ').hidden=false;music(.16)};$('djE').onclick=quit;return}}
  st='pause';key.l=key.r=key.j=0;music(0);ov(`<h2>${L('Durduruldu','잠깐 쉬어요')}</h2><button type="button" class="primary" id="djDv">${L('Devam','계속')} ▶</button><button type="button" class="secondary" id="djE">${L('Oyundan çık','그만하기')}</button>`);$('djDv').onclick=()=>{$('djO').hidden=true;$('djPad').hidden=false;st='play';last=performance.now();music(.42)};$('djE').onclick=quit}
 function over(){if(st==='over')return;st='over';A.sfx('fall');music(0);const c=A.set(),rec=score>(c.b||0);if(rec)c.b=score;c.n=(c.n||0)+1;A.done(score);const r=run;
- setTimeout(()=>{if(!on||st!=='over')return;ov(`<img src="jump/${rec?'d5':'d6'}.webp?v=2" alt="" class="djd"><h2>${score} m</h2><p class="djb">${rec?L('Yeni rekor!','최고 기록이에요!'):L('Rekorun','내 최고 기록')+': <b>'+c.b+' m</b>'}</p><p>${L(`${r.n} sorudan ${r.ok} doğru · ${r.tot} lale`,`${r.n}문제 중 ${r.ok}개 정답 · 튤립 ${r.tot}송이`)}</p>${r.miss.length?`<div class="djmi"><p>${L('Bir daha bak','다시 볼 단어')}</p>${r.miss.slice(0,6).map((w,i)=>`<button type="button" data-w="${i}"><b lang="ko">${A.esc(w.ko)}</b><span>${A.esc(w.tr)}</span></button>`).join('')}</div>`:''}<button type="button" class="primary" id="djGo">${L('Tekrar','한 번 더')} ↻</button><div class="djrow"><button type="button" class="secondary" id="djMn">${L('Ayarlar','설정')}</button><button type="button" class="secondary" id="djE">${L('Çık','나가기')}</button></div>`);
+ setTimeout(()=>{if(!on||st!=='over')return;ov(`<img src="jump/${rec?'d5':'d6'}.webp?v=3" alt="" class="djd"><h2>${score} m</h2><p class="djb">${rec?L('Yeni rekor!','최고 기록이에요!'):L('Rekorun','내 최고 기록')+': <b>'+c.b+' m</b>'}</p><p>${L(`${r.n} sorudan ${r.ok} doğru · ${r.tot} lale`,`${r.n}문제 중 ${r.ok}개 정답 · 튤립 ${r.tot}송이`)}</p>${r.miss.length?`<div class="djmi"><p>${L('Bir daha bak','다시 볼 단어')}</p>${r.miss.slice(0,6).map((w,i)=>`<button type="button" data-w="${i}"><b lang="ko">${A.esc(w.ko)}</b><span>${A.esc(w.tr)}</span></button>`).join('')}</div>`:''}<button type="button" class="primary" id="djGo">${L('Tekrar','한 번 더')} ↻</button><div class="djrow"><button type="button" class="secondary" id="djMn">${L('Ayarlar','설정')}</button><button type="button" class="secondary" id="djE">${L('Çık','나가기')}</button></div>`);
   $('djGo').onclick=play;$('djMn').onclick=menu;$('djE').onclick=quit;document.querySelectorAll('.djmi button').forEach(b=>b.onclick=()=>A.speak(r.miss[+b.dataset.w].ko))},900)}
 function music(v){try{if(!mus){if(!v)return;mus=new Audio('music/dere.mp3');mus.loop=true}const V=v*A.vol();if(V>0){mus.volume=Math.min(1,V);if(mus.paused){const q=mus.play();if(q&&q.catch)q.catch(()=>{})}}else mus.pause()}catch(e){}}
 function quit(){if(!on)return;on=false;cancelAnimationFrame(raf);clearTimeout(qT);quiz=null;music(0);key.l=key.r=key.j=0;$('djO').hidden=true;$('djQ').hidden=true;A.quit()}
