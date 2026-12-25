@@ -1,7 +1,7 @@
 # 튀르키예 전통 무늬 띠 → index.html 의 <style id="motif"> 를 다시 만듦.  실행: python3 tools/motif.py
 import re,math,os,urllib.parse
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
-N,G,C,R,T='#1d4a86','#d6ac52','#fff4dc','#c8402f','#2f9c95'
+N,G,C,R,T='#0b4da2','#d8202f','#fffdf8','#d8202f','#1f9aa0'
 def svg(w,h,b):return f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' width='{w}' height='{h}'>{b}</svg>"
 def uri(s):return 'url("data:image/svg+xml,'+urllib.parse.quote(s,safe=" ='/:;,.()-")+'")'
 def edge(w,h,bg,e=G):return f"<rect width='{w}' height='{h}' fill='{bg}'/><rect width='{w}' height='2' fill='{e}'/><rect y='{h-2}' width='{w}' height='2' fill='{e}'/>"
@@ -32,8 +32,11 @@ cin=svg(48,22,edge(48,22,'#fdf6e4',N)+dot(12,7.4)+dot(8.4,14)+dot(15.6,14)+f"<pa
 # 단추 양끝 튤립, 제목 앞 작은 별, 바탕 은은한 별무늬, 가운데 튤립 구분선
 btn=svg(26,22,"<g transform='translate(-7 1)'>"+LALE+"</g>")
 mini=svg(16,16,star(8,8,7.6,N)+star(8,8,5.2,C)+star(8,8,2.6,R))
-wm=svg(56,56,''.join(star(x,y,15,'none',"stroke='#1d4a86' stroke-width='1'")+star(x,y,7,'none',"stroke='#1d4a86' stroke-width='.8'") for x,y in[(28,28)])+"<path d='M28 13V0M28 43V56M13 28H0M43 28H56M17.400 17.400L0 0M38.600 17.400L56 0M17.400 38.600L0 56M38.600 38.600L56 56' stroke='#1d4a86' stroke-width='.8'/>").replace("height='56'>","height='56' opacity='.055'>",1)
+wm=svg(56,56,''.join(star(x,y,15,'none',"stroke='#0b4da2' stroke-width='1'")+star(x,y,7,'none',"stroke='#0b4da2' stroke-width='.8'") for x,y in[(28,28)])+"<path d='M28 13V0M28 43V56M13 28H0M43 28H56M17.400 17.400L0 0M38.600 17.400L56 0M17.400 38.600L0 56M38.600 38.600L56 56' stroke='#0b4da2' stroke-width='.8'/>").replace("height='56'>","height='56' opacity='.055'>",1)
 div=svg(200,20,f"<g stroke='{G}' stroke-width='1.2' fill='none'><path d='M6 10H76M124 10H194M76 10q5-6 10 0M124 10q-5-6-10 0'/></g><circle cx='6' cy='10' r='2' fill='{G}'/><circle cx='194' cy='10' r='2' fill='{G}'/><g transform='translate(80 0)'>{LALE}</g>")
+# 1.7 홈페이지와 같은 띠: 이즈닉 타일, 킬림, 괘·태극·무궁화 (tools/bant, 원본은 deongi_premium/web/desen.py)
+bant=lambda n:re.sub(r'\s+',' ',open(ROOT+f'tools/bant/d-{n}.svg').read()).replace('"',"'")
+lale,kil,sel=bant('cini'),bant('kilim'),bant('gwae')
 V={k:uri(v) for k,v in dict(lale=lale,kar=kar,sel=sel,kil=kil,naz=naz,cin=cin,btn=btn,mini=mini,wm=wm,div=div).items()}
 CSS=':root{'+';'.join(f'--m-{k}:{v}' for k,v in V.items())+';--band:var(--m-lale)}\n'+open(ROOT+'tools/motif.css').read()
 if __name__=='__main__':

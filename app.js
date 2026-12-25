@@ -193,7 +193,7 @@ function FLAME(on,cls){return `<svg class="${cls==null?'dfl':cls}" viewBox="0 0 
 function ringSVG(p,done,big,n,g){const r=big?40:9,c=big?48:12,w=big?9:3.2,C=2*Math.PI*r,vb=big?96:24,col=done?'#3f8a5a':'#f0a030';
  return `<svg${big?'':' class="dring"'} viewBox="0 0 ${vb} ${vb}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#fff" stroke="#e1e9f3" stroke-width="${w}"/>`+
   (p>0?`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C*Math.min(1,p)).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:'')+
-  (big?`<text x="48" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-size="27" font-weight="900" fill="${done?'#3f8a5a':'#24467a'}">${n}</text><text x="48" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#8a97ab">/ ${g}</text>`
+  (big?`<text x="48" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-size="27" font-weight="900" fill="${done?'#3f8a5a':'#0b3b80'}">${n}</text><text x="48" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#8a97ab">/ ${g}</text>`
    :done?'<path d="M8 12.4l2.7 2.7L16 9.6" fill="none" stroke="#3f8a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>'}
 function renderDayPill(){const b=$('dPill');if(!b)return;const n=todayN(),g=S.goal,done=n>=g;
  b.innerHTML=ringSVG(n/g,done)+`<span>${done?L2('Tamam','완료'):n+'/'+g}</span>`;
@@ -347,7 +347,7 @@ async function makeShareCard(kind){
  g.font=`900 84px ${F}`;const kw=g.measureText(p[0]).width;g.font=`800 40px ${F}`;const tw=S.lang==='ko'?0:g.measureText(p[1]).width;
  const bw=Math.min(W-120,Math.max(kw,tw)+110),bh=S.lang==='ko'?150:206,bx=(W-bw)/2,by=kind==='me'?110:150;
  g.fillStyle='rgba(31,79,143,.18)';rrect(g,bx,by+10,bw,bh,44);g.fill();
- g.fillStyle='#fffaf0';g.strokeStyle='#1f4f8f';g.lineWidth=7;rrect(g,bx,by,bw,bh,44);g.fill();g.stroke();
+ g.fillStyle='#fffaf0';g.strokeStyle='#0b4da2';g.lineWidth=7;rrect(g,bx,by,bw,bh,44);g.fill();g.stroke();
  g.beginPath();g.moveTo(W/2-30,by+bh-3);g.lineTo(W/2,by+bh+40);g.lineTo(W/2+30,by+bh-3);g.fill();g.beginPath();g.moveTo(W/2-30,by+bh+1);g.lineTo(W/2,by+bh+40);g.lineTo(W/2+30,by+bh+1);g.stroke();
  g.fillStyle='#fffaf0';g.fillRect(W/2-27,by+bh-8,54,9);
  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#b33a2e';g.font=`900 84px ${F}`;g.fillText(p[0],W/2,by+112,bw-60);
@@ -367,8 +367,8 @@ async function makeShareCard(kind){
  if(kind==='me'){
   // tek satır: isim · seviye · büyüme aşaması
   {const t1=`${PN()} · Lv.${S.level}`,t2=` · ${growthName()}`;g.font=`900 60px ${F}`;const w1=g.measureText(t1).width;g.font=`800 36px ${F}`;const w2=g.measureText(t2).width;const sc=Math.min(1,(pw-80)/(w1+w2)),x0=W/2-(w1+w2)*sc/2;
-   g.save();g.translate(x0,py+108);g.scale(sc,sc);g.textAlign='left';g.fillStyle='#1f4f8f';g.font=`900 60px ${F}`;g.fillText(t1,0,0);g.fillStyle='#5b6b85';g.font=`800 36px ${F}`;g.fillText(t2,w1,0);g.restore();g.textAlign='center'}
-  const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#1f4f8f'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
+   g.save();g.translate(x0,py+108);g.scale(sc,sc);g.textAlign='left';g.fillStyle='#0b4da2';g.font=`900 60px ${F}`;g.fillText(t1,0,0);g.fillStyle='#5b6b85';g.font=`800 36px ${F}`;g.fillText(t2,w1,0);g.restore();g.textAlign='center'}
+  const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#0b4da2'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
    [String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f']];
   // 4 kutu (2×2): seviye başlıkta yazıyor, günün sorusu sayılmıyor
   const tw2=(pw-80-24)/2;for(let i=0;i<4;i++){const t=T[i];await tile(px+40+(i%2)*(tw2+24),py+150+Math.floor(i/2)*168,tw2,152,t[0],t[1],t[2],t[3])}
@@ -376,9 +376,9 @@ async function makeShareCard(kind){
   }else{
   g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(L2('Bugün · ','오늘 · ')+ds,W/2,py+78);
   const sd=shareData||{a:0,b:0,cards:false};
-  g.fillStyle='#1f4f8f';g.font=`900 64px ${F}`;
+  g.fillStyle='#0b4da2';g.font=`900 64px ${F}`;
   g.fillText(sd.cards?L2(`${sd.b} kartta ${sd.a} biliyorum`,`카드 ${sd.b}장 중 ${sd.a}장 알아요`):L2(`${sd.b} sorudan ${sd.a} doğru`,`${sd.b}문제 중 ${sd.a}개 정답`),W/2,py+158,pw-80);
-  const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#1f4f8f'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],['Lv.'+S.level,PN(),'#3f8a5a']];
+  const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#0b4da2'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],['Lv.'+S.level,PN(),'#3f8a5a']];
   for(let i=0;i<3;i++){const t=T[i];await tile(col(i),py+190,tw3,156,t[0],t[1],t[2],t[3])}
  }
  // alt bant: solda Deongi yazısı, sağda QR — ikisi de bandın ortasına hizalı, QR modülleri tam piksel (kaymasın)
@@ -386,10 +386,10 @@ async function makeShareCard(kind){
  g.strokeStyle='#e8d9b4';g.lineWidth=3;g.setLineDash([10,9]);g.beginPath();g.moveTo(px+44,fT);g.lineTo(px+pw-44,fT);g.stroke();g.setLineDash([]);
  let qx=px+pw-48,qs=0;
  try{const Q=qrMatrix(shareLink('card'));if(Q){const n=Q.length,u=Math.max(2,Math.floor((fH-22)/(n+2)));qs=u*(n+2);qx=Math.round(px+pw-48-qs);const qy=Math.round(fT+(fH-qs)/2);
-  g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=3;rrect(g,qx-5,qy-5,qs+10,qs+10,12);g.fill();g.stroke();
+  g.fillStyle='#fff';g.strokeStyle='#0b4da2';g.lineWidth=3;rrect(g,qx-5,qy-5,qs+10,qs+10,12);g.fill();g.stroke();
   g.fillStyle='#1f2d4a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
  const lx=px+48,mw2=qx-lx-28,cy=fT+fH/2;g.textAlign='left';
- g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',lx,cy-14);
+ g.fillStyle='#0b4da2';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',lx,cy-14);
  g.fillStyle='#5b6b85';g.font=`800 30px ${F}`;g.fillText(L2('Korece Öğren & TOPIK','한국어 공부 & TOPIK'),lx,cy+24,mw2);
  g.fillStyle='#a4460f';g.font=`800 24px ${F}`;g.fillText(L2('QR\'ı tara, sen de başla!','QR을 찍고 같이 시작해요!'),lx,cy+58,mw2);g.textAlign='center';
  return await new Promise(r=>c.toBlob(r,'image/png'))}
@@ -503,7 +503,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   <circle cx="13" cy="-16" r="7.2" fill="${c[0]}"/><path d="M8 -20L8.5 -28L13 -22ZM14 -22L19 -28L19 -19Z" fill="${c[0]}"/><path d="M9.5 -21.5L9.8 -25.5L12 -22.5Z" fill="#f4a7b4"/>
   <ellipse cx="16" cy="-13.5" rx="3.6" ry="2.6" fill="${c[2]}"/><circle cx="15.6" cy="-17.5" r="1.2" fill="#2b2420"/><path d="M19 -14.5l1 .6" stroke="#e07070" stroke-width="1.4"/></g>
   <g class="czz" opacity="0" font-family="Nunito,sans-serif" font-weight="900" fill="#5b6b85"><text x="18" y="-28" font-size="9">z</text><text x="24" y="-36" font-size="11">Z</text></g>
-  <g class="cmeow" opacity="0"><rect x="-4" y="-52" width="40" height="17" rx="8" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.4"/><text x="16" y="-40" text-anchor="middle" font-size="10" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>`;
+  <g class="cmeow" opacity="0"><rect x="-4" y="-52" width="40" height="17" rx="8" fill="#fffaf0" stroke="#0b4da2" stroke-width="1.4"/><text x="16" y="-40" text-anchor="middle" font-size="10" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>`;
  let list=[],raf=0,last=0,host=null,ov=null,masc=null;
  // Deongi'nin tepesi (kedi katmanı koordinatında)
  function deoTop(){try{const sv=masc&&masc.querySelector('svg');if(!sv||!ov)return null;const bb=sv.getBBox(),m=sv.getScreenCTM(),inv=ov.getScreenCTM().inverse();
@@ -525,7 +525,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
    <text x="0" y="-9" text-anchor="start" font-size="11" font-weight="900" fill="#7a1e14" font-family="Noto Sans KR,Nunito,sans-serif">${t}</text></g></g>`;ov.appendChild(g);
   try{const tx=g.querySelector('text'),tl=tx.getComputedTextLength()||w-30,W=tl+34,r=g.querySelector('rect');r.setAttribute('x',-W/2);r.setAttribute('width',W);tx.setAttribute('x',-W/2+24);g.querySelector('.chb g g').setAttribute('transform',`translate(${-W/2+13} -13)`)}catch(e){}
   return g}
- function hintTick(now,vb){const want=(S.crIn||0)<3&&!$('home').hidden&&(typeof HTAB==='undefined'||HTAB==='home')&&!document.querySelector('.modal:not([hidden])');
+ function hintTick(now,vb){const want=false&&(S.crIn||0)<3&&!$('home').hidden&&(typeof HTAB==='undefined'||HTAB==='home')&&!document.querySelector('.modal:not([hidden])');
   const k=want&&list.find(k=>k.st!=='top'&&k.st!=='arc'&&k.x>vb.x+30&&k.x<vb.x+vb.width-30);
   const c=(now/1000)%14,vis=k&&c<7?Math.min(1,c*3,(7-c)*3):0;
   if(!vis){if(hint)hint.setAttribute('opacity',0);return}
@@ -585,40 +585,46 @@ const curLevel=()=>lvById(S.lv);
 function pool(){const L=curLevel();return S.unit==='all'?L.words:(L.units.find(u=>u.key===S.unit)||{words:L.words}).words}
 // ---------- alt sekmeler (Ana sayfa · Kelime · Yazma · Dilbilgisi · Daha fazla) ----------
 let HTAB='home';
+const HSUB={words:'learn',write:'learn',gram:'learn'},SPEC=['SOKDAM','GWAN','SAJA','ONO','HANJA'];// 배우기 안쪽 화면, 특별 낱말
 function setTab(t){HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerY()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
- document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));renderTab(t)}
-function renderTab(t){const ko=S.lang==='ko';
- const lb={home:L2('Ana sayfa','홈'),words:L2('Kelime','단어'),write:L2('Yazma','쓰기'),gram:L2('Dilbilgisi','문법'),more:L2('Daha fazla','더보기')};
- document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.querySelector('span').textContent=lb[b.dataset.tab]);
+ const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('hSub').hidden=!sub;
+ document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(sub||t)));renderTab(t)}
+$('hSub').onclick=()=>setTab(HSUB[HTAB]||'home');
+function renderTab(t){const ko=S.lang==='ko',spec=SPEC.includes(S.lv);
+ const lb={home:L2('Ana sayfa','홈'),learn:L2('Öğren','배우기'),play:L2('Oyunlar','게임'),more:L2('Menü','메뉴')},st={words:spec?L2('Deyimler ve özel sözler','속담과 특별한 말'):L2('Kelime','단어'),write:L2('Yazma','쓰기'),gram:L2('Dilbilgisi','문법')};
+ document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.querySelector('span').textContent=lb[b.dataset.tab]);if(st[t])$('hSubT').textContent=st[t];
+ try{const n=dqDone()&&hmDone();document.querySelector('#tabBar [data-tab=play]').classList.toggle('dot',!n);document.querySelector('#tabBar [data-tab=more]').classList.toggle('dot',$('bMsg').classList.contains('dot'))}catch(e){}
  if(t==='home'){try{ONB.card()}catch(e){}const L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Kaldığın yerden devam et','이어서 공부하기'))}</b><small>${esc(nm)} · ${esc(t2quiz())}</small></span><span class="arr">›</span>`}
- if(t==='words')$('hpWordsH').textContent=L2('Kelime çalış','단어 공부');
+ if(t==='words')$('hpWordsH').textContent=st.words;
  if(t==='write'){yzTopics($('tabWrite'),()=>renderTab('write'))}
  if(t==='gram'){$('tabGram').innerHTML=grTab();$('tabGram').querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grOpen(b.dataset.gr));$('tabGram').querySelectorAll('.grgrp>.grsec').forEach(b=>b.onclick=()=>{const d=b.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);GR_OPEN[d.dataset.grg]=o})}
- if(t==='more'){const it=(id,i,b,s,tag)=>`<button class="mtile" type="button" data-mo="${id}" title="${esc(s)}">${tag?`<span class="tag">${tag}</span>`:''}<span class="mi">${i}</span><b>${b}</b></button>`;
-  $('tabMore').innerHTML=`<h2 class="hph">${L2('Daha fazla','더보기')}</h2><p class="msec">${L2('Oyunlar','게임')}</p><div class="mgrid">
-   ${it('hman','🎈',L2("Deongi'yi Kurtar",'풍선 탄 덩이'),L2('Her gün bir kelime','매일 단어 하나'))}
-   ${it('daily','📜',L2('Günün sorusu','오늘의 퀴즈'),L2('Her gün yeni bir soru','매일 새 문제'))}
-   ${it('cat','🐱',L2('Çatı Kedisi','지붕 고양이'),L2('Günün mini oyunu','오늘의 미니게임'),crFree()?'🆓':'')}
-   ${it('a0','ㄱ',L2('Hangıl','한글'),L2('Harfler ve sesler','글자와 소리'))}</div>
-   <p class="msec">${L2('Özel bölümler','특별 코너')}</p><div class="mgrid">
-   ${it('SOKDAM','💬',L2('Atasözleri','속담'),L2('Kore atasözleri','한국 속담'),'🆓')}
-   ${it('GWAN','口',L2('Deyimler','관용구'),L2('Kore deyimleri','한국 관용 표현'),'🆓')}
-   ${it('SAJA','四',L2('Dörtlü deyimler','사자성어'),L2('Dört heceli deyimler','네 글자 사자성어'),'🆓')}
-   ${it('ONO','♪',L2('Yansıma sözler','의성어·의태어'),L2('Ses ve hareket sözleri','소리·모양 흉내말'),'🆓')}
-   ${it('HANJA','漢',L2('Hanca','한자'),L2('10 Hanca ücretsiz','무료 10자'),'🆓')}
-   ${it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))}</div>
-   <p class="msec">${L2('Diğer','기타')}</p><div class="mgrid">
-   ${it('cp','⭐',L2('Ücretsiz deneme kodu','무료 체험 코드'),window.PREM?L2('Premium açık · '+CP.left()+' gün','프리미엄 · '+CP.left()+'일 남음'):L2('Premium\'u kodla aç','코드로 프리미엄 열기'))}
-   ${it('jr','✏',L2('Günlüğüm','학습 일기'),L2('Her gün ne öğrendin','날마다 공부한 기록'))}
-   ${it('prog','📊',L2('İlerleme','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
-   ${it('book','📖',L2('Ansiklopedi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
-   ${it('msg','✉️',L2('Duyurular','공지'),L2('Yenilikler ve haberler','업데이트와 소식'))}
-   ${it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, dil, hesap','소리, 언어, 계정'))}</div>`;
-  $('tabMore').querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo;
-   const click=id=>{const x=$(id);if(x)x.click()};
-   if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open();
-   else if(LEVELS.some(L=>L.id===m)){S.lv=m;S.unit='all';save();HTAB='words';renderHome()}})}}
+ // 한 기능은 한 곳에만: 배우기 / 게임 / 메뉴. 모두 그림 + 이름 + 한 줄 설명
+ const it=(id,i,b,s,tag)=>`<button class="mitem" type="button" data-mo="${id}"><span class="mi">${i}</span><span><b>${b}</b><small>${esc(s)}</small></span>${tag?`<span class="tag">${tag}</span>`:'<span class="arr">›</span>'}</button>`,hd=(b,s)=>`<h2 class="hph">${b}</h2>${s?`<p class="hsub">${s}</p>`:''}`,sec=x=>`<p class="msec">${x}</p>`,ls=x=>`<div class="mlist">${x}</div>`,ok=d=>d?L2('Bugün tamam ✓','오늘 완료 ✓'):L2('Bugün yeni','오늘 새 문제');
+ let el=null;
+ if(t==='learn'){el=$('tabLearn');el.innerHTML=hd(lb.learn,L2('Ne çalışmak istersin?','무엇을 공부할까요?'))+ls(
+   it('a0','ㄱ',L2('Hangıl','한글'),L2('Harfler ve sesler. Yeni başlıyorsan buradan başla','글자와 소리. 처음이라면 여기부터'))
+  +it('words','<span lang="ko">가</span>',L2('Kelime','단어'),L2('A1’den C2’ye ve TOPIK kelimeleri','A1부터 C2까지, TOPIK 단어'))
+  +it('gram','🧩',L2('Dilbilgisi','문법'),L2('Kısa açıklama, ardından oyun','짧은 설명 뒤에 게임'))
+  +it('write','✏',L2('Yazma','쓰기'),L2('Harfleri ve kelimeleri parmağınla yaz','글자와 단어를 손가락으로 써 보기'))
+  +it('spec','💬',L2('Deyimler ve özel sözler','속담과 특별한 말'),L2('Atasözleri, deyimler, yansıma sözler, Hanca','속담, 관용구, 사자성어, 의성어·의태어, 한자')))}
+ if(t==='play'){el=$('tabPlay');let d1=false,d2=false;try{d1=dqDone();d2=hmDone()}catch(e){}el.innerHTML=hd(lb.play,L2('Oynayarak öğren','놀면서 배워요'))+ls(
+   it('hman','🎈',L2("Deongi'yi Kurtar",'풍선 탄 덩이'),L2('Harfleri tahmin et, günün kelimesini bul','자모를 맞혀서 오늘의 단어 찾기'),ok(d2))
+  +it('daily','📜',L2('Günün sorusu','오늘의 문제'),L2('Kore ve Türkiye üzerine her gün bir soru','한국과 튀르키예에 관한 문제가 매일 하나'),ok(d1))
+  +it('cat','🐱',L2('Çatı Kedisi','지붕 고양이'),L2('Çatıdan çatıya atla, doğru anlamı seç','지붕을 달리며 알맞은 뜻 고르기'),crFree()?L2('Bugün ücretsiz','오늘 무료'):''))}
+ if(t==='more'){el=$('tabMore');el.innerHTML=hd(lb.more)+`<div class="mlang"><span>${L2('Dil','언어')}</span><div class="lang"><button data-lang="tr" aria-pressed="${!ko}">Türkçe</button><button data-lang="ko" aria-pressed="${ko}">한국어</button></div></div>`
+  +sec(L2('Benim çalışmam','내 공부'))+ls(it('prog','📊',L2('İlerleme','진도표'),L2('Hangi seviyede ne kadar öğrendin','단계마다 얼마나 익혔는지'))
+   +it('jr','✍',L2('Günlüğüm','학습 일기'),L2('Her gün ne çalıştığın takvimde','날마다 공부한 것을 달력으로'))
+   +it('book','📖',L2('Bitki rehberi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록')))
+  +sec(L2('Uygulama','앱'))+ls(it('msg','✉️',L2('Duyurular','공지'),L2('Yenilikler ve haberler','업데이트와 소식'),$('bMsg').classList.contains('dot')?L2('Yeni','새 글'):'')
+   +it('cp','⭐',L2('Ücretsiz deneme kodu','무료 체험 코드'),window.PREM?L2('Premium açık · '+CP.left()+' gün','프리미엄 · '+CP.left()+'일 남음'):L2('Premium\'u kodla aç','코드로 프리미엄 열기'))
+   +it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))
+   +it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, bildirim, hesap ve yedek','소리, 알림, 계정, 백업')))}
+ if(el)el.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo,click=id=>{const x=$(id);if(x)x.click()},lv=x=>{S.lv=x;S.unit='all';save();HTAB='words';renderHome()};
+  if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='gram'||m==='write')setTab(m);
+  else if(m==='words'){if(spec)lv(S.lvW&&LEVELS.some(L=>L.id===S.lvW)&&!SPEC.includes(S.lvW)?S.lvW:LEVELS[0].id);else setTab('words')}
+  else if(m==='spec'){if(spec)setTab('words');else{S.lvW=S.lv;lv(SPEC.find(x=>LEVELS.some(L=>L.id===x)))}}
+  else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open()})}
 function t2quiz(){return L2('Test','테스트')}
 document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('hCont').onclick=()=>$('bStart').click();
@@ -647,7 +653,7 @@ function renderHome(){try{renderSeason()}catch(e){}try{npShow(npCur);renderNameT
  const units=curLevel().units;if(S.unit!=='all'&&!units.some(u=>u.key===S.unit))S.unit='all';
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}${curLevel().full?` · +${curLevel().full-curLevel().words.length}`:''}</option>`:'');
  {const g=$('lvGrid');if(g){const ko=S.lang==='ko',tag={SAJA:'🆓',SOKDAM:'🆓',GWAN:'🆓',ONO:'🆓'};
-  g.innerHTML=`<button class="lvc" type="button" data-lvc="__A0"><b>${ko?'A0 · 한글':'A0 · Hangıl'}</b><small>${ko?'자음·모음':'alfabe'}</small><i><u style="width:0"></u></i></button>`+LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
+  g.innerHTML=LEVELS.filter(L=>SPEC.includes(L.id)===SPEC.includes(S.lv)).map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
    const sn=(L.trial||L.prem)?({SAJA:ko?'사자성어':'Dörtlü deyimler',SOKDAM:ko?'속담':'Atasözleri',GWAN:ko?'관용구':'Deyimler',ONO:ko?'의성어·의태어':'Yansıma sözler',TOPIK1:'TOPIK Ⅰ',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:L.prem?`<span class="lt lp">⭐ ${ko?'프리미엄':'Premium'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
   g.querySelectorAll('[data-lvc]').forEach(b=>b.onclick=()=>{const v=b.dataset.lvc;if(v==='__A0'){openHangul();return}S.lv=v;S.unit='all';save();renderHome()})}}
  {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. 🎁 <u>Tam paketi deneme koduyla aç</u>`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 🎁 <u>체험 코드로 전체 열기</u>`):''}}
@@ -993,7 +999,7 @@ function syHouse(n,fresh,deo){const O='#5b4636',P=[
  `<rect x="125" y="68" width="22" height="18" fill="#9fd3ea" stroke="${O}" stroke-width="2"/><path d="M136 68v18M125 77h22" stroke="#fff" stroke-width="2"/>`,
  `<path d="M24 62Q36 58 44 46L100 32L156 46Q164 58 176 62Q100 52 24 62Z" fill="#4a5873" stroke="${O}" stroke-width="2"/><path d="M40 52Q100 40 160 52" stroke="#6d7d9a" stroke-width="2" fill="none"/><path d="M34 57Q100 46 166 57" stroke="#6d7d9a" stroke-width="2" fill="none"/><path d="M92 32Q100 28 108 32" stroke="${O}" stroke-width="3" fill="none"/>`,
  `<rect x="128" y="30" width="11" height="16" fill="#c4704e" stroke="${O}" stroke-width="2"/><g fill="#e8453c" stroke="${O}" stroke-width="1"><path d="M30 98q-4-10 2-14q2 6 2 14z"/><path d="M170 98q4-10-2-14q-2 6-2 14z"/></g><path d="M32 98v-8M168 98v-8" stroke="#4f9a55" stroke-width="2"/><rect x="26" y="96" width="12" height="8" rx="1.5" fill="#3f6fa8" stroke="${O}" stroke-width="1.4"/><rect x="162" y="96" width="12" height="8" rx="1.5" fill="#3f6fa8" stroke="${O}" stroke-width="1.4"/>`,
- `<rect x="82" y="50" width="36" height="12" rx="3" fill="#fffaf0" stroke="#e2b75a" stroke-width="1.6"/><text x="100" y="59" text-anchor="middle" font-size="8.5" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">덩이네 집</text><path d="M139 30V12" stroke="#ddd" stroke-width="1.6"/><path d="M139.5 12h16v10h-16z" fill="#e30a17"/><circle cx="145" cy="17" r="3" fill="#fff"/><circle cx="146" cy="17" r="2.4" fill="#e30a17"/>`
+ `<rect x="82" y="50" width="36" height="12" rx="3" fill="#fffaf0" stroke="#e2b75a" stroke-width="1.6"/><text x="100" y="59" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0b4da2" font-family="Noto Sans KR,sans-serif">덩이네 집</text><path d="M139 30V12" stroke="#ddd" stroke-width="1.6"/><path d="M139.5 12h16v10h-16z" fill="#e30a17"/><circle cx="145" cy="17" r="3" fill="#fff"/><circle cx="146" cy="17" r="2.4" fill="#e30a17"/>`
  ];
  const ghost=`<g fill="none" stroke="#c9bfae" stroke-width="1.4" stroke-dasharray="3 3"><rect x="34" y="98" width="132" height="10"/><rect x="42" y="60" width="116" height="38"/><path d="M24 62Q36 58 44 46L100 32L156 46Q164 58 176 62"/></g>`;
  const d=deo?`<g class="hdeo">${art().replace('<svg ','<svg x="70" y="50" width="60" height="62" ')}</g>`:'';
@@ -1704,10 +1710,10 @@ async function crCard(m,n){const W=1080,H=1350,SH=1000,c=document.createElement(
  const py=SH-30;g.save();g.shadowColor='rgba(20,20,60,.35)';g.shadowBlur=30;g.fillStyle='#fffaf0';rrect(g,0,py,W,H-py+40,40);g.fill();g.restore();
  g.fillStyle='#e2b75a';g.fillRect(60,py+18,W-120,4);
  let qs=0,qx=W-60;try{const Q=qrMatrix(crLink());if(Q){const N=Q.length,u=Math.floor(270/(N+2));qs=u*(N+2);qx=W-70-qs;const qy=Math.round(py+(H-py-qs)/2+8);
-  g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=4;rrect(g,qx-6,qy-6,qs+12,qs+12,14);g.fill();g.stroke();g.fillStyle='#1f2d4a';for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
+  g.fillStyle='#fff';g.strokeStyle='#0b4da2';g.lineWidth=4;rrect(g,qx-6,qy-6,qs+12,qs+12,14);g.fill();g.stroke();g.fillStyle='#1f2d4a';for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
  const lx=70,mw=qx-lx-40,cy=py+(H-py)/2+8;g.textAlign='left';
  g.fillStyle='#b33a2e';g.font=`900 60px ${F}`;g.fillText(crT('beat'),lx,cy-40,mw);
- g.fillStyle='#1f4f8f';g.font=`800 34px ${F}`;g.fillText(crT('sub'),lx,cy+16,mw);
+ g.fillStyle='#0b4da2';g.font=`800 34px ${F}`;g.fillText(crT('sub'),lx,cy+16,mw);
  const C=window.SITE_CONFIG||{};g.fillStyle='#a4460f';g.font=`800 30px ${F}`;g.fillText(crT(C.playLive&&C.storeUrl?'qrStore':'qrWeb'),lx,cy+66,mw);
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 async function crShareView(o){const ov=$('crOv');if(!ov)return;CR.ovLast=['share',o];CR.shP=1;crRot90();
@@ -2492,6 +2498,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.78','2026-12-25',{tr:['Menü sadeleşti: altta dört düğme var (Ana sayfa · Öğren · Oyunlar · Menü). Her şey tek bir yerde, adı ve kısa açıklamasıyla','Yeni renkler ve desenler: Türkiye ve Kore bir arada','Açılış ekranı artık takılmadan geliyor'],ko:['메뉴를 정리했어요: 아래에 네 가지(홈 · 배우기 · 게임 · 메뉴). 모든 기능이 한 곳에만, 이름과 설명과 함께 있어요','새 색과 문양: 터키와 한국이 함께','첫 화면이 끊기지 않고 나와요']},457],
 ['10.77','2026-12-25',{tr:['Yansıma sözlere 79 yeni resim: artık 150 sözün hepsi resimli'],ko:['의성어·의태어 그림 79장 추가: 이제 150개 모두 그림이 있어요']},456],
 ['10.76','2026-12-25',{tr:['Balon oyununda kazanma penceresinin koyu arka planı artık tüm ekranı kaplıyor'],ko:['풍선 게임: 이겼을 때 나오는 창의 어두운 배경이 화면 끝까지 덮여요']},455],
 ['10.75','2026-12-25',{tr:['Yansıma sözlere 66 yeni resim (Premium): hayvanlar, doğa, insan ve eşya sesleri'],ko:['의성어·의태어 새 그림 66장 (프리미엄): 동물, 자연, 사람 소리, 물건 소리']},454],
@@ -2884,7 +2891,7 @@ const NM_INTRO=[["안녕! 내 이름은 {N}! 앞으로 잘 부탁해요!", "Merh
 let nameIntro=false,played=false,wTimer=[];
 // bir oyun bitince lobiye dönüşte: sulama + mutlu tepki + konuşma balonu
 const WATER=[["시원하다~ 고마워요!", "Oh, ferahladım! Teşekkürler!"], ["물 맛있어요! 꿀꺽꿀꺽", "Su çok lezzetli! Lık lık…"], ["{N} 쑥쑥 자라는 중!", "{N} hızla büyüyor!"], ["오늘도 수고했어요!", "Bugün de çok emek verdin!"], ["한 판 더 할까요?", "Bir el daha oynayalım mı?"], ["덕분에 힘이 나요!", "Senin sayende güçlendim!"], ["온몸이 반짝반짝해졌어요!", "Her yerim pırıl pırıl oldu!"], ["정답 하나하나가 다 양분이에요!", "Her doğru cevap bana besin oldu!"], ["와, 키가 조금 큰 것 같아요!", "Vay, sanki biraz uzadım!"], ["물이 신선하네요~ 더 줄 수 있나요?", "Su çok taze~ Biraz daha verir misin?"]];let wLast=-1;
-const WCAN='<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M22 20h34a4 4 0 0 1 4 4v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V24a4 4 0 0 1 4-4z" fill="#6fb6e6" stroke="#245aa0" stroke-width="3"/><path d="M60 26c12 0 14 18 2 20" fill="none" stroke="#245aa0" stroke-width="4" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#245aa0" stroke-width="7" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#6fb6e6" stroke-width="3" stroke-linecap="round"/><ellipse cx="3" cy="13" rx="5" ry="3.4" transform="rotate(-45 3 13)" fill="#245aa0"/><path d="M26 28h24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>';
+const WCAN='<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M22 20h34a4 4 0 0 1 4 4v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V24a4 4 0 0 1 4-4z" fill="#6fb6e6" stroke="#0b4da2" stroke-width="3"/><path d="M60 26c12 0 14 18 2 20" fill="none" stroke="#0b4da2" stroke-width="4" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#0b4da2" stroke-width="7" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#6fb6e6" stroke-width="3" stroke-linecap="round"/><ellipse cx="3" cy="13" rx="5" ry="3.4" transform="rotate(-45 3 13)" fill="#0b4da2"/><path d="M26 28h24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>';
 function waterCheer(){
  const h=$('home'),m=$('mascot');if(!m||h.hidden||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
  const hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();
@@ -3165,7 +3172,7 @@ renderNotices();
 S.level=Math.max(S.level,levelOf(S.xp));
 applyLang();
 
-$('iScene').innerHTML=(DSC.istSVG0||DSC.istSVG)('auto');DSC.istFit($('iScene'));$('iMascot').innerHTML=art();
+$('iScene').innerHTML=(DSC.istSVG0||DSC.istSVG)('auto');DSC.istFit($('iScene'));$('iMascot').innerHTML=art();try{INTRO_SCENE(DSC.istMode())}catch(e){}
 /* ── 오프닝 안내 (덩이의 소개) ── */
 const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla!", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩이</b>'ye hoş geldiniz!", "jump"], ["wonju", "<b>덩이</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık.", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩이</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작!", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "여러분 안녕하세요. <b>덩이</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩이</b>는 튀르키예에 살면서 한국어 공부에 마음을 쏟는 모든 분들을 위해 제가 만든 한국어 학습 앱입니다.", "wave"], ["roof", "<b>한국어 공부 여정에 필요한 모든 것을 한곳에 넣었습니다.</b> 이 모토로 출발해서 앱의 내용을 학습 목적에 따라 나눴어요.", "squish"], ["levels", "한국어를 처음 시작하거나 취미로 배우는 분들을 위해 <b>A1, A2, B1, B2, C1, C2</b> 단어를 준비했습니다.", "bounce"], ["topik", "TOPIK을 준비하거나 한국에서 공부하고 일하고 싶은 분들을 위해 <b>TOPIK Ⅰ</b>과 <b>TOPIK Ⅱ</b> 단어를 만들었어요.", "jump"], ["hanja", "고급 한국어를 배우고 TOPIK Ⅱ 5, 6급을 목표로 하는 분들을 위해 <b>한자</b> 공부도 넣었습니다.", "wiggle"], ["grow", "게다가 내용은 계속 업데이트될 거고요. 날마다 저희가 개선하고 수정하고 있습니다.", "spin"], ["all", "한국어 공부에 필요한 이렇게 풍부한 내용을 한곳에서 보기가 쉽지 않거든요. 특히 튀르키예어로 된 자료는 많이 없을 거예요.", "wave"], ["end", "자, 이제 여러분이 한국어 탐험을 할 차례입니다. 한국어 여정의 친구가 되어 드리겠습니다. <b>덩이!</b>", "spin"]]}};
 let gdLang=null;
@@ -3387,7 +3394,7 @@ let STR=null,stLang='tr';
 function stDeo(L,pet,route,branch,cx,base,w,cls){try{const h=w*210/180,a=art(L,pet,route,branch);
  return `<g class="deo ${cls||''}"><g class="deoin">${a.replace('<svg ',`<svg x="${cx-w/2}" y="${base-h}" width="${w}" height="${h}" overflow="visible" `)}</g></g>`}catch(e){return ''}}
 const stP=(w,x,pose,flip,s)=>s?DSC.person(w,x,644,s,pose,flip):DSC.person(w,x<500?Math.max(x,385):Math.min(x,615),644,1.18,pose,flip);
-const stPop=(x,y,txt,cls,col)=>`<g class="stpop ${cls}" transform="translate(${x} ${y})"><g class="stpopi"><path d="M-26 -22h52a10 10 0 0 1 10 10v16a10 10 0 0 1 -10 10h-18l-8 10 -8 -10h-18a10 10 0 0 1 -10 -10v-16a10 10 0 0 1 10 -10z" fill="#fff" stroke="${col||'#245aa0'}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="22" font-weight="900" font-family="Nunito,'Noto Sans KR',sans-serif" fill="${col||'#245aa0'}">${txt}</text></g></g>`;
+const stPop=(x,y,txt,cls,col)=>`<g class="stpop ${cls}" transform="translate(${x} ${y})"><g class="stpopi"><path d="M-26 -22h52a10 10 0 0 1 10 10v16a10 10 0 0 1 -10 10h-18l-8 10 -8 -10h-18a10 10 0 0 1 -10 -10v-16a10 10 0 0 1 10 -10z" fill="#fff" stroke="${col||'#0b4da2'}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="22" font-weight="900" font-family="Nunito,'Noto Sans KR',sans-serif" fill="${col||'#0b4da2'}">${txt}</text></g></g>`;
 const STSC=[
  ()=>({floor:'#8fbe6f',bg:DSC.koreaSVG(false,stDeo(1,'','','',500,652,170,'bob')),petals:1}),
  ()=>({floor:'#8fbe6f',bg:DSC.koreaSVG(true,`<g class="wind">${[160,250,330,420].map((y,i)=>`<path d="M-60 ${y}Q200 ${y-50} 420 ${y}T1060 ${y-20}" style="animation-delay:${i*.35}s"/>`).join('')}</g>`+stDeo(1,'','','',500,652,170,'blow')),petals:2}),
@@ -3456,7 +3463,7 @@ const ONB=(()=>{
  const CK=[{k:'친구',a:'arkadaş',o:['arkadaş','okul','su']},{k:'학교',a:'okul',o:['okul','ekmek','anne']},{k:'사랑해요',a:'Seni seviyorum',o:['Seni seviyorum','Merhaba','Teşekkürler']}];
  const P={dizi:['괜찮아요?','İyi misin?','Dizilerde neredeyse her bölümde duyduğun söz!','드라마에서 거의 매회 듣는 말이에요!'],kpop:['사랑','Aşk','K-pop şarkılarında en çok geçen kelime!','K-pop 노래에 가장 많이 나오는 단어예요!'],seyahat:['화장실이 어디예요?','Tuvalet nerede?','Kore\'de ilk gün mutlaka lazım olacak cümle!','한국에 가면 첫날 꼭 필요한 문장이에요!']};
  let st=null,ty=null,tl=[];const ev=p=>{try{gcEv('tr/'+p)}catch(e){}};
- const css=`#onb{position:fixed;inset:0;z-index:61;background:#fbf6e3;display:flex;flex-direction:column;font-family:Nunito,"Noto Sans KR",system-ui,sans-serif;color:var(--ink);overflow:hidden}#onb[hidden]{display:none}
+ const css=`#onb{position:fixed;inset:0;z-index:61;background:#fff;display:flex;flex-direction:column;font-family:Nunito,"Noto Sans KR",system-ui,sans-serif;color:var(--ink);overflow:hidden}#onb[hidden]{display:none}
 #onb .onbsc{position:relative;flex:none;height:min(36vh,290px);overflow:hidden;background:#f8dfc0}#onb .onbscn{position:absolute;inset:0}#onb .onbscn svg{width:100%;height:100%;display:block}
 #onb .onbtop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:5}#onb .onbdots{display:flex;gap:5px;flex:1}#onb .onbdots i{flex:1;height:6px;border-radius:9px;background:rgba(31,79,143,.2)}#onb .onbdots i.on{background:var(--green)}#onb .onbskip{width:auto;min-height:0;padding:5px 11px;font:800 13px Nunito,sans-serif;color:var(--green);background:#fffaf0cc;border:0;border-radius:99px}
 #onb .onbmw{position:absolute;left:2px;bottom:10px;width:min(36vw,150px);height:min(42vw,175px);z-index:3}#onb .onbmw .gm{width:100%;height:100%}#onb .onbmw .gm svg{transform:scale(1.35);transform-origin:50% 100%}
@@ -3464,18 +3471,18 @@ const ONB=(()=>{
 #onb .onbpn{flex:1;min-height:0;background:#fff;border-radius:24px 24px 0 0;margin-top:-16px;position:relative;z-index:6;box-shadow:0 -4px 14px rgba(30,45,72,.08);display:flex;flex-direction:column;padding:16px 16px calc(14px + env(safe-area-inset-bottom));overflow-y:auto}
 #onb .onbct{flex:1;display:flex;flex-direction:column;justify-content:center;gap:11px;max-width:460px;width:100%;margin:0 auto}
 #onb h2{margin:0;font-size:20px;line-height:1.25;text-align:center}#onb .onbsub{margin:0;text-align:center;color:var(--muted);font-size:14px;line-height:1.4}
-#onb .onbrow{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;border:2px solid var(--line);background:#fbf6e3;border-radius:18px;padding:10px 14px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);animation:onbin .4s both}#onb .onbrow .onbbd{flex:none;min-width:64px;text-align:center;font:900 17px "Noto Sans KR",sans-serif;color:var(--green)}#onb .onbrow b{display:block;font:900 17px Nunito,sans-serif}#onb .onbrow small{color:var(--muted);font-size:13px;font-weight:700}
+#onb .onbrow{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;border:2px solid var(--line);background:#f1f6fc;border-radius:18px;padding:10px 14px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);animation:onbin .4s both}#onb .onbrow .onbbd{flex:none;min-width:64px;text-align:center;font:900 17px "Noto Sans KR",sans-serif;color:var(--green)}#onb .onbrow b{display:block;font:900 17px Nunito,sans-serif}#onb .onbrow small{color:var(--muted);font-size:13px;font-weight:700}
 #onb .onbbuild{display:flex;justify-content:center;align-items:flex-start;gap:14px;min-height:178px;padding-top:6px}
 #onb .onbblk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
-#onb .onbjs{display:flex;flex-wrap:wrap;justify-content:center;max-width:120px;gap:6px;transition:opacity .45s,transform .45s}#onb .onbj{width:54px;height:66px;border:2px solid var(--line);border-radius:14px;background:#fbf6e3;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(-26px) scale(.6);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}#onb .onbj.in{opacity:1;transform:none}#onb .onbj b{font:700 30px/1 "Noto Sans KR",sans-serif}#onb .onbj span{font:900 15px Nunito,sans-serif;color:var(--orange)}#onb .onbj.hot{border-color:var(--orange);background:#fff3ea}#onb .onbj.dn{border-style:dashed;border-color:var(--orange)}
+#onb .onbjs{display:flex;flex-wrap:wrap;justify-content:center;max-width:120px;gap:6px;transition:opacity .45s,transform .45s}#onb .onbj{width:54px;height:66px;border:2px solid var(--line);border-radius:14px;background:#f1f6fc;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(-26px) scale(.6);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}#onb .onbj.in{opacity:1;transform:none}#onb .onbj b{font:700 30px/1 "Noto Sans KR",sans-serif}#onb .onbj span{font:900 15px Nunito,sans-serif;color:var(--orange)}#onb .onbj.hot{border-color:var(--orange);background:#fff3ea}#onb .onbj.dn{border-style:dashed;border-color:var(--orange)}
 #onb .onbblk.mg .onbjs{opacity:0;transform:scale(.4)}
 #onb .onbsy{position:absolute;top:0;left:50%;transform:translateX(-50%) scale(.3);opacity:0;display:flex;flex-direction:column;align-items:center;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .3s}#onb .onbblk.mg .onbsy{opacity:1;transform:translateX(-50%) scale(1)}#onb .onbsy b{font:800 76px/1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbsy span{font:900 20px Nunito,sans-serif;color:var(--orange);margin-top:4px}
 #onb .onbeq{text-align:center;font:900 24px Nunito,sans-serif;color:var(--ok);min-height:34px;opacity:0;transform:translateY(8px);transition:.4s}#onb .onbeq.in{opacity:1;transform:none}
-#onb .onbab{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#onb .onbab button{border:2px solid var(--line);background:#fbf6e3;border-radius:14px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;animation:onbin .4s both}#onb .onbab b{font:700 28px/1.1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbab span{font:900 16px Nunito,sans-serif;color:var(--orange)}#onb .onbab .hot{border-color:var(--orange);background:#fff3ea}#onb .onbab .said{border-color:var(--green)}
+#onb .onbab{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#onb .onbab button{border:2px solid var(--line);background:#f1f6fc;border-radius:14px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;animation:onbin .4s both}#onb .onbab b{font:700 28px/1.1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbab span{font:900 16px Nunito,sans-serif;color:var(--orange)}#onb .onbab .hot{border-color:var(--orange);background:#fff3ea}#onb .onbab .said{border-color:var(--green)}
 #onb .onbword{font:800 60px/1.1 "Noto Sans KR",sans-serif;text-align:center;letter-spacing:3px}#onb .onbword.sm{font-size:46px}#onb .onbbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}#onb .onbbar i{display:block;height:100%;width:100%;background:var(--green);transform-origin:left;transition:transform 3s linear}#onb .onbbar.late i{background:var(--orange)}
-#onb .onbopts{display:grid;gap:8px}#onb .onbopts[hidden]{display:none}#onb .onbwr{background:#fbf6e3;border:2px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none}#onb .onbwr canvas{display:block;width:100%;height:auto;touch-action:none}#onb .onbko .onbopt{font:800 26px "Noto Sans KR",sans-serif;min-height:58px}#onb .onbtap{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}#onb .onbtb{width:64px;min-height:88px;border:2px solid var(--line);background:#fbf6e3;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:inherit}#onb .onbtb b{font:800 36px/1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbtb span{font:900 16px Nunito,sans-serif;color:var(--orange);visibility:hidden}#onb .onbtb.on span{visibility:visible}#onb .onbtb.on{border-color:var(--green);background:#eef4fb}#onb .onbtb.glow{border-color:var(--orange);background:#fff3ea}#onb .onbtap .onbtb:only-child{width:80px}#onb .onbopt{min-height:52px;border:2px solid var(--line);background:#fbf6e3;border-radius:16px;font:800 17px Nunito,sans-serif;color:var(--ink);cursor:pointer}#onb .onbopt.ok{border-color:var(--ok);background:#e5efdc;color:var(--ok)}#onb .onbopt.no{border-color:var(--red);background:#f8e4e0;color:var(--red)}#onb .onbhint{text-align:center;font:900 18px Nunito,sans-serif;color:var(--orange);min-height:24px}
-#onb .onbphr{background:#fbf6e3;border:2px solid var(--line);border-radius:20px;padding:16px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;cursor:pointer}#onb .onbphr b{font:800 34px/1.25 "Noto Sans KR",sans-serif}#onb .onbphr span{font-size:19px;font-weight:800;color:var(--orange)}#onb .onbphr small{color:var(--muted);font-size:13px}
-#onb .onbbig{font:900 24px/1.2 Nunito,sans-serif;text-align:center;color:var(--green)}#onb .onbplan{display:grid;gap:6px;text-align:left}#onb .onbplan div{display:flex;align-items:center;gap:10px;background:#fbf6e3;border-radius:12px;padding:8px 11px;font-weight:800;font-size:14px;animation:onbin .4s both}#onb .onbplan i{font-style:normal;flex:none;min-width:58px;font:900 12px Nunito;color:var(--green)}#onb .onbplan .wk{background:#fff3ea}#onb .onbplan .wk i{color:var(--orange)}
+#onb .onbopts{display:grid;gap:8px}#onb .onbopts[hidden]{display:none}#onb .onbwr{background:#f1f6fc;border:2px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none}#onb .onbwr canvas{display:block;width:100%;height:auto;touch-action:none}#onb .onbko .onbopt{font:800 26px "Noto Sans KR",sans-serif;min-height:58px}#onb .onbtap{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}#onb .onbtb{width:64px;min-height:88px;border:2px solid var(--line);background:#f1f6fc;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:inherit}#onb .onbtb b{font:800 36px/1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbtb span{font:900 16px Nunito,sans-serif;color:var(--orange);visibility:hidden}#onb .onbtb.on span{visibility:visible}#onb .onbtb.on{border-color:var(--green);background:#eef4fb}#onb .onbtb.glow{border-color:var(--orange);background:#fff3ea}#onb .onbtap .onbtb:only-child{width:80px}#onb .onbopt{min-height:52px;border:2px solid var(--line);background:#f1f6fc;border-radius:16px;font:800 17px Nunito,sans-serif;color:var(--ink);cursor:pointer}#onb .onbopt.ok{border-color:var(--ok);background:#e5efdc;color:var(--ok)}#onb .onbopt.no{border-color:var(--red);background:#f8e4e0;color:var(--red)}#onb .onbhint{text-align:center;font:900 18px Nunito,sans-serif;color:var(--orange);min-height:24px}
+#onb .onbphr{background:#f1f6fc;border:2px solid var(--line);border-radius:20px;padding:16px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;cursor:pointer}#onb .onbphr b{font:800 34px/1.25 "Noto Sans KR",sans-serif}#onb .onbphr span{font-size:19px;font-weight:800;color:var(--orange)}#onb .onbphr small{color:var(--muted);font-size:13px}
+#onb .onbbig{font:900 24px/1.2 Nunito,sans-serif;text-align:center;color:var(--green)}#onb .onbplan{display:grid;gap:6px;text-align:left}#onb .onbplan div{display:flex;align-items:center;gap:10px;background:#f1f6fc;border-radius:12px;padding:8px 11px;font-weight:800;font-size:14px;animation:onbin .4s both}#onb .onbplan i{font-style:normal;flex:none;min-width:58px;font:900 12px Nunito;color:var(--green)}#onb .onbplan .wk{background:#fff3ea}#onb .onbplan .wk i{color:var(--orange)}
 #onb .onbbtns{display:flex;gap:8px;max-width:460px;width:100%;margin:10px auto 0}#onb .onbgo{flex:1;min-height:52px;border:0;border-radius:16px;background:var(--green);color:#fff;font:900 17px Nunito,sans-serif;cursor:pointer}#onb .onbgo.alt{flex:none;width:auto;padding:0 16px;background:#fff;color:var(--green);border:2px solid var(--line)}#onb .onbgo[disabled]{opacity:.35}
 @keyframes onbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #obDay{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--green);background:#fff;border-radius:18px;padding:8px 12px;margin:0 0 8px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);min-height:0}#obDay .odm{flex:none;width:40px;height:40px}#obDay .odm svg,#mDay5 .odm svg{width:100%;height:100%;transform:scale(1.3);transform-origin:50% 90%}#obDay .odt{flex:1;min-width:0}#obDay .odt b{display:flex;align-items:center;gap:4px;font:900 15.5px Nunito,sans-serif}#obDay .odt b .dfl{width:14px;height:17px}#obDay .odt b small{font:900 13px Nunito;color:#d58a1c}#obDay .odt>small{display:block;font-size:12.5px;font-weight:700;color:#a2512b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#obDay .odn{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:900 13px Nunito;color:var(--green)}#obDay .odbar{display:flex;gap:3px}#obDay .odbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}#obDay .odbar i.on{background:var(--ok)}#obDay.all{border-color:var(--ok);background:#f3f8ee}#obDay.all .odt>small{color:var(--ok)}
@@ -3568,11 +3575,11 @@ const ONB=(()=>{
   frame(4,LN,`<div class="onbwr"><canvas id="onbCv" width="640" height="300"></canvas></div><div class="onbhint" id="onbWh"></div>`,`<button class="onbgo alt" data-onb="wclr">↺</button><button class="onbgo" data-onb="wdone" disabled>${L2('Yazdım, şimdi dinle 🔊','다 썼어요, 듣기 🔊')}</button>`);
   talk('Şimdi elinle yazmayı dene! Gri harflerin üzerinden parmağınla takip ederek yaz. Hepsini yazdıktan sonra sesi dinleyelim.','이제 손으로 써 봐요! 회색 글자 위를 손가락으로 따라 써요. 다 쓰면 소리를 들어요.','a-bounce');
   wInit()}
- function wGuide(c){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle='#fbf6e3';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#e6dcc0';g.setLineDash([10,10]);g.lineWidth=2;g.beginPath();g.moveTo(c.width/2,0);g.lineTo(c.width/2,c.height);g.moveTo(0,c.height/2);g.lineTo(c.width,c.height/2);g.stroke();g.setLineDash([]);
+ function wGuide(c){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle='#f1f6fc';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#e6dcc0';g.setLineDash([10,10]);g.lineWidth=2;g.beginPath();g.moveTo(c.width/2,0);g.lineTo(c.width/2,c.height);g.moveTo(0,c.height/2);g.lineTo(c.width,c.height/2);g.stroke();g.setLineDash([]);
   g.fillStyle='#d5d9e0';g.font='700 250px "Noto Sans KR",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('스',c.width*.25,c.height*.54);g.fillText('키',c.width*.75,c.height*.54)}
  function wInit(){const c=$('onbCv');if(!c)return;wGuide(c);st.ink=0;const g=c.getContext('2d');let dn=false,lx=0,ly=0;
   const pt=e=>{const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*c.width/r.width,(t.clientY-r.top)*c.height/r.height]};
-  const down=e=>{e.preventDefault();dn=true;[lx,ly]=pt(e)},move=e=>{if(!dn)return;e.preventDefault();const[x,y]=pt(e);g.strokeStyle='#245aa0';g.lineWidth=22;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();st.ink+=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(st.ink>700){const b=$o('[data-onb=wdone]');if(b)b.disabled=false}},up=()=>{dn=false};
+  const down=e=>{e.preventDefault();dn=true;[lx,ly]=pt(e)},move=e=>{if(!dn)return;e.preventDefault();const[x,y]=pt(e);g.strokeStyle='#0b4da2';g.lineWidth=22;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();st.ink+=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(st.ink>700){const b=$o('[data-onb=wdone]');if(b)b.disabled=false}},up=()=>{dn=false};
   c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointerleave',up)}
  function wDone(){if(st.ans)return;st.ans=true;try{BGM.sfx('ok')}catch(e){}try{speak('스키',true)}catch(e){}$('onbWh').textContent='스키 = sı·ki → ski!';anim('a-jump');
   talk('Bu, az önce yazdığın kelimenin sesi: <b>스키 (kayak) = sı·ki</b> → ski! Hem yazdın hem de okudun!','방금 쓴 단어의 소리예요: <b>스키 = sı·ki</b> → 스키! 쓰고 읽기까지 했어요!');
@@ -3714,7 +3721,7 @@ const ONB=(()=>{
  window.addEventListener('hashchange',()=>{if(!introDone)return;const h=location.hash;if(h==='#ilk'||h==='#yol'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h==='#ilk'?lesson():pick()}});
  setTimeout(()=>{try{card()}catch(e){}},0);
  return{pick,lesson,card,onFinish,hangulBtn,busy:()=>!!st}})();
-function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#metin'){openMetinReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(location.hash==='#ilk'||location.hash==='#yol'){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h==='#ilk'?ONB.lesson():ONB.pick();return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(()=>{if(!S.pathAsked)ONB.pick()});else if(!S.pathAsked&&!(typeof chPending!=='undefined'&&chPending))setTimeout(()=>{if(!ONB.busy())ONB.pick()},400);offerRestore()},550)}
+function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');try{INTRO_END()}catch(e){}BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#metin'){openMetinReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(location.hash==='#ilk'||location.hash==='#yol'){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h==='#ilk'?ONB.lesson():ONB.pick();return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(()=>{if(!S.pathAsked)ONB.pick()});else if(!S.pathAsked&&!(typeof chPending!=='undefined'&&chPending))setTimeout(()=>{if(!ONB.busy())ONB.pick()},400);offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
@@ -3793,7 +3800,7 @@ $('dqQuit').onclick=()=>{DQ=null;show('home');renderHome()};
 // ---------- 두루마리 (rulo): bugünkü soruyu yeniden aç, tekrar çöz ve açıklamayı oku (kayıt değişmez) ----------
 function scrollIcon(ok){return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="12" width="28" height="24" rx="2" fill="#f7ecd0" stroke="#7a4520" stroke-width="2"/><path d="M15 19h18M15 24h18M15 29h11" stroke="#c9b68a" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="7" width="38" height="7" rx="3.5" fill="#8a4f26" stroke="#5a3216" stroke-width="1.5"/><rect x="5" y="34" width="38" height="7" rx="3.5" fill="#8a4f26" stroke="#5a3216" stroke-width="1.5"/><circle cx="5" cy="10.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="43" cy="10.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="5" cy="37.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><circle cx="43" cy="37.5" r="3.4" fill="#e2b75a" stroke="#a97a22"/><path d="M30 33l3 9 3-4 3 4 1-9" fill="#b33a2e"/></svg><span class="ck ${ok==null?'new':ok?'':'no'}">${ok==null?'?':ok?'✓':'✗'}</span>`}
 function renderScrollBtn(){const b=$('bScroll');if(!b)return;const on=!!window.DAILY;b.hidden=!on;if(!on)return;const done=dqDone();
- b.innerHTML=scrollIcon(done?!!S.gq.sc:null);b.setAttribute('aria-label',done?L2("Günün sorusunu yeniden aç","오늘의 문제 다시 보기"):L2("Günün Quiz'i","오늘의 퀴즈"));
+ b.innerHTML=scrollIcon(done?!!S.gq.sc:null)+`<em class="sblb">${L2('Günün sorusu','오늘의 문제')}</em>`;b.setAttribute('aria-label',done?L2("Günün sorusunu yeniden aç","오늘의 문제 다시 보기"):L2("Günün Quiz'i","오늘의 퀴즈"));
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();if(!mr.width||!hr.width)return;
   b.style.left=Math.min(hr.width-56,mr.left-hr.left+mr.width/2+52)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderScrollBtn()});
@@ -3982,7 +3989,7 @@ function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWid
 $('hmQuit').onclick=hmClose;
 // lobide Deongi'nin solunda balon düğmesi
 function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&&window.NOUNS.length);b.hidden=!on;if(!on)return;
- b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'<span class="ck new">?</span>');
+ b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#0b4da2" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0b4da2" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'')+`<em class="sblb">${L2('Balon oyunu','풍선 게임')}</em>`;
  b.setAttribute('aria-label',L2("Deongi'yi Kurtar",'풍선 탄 덩이'));
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();if(!mr.width||!hr.width)return;
   b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
@@ -4050,7 +4057,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
   if(vis('guide')){try{closeGuide()}catch(e){$('guide').hidden=true}return true}
   for(const [m,b] of MCL)if(vis(m)){const bt=b&&$(b);if(bt)bt.click();else $(m).hidden=true;return true}
   if(vis('mBack')){$('mBack').hidden=true;return true}
-  if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab('home');return true}
+  if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab(HSUB[HTAB]||'home');return true}
   if(vis('gram')){$('grQuit').click();return true}
   for(const [sc,b] of SCR)if(vis(sc)){const go=()=>{const bt=$(b);if(bt)bt.click();else{show('home');renderHome()}};
    if(sc==='result')go();else askHome(go);return true}

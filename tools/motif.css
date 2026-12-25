@@ -1,23 +1,42 @@
 /* 창: 위쪽 타일 띠 + 은은한 별무늬 바탕 */
-.modal>.box{--bt:20px;--bx:20px;background:var(--m-wm) 50% 0/56px,#fffdf7;padding-bottom:16px}
+.modal>.box{--bt:20px;--bx:20px;background:var(--m-wm) 50% 0/56px,#fff;padding-bottom:16px}
 .modal>.box::before{content:"";display:block;flex:none;position:sticky;top:calc(var(--bt)*-1);z-index:3;height:24px;margin:calc(var(--bt)*-1) calc(var(--bx)*-1) 12px;background:var(--band) 50% 0/auto 24px repeat-x}
 @media(max-height:720px){.modal>.box{--bt:16px;--bx:16px}}
 #mWel>.box{--bt:16px;--bx:14px}#mNotes>.box{--bt:0px}#mJr>.box{--bt:0px;--bx:14px}
 #mNotes>.box::before,#mJr>.box::before,.box.set::before,#mCp>.box::before{margin-bottom:0}
-.modal>.box .sthead,.modal>.box .nhead{top:calc(24px - var(--bt));background:#fffdf7}
+.modal>.box .sthead,.modal>.box .nhead{top:calc(24px - var(--bt));background:#fff}
 #mBook{--band:var(--m-kar)}#prog{--band:var(--m-sel)}#mJr{--band:var(--m-kil)}#mCp{--band:var(--m-naz)}#mSet,#mBak{--band:var(--m-cin)}#mDay,#mDay5{--band:var(--m-sel)}#mShare,#mName{--band:var(--m-kar)}
 /* 제목 앞 별, 큰 단추 양끝 튤립 */
 .modal>.box h3::before,#tabMore .msec::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--m-mini) 0 0/100%}
-.modal>.box .primary{background:var(--m-btn) 10px 50%/26px 22px no-repeat,var(--m-btn) calc(100% - 10px) 50%/26px 22px no-repeat,var(--green);box-shadow:inset 0 0 0 1.5px var(--green),inset 0 0 0 2.8px #d6ac52;padding-left:40px;padding-right:40px}
+.modal>.box .primary{background:var(--m-btn) 10px 50%/26px 22px no-repeat,var(--m-btn) calc(100% - 10px) 50%/26px 22px no-repeat,var(--green);box-shadow:inset 0 0 0 2px var(--green),inset 0 0 0 3.2px #ffffff80;padding-left:40px;padding-right:40px}
 .modal>.box .btns .primary,.modal>.box .btn3 .primary{background:var(--green);padding:8px 6px}
-.stclose,.nx{border:1.5px solid #d6ac52!important;background:#fff!important;color:var(--green)!important}
+.stclose,.nx{border:1.5px solid #b9cbe6!important;background:#fff!important;color:var(--green)!important}
 /* 진도표 */
 #prog .pcard{position:relative;padding-top:36px;overflow:hidden}#prog .pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--band) 50% 0/auto 24px repeat-x}
 /* 더보기 */
-.hph::after{content:"";display:block;height:20px;margin:8px -2px 0;border-radius:6px;background:var(--m-lale) 0 0/auto 20px repeat-x}
-#mShare>.box::before{align-self:stretch}.box.set a.chip{color:inherit;text-decoration:none}#mBook .whead .icon{border-color:#d6ac52;color:var(--green)}
+.hph::after{content:"";display:block;height:22px;margin:8px -2px 0;border-radius:6px;background:var(--m-lale) 0 0/auto 22px repeat-x}
+#mShare>.box::before{align-self:stretch}.box.set a.chip{color:inherit;text-decoration:none}#mBook .whead .icon{border-color:#b9cbe6;color:var(--green)}
 /* 도감 그림 */
 .ccard img{width:100%;max-width:96px;height:108px;object-fit:contain;display:block}.smascot img{width:100%;height:100%;object-fit:contain;display:block}#bkPath i img{width:82%;height:82%;object-fit:contain;display:block}
 #bkGrid{grid-template-columns:repeat(12,minmax(0,1fr))}#bkGrid .ccard{grid-column:span 4}#bkGrid .ccard.q{grid-column:span 3}#bkGrid .ccard.q img{height:88px}#bkGrid .ccard.q b{font-size:11.5px}#mBook .cgrid{gap:8px 6px}
-.hph::after{background-image:var(--band);background-position:50% 0}#tabWrite .hph{--band:var(--m-kil)}#tabGram .hph{--band:var(--m-sel)}#tabMore .hph{--band:var(--m-kar)}#tabGram .hph::after{margin-bottom:8px}
+.hph::after{background-image:var(--band);background-position:50% 0}#tabWrite .hph{--band:var(--m-kil)}#tabGram .hph{--band:var(--m-sel)}#tabMore .hph{--band:var(--m-lale)}#tabGram .hph::after{margin-bottom:8px}
 .modal>.box .bkrow .primary,.modal>.box .nmbtns .primary{background:var(--green);padding-left:10px;padding-right:10px}
+/* 바탕과 아래 메뉴 (홈페이지 1.7.2와 같은 색: 하양 바탕, 태극 파랑, 빨강은 지금 있는 곳에만. 정답·오답 색과 헷갈리지 않게 큰 단추는 파랑) */
+.app{background:var(--m-wm) 50% 0/84px,linear-gradient(180deg,#fff 0%,var(--paper) 45%)!important}
+.tabbar button.on,.tabbar button.on span{color:#d8202f}.hcont .hci{background:#d8202f}
+#xpBar,#progBar{background:linear-gradient(90deg,#d8202f,#0b4da2)}
+/* 메뉴 정리 (v457): 위에는 이름만, 아래 메뉴 넷, 배우기 안쪽 화면에는 뒤로 단추 */
+#home>.top>.lang,#home>.top>.icon{display:none}#home.sub>.top>.brand{display:none}#home>.top{min-height:42px}
+.hback{display:flex;align-items:center;gap:6px;flex:1;min-width:0;min-height:44px;border:0;background:none;padding:0 8px 0 0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.hback[hidden]{display:none}.hback svg{width:38px;height:38px;padding:8px;border-radius:12px;border:1.5px solid var(--line);background:#fff;fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.hback b{font:900 21px/1.15 Nunito,"Noto Sans KR",sans-serif;margin-left:4px;overflow:hidden;text-overflow:ellipsis}
+#home.sub .hph{font-size:0;line-height:0;margin-top:0}#home.sub .hph::after{margin-top:0}
+.tabbar{grid-template-columns:repeat(4,minmax(0,1fr))}.tabbar button{position:relative;font-size:12px}.tabbar button.dot::after{content:"";position:absolute;top:0;left:calc(50% + 11px);width:9px;height:9px;border-radius:50%;background:#d8202f;border:2px solid #fff}
+.hsub{margin:4px 2px 2px;font-size:14px;font-weight:700;color:var(--muted)}
+#tabLearn,#tabPlay,#tabMore{display:flex;flex-direction:column;gap:8px;padding:0 0 8px}#tabLearn .hph{--band:var(--m-lale)}#tabPlay .hph{--band:var(--m-kil)}#tabMore .hph{--band:var(--m-sel)}
+#tabLearn .mitem,#tabPlay .mitem,#tabMore .mitem{border:1px solid var(--line);box-shadow:none}#tabLearn .mitem,#tabPlay .mitem{min-height:76px}#tabMore .mlist{gap:6px}#tabMore .mitem{padding:8px 12px;min-height:58px}
+#home .mitem .mi{background:#e8f0fa;color:var(--green);font-weight:900}#home .mitem .arr{margin-left:auto;font-size:22px;color:var(--muted);flex:none}#home .mitem>span:nth-child(2){min-width:0;flex:1}#tabPlay .mitem .tag,#tabMore .mitem .tag{background:#fdeceb;color:#b3121f;flex:none}
+#tabLearn .mitem b,#tabPlay .mitem b{font-size:17px}#tabLearn .mitem small,#tabPlay .mitem small{font-size:13px;line-height:1.3}
+.mlang{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 10px 8px 14px;font-weight:800}.mlang .lang button{padding-left:12px;padding-right:12px}
+/* 첫 화면: 큰 단추 하나(오늘의 5분) + 작은 줄 하나(이어서) */
+#home #obDay{background:var(--green);border-color:var(--green);color:#fff;padding:12px 14px;box-shadow:0 6px 16px #0b4da233}#home #obDay .odt>small{color:#dbe7f7}#home #obDay .odn{color:#fff}#home #obDay .odt b{font-size:18px}#home #obDay .odm{background:#fff;border-radius:12px;overflow:hidden;padding:3px}
+#home #hCont{background:none;box-shadow:none;border:1.5px solid var(--line);padding:7px 12px}#home #hCont .hci{width:30px;height:30px;border-radius:10px;font-size:12px;background:#e8f0fa;color:var(--green)}#home #hCont b{font-size:14px}#home #hCont small{font-size:12px}
+.sblb{position:absolute;left:50%;top:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;font:800 10.5px/1 Nunito,"Noto Sans KR",sans-serif;color:var(--ink);background:#ffffffe8;border-radius:99px;padding:4px 7px;pointer-events:none}
