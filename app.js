@@ -58,8 +58,8 @@ tr:{sub:'Korece öğren · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekl
  story1:'Deongi (덩이), Kore\'den gelen iyi kalpli küçük bir tohum. Bir gün çok güçlü bir rüzgâr onu uçurup İstanbul\'a düşürdü. Onu bulan İstanbullular, Deongi\'ye su verebilmek için Korece öğrenmeleri gerektiğini anladı.',
  story2:'Deongi\'nin özel bir gücü var: Türk dostları Korece öğrendikçe o da büyür. Her doğru cevap bir damla su! Onların nezaketiyle, istedikleri şekle doğru büyür ve sonunda efsanevi bir bitkiye dönüşür. Bıyığını İstanbul\'daki ilk arkadaşı Berk kardeş hediye etti!',
  pathH:'Büyüme yolu',famH:'Bitki aileleri',
- path:[['Lv.1','Gönül Tohumu','Yolculuk başlıyor. Deongi toprağa düştü.'],['Lv.2','Gönül Filizi','İlk iki yaprak çıktı!'],['Lv.3','Aile seçimi','6 bitki ailesinden birini seçersin.'],['Lv.4–9','Büyüme','Her seviyede biraz daha büyür.'],['Lv.10','Evrim','Ailenin 3 yolundan birini seçersin.'],['Lv.15','Gizemli dönüşüm','İki gizemli formdan birini seçersin.'],['Lv.20','Efsanevi form','Antik ve efsanevi bitkiye dönüşür.']],
- privacyBtn:'Gizlilik politikası', kakaoOpen:'Açık sohbet · 덩이',famTxt:(f,mine)=>mine?`Senin ailen: ${f}`:'Başka bir aile — gölge olarak görünür.',locked:'Kilitli',lvReq:n=>`Lv.${n}\'da`,cur:'Şu an',music:'Müzik',musicOn:'Arka plan müziği: Açık',musicOff:'Arka plan müziği: Kapalı',notesH:'Güncelleme notları',notesBtn:'Neler yeni?',kakaoCopied:'Kopyalandı ✓',bizTitle:'İş birliği ve iletişim',bizText:'Kurumsal iş birliği, eğitim ve içerik ortaklığı için ulaşabilirsiniz.',myProg:'İlerleme tablom',stLearned:'Öğrenildi',stReview:'Tekrar edilecek',stNew:'Henüz çalışılmadı',learned:'Öğrenilen',toReview:'Tekrar',bestStreak:'En iyi seri',
+ path:[['Level 1','Gönül Tohumu','Yolculuk başlıyor. Deongi toprağa düştü.'],['Level 2','Gönül Filizi','İlk iki yaprak çıktı!'],['Level 3','Aile seçimi','6 bitki ailesinden birini seçersin.'],['Level 4–9','Büyüme','Her seviyede biraz daha büyür.'],['Level 10','Evrim','Ailenin 3 yolundan birini seçersin.'],['Level 15','Gizemli dönüşüm','İki gizemli formdan birini seçersin.'],['Level 20','Efsanevi form','Antik ve efsanevi bitkiye dönüşür.']],
+ privacyBtn:'Gizlilik politikası', kakaoOpen:'Açık sohbet · 덩이',famTxt:(f,mine)=>mine?`Senin ailen: ${f}`:'Başka bir aile — gölge olarak görünür.',locked:'Kilitli',lvReq:n=>`Level ${n}\'da`,cur:'Şu an',music:'Müzik',musicOn:'Arka plan müziği: Açık',musicOff:'Arka plan müziği: Kapalı',notesH:'Güncelleme notları',notesBtn:'Neler yeni?',kakaoCopied:'Kopyalandı ✓',bizTitle:'İş birliği ve iletişim',bizText:'Kurumsal iş birliği, eğitim ve içerik ortaklığı için ulaşabilirsiniz.',myProg:'İlerleme tablom',stLearned:'Öğrenildi',stReview:'Tekrar edilecek',stNew:'Henüz çalışılmadı',learned:'Öğrenilen',toReview:'Tekrar',bestStreak:'En iyi seri',
  start:'Başla',quiz:'Test',cards:'Kartlar',review:n=>`Tekrar ${n}`,allUnits:'Tüm bölümler',unitN:k=>{const m=k.match(/^(.+) · (\d+)$/);return m?`${m[1]} · Bölüm ${m[2]}`:/^\d+$/.test(k)?`Bölüm ${k}`:k},
  level:'Seviye',unit:'Bölüm',timerOn:'12 saniye',timerOff:'Süre yok',timeLimit:'Süre sınırı (test)',
  hint:'Doğru anlama dokun · klavye 1–4',qWord:'Bu kelimenin anlamı nedir?',qPair:'Bu eş kelimenin anlamı nedir?',qHanja:'Bu Çince karakterin anlamı nedir?',
@@ -86,12 +86,12 @@ tr:{sub:'Korece öğren · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekl
  settings:'Ayarlar',lang:'Dil',roundSize:'Bir turdaki kelime',sizeAll:'Tümü',sound:'Ses',sfxOn:'Efekt sesleri: Açık',sfxOff:'Efekt sesleri: Kapalı',autoOn:'Kelimeyi otomatik oku: Açık',autoOff:'Kelimeyi otomatik oku: Kapalı',test:'Sesi dene',voiceH:'Ses seçimi',vAuto:'Otomatik (kadın sesi)',vGT:'Google Çeviri sesi (kadın · internet)',vMale:'Erkek sesi',vLow1:'Biraz kalın ses',vLow2:'Kalın ses',vHQ:'gelişmiş',vHQ2:'premium',vOnline:'çevrimiçi',noVoice:'Bu tarayıcıda Korece ses bulunamadı. Chrome\'da Google 한국의 sesini kullanabilirsin.',speedH:'Okuma hızı',rSlow2:'Çok yavaş',rSlow:'Yavaş',rNorm:'Normal',name:'Bitki arkadaşının adı',
  look:'Görünüm',guideH:'Tanıtım',guideBtn:'Tanıtımı tekrar izle',onbHBtn:'Deongi ile 3 dakikada Hangıl okuma',onbPBtn:'Seviyeyi ve hedefi değiştir',stGen:'Genel',stStudy:'Çalışma',stSound:'Ses',stAcc:'Hesap',replayH:'Tekrar izle',stacheOn:'Bıyık: Var',stacheOff:'Bıyık: Yok',
  reset:'İlerlemeyi sıfırla',resetSure:'Emin misin? Tekrar dokun',msg:'Mesaj',settingsA:'Ayarlar',quit:'Çık',listen:'Dinle',
- lvUp:'Seviye atladın!',lvSub:n=>`Artık Lv.${n}`,great:'Harika!',
- pickFam:'Lv.3 · Hangi bitki olsun?',pickFamSub:'Bitki arkadaşının ailesini seç. Sonra değiştirilemez.',
- pickRoute:'Lv.10 · Evrim zamanı!',pickRouteSub:'Hangi yolda büyüsün?',pickBranch:'Lv.15 · Gizemli bir dönüşüm!',pickBranchSub:'İki yoldan birini seç.',
+ lvUp:'Seviye atladın!',lvSub:n=>`Artık Level ${n}`,great:'Harika!',
+ pickFam:'Level 3 · Hangi bitki olsun?',pickFamSub:'Bitki arkadaşının ailesini seç. Sonra değiştirilemez.',
+ pickRoute:'Level 10 · Evrim zamanı!',pickRouteSub:'Hangi yolda büyüsün?',pickBranch:'Level 15 · Gizemli bir dönüşüm!',pickBranchSub:'İki yoldan birini seç.',
  xpLeft:(a,b)=>`${a} / ${b} besin`,
  seed:'Gönül Tohumu',sprout:'Gönül Filizi',growing:x=>'Büyüyen '+x,magic:x=>'Gizemli '+x,legend:x=>'Efsanevi '+x,
- nextGoal:L=>L<3?'Lv.3\'te bitki aileni seçeceksin':L<10?'Lv.10\'da evrim geçirecek':L<15?'Lv.15\'te gizemli dönüşüm':L<20?'Lv.20\'de efsanevi form':'En yüksek forma ulaştın!',
+ nextGoal:L=>L<3?'Level 3\'te bitki aileni seçeceksin':L<10?'Level 10\'da evrim geçirecek':L<15?'Level 15\'te gizemli dönüşüm':L<20?'Level 20\'de efsanevi form':'En yüksek forma ulaştın!',
  fam:{petal:'Gönül Çiçeği',mushroom:'Gönül Mantarı',succulent:'Gönül Sukulenti',clover:'Gönül Yaprağı',berry:'Gönül Meyvesi',tree:'Gönül Ağacı'},
  route:{sunflower:'Altın Ayçiçeği',rose:'Kraliçe Gül',hibiscus:'Cesur Hibiskus',matsutake:'Kral Matsutake',horn:'Şık Boynuzlu Mantar',reishi:'Parlak Reishi',undulata:'Dev Undulata',euphorbia:'Nazlı Sütleğen',cactus:'Azimli Kaktüs',lucky:'Şanslı Dört Yapraklı Yonca',silver:'Ay Işığı Yoncası',crimson:'Sevecen Kırmızı Yonca',strawberry:'Tatlı Dev Çilek',blueberry:'Yıldızlı Yaban Mersini',raspberry:'Canlı Ahududu',oak:'Sağlam Meşe',willow:'Rüzgârlı Söğüt',ginkgo:'Altın Ginkgo'},
  way:'Yol'},
@@ -104,8 +104,8 @@ ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면�
  story1:'덩이는 한국에서 온 착한 씨앗이에요. 어느 날 아주 강한 바람이 불어 이스탄불에 불시착했어요. 덩이를 발견한 이스탄불 사람들은 한국어를 공부해야 덩이에게 물을 줄 수 있다는 걸 깨달았어요.',
  story2:'덩이에게는 특별한 능력이 있어요. 튀르키예 친구들이 한국어를 잘하게 될수록 덩이도 함께 자라요. 정답 하나가 물 한 방울! 친구들의 친절과 공부 덕분에 그들이 바라는 모습으로 자라 마침내 전설의 식물이 돼요. 콧수염은 이스탄불에서 처음 사귄 친구, Berk 동생의 선물이에요!',
  pathH:'성장 단계',famH:'식물 계열',
- path:[['Lv.1','마음씨','여행이 시작돼요. 덩이가 땅에 떨어졌어요.'],['Lv.2','마음싹','첫 떡잎 두 장이 나왔어요!'],['Lv.3','계열 선택','6가지 식물 계열 중 하나를 골라요.'],['Lv.4–9','쑥쑥 성장','레벨마다 조금씩 커져요.'],['Lv.10','진화','계열마다 3가지 길 중 하나를 골라요.'],['Lv.15','신기한 변신','두 갈래 중 하나를 골라요.'],['Lv.20','전설의 모습','고대·전설의 식물로 변신해요.']],
- privacyBtn:'개인정보처리방침', kakaoOpen:'오픈채팅 · 덩이',famTxt:(f,mine)=>mine?`나의 계열: ${f}`:'다른 계열이에요 — 그림자로 보여요.',locked:'잠김',lvReq:n=>`Lv.${n}`,cur:'지금',music:'음악',musicOn:'배경 음악: 켜짐',musicOff:'배경 음악: 꺼짐',notesH:'업데이트 노트',notesBtn:'새로운 내용 보기',kakaoCopied:'복사됨 ✓',bizTitle:'비즈니스 협업 · 문의',bizText:'기관·기업 협업, 교육·콘텐츠 제휴는 아래로 연락 주세요.',myProg:'나의 진도표',stLearned:'익힘',stReview:'다시 볼 단어',stNew:'아직 안 함',learned:'익힌 단어',toReview:'복습',bestStreak:'최고 연속',
+ path:[['레벨 1','마음씨','여행이 시작돼요. 덩이가 땅에 떨어졌어요.'],['레벨 2','마음싹','첫 떡잎 두 장이 나왔어요!'],['레벨 3','계열 선택','6가지 식물 계열 중 하나를 골라요.'],['레벨 4–9','쑥쑥 성장','레벨마다 조금씩 커져요.'],['레벨 10','진화','계열마다 3가지 길 중 하나를 골라요.'],['레벨 15','신기한 변신','두 갈래 중 하나를 골라요.'],['레벨 20','전설의 모습','고대·전설의 식물로 변신해요.']],
+ privacyBtn:'개인정보처리방침', kakaoOpen:'오픈채팅 · 덩이',famTxt:(f,mine)=>mine?`나의 계열: ${f}`:'다른 계열이에요 — 그림자로 보여요.',locked:'잠김',lvReq:n=>`레벨 ${n}`,cur:'지금',music:'음악',musicOn:'배경 음악: 켜짐',musicOff:'배경 음악: 꺼짐',notesH:'업데이트 노트',notesBtn:'새로운 내용 보기',kakaoCopied:'복사됨 ✓',bizTitle:'비즈니스 협업 · 문의',bizText:'기관·기업 협업, 교육·콘텐츠 제휴는 아래로 연락 주세요.',myProg:'나의 진도표',stLearned:'익힘',stReview:'다시 볼 단어',stNew:'아직 안 함',learned:'익힌 단어',toReview:'복습',bestStreak:'최고 연속',
  start:'시작하기',quiz:'퀴즈',cards:'카드',review:n=>`복습 ${n}`,allUnits:'전체 단원',unitN:k=>{const m=k.match(/^(.+) · (\d+)$/);return m?`${m[1]} · ${m[2]}단원`:/^\d+$/.test(k)?`${k}단원`:k},
  level:'단계',unit:'단원',timerOn:'12초',timerOff:'시간제한 없음',timeLimit:'제한 시간 (퀴즈)',
  hint:'알맞은 뜻을 누르세요 · 키보드 1–4',qWord:'이 단어의 뜻은 무엇일까요?',qPair:'이 짝꿍어휘의 뜻은 무엇일까요?',qHanja:'이 한자의 뜻은 무엇일까요?',
@@ -132,12 +132,12 @@ ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면�
  settings:'설정',lang:'언어',roundSize:'한 판 단어 수',sizeAll:'전체',sound:'소리',sfxOn:'효과음: 켜짐',sfxOff:'효과음: 꺼짐',autoOn:'단어 자동 읽기: 켜짐',autoOff:'단어 자동 읽기: 꺼짐',test:'소리 들어 보기',voiceH:'목소리 선택',vAuto:'자동 (여성 목소리)',vGT:'구글 번역 목소리 (여성 · 인터넷)',vMale:'남자 목소리',vLow1:'조금 낮은 목소리',vLow2:'낮은 목소리',vHQ:'고음질',vHQ2:'프리미엄',vOnline:'온라인',noVoice:'이 브라우저에는 한국어 음성이 없어요. Chrome의 Google 한국의 음성을 쓸 수 있어요.',speedH:'읽기 속도',rSlow2:'아주 느리게',rSlow:'느리게',rNorm:'보통',name:'식물 친구 이름',
  look:'꾸미기',guideH:'소개',guideBtn:'소개 다시 보기',onbHBtn:'덩이와 3분 한글',onbPBtn:'레벨과 목표 바꾸기',stGen:'일반',stStudy:'공부',stSound:'소리',stAcc:'계정',replayH:'다시 보기',stacheOn:'콧수염: 있음',stacheOff:'콧수염: 없음',
  reset:'기록 초기화',resetSure:'정말요? 한 번 더 누르세요',msg:'메시지',quit:'그만하기',listen:'듣기',
- lvUp:'레벨 업!',lvSub:n=>`이제 Lv.${n}`,great:'좋아요!',
- pickFam:'Lv.3 · 어떤 식물로 자랄까요?',pickFamSub:'식물 친구의 계열을 골라요. 나중에 바꿀 수 없어요.',
- pickRoute:'Lv.10 · 진화할 시간!',pickRouteSub:'어떤 길로 자랄까요?',pickBranch:'Lv.15 · 신기한 변신!',pickBranchSub:'두 갈래 중 하나를 골라요.',
+ lvUp:'레벨 업!',lvSub:n=>`이제 레벨 ${n}`,great:'좋아요!',
+ pickFam:'레벨 3 · 어떤 식물로 자랄까요?',pickFamSub:'식물 친구의 계열을 골라요. 나중에 바꿀 수 없어요.',
+ pickRoute:'레벨 10 · 진화할 시간!',pickRouteSub:'어떤 길로 자랄까요?',pickBranch:'레벨 15 · 신기한 변신!',pickBranchSub:'두 갈래 중 하나를 골라요.',
  xpLeft:(a,b)=>`${a} / ${b} 양분`,
  seed:'마음씨',sprout:'마음싹',growing:x=>'쑥쑥 자라는 '+x,magic:x=>'신비한 '+x,legend:x=>'전설의 '+x,
- nextGoal:L=>L<3?'Lv.3에 식물 계열을 골라요':L<10?'Lv.10에 진화해요':L<15?'Lv.15에 신기한 변신':L<20?'Lv.20에 전설의 모습':'가장 높은 모습이에요!',
+ nextGoal:L=>L<3?'레벨 3에 식물 계열을 골라요':L<10?'레벨 10에 진화해요':L<15?'레벨 15에 신기한 변신':L<20?'레벨 20에 전설의 모습':'가장 높은 모습이에요!',
  fam:{petal:'마음꽃',mushroom:'마음송이',succulent:'마음담이',clover:'마음잎',berry:'마음열매',tree:'마음나무'},
  route:{},
  way:'갈래'}
@@ -366,7 +366,7 @@ async function makeShareCard(kind){
  const tw3=(pw-80-2*24)/3,col=i=>px+40+i*(tw3+24);
  if(kind==='me'){
   // tek satır: isim · seviye · büyüme aşaması
-  {const t1=`${PN()} · Lv.${S.level}`,t2=` · ${growthName()}`;g.font=`900 60px ${F}`;const w1=g.measureText(t1).width;g.font=`800 36px ${F}`;const w2=g.measureText(t2).width;const sc=Math.min(1,(pw-80)/(w1+w2)),x0=W/2-(w1+w2)*sc/2;
+  {const t1=`${PN()} · ${LVN(S.level)}`,t2=` · ${growthName()}`;g.font=`900 60px ${F}`;const w1=g.measureText(t1).width;g.font=`800 36px ${F}`;const w2=g.measureText(t2).width;const sc=Math.min(1,(pw-80)/(w1+w2)),x0=W/2-(w1+w2)*sc/2;
    g.save();g.translate(x0,py+108);g.scale(sc,sc);g.textAlign='left';g.fillStyle='#0b4da2';g.font=`900 60px ${F}`;g.fillText(t1,0,0);g.fillStyle='#5b6b85';g.font=`800 36px ${F}`;g.fillText(t2,w1,0);g.restore();g.textAlign='center'}
   const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#0b4da2'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
    [String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f']];
@@ -378,7 +378,7 @@ async function makeShareCard(kind){
   const sd=shareData||{a:0,b:0,cards:false};
   g.fillStyle='#0b4da2';g.font=`900 64px ${F}`;
   g.fillText(sd.cards?L2(`${sd.b} kartta ${sd.a} biliyorum`,`카드 ${sd.b}장 중 ${sd.a}장 알아요`):L2(`${sd.b} sorudan ${sd.a} doğru`,`${sd.b}문제 중 ${sd.a}개 정답`),W/2,py+158,pw-80);
-  const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#0b4da2'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],['Lv.'+S.level,PN(),'#3f8a5a']];
+  const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#0b4da2'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],[LVN(S.level),PN(),'#3f8a5a']];
   for(let i=0;i<3;i++){const t=T[i];await tile(col(i),py+190,tw3,156,t[0],t[1],t[2],t[3])}
  }
  // alt bant: solda Deongi yazısı, sağda QR — ikisi de bandın ortasına hizalı, QR modülleri tam piksel (kaymasın)
@@ -625,6 +625,7 @@ function renderTab(t){const ko=S.lang==='ko',spec=SPEC.includes(S.lv);
   else if(m==='words'){if(spec)lv(S.lvW&&LEVELS.some(L=>L.id===S.lvW)&&!SPEC.includes(S.lvW)?S.lvW:LEVELS[0].id);else setTab('words')}
   else if(m==='spec'){if(spec)setTab('words');else{S.lvW=S.lv;lv(SPEC.find(x=>LEVELS.some(L=>L.id===x)))}}
   else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open()})}
+function LVN(n){return L2('Level ','레벨 ')+n}
 function t2quiz(){return L2('Test','테스트')}
 document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('hCont').onclick=()=>$('bStart').click();
@@ -642,7 +643,7 @@ function renderHome(){try{renderSeason()}catch(e){}try{npShow(npCur);renderNameT
  const L=S.level,b=xpStart(L+1);let a=xpStart(L);if(S.xp<a)a=xpStart(levelOf(S.xp));
  $('mascot').innerHTML=art();
  $('cName').textContent=PN();
- $('cLv').textContent='Lv.'+L;
+ $('cLv').textContent=LVN(L);$('cLvT').textContent=L2('Oyundaki aşamam','게임에서 내 단계');
  $('cGrowth').textContent=growthName()+' · '+t('nextGoal',L);
  $('xpText').textContent=t('xpLeft',Math.max(0,S.xp-a),b-a);
  $('xpBar').style.width=Math.max(0,Math.min(100,(S.xp-a)/(b-a)*100))+'%';
@@ -1144,13 +1145,15 @@ function ask(bonus){
  renderQuestionText();
  $('answers').innerHTML=state.options.map((o,i)=>`<button class="answer" data-o="${esc(o.id)}"><span class="n">${i+1}</span><span>${esc(o.tr)}</span></button>`).join('');
  $('qMini').innerHTML=art();
- const secs=SECONDS+(bonus?BONUS_EXTRA:0);
+ const secs=SECONDS+(bonus?BONUS_EXTRA:0)+(qzPic(state.entry)?4:0);// resme bakmak için biraz daha süre
  $('tLine').hidden=!S.timer;state.secs=secs;
  if(S.timer){state.deadline=performance.now()+secs*1000;tick();timer=setInterval(tick,100)}else $('gTime').textContent='';
  if(S.auto)speak(sayText(state.entry));
  gtPre(state.queue.slice(state.index+1,state.index+3).map(sayText));
  $('answers').querySelector('button').focus({preventScroll:true});
 }
+// deyim ve atasözlerinde yazma ekranındaki resim soruda da görünür
+function qzPic(e){if(e.parent||!SPEC.includes(lvOf(e)))return'';const k=sayText(e);return YZSAJA[k]||SOKPIC[k]||''}
 function renderQuestionText(){
  const e=state.entry,item=state.queue[state.index],m=S.mem[item.id];
  $('gCount').textContent=`${state.index+1} / ${state.queue.length}`;
@@ -1165,7 +1168,7 @@ function renderQuestionText(){
  else if(state.kind==='ch'){k.textContent=L2('⚔️ Meydan okuma','⚔️ 도전장')+' · '+lvName;k.className='qkind'}
  else{k.textContent=(m?t('kBase'):t('kNew'))+' · '+lvName;k.className='qkind'}
  $('qIns').textContent=e.parent?t('qPair'):e.hanja?t('qHanja'):t('qWord');
- {const qp=$('qPic');if(qp){qp.innerHTML='';qp.hidden=true}}$('qWord').textContent=e.ko;$('qWord').insertAdjacentHTML('beforeend',numTag(e));if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);if(e.lit)$('qWord').insertAdjacentHTML('beforeend',`<small class="qlit" lang="tr">(${esc(e.lit)})</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
+ {const qp=$('qPic'),pic=qzPic(e);if(qp.dataset.k!==(pic?e.id:'')){qp.innerHTML=pic;qp.dataset.k=pic?e.id:''}qp.hidden=!pic;$('game').classList.toggle('haspic',!!pic)}$('qWord').textContent=e.ko;$('qWord').insertAdjacentHTML('beforeend',numTag(e));if(e.hz)$('qWord').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(e.hz)}</small>`);if(e.lit)$('qWord').insertAdjacentHTML('beforeend',`<small class="qlit" lang="tr">(${esc(e.lit)})</small>`);$('qWord').classList.toggle('long',e.ko.length>6);
 }
 function tick(){
  if(!state||state.phase!=='q'||!$('mLv').hidden)return;
@@ -2323,13 +2326,13 @@ function renderBook(){
  $('bkFamTxt').textContent=t('famTxt',TX[S.lang].fam[bookFam],mine);
  const card=(svg,name,sub,ok,q)=>`<div class="ccard ${ok?'mine':'lock'}${q?' q':''}">${svg}<b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
  const reach=(lv,route,branch)=>mine&&L>=lv&&(!route||S.route===route)&&(!branch||S.branch===branch);
- let h=`<div class="sep">Lv.3 · Lv.6</div>`;
+ let h=`<div class="sep">${LVN(3)} · ${LVN(6)}</div>`;
  h+=card(bkAt(bookFam,3,null,null,!reach(3)),TX[S.lang].fam[bookFam],t('lvReq',3),reach(3));
  h+=card(bkAt(bookFam,6,null,null,!reach(6)),t('growing',TX[S.lang].fam[bookFam]),t('lvReq',6),reach(6));
- h+=`<div class="sep">Lv.10</div>`;
+ h+=`<div class="sep">${LVN(10)}</div>`;
  const routes=CH.GROWTH[bookFam].routes;
  routes.forEach(r=>{const ok=reach(10,r.id);h+=card(bkAt(bookFam,10,r.id,null,!ok),TX[S.lang].route[r.id],t('lvReq',10),ok)});
- routes.forEach(r=>{h+=`<div class="sep">${esc(TX[S.lang].route[r.id])} · Lv.15 / Lv.20</div>`;
+ routes.forEach(r=>{h+=`<div class="sep">${esc(TX[S.lang].route[r.id])} · ${LVN(15)} / ${LVN(20)}</div>`;
   r.branches.forEach((b,i)=>{
    const n15=S.lang==='ko'?b.name:t('magic',TX.tr.route[r.id])+' '+(i+1),n20=S.lang==='ko'?b.final:t('legend',TX.tr.route[r.id])+' '+(i+1);
    const o15=reach(15,r.id,b.id),o20=reach(20,r.id,b.id);
@@ -2498,7 +2501,7 @@ const BK=(()=>{const ko=()=>S.lang==='ko',T=(a,b)=>ko()?b:a;
  // 자동 백업 목록 (이 휴대폰에 저장된 이전 기록)
  async function list(){const box=$('bkAuto');box.hidden=true;const a=await DBK.all();if(!a.length)return;
   $('bkAutoH').textContent=T('Otomatik yedekler (bu telefonda)','자동 백업 (이 휴대폰)');$('bkAutoP').textContent=T('Kaydın kaybolduysa buradan geri yükleyebilirsin.','기록이 사라졌다면 여기서 되돌릴 수 있어요.');
-  $('bkAutoL').innerHTML=a.map((x,i)=>`<button class="chip" type="button" data-bk="${i}">↩ ${esc(new Date(x.t).toLocaleDateString(ko()?'ko-KR':'tr-TR',{month:'short',day:'numeric'}))} · Lv.${+x.level||1} · ${+x.xp||0} ${T('besin','양분')}</button>`).join('');
+  $('bkAutoL').innerHTML=a.map((x,i)=>`<button class="chip" type="button" data-bk="${i}">↩ ${esc(new Date(x.t).toLocaleDateString(ko()?'ko-KR':'tr-TR',{month:'short',day:'numeric'}))} · ${LVN(+x.level||1)} · ${+x.xp||0} ${T('besin','양분')}</button>`).join('');
   $('bkAutoL').onclick=e=>{const b=e.target.closest('[data-bk]');if(!b)return;const x=a[+b.dataset.bk];try{apply({app:'deongi-tr',date:new Date(x.t).toISOString(),S:JSON.parse(x.js)})}catch(err){msg(T('Yüklenemedi.','불러오지 못했어요.'))}};box.hidden=false}
  $('bBackup').onclick=()=>{open();list()};$('bkClose').onclick=()=>{$('mBak').hidden=true};
  $('bkShare').onclick=async()=>{const js=JSON.stringify(payload()),f=new File([js],fname(),{type:'application/json'});
@@ -2528,6 +2531,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.81','2026-12-25',{tr:['Deyim, atasözü ve yansıma söz testlerinde artık büyük resim var: resme bak, anlamını bul!','Ana sayfada seviyen artık açıkça yazıyor: “Oyundaki aşamam · Level 1” (Aslı Hoca’nın önerisi)','Üstteki logo artık web sitemizdeki Deongi'],ko:['사자성어·속담·관용구 퀴즈에 큰 그림이 나와요. 그림을 보고 뜻을 찾아보세요!','홈에 “게임에서 내 단계 · 레벨 1”이라고 알기 쉽게 써요 (아슬르 선생님 의견)','맨 위 로고를 홈페이지의 덩이로 바꿨어요']},461],
 ['10.80','2026-12-25',{tr:['Yazma: yeni "Çizgi sırası" yardımı. Açınca hangi çizgiyi hangi yönde yazacağın numara ve okla tek tek görünür','Hangıl harf yazma tablosunda yazdığın harfler artık işaretleniyor'],ko:['쓰기: 새 도움 "획순 도움". 켜면 숫자와 화살표가 다음 획을 하나씩 알려 줘요','한글 글자표에 쓴 글자가 표시돼요']},460],
 ['10.79','2026-12-25',{tr:["Deongi'yi Kurtar: oyun başlarken nasıl oynandığını anlatan pencere. Sağ üstteki ? ile yeniden açabilirsin"],ko:['풍선 탄 덩이: 게임을 시작할 때 방법을 알려 주는 창이 나와요. 오른쪽 위 ? 단추로 다시 볼 수 있어요']},459],
 ['10.78','2026-12-25',{tr:['Menü sadeleşti: altta dört düğme var (Ana sayfa · Öğren · Oyunlar · Menü). Her şey tek bir yerde, adı ve kısa açıklamasıyla','Yeni renkler ve desenler: Türkiye ve Kore bir arada','Açılış ekranı artık takılmadan geliyor'],ko:['메뉴를 정리했어요: 아래에 네 가지(홈 · 배우기 · 게임 · 메뉴). 모든 기능이 한 곳에만, 이름과 설명과 함께 있어요','새 색과 문양: 터키와 한국이 함께','첫 화면이 끊기지 않고 나와요']},458],
