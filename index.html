@@ -172,7 +172,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .brand{display:flex;align-items:center;gap:9px;flex:1}
 .logo-seed svg{width:100%;height:100%;display:block}
 .brand-icon{width:38px;height:38px;border-radius:13px 13px 13px 4px;background:var(--green);color:#fff;display:grid;place-items:center;font:800 15px Nunito,"Noto Sans KR",sans-serif;flex:none}
-.brand-dg{flex:none;width:41px;height:50px;margin:-4px 0}.brand-dg svg{width:100%;height:100%;display:block}.brand b{display:block;font:800 19px/1.15 Nunito,"Noto Sans KR",sans-serif;letter-spacing:-.5px}
+.brand.bl{flex-direction:column;align-items:flex-start;gap:3px}.brand.bl img{height:44px;width:auto;display:block}.brand.bl small{font-size:12.5px}.brand b{display:block;font:800 19px/1.15 Nunito,"Noto Sans KR",sans-serif;letter-spacing:-.5px}
 .brand small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lang{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;flex:none}
 .lang button{border:0;background:transparent;padding:6px 9px;font-size:13px;font-weight:800;min-height:36px;color:var(--muted)}
@@ -608,7 +608,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 @keyframes wob{30%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}}
 @keyframes up{from{transform:translateY(24px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-height:640px){.app{padding-top:calc(6px + env(safe-area-inset-top))}.screen{gap:7px}.stats strong{font-size:16px}.primary,.secondary{min-height:46px}.cinfo{padding:8px 14px 10px}.qins{margin:10px 0 2px}.brand small{display:none}}
+@media(max-height:640px){.app{padding-top:calc(6px + env(safe-area-inset-top))}.screen{gap:7px}.stats strong{font-size:16px}.primary,.secondary{min-height:46px}.cinfo{padding:8px 14px 10px}.qins{margin:10px 0 2px}.brand small{display:none}.brand.bl img{height:38px}}
 
 .sel2{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 .sel2 select{min-height:42px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;font-size:14px;font-weight:700;width:100%}
@@ -1131,7 +1131,7 @@ setTimeout(function(){f=1;s&&go()},1800);setTimeout(go,6000)})();</script>
  <section class="screen" id="home">
   <div class="top">
    <button class="hback" id="tabBack" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5L8 12l6.500 7"/></svg><b id="tabBackT"></b></button>
-   <div class="brand"><span class="brand-dg" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="48 92 82 100"><path d="M91 96C52 107 48 152 67 177C87 201 121 178 126 148C128 124 110 103 91 96Z" fill="#8a6a40"/><path d="M91 100C56 110 53 151 70 174C88 196 117 176 121 148C123 126 107 106 91 100Z" fill="#b89360"/><path d="M84 106C66 118 60 140 66 158Q72 130 92 108Z" fill="#d4b383" opacity=".8"/><path d="M89 108Q79 118 75.5 130" stroke="#ead3a8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="80" cy="144" r="4.7" fill="#38442d"/><circle cx="100" cy="144" r="4.7" fill="#38442d"/><ellipse cx="70" cy="153" rx="6" ry="3.5" fill="#eaa28d" opacity=".8"/><ellipse cx="110" cy="153" rx="6" ry="3.5" fill="#eaa28d" opacity=".8"/><g class="stache"><path d="M90 153C84.25 149 75.05 149 68.15 153C63.55 156 58.95 156 56.650000000000006 151C54.35 157 58.95 163 68.15 162C76.2 161 84.25 159 90 158ZM90 153C95.75 149 104.95 149 111.85 153C116.45 156 121.05 156 123.35 151C125.65 157 121.05 163 111.85 162C103.8 161 95.75 159 90 158Z" fill="#3a2a1f" stroke="#2a1d14" stroke-width="0.8" stroke-linejoin="round"/><path d="M73 153.5Q81 151.5 88 154M107 153.5Q99 151.5 92 154" fill="none" stroke="#6b5140" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></g><path d="M82 164q8 11 16 0Z" fill="#79473f"/></svg></span><div><b>덩이</b><small data-t="sub"></small></div></div>
+   <div class="brand bl"><img id="brandL" src="icons/logo-tr.svg" alt="Deongi"><small data-t="sub"></small></div>
    <div class="lang"><button data-lang="tr">TR</button><button data-lang="ko">한</button></div>
    <button class="icon" id="bBook" data-al="codex"><svg><use href="#i-book"/></svg></button>
    <button class="icon" id="bMsg" data-al="msg"><svg><use href="#i-mail"/></svg></button>
@@ -1480,28 +1480,28 @@ setTimeout(function(){f=1;s&&go()},1800);setTimeout(go,6000)})();</script>
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="icons.js?v=462"></script>
-<script src="config.js?v=462"></script>
-<script src="char.js?v=462"></script>
-<script src="data/a12.js?v=462"></script>
-<script src="data/b11.js?v=462"></script>
-<script src="data/b12.js?v=462"></script>
-<script src="data/b21.js?v=462"></script>
-<script src="data/b22.js?v=462"></script>
-<script src="data/c12.js?v=462"></script>
-<script src="data/topik1.js?v=462"></script>
-<script src="data/topik2.js?v=462"></script>
-<script src="data/hanja.js?v=462"></script>
-<script src="data/deyim.js?v=462"></script>
-<script src="data/new_words.js?v=462"></script>
-<script src="data/a0.js?v=462"></script>
-<script src="data/daily.js?v=462"></script>
-<script src="data/nouns.js?v=462"></script>
-<script src="scenes.js?v=462"></script>
-<script src="pencil.js?v=462"></script>
-<script src="ads.js?v=462"></script>
-<script src="prem.js?v=462"></script>
-<script src="app.js?v=462"></script>
+<script src="icons.js?v=463"></script>
+<script src="config.js?v=463"></script>
+<script src="char.js?v=463"></script>
+<script src="data/a12.js?v=463"></script>
+<script src="data/b11.js?v=463"></script>
+<script src="data/b12.js?v=463"></script>
+<script src="data/b21.js?v=463"></script>
+<script src="data/b22.js?v=463"></script>
+<script src="data/c12.js?v=463"></script>
+<script src="data/topik1.js?v=463"></script>
+<script src="data/topik2.js?v=463"></script>
+<script src="data/hanja.js?v=463"></script>
+<script src="data/deyim.js?v=463"></script>
+<script src="data/new_words.js?v=463"></script>
+<script src="data/a0.js?v=463"></script>
+<script src="data/daily.js?v=463"></script>
+<script src="data/nouns.js?v=463"></script>
+<script src="scenes.js?v=463"></script>
+<script src="pencil.js?v=463"></script>
+<script src="ads.js?v=463"></script>
+<script src="prem.js?v=463"></script>
+<script src="app.js?v=463"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

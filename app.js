@@ -414,6 +414,7 @@ $('rShare').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 
 $('rShare').onclick=()=>openShare('res');
 
 function applyLang(){
+ {const b=$('brandL');if(b){b.src=S.lang==='ko'?'icons/logo-ko.svg':'icons/logo-tr.svg';b.alt=S.lang==='ko'?'덩이':'Deongi'}}
  document.documentElement.lang=S.lang;
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
  document.querySelectorAll('[data-al]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.al)));
@@ -2532,6 +2533,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.83','2026-12-25',{tr:['Ana sayfada artık web sitemizdeki Deongi logosu var'],ko:['홈 위쪽에 홈페이지와 같은 Deongi(덩이) 로고가 나와요']},463],
  ['10.82','2026-12-25',{tr:['Öğren sayfası yeniden sıralandı: Hangıl, Kelime, Hanca, Dil bilgisi, Yazma, Atasözü/Deyim/Yansıma sözcükler (Aslı Hoca’nın önerisi). Hanca artık ayrı bir bölüm'],ko:['배우기 메뉴를 새로 나눴어요: 한글, 단어, 한자, 문법, 쓰기, 속담·관용구·의성어 (아슬르 선생님 의견). 한자가 따로 생겼어요']},462],
  ['10.81','2026-12-25',{tr:['Deyim, atasözü ve yansıma söz testlerinde artık büyük resim var: resme bak, anlamını bul!','Ana sayfada seviyen artık açıkça yazıyor: “Oyundaki aşamam · Level 1” (Aslı Hoca’nın önerisi)','Üstteki logo artık web sitemizdeki Deongi'],ko:['사자성어·속담·관용구 퀴즈에 큰 그림이 나와요. 그림을 보고 뜻을 찾아보세요!','홈에 “게임에서 내 단계 · 레벨 1”이라고 알기 쉽게 써요 (아슬르 선생님 의견)','맨 위 로고를 홈페이지의 덩이로 바꿨어요']},461],
 ['10.80','2026-12-25',{tr:['Yazma: yeni "Çizgi sırası" yardımı. Açınca hangi çizgiyi hangi yönde yazacağın numara ve okla tek tek görünür','Hangıl harf yazma tablosunda yazdığın harfler artık işaretleniyor'],ko:['쓰기: 새 도움 "획순 도움". 켜면 숫자와 화살표가 다음 획을 하나씩 알려 줘요','한글 글자표에 쓴 글자가 표시돼요']},460],
