@@ -2498,6 +2498,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.79','2026-12-25',{tr:["Deongi'yi Kurtar: oyun başlarken nasıl oynandığını anlatan pencere. Sağ üstteki ? ile yeniden açabilirsin"],ko:['풍선 탄 덩이: 게임을 시작할 때 방법을 알려 주는 창이 나와요. 오른쪽 위 ? 단추로 다시 볼 수 있어요']},459],
 ['10.78','2026-12-25',{tr:['Menü sadeleşti: altta dört düğme var (Ana sayfa · Öğren · Oyunlar · Menü). Her şey tek bir yerde, adı ve kısa açıklamasıyla','Yeni renkler ve desenler: Türkiye ve Kore bir arada','Açılış ekranı artık takılmadan geliyor'],ko:['메뉴를 정리했어요: 아래에 네 가지(홈 · 배우기 · 게임 · 메뉴). 모든 기능이 한 곳에만, 이름과 설명과 함께 있어요','새 색과 문양: 터키와 한국이 함께','첫 화면이 끊기지 않고 나와요']},458],
 ['10.77','2026-12-25',{tr:['Yansıma sözlere 79 yeni resim: artık 150 sözün hepsi resimli'],ko:['의성어·의태어 그림 79장 추가: 이제 150개 모두 그림이 있어요']},456],
 ['10.76','2026-12-25',{tr:['Balon oyununda kazanma penceresinin koyu arka planı artık tüm ekranı kaplıyor'],ko:['풍선 게임: 이겼을 때 나오는 창의 어두운 배경이 화면 끝까지 덮여요']},455],
@@ -3830,7 +3831,21 @@ function hmSave(){S.hm={d:HM.d,got:[...HM.got],bad:HM.bad.slice(),done:HM.done,w
 // kaybedince önce cevabı göstermeden 'reklam izle, bir şans daha' sorulur
 function hmOffer(){try{return !!(HM&&HM.done&&!HM.win&&!HM.cont&&!HM.gu&&window.Ads&&Ads.canReward())}catch(e){return false}}
 function hmDone(){return !!(S.hm&&S.hm.d===dayNo()&&S.hm.done)}
-function hmOpen(){if(!window.NOUNS)return;hmNew();$('cheer').classList.remove('show');show('hman');hmRender()}
+function hmOpen(){if(!window.NOUNS)return;hmNew();$('cheer').classList.remove('show');show('hman');hmRender();if(!HM.done&&!HM.got.size&&!HM.bad.length&&!S.hmNoHow)hmHow(true)}
+// oyunun nasıl oynandığı: yeni oyun başlarken çıkar, sağ üstteki ? ile yeniden açılır
+function hmHow(on){const p=$('hmHow');if(!on){if(!p.hidden){S.hmNoHow=$('hmNoHow').checked?1:0;save()}p.hidden=true;return}
+ const bal=(n,x)=>`<svg viewBox="0 0 ${n*19+4} 34" aria-hidden="true">${HM_COL.slice(0,n).map((c,i)=>i===x?`<g transform="translate(${i*19+11} 14)" stroke="${c}" stroke-width="2.6" stroke-linecap="round"><path d="M-7 0h-2M7 0h2M0-8v-3M0 8v3M-5-5l-2-3M5-5l2-3M-5 5l-2 3M5 5l2 3"/></g>`:`<path d="M${i*19+11} 23v9" stroke="#5b6b85" stroke-width="1.4"/><ellipse cx="${i*19+11}" cy="13" rx="8.4" ry="10.4" fill="${c}" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="${i*19+8}" cy="9" rx="2" ry="3" fill="#fff" opacity=".6"/>`).join('')}</svg>`,
+ row=(v,a)=>`<li><span class="hwv" aria-hidden="true">${v}</span><p>${a}</p></li>`;
+ p.innerHTML=`<div class="hmcard how" role="dialog" aria-modal="true" aria-labelledby="hwT"><b class="hmres" id="hwT">${L2("Deongi'yi Kurtar nasıl oynanır?",'풍선 탄 덩이, 이렇게 해요')}</b>
+  <p class="hwp">${L2('Gizli Korece kelimeyi bul, Deongi suya düşmesin!','숨은 한국어 단어를 찾아 덩이를 구해 주세요!')}</p>
+  <ol>${row('<i>ㅅ</i><i>ㅏ</i><i>ㄴ</i>',L2('Kelimede olabilecek <b>harflere</b> tek tek dokun.','단어에 들어 있을 것 같은 <b>글자</b>를 하나씩 눌러요.'))}
+  ${row('<i class="g">ㅏ</i>',L2('<b>Doğruysa</b> tuş yeşil olur, harf kutudaki yerine geçer.','<b>맞으면</b> 초록색이 되고, 글자가 칸에 들어가요.'))}
+  ${row(bal(3,2),L2(`<b>Yanlışsa</b> bir balon patlar. ${HM_MAX} balonun var.`,`<b>틀리면</b> 풍선이 하나 터져요. 풍선은 모두 ${HM_MAX}개예요.`))}
+  ${row(bal(1),L2('<b>Son balonda</b> kelimenin Türkçesi ipucu olarak çıkar.','<b>마지막 풍선</b>이 남으면 터키어 뜻을 힌트로 보여 줘요.'))}</ol>
+  <p class="hwn">${L2('ㅘ gibi harfleri iki tuşla bul: ㅗ + ㅏ','ㅘ 같은 글자는 ㅗ와 ㅏ를 따로 눌러요.')}<br>${L2('Her gün yeni bir kelime var.','단어는 날마다 새로 나와요.')}</p>
+  <button class="primary" id="hwGo" type="button">${HM&&(HM.got.size||HM.bad.length)?L2('Oyuna dön','계속하기'):L2('Başla','시작하기')}</button>
+  <label class="hwc"><input type="checkbox" id="hmNoHow"${S.hmNoHow?' checked':''}> ${L2('Oyun başlarken bir daha gösterme','다음부터 시작할 때 보지 않기')}</label></div>`;
+ p.hidden=false;$('hwGo').focus({preventScroll:true})}
 // sahne: rüzgârda süzülen balon demeti + sepet içinde Deongi (koordinatlar düğüm noktasına göre)
 const HMB=[[-62,-58],[-38,-82],[-13,-96],[13,-96],[38,-82],[62,-58]];
 let HMA=null;
@@ -3968,7 +3983,7 @@ $('hmBody').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if
  if(e.target.closest('#hmHome'))hmClose()});
 // ödüllü reklamdan sonra: son balonu geri ver, oyuna devam (oyun başına bir kez)
 function hmContinue(){if(!HM||HM.win||HM.cont)return;HM.cont=true;HM.done=false;HM.show=false;HM.restored=false;HM.bad.pop();$('hmPop').hidden=true;hmSave();hmRender()}
-function hmCloseNow(){HMM.stop();HM=null;$('hmPop').hidden=true;show('home');renderHome()}
+function hmCloseNow(){HMM.stop();HM=null;$('hmHow').hidden=true;$('hmPop').hidden=true;show('home');renderHome()}
 // başka bir dünyaya geçiş: düğmeden açılan gökyüzü çemberi, dönen balon girdabı, başlık
 function hmPortal(x,y,title,mid,kind,fix){const app=document.querySelector('.app');if(!app||matchMedia('(prefers-reduced-motion: reduce)').matches){mid();return}
  const o=document.createElement('div');o.className='portal';o.style.setProperty('--px',x+'px');o.style.setProperty('--py',y+'px');
@@ -3986,10 +4001,12 @@ function hmAt(el){try{const a=document.querySelector('.app').getBoundingClientRe
 function crEnter(){if(CR.on&&!$('catrun').hidden)return;S.crIn=(S.crIn||0)+1;try{save()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이',crOpen,'cat')}
 function hmEnter(){try{HMM.unlock()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'풍선 탄 덩이 🎈',hmOpen)}
 function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이 🏠',hmCloseNow)}
-$('hmQuit').onclick=hmClose;
+$('hmQuit').onclick=hmClose;$('hmAsk').onclick=()=>hmHow(true);
+$('hmHow').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('#hwGo'))hmHow(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('hmHow').hidden)hmHow(false)});
 // lobide Deongi'nin solunda balon düğmesi
 function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&&window.NOUNS.length);b.hidden=!on;if(!on)return;
- b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#0b4da2" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0b4da2" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'')+`<em class="sblb">${L2('Balon oyunu','풍선 게임')}</em>`;
+ b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#0b4da2" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0b4da2" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'')+`<em class="sblb">${L2("Deongi'yi Kurtar",'풍선 탄 덩이')}</em>`;
  b.setAttribute('aria-label',L2("Deongi'yi Kurtar",'풍선 탄 덩이'));
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();if(!mr.width||!hr.width)return;
   b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
@@ -4057,6 +4074,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
   if(vis('guide')){try{closeGuide()}catch(e){$('guide').hidden=true}return true}
   for(const [m,b] of MCL)if(vis(m)){const bt=b&&$(b);if(bt)bt.click();else $(m).hidden=true;return true}
   if(vis('mBack')){$('mBack').hidden=true;return true}
+  if(vis('hman')&&!$('hmHow').hidden){hmHow(false);return true}
   if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab(HSUB[HTAB]||'home');return true}
   if(vis('gram')){$('grQuit').click();return true}
   for(const [sc,b] of SCR)if(vis(sc)){const go=()=>{const bt=$(b);if(bt)bt.click();else{show('home');renderHome()}};
