@@ -536,7 +536,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   const r=hint.querySelector('.chr');r.setAttribute('rx',(16+pr*16).toFixed(1));r.setAttribute('ry',(4+pr*4).toFixed(1));r.setAttribute('opacity',(1-pr).toFixed(2))}
  function add(x,st,dir){const c=COL[(Math.random()*COL.length)|0],e=document.createElementNS(NS,'g');e.innerHTML=body(c);e.style.cursor='pointer';e.style.pointerEvents='auto';ov.appendChild(e);
   const k={e,x,y:688,base:688,dir:dir||(Math.random()<.5?-1:1),v:st==='walk'?20+Math.random()*14:0,st,t:st==='walk'?3+Math.random()*4:1+Math.random()*2,vy:0,ph:Math.random()*6,s:1.1+Math.random()*.3,meow:0};
-  e.addEventListener('pointerdown',ev=>{ev.stopPropagation();k.meow=1.4;if(!$('home').hidden&&(typeof HTAB==='undefined'||HTAB==='home'))setTimeout(()=>{try{crEnter()}catch(er){}},420);if(k.st==='top'){knock();return}if(k.st!=='jump'&&k.st!=='arc'){k.st='jump';k.vy=-260;k.v=k.dir*40;k.base=688}});list.push(k);return k}
+  e.addEventListener('pointerdown',ev=>{ev.stopPropagation();k.meow=1.4;if(k.st==='top'){knock();return}if(k.st!=='jump'&&k.st!=='arc'){k.st='jump';k.vy=-260;k.v=k.dir*40;k.base=688}});list.push(k);return k}
  // ekrandan çıkan kedi gider; bir süre sonra yeni renkte bir kedi kenardan gelir (1–2 kedi)
  function schedule(){clearTimeout(spawnT);spawnT=setTimeout(()=>{if(!ov||!host||!document.body.contains(host))return;const sv=host.querySelector('svg');if(!sv)return;const vb=sv.viewBox.baseVal;
   if(Math.random()<.35)maxN=1+(Math.random()<.6?1:0)+0;if(list.length<maxN){const side=Math.random()<.5?-1:1;add(side<0?vb.x-35:vb.x+vb.width+35,'walk',-side)}
@@ -2530,6 +2530,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.04','2026-12-26',{tr:['Çatı Kedisi artık sadece kendi düğmesiyle açılır; gezen kedilere dokununca yalnızca zıplarlar'],ko:['지붕 고양이는 이제 전용 단추로만 시작돼요. 돌아다니는 고양이를 누르면 폴짝 뛰기만 해요']},475],
  ['11.03','2026-12-26',{tr:['Zıpla Deongi: dalga gittikçe hızlanıyor, her basamağın bir görevi var: lokum, dondurma ve fırtınaya dikkat! Rekorunu kart olarak paylaş','Ana sayfada sağ üstte Çatı Kedisi düğmesi'],ko:['덩이점프: 파도가 점점 빨라져요. 로쿰, 돈두르마, 폭풍 구름을 조심해요! 기록을 카드로 자랑할 수 있어요','첫 화면 오른쪽 위에 지붕 고양이 단추가 생겼어요']},474],
  ['11.02','2026-12-26',{tr:['Ana sayfadaki Zıpla Deongi düğmesinin resmi yenilendi'],ko:['첫 화면 덩이점프 단추 그림을 새로 그렸어요']},473],
  ['11.01','2026-12-26',{tr:['Zıpla Deongi: başlangıçta ahşap iskele, altında dalgalar'],ko:['덩이점프: 나무 부두에서 출발해요. 아래에서 파도가 찰랑거려요']},472],
