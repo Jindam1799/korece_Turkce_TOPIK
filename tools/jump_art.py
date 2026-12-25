@@ -88,7 +88,6 @@ b5=grad(S6,S6)+''.join(yil(random.randint(10,390),random.randint(10,890),random.
 for i,b in enumerate((b0,b1,b2,b3,b4,b5)):add(f'b{i}',400,900,1.6,b,True)
 # 게임 탭과 시작 화면에 쓰는 그림
 add('kapak',320,200,2.4,f'<rect width="320" height="200" fill="{S1}"/>'+bulut(70,40,.8)+bulut(262,58,.7)+galata(262,206,.52)+cami(92,196,.72,'#b9c6df','#9fb0d2','#eef4ff')+'<rect y="180" width="320" height="20" fill="#3f9fd0"/>'+f'<g transform="translate(24 146)">{cini(100)}</g><g transform="translate(196 116)">{kilim(100)}</g><g transform="translate(106 32) scale(.92)">{deongi("happy","smile","cheer","jump")}</g>'+lale(44,136,1)+lale(226,104,1,'#f3b52f'),True)
-add('lobi',64,64,3,'<path d="M14 40q-4 -8 0 -16M50 40q4 -8 0 -16M32 44v-6" stroke="#0b4da2" stroke-width="3" fill="none" stroke-linecap="round"/>'+f'<g transform="translate(9 2) scale(.36)">{deongi("happy","smile","cheer","jump")}</g><g transform="translate(2 44) scale(.6 .68)">{cini(100)}</g>')
 STK={'d0','d1','d2','d3','d4','d5','d6','hali','simit','davul','lale','kapi','iskele','saksi'}|{f'{a}{w}' for a in 'ckt' for w in (72,100,140)}
 SOL={'b0':.36,'b1':.34,'b2':.32,'b3':.16}  # 배경을 연하게 (발판이 또렷하게)
 JS='''async([w,h,k,b,bg,o])=>{const P=o.stk?6:0,W=Math.round((w+P*2)*k),H=Math.round((h+P*2)*k),im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${-P} ${-P} ${w+P*2} ${h+P*2}">${b}</svg>`);await im.decode();
