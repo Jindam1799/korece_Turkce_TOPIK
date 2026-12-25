@@ -588,12 +588,12 @@ let HTAB='home';
 const HSUB={words:'learn',write:'learn',gram:'learn'},SPEC=['SOKDAM','GWAN','SAJA','ONO','HANJA'];// 배우기 안쪽 화면, 특별 낱말
 function setTab(t){HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerY()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
- const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('hSub').hidden=!sub;
+ const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
  document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(sub||t)));renderTab(t)}
-$('hSub').onclick=()=>setTab(HSUB[HTAB]||'home');
+$('tabBack').onclick=()=>setTab(HSUB[HTAB]||'home');
 function renderTab(t){const ko=S.lang==='ko',spec=SPEC.includes(S.lv);
  const lb={home:L2('Ana sayfa','홈'),learn:L2('Öğren','배우기'),play:L2('Oyunlar','게임'),more:L2('Menü','메뉴')},st={words:spec?L2('Deyimler ve özel sözler','속담과 특별한 말'):L2('Kelime','단어'),write:L2('Yazma','쓰기'),gram:L2('Dilbilgisi','문법')};
- document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.querySelector('span').textContent=lb[b.dataset.tab]);if(st[t])$('hSubT').textContent=st[t];
+ document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.querySelector('span').textContent=lb[b.dataset.tab]);if(st[t])$('tabBackT').textContent=st[t];
  try{const n=dqDone()&&hmDone();document.querySelector('#tabBar [data-tab=play]').classList.toggle('dot',!n);document.querySelector('#tabBar [data-tab=more]').classList.toggle('dot',$('bMsg').classList.contains('dot'))}catch(e){}
  if(t==='home'){try{ONB.card()}catch(e){}const L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Kaldığın yerden devam et','이어서 공부하기'))}</b><small>${esc(nm)} · ${esc(t2quiz())}</small></span><span class="arr">›</span>`}
  if(t==='words')$('hpWordsH').textContent=st.words;
@@ -2498,7 +2498,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['10.78','2026-12-25',{tr:['Menü sadeleşti: altta dört düğme var (Ana sayfa · Öğren · Oyunlar · Menü). Her şey tek bir yerde, adı ve kısa açıklamasıyla','Yeni renkler ve desenler: Türkiye ve Kore bir arada','Açılış ekranı artık takılmadan geliyor'],ko:['메뉴를 정리했어요: 아래에 네 가지(홈 · 배우기 · 게임 · 메뉴). 모든 기능이 한 곳에만, 이름과 설명과 함께 있어요','새 색과 문양: 터키와 한국이 함께','첫 화면이 끊기지 않고 나와요']},457],
+['10.78','2026-12-25',{tr:['Menü sadeleşti: altta dört düğme var (Ana sayfa · Öğren · Oyunlar · Menü). Her şey tek bir yerde, adı ve kısa açıklamasıyla','Yeni renkler ve desenler: Türkiye ve Kore bir arada','Açılış ekranı artık takılmadan geliyor'],ko:['메뉴를 정리했어요: 아래에 네 가지(홈 · 배우기 · 게임 · 메뉴). 모든 기능이 한 곳에만, 이름과 설명과 함께 있어요','새 색과 문양: 터키와 한국이 함께','첫 화면이 끊기지 않고 나와요']},458],
 ['10.77','2026-12-25',{tr:['Yansıma sözlere 79 yeni resim: artık 150 sözün hepsi resimli'],ko:['의성어·의태어 그림 79장 추가: 이제 150개 모두 그림이 있어요']},456],
 ['10.76','2026-12-25',{tr:['Balon oyununda kazanma penceresinin koyu arka planı artık tüm ekranı kaplıyor'],ko:['풍선 게임: 이겼을 때 나오는 창의 어두운 배경이 화면 끝까지 덮여요']},455],
 ['10.75','2026-12-25',{tr:['Yansıma sözlere 66 yeni resim (Premium): hayvanlar, doğa, insan ve eşya sesleri'],ko:['의성어·의태어 새 그림 66장 (프리미엄): 동물, 자연, 사람 소리, 물건 소리']},454],
