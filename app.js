@@ -2105,13 +2105,8 @@ function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRati
  const pos=chars.map((ch,k)=>{const b=boxes[k];if(!b.s)return[b.x,b.y];const mt=m.measureText(ch),asc=mt.actualBoundingBoxAscent||fs*.8,desc=mt.actualBoundingBoxDescent||0;
   return[b.x+(b.s-mt.width)/2,b.y+b.s/2+(asc-desc)/2]});
  YZ.cur={word,chars,fs,font,boxes,pos,W,H,dpr,done:chars.map((ch,k)=>!boxes[k].s),complete:false,lw:Math.max(3.5,fs*.055)};
- // maske: harf pikselleri (4 px hücre)
- const C=4,gw=Math.ceil(W/C),gh=Math.ceil(H/C),mc=document.createElement('canvas');mc.width=gw;mc.height=gh;const mx=mc.getContext('2d');
- mx.scale(1/C,1/C);mx.font=font;mx.textBaseline='alphabetic';mx.fillStyle='#000';chars.forEach((c,k)=>mx.fillText(c,pos[k][0],pos[k][1]));
- const md=mx.getImageData(0,0,gw,gh).data,mask=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)mask[i]=md[i*4+3]>90?1:0;
- YZ.cur.grid={C,gw,gh,mask,near:yzDil(mask,gw,gh,3)};
  ink.getContext('2d').clearRect(0,0,W,H);yvInit();yzDrawGuide();
- if(wrapped&&!standalone&&!YZ.cur.h)$('yFb').textContent=L2('Telefonu yan çevirirsen kutular büyür','폰을 가로로 돌리면 칸이 더 커져요')}
+ if(wrapped&&!standalone&&!S.yzHelp)$('yFb').textContent=L2('Telefonu yan çevirirsen kutular büyür','폰을 가로로 돌리면 칸이 더 커져요')}
 // ---------- 획순 도움: heceyi vuruş çizgilerine böler (kutular tools/vurus/fit.py ile Noto Sans KR'den ölçüldü) ----------
 const YV_BOX={"ㅘ0":[18,16,56,46,11,50,61,71,74,4,89,86],"ㅘ1":[19,13,55,36,11,41,63,53,75,6,87,62,25,65,75,91],"ㅙ0":[17,16,47,47,10,52,52,70,63,6,81,84],"ㅙ1":[18,14,47,38,11,41,53,53,63,8,81,61,28,66,82,91],"ㅚ0":[20,16,58,47,13,50,64,71,78,11,78,89],"ㅚ1":[21,13,57,36,12,42,65,52,78,10,78,66,28,64,78,91],"ㅝ0":[20,12,57,38,12,55,64,87,52,12,79,90],"ㅝ1":[21,12,56,32,8,45,65,61,54,12,78,68,26,66,79,91],"ㅞ0":[18,15,47,38,9,53,53,83,47,12,81,89],"ㅞ1":[18,12,48,33,11,47,54,58,48,11,81,70,28,68,81,91],"ㅟ0":[21,13,57,39,14,56,63,87,79,11,79,89],"ㅟ1":[21,12,57,34,12,48,66,65,78,10,78,69,26,66,78,91],"ㅢ0":[20,16,58,46,12,70,75,70,78,11,78,88],"ㅢ1":[21,12,56,36,12,52,65,52,78,11,78,66,27,65,78,91],"ㅏ0":[16,16,51,68,74,4,90,83],"ㅏ1":[17,14,52,48,74,6,87,55,26,63,75,91],"ㅐ0":[16,17,44,68,61,4,81,83],"ㅐ1":[17,14,45,48,61,7,81,56,30,63,81,91],"ㅑ0":[16,16,51,68,74,-1,88,88],"ㅑ1":[16,14,51,47,74,1,87,60,26,62,75,91],"ㅒ0":[16,17,44,68,61,1,82,87],"ㅒ1":[17,14,45,48,61,4,81,58,29,64,81,91],"ㅓ0":[17,15,51,69,56,-1,79,82],"ㅓ1":[17,14,51,49,56,6,79,53,29,63,79,91],"ㅔ0":[16,17,44,68,46,2,82,83],"ㅔ1":[17,14,44,49,45,6,81,55,30,63,81,91],"ㅕ0":[17,15,51,69,56,0,79,81],"ㅕ1":[17,13,51,50,56,3,79,58,29,63,79,91],"ㅖ0":[16,17,44,68,48,2,82,83],"ㅖ1":[17,14,45,50,49,5,81,57,30,64,81,91],"ㅗ0":[23,15,77,52,14,57,85,80],"ㅗ1":[23,10,76,35,13,38,86,51,23,64,76,90],"ㅛ0":[23,15,78,52,7,57,93,81],"ㅛ1":[23,9,76,34,7,37,91,52,23,64,76,90],"ㅜ0":[23,10,77,39,13,57,86,88],"ㅜ1":[23,10,76,35,13,49,86,64,23,64,76,90],"ㅠ0":[23,10,77,39,3,57,96,88],"ㅠ1":[23,9,76,35,7,49,93,63,23,64,76,90],"ㅡ0":[23,15,77,53,14,80,85,80],"ㅡ1":[23,9,76,35,14,50,85,50,23,64,76,90],"ㅣ0":[18,16,54,68,78,12,78,88],"ㅣ1":[18,14,53,48,78,9,78,65,28,63,79,91]};
 const YV_MIX={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜw','ㅞ':'ㅜW','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'},YV_J2={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
@@ -2120,14 +2115,17 @@ const YV_X={g:[GK(20,76,24,90,24)],k:[GK(20,76,24,90,24),[[24,54],[72,52]]],G:[G
 function yvStrokes(ch){const n=ch.charCodeAt(0)-0xAC00;if(!(n>=0&&n<11172))return[];const c=HG_CH[Math.floor(n/588)],v=HG_JU[Math.floor(n%588/28)],j=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'][n%28],b=YV_BOX[v+(j?1:0)],up=x=>x==='ㅎ'||x==='ㅊ'?6:0;
  const side='ㅏㅐㅑㅒㅓㅔㅕㅖㅣ'.includes(v),P=[[side&&c==='ㄱ'?'g':side&&c==='ㅋ'?'k':side&&c==='ㄲ'?'G':c,[b[0],b[1]-up(c),b[2],b[3]+(up(c)?2:0)]],...[...(YV_MIX[v]||v)].map((x,i)=>[x,b.slice(4+4*i,8+4*i)])];
  if(j){const q=b.slice(-4),two=YV_J2[j];if(two){const w=(q[2]-q[0]+6)/2;P.push([two[0],[q[0]-6,q[1],q[0]-6+w,q[3]]],[two[1],[q[2]+6-w,q[1],q[2]+6,q[3]]])}else P.push([j,[q[0],q[1]-up(j)/2,q[2],q[3]+up(j)/2]])}
- return P.flatMap(([k,[x0,y0,x1,y1]])=>{const st=YV_X[k]||STK[k],a=st.flat(),lx=Math.min(...a.map(q=>q[0])),ly=Math.min(...a.map(q=>q[1])),w=Math.max(...a.map(q=>q[0]))-lx||1,h=Math.max(...a.map(q=>q[1]))-ly||1;
-  return st.map(p=>p.map(([x,y])=>[x0+(x-lx)/w*(x1-x0),y0+(y-ly)/h*(y1-y0)]))})}
+ return yvMid(P.flatMap(([k,[x0,y0,x1,y1]])=>{const st=YV_X[k]||STK[k],a=st.flat(),lx=Math.min(...a.map(q=>q[0])),ly=Math.min(...a.map(q=>q[1])),w=Math.max(...a.map(q=>q[0]))-lx||1,h=Math.max(...a.map(q=>q[1]))-ly||1;
+  return st.map(p=>p.map(([x,y])=>[x0+(x-lx)/w*(x1-x0),y0+(y-ly)/h*(y1-y0)]))}))}
+// heceyi karenin tam ortasına al, taşıyorsa küçült (kalın çizgi de kare içinde kalsın)
+function yvMid(st){const a=st.flat(),X=a.map(q=>q[0]),Y=a.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.min(1,84/Math.max(x1-x0,y1-y0,1));return st.map(p=>p.map(([x,y])=>[50+(x-(x0+x1)/2)*k,50+(y-(y0+y1)/2)*k]))}
 const yvPx=(b,p)=>p.map(([x,y])=>[b.x+b.s*(.04+x*.0092),b.y+b.s*(.04+y*.0092)]);
-// yardım açıksa: sıradaki vuruşun numarası ve yönü görünür; doğru yazınca bir sonraki yanar
-function yvInit(){const c=YZ.cur;c.h=null;if(S.yzHelp)c.h={st:c.chars.map((ch,k)=>c.boxes[k].s?yvStrokes(ch):[]),k:0,i:0,acc:[],miss:0},c.done=c.chars.map((ch,k)=>!c.h.st[k].length),yvSkip();yvHint();yvBtn()}
+// vuruş sırası her zaman denetlenir; numara ve ok yalnızca yardım açıkken (ya da aynı çizgide 3 yanlıştan sonra) görünür
+const yvSee=h=>S.yzHelp||h.miss>=3;
+function yvInit(){const c=YZ.cur;c.h={st:c.chars.map((ch,k)=>c.boxes[k].s?yvStrokes(ch):[]),k:0,i:0,acc:[],miss:0},c.done=c.chars.map((ch,k)=>!c.h.st[k].length),yvSkip();yvHint();yvBtn()}
 function yvSkip(){const h=YZ.cur.h;while(h.k<h.st.length&&h.i>=h.st[h.k].length){h.k++;h.i=0}}
 function yvBtn(){const b=$('yHelpT'),on=!!S.yzHelp;b.setAttribute('aria-pressed',on);$('yaz').classList.toggle('yh',on);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><path d="M6 11v5a3 3 0 0 0 3 3h10M15.5 15.5 19 19l-3.5 3.5"/></svg><span>${L2('Çizgi sırası','획순 도움')}</span><i></i>`}
-function yvHint(){const c=YZ.cur,h=c.h,el=$('yHint');if(!h||h.k>=h.st.length){el.innerHTML='';return}
+function yvHint(){const c=YZ.cur,h=c.h,el=$('yHint');if(!h||h.k>=h.st.length||!yvSee(h)){el.innerHTML='';return}
  const b=c.boxes[h.k];let p=yvPx(b,h.st[h.k][h.i]);const shut=CLOSED(p);if(shut)p=p.slice(0,-4);const L=plen(p),R=Math.max(10,Math.min(17,b.s*.05)),lw=Math.max(2.5,b.s*.016),A=Math.min(lw*3.4,L*.45),e=p[p.length-1],q=p[p.length-2],an=Math.atan2(e[1]-q[1],e[0]-q[0]),s=p[0],a0=Math.atan2(p[1][1]-s[1],p[1][0]-s[0]);
  // kısa vuruşta numara çizgiyi kapatmasın: biraz geriye al
  const bk=shut||L<R*3.2?R+lw*1.5:0,nx=Math.max(R+1,Math.min(c.W-R-1,s[0]-Math.cos(a0)*bk*(shut?-.9:1))),ny=Math.max(R+1,Math.min(c.H-R-1,s[1]-(shut?R*.9:Math.sin(a0)*bk))),hd=[-2.5,2.5].map(t=>[e[0]+A*Math.cos(an+t),e[1]+A*Math.sin(an+t)]);
@@ -2138,38 +2136,22 @@ function inkSeg(x,p,i){if(p.length<2)return;const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+
 function yvInk(){const c=YZ.cur,x=$('yInk').getContext('2d');x.clearRect(0,0,c.W,c.H);x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';c.h.acc.forEach(p=>{for(let i=1;i<=p.length;i++)inkSeg(x,p,i)})}
 function yvUp(pts){const c=YZ.cur,h=c.h;if(!h||h.k>=h.st.length)return;const b=c.boxes[h.k],T=h.st[h.k][h.i],U=pts.map(q=>[((q[0]-b.x)/b.s-.04)/.0092,((q[1]-b.y)/b.s-.04)/.0092]),n=h.st[h.k].length,fb=(t,k)=>{$('yFb').textContent=t;$('yFb').className='hfb'+(k?' '+k:'')};
  const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),tl=b.s<130?30:22,shut=CLOSED(T),E=T[T.length-1],e=U[U.length-1],ok=U.length>1&&(shut||D(U[0],T[0])<tl&&D(e,E)<tl)&&strokeOk(U,T,1,true);
- if(!ok){yvInk();h.miss++;const rev=!shut&&U.length>1&&D(U[0],E)<tl&&D(e,T[0])<tl;fb(rev?L2('Yön ters! Oku takip et','방향이 반대예요! 화살표를 따라가요'):L2('Tekrar dene! Numaradan başla','다시 한번! 숫자에서 시작해요'),'no');return}
+ if(!ok){yvInk();h.miss++;const rev=!shut&&U.length>1&&D(U[0],E)<tl&&D(e,T[0])<tl;
+  if(!S.yzHelp){const sira=!rev&&U.length>1&&h.st[h.k].slice(h.i+1).some(V=>(CLOSED(V)||D(U[0],V[0])<tl&&D(e,V[V.length-1])<tl)&&strokeOk(U,V,1,true));if(h.miss===3){yzDrawGuide();yvHint()}
+   fb(h.miss>=3?L2('Numaradan başla, oku takip et','숫자에서 시작해 화살표를 따라 써요'):rev?L2('Yön ters! Diğer uçtan başla','방향이 반대예요! 반대쪽 끝에서 시작해요'):sira?L2('Sıra farklı! Önce yazılacak başka bir çizgi var','순서가 달라요! 먼저 쓸 획이 있어요'):L2('Tekrar dene! Gri çizginin üzerinden yaz','다시 한번! 회색 획을 따라 써요'),'no');return}
+  fb(rev?L2('Yön ters! Oku takip et','방향이 반대예요! 화살표를 따라가요'):L2('Tekrar dene! Numaradan başla','다시 한번! 숫자에서 시작해요'),'no');return}
  h.acc.push(pts);h.miss=0;h.i++;const k0=h.k;if(h.i>=n)c.done[k0]=true;yvSkip();yzDrawGuide();yvHint();
  if(h.k>=h.st.length){c.complete=true;try{BGM.sfx('ok');speak(c.word,true);sayOn($('ySay'))}catch(x){}fb(L2("Harika! ✨ Şimdi 'Sonraki'ye bas",'잘 썼어요! ✨ 「다음」을 눌러요'),'ok')}
  else if(h.k!==k0){try{BGM.sfx('ok')}catch(x){}fb(L2('Güzel! Sıradaki hece','좋아요! 다음 글자예요'),'ok')}else fb(L2(`Güzel! Sıradaki çizgi (${h.i+1}/${n})`,`좋아요! 다음 획 (${h.i+1}/${n})`))}
-function yzDil(a,gw,gh,r){const o=new Uint8Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)if(a[y*gw+x])for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<gw&&Y<gh)o[Y*gw+X]=1}return o}
 function yzDrawGuide(){const c=YZ.cur,g=$('yGuide').getContext('2d');g.clearRect(0,0,c.W,c.H);
  c.boxes.forEach((b,k)=>{if(!b.s)return;const r=Math.min(14,b.s*.08);g.fillStyle='#fff';g.strokeStyle=c.done[k]?'rgba(120,100,60,.55)':'rgba(160,130,80,.45)';g.lineWidth=2;
   g.beginPath();g.roundRect?g.roundRect(b.x,b.y,b.s,b.s,r):g.rect(b.x,b.y,b.s,b.s);g.fill();g.stroke();
   g.strokeStyle='rgba(160,130,80,.25)';g.lineWidth=1.2;g.setLineDash([5,5]);g.beginPath();g.moveTo(b.x+b.s/2,b.y+6);g.lineTo(b.x+b.s/2,b.y+b.s-6);g.moveTo(b.x+6,b.y+b.s/2);g.lineTo(b.x+b.s-6,b.y+b.s/2);g.stroke();g.setLineDash([]);
   if(c.done[k]){g.fillStyle='#3f8a5a';g.font=`900 ${Math.max(14,b.s*.14)}px sans-serif`;g.textBaseline='top';g.fillText('✓',b.x+b.s-b.s*.16,b.y+b.s*.03)}});
- if(c.h){g.lineCap=g.lineJoin='round';c.h.st.forEach((st,k)=>st.forEach((s,i)=>{const b=c.boxes[k],ok=k<c.h.k||k===c.h.k&&i<c.h.i,now=k===c.h.k&&i===c.h.i;g.strokeStyle=ok?'#cfe8d8':now?'#c3daf6':'#dcdcdc';g.lineWidth=b.s*.082;g.beginPath();yvPx(b,s).forEach((q,z)=>z?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}));return}
+ if(c.h){g.lineCap=g.lineJoin='round';c.h.st.forEach((st,k)=>st.forEach((s,i)=>{const b=c.boxes[k],ok=k<c.h.k||k===c.h.k&&i<c.h.i,now=k===c.h.k&&i===c.h.i&&yvSee(c.h);g.strokeStyle=ok?'#cfe8d8':now?'#c3daf6':'#dcdcdc';g.lineWidth=b.s*.082;g.beginPath();yvPx(b,s).forEach((q,z)=>z?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}))}
+ // çizgisi olmayan işaretler (rakam, noktalama) yazı tipiyle
  g.font=c.font;g.textBaseline='alphabetic';
- c.chars.forEach((ch,k)=>{if(!c.boxes[k].s)return;g.fillStyle=YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)';g.fillText(ch,c.pos[k][0],c.pos[k][1])})}
-function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;
- const sx=sc.getContext('2d');sx.drawImage(ink,0,0,gw,gh);const id=sx.getImageData(0,0,gw,gh).data,inkG=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)inkG[i]=id[i*4+3]>25?1:0;
- const inkD=yzDil(inkG,gw,gh,Math.max(1,Math.round(c.fs*.075/C)));let changed=false,inkN=0,outN=0;for(let i=0;i<gw*gh;i++)if(inkG[i]){inkN++;if(!near[i])outN++}
- const out=inkN>30&&outN/inkN>.4;
- if(!out)c.chars.forEach((ch,k)=>{if(c.done[k])return;const b=c.boxes[k],x0=Math.floor(b.x/C),x1=Math.ceil((b.x+b.s)/C),by0=Math.floor(b.y/C),by1=Math.ceil((b.y+b.s)/C);let tot=0,cov=0;
-  let y0=gh,y1=0;for(let y=by0;y<by1&&y<gh;y++)for(let x=x0;x<x1&&x<gw;x++){const i=y*gw+x;if(mask[i]){tot++;if(inkD[i])cov++;if(y<y0)y0=y;if(y>y1)y1=y}}
-  if(!tot||cov/tot<.88)return;
-  // harfi 3×3 parçaya böl: içinde harf olan her parça da yazılmış olmalı (ör. 끝'teki ㅌ bitmeden tamamlanmasın)
-  const bw=(x1-x0)/3,bh=(y1-y0+1)/3;for(let by=0;by<3;by++)for(let bx=0;bx<3;bx++){let t=0,v=0;
-   for(let y=Math.floor(y0+by*bh);y<Math.floor(y0+(by+1)*bh)&&y<gh;y++)for(let x=Math.floor(x0+bx*bw);x<Math.floor(x0+(bx+1)*bw)&&x<gw;x++){const i=y*gw+x;if(mask[i]){t++;if(inkD[i])v++}}
-   if(t>=6&&v/t<.75)return}
-  c.done[k]=true;changed=true});
- if(changed){yzDrawGuide();try{BGM.sfx('ok')}catch(e){}}
- if(out&&final){$('yFb').textContent=S.lang==='ko'?'글자 밖으로 너무 많이 나갔어요. 지우고 다시 써 봐요':'Harflerin dışına çok taştı. Sil ve tekrar dene';$('yFb').className='hfb no'}
- if(!c.complete&&c.done.every(Boolean)&&!out){c.complete=true;yzDone()}}
-function yzDone(){attend();const ko=S.lang==='ko',c=YZ.cur;$('yFb').textContent=ko?'잘 썼어요! ✨':'Harika! ✨';$('yFb').className='hfb ok';
- try{speak(c.word,true);sayOn($('ySay'))}catch(e){}
- if(YZ.topic&&YZ.topic.hg){S.hgw=S.hgw||{};S.hgw[c.word]=1}
- setTimeout(()=>{if(!YZ||YZ.cur!==c)return;if(YZ.stage===0&&!(YZ.topic&&(YZ.topic.hg||YZ.topic.long))){YZ.stage=1;renderYaz()}else{YZ.score++;yzNext()}},1300)}
+ c.chars.forEach((ch,k)=>{if(!c.boxes[k].s||c.h&&c.h.st[k].length)return;g.fillStyle='rgba(70,70,70,.28)';g.fillText(ch,c.pos[k][0],c.pos[k][1])})}
 function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else renderYaz()}
 function yzFinish(){if(YZ.topic&&YZ.topic.hg){hgEnd();return}const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;try{JR.add('yz',n)}catch(e){}$('yProg').style.width='100%';
  if(sc)gain(sc);played=true;save();try{gcEv('tr/yaz/'+(YZ.topic?YZ.topic.id:'x'))}catch(e){}try{ONB.onFinish()}catch(e){}
@@ -2184,7 +2166,10 @@ function yzFinish(){if(YZ.topic&&YZ.topic.hg){hgEnd();return}const ko=S.lang==='
 $('yQuit').onclick=()=>{if(YZ&&YZ.score&&$('yEnd').hidden){gain(YZ.score);played=true;save()}if(YZ&&YZ.topic&&YZ.topic.hg){hgBoard();return}YZ=null;show('home');renderHome()};
 $('yClear').onclick=()=>{if(!YZ||!YZ.cur)return;YZ.cur.inked=false;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map((x,k)=>!c.boxes[k].s);c.complete=false;yvInit();yzDrawGuide();$('yFb').textContent='';$('yFb').className='hfb'};
 $('yHelpT').onclick=()=>{S.yzHelp=S.yzHelp?0:1;save();if(!YZ||!YZ.cur){yvBtn();return}YZ.cur.inked=false;yvBtn();$('yFb').className='hfb';$('yFb').textContent=S.yzHelp?L2('Numaradan başla, oku takip et','숫자에서 시작해 화살표를 따라 써요'):'';yzSetup(YZ.cur.word)};
-$('ySkip').onclick=()=>{if(!YZ)return;if(YZ.cur&&YZ.cur.inked){YZ.score++;if(YZ.topic&&YZ.topic.hg){S.hgw=S.hgw||{};S.hgw[YZ.cur.word]=1}}yzNext()};
+$('ySkip').onclick=()=>{if(!YZ)return;const c=YZ.cur;
+ // yarım kalan kelime: bir kez uyar, ikinci basışta puansız geç
+ if(c&&!c.complete&&c.h&&c.h.st.flat().length&&c.inked&&!c.warn){c.warn=1;$('yFb').textContent=L2("Henüz bitmedi! Geçmek için 'Sonraki'ye bir daha bas",'아직 다 안 썼어요! 넘어가려면 「다음」을 한 번 더 눌러요');$('yFb').className='hfb no';return}
+ if(c&&(c.complete||c.h&&!c.h.st.flat().length)){YZ.score++;if(YZ.topic&&YZ.topic.hg){S.hgw=S.hgw||{};S.hgw[YZ.cur.word]=1}}yzNext()};
 window.addEventListener('resize',()=>{clearTimeout(window.__yzR);window.__yzR=setTimeout(()=>{if(YZ&&YZ.cur&&!$('yaz').hidden&&!YZ.cur.complete){const c=YZ.cur,r=$('yPad').getBoundingClientRect();if(Math.abs(r.width-c.W)>20||Math.abs(r.height-c.H)>20)yzSetup(c.word)}},250)});
 $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
 // kalem / parmak: basınca kalınlaşan çizgi, kalem kullanılırken avuç içi dokunuşları yok sayılır
@@ -2195,7 +2180,7 @@ $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
   if(pid!==null)return;pid=e.pointerId;try{ink.setPointerCapture(pid)}catch(_){}last=pos(e);const x=ink.getContext('2d');x.fillStyle='#2b2b2b';x.beginPath();x.arc(last[0],last[1],wid(e)/2,0,7);x.fill();pts=[[...last,wid(e)]];e.preventDefault()});
  ink.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!last)return;const x=ink.getContext('2d');x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';
   const E=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const v of E.length?E:[e]){const q=pos(v);if(Math.hypot(q[0]-last[0],q[1]-last[1])<1.5)continue;last=[last[0]+(q[0]-last[0])*.7,last[1]+(q[1]-last[1])*.7];pts.push([...last,wid(v)]);inkSeg(x,pts,pts.length-1)}e.preventDefault()});
- const up=e=>{if(e.pointerId!==pid)return;pid=null;if(pts&&last){const q=e.type==='pointerup'?pos(e):last,x=ink.getContext('2d');if(Math.hypot(q[0]-last[0],q[1]-last[1])>.5){pts.push([...q,pts[pts.length-1][2]]);inkSeg(x,pts,pts.length-1)}inkSeg(x,pts,pts.length)}last=null;if(YZ&&YZ.cur){if(YZ.cur.h)yvUp(pts);if(!YZ.cur.h||YZ.cur.h.acc.length)YZ.cur.inked=true}};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;if(pts&&last){const q=e.type==='pointerup'?pos(e):last,x=ink.getContext('2d');if(Math.hypot(q[0]-last[0],q[1]-last[1])>.5){pts.push([...q,pts[pts.length-1][2]]);inkSeg(x,pts,pts.length-1)}inkSeg(x,pts,pts.length)}last=null;if(YZ&&YZ.cur){yvUp(pts);YZ.cur.warn=0;if(YZ.cur.h.acc.length)YZ.cur.inked=true}};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
 
 // ---------- sonuç ----------
 function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();try{ONB.onFinish()}catch(e){}show('result');renderResult();adAfter()}
@@ -2543,6 +2528,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.87','2026-12-25',{tr:['Yazma: harfler karenin tam ortasında','Çizgi sırası yardımı kapalıyken de doğru sırayla yazmak gerekiyor; 3 kez yanılırsan ok görünür'],ko:['쓰기: 글자가 칸 한가운데에 와요','획순 도움을 꺼도 획 순서대로 써야 맞아요. 세 번 틀리면 화살표가 나와요']},467],
  ['10.86','2026-12-25',{tr:['Yazma: ücretsiz dörtlü deyimler 3’ten 10’a çıktı, hepsi resimli'],ko:['쓰기: 무료 사자성어가 3개에서 10개로 늘었어요. 모두 그림이 있어요']},466],
  ['10.85','2026-12-25',{tr:['Yazma: çizgi kılavuzu artık köşeli değil, gerçek el yazısı gibi kavisli (ㄱ ㅋ ㅅ ㅈ ㅊ). Parmağınla çizdiğin çizgi de daha pürüzsüz'],ko:['쓰기: ㄱ ㅋ ㅅ ㅈ ㅊ 획 안내가 각지지 않고 손글씨처럼 둥글게 내려와요. 손가락으로 쓴 선도 더 매끄러워요']},465],
  ['10.84','2026-12-25',{tr:['7 yeni resim: ücretsiz dörtlü deyimlerin hepsi artık resimli!'],ko:['새 그림 7장! 무료 사자성어 10개에 모두 그림이 생겼어요']},464],
