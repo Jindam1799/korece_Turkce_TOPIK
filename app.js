@@ -613,6 +613,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
   +it('spec','💬',L2('Atasözü, Deyim ve Yansıma Sözcükler','속담·관용구·의성어'),L2('Resimlerle öğren. Dörtlü deyimler de burada','사자성어도 여기 있어요. 그림으로 배워요')))}
  if(t==='play'){el=$('tabPlay');let d1=false,d2=false;try{d1=dqDone();d2=hmDone()}catch(e){}el.innerHTML=hd(lb.play,L2('Oynayarak öğren','놀면서 배워요'))+ls(
    it('hman','🎈',L2("Deongi'yi Kurtar",'풍선 탄 덩이'),L2('Harfleri tahmin et, günün kelimesini bul','자모를 맞혀서 오늘의 단어 찾기'),ok(d2))
+  +it('djump','<img src="jump/d3.webp?v=2" alt="" width="34" height="33">',L2('Zıpla Deongi','덩이점프'),L2('İstanbul göklerine zıpla, kelimelerle yolu aç','이스탄불 하늘로 점프! TOPIK Ⅰ 단어로 길 열기'),(S.dj&&S.dj.b)?S.dj.b+' m':L2('Yeni','새 게임'))
   +it('daily','📜',L2('Günün sorusu','오늘의 문제'),L2('Kore ve Türkiye üzerine her gün bir soru','한국과 튀르키예에 관한 문제가 매일 하나'),ok(d1))
   +it('cat','🐱',L2('Çatı Kedisi','지붕 고양이'),L2('Çatıdan çatıya atla, doğru anlamı seç','지붕을 달리며 알맞은 뜻 고르기'),crFree()?L2('Bugün ücretsiz','오늘 무료'):''))}
  if(t==='more'){el=$('tabMore');el.innerHTML=hd(lb.more)+`<div class="mlang"><span>${L2('Dil','언어')}</span><div class="lang"><button data-lang="tr" aria-pressed="${!ko}">Türkçe</button><button data-lang="ko" aria-pressed="${ko}">한국어</button></div></div>`
@@ -624,7 +625,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
    +it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))
    +it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, bildirim, hesap ve yedek','소리, 알림, 계정, 백업')))}
  if(el)el.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo,click=id=>{const x=$(id);if(x)x.click()},lv=x=>{S.lv=x;S.unit='all';save();HTAB='words';renderHome()};
-  if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='gram'||m==='write')setTab(m);
+  if(m==='hman')click('bHman');else if(m==='djump')djOpen();else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='gram'||m==='write')setTab(m);
   else if(m==='words'||m==='spec'||m==='hanja'){if(grp===m){setTab('words');return}if(grp==='words')S.lvW=S.lv;const ok=x=>LEVELS.some(L=>L.id===x);
    lv(m==='hanja'?'HANJA':m==='spec'?SPEC.find(ok):S.lvW&&ok(S.lvW)&&LGRP(S.lvW)==='words'?S.lvW:LEVELS[0].id)}
   else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open()})}
@@ -1125,7 +1126,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','hman','gram','catrun'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz'||id==='catrun')}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','hman','gram','catrun','djump'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz'||id==='catrun')}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -2529,6 +2530,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.00','2026-12-26',{tr:['Yeni oyun: Zıpla Deongi! TOPIK Ⅰ kelimeleriyle İstanbul göklerine zıpla (Oyunlar ya da ana sayfa)'],ko:['새 게임 덩이점프! TOPIK Ⅰ 단어로 이스탄불 하늘까지 점프해요 (게임 탭이나 첫 화면에서)']},471],
  ['10.90','2026-12-26',{tr:['Alt menü: seçtiğin yere kayan vurgu ve hareketli simgeler'],ko:['아래 메뉴: 고른 곳으로 미끄러지는 표시와 움직이는 아이콘']},470],
  ['10.89','2026-12-25',{tr:['Küçük düğmelere dokunmak kolaylaştı','Kod ve kayıt işlemlerinde bekleme göstergesi'],ko:['작은 버튼도 누르기 쉬워졌어요','코드 확인과 기록 저장 중에는 돌아가는 표시가 나와요']},469],
  ['10.88','2026-12-25',{tr:['Deyim ve atasözü resimlerine dokununca resim büyüyor (soruda süre durur)','Uygulama açılırken 0’dan 100’e sayaç','Düğmelere basınca hafifçe içeri giriyor'],ko:['사자성어·속담·관용구 그림을 누르면 크게 볼 수 있어요 (퀴즈 시간은 멈춰요)','앱을 열 때 0부터 100까지 숫자가 굴러가요','버튼을 누르면 살짝 눌려요']},468],
@@ -3784,7 +3786,7 @@ renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // ---------- 공부 기록: 공부한 날 · 공부 시간 (çalışma günleri ve süresi, 2026-12-03'ten itibaren) ----------
 let lastInput=Date.now();['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastInput=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.hidden||Date.now()-lastInput>60000)return;if(state&&state.kind==='ch'&&!$('game').hidden)return;
- if(['game','cards','hlesson','yaz','daily','hangul','prog','hman'].some(id=>{const e=$(id);return e&&!e.hidden})){S.tsec+=5;if(S.tsec%60===0)save()}},5000);
+ if(['game','cards','hlesson','yaz','daily','hangul','prog','hman','djump'].some(id=>{const e=$(id);return e&&!e.hidden})){S.tsec+=5;if(S.tsec%60===0)save()}},5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 function bestStreak(){const a=[...new Set(S.days)].sort((x,y)=>x-y);let b=0,c=0,p=null;for(const d of a){c=p!=null&&d===p+1?c+1:1;b=Math.max(b,c);p=d}return b}
 function wordsLearned(){return Object.values(S.mem||{}).filter(m=>m&&m.c>0).length}
@@ -4051,7 +4053,19 @@ function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&
  b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#0b4da2" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0b4da2" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'')+`<em class="sblb">${L2("Deongi'yi Kurtar",'풍선 탄 덩이')}</em>`;
  b.setAttribute('aria-label',L2("Deongi'yi Kurtar",'풍선 탄 덩이'));
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();if(!mr.width||!hr.width)return;
-  b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
+  b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px';renderDjBtn(Math.max(64,cheerY()-78)+94,Math.max(6,mr.left-hr.left+mr.width/2-52-62))}catch(e){}})}
+// ---------- 덩이점프: 로비 단추와 여는 곳. 게임은 jump.js (처음 열 때 불러옴) ----------
+function renderDjBtn(bot,left){const b=$('bJump');if(!b)return;b.hidden=false;const n=L2('Zıpla Deongi','덩이점프');b.innerHTML=`<img src="jump/lobi.webp?v=2" alt="" width="64" height="64"><em class="sblb">${n}</em>`;b.setAttribute('aria-label',n);b.style.left=left+'px';b.style.bottom=bot+'px'}
+let djL=null;function djOpen(){if(!$('djump').hidden)return;$('cheer').classList.remove('show','dq','hm');
+ const load=djL||(djL=new Promise((ok,no)=>{if(window.DJUMP)return ok();const x=document.createElement('script');x.src='jump.js?v='+BUILD;x.onload=ok;x.onerror=()=>{djL=null;no()};document.head.appendChild(x)}));
+ show('djump');S.dj=S.dj||{};const lv=LEVELS.find(l=>l.id==='TOPIK1')||LEVELS[0],ws=lv.words.filter(w=>w.ko.length<=12&&w.tr.length<=46);
+ const back=()=>{show('home');renderHome()};
+ load.then(()=>{if($('djump').hidden)return;DJUMP.open({lang:()=>S.lang,esc,words:()=>ws,units:()=>lv.units.map(u=>({key:u.key,n:ws.filter(w=>w.unit===u.key).length})).filter(u=>u.n>=12),
+  unitName:k=>{const m=k.match(/^(.*?)\s*\((.*)\)\s*$/);return m?(S.lang==='ko'?m[1]:m[2]):k},weight:w=>{const m=S.mem[w.id];return(m?m.c*2-m.w:-1)+Math.random()*2},set:()=>S.dj,save,
+  speak:t=>{try{speak(t,true)}catch(e){}},sfx:k=>{try{BGM.sfx(k)}catch(e){}},tick:()=>{try{BGM.sfx('land')}catch(e){}},vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,
+  mark:(w,ok)=>{const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});if(ok)m.c++;else m.w++;attend();try{JR.word(w.id,ok)}catch(e){}if(ok){rqRight(w.id);gain(1)}else{addRetry(w.id);save()}},
+  done:m=>{try{JR.max('dj',m)}catch(e){}save()},quit:()=>{try{speechSynthesis.cancel()}catch(e){}back()}})}).catch(back)}
+$('bJump').addEventListener('click',e=>{e.stopPropagation();djOpen()});$('bJump').addEventListener('pointerdown',e=>e.stopPropagation());
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
 $('bHman').addEventListener('click',e=>{e.stopPropagation();hmEnter($('bHman'))});
 $('bHman').addEventListener('pointerdown',e=>e.stopPropagation());
@@ -4108,11 +4122,12 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
 
 // Android geri tuşu: önce açık pencereyi kapat, sonra ana sayfaya dön; ana sayfada iki kez basınca çık
 {const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mCl','clClose'],['mAsk','caNo'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
- const SCR=[['catrun','crQuit'],['result','rHome'],['hman','hmQuit'],['daily','dqQuit'],['review','rvQuit'],['prog','pQuit'],['cards','cQuit'],['yaz','yQuit'],['game','bQuit'],['hlesson','hlBack'],['hangul','hBack']];
+ const SCR=[['djump','djQn'],['catrun','crQuit'],['result','rHome'],['hman','hmQuit'],['daily','dqQuit'],['review','rvQuit'],['prog','pQuit'],['cards','cQuit'],['yaz','yQuit'],['game','bQuit'],['hlesson','hlBack'],['hangul','hBack']];
  const vis=id=>{const e=$(id);return e&&!e.hidden};
  function backStep(){
   if($('mPic')&&!$('mPic').hidden){picClose();return true}
   if(vis('intro'))return false;
+  if(vis('djump')){$('djX').click();return true}
   if(vis('story')){try{stEnd()}catch(e){$('story').hidden=true}return true}
   if(vis('guide')){try{closeGuide()}catch(e){$('guide').hidden=true}return true}
   for(const [m,b] of MCL)if(vis(m)){const bt=b&&$(b);if(bt)bt.click();else $(m).hidden=true;return true}
