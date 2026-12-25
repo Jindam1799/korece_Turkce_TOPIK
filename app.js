@@ -822,6 +822,14 @@ const STK={
  'ㅃ':[[[8,14],[8,86]],[[42,14],[42,86]],[[8,48],[42,48]],[[8,86],[42,86]],[[58,14],[58,86]],[[92,14],[92,86]],[[58,48],[92,48]],[[58,86],[92,86]]],
  'ㅆ':[[[28,16],[8,86]],[[26,46],[46,86]],[[74,16],[54,86]],[[72,46],[94,86]]],
  'ㅉ':[[[6,22],[42,22],[6,86]],[[24,52],[46,86]],[[54,22],[90,22],[54,86]],[[72,52],[94,86]]]};
+// yumuşak çizgiler: köşeler hafif yuvarlak; ㅅ ㅈ ㅊ bacakları ve ünlünün solundaki ㄱ ㅋ kavisli iner
+const BZ=(a,b,c,d,n=16)=>Array.from({length:n},(_,i)=>{const t=(i+1)/n,u=1-t;return[0,1].map(k=>+(u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k]).toFixed(2))}),
+ Q2=(a,c,d,n)=>BZ(a,[0,1].map(k=>a[k]+(c[k]-a[k])*2/3),[0,1].map(k=>d[k]+(c[k]-d[k])*2/3),d,n),
+ RND=(p,r)=>{const o=[p[0]];for(let i=1;i<p.length-1;i++){const b=p[i],to=q=>{const l=Math.hypot(q[0]-b[0],q[1]-b[1]),k=Math.min(r,l*.35)/l;return[b[0]+(q[0]-b[0])*k,b[1]+(q[1]-b[1])*k]},A=to(p[i-1]),B=to(p[i+1]);o.push(A,...Q2(A,b,B,6))}o.push(p[p.length-1]);return o},
+ GK=(x0,x1,y0,y1,e)=>[[x0,y0],[x1-5,y0],...Q2([x1-5,y0],[x1,y0],[x1,y0+7],6),...BZ([x1,y0+7],[x1-1,y0+(y1-y0)*.52],[x0+(x1-x0)*.66,y0+(y1-y0)*.82],[e,y1],20)],// ㄱ: yatay, sonra kavisli iniş
+ CLOSED=p=>p.length>9&&Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1])<plen(p)*.04;
+(()=>{const leg=(p,k)=>{const[a,b]=p,dx=b[0]-a[0],dy=b[1]-a[1];return[a,...Q2(a,[a[0]+dx*k,a[1]+dy*(1-k)],b,14)]},jl=p=>{const[a,b,c]=p,dx=c[0]-b[0],dy=c[1]-b[1],B=[b[0]+dx*.07,b[1]+dy*.07],A=[b[0]-5,b[1]];return[a,A,...Q2(A,b,B,6),...Q2(B,[b[0]+dx*.34,b[1]+dy*.62],c,16)]};
+ for(const k in STK)STK[k]=STK[k].map((p,i)=>p.length>9?p:'ㅅㅆ'.includes(k)?leg(p,i%2?.36:.3):'ㅈㅊㅉ'.includes(k)?(p.length===3?jl(p):p[1][1]-p[0][1]>20?leg(p,.38):p):p.length>2?RND(p,7):p)})();
 const pd=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
 const plen=p=>{let s=0;for(let i=1;i<p.length;i++)s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s};
 function resample(p,n){const L=plen(p);if(!L)return Array(n).fill(p[0]);const out=[p[0]];let acc=0,j=1,step=L/(n-1),prev=p[0];
@@ -840,7 +848,7 @@ function strokeOk(U,T,sc,loose){const k=loose?1.45:1,ru0=resample(U,20),rt=resam
 const box=(p,b)=>p.map(([x,y])=>[b[0]+x/100*(b[2]-b[0]),b[1]+y/100*(b[3]-b[1])]);
 function sylStrokes(c,v){const H='ㅗㅛㅜㅠㅡ',V='ㅏㅐㅑㅒㅓㅔㅕㅖㅣ';let bc,bv;
  if(V.includes(v)){bc=[5,15,50,85];bv=[38,0,100,100]}else if(H.includes(v)){bc=[20,2,80,50];bv=[0,28,100,100]}else{bc=[5,4,48,44];bv=[0,30,100,100]}
- return{st:STK[c].map(s=>box(s,bc)).concat(STK[v].map(s=>box(s,bv))),sc:.62}}
+ return{st:((V.includes(v)&&YV_X[{'ㄱ':'g','ㅋ':'k','ㄲ':'G'}[c]])||STK[c]).map(s=>box(s,bc)).concat(STK[v].map(s=>box(s,bv))),sc:.62}}
 function mkWriter(host,strokes,opt={}){const NS='http://www.w3.org/2000/svg',sc=opt.sc||1,outline=opt.outline!==false;
  host.innerHTML=`<svg class="wsvg" viewBox="0 0 100 100" role="img" aria-label="yazma alanı"><path class="wgrid" d="M50 0V100M0 50H100"/><g class="wg${outline?'':' off'}">${strokes.map(s=>`<path d="${pd(s)}"/>`).join('')}</g><g class="wd"></g><g class="wdemo"></g><g class="wh"></g><path class="wu" d=""/></svg>`;
  const svg=host.querySelector('svg'),gd=svg.querySelector('.wd'),gh=svg.querySelector('.wh'),gdm=svg.querySelector('.wdemo'),wu=svg.querySelector('.wu'),gg=svg.querySelector('.wg');
@@ -2108,9 +2116,9 @@ function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRati
 const YV_BOX={"ㅘ0":[18,16,56,46,11,50,61,71,74,4,89,86],"ㅘ1":[19,13,55,36,11,41,63,53,75,6,87,62,25,65,75,91],"ㅙ0":[17,16,47,47,10,52,52,70,63,6,81,84],"ㅙ1":[18,14,47,38,11,41,53,53,63,8,81,61,28,66,82,91],"ㅚ0":[20,16,58,47,13,50,64,71,78,11,78,89],"ㅚ1":[21,13,57,36,12,42,65,52,78,10,78,66,28,64,78,91],"ㅝ0":[20,12,57,38,12,55,64,87,52,12,79,90],"ㅝ1":[21,12,56,32,8,45,65,61,54,12,78,68,26,66,79,91],"ㅞ0":[18,15,47,38,9,53,53,83,47,12,81,89],"ㅞ1":[18,12,48,33,11,47,54,58,48,11,81,70,28,68,81,91],"ㅟ0":[21,13,57,39,14,56,63,87,79,11,79,89],"ㅟ1":[21,12,57,34,12,48,66,65,78,10,78,69,26,66,78,91],"ㅢ0":[20,16,58,46,12,70,75,70,78,11,78,88],"ㅢ1":[21,12,56,36,12,52,65,52,78,11,78,66,27,65,78,91],"ㅏ0":[16,16,51,68,74,4,90,83],"ㅏ1":[17,14,52,48,74,6,87,55,26,63,75,91],"ㅐ0":[16,17,44,68,61,4,81,83],"ㅐ1":[17,14,45,48,61,7,81,56,30,63,81,91],"ㅑ0":[16,16,51,68,74,-1,88,88],"ㅑ1":[16,14,51,47,74,1,87,60,26,62,75,91],"ㅒ0":[16,17,44,68,61,1,82,87],"ㅒ1":[17,14,45,48,61,4,81,58,29,64,81,91],"ㅓ0":[17,15,51,69,56,-1,79,82],"ㅓ1":[17,14,51,49,56,6,79,53,29,63,79,91],"ㅔ0":[16,17,44,68,46,2,82,83],"ㅔ1":[17,14,44,49,45,6,81,55,30,63,81,91],"ㅕ0":[17,15,51,69,56,0,79,81],"ㅕ1":[17,13,51,50,56,3,79,58,29,63,79,91],"ㅖ0":[16,17,44,68,48,2,82,83],"ㅖ1":[17,14,45,50,49,5,81,57,30,64,81,91],"ㅗ0":[23,15,77,52,14,57,85,80],"ㅗ1":[23,10,76,35,13,38,86,51,23,64,76,90],"ㅛ0":[23,15,78,52,7,57,93,81],"ㅛ1":[23,9,76,34,7,37,91,52,23,64,76,90],"ㅜ0":[23,10,77,39,13,57,86,88],"ㅜ1":[23,10,76,35,13,49,86,64,23,64,76,90],"ㅠ0":[23,10,77,39,3,57,96,88],"ㅠ1":[23,9,76,35,7,49,93,63,23,64,76,90],"ㅡ0":[23,15,77,53,14,80,85,80],"ㅡ1":[23,9,76,35,14,50,85,50,23,64,76,90],"ㅣ0":[18,16,54,68,78,12,78,88],"ㅣ1":[18,14,53,48,78,9,78,65,28,63,79,91]};
 const YV_MIX={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜw','ㅞ':'ㅜW','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'},YV_J2={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
 // ünlünün soluna gelen ㄱ/ㅋ eğik yazılır; w, W = ㅝ/ㅞ içindeki ㅓ/ㅔ (kısa çizgi ㅜ'nun altında)
-const YV_X={g:[[[20,24],[76,24],[70,50],[54,72],[24,90]]],k:[[[20,24],[76,24],[70,50],[54,72],[24,90]],[[24,54],[69,52]]],w:[[[0,78],[100,78]],[[100,0],[100,100]]],W:[[[0,78],[50,78]],[[50,4],[50,96]],[[100,0],[100,100]]]};
+const YV_X={g:[GK(20,76,24,90,24)],k:[GK(20,76,24,90,24),[[24,54],[72,52]]],G:[GK(8,46,24,88,10),GK(54,92,24,88,56)],w:[[[0,78],[100,78]],[[100,0],[100,100]]],W:[[[0,78],[50,78]],[[50,4],[50,96]],[[100,0],[100,100]]]};
 function yvStrokes(ch){const n=ch.charCodeAt(0)-0xAC00;if(!(n>=0&&n<11172))return[];const c=HG_CH[Math.floor(n/588)],v=HG_JU[Math.floor(n%588/28)],j=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'][n%28],b=YV_BOX[v+(j?1:0)],up=x=>x==='ㅎ'||x==='ㅊ'?6:0;
- const side='ㅏㅐㅑㅒㅓㅔㅕㅖㅣ'.includes(v),P=[[side&&c==='ㄱ'?'g':side&&c==='ㅋ'?'k':c,[b[0],b[1]-up(c),b[2],b[3]+(up(c)?2:0)]],...[...(YV_MIX[v]||v)].map((x,i)=>[x,b.slice(4+4*i,8+4*i)])];
+ const side='ㅏㅐㅑㅒㅓㅔㅕㅖㅣ'.includes(v),P=[[side&&c==='ㄱ'?'g':side&&c==='ㅋ'?'k':side&&c==='ㄲ'?'G':c,[b[0],b[1]-up(c),b[2],b[3]+(up(c)?2:0)]],...[...(YV_MIX[v]||v)].map((x,i)=>[x,b.slice(4+4*i,8+4*i)])];
  if(j){const q=b.slice(-4),two=YV_J2[j];if(two){const w=(q[2]-q[0]+6)/2;P.push([two[0],[q[0]-6,q[1],q[0]-6+w,q[3]]],[two[1],[q[2]+6-w,q[1],q[2]+6,q[3]]])}else P.push([j,[q[0],q[1]-up(j)/2,q[2],q[3]+up(j)/2]])}
  return P.flatMap(([k,[x0,y0,x1,y1]])=>{const st=YV_X[k]||STK[k],a=st.flat(),lx=Math.min(...a.map(q=>q[0])),ly=Math.min(...a.map(q=>q[1])),w=Math.max(...a.map(q=>q[0]))-lx||1,h=Math.max(...a.map(q=>q[1]))-ly||1;
   return st.map(p=>p.map(([x,y])=>[x0+(x-lx)/w*(x1-x0),y0+(y-ly)/h*(y1-y0)]))})}
@@ -2120,14 +2128,16 @@ function yvInit(){const c=YZ.cur;c.h=null;if(S.yzHelp)c.h={st:c.chars.map((ch,k)
 function yvSkip(){const h=YZ.cur.h;while(h.k<h.st.length&&h.i>=h.st[h.k].length){h.k++;h.i=0}}
 function yvBtn(){const b=$('yHelpT'),on=!!S.yzHelp;b.setAttribute('aria-pressed',on);$('yaz').classList.toggle('yh',on);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><path d="M6 11v5a3 3 0 0 0 3 3h10M15.5 15.5 19 19l-3.5 3.5"/></svg><span>${L2('Çizgi sırası','획순 도움')}</span><i></i>`}
 function yvHint(){const c=YZ.cur,h=c.h,el=$('yHint');if(!h||h.k>=h.st.length){el.innerHTML='';return}
- const b=c.boxes[h.k];let p=yvPx(b,h.st[h.k][h.i]);const shut=p.length>9;if(shut)p=p.slice(0,-4);const L=plen(p),R=Math.max(10,Math.min(17,b.s*.05)),lw=Math.max(2.5,b.s*.016),A=Math.min(lw*3.4,L*.45),e=p[p.length-1],q=p[p.length-2],an=Math.atan2(e[1]-q[1],e[0]-q[0]),s=p[0],a0=Math.atan2(p[1][1]-s[1],p[1][0]-s[0]);
+ const b=c.boxes[h.k];let p=yvPx(b,h.st[h.k][h.i]);const shut=CLOSED(p);if(shut)p=p.slice(0,-4);const L=plen(p),R=Math.max(10,Math.min(17,b.s*.05)),lw=Math.max(2.5,b.s*.016),A=Math.min(lw*3.4,L*.45),e=p[p.length-1],q=p[p.length-2],an=Math.atan2(e[1]-q[1],e[0]-q[0]),s=p[0],a0=Math.atan2(p[1][1]-s[1],p[1][0]-s[0]);
  // kısa vuruşta numara çizgiyi kapatmasın: biraz geriye al
  const bk=shut||L<R*3.2?R+lw*1.5:0,nx=Math.max(R+1,Math.min(c.W-R-1,s[0]-Math.cos(a0)*bk*(shut?-.9:1))),ny=Math.max(R+1,Math.min(c.H-R-1,s[1]-(shut?R*.9:Math.sin(a0)*bk))),hd=[-2.5,2.5].map(t=>[e[0]+A*Math.cos(an+t),e[1]+A*Math.sin(an+t)]);
  el.setAttribute('viewBox',`0 0 ${c.W} ${c.H}`);el.style.width=c.W+'px';el.style.height=c.H+'px';const d=pd(p),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  el.innerHTML=`<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${d}" stroke="#fff" stroke-width="${lw*2.6}" opacity=".85"/><path d="${d}" stroke="#0b4da2" stroke-width="${lw}"/><path d="${pd([hd[0],e,hd[1]])}" stroke="#0b4da2" stroke-width="${lw*1.25}"/></g>${still?'':`<circle r="${lw*1.9}" fill="#d8202f"><animateMotion dur="${(1+L/420).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`}<circle cx="${nx}" cy="${ny}" r="${R}" fill="#d8202f" stroke="#fff" stroke-width="2"/><text x="${nx}" y="${ny}" dy=".36em" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif" font-weight="900" font-size="${R*1.25}">${h.i+1}</text>`}
-function yvInk(){const c=YZ.cur,x=$('yInk').getContext('2d');x.clearRect(0,0,c.W,c.H);x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';c.h.acc.forEach(p=>{for(let i=1;i<p.length;i++){x.lineWidth=p[i][2];x.beginPath();x.moveTo(p[i-1][0],p[i-1][1]);x.lineTo(p[i][0],p[i][1]);x.stroke()}})}
+// parmak çizgisi: noktaların ortasından geçen yumuşak eğri (i: çizilecek parça, son parça uca kadar)
+function inkSeg(x,p,i){if(p.length<2)return;const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],n=p.length;x.lineWidth=p[Math.min(i,n-1)][2];x.beginPath();if(i<n){const a=i<2?p[0]:m(p[i-2],p[i-1]),c=p[i-1],b=m(p[i-1],p[i]);x.moveTo(a[0],a[1]);x.quadraticCurveTo(c[0],c[1],b[0],b[1])}else{const a=m(p[n-2],p[n-1]);x.moveTo(a[0],a[1]);x.lineTo(p[n-1][0],p[n-1][1])}x.stroke()}
+function yvInk(){const c=YZ.cur,x=$('yInk').getContext('2d');x.clearRect(0,0,c.W,c.H);x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';c.h.acc.forEach(p=>{for(let i=1;i<=p.length;i++)inkSeg(x,p,i)})}
 function yvUp(pts){const c=YZ.cur,h=c.h;if(!h||h.k>=h.st.length)return;const b=c.boxes[h.k],T=h.st[h.k][h.i],U=pts.map(q=>[((q[0]-b.x)/b.s-.04)/.0092,((q[1]-b.y)/b.s-.04)/.0092]),n=h.st[h.k].length,fb=(t,k)=>{$('yFb').textContent=t;$('yFb').className='hfb'+(k?' '+k:'')};
- const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),tl=b.s<130?30:22,shut=T.length>9,E=T[T.length-1],e=U[U.length-1],ok=U.length>1&&(shut||D(U[0],T[0])<tl&&D(e,E)<tl)&&strokeOk(U,T,1,true);
+ const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),tl=b.s<130?30:22,shut=CLOSED(T),E=T[T.length-1],e=U[U.length-1],ok=U.length>1&&(shut||D(U[0],T[0])<tl&&D(e,E)<tl)&&strokeOk(U,T,1,true);
  if(!ok){yvInk();h.miss++;const rev=!shut&&U.length>1&&D(U[0],E)<tl&&D(e,T[0])<tl;fb(rev?L2('Yön ters! Oku takip et','방향이 반대예요! 화살표를 따라가요'):L2('Tekrar dene! Numaradan başla','다시 한번! 숫자에서 시작해요'),'no');return}
  h.acc.push(pts);h.miss=0;h.i++;const k0=h.k;if(h.i>=n)c.done[k0]=true;yvSkip();yzDrawGuide();yvHint();
  if(h.k>=h.st.length){c.complete=true;try{BGM.sfx('ok');speak(c.word,true);sayOn($('ySay'))}catch(x){}fb(L2("Harika! ✨ Şimdi 'Sonraki'ye bas",'잘 썼어요! ✨ 「다음」을 눌러요'),'ok')}
@@ -2183,9 +2193,9 @@ $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
  const wid=e=>{const c=YZ.cur;return e.pointerType==='pen'?Math.max(2.5,c.lw*(.55+(e.pressure||.5)*.9)):c.lw*1.15};
  ink.addEventListener('pointerdown',e=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;if(e.pointerType==='pen')penAt=Date.now();else if(e.pointerType==='touch'&&Date.now()-penAt<4000)return;
   if(pid!==null)return;pid=e.pointerId;try{ink.setPointerCapture(pid)}catch(_){}last=pos(e);const x=ink.getContext('2d');x.fillStyle='#2b2b2b';x.beginPath();x.arc(last[0],last[1],wid(e)/2,0,7);x.fill();pts=[[...last,wid(e)]];e.preventDefault()});
- ink.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!last)return;const p=pos(e),x=ink.getContext('2d');x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';x.lineWidth=wid(e);
-  x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;pts.push([...p,wid(e)]);e.preventDefault()});
- const up=e=>{if(e.pointerId!==pid)return;pid=null;last=null;if(YZ&&YZ.cur){if(YZ.cur.h)yvUp(pts);if(!YZ.cur.h||YZ.cur.h.acc.length)YZ.cur.inked=true}};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
+ ink.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!last)return;const x=ink.getContext('2d');x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';
+  const E=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const v of E.length?E:[e]){const q=pos(v);if(Math.hypot(q[0]-last[0],q[1]-last[1])<1.5)continue;last=[last[0]+(q[0]-last[0])*.7,last[1]+(q[1]-last[1])*.7];pts.push([...last,wid(v)]);inkSeg(x,pts,pts.length-1)}e.preventDefault()});
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;if(pts&&last){const q=e.type==='pointerup'?pos(e):last,x=ink.getContext('2d');if(Math.hypot(q[0]-last[0],q[1]-last[1])>.5){pts.push([...q,pts[pts.length-1][2]]);inkSeg(x,pts,pts.length-1)}inkSeg(x,pts,pts.length)}last=null;if(YZ&&YZ.cur){if(YZ.cur.h)yvUp(pts);if(!YZ.cur.h||YZ.cur.h.acc.length)YZ.cur.inked=true}};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
 
 // ---------- sonuç ----------
 function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();try{ONB.onFinish()}catch(e){}show('result');renderResult();adAfter()}
@@ -2533,6 +2543,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['10.85','2026-12-25',{tr:['Yazma: çizgi kılavuzu artık köşeli değil, gerçek el yazısı gibi kavisli (ㄱ ㅋ ㅅ ㅈ ㅊ). Parmağınla çizdiğin çizgi de daha pürüzsüz'],ko:['쓰기: ㄱ ㅋ ㅅ ㅈ ㅊ 획 안내가 각지지 않고 손글씨처럼 둥글게 내려와요. 손가락으로 쓴 선도 더 매끄러워요']},465],
  ['10.84','2026-12-25',{tr:['7 yeni resim: ücretsiz dörtlü deyimlerin hepsi artık resimli!'],ko:['새 그림 7장! 무료 사자성어 10개에 모두 그림이 생겼어요']},464],
  ['10.83','2026-12-25',{tr:['Ana sayfada artık web sitemizdeki Deongi logosu var'],ko:['홈 위쪽에 홈페이지와 같은 Deongi(덩이) 로고가 나와요']},463],
  ['10.82','2026-12-25',{tr:['Öğren sayfası yeniden sıralandı: Hangıl, Kelime, Hanca, Dil bilgisi, Yazma, Atasözü/Deyim/Yansıma sözcükler (Aslı Hoca’nın önerisi). Hanca artık ayrı bir bölüm'],ko:['배우기 메뉴를 새로 나눴어요: 한글, 단어, 한자, 문법, 쓰기, 속담·관용구·의성어 (아슬르 선생님 의견). 한자가 따로 생겼어요']},462],
