@@ -1124,6 +1124,8 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .djwait i{display:block;width:44px;height:44px;margin:20px auto;border-radius:50%;border:5px solid #cfe0f5;border-top-color:#0b4da2;animation:bekDon .8s linear infinite}
 #djump.yan .djk{display:none}#djump.yan .djo{grid-template-columns:repeat(3,1fr)}#djump.yan .djq{width:min(100% - 20px,680px);padding:8px 14px 10px}#djump.yan .djw{font-size:27px}#djump.yan .djr{margin-top:6px}
 .scrollbtn.djbtn{width:56px;height:56px;animation-delay:-.7s}#tabPlay .mi img{display:block}
+.djcard .djgr{margin-top:2px;padding:6px 12px;border-radius:99px;font-weight:900;font-size:15px}.djgr.iy{background:#dff0e7;color:#175249}.djgr.di{background:#fbe0e1;color:#a9131f}.djpay{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border:0;border-radius:16px;background:#d8202f;color:#fff;font:800 17px/1.2 Nunito,"Noto Sans KR",sans-serif}#djump .djpay svg,#djump #djPg svg{width:21px;height:21px;stroke-width:2.6}#djPg{display:flex;align-items:center;justify-content:center;gap:9px}.djki{display:block;width:auto;max-width:100%;max-height:min(58dvh,520px);aspect-ratio:4/5;margin:0 auto;border-radius:18px;background:#dfe8f3;box-shadow:0 6px 18px #0b2a5c44}.djip:empty{display:none}
+.djro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;text-align:left}.djro li{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25;font-weight:600}.djro b{display:block;font-size:16px;font-weight:900;color:#0b3b80}.djro img{width:56px;height:38px;object-fit:contain;flex:none}.djcard .djip{font-size:14px;color:#4a5876}#djump.yan .djcard{width:min(100%,680px);gap:7px;padding:12px 16px}#djump.yan .djro{grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
@@ -1185,7 +1187,7 @@ setTimeout(function(){f=1},2500)})();</script>
   </div>
   <div class="hpanel" data-hp="home">
   <div class="companion">
-   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><div class="season" id="season" aria-hidden="true" hidden></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><div class="mascot" id="mascot"></div><button class="scrollbtn" id="bScroll" type="button" hidden></button><button class="scrollbtn hmbtn" id="bHman" type="button" hidden></button><button class="scrollbtn djbtn" id="bJump" type="button" hidden></button><button class="cheer" id="cheer" aria-live="polite"></button></div>
+   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><div class="season" id="season" aria-hidden="true" hidden></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><div class="mascot" id="mascot"></div><button class="scrollbtn" id="bScroll" type="button" hidden></button><button class="scrollbtn hmbtn" id="bHman" type="button" hidden></button><button class="scrollbtn djbtn" id="bJump" type="button" hidden></button><button class="scrollbtn djbtn" id="bCatG" type="button" hidden style="animation-delay:-2.1s"></button><button class="cheer" id="cheer" aria-live="polite"></button></div>
    <div class="cinfo">
     <div class="crow"><button class="cname nbtn" id="nameTag" type="button"><span id="cName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z" fill="#ffd54a" stroke="#0b4da2" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5" stroke="#0b4da2" stroke-width="2"/></svg><span class="nthint" id="ntHint"></span></button><span class="lvw"><small id="cLvT"></small><span class="tag" id="cLv"></span></span></div>
     <div class="bar"><i id="xpBar"></i></div>
@@ -1528,32 +1530,32 @@ setTimeout(function(){f=1},2500)})();</script>
 
 <section id="djump" hidden>
  <canvas id="djC" aria-hidden="true"></canvas>
- <div class="djtop"><button type="button" class="djx" id="djX" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="djM">0 m</b><span class="djla"><img src="jump/lale.webp?v=3" alt="" width="16" height="22" loading="lazy"><i id="djL"></i></span></div>
+ <div class="djtop"><button type="button" class="djx" id="djX" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="djM">0 m</b><span class="djla"><img src="jump/lale.webp?v=5" alt="" width="16" height="22" loading="lazy"><i id="djL"></i></span></div>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=473"></script>
-<script src="config.js?v=473"></script>
-<script src="char.js?v=473"></script>
-<script src="data/a12.js?v=473"></script>
-<script src="data/b11.js?v=473"></script>
-<script src="data/b12.js?v=473"></script>
-<script src="data/b21.js?v=473"></script>
-<script src="data/b22.js?v=473"></script>
-<script src="data/c12.js?v=473"></script>
-<script src="data/topik1.js?v=473"></script>
-<script src="data/topik2.js?v=473"></script>
-<script src="data/hanja.js?v=473"></script>
-<script src="data/deyim.js?v=473"></script>
-<script src="data/new_words.js?v=473"></script>
-<script src="data/a0.js?v=473"></script>
-<script src="data/daily.js?v=473"></script>
-<script src="data/nouns.js?v=473"></script>
-<script src="scenes.js?v=473"></script>
-<script src="pencil.js?v=473"></script>
-<script src="ads.js?v=473"></script>
-<script src="prem.js?v=473"></script>
-<script src="app.js?v=473"></script>
+<script src="icons.js?v=474"></script>
+<script src="config.js?v=474"></script>
+<script src="char.js?v=474"></script>
+<script src="data/a12.js?v=474"></script>
+<script src="data/b11.js?v=474"></script>
+<script src="data/b12.js?v=474"></script>
+<script src="data/b21.js?v=474"></script>
+<script src="data/b22.js?v=474"></script>
+<script src="data/c12.js?v=474"></script>
+<script src="data/topik1.js?v=474"></script>
+<script src="data/topik2.js?v=474"></script>
+<script src="data/hanja.js?v=474"></script>
+<script src="data/deyim.js?v=474"></script>
+<script src="data/new_words.js?v=474"></script>
+<script src="data/a0.js?v=474"></script>
+<script src="data/daily.js?v=474"></script>
+<script src="data/nouns.js?v=474"></script>
+<script src="scenes.js?v=474"></script>
+<script src="pencil.js?v=474"></script>
+<script src="ads.js?v=474"></script>
+<script src="prem.js?v=474"></script>
+<script src="app.js?v=474"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

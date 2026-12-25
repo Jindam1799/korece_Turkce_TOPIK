@@ -27,15 +27,15 @@ def cini(w,h=26):
         x=8+st*(i+.5);b+=f'<path d="M{x} 6L{x+8} 13L{x} 20L{x-8} 13Z" fill="{"#0b4da2" if i%2==0 else "#1f9aa8"}"/><circle cx="{x}" cy="13" r="2.800" fill="#e23b3f"/>'
         if i:b+=f'<circle cx="{8+st*i}" cy="13" r="2.300" fill="#1f9aa8"/>'
     return b
-def kilim(w,h=26):
-    b=''.join(f'<path d="M{x} 7V{h-6}" stroke="#f1d9a0" stroke-width="2.400"/>' for x in (2,5,w-5,w-2))+f'<rect x="7" y="3" width="{w-14}" height="{h-6}" rx="2" fill="#c8202c" stroke="#5a1118" stroke-width="2.400"/>';n=max(2,round((w-20)/22));st=(w-20)/n
+def kilim(w,h=26):  # 높이 튀는 발판: 위 화살표 무늬
+    b=''.join(f'<path d="M{x} 7V{h-6}" stroke="#f1d9a0" stroke-width="2.400"/>' for x in (2,5,w-5,w-2))+f'<rect x="7" y="3" width="{w-14}" height="{h-6}" rx="2" fill="#c8202c" stroke="#5a1118" stroke-width="2.400"/>';n=max(3,round((w-20)/20));st=(w-20)/n
     for i in range(n):
-        x=10+st*(i+.5);b+=f'<path d="M{x} 6L{x+9} 13L{x} 20L{x-9} 13Z" fill="{"#f3c33c" if i%2==0 else "#1c3f86"}"/><path d="M{x} 10L{x+4} 13L{x} 16L{x-4} 13Z" fill="#fff6dd"/>'
+        x=10+st*(i+.5);b+=f'<path d="M{x-7:.1f} 18L{x:.1f} 7L{x+7:.1f} 18Z" fill="{"#ffd54a" if i%2==0 else "#fff6dd"}" stroke="#5a1118" stroke-width="1.200"/>'
     return b
 def dam(w,h=26):
     b=f'<rect x="4" y="12" width="{w-8}" height="{h-15}" rx="3" fill="#f3dcb4" stroke="#8a5a2c" stroke-width="2.400"/>';n=round((w-4)/14);st=(w-4)/n
     return b+''.join(f'<path d="M{2+st*i:.1f} 4h{st:.1f}v8q-{st/2:.1f} 9 -{st:.1f} 0Z" fill="{"#e0703a" if i%2 else "#cf5a2b"}" stroke="#8a3517" stroke-width="1.800"/>' for i in range(n))
-for w in (72,100,140):add(f'c{w}',w,26,2.4,cini(w));add(f'k{w}',w,26,2.4,kilim(w));add(f't{w}',w,26,2.4,dam(w))
+for w in (72,100,140):add(f'c{w}',w,26,2.4,cini(w));add(f'k{w}',w,26,2.4,kilim(w))
 add('hali',104,40,2.4,'<path d="M6 14Q30 2 54 12T98 10L100 24Q76 34 52 25T8 28Z" fill="#7a3a9a" stroke="#3b1a50" stroke-width="2.600"/><path d="M13 17Q32 8 54 17T92 14L93 20Q74 28 52 20T14 23Z" fill="#f3c33c"/><path d="M26 11l7 6l-6 6l-7-5ZM52 13l8 6l-8 6l-8-6ZM78 13l7 5l-6 6l-8-5Z" fill="#d8202f"/><path d="M6 15l-5 3M7 21l-6 2M8 27l-6 3M98 11l5-2M99 17l5 0M100 23l4 3" stroke="#f1d9a0" stroke-width="2.600" stroke-linecap="round"/>')
 def simit(half=0):
     c='<path fill-rule="evenodd" d="M46 3C70 3 89 9 89 18S70 33 46 33S3 27 3 18S22 3 46 3ZM46 14C36 14 29 16 29 18.500S36 23 46 23S63 21 63 18.500S56 14 46 14Z" fill="#c9782c" stroke="#74400f" stroke-width="2.400"/><path d="M10 13Q28 4 50 6" stroke="#eab066" stroke-width="3.400" fill="none" stroke-linecap="round"/>'
@@ -43,6 +43,10 @@ def simit(half=0):
     return c
 add('simit',92,36,2.4,simit())
 add('davul',72,50,2.4,'<path d="M6 13V37Q8 47 36 47T66 37V13Z" fill="#c8202c" stroke="#5a1118" stroke-width="2.600"/><path d="M8 17L18 43L28 19L38 46L46 19L56 43L64 17" stroke="#f6e2b0" stroke-width="2.800" fill="none"/><path d="M6 34Q8 44 36 44T66 34" stroke="#f3c33c" stroke-width="4" fill="none"/><ellipse cx="36" cy="12" rx="31" ry="9" fill="#fff4dc" stroke="#8a5a2c" stroke-width="3"/><ellipse cx="36" cy="12" rx="15" ry="4" fill="#f0d9ac"/>')
+# 조심할 발판: 로쿰(낮은 점프), 돈두르마(미끄러움), 폭풍 구름(파도 빨라짐)
+add('lokum',100,34,2.4,''.join(f'<path d="M{x} 8L{x+5} 3H{x+29}L{x+24} 8V26H{x}Z" fill="{c}" stroke="#8a2f55" stroke-width="2.200"/><path d="M{x+24} 8L{x+29} 3V21L{x+24} 26Z" fill="{d}" stroke="#8a2f55" stroke-width="2"/><circle cx="{x+7}" cy="14" r="1.500" fill="#fff"/><circle cx="{x+16}" cy="20" r="1.500" fill="#fff"/><circle cx="{x+15}" cy="11" r="1.300" fill="#fff"/>' for x,c,d in((4,'#f590b5','#d8658f'),(35,'#f9c6d8','#e58fb0'),(66,'#f590b5','#d8658f')))+'<path d="M6 26q3 9 6 0M42 26q3 7 6 0M76 26q3 9 6 0" fill="#f590b5" stroke="#8a2f55" stroke-width="1.800"/>')
+add('buz',110,36,2.4,'<path d="M4 12Q4 3 14 3H96Q106 3 106 12V18Q104 27 98 20Q94 14 90 22Q86 33 80 22Q76 15 70 21Q64 28 58 20Q53 14 48 24Q43 34 37 22Q33 15 27 21Q21 28 16 20Q11 15 8 20Q4 22 4 16Z" fill="#c9f1ff" stroke="#1f7fa8" stroke-width="2.600"/><path d="M14 8H60M68 8H78" stroke="#fff" stroke-width="3.400" stroke-linecap="round"/><path d="M24 13l7 0M84 12l9 0" stroke="#7fd0ee" stroke-width="2.400" stroke-linecap="round"/>')
+add('firtina',100,46,2.4,'<path d="M18 30C2 30 2 12 18 13C20 2 40 0 46 9C54 0 76 2 78 13C98 11 100 30 82 30Z" fill="#56607f" stroke="#20283f" stroke-width="2.800"/><path d="M22 17Q30 7 42 11" stroke="#8b96b8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 24L42 36H50L45 45L62 32H53L58 24Z" fill="#ffd54a" stroke="#20283f" stroke-width="2"/>')
 add('lale',30,42,2.6,lale(15,24,1.02))
 def naz(x,y,r):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#123f94" stroke="#0a2659" stroke-width="2"/><circle cx="{x}" cy="{y}" r="{r*.66:.1f}" fill="#fff"/><circle cx="{x}" cy="{y}" r="{r*.44:.1f}" fill="#58b4e8"/><circle cx="{x}" cy="{y}" r="{r*.22:.1f}" fill="#0c1a38"/>'
 add('kapi',400,40,2,'<path d="M0 12Q100 26 200 14T400 12" stroke="#b98a2c" stroke-width="5" fill="none"/>'+''.join(naz(18+i*40.4,20+4*math.sin(i*1.05),13) for i in range(10)))
@@ -88,7 +92,7 @@ b5=grad(S6,S6)+''.join(yil(random.randint(10,390),random.randint(10,890),random.
 for i,b in enumerate((b0,b1,b2,b3,b4,b5)):add(f'b{i}',400,900,1.6,b,True)
 # 게임 탭과 시작 화면에 쓰는 그림
 add('kapak',320,200,2.4,f'<rect width="320" height="200" fill="{S1}"/>'+bulut(70,40,.8)+bulut(262,58,.7)+galata(262,206,.52)+cami(92,196,.72,'#b9c6df','#9fb0d2','#eef4ff')+'<rect y="180" width="320" height="20" fill="#3f9fd0"/>'+f'<g transform="translate(24 146)">{cini(100)}</g><g transform="translate(196 116)">{kilim(100)}</g><g transform="translate(106 32) scale(.92)">{deongi("happy","smile","cheer","jump")}</g>'+lale(44,136,1)+lale(226,104,1,'#f3b52f'),True)
-STK={'d0','d1','d2','d3','d4','d5','d6','hali','simit','davul','lale','kapi','iskele','saksi'}|{f'{a}{w}' for a in 'ckt' for w in (72,100,140)}
+STK={'d0','d1','d2','d3','d4','d5','d6','hali','simit','lokum','buz','firtina','davul','lale','kapi','iskele','saksi'}|{f'{a}{w}' for a in 'ck' for w in (72,100,140)}
 SOL={'b0':.36,'b1':.34,'b2':.32,'b3':.16}  # 배경을 연하게 (발판이 또렷하게)
 JS='''async([w,h,k,b,bg,o])=>{const P=o.stk?6:0,W=Math.round((w+P*2)*k),H=Math.round((h+P*2)*k),im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${-P} ${-P} ${w+P*2} ${h+P*2}">${b}</svg>`);await im.decode();
  const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c},c=mk(),g=c.getContext('2d');g.drawImage(im,0,0,W,H);PC.bake(c,Object.assign({wob:1.6,line:.6,k:2.3},o.stk?{wob:.9,line:.85,k:3.6,st:.5}:{},o));
