@@ -280,6 +280,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ymean{display:flex;align-items:center;gap:10px;justify-content:center}.ymean b{font-size:24px;font-weight:900;color:var(--ink);text-align:center}
 .ystep{margin:0;font-size:13px;font-weight:800;color:#e0703a}
 .ypad{position:relative;width:100%;flex:1;min-height:160px;max-height:520px;background:#faf4e2;border:0;border-radius:18px;touch-action:none;overflow:hidden}
+#yaz.yh .hfb{display:block!important;flex:none;min-height:22px;height:22px;line-height:22px;margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}#yHint{position:absolute;left:0;top:0;pointer-events:none;z-index:2}.yhelp{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 10px 0 11px;border:1.5px solid #c9d6e8;border-radius:99px;background:#fff;font:800 14px/1 Nunito,"Noto Sans KR",sans-serif;color:#0b3b80;cursor:pointer;white-space:nowrap}.yhelp svg{width:20px;height:20px;fill:none;stroke:#0b4da2;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.yhelp svg circle{fill:#d8202f;stroke:none}.yhelp i{width:34px;height:20px;border-radius:99px;background:#c5cfdd;position:relative;transition:background .2s}.yhelp i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.yhelp[aria-pressed=true]{border-color:#0b4da2;background:#eef4fb}.yhelp[aria-pressed=true] i{background:#0b4da2}.yhelp[aria-pressed=true] i::after{transform:translateX(14px)}#yaz:has(#yBody[hidden]) .yhelp{display:none}
 .ypad canvas{position:absolute;left:0;top:0;touch-action:none}
 .hfb.ok{color:var(--ok);font-weight:800}.hfb.no{color:#c0392b;font-weight:700}
 .yend{align-items:center;text-align:center;gap:8px;display:flex;flex-direction:column}.yend h3{margin:0;font-size:24px}.yend p{margin:0}
@@ -1032,7 +1033,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 #yBody{flex-direction:row;gap:8px}#yBody .ycard{flex:1;min-width:0;padding:6px 10px;gap:2px}
 #yaz{position:relative}#yBody .kbtns{position:absolute;top:0;right:0;display:flex;flex-direction:row;gap:6px;width:auto}
 #yBody .kbtns button{min-height:0;height:34px;padding:0 16px;font-size:13.5px;border-radius:12px}
-#yaz .ymean{gap:8px}#yaz .ypic.ycomic{width:96px}#yaz .ymean b{font-size:17px}#yaz .hfb:empty{display:none}#yaz .ypad{min-height:90px}}
+#yaz .ymean{gap:8px}#yaz .yhelp{margin:0 auto 0 10px;min-height:36px}#yaz .ypic.ycomic{width:96px}#yaz .ymean b{font-size:17px}#yaz .hfb:empty{display:none}#yaz .ypad{min-height:90px}}
 .ei{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;line-height:1;flex:none}.ei svg{width:100%;height:100%;display:block;overflow:visible}
 .qnum{font-size:.42em;font-weight:700;color:#8a7a62;margin-left:.25em;vertical-align:middle;white-space:nowrap;letter-spacing:0}
 .grsec{font-size:15px!important;margin-top:16px!important;color:#0b4da2}.grsec b{font-size:17px}.grfree{margin:4px 2px 6px;font-size:12.5px;font-weight:700;color:#3f8a5a}.grsoon{margin:14px 2px 4px;font-size:12.5px;color:#8a7a62;text-align:center}
@@ -1208,10 +1209,10 @@ setTimeout(function(){f=1;s&&go()},1800);setTimeout(go,6000)})();</script>
 
 
  <section class="screen" id="yaz" hidden>
-  <div class="gtop"><button class="icon" id="yQuit" aria-label="Çık"><svg><use href="#i-x"/></svg></button><span class="count" id="yCount"></span></div>
+  <div class="gtop"><button class="icon" id="yQuit" aria-label="Çık"><svg><use href="#i-x"/></svg></button><span class="count" id="yCount"></span><button class="yhelp" id="yHelpT" type="button" aria-pressed="false"></button></div>
   <div class="lines"><div class="line"><i id="yProg"></i></div></div>
   <div class="ybody" id="yBody"><div class="hcard ycard"><div class="ymean"><div class="ypic" id="yPic" aria-hidden="true"></div><b id="yMean"></b><button class="say sm" type="button" id="ySay" aria-label="Dinle"></button></div>
-   <p class="ystep" id="yStep"></p><div class="ypad" id="yPad"><canvas id="yGuide"></canvas><canvas id="yInk"></canvas></div><p class="hfb" id="yFb"></p></div>
+   <p class="ystep" id="yStep"></p><div class="ypad" id="yPad"><canvas id="yGuide"></canvas><svg id="yHint" aria-hidden="true"></svg><canvas id="yInk"></canvas></div><p class="hfb" id="yFb"></p></div>
    <div class="kbtns"><button class="no" id="yClear"></button><button class="yes" id="ySkip"></button></div></div>
   <div class="ybody" id="yEnd" hidden></div>
  </section>
@@ -1479,28 +1480,28 @@ setTimeout(function(){f=1;s&&go()},1800);setTimeout(go,6000)})();</script>
   <p class="hfb" id="shMsg"></p>
  </div></div>
 
-<script src="icons.js?v=459"></script>
-<script src="config.js?v=459"></script>
-<script src="char.js?v=459"></script>
-<script src="data/a12.js?v=459"></script>
-<script src="data/b11.js?v=459"></script>
-<script src="data/b12.js?v=459"></script>
-<script src="data/b21.js?v=459"></script>
-<script src="data/b22.js?v=459"></script>
-<script src="data/c12.js?v=459"></script>
-<script src="data/topik1.js?v=459"></script>
-<script src="data/topik2.js?v=459"></script>
-<script src="data/hanja.js?v=459"></script>
-<script src="data/deyim.js?v=459"></script>
-<script src="data/new_words.js?v=459"></script>
-<script src="data/a0.js?v=459"></script>
-<script src="data/daily.js?v=459"></script>
-<script src="data/nouns.js?v=459"></script>
-<script src="scenes.js?v=459"></script>
-<script src="pencil.js?v=459"></script>
-<script src="ads.js?v=459"></script>
-<script src="prem.js?v=459"></script>
-<script src="app.js?v=459"></script>
+<script src="icons.js?v=460"></script>
+<script src="config.js?v=460"></script>
+<script src="char.js?v=460"></script>
+<script src="data/a12.js?v=460"></script>
+<script src="data/b11.js?v=460"></script>
+<script src="data/b12.js?v=460"></script>
+<script src="data/b21.js?v=460"></script>
+<script src="data/b22.js?v=460"></script>
+<script src="data/c12.js?v=460"></script>
+<script src="data/topik1.js?v=460"></script>
+<script src="data/topik2.js?v=460"></script>
+<script src="data/hanja.js?v=460"></script>
+<script src="data/deyim.js?v=460"></script>
+<script src="data/new_words.js?v=460"></script>
+<script src="data/a0.js?v=460"></script>
+<script src="data/daily.js?v=460"></script>
+<script src="data/nouns.js?v=460"></script>
+<script src="scenes.js?v=460"></script>
+<script src="pencil.js?v=460"></script>
+<script src="ads.js?v=460"></script>
+<script src="prem.js?v=460"></script>
+<script src="app.js?v=460"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

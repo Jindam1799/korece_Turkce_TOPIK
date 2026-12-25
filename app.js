@@ -2071,7 +2071,7 @@ function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yFb').textContent='';$('yFb').className='hfb';
  $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'다음 →':'Sonraki →';
  $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
- requestAnimationFrame(()=>{yzSetup(word);if(!YZ.stage)setTimeout(()=>{try{speak(word,true);sayOn($('ySay'))}catch(e){}},200)})}
+ yvBtn();requestAnimationFrame(()=>{yzSetup(word);if(!YZ.stage)setTimeout(()=>{try{speak(word,true);sayOn($('ySay'))}catch(e){}},200)})}
 function yzRowMode(){return!!(YZ&&YZ.topic&&(YZ.topic.long||YZ.topic.id==='saja'))}
 function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRatio||1),g=$('yGuide'),ink=$('yInk');
  [g,ink].forEach(c=>{c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
@@ -2097,14 +2097,43 @@ function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRati
  mx.scale(1/C,1/C);mx.font=font;mx.textBaseline='alphabetic';mx.fillStyle='#000';chars.forEach((c,k)=>mx.fillText(c,pos[k][0],pos[k][1]));
  const md=mx.getImageData(0,0,gw,gh).data,mask=new Uint8Array(gw*gh);for(let i=0;i<gw*gh;i++)mask[i]=md[i*4+3]>90?1:0;
  YZ.cur.grid={C,gw,gh,mask,near:yzDil(mask,gw,gh,3)};
- yzDrawGuide();ink.getContext('2d').clearRect(0,0,W,H);
- if(wrapped&&!standalone)$('yFb').textContent=S.lang==='ko'?'폰을 가로로 돌리면 칸이 더 커져요':'Telefonu yan çevirirsen kutular büyür'}
+ ink.getContext('2d').clearRect(0,0,W,H);yvInit();yzDrawGuide();
+ if(wrapped&&!standalone&&!YZ.cur.h)$('yFb').textContent=L2('Telefonu yan çevirirsen kutular büyür','폰을 가로로 돌리면 칸이 더 커져요')}
+// ---------- 획순 도움: heceyi vuruş çizgilerine böler (kutular tools/vurus/fit.py ile Noto Sans KR'den ölçüldü) ----------
+const YV_BOX={"ㅘ0":[18,16,56,46,11,50,61,71,74,4,89,86],"ㅘ1":[19,13,55,36,11,41,63,53,75,6,87,62,25,65,75,91],"ㅙ0":[17,16,47,47,10,52,52,70,63,6,81,84],"ㅙ1":[18,14,47,38,11,41,53,53,63,8,81,61,28,66,82,91],"ㅚ0":[20,16,58,47,13,50,64,71,78,11,78,89],"ㅚ1":[21,13,57,36,12,42,65,52,78,10,78,66,28,64,78,91],"ㅝ0":[20,12,57,38,12,55,64,87,52,12,79,90],"ㅝ1":[21,12,56,32,8,45,65,61,54,12,78,68,26,66,79,91],"ㅞ0":[18,15,47,38,9,53,53,83,47,12,81,89],"ㅞ1":[18,12,48,33,11,47,54,58,48,11,81,70,28,68,81,91],"ㅟ0":[21,13,57,39,14,56,63,87,79,11,79,89],"ㅟ1":[21,12,57,34,12,48,66,65,78,10,78,69,26,66,78,91],"ㅢ0":[20,16,58,46,12,70,75,70,78,11,78,88],"ㅢ1":[21,12,56,36,12,52,65,52,78,11,78,66,27,65,78,91],"ㅏ0":[16,16,51,68,74,4,90,83],"ㅏ1":[17,14,52,48,74,6,87,55,26,63,75,91],"ㅐ0":[16,17,44,68,61,4,81,83],"ㅐ1":[17,14,45,48,61,7,81,56,30,63,81,91],"ㅑ0":[16,16,51,68,74,-1,88,88],"ㅑ1":[16,14,51,47,74,1,87,60,26,62,75,91],"ㅒ0":[16,17,44,68,61,1,82,87],"ㅒ1":[17,14,45,48,61,4,81,58,29,64,81,91],"ㅓ0":[17,15,51,69,56,-1,79,82],"ㅓ1":[17,14,51,49,56,6,79,53,29,63,79,91],"ㅔ0":[16,17,44,68,46,2,82,83],"ㅔ1":[17,14,44,49,45,6,81,55,30,63,81,91],"ㅕ0":[17,15,51,69,56,0,79,81],"ㅕ1":[17,13,51,50,56,3,79,58,29,63,79,91],"ㅖ0":[16,17,44,68,48,2,82,83],"ㅖ1":[17,14,45,50,49,5,81,57,30,64,81,91],"ㅗ0":[23,15,77,52,14,57,85,80],"ㅗ1":[23,10,76,35,13,38,86,51,23,64,76,90],"ㅛ0":[23,15,78,52,7,57,93,81],"ㅛ1":[23,9,76,34,7,37,91,52,23,64,76,90],"ㅜ0":[23,10,77,39,13,57,86,88],"ㅜ1":[23,10,76,35,13,49,86,64,23,64,76,90],"ㅠ0":[23,10,77,39,3,57,96,88],"ㅠ1":[23,9,76,35,7,49,93,63,23,64,76,90],"ㅡ0":[23,15,77,53,14,80,85,80],"ㅡ1":[23,9,76,35,14,50,85,50,23,64,76,90],"ㅣ0":[18,16,54,68,78,12,78,88],"ㅣ1":[18,14,53,48,78,9,78,65,28,63,79,91]};
+const YV_MIX={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜw','ㅞ':'ㅜW','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'},YV_J2={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+// ünlünün soluna gelen ㄱ/ㅋ eğik yazılır; w, W = ㅝ/ㅞ içindeki ㅓ/ㅔ (kısa çizgi ㅜ'nun altında)
+const YV_X={g:[[[20,24],[76,24],[70,50],[54,72],[24,90]]],k:[[[20,24],[76,24],[70,50],[54,72],[24,90]],[[24,54],[69,52]]],w:[[[0,78],[100,78]],[[100,0],[100,100]]],W:[[[0,78],[50,78]],[[50,4],[50,96]],[[100,0],[100,100]]]};
+function yvStrokes(ch){const n=ch.charCodeAt(0)-0xAC00;if(!(n>=0&&n<11172))return[];const c=HG_CH[Math.floor(n/588)],v=HG_JU[Math.floor(n%588/28)],j=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'][n%28],b=YV_BOX[v+(j?1:0)],up=x=>x==='ㅎ'||x==='ㅊ'?6:0;
+ const side='ㅏㅐㅑㅒㅓㅔㅕㅖㅣ'.includes(v),P=[[side&&c==='ㄱ'?'g':side&&c==='ㅋ'?'k':c,[b[0],b[1]-up(c),b[2],b[3]+(up(c)?2:0)]],...[...(YV_MIX[v]||v)].map((x,i)=>[x,b.slice(4+4*i,8+4*i)])];
+ if(j){const q=b.slice(-4),two=YV_J2[j];if(two){const w=(q[2]-q[0]+6)/2;P.push([two[0],[q[0]-6,q[1],q[0]-6+w,q[3]]],[two[1],[q[2]+6-w,q[1],q[2]+6,q[3]]])}else P.push([j,[q[0],q[1]-up(j)/2,q[2],q[3]+up(j)/2]])}
+ return P.flatMap(([k,[x0,y0,x1,y1]])=>{const st=YV_X[k]||STK[k],a=st.flat(),lx=Math.min(...a.map(q=>q[0])),ly=Math.min(...a.map(q=>q[1])),w=Math.max(...a.map(q=>q[0]))-lx||1,h=Math.max(...a.map(q=>q[1]))-ly||1;
+  return st.map(p=>p.map(([x,y])=>[x0+(x-lx)/w*(x1-x0),y0+(y-ly)/h*(y1-y0)]))})}
+const yvPx=(b,p)=>p.map(([x,y])=>[b.x+b.s*(.04+x*.0092),b.y+b.s*(.04+y*.0092)]);
+// yardım açıksa: sıradaki vuruşun numarası ve yönü görünür; doğru yazınca bir sonraki yanar
+function yvInit(){const c=YZ.cur;c.h=null;if(S.yzHelp)c.h={st:c.chars.map((ch,k)=>c.boxes[k].s?yvStrokes(ch):[]),k:0,i:0,acc:[],miss:0},c.done=c.chars.map((ch,k)=>!c.h.st[k].length),yvSkip();yvHint();yvBtn()}
+function yvSkip(){const h=YZ.cur.h;while(h.k<h.st.length&&h.i>=h.st[h.k].length){h.k++;h.i=0}}
+function yvBtn(){const b=$('yHelpT'),on=!!S.yzHelp;b.setAttribute('aria-pressed',on);$('yaz').classList.toggle('yh',on);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><path d="M6 11v5a3 3 0 0 0 3 3h10M15.5 15.5 19 19l-3.5 3.5"/></svg><span>${L2('Çizgi sırası','획순 도움')}</span><i></i>`}
+function yvHint(){const c=YZ.cur,h=c.h,el=$('yHint');if(!h||h.k>=h.st.length){el.innerHTML='';return}
+ const b=c.boxes[h.k];let p=yvPx(b,h.st[h.k][h.i]);const shut=p.length>9;if(shut)p=p.slice(0,-4);const L=plen(p),R=Math.max(10,Math.min(17,b.s*.05)),lw=Math.max(2.5,b.s*.016),A=Math.min(lw*3.4,L*.45),e=p[p.length-1],q=p[p.length-2],an=Math.atan2(e[1]-q[1],e[0]-q[0]),s=p[0],a0=Math.atan2(p[1][1]-s[1],p[1][0]-s[0]);
+ // kısa vuruşta numara çizgiyi kapatmasın: biraz geriye al
+ const bk=shut||L<R*3.2?R+lw*1.5:0,nx=Math.max(R+1,Math.min(c.W-R-1,s[0]-Math.cos(a0)*bk*(shut?-.9:1))),ny=Math.max(R+1,Math.min(c.H-R-1,s[1]-(shut?R*.9:Math.sin(a0)*bk))),hd=[-2.5,2.5].map(t=>[e[0]+A*Math.cos(an+t),e[1]+A*Math.sin(an+t)]);
+ el.setAttribute('viewBox',`0 0 ${c.W} ${c.H}`);el.style.width=c.W+'px';el.style.height=c.H+'px';const d=pd(p),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ el.innerHTML=`<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${d}" stroke="#fff" stroke-width="${lw*2.6}" opacity=".85"/><path d="${d}" stroke="#0b4da2" stroke-width="${lw}"/><path d="${pd([hd[0],e,hd[1]])}" stroke="#0b4da2" stroke-width="${lw*1.25}"/></g>${still?'':`<circle r="${lw*1.9}" fill="#d8202f"><animateMotion dur="${(1+L/420).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`}<circle cx="${nx}" cy="${ny}" r="${R}" fill="#d8202f" stroke="#fff" stroke-width="2"/><text x="${nx}" y="${ny}" dy=".36em" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif" font-weight="900" font-size="${R*1.25}">${h.i+1}</text>`}
+function yvInk(){const c=YZ.cur,x=$('yInk').getContext('2d');x.clearRect(0,0,c.W,c.H);x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';c.h.acc.forEach(p=>{for(let i=1;i<p.length;i++){x.lineWidth=p[i][2];x.beginPath();x.moveTo(p[i-1][0],p[i-1][1]);x.lineTo(p[i][0],p[i][1]);x.stroke()}})}
+function yvUp(pts){const c=YZ.cur,h=c.h;if(!h||h.k>=h.st.length)return;const b=c.boxes[h.k],T=h.st[h.k][h.i],U=pts.map(q=>[((q[0]-b.x)/b.s-.04)/.0092,((q[1]-b.y)/b.s-.04)/.0092]),n=h.st[h.k].length,fb=(t,k)=>{$('yFb').textContent=t;$('yFb').className='hfb'+(k?' '+k:'')};
+ const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),tl=b.s<130?30:22,shut=T.length>9,E=T[T.length-1],e=U[U.length-1],ok=U.length>1&&(shut||D(U[0],T[0])<tl&&D(e,E)<tl)&&strokeOk(U,T,1,true);
+ if(!ok){yvInk();h.miss++;const rev=!shut&&U.length>1&&D(U[0],E)<tl&&D(e,T[0])<tl;fb(rev?L2('Yön ters! Oku takip et','방향이 반대예요! 화살표를 따라가요'):L2('Tekrar dene! Numaradan başla','다시 한번! 숫자에서 시작해요'),'no');return}
+ h.acc.push(pts);h.miss=0;h.i++;const k0=h.k;if(h.i>=n)c.done[k0]=true;yvSkip();yzDrawGuide();yvHint();
+ if(h.k>=h.st.length){c.complete=true;try{BGM.sfx('ok');speak(c.word,true);sayOn($('ySay'))}catch(x){}fb(L2("Harika! ✨ Şimdi 'Sonraki'ye bas",'잘 썼어요! ✨ 「다음」을 눌러요'),'ok')}
+ else if(h.k!==k0){try{BGM.sfx('ok')}catch(x){}fb(L2('Güzel! Sıradaki hece','좋아요! 다음 글자예요'),'ok')}else fb(L2(`Güzel! Sıradaki çizgi (${h.i+1}/${n})`,`좋아요! 다음 획 (${h.i+1}/${n})`))}
 function yzDil(a,gw,gh,r){const o=new Uint8Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)if(a[y*gw+x])for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<gw&&Y<gh)o[Y*gw+X]=1}return o}
 function yzDrawGuide(){const c=YZ.cur,g=$('yGuide').getContext('2d');g.clearRect(0,0,c.W,c.H);
  c.boxes.forEach((b,k)=>{if(!b.s)return;const r=Math.min(14,b.s*.08);g.fillStyle='#fff';g.strokeStyle=c.done[k]?'rgba(120,100,60,.55)':'rgba(160,130,80,.45)';g.lineWidth=2;
   g.beginPath();g.roundRect?g.roundRect(b.x,b.y,b.s,b.s,r):g.rect(b.x,b.y,b.s,b.s);g.fill();g.stroke();
   g.strokeStyle='rgba(160,130,80,.25)';g.lineWidth=1.2;g.setLineDash([5,5]);g.beginPath();g.moveTo(b.x+b.s/2,b.y+6);g.lineTo(b.x+b.s/2,b.y+b.s-6);g.moveTo(b.x+6,b.y+b.s/2);g.lineTo(b.x+b.s-6,b.y+b.s/2);g.stroke();g.setLineDash([]);
   if(c.done[k]){g.fillStyle='#3f8a5a';g.font=`900 ${Math.max(14,b.s*.14)}px sans-serif`;g.textBaseline='top';g.fillText('✓',b.x+b.s-b.s*.16,b.y+b.s*.03)}});
+ if(c.h){g.lineCap=g.lineJoin='round';c.h.st.forEach((st,k)=>st.forEach((s,i)=>{const b=c.boxes[k],ok=k<c.h.k||k===c.h.k&&i<c.h.i,now=k===c.h.k&&i===c.h.i;g.strokeStyle=ok?'#cfe8d8':now?'#c3daf6':'#dcdcdc';g.lineWidth=b.s*.082;g.beginPath();yvPx(b,s).forEach((q,z)=>z?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}));return}
  g.font=c.font;g.textBaseline='alphabetic';
  c.chars.forEach((ch,k)=>{if(!c.boxes[k].s)return;g.fillStyle=YZ.stage?'rgba(70,70,70,.10)':'rgba(70,70,70,.28)';g.fillText(ch,c.pos[k][0],c.pos[k][1])})}
 function yzCheck(final){const c=YZ.cur,{C,gw,gh,mask,near}=c.grid,ink=$('yInk'),sc=document.createElement('canvas');sc.width=gw;sc.height=gh;
@@ -2138,19 +2167,20 @@ function yzFinish(){if(YZ.topic&&YZ.topic.hg){hgEnd();return}const ko=S.lang==='
  $('yAgain').onclick=()=>startYazTopic(YZ.topic.id);$('yHome').onclick=()=>{YZ=null;show('home');renderHome()};$('yTopics').onclick=()=>{YZ=null;HTAB='write';show('home');renderHome()}}
 // X: her zaman doğrudan lobiye (yazılan kelimelerin besini korunur)
 $('yQuit').onclick=()=>{if(YZ&&YZ.score&&$('yEnd').hidden){gain(YZ.score);played=true;save()}if(YZ&&YZ.topic&&YZ.topic.hg){hgBoard();return}YZ=null;show('home');renderHome()};
-$('yClear').onclick=()=>{if(!YZ||!YZ.cur)return;YZ.cur.inked=false;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map(()=>false);yzDrawGuide();$('yFb').className='hfb'};
-$('ySkip').onclick=()=>{if(!YZ)return;if(YZ.cur&&YZ.cur.inked)YZ.score++;yzNext()};
+$('yClear').onclick=()=>{if(!YZ||!YZ.cur)return;YZ.cur.inked=false;const c=YZ.cur;$('yInk').getContext('2d').clearRect(0,0,c.W,c.H);c.done=c.chars.map((x,k)=>!c.boxes[k].s);c.complete=false;yvInit();yzDrawGuide();$('yFb').textContent='';$('yFb').className='hfb'};
+$('yHelpT').onclick=()=>{S.yzHelp=S.yzHelp?0:1;save();if(!YZ||!YZ.cur){yvBtn();return}YZ.cur.inked=false;yvBtn();$('yFb').className='hfb';$('yFb').textContent=S.yzHelp?L2('Numaradan başla, oku takip et','숫자에서 시작해 화살표를 따라 써요'):'';yzSetup(YZ.cur.word)};
+$('ySkip').onclick=()=>{if(!YZ)return;if(YZ.cur&&YZ.cur.inked){YZ.score++;if(YZ.topic&&YZ.topic.hg){S.hgw=S.hgw||{};S.hgw[YZ.cur.word]=1}}yzNext()};
 window.addEventListener('resize',()=>{clearTimeout(window.__yzR);window.__yzR=setTimeout(()=>{if(YZ&&YZ.cur&&!$('yaz').hidden&&!YZ.cur.complete){const c=YZ.cur,r=$('yPad').getBoundingClientRect();if(Math.abs(r.width-c.W)>20||Math.abs(r.height-c.H)>20)yzSetup(c.word)}},250)});
 $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
 // kalem / parmak: basınca kalınlaşan çizgi, kalem kullanılırken avuç içi dokunuşları yok sayılır
-{let pid=null,last=null,penAt=0,chkT=0;const ink=$('yInk');
+{let pid=null,last=null,penAt=0,pts=null;const ink=$('yInk');
  const pos=e=>{const r=ink.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  const wid=e=>{const c=YZ.cur;return e.pointerType==='pen'?Math.max(2.5,c.lw*(.55+(e.pressure||.5)*.9)):c.lw*1.15};
  ink.addEventListener('pointerdown',e=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;if(e.pointerType==='pen')penAt=Date.now();else if(e.pointerType==='touch'&&Date.now()-penAt<4000)return;
-  if(pid!==null)return;pid=e.pointerId;try{ink.setPointerCapture(pid)}catch(_){}last=pos(e);const x=ink.getContext('2d');x.fillStyle='#2b2b2b';x.beginPath();x.arc(last[0],last[1],wid(e)/2,0,7);x.fill();e.preventDefault()});
+  if(pid!==null)return;pid=e.pointerId;try{ink.setPointerCapture(pid)}catch(_){}last=pos(e);const x=ink.getContext('2d');x.fillStyle='#2b2b2b';x.beginPath();x.arc(last[0],last[1],wid(e)/2,0,7);x.fill();pts=[[...last,wid(e)]];e.preventDefault()});
  ink.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!last)return;const p=pos(e),x=ink.getContext('2d');x.strokeStyle='#2b2b2b';x.lineCap=x.lineJoin='round';x.lineWidth=wid(e);
-  x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;e.preventDefault()});
- const up=e=>{if(e.pointerId!==pid)return;pid=null;last=null;if(YZ&&YZ.cur)YZ.cur.inked=true};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
+  x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;pts.push([...p,wid(e)]);e.preventDefault()});
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;last=null;if(YZ&&YZ.cur){if(YZ.cur.h)yvUp(pts);if(!YZ.cur.h||YZ.cur.h.acc.length)YZ.cur.inked=true}};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up)}
 
 // ---------- sonuç ----------
 function finish(){played=true;clearInterval(timer);gcEv('tr/test/'+(state&&state.kind||'normal')+'/'+S.lv);state.phase='done';save();try{ONB.onFinish()}catch(e){}show('result');renderResult();adAfter()}
@@ -2498,6 +2528,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['10.80','2026-12-25',{tr:['Yazma: yeni "Çizgi sırası" yardımı. Açınca hangi çizgiyi hangi yönde yazacağın numara ve okla tek tek görünür','Hangıl harf yazma tablosunda yazdığın harfler artık işaretleniyor'],ko:['쓰기: 새 도움 "획순 도움". 켜면 숫자와 화살표가 다음 획을 하나씩 알려 줘요','한글 글자표에 쓴 글자가 표시돼요']},460],
 ['10.79','2026-12-25',{tr:["Deongi'yi Kurtar: oyun başlarken nasıl oynandığını anlatan pencere. Sağ üstteki ? ile yeniden açabilirsin"],ko:['풍선 탄 덩이: 게임을 시작할 때 방법을 알려 주는 창이 나와요. 오른쪽 위 ? 단추로 다시 볼 수 있어요']},459],
 ['10.78','2026-12-25',{tr:['Menü sadeleşti: altta dört düğme var (Ana sayfa · Öğren · Oyunlar · Menü). Her şey tek bir yerde, adı ve kısa açıklamasıyla','Yeni renkler ve desenler: Türkiye ve Kore bir arada','Açılış ekranı artık takılmadan geliyor'],ko:['메뉴를 정리했어요: 아래에 네 가지(홈 · 배우기 · 게임 · 메뉴). 모든 기능이 한 곳에만, 이름과 설명과 함께 있어요','새 색과 문양: 터키와 한국이 함께','첫 화면이 끊기지 않고 나와요']},458],
 ['10.77','2026-12-25',{tr:['Yansıma sözlere 79 yeni resim: artık 150 sözün hepsi resimli'],ko:['의성어·의태어 그림 79장 추가: 이제 150개 모두 그림이 있어요']},456],
