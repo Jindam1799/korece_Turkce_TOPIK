@@ -3,7 +3,7 @@
 (function(){
  var KEY='dgPrem',now=Date.now(),rec=null;
  try{rec=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
- window.PREM_INFO=rec?{t:rec.t,exp:rec.exp,code:rec.code,expired:rec.exp<=now}:null;
+ window.PREM_INFO=rec?{t:rec.t,exp:rec.exp,code:rec.code,bit:rec.bit||'',expired:rec.exp<=now}:null;
  if(!rec||rec.exp<=now||!rec.data)return;
  var P;try{P=JSON.parse(rec.data)}catch(e){return}
  // eski paketlerdeki resimler artık ayrı dosyada: yer açmak için sil

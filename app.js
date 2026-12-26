@@ -626,7 +626,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
    +it('jr','✍',L2('Günlüğüm','학습 일기'),L2('Her gün ne çalıştığın takvimde','날마다 공부한 것을 달력으로'))
    +it('book','📖',L2('Bitki rehberi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록')))
   +sec(L2('Uygulama','앱'))+ls(it('msg','✉️',L2('Duyurular','공지'),L2('Yenilikler ve haberler','업데이트와 소식'),$('bMsg').classList.contains('dot')?L2('Yeni','새 글'):'')
-   +it('cp','⭐',L2('Ücretsiz deneme kodu','무료 체험 코드'),window.PREM?L2('Premium açık · '+CP.left()+' gün','프리미엄 · '+CP.left()+'일 남음'):L2('Premium\'u kodla aç','코드로 프리미엄 열기'))
+   +it('cp','⭐',L2('Ücretsiz deneme kodu','무료 체험 코드'),window.PREM?CP.kisa():L2('Premium\'u kodla aç','코드로 프리미엄 열기'))
    +it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))
    +it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, bildirim, hesap ve yedek','소리, 알림, 계정, 백업')))}
  if(el)el.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo,click=id=>{const x=$(id);if(x)x.click()},lv=x=>{S.lv=x;S.unit='all';save();HTAB='words';renderHome()};
@@ -2552,6 +2552,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.21','2026-12-26',{tr:['deongi.com Premium üyeleri için hazırlık: aynı Google hesabıyla girince Premium bölümler kendiliğinden açılacak','Gizlilik politikası güncellendi'],ko:['홈페이지 프리미엄 회원 준비: 같은 구글 계정으로 로그인하면 프리미엄이 저절로 열려요 (곧 시작)','개인정보처리방침을 고쳤어요']},493],
 ['11.20','2026-12-26',{tr:['Küçük iyileştirmeler'],ko:['작은 개선']},492],
 ['11.19','2026-12-26',{tr:['Kontrol modu artık parola istiyor (yalnızca editörler için)'],ko:['검수 모드에 비밀번호를 걸었어요 (편집자용)']},491],
 ['11.18','2026-12-26',{tr:['Ayarlar > Hesap: düğmeler ve boşluklar düzenlendi'],ko:['설정 > 계정: 단추와 여백을 깔끔하게 다듬었어요']},489],
@@ -3368,6 +3369,23 @@ const CP=(()=>{
   if(exp<=Date.now())throw new Error('exp');
   localStorage.setItem('dgPrem',JSON.stringify({code:c,t:meta.t,at:prev&&prev.code===c?prev.at:Date.now(),exp,k:meta.k,data}));
   try{ev('kupon_'+meta.t)}catch(e){}return exp}
+ // ---------- deongi.com Premium üyeliği: sunucu yalnızca Premium üyeye anahtarı verir. 14 gün internetsiz de açık kalır; her gün yeniden sorulur ----------
+ const oku=()=>{try{return JSON.parse(localStorage.getItem('dgPrem')||'null')}catch(e){return null}},gun=b=>b.split('-').reverse().map(x=>+x).join('.'),son=b=>/^\d{4}-\d\d-\d\d$/.test(b||'')?new Date(b+'T23:59:59+03:00').getTime():0;
+ const uyeMi=()=>{const i=info();return!!(i&&i.t==='u')};
+ const kisa=()=>uyeMi()?L2('Premium üye','프리미엄 회원')+(info().bit?' · '+gun(info().bit):''):L2('Premium açık · '+left()+' gün','프리미엄 · '+left()+'일 남음');
+ async function uyeAc(uid,w){ // 'ac' yeni açıldı · 'kapat' kapandı · '' değişmedi
+  const r=oku(),bugun=Date.now();
+  if(!w||w.hata)return'';
+  if(w.tur!=='ucretli'||!w.k||(w.bitis&&son(w.bitis)<=bugun)){if(r&&r.t==='u'){localStorage.setItem('dgPrem',JSON.stringify({code:'UYE',t:'u',exp:Math.min(r.exp,bugun),bit:r.bit,wl:1}));return'kapat'}return''}
+  if(r&&r.t!=='u'&&r.exp>bugun&&r.data)return''; // çalışan deneme kodu bitince üyelik devreye girer
+  const exp=Math.min(bugun+14*864e5,son(w.bitis)||Infinity);
+  if(r&&r.t==='u'&&r.data&&r.k===w.k&&r.exp>bugun){r.exp=exp;r.u=uid;r.bit=w.bitis||'';localStorage.setItem('dgPrem',JSON.stringify(r));if(window.PREM_INFO){PREM_INFO.exp=exp;PREM_INFO.bit=r.bit}return''}
+  const q=await fetch('p/bundle.bin',{cache:'no-store'});if(!q.ok)throw new Error('net');const x=new Uint8Array(await q.arrayBuffer()),k=await crypto.subtle.importKey('raw',b64(w.k),'AES-GCM',false,['decrypt']);
+  const data=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12)));
+  localStorage.setItem('dgPrem',JSON.stringify({code:'UYE',t:'u',u:uid,bit:w.bitis||'',at:bugun,exp,k:w.k,chk:bugun,data}));if(S.cpExpSeen){delete S.cpExpSeen;save()}
+  try{ev('uye_premium')}catch(e){}return'ac'}
+ // çıkış yapılınca ya da hesap silinince üyelikle açılan paket bu cihazdan silinir
+ const uyeSil=()=>{const r=oku();if(!r||r.t!=='u')return false;try{localStorage.removeItem('dgPrem')}catch(e){}return!!window.PREM};
  function open(){const ko=S.lang==='ko';
   if(!$('mCp')){const d=document.createElement('div');d.className='modal';d.id='mCp';d.hidden=true;
    d.innerHTML=`<div class="box cpbox"><div class="sthead"><h2 id="cpH"></h2><button class="stclose" id="bCpX" type="button" aria-label="x">✕</button></div><div id="cpBody"></div></div>`;
@@ -3375,7 +3393,7 @@ const CP=(()=>{
    d.addEventListener('click',e=>{if(e.target===d||e.target.closest('#bCpX'))d.hidden=true})}
   const i=info(),on=!!window.PREM;$('cpH').textContent=L2('Ücretsiz deneme kodu','무료 체험 코드');
   $('cpBody').innerHTML=`<div class="cpgift">⭐</div>
-   ${on?`<p class="cpst on">⭐ ${L2('Premium açık','프리미엄 사용 중')}<br><small>${L2('Son gün: ','마지막 날: ')+fmt(i.exp)} · ${L2(left()+' gün kaldı',left()+'일 남음')}</small></p>`:i&&i.expired?`<p class="cpst off">${L2('Deneme süren doldu','무료 체험 기간이 끝났어요')} (${fmt(i.exp)})</p>`:''}
+   ${on?`<p class="cpst on">⭐ ${L2('Premium açık','프리미엄 사용 중')}<br><small>${uyeMi()?L2('deongi.com Premium üyeliğin','홈페이지 프리미엄 회원')+(i.bit?' · '+L2('Son gün: ','마지막 날: ')+gun(i.bit):''):L2('Son gün: ','마지막 날: ')+fmt(i.exp)+' · '+L2(left()+' gün kaldı',left()+'일 남음')}</small></p>`:i&&i.expired?`<p class="cpst off">${uyeMi()?L2('Premium üyeliğin sona erdi','프리미엄 회원 기간이 끝났어요'):L2('Deneme süren doldu','무료 체험 기간이 끝났어요')} (${fmt(i.exp)})</p>`:''}
    <p class="cpinfo">${L2('Kişisel deneme kodu tek bir Google hesabında kullanılır. ','개인 체험 코드는 Google 계정 1개에서만 쓸 수 있어요. ')}${L2('Kodu gir, tam paket açılsın: <b>150 atasözü · 250 deyim · 103 dörtlü deyim · 150 yansıma sözcük · A1 dil bilgisi</b> ve hepsini yazma.','코드를 넣으면 전체 팩이 열려요: <b>속담 150 · 관용구 250 · 사자성어 103 · 의성어·의태어 150 · A1 문법</b>, 그리고 쓰기까지.')}</p>
    <div class="cprow"><label class="cpfield"><span id="cpPre">DG-</span><input id="cpIn" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="XXXXX-XXXXX" maxlength="20"></label><button id="cpGo" type="button">${L2('Etkinleştir','등록')}</button></div>
    <p class="cpmsg" id="cpMsg"></p>`;
@@ -3396,7 +3414,7 @@ const CP=(()=>{
   const d=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12)));rec.chk=Date.now();if(d!==rec.data)rec.data=d;localStorage.setItem('dgPrem',JSON.stringify(rec))}catch(e){}},8000);
  // kupon açıldıktan sonraki ilk açılışta: hoş geldin penceresi (ne açıldı, nerede)
  function welcome(){const i=info(),ko=S.lang==='ko';open();$('cpH').textContent=L2('Premium açıldı!','프리미엄이 열렸어요!');
-  $('cpBody').innerHTML=`<div class="cpgift">⭐</div><p class="cpst on">${L2('Son gün: ','마지막 날: ')+fmt(i.exp)} · ${L2(left()+' gün',left()+'일')}</p>
+  $('cpBody').innerHTML=`<div class="cpgift">⭐</div><p class="cpst on">${uyeMi()?kisa():L2('Son gün: ','마지막 날: ')+fmt(i.exp)+' · '+L2(left()+' gün',left()+'일')}</p>
    <ul class="cpwl"><li>📖 <b>${L2('Kelime','단어')}</b> · ${L2('TOPIK II 3.500 kelime, Hanca 400, 155 atasözü, 250 deyim, 103 dörtlü deyim, 150 yansıma sözcük','TOPIK Ⅱ 3,500단어, 한자 400자, 속담 155, 관용구 250, 사자성어 103, 의성어·의태어 150')}</li>
    <li>✍ <b>${L2('Yazma','쓰기')}</b> · ${L2('Premium sekmesinde tüm atasözleri, deyimler ve dörtlü deyimler','프리미엄 탭에서 속담·관용구·사자성어 전체 쓰기')}</li>
    <li>📊 <b>${L2('Dil bilgisi','문법')}</b> · ${L2('A1 dil bilgisi 18 yapı, oyunlarla','A1 문법 18개, 게임으로')}</li>
@@ -3405,7 +3423,7 @@ const CP=(()=>{
   $('cpOk').onclick=()=>{$('mCp').hidden=true}}
  try{const rec=JSON.parse(localStorage.getItem('dgPrem')||'null');if(window.PREM&&rec&&!rec.wl){let n=0;const t=setInterval(()=>{try{if(++n>120)return clearInterval(t);const it=$('intro');if($('home').hidden||(it&&!it.hidden&&it.isConnected)||document.querySelector('.modal:not([hidden])')||(window.CR&&CR.on))return;clearInterval(t);rec.wl=1;localStorage.setItem('dgPrem',JSON.stringify(rec));welcome()}catch(e){}},1000)}}catch(e){}
  if(info()&&info().expired&&!S.cpExpSeen){S.cpExpSeen=1;try{save()}catch(e){}setTimeout(()=>{try{open()}catch(e){}},2500)}
- return{open,left}})();
+ return{open,left,kisa,uyeAc,uyeSil}})();
 const JR=(()=>{
  const today=()=>dayNo(),get=d=>{if(!S.jr||typeof S.jr!=='object')S.jr={};return S.jr[d]||(S.jr[d]={})};
  const prune=()=>{const ks=Object.keys(S.jr||{}).map(Number).sort((a,b)=>a-b);while(ks.length>400)delete S.jr[ks.shift()]};
@@ -4260,7 +4278,7 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
   else if(out){S.ch=snap;S.cv=v;S.cu=u.uid;save()}
   else if(!S.cu){S.cu=u.uid;save()}
   at=Date.now();err=''}
- function sync(force){if(busy)return busy;last=Date.now();clearTimeout(tm);tm=null;return busy=run(force).catch(e=>{err=String(e&&(e.code||e.message)||e)}).finally(()=>{busy=null;ui()})}
+ function sync(force){if(busy)return busy;last=Date.now();clearTimeout(tm);tm=null;return busy=run(force).catch(e=>{err=String(e&&(e.code||e.message)||e)}).finally(()=>{busy=null;ui();webGun()})}
  CL_soon=()=>{if(busy||tm||!on()||!signed())return;tm=setTimeout(()=>{tm=null;if(sum(S)!==S.ch)sync()},Math.max(15e3,last+3e5-Date.now()))};
  document.addEventListener('visibilitychange',()=>{if(!on()||!signed())return;if(document.hidden){if(mod&&Date.now()-last>3e4&&sum(S)!==S.ch)sync()}else if(Date.now()-last>6e4)sync()});
  addEventListener('online',()=>{if(signed())sync()});
@@ -4275,8 +4293,12 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
   $('clNow').textContent=T('Şimdi kaydet','지금 저장');$('clBye').textContent=T('Çıkış yap','로그아웃');$('clDel').textContent=T('Hesabı ve buluttaki kaydı sil','계정과 저장된 기록 삭제');$('clClose').textContent=T('Kapat','닫기')}
  // deongi.com üyeliği: aynı Google hesabı → web sitesindeki üyelik türü. Yalnızca hesap penceresi açıkken sorulur
  let web=null,webU='';const webOn=()=>!!((window.SITE_CONFIG||{}).hesapUrl&&((window.SITE_CONFIG||{}).hesapLive||lsGet('dgHesapTest')==='1'));
- async function webSor(){if(!webOn()||!mod||!mod.user())return;const u=mod.user().uid;if(webU!==u){web=null;webU=u}webYaz();
-  try{const c=new AbortController(),z=setTimeout(()=>c.abort(),9e3),r=await fetch(SITE_CONFIG.hesapUrl,{method:'POST',body:new URLSearchParams({t:await mod.token()}),credentials:'omit',signal:c.signal});clearTimeout(z);const j=r.ok?await r.json():{hata:1};if(mod.user()&&mod.user().uid===u)web=j}catch(e){web={hata:1}}webYaz()}
+ async function webSor(){if(!webOn()||!mod||!mod.user())return;webT=Date.now();const u=mod.user().uid;if(webU!==u){web=null;webU=u}webYaz();
+  try{const c=new AbortController(),z=setTimeout(()=>c.abort(),9e3),r=await fetch(SITE_CONFIG.hesapUrl,{method:'POST',body:new URLSearchParams({t:await mod.token()}),credentials:'omit',signal:c.signal});clearTimeout(z);const j=r.ok?await r.json():{hata:1};if(mod.user()&&mod.user().uid===u){web=j;if(!j.hata){try{localStorage.setItem('dgUyeSor',u+' '+Date.now())}catch(e){}try{const d=await CP.uyeAc(u,j);if(d)yenile()}catch(e){}}}}catch(e){web={hata:1}}webYaz()}
+ // Premium açılınca ya da kapanınca: oyunun ortasında değil, ana ekran boşken yeniden açılır
+ let webT=0,yT=0;function yenile(){if(yT)return;yT=setInterval(()=>{const it=$('intro');if(document.hidden||!idle()||(it&&!it.hidden&&it.isConnected)||document.querySelector('.modal:not([hidden]):not(#mCl)')||(window.CR&&CR.on)||busy||busyGo)return;clearInterval(yT);save();location.reload()},1500)}
+ // günde bir kez (uygulama açılınca) sessizce sorulur
+ const webGun=()=>{if(!webOn()||!signed()||navigator.onLine===false||!mod||!mod.user()||Date.now()-webT<6e5)return;const[a,b]=(lsGet('dgUyeSor')||'').split(' ');if(a===mod.user().uid&&Date.now()-b<20*36e5)return;webSor()};
  function webYaz(){let p=$('clWeb');if(!webOn()||!signed()){if(p)p.hidden=true;return}if(!p){p=document.createElement('p');p.id='clWeb';p.setAttribute('role','status');p.style.cssText='margin:8px 0 12px;font-weight:700';$('clAt').insertAdjacentElement('afterend',p)}p.hidden=false;
   p.textContent=!web?T('deongi.com üyeliğin kontrol ediliyor…','홈페이지 회원 정보를 확인하고 있어요…'):web.hata?T('deongi.com üyeliğin şu an kontrol edilemedi.','지금은 홈페이지 회원 정보를 확인하지 못했어요.'):!web.uye?T('Bu hesapla deongi.com üyeliğin yok.','이 계정으로 가입한 홈페이지 회원이 없어요.'):'deongi.com: '+(web.tur==='ucretli'?T('Premium üye','프리미엄 회원')+(web.bitis?' · '+web.bitis.split('-').reverse().join('.'):''):T('Ücretsiz üye','무료 회원'))}
  var busyGo=0;$('clOk').onchange=()=>ui();
@@ -4285,9 +4307,9 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  $('bCloud').onclick=open;$('clClose').onclick=()=>{$('mCl').hidden=true};
  $('clGo').onclick=()=>lock($('clGo'),async()=>{const p=mod.signIn(S.lang);await p;mark(true);ui();webSor();await sync(true);renderHome();if(!err)msg(T('Hazır! Kaydın artık hesabında 🌱','완료! 이제 기록이 계정에 저장돼요 🌱'))});
  $('clNow').onclick=()=>lock($('clNow'),()=>sync(true));
- $('clBye').onclick=()=>lock($('clBye'),async()=>{await sync(true);if(err&&!confirm(T('Son ilerlemen hesaba kaydedilemedi. Yine de çıkılsın mı?','마지막 기록을 계정에 저장하지 못했어요. 그래도 로그아웃할까요?')))return;await mod.signOut();mark(false);at=0;msg(T('Çıkış yapıldı. Kaydın bu telefonda duruyor.','로그아웃했어요. 이 폰의 기록은 그대로 있어요.'))});
+ $('clBye').onclick=()=>lock($('clBye'),async()=>{await sync(true);if(err&&!confirm(T('Son ilerlemen hesaba kaydedilemedi. Yine de çıkılsın mı?','마지막 기록을 계정에 저장하지 못했어요. 그래도 로그아웃할까요?')))return;await mod.signOut();mark(false);at=0;if(CP.uyeSil())yenile();msg(T('Çıkış yapıldı. Kaydın bu telefonda duruyor.','로그아웃했어요. 이 폰의 기록은 그대로 있어요.'))});
  $('clDel').onclick=()=>{if(!confirm(T('Hesabın ve buluttaki kaydın kalıcı olarak silinecek. Bu telefondaki kayıt kalır. Silinsin mi?','계정과 서버에 저장된 기록이 완전히 삭제돼요. 이 폰의 기록은 남아요. 삭제할까요?')))return;
-  lock($('clDel'),async()=>{if(busy)await busy;mark(false);try{await mod.removeAccount()}catch(e){if(mod.user())mark(true);throw e}delete S.cu;delete S.cv;delete S.ch;save();at=0;msg(T('Hesabın ve buluttaki kaydın silindi.','계정과 저장된 기록을 삭제했어요.'))})};
+  lock($('clDel'),async()=>{if(busy)await busy;mark(false);try{await mod.removeAccount()}catch(e){if(mod.user())mark(true);throw e}if(CP.uyeSil())yenile();delete S.cu;delete S.cv;delete S.ch;save();at=0;msg(T('Hesabın ve buluttaki kaydın silindi.','계정과 저장된 기록을 삭제했어요.'))})};
  if(on()&&signed())setTimeout(()=>sync(),1500);
  // 로그인 권유: 기록이 있는 사람은 앱을 열 때, 새 사용자는 첫 게임을 마치고 홈에 돌아왔을 때. 최대 2번(7일 간격), 언제든 건너뛸 수 있다
  const AK=FL+'Ask',asked=()=>{try{return JSON.parse(lsGet(AK))||{n:0,t:0}}catch(e){return{n:0,t:0}}};
