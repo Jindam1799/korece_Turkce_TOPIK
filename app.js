@@ -2530,6 +2530,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.09','2026-12-26',{tr:['Meydan okuma bağlantısı artık deongi.com üzerinden uygulamayı açar'],ko:['친구 도전장 링크를 누르면 deongi.com을 거쳐 바로 앱이 열려요']},480],
 ['11.08','2026-12-26',{tr:['Yeni uygulama simgesi: mavi zeminde bıyıklı Deongi'],ko:['새 앱 아이콘: 파란 바탕의 콧수염 덩이']},479],
 ['11.07','2026-12-26',{tr:['Deongi artık Google Play\'de: paylaşım kartları ve bağlantılar mağaza sayfasını açar'],ko:['덩이가 구글 플레이에 나왔어요. 공유 카드와 링크를 누르면 스토어가 열려요']},478],
 ['11.06','2026-12-26',{tr:['Zıpla Deongi: yeni, neşeli Türk ezgisi ve her hareket için ses','Doğru cevapta hemen yükselirsin; yanlışta yol açılır ama dalga hızlanır, üst üste iki yanlışta dev dalga gelir'],ko:['덩이점프에 새로 만든 밝은 터키풍 음악과 동작마다 다른 효과음','맞히면 바로 솟아올라요. 틀려도 길은 열리지만 파도가 빨라지고, 연달아 두 번 틀리면 큰 파도가 와요']},477],
@@ -4106,13 +4107,15 @@ function chScore(st){const f=st.first||[];return {s:f.filter(x=>x.ok).length,q:f
 function renderChal(){const b=$('rChal'),c=$('rCh');b.hidden=true;c.hidden=true;chRound=null;
  if(deck||!state||!['normal','ch'].includes(state.kind)||!state.orig||state.orig.length<5)return;
  const me=chScore(state);chRound={...me,seed:state.seed,ids:state.orig.map(w=>w.id)};
- const full=me.q>=10&&me.q>=state.orig.length&&me.s===me.q;// tüm tur (en az 10 soru) eksiksiz ve hepsi doğrub.hidden=false;b.disabled=!full;b.classList.toggle('lock',!full);
+ const full=me.q>=10&&me.q>=state.orig.length&&me.s===me.q;// tüm tur (en az 10 soru) eksiksiz ve hepsi doğrub.hidden=false;b.disabled=!full;if(full)davetB();b.classList.toggle('lock',!full);
  b.textContent=!full?L2(`🔒 ${me.q}/${me.q} yaparsan arkadaşına meydan okuyabilirsin`,`🔒 ${me.q}문제를 모두 맞히면 도전장을 보낼 수 있어요`):state.ch?L2('⚔️ Rövanş için meydan oku','⚔️ 다시 도전장 보내기'):L2('⚔️ Arkadaşına meydan oku','⚔️ 친구에게 도전장 보내기');
  if(state.ch){const o=state.ch,win=me.s>o.s||(me.s===o.s&&me.t<o.t),tie=me.s===o.s&&me.t===o.t;
   c.hidden=false;c.innerHTML=`<div class="p"><b>${me.s}/${me.q}</b><small>${L2('Sen','나')} · ${me.t} ${L2('sn','초')}</small></div><span class="vs">VS</span><div class="p"><b>${o.s}/${o.q}</b><small>${esc(o.n||'?')} · ${o.t} ${L2('sn','초')}</small></div>`+
    `<div class="res">${tie?L2('Berabere! 🤝','무승부! 🤝'):win?L2('Kazandın! 🎉','이겼어요! 🎉'):L2('Bu sefer o kazandı. Rövanş? 💪','이번엔 졌어요. 다시 도전? 💪')}</div>`}}
+// 도전장 주소: deongi.com/oyna(앱 열기 화면). 홈페이지에 그 화면이 아직 없으면 웹앱 주소
+let davetP=null;function davetB(){return davetP||(davetP=new Promise(ok=>{const im=new Image(),t=setTimeout(()=>ok(URL0),2500);im.onload=()=>{clearTimeout(t);ok('https://deongi.com/oyna/')};im.onerror=()=>{clearTimeout(t);ok(URL0)};im.src='https://deongi.com/wp-content/themes/deongi/img/app-icon.webp'}))}
 $('rChal').onclick=async()=>{if(!chRound||chRound.s!==chRound.q)return;const b=$('rChal'),r=chRound;
- const pl={v:1,n:PN(),s:r.s,q:r.q,t:r.t,seed:r.seed,ids:r.ids},sh=chShort(pl),url=sh?URL0+'#c='+sh:URL0+'#ch='+await chEncode(pl);
+ const pl={v:1,n:PN(),s:r.s,q:r.q,t:r.t,seed:r.seed,ids:r.ids},sh=chShort(pl),B=await davetB(),url=sh?B+'#c='+sh:B+'#ch='+await chEncode(pl);
  const text=L2(`Deongi'de ${r.q} Korece kelimede ${r.s}/${r.q} yaptım (${r.t} sn). Aynı kelimelerle beni geçebilir misin? ⚔️`,`덩이에서 한국어 단어 ${r.q}문제 중 ${r.s}개 정답 (${r.t}초)! 같은 문제로 나를 이길 수 있을까? ⚔️`);
  if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+'\n'+url);const o=b.textContent;b.textContent=L2('✓ Bağlantı kopyalandı, arkadaşına gönder!','✓ 링크를 복사했어요. 친구에게 보내세요!');setTimeout(()=>{b.textContent=o},2600)}catch(e){}};
