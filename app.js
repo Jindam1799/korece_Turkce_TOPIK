@@ -2261,7 +2261,7 @@ $('lvBody').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b
 function renderSettings(){renderGoalChips();fbLabels();$('bMe').textContent=meLabel();try{$('rvSet').hidden=!(RV.unlocked||Object.keys(RV.items||{}).length)}catch(e){}
  $('sizeChips').innerHTML=[10,0].map(n=>`<button class="chip" data-size="${n}" aria-pressed="${n===S.size}">${n?n:t('sizeAll')+' · '+pool().length}</button>`).join('');
  $('bTimer').textContent=S.timer?t('timerOn'):t('timerOff');$('bTimer').setAttribute('aria-pressed',S.timer);
- $('gozH').textContent=L2('Göz yormayan ekran','눈 편한 화면');$('gozChips').innerHTML=[L2('Kapalı','끄기'),L2('Hafif','약하게'),L2('Orta','보통'),L2('Koyu','어둡게')].map((x,i)=>`<button type="button" class="chip${GOZ.get()===i?' on':''}" data-goz="${i}" aria-pressed="${GOZ.get()===i}">${x}</button>`).join('');
+ $('geceH').textContent=L2('Gece modu','밤 모드');$('geceChips').innerHTML=[['oto',L2('Otomatik (akşam)','자동 (저녁에)')],['gunduz',L2('Kapalı','끄기')],['gece',L2('Açık','켜기')]].map(x=>`<button type="button" class="chip${GECE.mod()===x[0]?' on':''}" data-gece="${x[0]}" aria-pressed="${GECE.mod()===x[0]}">${x[1]}</button>`).join('');
  $('bAuto').textContent=S.auto?t('autoOn'):t('autoOff');$('bSfx').textContent=S.sfx===false?t('sfxOff'):t('sfxOn');$('bAuto').setAttribute('aria-pressed',S.auto);
  $('bMusic').textContent=S.music?t('musicOn'):t('musicOff');$('bMusic').setAttribute('aria-pressed',S.music);$('vol').value=S.vol;
  $('bStache').textContent=S.stache?t('stacheOn'):t('stacheOff');$('bStache').setAttribute('aria-pressed',S.stache);
@@ -2273,7 +2273,7 @@ $('sizeChips').addEventListener('click',e=>{const b=e.target.closest('[data-size
 $('bTimer').onclick=()=>{S.timer=!S.timer;save();renderSettings()};
 $('bStache').onclick=()=>{S.stache=!S.stache;save();renderSettings();renderHome()};
 $('bAuto').onclick=()=>{S.auto=!S.auto;save();renderSettings()};
-$('gozChips').onclick=e=>{const b=e.target.closest('[data-goz]');if(!b)return;GOZ.set(+b.dataset.goz);renderSettings();const y=$('gozChips').querySelector('.on');if(y)y.focus()};
+$('geceChips').onclick=e=>{const b=e.target.closest('[data-gece]');if(!b)return;GECE.set(b.dataset.gece);renderSettings();const y=$('geceChips').querySelector('.on');if(y)y.focus()};
 $('bSfx').onclick=()=>{S.sfx=S.sfx===false;save();renderSettings();if(S.sfx)BGM.sfx('ok')};
 $('bTest').onclick=()=>speak('안녕하세요. 토픽 합격을 응원해요!',true);
 $('voiceSel').onchange=e=>{S.voice=e.target.value;save();pickVoice();speak('안녕하세요. 반가워요!',true)};
@@ -2554,7 +2554,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.22','2026-12-27',{tr:['Yeni: Göz yormayan ekran! Ayarlar → Genel bölümünden Hafif, Orta ya da Koyu seç'],ko:['새 기능: 눈 편한 화면! 설정 → 일반에서 약하게, 보통, 어둡게 가운데 골라요']},494],
+['11.23','2026-12-27',{tr:['Yeni: Gece modu! Akşam 7 ile sabah 7 arasında kendiliğinden açılır. Ayarlar → Genel bölümünden hep açık ya da kapalı yapabilirsin'],ko:['새 기능: 밤 모드! 저녁 7시부터 아침 7시까지 저절로 켜져요. 설정 → 일반에서 늘 켜거나 끌 수 있어요']},495],
 ['11.21','2026-12-26',{tr:['deongi.com Premium üyeleri için hazırlık: aynı Google hesabıyla girince Premium bölümler kendiliğinden açılacak','Gizlilik politikası güncellendi'],ko:['홈페이지 프리미엄 회원 준비: 같은 구글 계정으로 로그인하면 프리미엄이 저절로 열려요 (곧 시작)','개인정보처리방침을 고쳤어요']},493],
 ['11.20','2026-12-26',{tr:['Küçük iyileştirmeler'],ko:['작은 개선']},492],
 ['11.19','2026-12-26',{tr:['Kontrol modu artık parola istiyor (yalnızca editörler için)'],ko:['검수 모드에 비밀번호를 걸었어요 (편집자용)']},491],
