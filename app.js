@@ -2530,6 +2530,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.10','2026-12-26',{tr:['Açılış ekranı artık hep aynı mavi','Küçük ekranlarda dil bilgisi düğmesinin yazısı artık kesilmiyor'],ko:['로딩 화면이 언제나 같은 파란색','작은 화면에서 문법 단추의 글자가 잘리던 것을 고쳤어요']},481],
 ['11.09','2026-12-26',{tr:['Meydan okuma bağlantısı artık deongi.com üzerinden uygulamayı açar'],ko:['친구 도전장 링크를 누르면 deongi.com을 거쳐 바로 앱이 열려요']},480],
 ['11.08','2026-12-26',{tr:['Yeni uygulama simgesi: mavi zeminde bıyıklı Deongi'],ko:['새 앱 아이콘: 파란 바탕의 콧수염 덩이']},479],
 ['11.07','2026-12-26',{tr:['Deongi artık Google Play\'de: paylaşım kartları ve bağlantılar mağaza sayfasını açar'],ko:['덩이가 구글 플레이에 나왔어요. 공유 카드와 링크를 누르면 스토어가 열려요']},478],
