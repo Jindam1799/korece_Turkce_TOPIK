@@ -2535,6 +2535,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.17','2026-12-26',{tr:['Telefonun koyu modu uygulamanın renklerini bozmasın diye ayar güçlendirildi'],ko:['휴대폰 다크 모드가 앱 색을 바꾸지 않도록 설정을 더 단단히 했어요']},488],
 ['11.16','2026-12-26',{tr:['Yazı boyutu büyük telefonlarda açılış ekranının altındaki yazı artık kesilmiyor'],ko:['글씨를 크게 쓰는 휴대폰에서 첫 화면 아래 글이 잘리지 않아요']},487],
 ['11.15','2026-12-26',{tr:['Uygulama açılırken Deongi “안녕!” diyerek seni karşılıyor'],ko:['앱을 열면 덩이가 손을 흔들며 "안녕!" 하고 맞아 줘요']},486],
 ['11.14','2026-12-26',{tr:['15. seviyeden sonra büyümek artık daha uzun sürüyor. Şimdiki seviyen ve ilerleme çubuğun aynen kalır'],ko:['15레벨부터는 키우기가 더 어려워져요. 지금 레벨과 막대는 그대로예요']},485],
@@ -3794,7 +3795,7 @@ $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
 // lobi alt bilgisi: telif · sürüm · güncelleme tarihi (dokununca yenilikler)
-function renderFoot(){if(!NOTES.length)return;const tx=`<span>© 2026 JINDAM LANGUAGE LAB (WONJU)<i> ·</i></span> <span>v${NOTES[0][0]}${BUILD?` (v${BUILD})`:''} · ${NOTES[0][1].replace(/-/g,'.')}</span>`;for(const e of [$('hFoot'),document.querySelector('.icopy')])if(e)e.innerHTML=tx}
+function renderFoot(){if(!NOTES.length)return;const tx=`<span>© 2026 JINDAM LANGUAGE LAB (WONJU)<i> ·</i></span> <span>v${NOTES[0][0]}${BUILD?` (v${BUILD})`:''} · ${NOTES[0][1].replace(/-/g,'.')}${IS_SAMSUNG?' · Samsung':''}</span>`;for(const e of [$('hFoot'),document.querySelector('.icopy')])if(e)e.innerHTML=tx}
 renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // kaydırma, yakınlaştırma ve kopyalama engeli (yazı alanları hariç)
 {const ed=el=>el&&el.closest&&el.closest('input,textarea,select,[contenteditable]');
