@@ -2535,6 +2535,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.15','2026-12-26',{tr:['Uygulama açılırken Deongi “안녕!” diyerek seni karşılıyor'],ko:['앱을 열면 덩이가 손을 흔들며 "안녕!" 하고 맞아 줘요']},486],
 ['11.14','2026-12-26',{tr:['15. seviyeden sonra büyümek artık daha uzun sürüyor. Şimdiki seviyen ve ilerleme çubuğun aynen kalır'],ko:['15레벨부터는 키우기가 더 어려워져요. 지금 레벨과 막대는 그대로예요']},485],
 ['11.13','2026-12-26',{tr:['Deongi büyüse de ana sayfadaki oyun düğmeleri yerinde kalıyor','Kedi çok yüksek bitkilere artık tırmanmıyor','Küçük ekranlarda Deongi artık tam görünüyor'],ko:['덩이가 커져도 첫 화면의 게임 단추가 제자리에 있어요','고양이는 너무 높은 식물에는 올라가지 않아요','작은 화면에서도 덩이가 다 보여요']},484],
 ['11.12','2026-12-26',{tr:['Birkaç oyundan sonra Google Play’de değerlendirme hatırlatması (yalnızca Play uygulamasında, istersen “Daha sonra”)'],ko:['게임을 몇 판 하면 구글 플레이 평가를 부탁해요 (플레이 앱에서만, 「나중에」를 눌러도 돼요)']},483],
