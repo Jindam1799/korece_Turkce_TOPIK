@@ -2530,6 +2530,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.12','2026-12-26',{tr:['Birkaç oyundan sonra Google Play’de değerlendirme hatırlatması (yalnızca Play uygulamasında, istersen “Daha sonra”)'],ko:['게임을 몇 판 하면 구글 플레이 평가를 부탁해요 (플레이 앱에서만, 「나중에」를 눌러도 돼요)']},483],
 ['11.11','2026-12-26',{tr:['Paylaşım bağlantılarının hepsi artık Google Play ya da deongi.com'],ko:['공유 링크가 모두 구글 플레이나 deongi.com으로 가요']},482],
 ['11.10','2026-12-26',{tr:['Açılış ekranı artık hep aynı mavi','Küçük ekranlarda dil bilgisi düğmesinin yazısı artık kesilmiyor'],ko:['로딩 화면이 언제나 같은 파란색','작은 화면에서 문법 단추의 글자가 잘리던 것을 고쳤어요']},481],
 ['11.09','2026-12-26',{tr:['Meydan okuma bağlantısı artık deongi.com üzerinden uygulamayı açar'],ko:['친구 도전장 링크를 누르면 deongi.com을 거쳐 바로 앱이 열려요']},480],
@@ -4081,7 +4082,7 @@ function djOpen(){if(!$('djump').hidden)return;$('cheer').classList.remove('show
   unitName:k=>{const m=k.match(/^(.*?)\s*\((.*)\)\s*$/);return m?(S.lang==='ko'?m[1]:m[2]):k},weight:w=>{const m=S.mem[w.id];return(m?m.c*2-m.w:-1)+Math.random()*2},set:()=>S.dj,save,
   speak:t=>{try{speak(t,true)}catch(e){}},sfx:k=>{try{BGM.sfx(k)}catch(e){}},sesVar:()=>S.sfx!==false,vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,
   mark:(w,ok)=>{const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});if(ok)m.c++;else m.w++;attend();try{JR.word(w.id,ok)}catch(e){}if(ok){rqRight(w.id);gain(1)}else{addRetry(w.id);save()}},
-  done:m=>{try{JR.max('dj',m)}catch(e){}save()},magaza:()=>!!((window.SITE_CONFIG||{}).playLive&&(window.SITE_CONFIG||{}).storeUrl),link:djLink,qr:()=>qrMatrix(djLink()),quit:()=>{try{speechSynthesis.cancel()}catch(e){}if(djGec)return;djGec=1;const f=()=>{djGec=0;back()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}})}).catch(back)}
+  done:m=>{try{JR.max('dj',m)}catch(e){}save();try{PUAN.oyun()}catch(e){}},magaza:()=>!!((window.SITE_CONFIG||{}).playLive&&(window.SITE_CONFIG||{}).storeUrl),link:djLink,qr:()=>qrMatrix(djLink()),quit:()=>{try{speechSynthesis.cancel()}catch(e){}if(djGec)return;djGec=1;const f=()=>{djGec=0;back()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}})}).catch(back)}
 $('bCatG').addEventListener('click',e=>{e.stopPropagation();crEnter()});$('bCatG').addEventListener('pointerdown',e=>e.stopPropagation());
 $('bJump').addEventListener('click',e=>{e.stopPropagation();djEnter()});$('bJump').addEventListener('pointerdown',()=>djHazir(1));$('bJump').addEventListener('pointerdown',e=>e.stopPropagation());
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
@@ -4141,7 +4142,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
 
 
 // Android geri tuşu: önce açık pencereyi kapat, sonra ana sayfaya dön; ana sayfada iki kez basınca çık
-{const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mCl','clClose'],['mAsk','caNo'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
+{const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mCl','clClose'],['mPuan','puNo'],['mAsk','caNo'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
  const SCR=[['djump','djQn'],['catrun','crQuit'],['result','rHome'],['hman','hmQuit'],['daily','dqQuit'],['review','rvQuit'],['prog','pQuit'],['cards','cQuit'],['yaz','yQuit'],['game','bQuit'],['hlesson','hlBack'],['hangul','hBack']];
  const vis=id=>{const e=$(id);return e&&!e.hidden};
  function backStep(){
@@ -4283,4 +4284,26 @@ function DEONGI_UZUN(el,cb){ // 0.65초 동안 누르면 cb. 손가락이 움직
  el.addEventListener('contextmenu',function(e){e.preventDefault()});el.addEventListener('dragstart',function(e){e.preventDefault()});
  el.addEventListener('click',function(e){if(ok){ok=false;e.preventDefault();e.stopPropagation()}},true)}
 DEONGI_UZUN($('brandL'),()=>{try{BGM.sfx('ok')}catch(e){}DEONGI_BALON({a:L2('Sırrımı buldun!','비밀을 찾았네요!')})});
+// ---------- 구글 플레이 평가 부탁: 플레이에서 받은 앱에서만, 게임 5판 뒤 첫 화면으로 돌아왔을 때 ----------
+// 규칙: 만족도를 먼저 묻지 않고, 별점을 정해 주지 않고, 보상을 주지 않음. 「나중에」는 14일과 5판 뒤 한 번만 더. 시험: 주소 끝에 ?puan=1
+const PUAN=(()=>{const K='dgPuan',N=5,GUN=14*864e5,force=/[?&]puan=1/.test(location.search),C=window.SITE_CONFIG||{},url=C.storeUrl||'';
+ const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}},put=o=>{try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}};
+ const play=()=>{if(force)return true;try{return sessionStorage.getItem('twa')==='1'}catch(e){return false}};
+ const oyun=()=>{const o=get();if(o.ok)return;o.g=(o.g||0)+1;put(o)};
+ const ready=()=>{const o=get();if(!C.playLive||!url||!play()||o.ok||(o.n||0)>=2||(o.g||0)<N||navigator.onLine===false)return false;if(o.t&&Date.now()-o.t<GUN)return false;
+  try{const q=JSON.parse(localStorage.getItem('dgAskSeen')||'0');if(Date.now()-q<6e5)return false}catch(e){}return true};
+ let was=false,calm=0,arm=false,m=null;
+ const kapat=()=>{if(m)m.hidden=true};
+ const ac=()=>{const o=get();o.n=(o.n||0)+1;o.t=Date.now();o.g=0;if(!put(o))return;
+  if(!m){m=document.createElement('div');m.className='modal';m.id='mPuan';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','puT');(document.querySelector('.app')||document.body).appendChild(m);
+   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#puNo'))kapat();else if(e.target.closest('#puGo')){const q=get();q.ok=1;put(q);kapat();
+    const id=(url.match(/[?&]id=([\w.]+)/)||[])[1];if(id&&/Android/i.test(navigator.userAgent))location.href='intent://details?id='+id+'#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(url)+';end';else window.open(url,'_blank','noopener')}});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)kapat()})}
+  m.innerHTML=`<div class="box" tabindex="-1" style="text-align:center;word-break:keep-all;text-wrap:balance;outline:none"><img src="icons/icon-192.png?v=2" alt="" width="84" height="84" style="border-radius:20px;display:block;margin:2px auto 12px"><h2 id="puT">${L2('Deongi’yi Google Play’de değerlendir','구글 플레이에 평가를 남겨 주세요')}</h2><p style="margin:6px 0 14px">${L2('Düşünceni yazarsan uygulamayı ona göre geliştiririz.','의견을 남겨 주시면 앱을 고치는 데 큰 도움이 돼요.')}</p><button class="primary" id="puGo" type="button">${L2('Google Play’i aç','구글 플레이 열기')}</button><button class="secondary" id="puNo" type="button" style="margin-top:8px">${L2('Daha sonra','나중에')}</button></div>`;
+  $('cheer').classList.remove('show');m.hidden=false;m.firstChild.focus({preventScroll:true})};
+ setInterval(()=>{let bitti=false;try{bitti=!$('result').hidden||(CR.on&&!$('crOv').hidden&&CR.ovLast&&CR.ovLast[0]==='end')||!!(HM&&HM.done&&HM.show&&!HM.restored)}catch(e){}
+  if(bitti&&!was)oyun();was=bitti;if(bitti||$('home').hidden)arm=true;
+  if(!$('mAsk').hidden)try{localStorage.setItem('dgAskSeen',''+Date.now())}catch(e){}
+  if(!arm||document.hidden)return;if(!chReady()||(typeof chPending!=='undefined'&&chPending)){calm=0;return}if(++calm<5)return;calm=0;arm=false;if(ready())ac()},1000);
+ return{oyun,ac,get}})();
 }
