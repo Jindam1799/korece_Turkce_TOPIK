@@ -2535,6 +2535,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.16','2026-12-26',{tr:['Yazı boyutu büyük telefonlarda açılış ekranının altındaki yazı artık kesilmiyor'],ko:['글씨를 크게 쓰는 휴대폰에서 첫 화면 아래 글이 잘리지 않아요']},487],
 ['11.15','2026-12-26',{tr:['Uygulama açılırken Deongi “안녕!” diyerek seni karşılıyor'],ko:['앱을 열면 덩이가 손을 흔들며 "안녕!" 하고 맞아 줘요']},486],
 ['11.14','2026-12-26',{tr:['15. seviyeden sonra büyümek artık daha uzun sürüyor. Şimdiki seviyen ve ilerleme çubuğun aynen kalır'],ko:['15레벨부터는 키우기가 더 어려워져요. 지금 레벨과 막대는 그대로예요']},485],
 ['11.13','2026-12-26',{tr:['Deongi büyüse de ana sayfadaki oyun düğmeleri yerinde kalıyor','Kedi çok yüksek bitkilere artık tırmanmıyor','Küçük ekranlarda Deongi artık tam görünüyor'],ko:['덩이가 커져도 첫 화면의 게임 단추가 제자리에 있어요','고양이는 너무 높은 식물에는 올라가지 않아요','작은 화면에서도 덩이가 다 보여요']},484],
@@ -3793,7 +3794,7 @@ $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
 // lobi alt bilgisi: telif · sürüm · güncelleme tarihi (dokununca yenilikler)
-function renderFoot(){if(!NOTES.length)return;const tx=`© 2026 JINDAM LANGUAGE LAB (WONJU) · v${NOTES[0][0]}${BUILD?` (v${BUILD})`:''} · ${NOTES[0][1].replace(/-/g,'.')}`;const f=$('hFoot');if(f)f.textContent=tx;const ic=document.querySelector('.icopy');if(ic)ic.textContent=tx}
+function renderFoot(){if(!NOTES.length)return;const tx=`<span>© 2026 JINDAM LANGUAGE LAB (WONJU)<i> ·</i></span> <span>v${NOTES[0][0]}${BUILD?` (v${BUILD})`:''} · ${NOTES[0][1].replace(/-/g,'.')}</span>`;for(const e of [$('hFoot'),document.querySelector('.icopy')])if(e)e.innerHTML=tx}
 renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // kaydırma, yakınlaştırma ve kopyalama engeli (yazı alanları hariç)
 {const ed=el=>el&&el.closest&&el.closest('input,textarea,select,[contenteditable]');
@@ -4311,6 +4312,8 @@ const PUAN=(()=>{const K='dgPuan',N=5,GUN=14*864e5,force=/[?&]puan=1/.test(locat
  const ready=()=>{const o=get();if(!C.playLive||!url||!play()||o.ok||(o.n||0)>=2||(o.g||0)<N||navigator.onLine===false)return false;if(o.t&&Date.now()-o.t<GUN)return false;
   try{const q=JSON.parse(localStorage.getItem('dgAskSeen')||'0');if(Date.now()-q<6e5)return false}catch(e){}return true};
  let was=false,calm=0,arm=false,m=null;
+ let NAT=false;try{const v=+((location.search.match(/[?&]app=(\d+)/)||[])[1]||0);if(v)sessionStorage.setItem('dgApp',v);NAT=play()&&(v||+sessionStorage.getItem('dgApp')||0)>=100}catch(e){}
+ const nat=()=>{const o=get();o.n=(o.n||0)+1;o.t=Date.now();o.g=0;if(put(o))PUAN.git('intent://degerlendir#Intent;scheme=deongi;package=com.jindamlab.deongi;end')};
  const kapat=()=>{if(m)m.hidden=true};
  const ac=()=>{const o=get();o.n=(o.n||0)+1;o.t=Date.now();o.g=0;if(!put(o))return;
   if(!m){m=document.createElement('div');m.className='modal';m.id='mPuan';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','puT');(document.querySelector('.app')||document.body).appendChild(m);
@@ -4322,6 +4325,7 @@ const PUAN=(()=>{const K='dgPuan',N=5,GUN=14*864e5,force=/[?&]puan=1/.test(locat
  setInterval(()=>{let bitti=false;try{bitti=!$('result').hidden||(CR.on&&!$('crOv').hidden&&CR.ovLast&&CR.ovLast[0]==='end')||!!(HM&&HM.done&&HM.show&&!HM.restored)}catch(e){}
   if(bitti&&!was)oyun();was=bitti;if(bitti||$('home').hidden)arm=true;
   if(!$('mAsk').hidden)try{localStorage.setItem('dgAskSeen',''+Date.now())}catch(e){}
+  if(NAT){if(!arm||document.hidden||$('home').hidden||bitti||!$('mAsk').hidden)return;arm=false;if(ready()&&navigator.userActivation&&navigator.userActivation.isActive)nat();return} // yeni kurulum dosyası (app=100+): Google'ın kendi değerlendirme penceresi
   if(!arm||document.hidden)return;if(!chReady()||(typeof chPending!=='undefined'&&chPending)){calm=0;return}if(++calm<5)return;calm=0;arm=false;if(ready())ac()},1000);
- return{oyun,ac,get}})();
+ return{oyun,ac,get,git:u=>{location.href=u}}})();
 }
