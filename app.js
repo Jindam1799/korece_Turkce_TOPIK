@@ -158,7 +158,7 @@ S.retry=S.retry.filter(id=>BYID.has(id));if(!LEVELS.some(L=>L.id===S.lv))S.lv=LE
 function writeRec(o){const js=JSON.stringify(o);localStorage.setItem(SK,js);try{localStorage.setItem(SKR,String(o.rev))}catch(e){}try{localStorage.setItem(SK2,js)}catch(e){try{localStorage.removeItem(SK2)}catch(_){}}}
 // 다른 탭/앱에서 더 새로운 기록이 저장됐으면 가져온다
 function syncRec(){if((+lsGet(SKR)||0)<=S.rev)return false;const o=readRec();if(!o||(+o.rev||0)<=S.rev)return false;
- for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),o);if(!S.autoMig){S.auto=false;S.autoMig=1}S.retry=(S.retry||[]).filter(id=>BYID.has(id));
+ for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(S_DEF),o);xpGoc(S);if(!S.autoMig){S.auto=false;S.autoMig=1}S.retry=(S.retry||[]).filter(id=>BYID.has(id));
  for(const k of ['days','act'])if(!Array.isArray(S[k]))S[k]=[];S.rq=S.rq||{};S.tsec=+S.tsec||0;if(!S.since)S.since=dayNo();
  setTimeout(()=>{try{pickVoice();if(!$('home').hidden)renderHome()}catch(e){}},0);return true}
 const save=()=>{try{if(syncRec())return;S.rev++;writeRec(S);CL_soon()}catch(e){}};
@@ -434,7 +434,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 // ---------- seviye ----------
 const xp0=L=>{const n=L-1;return Math.round(.4*(100*n+25*n*(n-1)+10*n*(n-1)*(2*n-1)/6))};
 // Lv.10'dan sonra her seviye 2 kat ve giderek daha zor (2×, 2.25×, 2.5× …)
-const XPC={};const xpStart=L=>{if(L<=10)return xp0(L);if(XPC[L])return XPC[L];let s=xp0(10);for(let j=10;j<L;j++)s+=Math.round((xp0(j+1)-xp0(j))*(2+.25*(j-10)));return XPC[L]=s};
+// 15레벨부터는 여기에 2배, 2.15배, 2.3배 …를 더 곱함 (사용자 요청 2026-12-26)
+const xpEski=j=>Math.round((xp0(j+1)-xp0(j))*(2+.25*(j-10))),xpAra=j=>Math.round(xpEski(j)*(j<15?1:2+.15*(j-15)));
+// 이미 15레벨이 넘은 사람: 레벨과 막대의 비율을 그대로 새 기준으로 옮김 (기록마다 한 번)
+function xpGoc(o){if(!o||o.xpv)return o;const L=+o.level||1,x=+o.xp||0;if(L>=15||x>=xpStart(15)){let e=xpStart(15),l=15;while(x>=e+xpEski(l)){e+=xpEski(l);l++}const f=l>=L?Math.max(0,Math.min(.999,(x-e)/xpEski(l))):0;l=Math.max(l,L);o.level=l;o.xp=Math.round(xpStart(l)+f*xpAra(l))}o.xpv=1;return o}
+const XPC={};const xpStart=L=>{if(L<=10)return xp0(L);if(XPC[L])return XPC[L];let s=xp0(10);for(let j=10;j<L;j++)s+=xpAra(j);return XPC[L]=s};
 const levelOf=xp=>{let L=1;while(xp>=xpStart(L+1))L++;return L};
 function growthName(L=S.level){
  if(L===1)return t('seed');if(L===2||!S.pet)return t('sprout');
@@ -2531,6 +2535,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.14','2026-12-26',{tr:['15. seviyeden sonra büyümek artık daha uzun sürüyor. Şimdiki seviyen ve ilerleme çubuğun aynen kalır'],ko:['15레벨부터는 키우기가 더 어려워져요. 지금 레벨과 막대는 그대로예요']},485],
 ['11.13','2026-12-26',{tr:['Deongi büyüse de ana sayfadaki oyun düğmeleri yerinde kalıyor','Kedi çok yüksek bitkilere artık tırmanmıyor','Küçük ekranlarda Deongi artık tam görünüyor'],ko:['덩이가 커져도 첫 화면의 게임 단추가 제자리에 있어요','고양이는 너무 높은 식물에는 올라가지 않아요','작은 화면에서도 덩이가 다 보여요']},484],
 ['11.12','2026-12-26',{tr:['Birkaç oyundan sonra Google Play’de değerlendirme hatırlatması (yalnızca Play uygulamasında, istersen “Daha sonra”)'],ko:['게임을 몇 판 하면 구글 플레이 평가를 부탁해요 (플레이 앱에서만, 「나중에」를 눌러도 돼요)']},483],
 ['11.11','2026-12-26',{tr:['Paylaşım bağlantılarının hepsi artık Google Play ya da deongi.com'],ko:['공유 링크가 모두 구글 플레이나 deongi.com으로 가요']},482],
@@ -3230,7 +3235,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPro
 renderNotices();
 
 // ---------- başlat ----------
-S.level=Math.max(S.level,levelOf(S.xp));
+xpGoc(S);S.level=Math.max(S.level,levelOf(S.xp));
 applyLang();
 
 $('iScene').innerHTML=(DSC.istSVG0||DSC.istSVG)('auto');DSC.istFit($('iScene'));$('iMascot').innerHTML=art();try{INTRO_SCENE(DSC.istMode())}catch(e){}
@@ -4202,7 +4207,7 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  async function pack(o){const js=JSON.stringify(prog(o));if(typeof CompressionStream!=='undefined'&&typeof DecompressionStream!=='undefined')try{return'1'+b64(new Uint8Array(await new Response(new Blob([js]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()))}catch(e){}return'0'+js}
  async function unpack(t){if(t[0]==='0')return JSON.parse(t.slice(1));if(typeof DecompressionStream==='undefined')throw new Error('old-browser');return JSON.parse(await new Response(new Blob([un(t.slice(1))]).stream().pipeThrough(new DecompressionStream('deflate'))).text())}
  // iki cihazdaki kaydı birleştir: hiçbir ilerleme kaybolmaz, aynı kelime iki kez sayılmaz
- function merge(a,b){const[x,y]=(+b.xp||0)>(+a.xp||0)?[b,a]:[a,b],r={...y,...x},mx=k=>{r[k]=Math.max(+x[k]||0,+y[k]||0)};
+ function merge(a,b){a=xpGoc({...a});b=xpGoc({...b});const[x,y]=(+b.xp||0)>(+a.xp||0)?[b,a]:[a,b],r={...y,...x},mx=k=>{r[k]=Math.max(+x[k]||0,+y[k]||0)};
   ['xp','level','tsec','best','gqn','gqp','hmw'].forEach(mx);r.level=Math.max(1,r.level);
   r.mem={};for(const o of[y.mem||{},x.mem||{}])for(const k in o){const p=r.mem[k]||{c:0,w:0};r.mem[k]={...p,...o[k],c:Math.max(p.c||0,o[k].c||0),w:Math.max(p.w||0,o[k].w||0)}}
   for(const n of['a0','sy'])if(x[n]||y[n]){const p=x[n],q=y[n];r[n]={...q,...p};for(const k in q||{})if(p&&typeof p[k]==='number'&&typeof q[k]==='number')r[n][k]=Math.max(p[k],q[k])}
