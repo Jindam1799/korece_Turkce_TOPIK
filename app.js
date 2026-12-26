@@ -2405,15 +2405,15 @@ function rvStore(st){const w=rvList[rvI];if(!w)return;const v=rvRead();
  RV.items[w.id]=rec;delete RV.drafts[w.id];RV.updated=new Date().toISOString();rvSave()}
 function rvGo(d){rvBuild();rvI=Math.max(0,Math.min(rvList.length-1,rvI+d));rvRender();$('rvCard').scrollTop=0}
 // Kontrol modu parolası: burada yalnızca özeti (hash) durur. Doğru parola bu telefonda bir kez sorulur.
-const EDK={s:'ehHLE1Gj9HCQGGO1j/CvCQ==',h:'YE0wZLRvw2YeiIFTTXV0Aew4Bs1r8fS2Pgp7yARIedc='};let edM=null;
+const EDK={s:'Qq9XzR3x5+0eniBLHBRHEw==',h:'8fbkU7aCnYKEd5QIRGZs5Zcj3VE7wIPzjA+EU6SLLFU='};let edM=null;
 function edKapi(go){try{if(localStorage.getItem('dgEd')===EDK.h.slice(0,16)){go();return}}catch(e){}
  if(edM)edM.remove();const m=edM=document.createElement('div');m.className='modal';m.id='mEd';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','edT');
  m.innerHTML=`<div class="box" style="text-align:center"><h2 id="edT">${L2('Kontrol modu','검수 모드')}</h2><p id="edD" style="margin:4px 0 14px;word-break:keep-all">${L2('Bu bölüm yalnızca editörler için. Lütfen parolayı yaz.','편집자만 쓰는 곳이에요. 비밀번호를 넣어 주세요.')}</p><form id="edF"><div class="field"><input id="edI" type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24" aria-label="${L2('Parola','비밀번호')}" aria-describedby="edE" style="text-align:center;letter-spacing:1px"></div><p id="edE" role="alert" style="min-height:1.4em;margin:8px 0;color:#b4231b;font-weight:700"></p><button class="primary" id="edGo" type="submit" style="width:100%">${L2('Aç','열기')}</button><button class="secondary" id="edNo" type="button" style="width:100%;margin-top:10px">${L2('Vazgeç','닫기')}</button></form></div>`;
  (document.querySelector('.app')||document.body).appendChild(m);
  const kapat=()=>{m.remove();if(edM===m)edM=null;if(/^#(kontrol|gramkontrol|metin)$/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
  m.querySelector('#edNo').onclick=kapat;m.onclick=e=>{if(e.target===m)kapat()};m.onkeydown=e=>{if(e.key==='Escape')kapat()};
- m.querySelector('#edF').onsubmit=async e=>{e.preventDefault();const b=m.querySelector('#edGo'),er=m.querySelector('#edE'),v=m.querySelector('#edI').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(!v||b.disabled)return;b.disabled=true;er.textContent='';
-  try{const u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveBits']),r=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u(EDK.s),iterations:300000},k,256));
+ m.querySelector('#edF').onsubmit=async e=>{e.preventDefault();const b=m.querySelector('#edGo'),er=m.querySelector('#edE'),v=m.querySelector('#edI').value.trim();if(!v||b.disabled)return;b.disabled=true;er.textContent='';
+  try{const u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveBits']),r=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u(EDK.s),iterations:600000},k,256));
    if(btoa(String.fromCharCode(...r))===EDK.h){try{localStorage.setItem('dgEd',EDK.h.slice(0,16))}catch(e){}m.remove();edM=null;go();return}
    er.textContent=L2('Parola doğru değil.','비밀번호가 달라요.')}catch(e){er.textContent=L2('Bir sorun oldu, tekrar dene.','문제가 생겼어요. 다시 해 보세요.')}
   b.disabled=false;m.querySelector('#edI').select()};
@@ -2552,7 +2552,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.19','2026-12-26',{tr:['Kontrol modu artık parola istiyor (yalnızca editörler için)'],ko:['검수 모드에 비밀번호를 걸었어요 (편집자용)']},490],
+['11.19','2026-12-26',{tr:['Kontrol modu artık parola istiyor (yalnızca editörler için)'],ko:['검수 모드에 비밀번호를 걸었어요 (편집자용)']},491],
 ['11.18','2026-12-26',{tr:['Ayarlar > Hesap: düğmeler ve boşluklar düzenlendi'],ko:['설정 > 계정: 단추와 여백을 깔끔하게 다듬었어요']},489],
 ['11.17','2026-12-26',{tr:['Telefonun koyu modu uygulamanın renklerini bozmasın diye ayar güçlendirildi'],ko:['휴대폰 다크 모드가 앱 색을 바꾸지 않도록 설정을 더 단단히 했어요']},488],
 ['11.16','2026-12-26',{tr:['Yazı boyutu büyük telefonlarda açılış ekranının altındaki yazı artık kesilmiyor'],ko:['글씨를 크게 쓰는 휴대폰에서 첫 화면 아래 글이 잘리지 않아요']},487],
