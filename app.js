@@ -2530,6 +2530,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.08','2026-12-26',{tr:['Yeni uygulama simgesi: mavi zeminde bıyıklı Deongi'],ko:['새 앱 아이콘: 파란 바탕의 콧수염 덩이']},479],
 ['11.07','2026-12-26',{tr:['Deongi artık Google Play\'de: paylaşım kartları ve bağlantılar mağaza sayfasını açar'],ko:['덩이가 구글 플레이에 나왔어요. 공유 카드와 링크를 누르면 스토어가 열려요']},478],
 ['11.06','2026-12-26',{tr:['Zıpla Deongi: yeni, neşeli Türk ezgisi ve her hareket için ses','Doğru cevapta hemen yükselirsin; yanlışta yol açılır ama dalga hızlanır, üst üste iki yanlışta dev dalga gelir'],ko:['덩이점프에 새로 만든 밝은 터키풍 음악과 동작마다 다른 효과음','맞히면 바로 솟아올라요. 틀려도 길은 열리지만 파도가 빨라지고, 연달아 두 번 틀리면 큰 파도가 와요']},477],
 ['11.05','2026-12-26',{tr:['Zıpla Deongi artık hemen açılır: resimler önceden hazırlanır ve yumuşakça belirir','Zıpla Deongi soruları artık üstte, şıklar yan yana: zıplarken yanlışlıkla cevap seçilmez','Zıpla Deongi’ye girerken ve çıkarken geçiş efekti'],ko:['덩이점프가 바로 열려요. 그림을 미리 준비해 두고 부드럽게 나타나요','덩이점프 문제가 위쪽에 가로로 나와요. 점프하던 손가락이 답을 누르지 않아요','덩이점프도 들어가고 나올 때 화면 전환 효과가 나와요']},476],
@@ -3202,7 +3203,7 @@ if(inApp&&!standalone&&(isAndroid||/KAKAOTALK/i.test(ua))){
  let twa=false,hide=0;try{if(/^android-app:\/\//.test(document.referrer))sessionStorage.setItem('twa','1');twa=sessionStorage.getItem('twa')==='1';hide=+localStorage.getItem('playBarHide')||0}catch(e){}
  if(isAndroid&&!standalone&&!twa&&!inApp&&(live||force)&&(force||Date.now()>hide)){
   const ko=S.lang==='ko',bar=document.createElement('div');bar.className='playbar';bar.setAttribute('translate','no');
-  bar.innerHTML=`<img src="icons/icon-192.png" alt=""><div class="pbt"><b>${ko?'덩이 앱이 나왔어요!':'Deongi uygulaması çıktı!'}</b></div><a class="pbgo" href="https://play.google.com/store/apps/details?id=${PLAY_ID}&referrer=utm_source%3Dweb_bar" target="_blank" rel="noopener">▶ Google Play</a><button class="pbx" type="button" aria-label="${ko?'닫기':'Kapat'}">✕</button>`;
+  bar.innerHTML=`<img src="icons/icon-192.png?v=2" alt=""><div class="pbt"><b>${ko?'덩이 앱이 나왔어요!':'Deongi uygulaması çıktı!'}</b></div><a class="pbgo" href="https://play.google.com/store/apps/details?id=${PLAY_ID}&referrer=utm_source%3Dweb_bar" target="_blank" rel="noopener">▶ Google Play</a><button class="pbx" type="button" aria-label="${ko?'닫기':'Kapat'}">✕</button>`;
   // yalnızca giriş ekranında (ana sayfa düğmelerini kapatmasın); dokunuş giriş ekranını kapatmasın
   const host=$('intro');if(host&&!host.hidden){host.appendChild(bar);bar.addEventListener('click',e=>e.stopPropagation());requestAnimationFrame(()=>bar.classList.add('on'))}
   bar.querySelector('.pbx').onclick=()=>{bar.classList.remove('on');setTimeout(()=>bar.remove(),300);try{localStorage.setItem('playBarHide',String(Date.now()+7*864e5))}catch(e){}};
