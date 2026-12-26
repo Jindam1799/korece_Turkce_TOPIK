@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
   // Google Play'de herkese açık yayın başlayınca true yapın: Android'de web'den açanlara "Google Play'de indir" çubuğu görünür
   // 공유 카드 QR/링크: playLive:true 이고 storeUrl 이 있으면 Google Play 페이지로, 아니면 웹에서 고양이 게임 바로 시작(#cat)
   storeUrl: 'https://play.google.com/store/apps/details?id=com.jindamlab.deongi',
-  playLive: false,
+  playLive: true,
   // 지붕 고양이: true = 하루 1판 무료(그다음은 광고 보고 한 판 더). 테스트 중에는 false (무제한)
   catDaily: false,
   // AI 음성(선희·지민·인준) mp3 주소. 비워 두면 선택지가 보이지 않아요. 주소에 /audio/ 가 들어가야 해요
