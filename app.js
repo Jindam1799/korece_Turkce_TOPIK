@@ -82,7 +82,7 @@ tr:{sub:'Korece öğren · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekl
  how1:'Korece kelimeyi gör, dört seçenekten Türkçe anlamını seç.',how2:'Doğru cevaptan sonra eş kelime bonusuna katıl. Çevirmeli kartlarla da çalışabilirsin.',how3:'Her doğru cevap besin verir; bitki arkadaşın büyür.',
  namePh:'Bitki arkadaşının adı (isteğe bağlı)',nmTitle:'Bitki arkadaşına isim ver',nmSub:'İstediğin zaman değiştirebilirsin. Boş bırakırsan adı 덩이 olur.',nmSave:'Kaydet',nmCancel:'Vazgeç',nmHint:'Dokun, isim ver!',nmEdit:'İsmi değiştir',chromeTxt:'Bir uygulamanın içindeki tarayıcıdasın. Sesli okuma için Chrome\'da açman daha iyi olur.',openChrome:'Chrome\'da aç',copy:'Kopyala',copied:'Kopyalandı ✓',
  rights:'Tüm hakları saklıdır.',biz:'İş birliği',
- credit:'Oyun yapımı ve tasarımı: JINDAM LANGUAGE LAB (WONJU) · Kontrol ve düzeltme: Aslıhan Erdoğan',
+ credit:'Oyun yapımı ve tasarımı: JINDAM LANGUAGE LAB (WONJU)\nKontrol ve düzeltme: Aslıhan Erdoğan',
  settings:'Ayarlar',lang:'Dil',roundSize:'Bir turdaki kelime',sizeAll:'Tümü',sound:'Ses',sfxOn:'Efekt sesleri: Açık',sfxOff:'Efekt sesleri: Kapalı',autoOn:'Kelimeyi otomatik oku: Açık',autoOff:'Kelimeyi otomatik oku: Kapalı',test:'Sesi dene',voiceH:'Ses seçimi',vAuto:'Otomatik (kadın sesi)',vGT:'Google Çeviri sesi (kadın · internet)',vMale:'Erkek sesi',vLow1:'Biraz kalın ses',vLow2:'Kalın ses',vHQ:'gelişmiş',vHQ2:'premium',vOnline:'çevrimiçi',noVoice:'Bu tarayıcıda Korece ses bulunamadı. Chrome\'da Google 한국의 sesini kullanabilirsin.',speedH:'Okuma hızı',rSlow2:'Çok yavaş',rSlow:'Yavaş',rNorm:'Normal',name:'Bitki arkadaşının adı',
  look:'Görünüm',guideH:'Tanıtım',guideBtn:'Tanıtımı tekrar izle',onbHBtn:'Deongi ile 3 dakikada Hangıl okuma',onbPBtn:'Seviyeyi ve hedefi değiştir',stGen:'Genel',stStudy:'Çalışma',stSound:'Ses',stAcc:'Hesap',replayH:'Tekrar izle',stacheOn:'Bıyık: Var',stacheOff:'Bıyık: Yok',
  reset:'İlerlemeyi sıfırla',resetSure:'Emin misin? Tekrar dokun',msg:'Mesaj',settingsA:'Ayarlar',quit:'Çık',listen:'Dinle',
@@ -128,7 +128,7 @@ ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면�
  how1:'한국어 단어를 보고 네 개의 보기에서 튀르키예어 뜻을 골라요.',how2:'맞히면 짝꿍어휘 보너스에 도전해요. 카드 뒤집기로도 공부할 수 있어요.',how3:'맞힐 때마다 양분이 쌓여 식물 친구가 자라요.',
  namePh:'식물 친구 이름 (선택)',nmTitle:'식물 친구 이름 짓기',nmSub:'언제든지 다시 바꿀 수 있어요. 비워 두면 「덩이」가 돼요.',nmSave:'저장',nmCancel:'취소',nmHint:'눌러서 이름 짓기!',nmEdit:'이름 바꾸기',chromeTxt:'앱 안의 브라우저에서는 음성이 안 나올 수 있어요. Chrome에서 여는 게 좋아요.',openChrome:'Chrome에서 열기',copy:'복사',copied:'복사됨 ✓',
  rights:'All rights reserved.',biz:'비즈니스 협업',
- credit:'게임 제작 및 기획: JINDAM LANGUAGE LAB (WONJU) · 검수 및 교정: Aslıhan Erdoğan',
+ credit:'게임 제작 및 기획: JINDAM LANGUAGE LAB (WONJU)\n검수 및 교정: Aslıhan Erdoğan',
  settings:'설정',lang:'언어',roundSize:'한 판 단어 수',sizeAll:'전체',sound:'소리',sfxOn:'효과음: 켜짐',sfxOff:'효과음: 꺼짐',autoOn:'단어 자동 읽기: 켜짐',autoOff:'단어 자동 읽기: 꺼짐',test:'소리 들어 보기',voiceH:'목소리 선택',vAuto:'자동 (여성 목소리)',vGT:'구글 번역 목소리 (여성 · 인터넷)',vMale:'남자 목소리',vLow1:'조금 낮은 목소리',vLow2:'낮은 목소리',vHQ:'고음질',vHQ2:'프리미엄',vOnline:'온라인',noVoice:'이 브라우저에는 한국어 음성이 없어요. Chrome의 Google 한국의 음성을 쓸 수 있어요.',speedH:'읽기 속도',rSlow2:'아주 느리게',rSlow:'느리게',rNorm:'보통',name:'식물 친구 이름',
  look:'꾸미기',guideH:'소개',guideBtn:'소개 다시 보기',onbHBtn:'덩이와 3분 한글',onbPBtn:'레벨과 목표 바꾸기',stGen:'일반',stStudy:'공부',stSound:'소리',stAcc:'계정',replayH:'다시 보기',stacheOn:'콧수염: 있음',stacheOff:'콧수염: 없음',
  reset:'기록 초기화',resetSure:'정말요? 한 번 더 누르세요',msg:'메시지',quit:'그만하기',listen:'듣기',
@@ -2535,6 +2535,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.18','2026-12-26',{tr:['Ayarlar > Hesap: düğmeler ve boşluklar düzenlendi'],ko:['설정 > 계정: 단추와 여백을 깔끔하게 다듬었어요']},489],
 ['11.17','2026-12-26',{tr:['Telefonun koyu modu uygulamanın renklerini bozmasın diye ayar güçlendirildi'],ko:['휴대폰 다크 모드가 앱 색을 바꾸지 않도록 설정을 더 단단히 했어요']},488],
 ['11.16','2026-12-26',{tr:['Yazı boyutu büyük telefonlarda açılış ekranının altındaki yazı artık kesilmiyor'],ko:['글씨를 크게 쓰는 휴대폰에서 첫 화면 아래 글이 잘리지 않아요']},487],
 ['11.15','2026-12-26',{tr:['Uygulama açılırken Deongi “안녕!” diyerek seni karşılıyor'],ko:['앱을 열면 덩이가 손을 흔들며 "안녕!" 하고 맞아 줘요']},486],
