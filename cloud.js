@@ -9,6 +9,8 @@ const prov=()=>{const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt
 await auth.authStateReady();
 export const user=()=>auth.currentUser;
 export async function signIn(lang){auth.languageCode=lang||'tr';return(await A.signInWithPopup(auth,prov())).user}
+// deongi.com üyeliğini sormak için Google imzalı kısa süreli kanıt
+export const token=()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject(new Error('signed-out'));
 export const signOut=()=>A.signOut(auth);
 // decide(cloud|null) → 저장할 {v,rev,xp,level,data} 또는 null(저장 안 함). 다른 기기와 동시에 저장해도 겹쳐 쓰지 않는다
 export async function tx(game,decide){const u=auth.currentUser;if(!u)throw new Error('signed-out');

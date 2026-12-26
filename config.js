@@ -24,6 +24,9 @@ window.SITE_CONFIG = {
   aiVoiceAdd: ['audio/x1'],   // yeni eklenen cümlelerin sesi (tools/make_audio_add.py)
   // Google 로그인 기록 저장: true로 바꾸면 모두에게 보여요. 그 전에는 주소 뒤에 ?cloud=1을 붙여 연 브라우저에서만 보여요
   cloudLive: true,
+  // 홈페이지 회원과 잇기: true면 로그인한 사람의 계정 창에 deongi.com 회원 등급이 보여요. 그 전에는 주소 뒤에 ?hesap=1을 붙여 연 브라우저에서만
+  hesapLive: false,
+  hesapUrl: 'https://deongi.com/wp-json/deongi/v1/uyelik',
   // 광고: live:true로 바꾸기 전에는 아무것도 안 보여요. 켤 때는 Play Console '광고 포함'도 '예'로 바꾸세요
   //  provider: 'h5'(웹·지금 Play 앱, AdSense client 필요) 또는 'admob'(Capacitor 앱, 광고 단위 ID 필요)
   //  every: 몇 판마다 1번(1=매판) · dailyCap: 하루 최대(0=제한 없음) · graceDays: 처음 며칠은 없음 · minGapSec: 최소 간격(초) · testMode: 시험 광고

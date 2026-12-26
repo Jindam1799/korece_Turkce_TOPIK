@@ -2552,6 +2552,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.20','2026-12-26',{tr:['Küçük iyileştirmeler'],ko:['작은 개선']},492],
 ['11.19','2026-12-26',{tr:['Kontrol modu artık parola istiyor (yalnızca editörler için)'],ko:['검수 모드에 비밀번호를 걸었어요 (편집자용)']},491],
 ['11.18','2026-12-26',{tr:['Ayarlar > Hesap: düğmeler ve boşluklar düzenlendi'],ko:['설정 > 계정: 단추와 여백을 깔끔하게 다듬었어요']},489],
 ['11.17','2026-12-26',{tr:['Telefonun koyu modu uygulamanın renklerini bozmasın diye ayar güçlendirildi'],ko:['휴대폰 다크 모드가 앱 색을 바꾸지 않도록 설정을 더 단단히 했어요']},488],
@@ -4218,7 +4219,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
 // ---------- Google hesabı ile kayıt (isteğe bağlı) · Google 로그인 기록 저장 ----------
 // config.js → cloudLive:true olana kadar gizli. Denemek için adrese ?cloud=1 (kapatmak için ?cloud=0) eklenir; o tarayıcıda kalır.
 const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
- try{const m=location.search.match(/[?&]cloud=([01])/);if(m)localStorage.setItem(FL+'Test',m[1])}catch(e){}
+ try{const m=location.search.match(/[?&]cloud=([01])/);if(m)localStorage.setItem(FL+'Test',m[1]);const h=location.search.match(/[?&]hesap=([01])/);if(h)localStorage.setItem('dgHesapTest',h[1])}catch(e){}
  const on=()=>!!(window.SITE_CONFIG&&SITE_CONFIG.cloudLive)||lsGet(FL+'Test')==='1',signed=()=>lsGet(FL)==='1',mark=v=>{try{v?localStorage.setItem(FL,'1'):localStorage.removeItem(FL)}catch(e){}};
  // cihaza özel ayarlar ve eşitleme bilgileri buluta karışmaz
  const LOC=['voice','vol','music','rate','sfx','auto','lang','timer','size','lv','unit','gdMute','a0tab','gnMode','gnV','gnC','goal'],META=['rev','cu','cv','ch','noRest'];
@@ -4265,18 +4266,24 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  addEventListener('online',()=>{if(signed())sync()});
  const say=e=>{const c=String(e&&(e.code||e.message)||e);return/popup-closed|cancelled-popup|user-cancelled/.test(c)?T('Giriş tamamlanmadı.','로그인을 마치지 않았어요.'):/popup-blocked/.test(c)?T('Giriş penceresi engellendi. Tekrar dene.','로그인 창이 막혔어요. 다시 눌러 주세요.'):/network|fetch|import/i.test(c)?T('İnternet bağlantını kontrol et.','인터넷 연결을 확인해 주세요.'):T('Bir sorun oluştu: ','문제가 생겼어요: ')+c.slice(0,60)};
  function chip(){$('clSet').hidden=!on();$('clH').textContent=T('Hesap','계정');$('bCloud').textContent=signed()?T('☁️ Google hesabına kaydediliyor','☁️ Google 계정에 저장 중'):T('☁️ Google ile kaydet','☁️ Google로 기록 저장')}
- function ui(){chip();if($('mCl').hidden)return;const u=mod&&mod.user(),s=signed();
+ function ui(){chip();if($('mCl').hidden)return;webYaz();const u=mod&&mod.user(),s=signed();
   $('clT').textContent=T('Google ile kaydet','Google로 기록 저장');$('clOut').hidden=s;$('clIn').hidden=!s;
   $('clP').innerHTML=T('Giriş yaparsan kaydın Google hesabına bağlanır. Telefon değiştirsen de kaldığın yerden devam edersin.','로그인하면 기록이 Google 계정에 저장돼요. 폰을 바꿔도 이어서 할 수 있어요.');
   $('clL').innerHTML=T('<li>Bu telefondaki kaydın silinmez, hesabınla birleşir.</li><li>Google\'dan adın, e-postan ve profil fotoğrafı bağlantın alınır; yalnızca giriş için kullanılır.</li><li>Öğrenme kaydın <b>Almanya\'daki</b> Google Firebase sunucusunda saklanır.</li><li>İstediğin zaman hesabını ve kaydını silebilirsin.</li><li>18 yaşından küçüksen velinden izin al.</li>','<li>이 폰의 기록은 지워지지 않고 계정 기록과 합쳐져요.</li><li>Google에서 이름, 이메일, 프로필 사진 주소를 받고 로그인에만 써요.</li><li>학습 기록은 <b>독일에 있는</b> Google Firebase 서버에 저장돼요.</li><li>언제든지 계정과 기록을 지울 수 있어요.</li><li>18세 미만이면 보호자에게 허락을 받아 주세요.</li>');
   $('clGo').textContent=T('Google ile devam et','Google로 계속하기');$('clOkT').textContent=T('Gizlilik Politikası\'nı okudum. Adımın, e-postamın ve öğrenme kaydımın Almanya\'daki sunucuda saklanmasına açıkça rıza veriyorum.','개인정보처리방침을 읽었고, 내 이름·이메일·학습 기록이 독일 서버에 저장되는 것에 동의해요.');if(!busyGo)$('clGo').disabled=!mod||!$('clOk').checked;$('clPriv').textContent=T('Gizlilik Politikası','개인정보처리방침');
   $('clWho').textContent=u?u.email||'':'';$('clAt').textContent=err?T('Son kayıt başarısız. Tekrar denenecek.','마지막 저장에 실패했어요. 다시 시도할게요.')+' ('+err.slice(0,40)+')':at?T('Kaydedildi ✓ ','저장했어요 ✓ ')+new Date(at).toLocaleTimeString(S.lang==='ko'?'ko-KR':'tr-TR',{hour:'2-digit',minute:'2-digit'}):T('Kaydediliyor…','저장하는 중…');
   $('clNow').textContent=T('Şimdi kaydet','지금 저장');$('clBye').textContent=T('Çıkış yap','로그아웃');$('clDel').textContent=T('Hesabı ve buluttaki kaydı sil','계정과 저장된 기록 삭제');$('clClose').textContent=T('Kapat','닫기')}
+ // deongi.com üyeliği: aynı Google hesabı → web sitesindeki üyelik türü. Yalnızca hesap penceresi açıkken sorulur
+ let web=null,webU='';const webOn=()=>!!((window.SITE_CONFIG||{}).hesapUrl&&((window.SITE_CONFIG||{}).hesapLive||lsGet('dgHesapTest')==='1'));
+ async function webSor(){if(!webOn()||!mod||!mod.user())return;const u=mod.user().uid;if(webU!==u){web=null;webU=u}webYaz();
+  try{const c=new AbortController(),z=setTimeout(()=>c.abort(),9e3),r=await fetch(SITE_CONFIG.hesapUrl,{method:'POST',body:new URLSearchParams({t:await mod.token()}),credentials:'omit',signal:c.signal});clearTimeout(z);const j=r.ok?await r.json():{hata:1};if(mod.user()&&mod.user().uid===u)web=j}catch(e){web={hata:1}}webYaz()}
+ function webYaz(){let p=$('clWeb');if(!webOn()||!signed()){if(p)p.hidden=true;return}if(!p){p=document.createElement('p');p.id='clWeb';p.setAttribute('role','status');p.style.cssText='margin:8px 0 12px;font-weight:700';$('clAt').insertAdjacentElement('afterend',p)}p.hidden=false;
+  p.textContent=!web?T('deongi.com üyeliğin kontrol ediliyor…','홈페이지 회원 정보를 확인하고 있어요…'):web.hata?T('deongi.com üyeliğin şu an kontrol edilemedi.','지금은 홈페이지 회원 정보를 확인하지 못했어요.'):!web.uye?T('Bu hesapla deongi.com üyeliğin yok.','이 계정으로 가입한 홈페이지 회원이 없어요.'):'deongi.com: '+(web.tur==='ucretli'?T('Premium üye','프리미엄 회원')+(web.bitis?' · '+web.bitis.split('-').reverse().join('.'):''):T('Ücretsiz üye','무료 회원'))}
  var busyGo=0;$('clOk').onchange=()=>ui();
  const msg=t=>{$('clMsg').textContent=t||''},lock=async(b,f)=>{if(b.disabled)return;b.disabled=true;b.classList.add('bekle');if(b.id==='clGo')busyGo=1;msg('');try{await f()}catch(e){msg(say(e))}finally{b.disabled=!1;b.classList.remove('bekle');busyGo=0;ui()}};
- function open(){$('mCl').hidden=false;msg('');$('clOk').checked=false;ui();load().then(()=>{ui();if(signed())sync();ui()}).catch(e=>msg(say(e)))}
+ function open(){$('mCl').hidden=false;msg('');$('clOk').checked=false;ui();load().then(()=>{ui();if(signed()){sync();webSor()}ui()}).catch(e=>msg(say(e)))}
  $('bCloud').onclick=open;$('clClose').onclick=()=>{$('mCl').hidden=true};
- $('clGo').onclick=()=>lock($('clGo'),async()=>{const p=mod.signIn(S.lang);await p;mark(true);ui();await sync(true);renderHome();if(!err)msg(T('Hazır! Kaydın artık hesabında 🌱','완료! 이제 기록이 계정에 저장돼요 🌱'))});
+ $('clGo').onclick=()=>lock($('clGo'),async()=>{const p=mod.signIn(S.lang);await p;mark(true);ui();webSor();await sync(true);renderHome();if(!err)msg(T('Hazır! Kaydın artık hesabında 🌱','완료! 이제 기록이 계정에 저장돼요 🌱'))});
  $('clNow').onclick=()=>lock($('clNow'),()=>sync(true));
  $('clBye').onclick=()=>lock($('clBye'),async()=>{await sync(true);if(err&&!confirm(T('Son ilerlemen hesaba kaydedilemedi. Yine de çıkılsın mı?','마지막 기록을 계정에 저장하지 못했어요. 그래도 로그아웃할까요?')))return;await mod.signOut();mark(false);at=0;msg(T('Çıkış yapıldı. Kaydın bu telefonda duruyor.','로그아웃했어요. 이 폰의 기록은 그대로 있어요.'))});
  $('clDel').onclick=()=>{if(!confirm(T('Hesabın ve buluttaki kaydın kalıcı olarak silinecek. Bu telefondaki kayıt kalır. Silinsin mi?','계정과 서버에 저장된 기록이 완전히 삭제돼요. 이 폰의 기록은 남아요. 삭제할까요?')))return;
