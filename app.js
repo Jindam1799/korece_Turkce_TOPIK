@@ -592,7 +592,7 @@ function pool(){const L=curLevel();return S.unit==='all'?L.words:(L.units.find(u
 // ---------- alt sekmeler (Ana sayfa · Kelime · Yazma · Dil bilgisi · Daha fazla) ----------
 let HTAB='home';
 const HSUB={words:'learn',write:'learn',gram:'learn'},SPEC=['SOKDAM','GWAN','SAJA','ONO','HANJA'],LGRP=id=>id==='HANJA'?'hanja':SPEC.includes(id)?'spec':'words';// 배우기 안쪽 화면, 특별 낱말
-function setTab(t){HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
+function setTab(t){if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerB()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
  const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
  document.querySelectorAll('#tabBar [data-tab]').forEach((b,i)=>{const on=b.dataset.tab===(sub||t);b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('tabBar').style.setProperty('--ti',i)}else b.removeAttribute('aria-current')});renderTab(t)}
@@ -2554,6 +2554,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.25','2026-12-27',{tr:['Sulama animasyonu artık hep Deongi’nin üstünde','Günün Sorusu’nda doğru ve yanlış cevaba ses eklendi','Oyundan ya da testten çıkınca müziğin susması için yeni düzeltme'],ko:['퀴즈 뒤 물 주기가 늘 덩이 위에서 나와요','오늘의 문제에서 맞거나 틀리면 효과음이 나요','게임이나 퀴즈를 하고 나오면 음악이 멈추던 문제를 다시 고쳤어요']},497],
 ['11.24','2026-12-27',{tr:['Gece modunda Çatı Kedisi oyununun cevapları artık okunuyor','Arka plan müziği temizlendi: cızırtı azaldı, müzik kesilirse kendiliğinden devam ediyor'],ko:['밤 모드에서 지붕 고양이 게임의 답 글씨가 잘 보여요','배경음악을 다듬었어요: 지직거리는 소리를 줄였고, 끊기면 저절로 다시 나와요']},496],
 ['11.23','2026-12-27',{tr:['Yeni: Gece modu! Akşam 7 ile sabah 7 arasında kendiliğinden açılır. Ayarlar → Genel bölümünden hep açık ya da kapalı yapabilirsin'],ko:['새 기능: 밤 모드! 저녁 7시부터 아침 7시까지 저절로 켜져요. 설정 → 일반에서 늘 켜거나 끌 수 있어요']},495],
 ['11.21','2026-12-26',{tr:['deongi.com Premium üyeleri için hazırlık: aynı Google hesabıyla girince Premium bölümler kendiliğinden açılacak','Gizlilik politikası güncellendi'],ko:['홈페이지 프리미엄 회원 준비: 같은 구글 계정으로 로그인하면 프리미엄이 저절로 열려요 (곧 시작)','개인정보처리방침을 고쳤어요']},493],
@@ -2871,10 +2872,20 @@ const BGM=(()=>{
  function init(){ctx=new (window.AudioContext||window.webkitAudioContext)()}
  function uygula(){const v=Math.max(0,Math.min(1,cur*dk));if(routed)master.gain.setTargetAtTime(v,mctx.currentTime,.03);else if(el)el.volume=v}
  function adim(){if(rT)return;let o=performance.now();rT=setInterval(()=>{const n=performance.now(),d=Math.min(.2,(n-o)/1000);o=n;const git=(a,b,r)=>a<b?Math.min(b,a+r*d):Math.max(b,a-r*d);cur=git(cur,tgt,rate);dk=git(dk,dkT,dkT<dk?4:1.2);uygula();if(cur===tgt&&dk===dkT){clearInterval(rT);rT=null}},30)}
- function mkEl(){if(el)return;el=new Audio();el.preload='auto';el.setAttribute('playsinline','');
+ // iOS: <audio> → WebAudio yolu, başka bir ses çalınca sık sık susuyor. Şarkıyı belleğe açıp efektlerle aynı yoldan çalan, <audio> gibi davranan küçük bir çalar
+ function tampon(c,out){let buf=null,src=null,off=0,t0=0,url='',want=false,ver=0,bitti=false,yuk=false;const H={},cal=(k)=>(H[k]||[]).forEach(f=>f());
+  const bas=()=>{if(!buf||src||!want)return;const x=c.createBufferSource();x.buffer=buf;x.connect(out);x.onended=()=>{if(src!==x)return;src=null;off=0;want=false;bitti=true;cal('ended')};if(off>=buf.duration-.05)off=0;x.start(0,off);t0=c.currentTime;src=x;bitti=false};
+  const al=()=>{const v=ver;if(yuk||buf||!url)return;yuk=true;fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>c.decodeAudioData(a,y,n))).then(b=>{if(v!==ver)return;yuk=false;buf=b;bas()}).catch(()=>{if(v!==ver)return;yuk=false;cal('error')})};
+  return{get paused(){return!want},get ended(){return bitti},get loading(){return yuk},get currentTime(){return src?off+c.currentTime-t0:off},get src(){return url},
+   set src(u){this.pause();ver++;yuk=false;buf=null;off=0;bitti=false;url=u},addEventListener(k,f){(H[k]=H[k]||[]).push(f)},
+   play(){want=true;al();bas();return Promise.resolve()},pause(){want=false;if(!src)return;off+=c.currentTime-t0;const x=src;src=null;x.onended=null;try{x.stop()}catch(e){}}}}
+ function mkEl(){if(el)return;
+  if(IOSA)try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+   mctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});mctx.onstatechange=()=>{if(on&&mctx.state!=='running'&&!document.hidden)setTimeout(()=>BGM.wake(),300)};
+   master=mctx.createGain();master.gain.value=0;master.connect(mctx.destination);el=tampon(mctx,master);routed=true}catch(e){mctx=null;el=null;routed=false}
+  if(!el){el=new Audio();el.preload='auto';el.setAttribute('playsinline','')}
   el.addEventListener('ended',()=>{if(on){pick();play()}});
-  el.addEventListener('error',()=>{if(on)setTimeout(()=>{if(on){pick();play()}},4000)});
-  if(!IOSA)return;try{mctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});mctx.onstatechange=()=>{if(on&&mctx.state!=='running'&&!document.hidden)setTimeout(()=>BGM.wake(),300)};master=mctx.createGain();master.gain.value=0;master.connect(mctx.destination);mctx.createMediaElementSource(el).connect(master);routed=true}catch(e){routed=false}}
+  el.addEventListener('error',()=>{if(on)setTimeout(()=>{if(on){pick();play()}},4000)});}
  function pick(){let i;do i=Math.floor(Math.random()*SONGS.length);while(i===lastSong&&SONGS.length>1);lastSong=i;song=SONGS[i];el.src='music/'+song+'.mp3?v=2';try{npShow(song)}catch(e){}}
  function play(){try{const p=el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
  function vol(){return (S.vol/100)*.5}
@@ -2890,10 +2901,11 @@ const BGM=(()=>{
    clearInterval(duckWatch);if(d){let n=0;duckWatch=setInterval(()=>{n++;if(n>2&&!voiceBusy()||n>40)BGM.duck(false)},400)}else this.wake()},
   // okuma (TTS) sürerken ya da yeni bittiyse müziği yeniden başlatma: iOS'ta müzik çalmaya başlayınca okuma yarıda kesilir
   // say: 2,5 saniyede bir gelen denetim. Çalıyor görünüp ilerlemiyorsa (telefon sesi kestiyse) durdurup yeniden başlatır, olmazsa başka türküye geçer
-  wake(say){if(hushOn||!on||document.hidden||voiceBusy()||performance.now()-lastSpeak<2500){sonT=-1;takil=0;return}
+  wake(say){const gec=performance.now()-lastSpeak,anlat=typeof GDA!=='undefined'&&!GDA.paused&&!GDA.ended; // okuma bitti haberi hiç gelmezse 15 sn sonra beklemeyi bırak
+   if(hushOn||!on||document.hidden||anlat||gec<2500||gec<15000&&voiceBusy()){sonT=-1;takil=0;return}
    if(mctx&&mctx.state!=='running')try{mctx.resume().catch(()=>{})}catch(e){}
    if(!el)return;if(el.paused){play();return}
-   if(say){if(el.currentTime===sonT){takil++;if(takil===2||takil===4){el.pause();if(mctx)mctx.suspend().then(()=>mctx.resume()).catch(()=>{});play()}else if(takil>=6){takil=0;pick();play()}}else takil=0;sonT=el.currentTime}},
+   if(say){if(el.loading){takil=0;return}if(el.currentTime===sonT){takil++;if(takil===2||takil===4){el.pause();if(mctx)mctx.suspend().then(()=>mctx.resume()).catch(()=>{});play()}else if(takil>=6){takil=0;pick();play()}}else takil=0;sonT=el.currentTime}},
   sfx(kind){if(S.sfx===false||hushOn&&hushSfx)return;try{if(!ctx)init();if(ctx.state!=='running'){if(voiceBusy())return;ctx.resume()}
    const t0=ctx.currentTime+.02,out=ctx.createGain();out.gain.value=.9;out.connect(ctx.destination);
    const pl=(m,t,v,len,bright,tri)=>{const f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(bright,t);f.frequency.exponentialRampToValueAtTime(bright*.25,t+len*.6);
@@ -2990,10 +3002,12 @@ let nameIntro=false,played=false,wTimer=[];
 // bir oyun bitince lobiye dönüşte: sulama + mutlu tepki + konuşma balonu
 const WATER=[["시원하다~ 고마워요!", "Oh, ferahladım! Teşekkürler!"], ["물 맛있어요! 꿀꺽꿀꺽", "Su çok lezzetli! Lık lık…"], ["{N} 쑥쑥 자라는 중!", "{N} hızla büyüyor!"], ["오늘도 수고했어요!", "Bugün de çok emek verdin!"], ["한 판 더 할까요?", "Bir el daha oynayalım mı?"], ["덕분에 힘이 나요!", "Senin sayende güçlendim!"], ["온몸이 반짝반짝해졌어요!", "Her yerim pırıl pırıl oldu!"], ["정답 하나하나가 다 양분이에요!", "Her doğru cevap bana besin oldu!"], ["와, 키가 조금 큰 것 같아요!", "Vay, sanki biraz uzadım!"], ["물이 신선하네요~ 더 줄 수 있나요?", "Su çok taze~ Biraz daha verir misin?"]];let wLast=-1;
 const WCAN='<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M22 20h34a4 4 0 0 1 4 4v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V24a4 4 0 0 1 4-4z" fill="#6fb6e6" stroke="#0b4da2" stroke-width="3"/><path d="M60 26c12 0 14 18 2 20" fill="none" stroke="#0b4da2" stroke-width="4" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#0b4da2" stroke-width="7" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#6fb6e6" stroke-width="3" stroke-linecap="round"/><ellipse cx="3" cy="13" rx="5" ry="3.4" transform="rotate(-45 3 13)" fill="#0b4da2"/><path d="M26 28h24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>';
+let wBekle=0,wSu=0;
 function waterCheer(){
  const h=$('home'),m=$('mascot');if(!m||h.hidden||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
  const hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();
- wTimer.forEach(clearTimeout);wTimer=[];hab.querySelectorAll('.wcan,.wdrops').forEach(e=>e.remove());
+ if(!mr.width||!hr.width){wBekle=Date.now();return} // başka sekmede (배우기·게임): Deongi görünmüyor, ana sekmeye geçince sula
+ wBekle=0;wSu=Date.now();wTimer.forEach(clearTimeout);wTimer=[];hab.querySelectorAll('.wcan,.wdrops').forEach(e=>e.remove());
  $('cheer').classList.remove('show');
  const cx=mr.left+mr.width/2-hr.left,top=hr.height-(cheerY()-18);
  const can=document.createElement('div');can.className='wcan';can.innerHTML=WCAN;can.style.left=(cx+6)+'px';can.style.top=Math.max(0,top-92)+'px';
@@ -3004,10 +3018,12 @@ function waterCheer(){
  wTimer.push(setTimeout(()=>{m.classList.add('happy');try{BGM.sfx('ok')}catch(e){}},1100));
  wTimer.push(setTimeout(()=>{can.classList.add('out');dr.classList.remove('on')},1900));
  wTimer.push(setTimeout(()=>{can.remove();dr.remove();let i;do i=Math.floor(Math.random()*WATER.length);while(i===wLast&&WATER.length>1);wLast=i;
-  cheer(false,[WATER[i][0],WATER[i][1],Math.random()<.5?'excited':'jump']);hab.querySelectorAll('.wspark').forEach(e=>e.remove());
+  wSu=0;cheer(false,[WATER[i][0],WATER[i][1],Math.random()<.5?'excited':'jump']);hab.querySelectorAll('.wspark').forEach(e=>e.remove());
   const sp=document.createElement('div');sp.className='wspark';sp.style.left=(cx-60)+'px';sp.style.top=(top-10)+'px';sp.innerHTML='<i></i><i></i><i></i><i></i>';hab.append(sp);wTimer.push(setTimeout(()=>sp.remove(),1400))},2300));
 }
 function cheer(tap,line){
+ if(!tap&&Date.now()-wSu<2600)return; // sulanırken balon çıkmasın
+ if(tap)wSu=0;
  const b=$('cheer'),h=$('home'),m=$('mascot');if(!b||h.hidden||(typeof HTAB!=='undefined'&&HTAB!=='home')||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
  let ko,tr,act;
  if(tap){let i;do i=Math.floor(Math.random()*TAPS.length);while(i===tpLast&&TAPS.length>1);tpLast=i;[ko,tr,act]=TAPS[i]}
@@ -3894,7 +3910,7 @@ function dqAsk(){const q=DQ.qs[DQ.i];if(!DQ.el){$('dqCount').textContent=fmtDay(
  dqBox().innerHTML=`<span class="dqcat ${q.cat}">${esc(dqCatL(q.cat))}</span><div class="dqq">${head}</div><div class="dqans">${q.opts.map((o,j)=>`<button class="answer" data-j="${j}"${q.cat==='prov'?' lang="ko"':''}><span class="n">${j+1}</span><span>${esc(dqLabel(q,o))}</span></button>`).join('')}</div><div class="dqxw"></div>`;
  dqBox().scrollTop=0;DQ.lock=false;DQ.t0=performance.now();
 }
-function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ.i],ok=q.opts[j].ok;
+function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ.i],ok=q.opts[j].ok;if(!review)try{BGM.sfx(ok?'ok':'no')}catch(e){}
  if(!review&&DQ.el&&!DQ.rec){try{BGM.sfx(ok?'ok':'no')}catch(e){}}
  if(!review&&(!DQ.el||DQ.rec)){DQ.ms+=performance.now()-DQ.t0;DQ.ans.push(ok);try{BGM.sfx(ok?'ok':'no')}catch(e){}
   if(!dqDone()){S.gq={d:DQ.d,sc:ok?1:0,t:Math.round(DQ.ms/100)/10,r:[ok],j};S.gqn=(S.gqn||0)+1;if(ok)S.gqp=(S.gqp||0)+1;save()}}
