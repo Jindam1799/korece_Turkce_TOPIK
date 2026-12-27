@@ -4,7 +4,7 @@
  * 설정: localStorage dgGece = 'oto'(기본, 저녁 7시~아침 7시) · 'gunduz' · 'gece' */
 (function(){
 var D=document,R=D.documentElement,mod='oto',on=false,L=[],tc='#ffffff',VAR={};
-var KORU=/^(\.habitat|\.scrollbtn|\.cheer|\.season|\.dpill|#dPill|\.scene|\.mascot|\.companion|\.wdrops|\.wspark|\.nthint|\.stbgw|\.stfloor|\.stfx|\.stage|\.gscene|\.gstage|\.gbub|\.stbub|\.intro|#intro|\.iscene|\.isay|\.imascot|\.ilogo|\.i(press|copy|topik|tag|sr|head)|\.cr[a-z]|#cr[A-Z]|#catrun|\.dj|#dj|\.scroll(?![a-z])|\.scbody|\.scx|#mScroll|\.ist|\.ev[a-z]|\.bsprout|\.dgegg|\.dg)/;
+var KORU=/^(\.habitat|\.scrollbtn|\.cheer|\.season|\.dpill|#dPill|\.scene|\.mascot|\.companion|\.wdrops|\.wspark|\.nthint|\.stbgw|\.stfloor|\.stfx|\.stage|\.gscene|\.gstage|\.gbub|\.stbub|\.intro|#intro|\.iscene|\.isay|\.imascot|\.ilogo|\.i(press|copy|topik|tag|sr|head)|\.cr[a-z]|#cr[A-Z]|#catrun|\.dj|#dj|\.scroll(?![a-z])|\.scbody|\.scres|\.scdeo|\.scx|#mScroll|\.ist|\.ev[a-z]|\.bsprout|\.dgegg|\.dg)/;
 function P(s){var m=/^#([0-9a-f]{3,8})$/i.exec(s),h,a;if(m){h=m[1];if(h.length<5)h=h.replace(/./g,'$&$&');return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16),h.length>6?parseInt(h.substr(6,2),16)/255:1]}
  m=/^rgba?\(([^)]+)\)$/i.exec(s);if(m){a=m[1].split(/[,\/\s]+/).filter(Boolean).map(parseFloat);return a.length<3||a.some(isNaN)?null:[a[0],a[1],a[2],a[3]==null?1:a[3]]}return /^white$/i.test(s)?[255,255,255,1]:/^black$/i.test(s)?[0,0,0,1]:null}
 function H(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;if(!d)return[218,0,l];return[((M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4)*60+360)%360,d/(1-Math.abs(2*l-1)),l]}

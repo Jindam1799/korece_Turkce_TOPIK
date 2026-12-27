@@ -2,18 +2,18 @@
    이스탄불 하늘을 오르는 점프 게임. TOPIK Ⅰ 단어. 게임을 열 때만 불러옴 (app.js djOpen).
    그림: tools/oyun_art.js → jump/*.webp */
 window.DJUMP=(()=>{'use strict';
-const $=id=>document.getElementById(id),W=400,G=.45,JV=-10.2,MV=4.6,PX=7,GATE=100,LALE=20;
+const $=id=>document.getElementById(id),W=400,G=.45,JV=-10.2,MV=4.6,PX=22/* 1m = 22칸: 한 번 점프에 3~5m */,GATE=30,LALE=20;
 const pick=a=>a[Math.random()*a.length|0],R=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const NAMES=['d0','d1','d2','d3','d4','d5','d6','c72','c100','c140','k72','k100','k140','hali','simit','lokum','buz','firtina','davul','lale','kapi','naz','iskele','saksi','su1','su2','su','b0','b1','b2','b3','b4','b5'];
 const HIZ=[.48,.0125],EK=[.55,2.4,7];/* 파도: 처음 빠르기, 1초마다 더함 / 1번 틀림, 연달아 2번 틀림, 몇 초 동안 */
 let A,I={},cv,g,DPR=1,SC=1,H=800,OX=0,on=false,raf=0,last=0,acc=0,st='menu',T=0;
 let p,pl,items,parts,cam,sea,gen,score,run,quiz,qT=0,key={l:0,r:0,j:0},buf=0,shake=0,msgs=[];
 const L=(tr,ko)=>A.lang()==='ko'?ko:tr;
-const PLACES=[[63,'Galata Kulesi kadar yükseldin!','갈라타 탑만큼 올라왔어요!'],[237,'Seul’deki Namsan Kulesi kadar!','서울 남산타워만큼 높아요!'],[369,'Çamlıca Kulesi kadar!','이스탄불 참르자 탑만큼 높아요!'],[555,'Lotte Kulesi kadar!','롯데월드타워만큼 높아요!'],[1000,'1000 m! Yıldızlara dokundun!','1000m! 별에 닿았어요!']];
+const PLACES=[[23,'Kız Kulesi kadar yükseldin!','크즈 쿨레시만큼 올라왔어요!'],[63,'Galata Kulesi kadar yükseldin!','갈라타 탑만큼 올라왔어요!'],[237,'Seul’deki Namsan Kulesi kadar!','서울 남산타워만큼 높아요!'],[369,'Çamlıca Kulesi kadar!','이스탄불 참르자 탑만큼 높아요!'],[555,'Lotte Kulesi kadar!','롯데월드타워만큼 높아요!'],[1000,'1000 m! Yıldızlara dokundun!','1000m! 별에 닿았어요!']];
 /* ---------- 그림 불러오기 ---------- */
 // 먼저: 첫 화면에 필요한 그림. 나중: 높은 하늘 b2~b5 (뒤에서 불러오고, 오기 전에는 비슷한 색)
 const SON=['b2','b3','b4','b5'],GOK={b0:['#4f93df','#2f6cb8'],b1:['#3a72c8','#4f93df'],b2:['#6a5bb0','#3a72c8'],b3:['#2b2a6e','#6a5bb0'],b4:['#141945','#2b2a6e'],b5:['#141945','#141945']};
-const al=n=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{const k=()=>{m.t0=performance.now();I[n]=m;ok()};m.decode?m.decode().then(k,k):k()};m.onerror=no;m.src='jump/'+n+'.webp?v=8'}),tek=n=>al(n).catch(()=>new Promise(o=>setTimeout(o,700)).then(()=>al(n)));
+const al=n=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{const k=()=>{m.t0=performance.now();I[n]=m;ok()};m.decode?m.decode().then(k,k):k()};m.onerror=no;m.src='jump/'+n+'.webp?v=9'}),tek=n=>al(n).catch(()=>new Promise(o=>setTimeout(o,700)).then(()=>al(n)));
 let ready=null,late=null;function load(){return ready||(ready=Promise.all(NAMES.filter(n=>!SON.includes(n)).concat('kapak').map(tek)).then(()=>{hepsi().catch(()=>{})}).catch(e=>{ready=null;throw e}))}
 function hepsi(){return late||(late=Promise.all(SON.map(n=>I[n]?0:tek(n))).catch(e=>{late=null;throw e}))}
 /* ---------- 문제 ---------- */
@@ -49,26 +49,26 @@ function answer(i){const q=quiz;if(!q||q.done!=null)return;const ok=q.O[i]===q.q
 // 연달아 틀린 횟수: 1번은 버틸 만하게, 2번부터는 거의 잡힐 만큼. 맞히면 바로 잠잠해짐
 function close(){clearTimeout(qT);const q=quiz;if(!q||q.done==null)return;quiz=null;$('djQ').hidden=true;$('djump').classList.remove('soru');st='play';last=performance.now();music(.42);buf=0;
  if(q.src==='kapi')openGate(q.obj);
- if(q.done){run.yan=0;run.ek=0;run.ekT=0;run.fast=Math.max(0,run.fast-.05);say(q.c.ko+' = '+(q.c.tr.length>26?q.c.tr.slice(0,25)+'…':q.c.tr),'#fff3b8');if(q.src==='kapi')boost(15,false);else{boost(45+run.sup*5,true);run.sup=Math.min(8,run.sup+1)}const h=run;setTimeout(()=>{if(on&&run===h&&st==='play')A.speak(q.c.ko)},250)}
+ if(q.done){run.yan=0;run.ek=0;run.ekT=0;run.fast=Math.max(0,run.fast-.05);say(q.c.ko+' = '+(q.c.tr.length>26?q.c.tr.slice(0,25)+'…':q.c.tr),'#fff3b8');if(q.src==='kapi')boost(5,false);else{boost(14+run.sup*1.6,true);run.sup=Math.min(8,run.sup+1)}const h=run;setTimeout(()=>{if(on&&run===h&&st==='play')A.speak(q.c.ko)},250)}
  else{run.yan++;p.on=null;p.co=0;p.vy=JV*1.1;dalga(run.yan)}}
 function dalga(n){run.ek=n>1?EK[1]:EK[0];run.ekT=EK[2]*60;run.fast=Math.min(.4,run.fast+.03);const y=n>1?p.y+230:p.y+H*.62;if(sea>y)sea=Math.max(y,sea-(n>1?H:90));shake=n>1?.6:.35;ses('dalga',n>1?1:.8,n>1?.85:1);say(n>1?L('Dev dalga! Hemen yukarı!','큰 파도예요! 빨리 위로!'):L('Dalga hızlandı!','파도가 빨라졌어요!'),n>1?'#ffb3a8':'#ffffff')}
 function openGate(o){o.dead=1;for(let i=0;i<10;i++)parts.push({k:'naz',x:18+i*40.4,y:o.y,vx:R(-2.5,2.5),vy:R(-6,-2),r:0,vr:R(-.2,.2),t:0,l:1.3})}
 /* ---------- 세상 ---------- */
-function boost(m,sup){p.on=null;p.bo={to:p.y-m*PX,sup,t:0};p.vy=-9;ses(sup?'super':m===30?'lale20':'super',sup?.9:.7,sup||m===30?0:1.15)}
+function boost(m,sup){p.on=null;p.bo={to:p.y-m*PX,sup,t:0};p.vy=-9;ses(sup?'super':m===10?'lale20':'super',sup?.9:.7,sup||m===10?0:1.15)}
 function say(t,c){msgs=[{t,c:c||'#fff',a:0}]}
-function add(x,y,w,k){const o={x,y,w,k,x0:x,vx:0,t:0,b:0,off:0,img:k==='s'?'c'+w:k==='kilim'?'k'+w:k};if(k==='hali')o.vx=(Math.random()<.5?-1:1)*(1.1+Math.min(1,score/900));pl.push(o);return o}
-function grow(){while(gen.y>cam-260){const d=Math.min(1,score/700);let gap=R(62,80)+d*26;const m=-gen.y/PX;let gate=false;
+function add(x,y,w,k){const o={x,y,w,k,x0:x,vx:0,t:0,b:0,off:0,img:k==='s'?'c'+w:k==='kilim'?'k'+w:k};if(k==='hali')o.vx=(Math.random()<.5?-1:1)*(1.1+Math.min(1,score/285));pl.push(o);return o}
+function grow(){while(gen.y>cam-260){const d=Math.min(1,score/225);let gap=R(62,80)+d*26;const m=-gen.y/PX;let gate=false;
   if(gen.last==='lokum')gap=Math.min(gap,66);
-  if(gen.last!=='lokum'&&m>=gen.gate-12){gate=true;gap=112;gen.gate+=GATE}
+  if(gen.last!=='lokum'&&m>=gen.gate-4){gate=true;gap=112;gen.gate+=GATE}
   const y=gen.y-gap;let k='s',w=pick(d<.4?[100,140,100,72]:d<.8?[100,72,100]:[72,72,100]);const r=Math.random();
-  if(!gate&&gen.last==='s'&&m>18){if(m>gen.drum&&r<.4){k='davul';w=72;gen.drum=m+130}else if(r<.15){k='kilim';w=100}else if(r<.29){k='hali';w=104}else if(r<.45+d*.06){k='simit';w=92}else if(r<.6+d*.06){k='lokum';w=100}else if(r<.75+d*.06){k='buz';w=110}}
+  if(!gate&&gen.last==='s'&&m>6){if(m>gen.drum&&r<.4){k='davul';w=72;gen.drum=m+42}else if(r<.15){k='kilim';w=100}else if(r<.29){k='hali';w=104}else if(r<.45+d*.06){k='simit';w=92}else if(r<.6+d*.06){k='lokum';w=100}else if(r<.75+d*.06){k='buz';w=110}}
   let x,i=0;do{x=R(8,W-w-8);i++}while(i<30&&(Math.abs(x+w/2-gen.x)>215||Math.abs(x+w/2-gen.x)<26));
   if(gate)items.push({k:'kapi',y:gen.y-64,n:gen.gate-GATE});
   add(x,y,w,k);if(k!=='davul'&&Math.random()<.5){const n=1+(Math.random()*3|0);for(let j=0;j<n;j++)items.push({k:'lale',x:clamp(x+w/2+(j-(n-1)/2)*30,16,W-16),y:y-34-(j%2)*6,t:R(0,6)})}
   // 폭풍 구름은 늘 옆길: 튤립이 많지만 밟으면 파도가 빨라짐
-  if(k==='s'&&!gate&&m>50&&Math.random()<.24){const fx=x+w/2>200?R(4,Math.max(5,x-118)):R(Math.min(295,x+w+18),296);if(Math.abs(fx+50-(x+w/2))>(w+100)/2+8){add(fx,y-R(4,16),100,'firtina');const c=pl[pl.length-1];for(let j=-1;j<2;j++)items.push({k:'lale',x:clamp(fx+50+j*28,16,W-16),y:c.y-36,t:R(0,6)})}}
+  if(k==='s'&&!gate&&m>16&&Math.random()<.24){const fx=x+w/2>200?R(4,Math.max(5,x-118)):R(Math.min(295,x+w+18),296);if(Math.abs(fx+50-(x+w/2))>(w+100)/2+8){add(fx,y-R(4,16),100,'firtina');const c=pl[pl.length-1];for(let j=-1;j<2;j++)items.push({k:'lale',x:clamp(fx+50+j*28,16,W-16),y:c.y-36,t:R(0,6)})}}
   gen.y=y;gen.x=x+w/2;gen.last=k}}
-function reset(){score=0;cam=0;shake=0;msgs=[];pl=[];items=[];parts=[];gen={y:0,x:200,gate:GATE,drum:55,last:'s'};run={sim:0,t:0,sev:0,n:0,ok:0,bad:[],miss:[],recent:[],lale:0,tot:0,sup:0,fast:0,pi:0,yan:0,ek:0,ekT:0};
+function reset(){score=0;cam=0;shake=0;msgs=[];pl=[];items=[];parts=[];gen={y:0,x:200,gate:GATE,drum:18,last:'s'};run={sim:0,t:0,sev:0,n:0,ok:0,bad:[],miss:[],recent:[],lale:0,tot:0,sup:0,fast:0,pi:0,yan:0,ek:0,ekT:0};
  pl.push({x:-10,y:0,w:420,k:'yer',x0:-10,vx:0,t:0,b:0,off:0});p={x:200,y:0,vx:0,vy:0,f:1,on:pl[0],w:0,sq:0,co:0,bo:null};cam=-(H*.72);sea=66;quiz=null;$('djQ').hidden=true;$('djump').classList.remove('soru');grow();hud()}
 function jump(){buf=9}
 function step(){T++;run.t++;
@@ -82,10 +82,10 @@ function step(){T++;run.t++;
  else{if(buf&&p.co)leap();else{let gr=G;if(key.j&&p.vy<0)gr=G*.55;if(p.fl>0){p.fl--;gr*=.5}p.vy=Math.min(p.vy+gr,p.fl>0?4:13);p.y+=p.vy;
   if(p.vy<0)for(const o of items)if(o.k==='kapi'&&!o.dead&&p.y-54<o.y+8&&py-54>=o.y-6){p.y=o.y+62;p.vy=1.5;shake=.15;ask('kapi',o);return}
   if(p.vy>=0)for(const o of pl)if(!o.off&&py<=o.y+4&&p.y>=o.y&&p.x>o.x-10&&p.x<o.x+o.w+10){if(o.k==='buz')p.sl=p.vx;if(o.k==='firtina'&&!o.u){o.u=1;run.sim=600;shake=.4;ses('firtina',1);say(L('Fırtına! Dalga hızlandı!','폭풍! 파도가 빨라져요!'),'#ffd54a')}p.y=o.y;p.vy=0;p.on=p.son=o;p.sq=.3;tani(o);o.b=6;p.fl=0;if(o.k==='simit'&&!o.t)o.t=1;if(o.k==='davul'&&!o.u){o.u=1;ask('davul',o);return}if(o.k==='buz')ses('buz',.7);else if(o.k==='lokum')ses('lokum',.7);else if(o.k!=='firtina')ses('kon',.55,R(.94,1.08));break}}}
- for(const o of items)if(o.k==='lale'&&!o.dead&&Math.abs(o.x-p.x)<27&&Math.abs(o.y-(p.y-26))<36){o.dead=1;run.lale++;run.tot++;for(let i=0;i<6;i++)parts.push({k:'iz',x:o.x,y:o.y,vx:R(-2,2),vy:R(-2.5,1),t:0,l:.6,c:pick(['#e23b3f','#ffd54a','#fff'])});ses('lale',.7,2**([0,2,4,5,7,9,11,12][(run.lale-1)%8]/12)/1.5);if(run.lale>=LALE&&!p.bo){run.lale=0;say(L('Lale bahçesi! 30 m','튤립 꽃밭! 30m'),'#ffe08a');boost(30,false)}hud()}
+ for(const o of items)if(o.k==='lale'&&!o.dead&&Math.abs(o.x-p.x)<27&&Math.abs(o.y-(p.y-26))<36){o.dead=1;run.lale++;run.tot++;for(let i=0;i<6;i++)parts.push({k:'iz',x:o.x,y:o.y,vx:R(-2,2),vy:R(-2.5,1),t:0,l:.6,c:pick(['#e23b3f','#ffd54a','#fff'])});ses('lale',.7,2**([0,2,4,5,7,9,11,12][(run.lale-1)%8]/12)/1.5);if(run.lale>=LALE&&!p.bo){run.lale=0;say(L('Lale bahçesi! 10 m','튤립 꽃밭! 10m'),'#ffe08a');boost(10,false)}hud()}
  const tc=p.y-H*.46;if(tc<cam)cam+=(tc-cam)*(p.bo?.22:.13);grow();
  const m=Math.max(0,Math.floor(-p.y/PX));if(m>score){score=m;hud();while(run.pi<PLACES.length&&score>=PLACES[run.pi][0]){say(L(PLACES[run.pi][1],PLACES[run.pi][2]),'#fff3b8');run.pi++}}
- if(score>8||run.t>600){if(!run.go)run.go=run.t;const c=A.set().s?.66:1,q=(run.t-run.go)/60;/* 파도: 시간이 갈수록 빨라짐. 1~2분 안에 끝나게 맞춘 값 */
+ if(score>2||run.t>600){if(!run.go)run.go=run.t;const c=A.set().s?.66:1,q=(run.t-run.go)/60;/* 파도: 시간이 갈수록 빨라짐. 1~2분 안에 끝나게 맞춘 값 */
   sea-=(HIZ[0]+q*HIZ[1]+run.fast+(run.sim>0?(run.sim--,.75):0)+(run.ekT>0?(run.ekT--,run.ek):0))*c;const v=q>=50?3:q>=30?2:q>=14?1:0;if(v>run.sev){run.sev=v;shake=.3;say(L('Dalga hızlandı!','파도가 빨라졌어요!'),'#ffffff');ses('hizlan');tempo(1+v*.05)}}
  sea=Math.min(sea,cam+H-6);
  pl=pl.filter(o=>o.y<cam+H+220);items=items.filter(o=>!o.dead&&o.y<cam+H+80);
@@ -121,21 +121,21 @@ function hud(){$('djM').textContent=score+' m';$('djL').textContent=run?run.lale
 /* ---------- 창 ---------- */
 function ov(h){const o=$('djO');o.innerHTML=`<div class="djcard">${h}</div>`;o.hidden=false;$('djPad').hidden=true}
 function menu(){st='menu';reset();music(0);const c=A.set(),un=A.units();
- ov(`<img src="jump/kapak.webp?v=8" alt="" width="768" height="480" class="djk" onload="this.classList.add('ok')"><h2>${L('Zıpla Deongi','덩이점프')}</h2><p>${L('Dalga gittikçe hızlanır! Nazar boncukları her 100 metrede yolu keser. Bilirsen hemen yükselirsin, üst üste iki yanlışta dev dalga gelir!','파도는 점점 빨라져요! 100m마다 나자르 구슬이 길을 막아요. 맞히면 바로 솟아오르고, 두 번 연달아 틀리면 큰 파도가 와요!')}</p>
+ ov(`<img src="jump/kapak.webp?v=9" alt="" width="768" height="480" class="djk" onload="this.classList.add('ok')"><h2>${L('Zıpla Deongi','덩이점프')}</h2><p>${L('Dalga gittikçe hızlanır! Nazar boncukları her 30 metrede yolu keser. Bilirsen hemen yükselirsin, üst üste iki yanlışta dev dalga gelir!','파도는 점점 빨라져요! 30m마다 나자르 구슬이 길을 막아요. 맞히면 바로 솟아오르고, 두 번 연달아 틀리면 큰 파도가 와요!')}</p>
  <label class="djl">${L('Konu','주제')} · TOPIK Ⅰ<select id="djT"><option value="">${L('Hepsi','모두')} (${A.words().length})</option>${un.map(u=>`<option value="${A.esc(u.key)}"${c.t===u.key?' selected':''}>${A.esc(A.unitName(u.key))} (${u.n})</option>`).join('')}</select></label>
  <div class="djsp" role="group" aria-label="${L('Hız','빠르기')}"><button type="button" data-s="1" aria-pressed="${!!c.s}">${L('Sakin','천천히')}</button><button type="button" data-s="0" aria-pressed="${!c.s}">${L('Normal','보통')}</button></div>
  ${c.b?`<p class="djb">${L('Rekorun','내 최고 기록')}: <b>${c.b} m</b></p>`:''}<button type="button" class="primary" id="djGo">${L('Devam','다음')} ▶</button>`);
  $('djT').onchange=e=>{A.set().t=e.target.value;A.save()};document.querySelectorAll('.djsp button').forEach(b=>b.onclick=()=>{A.set().s=+b.dataset.s;A.save();document.querySelectorAll('.djsp button').forEach(x=>x.setAttribute('aria-pressed',x===b))});$('djGo').onclick=anlat}
 /* 시작하기 전: 발판 8가지 설명 */
-function anlat(){const li=x=>x.map(a=>`<li><img src="jump/${a[0]}.webp?v=8" alt=""><span><b>${a[1]}</b>${a[2]}</span></li>`).join('');
- ov(`<h2>${L('Basamakları tanı','발판을 알아봐요')}</h2><p class="djgr iy">${L('Yardım eder','도와주는 발판')}</p><ul class="djro">${li([['c72',L('Çini','타일'),L('Sağlam, güvenli','튼튼하고 안전해요')],['k72',L('Kilim','킬림'),L('Yükseğe zıplatır','높이 튀어 올라요')],['hali',L('Uçan halı','양탄자'),L('Sağa sola gider','좌우로 움직여요')],['davul',L('Davul','북'),L('Dinle, bil, uç!','듣고 맞히면 슈퍼점프!')]])}</ul><p class="djgr di">${L('Dikkat et','조심할 발판')}</p><ul class="djro">${li([['simit',L('Simit','시미트'),L('Basınca kırılır','밟으면 부서져요')],['lokum',L('Lokum','로쿰'),L('Yapışır, alçak zıplarsın','끈적해서 낮게 뛰어요')],['buz',L('Dondurma','돈두르마'),L('Kayarsın','미끄러져요')],['firtina',L('Fırtına','폭풍 구름'),L('Dalgayı hızlandırır','파도가 빨라져요')]])}</ul><p class="djip">${L('Lale topla: 20 lalede 30 m uçarsın. Kırmızı düğmeyi basılı tut: daha yükseğe!','튤립 20송이를 모으면 30m 날아요. 빨간 단추를 길게 누르면 더 높이!')}</p><button type="button" class="primary" id="djGo">${L('Zıpla!','출발!')} ▶</button>`);
+function anlat(){const li=x=>x.map(a=>`<li><img src="jump/${a[0]}.webp?v=9" alt=""><span><b>${a[1]}</b>${a[2]}</span></li>`).join('');
+ ov(`<h2>${L('Basamakları tanı','발판을 알아봐요')}</h2><p class="djgr iy">${L('Yardım eder','도와주는 발판')}</p><ul class="djro">${li([['c72',L('Çini','타일'),L('Sağlam, güvenli','튼튼하고 안전해요')],['k72',L('Kilim','킬림'),L('Yükseğe zıplatır','높이 튀어 올라요')],['hali',L('Uçan halı','양탄자'),L('Sağa sola gider','좌우로 움직여요')],['davul',L('Davul','북'),L('Dinle, bil, uç!','듣고 맞히면 슈퍼점프!')]])}</ul><p class="djgr di">${L('Dikkat et','조심할 발판')}</p><ul class="djro">${li([['simit',L('Simit','시미트'),L('Basınca kırılır','밟으면 부서져요')],['lokum',L('Lokum','로쿰'),L('Yapışır, alçak zıplarsın','끈적해서 낮게 뛰어요')],['buz',L('Dondurma','돈두르마'),L('Kayarsın','미끄러져요')],['firtina',L('Fırtına','폭풍 구름'),L('Dalgayı hızlandırır','파도가 빨라져요')]])}</ul><p class="djip">${L('Lale topla: 20 lalede 10 m uçarsın. Kırmızı düğmeyi basılı tut: daha yükseğe!','튤립 20송이를 모으면 10m 날아요. 빨간 단추를 길게 누르면 더 높이!')}</p><button type="button" class="primary" id="djGo">${L('Zıpla!','출발!')} ▶</button>`);
  const go=$('djGo');go.onclick=async()=>{if(!I.hazir){go.disabled=true;go.classList.add('bekle');try{await load()}catch(e){return hata()}if(!on||!go.isConnected)return}play()}}
 function play(){reset();$('djO').hidden=true;$('djPad').hidden=false;st='play';last=performance.now();mp=0;tempo(1);music(.42);say(L('▲ basılı tut: daha yükseğe!','▲를 길게 누르면 더 높이!'))}
 function pause(){if(st!=='play'&&st!=='quiz')return;if(st==='quiz'){if(quiz&&quiz.done!=null)close();else{ov(`<h2>${L('Durduruldu','잠깐 쉬어요')}</h2><button type="button" class="primary" id="djDv">${L('Devam','계속')} ▶</button><button type="button" class="secondary" id="djE">${L('Oyundan çık','그만하기')}</button>`);$('djQ').hidden=true;$('djump').classList.remove('soru');music(0);$('djDv').onclick=()=>{$('djO').hidden=true;$('djPad').hidden=false;$('djQ').hidden=false;music(.16)};$('djE').onclick=quit;return}}
  st='pause';key.l=key.r=key.j=0;music(0);ov(`<h2>${L('Durduruldu','잠깐 쉬어요')}</h2><button type="button" class="primary" id="djDv">${L('Devam','계속')} ▶</button><button type="button" class="secondary" id="djE">${L('Oyundan çık','그만하기')}</button>`);$('djDv').onclick=()=>{$('djO').hidden=true;$('djPad').hidden=false;st='play';last=performance.now();music(.42)};$('djE').onclick=quit}
 function over(){if(st==='over')return;st='over';ses('dus',1);music(0);tempo(1);const c=A.set(),rec=score>(c.b||0);if(rec)c.b=score;c.n=(c.n||0)+1;A.done(score);const r=run;
  setTimeout(()=>{if(on&&st==='over')son(rec,c,r,1)},900)}
-function son(rec,c,r,yeni){if(yeni)ses(rec?'rekor':'bitti',.9);ov(`<img src="jump/${rec?'d5':'d6'}.webp?v=8" alt="" class="djd"><h2>${score} m</h2><p class="djb">${rec?L('Yeni rekor!','최고 기록이에요!'):L('Rekorun','내 최고 기록')+': <b>'+c.b+' m</b>'}</p><p>${L(`${r.n} sorudan ${r.ok} doğru · ${r.tot} lale`,`${r.n}문제 중 ${r.ok}개 정답 · 튤립 ${r.tot}송이`)}</p>${r.miss.length?`<div class="djmi"><p>${L('Bir daha bak','다시 볼 단어')}</p>${r.miss.slice(0,6).map((w,i)=>`<button type="button" data-w="${i}"><b lang="ko">${A.esc(w.ko)}</b><span>${A.esc(w.tr)}</span></button>`).join('')}</div>`:''}<button type="button" class="primary" id="djGo">${L('Tekrar','한 번 더')} ↻</button><button type="button" class="djpay" id="djSh">${PAY}${L('Rekorunu paylaş','기록 자랑하기')}</button><div class="djrow"><button type="button" class="secondary" id="djMn">${L('Ayarlar','설정')}</button><button type="button" class="secondary" id="djE">${L('Çık','나가기')}</button></div>`);
+function son(rec,c,r,yeni){if(yeni)ses(rec?'rekor':'bitti',.9);ov(`<img src="jump/${rec?'d5':'d6'}.webp?v=9" alt="" class="djd"><h2>${score} m</h2><p class="djb">${rec?L('Yeni rekor!','최고 기록이에요!'):L('Rekorun','내 최고 기록')+': <b>'+c.b+' m</b>'}</p><p>${L(`${r.n} sorudan ${r.ok} doğru · ${r.tot} lale`,`${r.n}문제 중 ${r.ok}개 정답 · 튤립 ${r.tot}송이`)}</p>${r.miss.length?`<div class="djmi"><p>${L('Bir daha bak','다시 볼 단어')}</p>${r.miss.slice(0,6).map((w,i)=>`<button type="button" data-w="${i}"><b lang="ko">${A.esc(w.ko)}</b><span>${A.esc(w.tr)}</span></button>`).join('')}</div>`:''}<button type="button" class="primary" id="djGo">${L('Tekrar','한 번 더')} ↻</button><button type="button" class="djpay" id="djSh">${PAY}${L('Rekorunu paylaş','기록 자랑하기')}</button><div class="djrow"><button type="button" class="secondary" id="djMn">${L('Ayarlar','설정')}</button><button type="button" class="secondary" id="djE">${L('Çık','나가기')}</button></div>`);
   $('djGo').onclick=play;$('djSh').onclick=()=>paylas(score,r,rec);$('djMn').onclick=menu;$('djE').onclick=quit;document.querySelectorAll('.djmi button').forEach(b=>b.onclick=()=>A.speak(r.miss[+b.dataset.w].ko))}
 const PAY='<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg>';
 /* 자랑하기 카드 1080x1350: 올라간 높이의 하늘, 덩이, 기록, QR */
@@ -188,6 +188,6 @@ let wired=false;function wire(){if(wired)return;wired=true;
  new ResizeObserver(()=>{if(on)size()}).observe($('djump'));$('djX').onclick=()=>{if(st==='menu'||st==='over'||!$('djO').hidden)quit();else pause()};$('djQn').onclick=quit}
 function hata(){if(!on)return;ov(`<h2>${L('Resimler açılamadı','그림을 불러오지 못했어요')}</h2><p>${L('İnternetini kontrol edip tekrar dene.','인터넷을 확인하고 다시 해 주세요.')}</p><button type="button" class="primary" id="djE">${L('Tamam','확인')}</button>`);$('djE').onclick=quit}
 // 메뉴는 바로 보이고, 그림이 다 오면 뒤의 하늘이 한 번에 부드럽게 나타남
-function open(api){A=api;on=true;sesler();mp=0;cv=$('djC');g=cv.getContext('2d');wire();$('djPad').hidden=true;cv.classList.toggle('yok',!I.hazir);size();menu();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+function open(api){A=api;{const c=A.set();if(!c.m2){c.m2=1;if(c.b)c.b=Math.round(c.b*7/22);A.save()}}/* 예전 기록을 새 높이 단위로 */on=true;sesler();mp=0;cv=$('djC');g=cv.getContext('2d');wire();$('djPad').hidden=true;cv.classList.toggle('yok',!I.hazir);size();menu();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
  load().then(()=>{I.hazir=1;requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.remove('yok')))},hata)}
 return{open,quit,load:()=>load().then(()=>{I.hazir=1}),_:()=>({st,p,score,sea,cam,quiz,run,items,pl,H,key,step,jump,ask,answer,close,make,reset,play,dalga,bekle,ses:()=>({ac:ac&&ac.state,sb:!!sb,bas:sb&&sb.bas,mb:mb&&mb.duration,cal:!!ms,mr}),set:()=>A.set()})}})();
