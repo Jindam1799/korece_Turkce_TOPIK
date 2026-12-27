@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.49','2026-12-27',{tr:['Yeni manzara: Ortaköy 🥔 Boğaziçi Köprüsü\'nün altında Ortaköy Camii, kumpir ve waffle tezgâhları','Yeni manzara: Dolmabahçe Sarayı 🏛️ Saat Kulesi ve Saltanat Kapısı','Manzarayı seçmek için: Ayarlar → Manzara seç'],ko:['새 풍경: 오르타쾨이 🥔 보스포루스 다리 아래 오르타쾨이 모스크와 쿰피르·와플 가게','새 풍경: 돌마바흐체 궁전 🏛️ 시계탑과 살타나트 문','풍경 고르기: 설정 → 풍경 고르기']}],
 ['11.48','2026-12-27',{tr:['Kapalıçarşı\'daki bıyıklı amcanın adı: Haydar Amca 👨🏻'],ko:['그랜드 바자르 콧수염 아저씨의 이름은 Haydar Amca예요 👨🏻']}],
 ['11.47','2026-12-27',{tr:['Kız Kulesi: mısırcı geldi! 🌽','Galata: köprüde balık tutanlar 🎣 ve balık ekmek teknesi 🐟','İnsanların kıyafet renkleri artık her açılışta değişiyor','Topkapı: dondurmacı geldi! 🍦','Sultanahmet Meydanı: Dikilitaş, Örme Dikilitaş, Yılanlı Sütun ve Alman Çeşmesi eklendi','Kapalıçarşı: artık çini ve lokum dükkânları da görünüyor','Manzaralardaki kadınların kıyafetleri yeniden çizildi'],ko:['크즈 쿨레시에 옥수수 아저씨가 왔어요 🌽','갈라타: 다리 위 낚시꾼 🎣과 발르크 에크멕(고등어 샌드위치) 배 🐟','앱을 열 때마다 사람들의 옷 색이 바뀌어요','톱카프에 장난꾸러기 돈두르마(아이스크림) 아저씨가 왔어요! 🍦','술탄아흐메트 광장: 디킬리타시, 외르메 돌기둥, 뱀 기둥, 독일 분수를 그렸어요','그랜드바자르: 도자기 가게와 로쿰 가게까지 한눈에 보여요','풍경 속 여자들의 옷을 새로 그렸어요']},544],
 ['11.46','2026-12-27',{tr:['Yeni manzara: Topkapı Sarayı ve Ayasofya (Ayarlar → Genel → Manzara)'],ko:['새 풍경: 톱카프 궁전과 아야소피아 (설정 → 일반 → 풍경)']},543],

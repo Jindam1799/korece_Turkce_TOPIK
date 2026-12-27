@@ -1,4 +1,4 @@
-/* © 2026 JINDAM LANGUAGE LAB (WONJU) · 첫 화면 풍경 (직접 그림): 이스탄불만: 술탄아흐메트 광장 · 그랜드바자르 · 갈라타 · 크즈 쿨레시 · 발라트 · 에미르간 · 톱카프. 낮 day · 노을 sunset · 밤 dusk
+/* © 2026 JINDAM LANGUAGE LAB (WONJU) · 첫 화면 풍경 (직접 그림): 이스탄불만: 술탄아흐메트 광장 · 그랜드바자르 · 갈라타 · 크즈 쿨레시 · 발라트 · 에미르간 · 톱카프 · 오르타쾨이 · 돌마바흐체. 낮 day · 노을 sunset · 밤 dusk
  * 좌표는 istSVG와 같음: 1000×700, 휴대폰에서는 x 275~725만 보이고 덩이가 x 500에 섬. 바닥은 y 618부터 */
 (function(){
 var Y=DSC.yrd,R=Y.R;
@@ -245,6 +245,7 @@ function insan(x,y,s,o,m){o=giydir(o);var gc=(++KISI*3.7%11).toFixed(1);function
   tepsi:'<path d="M0 -3V-22M-13 -3L0 -22L13 -3" stroke="'+c('#c9973a')+'" stroke-width="1.3" fill="none"/><ellipse cy="-3" rx="15" ry="3.2" fill="'+c('#e7b54a')+'"/>'+[-8,0,8].map(function(q){return'<path d="M'+(q-2.5)+' -12Q'+(q-1)+' -8 '+(q-2.5)+' -4H'+(q+2.5)+'Q'+(q+1)+' -8 '+(q+2.5)+' -12Z" fill="#c4401f"/><path d="M'+(q-2.5)+' -12h5" stroke="#fff" stroke-width="1"/>'}).join(''),
   misir:koc(0,2,c,1.150),
   maras:'<path d="M9 7L-47 -15" stroke="'+c('#8a5a34')+'" stroke-width="2.600" stroke-linecap="round"/><path d="M-53 -14L-48 1L-43 -14Z" fill="'+c('#e2a45a')+'"/><path d="M-54.500 -14C-55 -21 -51 -24 -48 -24S-41 -21 -41.500 -14Z" fill="'+c('#fff6e4')+'"/><circle cx="-48" cy="-24" r="4.200" fill="'+c('#f7a8bf')+'"/>',
+  kumpir:'<path d="M-10 -3Q0 3 10 -3L8 -11H-8Z" fill="'+c('#c3cad8')+'"/><path d="M-8 -10Q0 -22 8 -10Z" fill="'+c('#e7b86a')+'"/><circle cx="-4" cy="-13" r="1.700" fill="'+c('#ffd23f')+'" stroke="none"/><circle cx="1" cy="-16" r="1.700" fill="'+c('#7fb650')+'" stroke="none"/><circle cx="4" cy="-12" r="1.700" fill="'+c('#e86a8a')+'" stroke="none"/><circle cx="-1" cy="-12" r="1.500" fill="'+c('#3a3a42')+'" stroke="none"/><path d="M6 -14L12 -22" stroke="'+c('#fffaf0')+'" stroke-width="1.800" stroke-linecap="round"/>',
   foto:'<rect x="-5" y="-9" width="10" height="7" rx="1.5" fill="#2b2d3a"/><circle cy="-5.5" r="2.3" fill="#8fb4cf"/>',
   balon:'<path d="M0 0Q4 -20 1 -36" stroke="#8a8496" stroke-width=".9" fill="none"/><ellipse cx="1" cy="-48" rx="10" ry="12" fill="#e8323c"/><ellipse cx="-2" cy="-52" rx="2.5" ry="4" fill="#fff" opacity=".5"/>',
   hali:'<g transform="rotate(-14)"><rect x="-6" y="-24" width="11" height="42" rx="4" fill="'+c('#b5303c')+'"/><path d="M-6 -16h11M-6 10h11" stroke="#f2d9a0" stroke-width="2.5"/><path d="M-6 -3h11" stroke="#1f5f8b" stroke-width="4"/></g>'})[k]+'</g>'}
@@ -272,6 +273,8 @@ function halk(k,m){var s='';function d(x,y,b,o){return insan(x,y,b,o,m)}
  if(k==='b')s=d(346,651,.75,{ust:'#8fa9c8',alt:'#4a3f3a',sapka:'#9a7a5a',biyik:1,gomlek:1,sac:'#8a8490'})+d(374,651,.72,{ust:'#b5506a',etek:1,ort:'#e9dfc8',kol:[10,60],dir:[0,60]})+d(432,650,.5,{ust:'#f0c04a',alt:'#3f6f9f',sac:'#6b4226',kol:[125,125]})+gezen(570,651,.5,[{ust:'#e8605a',alt:'#4a5a7a',sac:'#2f2530',elS:'balon',kol:[70,8],dir:[60,0]}],m)+d(646,651,.75,{ust:'#4f8fb0',etek:1,uzun:1,sac:'#a8692f',canta:1})+d(674,651,.77,{ust:'#7a9a6a',alt:'#3b3f55',elG:'foto',kol:[12,122],dir:[0,45]});
  if(k==='e')s=gezen(416,651,.75,[{ust:'#4f7fb0',alt:'#5a4a3c',sac:'#3a2a22'},{dx:-30,ust:'#e28a5a',etek:1,uzun:1,sac:'#6b4226'}],m)+d(570,650,.74,{ust:'#8a5aa0',etek:1,ort:'#f0d9b0',kol:[10,40],dir:[0,20]})+d(598,650,.48,{ust:'#f2b23a',alt:'#3f6f9f',kol:[120,10]})+d(666,651,.77,{ust:'#c9505a',alt:'#3b4a6b',sapka:'#d8b98a',gomlek:1,elS:'foto',kol:[122,12],dir:[45,0]});
  if(k==='t')s=d(332,650,.74,{ust:'#4f8fb0',alt:'#4a4660',sac:'#6b4226',elG:'foto',kol:[12,122],dir:[0,45]})+d(362,651,.73,{ust:'#d9738f',etek:1,uzun:1,sac:'#3a2a22',kol:[10,150]})+gezen(412,651,.74,[{ust:'#7a5aa0',etek:1,ort:'#f2dcc0'},{dx:-24,b:.64,ust:'#f2b23a',alt:'#3f6f9f',elS:'balon',kol:[70,8],dir:[60,0]}],m)+d(584,651,.76,{ust:'#5b8f7a',alt:'#4a3f3a',sapka:'#c79a62',gomlek:1,biyik:1})+d(614,650,.73,{ust:'#c95a5a',etek:1,uzun:1,sac:'#a8692f',canta:1,kol:[10,38],dir:[0,-60]})+dondurma(768,650,m)+d(711,651,.8,{ust:'#fffaf0',alt:'#2f3448',yelek:'#c0392b',biyik:1,fes:1,elS:'maras',kol:[66,34],dir:[30,-70]})+d(645,651,.52,{ust:'#4fa8c8',alt:'#4a5a7a',sac:'#6b4226',kol:[150,155]});
+ if(k==='o')s=d(410,651,.76,{ust:'#5b8f7a',alt:'#4a3f3a',sac:'#3a2a22',elS:'kumpir',kol:[62,10],dir:[64,0]})+d(380,650,.74,{ust:'#c95a7a',etek:1,uzun:1,sac:'#6b4226',elG:'kumpir',kol:[10,62],dir:[0,64]})+gezen(600,651,.74,[{ust:'#4f7fb0',alt:'#5a4a3c',sapka:'#c79a62',gomlek:1},{dx:28,ust:'#f0b445',etek:1,ort:'#f2dcc0'}],m)+d(690,650,.75,{ust:'#7a5aa0',alt:'#3b4a6b',uzun:1,sac:'#2f2530',elG:'foto',kol:[12,122],dir:[0,45]})+d(300,651,.5,{ust:'#f2b23a',alt:'#3f6f9f',elS:'balon',kol:[70,8],dir:[60,0]});
+ if(k==='d')s=d(372,651,.76,{ust:'#4f8fb0',alt:'#4a4660',sac:'#6b4226',elG:'foto',kol:[12,122],dir:[0,45]})+d(404,650,.74,{ust:'#d9738f',etek:1,uzun:1,sac:'#3a2a22',canta:1})+gezen(596,651,.74,[{ust:'#7a5aa0',etek:1,ort:'#f2dcc0'},{dx:-24,b:.64,ust:'#f2b23a',alt:'#3f6f9f',elS:'balon',kol:[70,8],dir:[60,0]}],m)+d(668,651,.76,{ust:'#fffaf0',alt:'#2f3448',onluk:'#8f2f38',biyik:1,elS:'tepsi',kol:[52,10],dir:[45,0]})+d(722,651,.75,{ust:'#5b8f7a',alt:'#4a3f3a',sapka:'#c79a62',gomlek:1,biyik:1});
  return s}
 // ---- 0 술탄아흐메트 광장 ----
 // ---- 모스크 몸체: 큰 돔 → 창 있는 원통벽 → 기대어 붙은 반돔 셋 → 몸체 → 타일 정문 ----
@@ -469,7 +472,111 @@ function topkapi(m,sade){var k='t',n=m==='dusk',g=m==='sunset',s=bas(k,m)+gok(k,
  s+=tarh(-190,440)+tarh(790,1190);
  s+=gezen(670,598,.4,[{ust:'#7a9a6a',alt:'#5a4a3c',sac:'#2f2530'},{dx:19,ust:'#c95a7a',etek:1,ort:'#f3d9c0'}],m);
  return s+marti(300,4,n?'#f6efe3':'#fff')+zemin(k,m)+Y.lamp(288,n||g)+Y.tulipPot(236)+Y.tulipPot(832)+(sade?'':halk(k,m))+'</svg>'}
-var L=[{id:'ist',tr:'Sultanahmet',ko:'술탄아흐메트',f:sultan},{id:'top',tr:'Topkapı Sarayı ve Ayasofya',ko:'톱카프·아야소피아',f:topkapi},{id:'car',tr:'Kapalıçarşı',ko:'그랜드바자르',f:carsi},{id:'gal',tr:'Galata Kulesi',ko:'갈라타 탑',f:galata},{id:'kiz',tr:'Kız Kulesi',ko:'크즈 쿨레시(처녀의 탑)',f:kiz},{id:'bal',tr:'Balat',ko:'발라트 골목',f:balat},{id:'emi',tr:'Emirgan Korusu',ko:'에미르간 튤립 공원',f:emirgan}];
+// ---- 7 오르타쾨이: 보스포루스 다리 아래 오르타쾨이 모스크, 쿰피르 가게 ----
+// 쿰피르·와플 가게 (밑이 0,0 · 바닥 가장자리 y 618에 섬)
+function kumpirci(x,m,waf){function c(q){return kar(q,m)}var n=m==='dusk',KI=c(waf?'#7a4a9a':'#c8202c'),AL=c('#f2c14a'),s='<g transform="translate('+x+' 618)">',i;
+ s+='<rect x="-66" y="-118" width="132" height="118" fill="'+c('#fff4dc')+'"/><rect x="-66" y="-118" width="132" height="118" fill="#ffd98a" opacity="'+(n?.35:0)+'"/>';
+ // 뒷벽 선반: 병과 통
+ s+='<path d="M-58 -96H58M-58 -78H58" stroke="'+c('#b07c4c')+'" stroke-width="2.400"/>'+[-50,-38,-26,-14,12,24,36,48].map(function(q,k){return'<rect x="'+q+'" y="'+(-106+k%2*2)+'" width="7" height="'+(10-k%2*2)+'" rx="1.500" fill="'+c(['#e8323c','#7fb650','#f2b01e','#4f8fb0'][k%4])+'" stroke-width=".8"/>'}).join('');
+ s+=insan(waf?8:-12,-6,.6,{ust:'#fffaf0',alt:'#3b3f55',onluk:waf?'#7a4a9a':'#c8202c',biyik:waf?0:1,sac:waf?'#6b4226':'#3a2a22',kol:[56,56],dir:[40,40]},m);
+ // 진열대: 유리 안 그릇들, 위에 큰 감자
+ s+='<path d="M-62 -52H62V0H-62Z" fill="'+KI+'"/><path d="M-62 -52H62V-47H-62ZM-62 -6H62V0H-62Z" fill="'+AL+'"/>';
+ s+='<rect x="-56" y="-44" width="112" height="22" rx="2" fill="'+c(n?'#5a6a9a':'#dff0f8')+'"/>';
+ var T=waf?['#6b3a24','#e8323c','#f2d06a','#f7a8bf','#7fb650','#fffaf0','#8a5aa0','#f28a3c']:['#ffd23f','#3a3a42','#9a4a8a','#7fb650','#e86a8a','#f28a3c','#fff4dc','#d8302c'];
+ for(i=0;i<8;i++){var bx=-49+i*14;s+='<ellipse cx="'+bx+'" cy="-30" rx="6.200" ry="2.400" fill="'+c('#e9edf4')+'" stroke-width=".8"/>'+[0,1,2,3,4].map(function(q){return'<circle cx="'+(bx-3.500+q*1.800).toFixed(1)+'" cy="'+(-32.500+q%2*1.300)+'" r="1.500" fill="'+c(T[i])+'" stroke="none"/>'}).join('')}
+ s+='<path d="M-56 -22H56" stroke="'+c('#b07c4c')+'" stroke-width="1.400"/><text y="-11" text-anchor="middle" font-size="10" font-weight="900" letter-spacing="1" fill="#fff" font-family="Nunito,sans-serif">'+(waf?'BELÇİKA WAFFLE':'ORTAKÖY KUMPİR')+'</text>';
+ if(waf)s+=[-36,-12,12,36].map(function(q,k){return'<g transform="translate('+q+' -56)"><path d="M-9 0H9V-10H-9Z" fill="'+c('#d9a04a')+'" stroke-width=".9"/><path d="M-6 -10V0M-2 -10V0M2 -10V0M6 -10V0M-9 -5H9" stroke="'+c('#a8702a')+'" stroke-width=".7"/><path d="M-9 -10Q0 -15 9 -10Z" fill="'+c('#6b3a24')+'"/><circle cx="'+(k%2?-3:3)+'" cy="-13" r="2.400" fill="'+c(k%2?'#e8323c':'#f2d06a')+'"/></g>'}).join('');
+ else s+=[-40,-14,12,38].map(function(q,k){return'<g transform="translate('+q+' -54)"><path d="M-12 0Q-13 -8 -7 -10H7Q13 -8 12 0Z" fill="'+c('#c3cad8')+'" stroke-width=".9"/><path d="M-10 -8Q0 -21 10 -8Z" fill="'+c('#c98a4a')+'"/><path d="M-6 -11Q0 -16 6 -11" stroke="'+c('#f7e3b0')+'" stroke-width="2.200" fill="none" stroke-linecap="round"/></g>'}).join('')+'<g class="cloud" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".6"><path d="M-14 -70Q-18 -76 -13 -80T-14 -88M12 -70Q8 -76 13 -80T12 -88"/></g>';
+ // 줄무늬 차양과 간판
+ for(i=0;i<11;i++)s+='<path d="M'+(-66+i*12)+' -118h12v8a6 5 0 0 1 -12 0z" fill="'+(i%2?c('#fffaf0'):KI)+'" stroke-width=".9"/>';
+ s+='<path d="M-70 -118V-146H70V-118Z" fill="'+KI+'"/><path d="M-68 -121H68M-68 -143H68" stroke="'+AL+'" stroke-width="1.200"/><text y="-126" text-anchor="middle" font-size="17" font-weight="900" letter-spacing="1.500" fill="#fff" font-family="Nunito,sans-serif">'+(waf?'WAFFLE':'KUMPİR')+'</text>';
+ return s+'</g>'}
+function ortaCami(m){var n=m==='dusk',g=m==='sunset',A=n?['#b9a8c8','#7f6e9a','#d9cce4']:g?['#fbe2cc','#d2a69c','#fff2e0']:['#fbf3e6','#d9c8b4','#ffffff'],K=n?['#4c4c86','#2f2f62']:g?['#7a78ae','#514f8a']:['#8aa2c4','#58749e'],P=n?'#ffd27a':g?'#6a5478':'#6f8fb8',AL='#e7b54a',s='',i;
+ s+='<defs>'+silindir('om1',A[0],A[1],A[2])+silindir('om2',K[0],K[1],karis(K[0],'#ffffff',.18))+'</defs>';
+ function pn(x,y,w,h,ic){var r=w/2;return'<path d="M'+(x-r-2)+' '+y+'v-'+(h-r)+'a'+(r+2)+' '+(r+2)+' 0 0 1 '+(w+4)+' 0v'+(h-r)+'z" fill="'+A[2]+'" stroke-width=".8"/><path d="M'+(x-r)+' '+y+'v-'+(h-r)+'a'+r+' '+r+' 0 0 1 '+w+' 0v'+(h-r)+'z" fill="'+P+'" stroke-width=".8"/>'+(ic?'<path d="M'+x+' '+(y-h+1)+'V'+y+'M'+(x-r)+' '+(y-h*.55).toFixed(1)+'h'+w+'M'+(x-r)+' '+(y-h*.25).toFixed(1)+'h'+w+'" stroke="'+A[2]+'" stroke-width="1"/>':'')}
+ function minare(x){return'<rect x="'+(x-8)+'" y="-34" width="16" height="34" fill="url(#om1)'+CZ+'/><rect x="'+(x-9.500)+'" y="-38" width="19" height="5" fill="'+A[2]+'"/><rect x="'+(x-4.500)+'" y="-214" width="9" height="178" fill="url(#om1)'+CZ+'/><path d="M'+(x-10)+' -168H'+(x+10)+'L'+(x+6)+' -160H'+(x-6)+'Z" fill="'+A[2]+'"/><path d="M'+(x-10)+' -172H'+(x+10)+'V-168H'+(x-10)+'Z" fill="'+A[1]+'"/><path d="M'+(x-9)+' -172V-180M'+(x-4.500)+' -172V-180M'+x+' -172V-180M'+(x+4.500)+' -172V-180M'+(x+9)+' -172V-180M'+(x-10)+' -180H'+(x+10)+'" stroke="'+A[1]+'" stroke-width="1.200"/><path d="M'+(x-6)+' -214H'+(x+6)+'L'+x+' -246Z" fill="url(#om2)'+CZ+'/>'+alemi(x,-245,.9)}
+ s+=minare(-104)+minare(104);
+ // 모서리 탑과 몸체
+ s+='<rect x="-64" y="-120" width="128" height="120" fill="url(#om1)'+CZ+'/>';
+ [-68,68].forEach(function(x){s+='<rect x="'+(x-10)+'" y="-128" width="20" height="128" fill="url(#om1)'+CZ+'/><rect x="'+(x-12)+'" y="-132" width="24" height="5" fill="'+A[2]+'"/><path d="M'+(x-7)+' -132V-142Q'+x+' -152 '+(x+7)+' -142V-132Z" fill="url(#om1)'+CZ+'/><circle cx="'+x+'" cy="-152" r="3" fill="'+AL+'"/>'+pn(x,-78,8,22)+pn(x,-30,8,20)});
+ // 큰 아치 창: 이 모스크의 자랑
+ s+='<path d="M-40 -6V-86C-40 -110 -22 -124 0 -124S40 -110 40 -86V-6Z" fill="'+A[2]+'" stroke-width="1"/><path d="M-34 -14V-86C-34 -104 -19 -116 0 -116S34 -104 34 -86V-14Z" fill="'+P+'"/>';
+ for(i=1;i<5;i++)s+='<path d="M'+(-34+i*13.600).toFixed(1)+' -14V'+(i===2||i===3?-112:-104)+'" stroke="'+A[2]+'" stroke-width="1.300"/>';
+ for(i=0;i<5;i++)s+='<path d="M-34 '+(-30-i*16)+'H34" stroke="'+A[2]+'" stroke-width="1.300"/>';
+ if(!n)s+='<path d="M-26 -40L-10 -96M-14 -30L4 -88" stroke="#fff" stroke-width="2.200" opacity=".35"/>';
+ s+='<path d="M-46 -124Q0 -164 46 -124" stroke="'+A[2]+'" stroke-width="6" fill="none"/><path d="M-46 -124Q0 -164 46 -124" stroke="'+A[1]+'" stroke-width="1.200" fill="none"/>'+[-54,54].map(function(x){return pn(x,-26,8,52,1)}).join('');
+ s+='<rect x="-68" y="-124" width="136" height="6" fill="'+A[2]+'"/>';for(i=0;i<14;i++)s+='<rect x="'+(-62+i*9.200).toFixed(1)+'" y="-130" width="3" height="6" fill="'+A[1]+'" stroke-width=".6"/>';
+ s+='<path d="M-12 -6V-20a12 10 0 0 1 24 0V-6Z" fill="'+(n?'#5e3a48':'#8a5236')+'"/>';
+ // 둥근 창이 있는 원통벽과 돔
+ s+='<rect x="-38" y="-160" width="76" height="30" fill="url(#om1)'+CZ+'/>'+[-27,-9,9,27].map(function(x){return'<circle cx="'+x+'" cy="-145" r="6" fill="'+A[2]+'" stroke-width=".8"/><circle cx="'+x+'" cy="-145" r="4" fill="'+P+'" stroke-width=".8"/>'}).join('')+'<rect x="-41" y="-163" width="82" height="4" fill="'+A[2]+'"/>';
+ s+='<path d="M-40 -163C-40 -190 -22 -206 0 -208S40 -190 40 -163Z" fill="url(#om2)'+CZ+'/>'+[-.6,-.2,.2,.6].map(function(k){return'<path d="M'+(k*40).toFixed(1)+' -163.500Q'+(k*36).toFixed(1)+' -192 '+(k*6).toFixed(1)+' -207" stroke="'+K[1]+'" stroke-width=".9" fill="none"/>'}).join('')+'<path d="M-31 -173C-28 -184 -20 -193 -10 -198" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none" opacity="'+(n?.16:.34)+'"/>'+alemi(0,-207,1.4);
+ // 부두 돌 바닥
+ s+='<path d="M-126 0V-8H126V0Z" fill="'+A[1]+'"/>';
+ return s}
+function ortakoy(m,sade){var k='o',n=m==='dusk',g=m==='sunset',s=bas(k,m)+gok(k,m);function c(q){return kar(q,m)}
+ s+='<path d="M0 498Q120 470 260 482T520 474T780 466T1000 484V540H0Z" fill="'+(n?'#4d4066':g?'#a784a2':'#a9bccf')+'"/>'+evler(m,-190,1200,function(x){return 506-10*Math.sin(x/90)},71,16);
+ s+='<rect x="-200" y="508" width="1400" height="114" fill="url(#d'+k+m+')"/>'+parlak(m,430,514,110)+dalga(m)+vapur(m,560);
+ // 7월 15일 순교자 다리(보스포루스 다리): 밤에는 빛이 천천히 바뀜
+ var K=n?'#cdb7ff':g?'#7a5f86':'#7f93ad',D=n?'#3a3466':g?'#6d5a80':'#8a98b0',X1=318,X2=1060,TY=236,DY=424;
+ s+='<g fill="none" stroke="'+K+'"><path d="M-200 '+(DY-6)+'Q90 '+(DY-30)+' '+X1+' '+TY+'Q'+(X1+X2)/2+' '+(DY-4)+' '+X2+' '+TY+'" stroke-width="3"/><g stroke="'+K+'" stroke-width="1.100" opacity=".8">';
+ for(var x=-190;x<1200;x+=15){var y;if(x<X1){var u=(x+200)/(X1+200);y=(1-u)*(1-u)*(DY-6)+2*u*(1-u)*(DY-30)+u*u*TY}else{u=(x-X1)/(X2-X1);y=(1-u)*(1-u)*TY+2*u*(1-u)*(DY-4)+u*u*TY}if(DY-y>3)s+='<path d="M'+x+' '+y.toFixed(1)+'V'+DY+'"/>'}
+ s+='</g></g>';
+ s+='<path d="M-200 '+DY+'H1200V'+(DY+9)+'H-200Z" fill="'+D+'"/><path d="M-200 '+(DY+9)+'H1200V'+(DY+13)+'H-200Z" fill="'+karis(D,'#1b1736',.35)+'"/>';
+ if(n)s+='<g class="kopruisik" stroke="none">'+[0,1,2,3,4,5,6,7,8,9].map(function(i){return'<rect x="'+(-200+i*140)+'" y="'+(DY+9)+'" width="140" height="4" fill="'+['#ff5ab4','#7a6aff','#4ad0ff','#ff5ab4','#ffd24a'][i%5]+'" opacity=".85"/>'}).join('')+'</g>';
+ [X1].forEach(function(t){s+='<path d="M'+(t-14)+' 514L'+(t-10)+' '+TY+'H'+(t-3)+'L'+(t-5)+' 514ZM'+(t+5)+' 514L'+(t+3)+' '+TY+'H'+(t+10)+'L'+(t+14)+' 514Z" fill="'+D+'"/><path d="M'+(t-10)+' '+(TY+8)+'H'+(t+10)+'M'+(t-11)+' '+(TY+80)+'H'+(t+11)+'M'+(t-12)+' '+(DY+16)+'H'+(t+12)+'" stroke="'+D+'" stroke-width="6"/>'+(n?'<circle cx="'+t+'" cy="'+(TY-4)+'" r="3" fill="#ff5a4a"/>':'')});
+ // 물가 난간과 돌 둑
+ s+='<g transform="translate(662 600)">'+ortaCami(m)+'</g>';
+ s+='<path d="M-200 598H1200V618H-200Z" fill="'+c('#c9c1b6')+'"/><path d="M-200 598H1200V602H-200Z" fill="'+c('#e6dfd3')+'"/>';
+ s+='<g stroke="'+c('#3b3f55')+'" fill="none"><path d="M-200 584H1200" stroke-width="2.200"/><path d="M-200 592H1200" stroke-width="1"/>';for(x=-196;x<1200;x+=13)s+='<path d="M'+x+' 584V598" stroke-width="'+(((x+196)/13)%5?.9:2.200)+'"/>';s+='</g>';
+ s+=kumpirci(338,m)+(sade?'':kumpirci(848,m,1));
+ s+=marti(330,5,n?'#f6efe3':'#fff')+zemin(k,m)+Y.lamp(sade?740:582,n||g)+Y.tulipPot(258);
+ return s+(sade?'':halk(k,m))+'</svg>'}
+// ---- 8 돌마바흐체: 시계탑과 술탄의 문(살타나트 문), 뒤로 하얀 궁전 ----
+function dolmabahce(m,sade){var k='d',n=m==='dusk',g=m==='sunset',s=bas(k,m)+gok(k,m);function c(q){return kar(q,m)}
+ var A=n?['#b9a8c8','#7f6e9a','#ddd0e8']:g?['#fbe2cc','#d2a69c','#fff2e0']:['#fbf6ee','#d6cab8','#ffffff'],K=n?['#4c4c86','#2f2f62']:g?['#7a78ae','#514f8a']:['#8aa2c4','#58749e'],P=n?'#ffd27a':g?'#6a5478':'#6f8fb8',AL='#e7b54a',DM=n?'#2c3348':'#24303a',i;
+ s+='<path d="M0 506Q140 478 300 492T620 482T1000 494V560H0Z" fill="'+(n?'#4d4066':g?'#a784a2':'#a9bccf')+'"/><rect x="-200" y="520" width="1400" height="60" fill="url(#d'+k+m+')"/>'+vapur(m,540);
+ s+='<defs>'+silindir('dp1',A[0],A[1],A[2])+silindir('dp2',K[0],K[1],karis(K[0],'#ffffff',.18))+'</defs>';
+ function pn(x,y,w,h,l){var r=w/2,isik=n&&l;return'<path d="M'+(x-r-2)+' '+y+'v-'+(h-r)+'a'+(r+2)+' '+(r+2)+' 0 0 1 '+(w+4)+' 0v'+(h-r)+'z" fill="'+A[2]+'" stroke-width=".8"/><path d="M'+(x-r)+' '+y+'v-'+(h-r)+'a'+r+' '+r+' 0 0 1 '+w+' 0v'+(h-r)+'z" fill="'+(isik?'#ffd98a':n?'#3a3460':P)+'" stroke-width=".8"/>'}
+ function vazo(x,y){return'<path d="M'+(x-3)+' '+y+'h6l-1 -3q3 -3 0 -7h-4q-3 4 0 7z" fill="'+A[2]+'" stroke-width=".7"/>'}
+ // 하얀 궁전: 긴 날개와 가운데 높은 몸체
+ function kanat(x0,x1,top){var t='<rect x="'+x0+'" y="'+top+'" width="'+(x1-x0)+'" height="'+(580-top)+'" fill="url(#dp1)'+CZ+'/><rect x="'+(x0-3)+'" y="'+(top-5)+'" width="'+(x1-x0+6)+'" height="6" fill="'+A[2]+'"/><rect x="'+(x0-2)+'" y="'+(top+44)+'" width="'+(x1-x0+4)+'" height="4" fill="'+A[2]+'"/>';
+  for(var x=x0+12,j=0;x<x1-8;x+=24,j++){t+=pn(x,top+38,10,24,(j*7)%3)+pn(x,top+84,10,26,(j*5)%4);t+='<rect x="'+(x+9)+'" y="'+top+'" width="3" height="'+(580-top)+'" fill="'+A[1]+'" opacity=".5" stroke="none"/>'}
+  for(x=x0+4;x<x1;x+=9)t+='<rect x="'+x+'" y="'+(top-11)+'" width="3" height="6" fill="'+A[2]+'" stroke-width=".6"/>';return t+'<path d="M'+(x0-3)+' '+(top-11)+'H'+(x1+3)+'" stroke="'+A[2]+'" stroke-width="2.400"/>'}
+ s+=kanat(-180,420,468)+kanat(580,1180,468)+kanat(420,580,430);
+ s+='<path d="M412 426L500 388L588 426Z" fill="'+A[2]+'"/><path d="M426 422L500 394L574 422Z" fill="url(#dp1)'+CZ+'/><circle cx="500" cy="410" r="8" fill="'+AL+'"/><circle cx="500" cy="410" r="4.500" fill="'+c('#c8202c')+'" stroke="none"/>'+vazo(412,426)+vazo(588,426)+vazo(500,388);
+ s+='<path d="M500 388V330" stroke="'+INK+'" stroke-width="4.600" stroke-linecap="round"/><path d="M500 388V330" stroke="#e9e4da" stroke-width="2.200" stroke-linecap="round"/>'+bayrak(502,333,.95);
+ // 정원 담과 쇠 울타리
+ s+='<path d="M-200 568H1200V600H-200Z" fill="'+c(A[0])+'"/><path d="M-200 566H1200V571H-200Z" fill="'+A[2]+'"/>';
+ s+='<g stroke="'+c(DM)+'" fill="none"><path d="M-200 536H1200M-200 560H1200" stroke-width="1.800"/>';for(var x=-196;x<1200;x+=10)s+='<path d="M'+x+' 534V566"/><path d="M'+(x-2)+' 536L'+x+' 530L'+(x+2)+' 536" stroke-width="1"/>';s+='</g>';
+ for(x=-180;x<1200;x+=60)s+='<rect x="'+(x-6)+'" y="526" width="12" height="44" fill="url(#dp1)'+CZ+'/>'+vazo(x,526);
+ // 나무
+ function agac(x,y,r){var G=n?['#2f4a4a','#3c5c55']:g?['#7f8a58','#97a068']:['#5fa05a','#7fbd6c'];return ek(x,y,'agsal','<path d="M'+(x-3)+' '+y+'v-'+(r*1.3)+'h6v'+(r*1.3)+'z" fill="'+c('#7a5236')+'"/><circle cx="'+x+'" cy="'+(y-r*1.8)+'" r="'+r+'" fill="'+G[0]+'"/><circle cx="'+(x-r*.7)+'" cy="'+(y-r*1.3)+'" r="'+r*.7+'" fill="'+G[0]+'"/><circle cx="'+(x+r*.7)+'" cy="'+(y-r*1.35)+'" r="'+r*.7+'" fill="'+G[0]+'"/><circle cx="'+(x-r*.25)+'" cy="'+(y-r*2)+'" r="'+r*.6+'" fill="'+G[1]+'"/>',(x%7).toFixed(1))}
+ s+=agac(196,566,24)+agac(430,566,20)+agac(880,566,26)+agac(950,566,20);
+ // 시계탑 (x 316)
+ var t='<g transform="translate(316 600)">';
+ t+='<rect x="-34" y="-14" width="68" height="14" fill="'+A[2]+'"/><rect x="-30" y="-74" width="60" height="62" fill="url(#dp1)'+CZ+'/>'+pn(0,-14,16,40,1)+[-22,22].map(function(q){return'<rect x="'+(q-3)+'" y="-74" width="6" height="60" fill="'+A[2]+'" stroke-width=".8"/>'}).join('')+'<rect x="-33" y="-78" width="66" height="5" fill="'+A[2]+'"/>';
+ t+='<rect x="-24" y="-146" width="48" height="68" fill="url(#dp1)'+CZ+'/>'+pn(0,-86,12,46,1)+[-18,18].map(function(q){return'<rect x="'+(q-2.500)+'" y="-146" width="5" height="68" fill="'+A[2]+'" stroke-width=".8"/>'}).join('')+'<path d="M-28 -146H28L24 -152H-24Z" fill="'+A[2]+'"/>'+[-26,26].map(function(q){return vazo(q,-152)}).join('');
+ t+='<rect x="-21" y="-196" width="42" height="44" fill="url(#dp1)'+CZ+'/><circle cy="-174" r="15" fill="'+AL+'"/><circle cy="-174" r="12" fill="'+(n?'#ffe9b8':'#fffaf0')+'"/>'+[0,30,60,90,120,150].map(function(d){return'<path d="M0 -185V-183.500" stroke="'+INK+'" stroke-width="1" transform="rotate('+d+' 0 -174)"/><path d="M0 -185V-183.500" stroke="'+INK+'" stroke-width="1" transform="rotate('+(d+180)+' 0 -174)"/>'}).join('')+'<path d="M0 -174V-182M0 -174L5 -171" stroke="'+INK+'" stroke-width="1.800" stroke-linecap="round"/>'+[-19,19].map(function(q){return'<rect x="'+(q-2)+'" y="-196" width="4" height="44" fill="'+A[2]+'" stroke-width=".7"/>'}).join('')+'<rect x="-24" y="-200" width="48" height="5" fill="'+A[2]+'"/>';
+ t+='<rect x="-15" y="-232" width="30" height="32" fill="url(#dp1)'+CZ+'/>'+[-7,7].map(function(q){return pn(q,-206,6,18,1)}).join('')+'<rect x="-18" y="-236" width="36" height="5" fill="'+A[2]+'"/>';
+ t+='<path d="M-15 -236C-17 -252 -8 -262 0 -270C8 -262 17 -252 15 -236Z" fill="url(#dp2)'+CZ+'/><path d="M0 -270V-286" stroke="'+AL+'" stroke-width="2.200"/><circle cy="-279" r="3" fill="'+AL+'"/>';
+ s+=t+'</g>';
+ // 살타나트 문 (x 676)
+ t='<g transform="translate(676 600)">';
+ t+='<rect x="-92" y="-14" width="184" height="14" fill="'+A[2]+'"/><rect x="-88" y="-160" width="176" height="146" fill="url(#dp1)'+CZ+'/>';
+ [-1,1].forEach(function(d){var x=d*68;t+=[x-13,x+13].map(function(q){return'<rect x="'+(q-4)+'" y="-152" width="8" height="138" fill="'+A[2]+'"/><rect x="'+(q-6)+'" y="-156" width="12" height="5" fill="'+AL+'" stroke-width=".7"/><rect x="'+(q-6)+'" y="-18" width="12" height="5" fill="'+A[2]+'" stroke-width=".7"/>'}).join('')+pn(x,-96,12,34)+'<circle cx="'+x+'" cy="-122" r="5" fill="'+AL+'"/><path d="M'+(x-9)+' -40H'+(x+9)+'V-30H'+(x-9)+'Z" fill="'+A[1]+'"/>'});
+ // 가운데 큰 아치와 쇠문
+ t+='<path d="M-44 -14V-104C-44 -132 -24 -146 0 -146S44 -132 44 -104V-14Z" fill="'+A[2]+'" stroke-width="1.200"/><path d="M-36 -14V-104C-36 -126 -19 -138 0 -138S36 -126 36 -104V-14Z" fill="'+c(DM)+'"/>';
+ t+='<g stroke="'+AL+'" fill="none" stroke-width="1.300"><path d="M0 -138V-14M-36 -104H36M-36 -60H36"/>';for(i=-30;i<=30;i+=10)if(i)t+='<path d="M'+i+' -104V-14"/>';t+='<path d="M-30 -112Q0 -132 30 -112M-18 -84a6 6 0 1 0 0.1 0M18 -84a6 6 0 1 0 0.1 0M-18 -36a6 6 0 1 0 0.1 0M18 -36a6 6 0 1 0 0.1 0"/></g><circle cy="-122" r="6" fill="'+AL+'"/>';
+ t+='<path d="M-50 -104Q-50 -152 0 -154Q50 -152 50 -104" stroke="'+AL+'" stroke-width="2.400" fill="none"/>';
+ // 꼭대기 장식: 물결 모양 윗벽과 금빛 문장
+ t+='<rect x="-94" y="-166" width="188" height="8" fill="'+A[2]+'"/><path d="M-94 -166H94" stroke="'+AL+'" stroke-width="1.600"/>';
+ t+='<path d="M-74 -166V-186C-60 -186 -54 -196 -40 -196C-28 -196 -22 -214 0 -218C22 -214 28 -196 40 -196C54 -196 60 -186 74 -186V-166Z" fill="url(#dp1)'+CZ+'/>';
+ t+='<ellipse cy="-192" rx="18" ry="14" fill="'+AL+'"/><ellipse cy="-192" rx="13" ry="10" fill="'+c('#c8202c')+'"/><path d="M-6 -196Q0 -202 6 -196M-7 -190Q0 -186 7 -190" stroke="'+AL+'" stroke-width="1.500" fill="none"/><path d="M-22 -200Q-30 -208 -38 -200M22 -200Q30 -208 38 -200" stroke="'+AL+'" stroke-width="2" fill="none"/>'+[-80,80].map(function(q){return vazo(q,-166)}).join('')+vazo(0,-218);
+ s+=t+'</g>';
+ s+='<path d="M842 572V470" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><path d="M842 572V470" stroke="#e9e4da" stroke-width="2.400" stroke-linecap="round"/>'+bayrak(844,473,.9);
+ s+=marti(300,4,n?'#f6efe3':'#fff')+zemin(k,m)+Y.lamp(sade?760:582,n||g)+Y.tulipPot(262)+Y.tulipPot(sade?812:744);
+ return s+(sade?'':halk(k,m))+'</svg>'}
+var L=[{id:'ist',tr:'Sultanahmet',ko:'술탄아흐메트',f:sultan},{id:'top',tr:'Topkapı Sarayı ve Ayasofya',ko:'톱카프·아야소피아',f:topkapi},{id:'car',tr:'Kapalıçarşı',ko:'그랜드바자르',f:carsi},{id:'gal',tr:'Galata Kulesi',ko:'갈라타 탑',f:galata},{id:'kiz',tr:'Kız Kulesi',ko:'크즈 쿨레시(처녀의 탑)',f:kiz},{id:'bal',tr:'Balat',ko:'발라트 골목',f:balat},{id:'emi',tr:'Emirgan Korusu',ko:'에미르간 튤립 공원',f:emirgan},{id:'ort',tr:'Ortaköy',ko:'오르타쾨이',f:ortakoy},{id:'dol',tr:'Dolmabahçe Sarayı',ko:'돌마바흐체 궁전',f:dolmabahce}];
 // 먹선 만화 느낌: 모든 면에 진한 테두리. 비치는 면(opacity), 빛(url), 글자에는 두르지 않음
 var SAY=0;
 function murekkep(v){SAY++;v=v.replace(/(id="|url\(#)([^")]+)/g,'$1$2_'+SAY);var a=v.indexOf('</defs>')+7,b=v.lastIndexOf('</svg>');return v.slice(0,a)+'<g stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round">'+v.slice(a,b).replace(/<(path|rect|circle|ellipse|g|text)([^>]*?)(\/?)>/g,function(t,n,o,son){if(/ stroke="/.test(o))return t;var yari=/ opacity="\.(5\d?|6\d?)"/.test(o)&&(n==='rect'||n==='path')&&!/fill="url/.test(o);if(yari)return'<'+n+o+' stroke-width="1"'+son+'>';return n==='text'||/ (fill-)?opacity="/.test(o)||/fill="url\(/.test(o)||/r="(\.\d+|1(\.\d+)?|2|2\.\d)"/.test(o)&&n==='circle'?'<'+n+o+' stroke="none"'+son+'>':t})+'</g></svg>'}
