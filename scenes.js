@@ -37,7 +37,7 @@ function istFit(root,minW){(root||document).querySelectorAll('svg.istsvg').forEa
  const a=b.width/b.height,mw=minW||450;let w=Math.min(1000,700*a),h=700;if(w<mw){w=mw;h=w/a}sv.setAttribute('viewBox',`${(500-w/2).toFixed(1)} ${(700-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)})}
 try{addEventListener('resize',()=>istFit())}catch(e){}
 /* İstanbul panoraması · mode: 'dusk' (intro) | 'day' (hikâye) */
-function istSVG(mode,extra,vb){
+function istSVG(mode,extra,vb,lobi){
  if(mode==='auto')mode=istMode();
  const dusk=mode==='dusk'||mode==='night',sun=mode==='sunset';if(dusk)mode='dusk';
  const sil=dusk?'#3a2b4c':sun?'#7a5f86':'#8f7d9e',far=dusk?'#5f4f7a':sun?'#b38fa8':'#b7bdd0',farH=dusk?'#4d4066':sun?'#9c7d9c':'#a3aac2';
@@ -84,7 +84,7 @@ ${gulls(dusk?400:390,5,dusk?'#f6efe3':'#ffffff')}
 <rect y="618" width="1000" height="22" fill="url(#itile${mode})"/>
 <path d="M0 641h1000" stroke="#1f4f8f" stroke-width="3"/>
 <g fill="${dusk?'#b89467':'#dcc08c'}" opacity=".6"><path d="M0 670h1000v2H0zM0 690h1000v2H0z"/></g>
-${lamp(338,dusk||sun)}${lamp(662,dusk||sun)}<g transform="translate(306 0)"><path d="M0 502V488" stroke="#7d7466" stroke-width="1.6"/><g transform="translate(0.8 488) scale(0.34)"><path d="M0 0Q12 -5 24 0T48 0V30Q36 25 24 30T0 30Z" fill="#e30a17"/><circle cx="17" cy="15" r="8" fill="#fff"/><circle cx="19.5" cy="15" r="6.4" fill="#e30a17"/><path d="M28 15l-5.5 1.8 3.4-4.7v5.8l-3.4-4.7z" fill="#fff"/></g></g><g transform="translate(${[300,395,420,445,560,585,610,700][Math.floor(Math.random()*8)]} 618)"><path d="M10 -2Q22 -6 20 -18" stroke="#e0913f" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-10" rx="11" ry="10" fill="${dusk?'#c98a4a':'#f0a24a'}"/><circle cx="0" cy="-24" r="8.5" fill="${dusk?'#c98a4a':'#f0a24a'}"/><path d="M-8 -28L-7 -36L-2 -31ZM8 -28L7 -36L2 -31Z" fill="${dusk?'#c98a4a':'#f0a24a'}"/><path d="M-4 -14q4 3 8 0M-6 -8q6 3 12 0" stroke="#d9822f" stroke-width="2" fill="none"/><circle cx="-3" cy="-25" r="1.3" fill="#2b2420"/><circle cx="3" cy="-25" r="1.3" fill="#2b2420"/><path d="M-1 -22h2l-1 1.4z" fill="#e07070"/><ellipse cx="-4" cy="-1" rx="4" ry="2.4" fill="#fbe1bf"/><ellipse cx="4" cy="-1" rx="4" ry="2.4" fill="#fbe1bf"/></g>${tulipPot(260)}${tulipPot(740)}
+${lamp(338,dusk||sun)}${lamp(662,dusk||sun)}<g transform="translate(306 0)"><path d="M0 502V488" stroke="#7d7466" stroke-width="1.6"/><g transform="translate(0.8 488) scale(0.34)"><path d="M0 0Q12 -5 24 0T48 0V30Q36 25 24 30T0 30Z" fill="#e30a17"/><circle cx="17" cy="15" r="8" fill="#fff"/><circle cx="19.5" cy="15" r="6.4" fill="#e30a17"/><path d="M28 15l-5.5 1.8 3.4-4.7v5.8l-3.4-4.7z" fill="#fff"/></g></g>${window.KEDI&&!lobi?`<g transform="translate(${[300,395,420,445,560,585,610,700][Math.floor(Math.random()*8)]} 640) scale(.42)">${KEDI.ciz(Math.floor(Math.random()*5),'otur')}</g>`:''}${tulipPot(260)}${tulipPot(740)}
 ${extra||''}
 </svg>`}
 
@@ -221,5 +221,5 @@ function person(who,x,y,s,pose,flip){
  <g class="pface"><ellipse cx="-11" cy="-128" rx="3.4" ry="4.4" fill="#2b2220"/><ellipse cx="11" cy="-128" rx="3.4" ry="4.4" fill="#2b2220"/><circle cx="-10" cy="-130" r="1.2" fill="#fff"/><circle cx="12" cy="-130" r="1.2" fill="#fff"/><ellipse cx="-19" cy="-117" rx="6" ry="3.5" fill="#f19c8a" opacity=".55"/><ellipse cx="19" cy="-117" rx="6" ry="3.5" fill="#f19c8a" opacity=".55"/><path d="M-7 -114Q0 -107 7 -114" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>${A?'':'<path d="M-9 -142l7 -2M9 -142l-7 -2" stroke="#2b2220" stroke-width="2.4" stroke-linecap="round"/>'}</g>
  ${prop}</g>`}
 
-window.DSC={istFit,istSVG,istMode,istSun,istFloor,koreaSVG,mapSVG,tileDefs,person};
+window.DSC={yrd:{R,tileDefs,minaret,dome,gulls,lamp,tulipPot},istFit,istSVG,istMode,istSun,istFloor,koreaSVG,mapSVG,tileDefs,person};
 })();

@@ -180,6 +180,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .lang button[aria-pressed=true]{background:var(--green);color:#fff}
 .icon{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;flex:none;padding:0}
 .icon svg{width:20px;height:20px}
+/* manzara */
+.mnzd{position:absolute;right:8px;top:46px;z-index:2;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,253,247,.88);cursor:pointer}.mnzd::after{content:"";position:absolute;inset:-4px}.mnzd svg{width:23px;height:23px;fill:none;stroke:#0b4da2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mnzl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mnzb{display:block;padding:5px 5px 9px;border:2.5px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);cursor:pointer;text-align:center}.mnzb.on{border-color:#0b4da2}.mnzb b{display:block;margin-top:6px;font-size:14px;line-height:1.25}.mnzr{display:grid;place-items:center;height:92px;border-radius:12px;overflow:hidden;background:#e9eff8;color:#0b4da2}.mnzr svg{width:100%;height:100%}.mnzr>svg:not(.istsvg){width:46px;height:46px}
+.mbal{animation:mbal 9s ease-in-out infinite alternate}@keyframes mbal{from{transform:translate(-5px,7px)}to{transform:translate(6px,-9px)}}.myap{opacity:0;animation:myap 10s linear infinite}@keyframes myap{0%{transform:translate(20px,-40px) rotate(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(-70px,230px) rotate(420deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mbal{animation:none}.myap{display:none}}
 /* ana sayfa */
 .companion{flex:1;min-height:0;background:var(--light);border-radius:24px;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .sulaC{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
@@ -1146,7 +1151,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .isay{justify-content:flex-start;gap:12px;padding-top:calc(50vh + var(--dg)*.43 + 34px);animation:dgY .28s 1.72s ease-out backwards}@keyframes dgY{from{opacity:0;transform:translateY(18px)}}.isay .isr{font-size:clamp(62px,20.5vw,84px)}
 @media(prefers-reduced-motion:reduce){.intro.rdy .idg{opacity:0}}
 </style>
-<script src="gece.js?v=498"></script>
+<script src="gece.js?v=499"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1208,7 +1213,7 @@ setTimeout(function(){f=1},2500)})();</script>
   </div>
   <div class="hpanel" data-hp="home">
   <div class="companion">
-   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><div class="season" id="season" aria-hidden="true" hidden></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><div class="mascot" id="mascot"></div><button class="scrollbtn" id="bScroll" type="button" hidden></button><button class="scrollbtn hmbtn" id="bHman" type="button" hidden></button><button class="scrollbtn djbtn" id="bJump" type="button" hidden></button><button class="scrollbtn djbtn" id="bCatG" type="button" hidden style="animation-delay:-2.1s"></button><button class="cheer" id="cheer" aria-live="polite"></button></div>
+   <div class="habitat"><div class="scene" id="scene" aria-hidden="true"></div><div class="season" id="season" aria-hidden="true" hidden></div><button class="nowplay" id="nowPlay" type="button"></button><button class="dpill" id="dPill" type="button"></button><button class="mnzd" id="bMnz" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.3" cy="9.6" r="1.7"/><path d="M3.5 17l5-4.6 3.6 3.3 3.4-3.7 5 4.8"/></svg></button><div class="mascot" id="mascot"></div><button class="cheer" id="cheer" aria-live="polite"></button></div>
    <div class="cinfo">
     <div class="crow"><button class="cname nbtn" id="nameTag" type="button"><span id="cName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z" fill="#ffd54a" stroke="#0b4da2" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5" stroke="#0b4da2" stroke-width="2"/></svg><span class="nthint" id="ntHint"></span></button><span class="lvw"><small id="cLvT"></small><span class="tag" id="cLv"></span></span></div>
     <div class="bar"><i id="xpBar"></i></div>
@@ -1438,7 +1443,8 @@ setTimeout(function(){f=1},2500)})();</script>
   <div class="ggo stgo" id="stGo" hidden><button type="button" id="stGoB"></button></div>
   <div class="gbub stbub" id="stBub"><span class="gname" id="stName"></span><span id="stTxt"></span><span class="gnext" id="stNx"></span></div>
  </div>
-<div class="modal" id="mSet" hidden><div class="box set">
+<div class="modal" id="mMnz" hidden role="dialog" aria-modal="true" aria-labelledby="mnzH"><div class="box"><h2 id="mnzH"></h2><div class="mnzl" id="mnzL"></div><button class="secondary" id="mnzX" type="button" style="margin-top:14px;width:100%"></button></div></div>
+ <div class="modal" id="mSet" hidden><div class="box set">
   <div class="sthead"><h2 data-t="settings"></h2><button class="stclose" id="bSetX" type="button" aria-label="x">✕</button></div>
   <div class="stabs" role="tablist"><button type="button" class="on" data-st="gen" data-t="stGen"></button><button type="button" data-st="study" data-t="stStudy"></button><button type="button" data-st="sound" data-t="stSound"></button><button type="button" data-st="acc" data-t="stAcc"></button></div>
   <div class="stp" data-sp="gen">
@@ -1556,29 +1562,31 @@ setTimeout(function(){f=1},2500)})();</script>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=498"></script>
-<script src="config.js?v=498"></script>
-<script src="char.js?v=498"></script>
-<script src="data/a12.js?v=498"></script>
-<script src="data/b11.js?v=498"></script>
-<script src="data/b12.js?v=498"></script>
-<script src="data/b21.js?v=498"></script>
-<script src="data/b22.js?v=498"></script>
-<script src="data/c12.js?v=498"></script>
-<script src="data/topik1.js?v=498"></script>
-<script src="data/topik2.js?v=498"></script>
-<script src="data/hanja.js?v=498"></script>
-<script src="data/deyim.js?v=498"></script>
-<script src="data/new_words.js?v=498"></script>
-<script src="data/a0.js?v=498"></script>
-<script src="data/daily.js?v=498"></script>
-<script src="data/nouns.js?v=498"></script>
-<script src="scenes.js?v=498"></script>
-<script src="pencil.js?v=498"></script>
-<script src="ads.js?v=498"></script>
-<script src="prem.js?v=498"></script>
-<script src="sula.js?v=498"></script>
-<script src="app.js?v=498"></script>
+<script src="icons.js?v=499"></script>
+<script src="config.js?v=499"></script>
+<script src="char.js?v=499"></script>
+<script src="data/a12.js?v=499"></script>
+<script src="data/b11.js?v=499"></script>
+<script src="data/b12.js?v=499"></script>
+<script src="data/b21.js?v=499"></script>
+<script src="data/b22.js?v=499"></script>
+<script src="data/c12.js?v=499"></script>
+<script src="data/topik1.js?v=499"></script>
+<script src="data/topik2.js?v=499"></script>
+<script src="data/hanja.js?v=499"></script>
+<script src="data/deyim.js?v=499"></script>
+<script src="data/new_words.js?v=499"></script>
+<script src="data/a0.js?v=499"></script>
+<script src="data/daily.js?v=499"></script>
+<script src="data/nouns.js?v=499"></script>
+<script src="kedi.js?v=499"></script>
+<script src="scenes.js?v=499"></script>
+<script src="manzara.js?v=499"></script>
+<script src="pencil.js?v=499"></script>
+<script src="ads.js?v=499"></script>
+<script src="prem.js?v=499"></script>
+<script src="sula.js?v=499"></script>
+<script src="app.js?v=499"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
