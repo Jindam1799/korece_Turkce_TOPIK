@@ -1806,7 +1806,9 @@ const NUM_KO=new Set('영 일 이 삼 사 오 육 칠 팔 구 십 백 천 만 �
 const NUM_RX=/^(sıfır|bir|iki|üç|dört|dörd|beş|altı|yedi|yeddi|sekiz|səkkiz|dokuz|doqquz|on|yirmi|iyirmi|otuz|kırk|qırx|elli|əlli|altmış|yetmiş|seksen|səksən|doksan|doxsan|yüz|bin|min|milyon|milyar)(?=$|[\s(,;])/i;
 const isNumW=w=>!!w&&NUM_KO.has(String(w.ko||'').trim())&&NUM_RX.test(String(w.tr||'').trim());
 const numTag=w=>isNumW(w)?` <small class="qnum">(${S.lang==='ko'?'숫자':'sayı'})</small>`:'';
-function crMus(on){try{if(on){if(!S.music)return;if(!CR.mus){CR.mus=new Audio('music/catrun.mp3?v=2');CR.mus.loop=true}CR.mus.volume=Math.min(1,(S.vol/100)*.55);const p=CR.mus.play();if(p&&p.catch)p.catch(()=>{})}else if(CR.mus)CR.mus.pause()}catch(e){}}
+// 지붕 고양이 음악도 미리 받아 둠
+function crMusYuk(){if(CR.mYuk||CR.mus)return;CR.mYuk=1;fetch('music/catrun.mp3?v=2').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(!CR.mus)CR.mUrl=URL.createObjectURL(b)}).catch(()=>{CR.mYuk=0})}
+function crMus(on){try{if(on){if(!S.music)return;if(!CR.mus){CR.mus=new Audio(CR.mUrl||'music/catrun.mp3?v=2');CR.mus.loop=true}CR.mus.volume=Math.min(1,(S.vol/100)*.55);const p=CR.mus.play();if(p&&p.catch)p.catch(()=>{})}else if(CR.mus)CR.mus.pause()}catch(e){}}
 // iOS (özellikle ana ekrana eklenmiş uygulama): yatay→dikey dönünce dokunma noktaları kayıyor; görünümü sıfırla
 function crFixView(){const f=()=>{try{window.scrollTo(0,1);window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;
   // oyun içindeyken: sabit katmanı yeniden çizdir, açık kart varsa yeniden kur (iOS dokunma kayması)
@@ -2051,7 +2053,7 @@ function crDraw(){const g=CR.g2,W=CR.W,H=CR.H,s=CR.sc;if(!g)return;
  addEventListener('keydown',e=>{if(!CR.on||$('catrun').hidden)return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)crJump()}});
  addEventListener('keyup',e=>{if(CR.on&&(e.code==='Space'||e.code==='ArrowUp'))crRelease()});
  const rz=()=>{if(CR.on&&!$('catrun').hidden){crRot90();crSize();if(!CR.run&&!CR.rotP&&!CR.over&&!$('crOv').hidden)crReset();crOrient()}};addEventListener('resize',rz);{let lo=innerWidth>innerHeight;addEventListener('resize',()=>{const L=innerWidth>innerHeight;if(L!==lo){lo=L;if(CR.on&&!$('catrun').hidden){crFixView();setTimeout(()=>{const ov=$('crOv');if(ov&&!ov.hidden&&CR.ovLast&&CR.over)crOverlay(CR.ovLast[0],CR.ovLast[1])},450)}if(!CR.on||$('catrun').hidden){if(CR.qt&&Date.now()-CR.qt<20000)setTimeout(crRelayout,350);crFixView()}}})}addEventListener('orientationchange',()=>{if(!CR.on||$('catrun').hidden)crFixView()});addEventListener('orientationchange',()=>{setTimeout(rz,120);setTimeout(rz,450);setTimeout(rz,900)});document.addEventListener('fullscreenchange',()=>setTimeout(rz,150));try{new ResizeObserver(rz).observe(wr)}catch(e){}
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&CR.run&&!CR.over){CR.run=false;crMus(false);crOverlayPause()}});
+ document.addEventListener('visibilitychange',()=>{if(!CR.on)return;if(document.hidden){CR.mCal=CR.mus&&!CR.mus.paused&&!CR.run;crMus(false);if(CR.run&&!CR.over){CR.run=false;crOverlayPause()}}else if(CR.mCal)crMus(true)});
  $('crQuit').onclick=crQuit;{const q2=$('crRotQ');if(q2)q2.onclick=e=>{e.stopPropagation();crQuit()}}$('crQs').innerHTML=SPK;$('crQs').onclick=e=>{e.stopPropagation();speak($('crQs').dataset.say,true)}})();
 function crOverlayPause(){const ko=S.lang==='ko',ov=$('crOv');ov.hidden=false;ov.innerHTML=`<div class="crcard"><h3>${ko?'일시 정지':'Duraklatıldı'}</h3><button class="primary" type="button" id="crRes">${ko?'계속':'Devam'} ▶</button></div>`;$('crRes').onclick=e=>{e.stopPropagation();ov.hidden=true;CR.run=true;CR.last=performance.now();crMus(true)}}
 
@@ -2595,7 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.37','2026-12-27',{tr:['Deongi\'nin bıyığının sırrı: Kapalıçarşı\'da bir amca hediye etti! Hikâyede yeni sahne','Deongi\'nin hikâyesi: Kore\'den İstanbul\'a uçuş artık Deongi\'nin gözünden! Dağlar, çöl, Kapadokya…','Kore sarayı, bayrak, bulutlar, sulama sahnesi ve Korece çalışan İstanbullular yeniden çizildi','Zıpla Deongi: başka uygulamadan dönünce müzik artık devam ediyor, ses bir sonraki soruya karışmıyor'],ko:['덩이 콧수염의 비밀: 그랜드 바자르의 아저씨가 준 선물이었어요! 이야기에 새 장면','덩이 이야기: 한국에서 이스탄불까지 덩이의 눈으로 날아가요! 눈 덮인 산, 사막, 카파도키아…','궁궐, 국기, 구름, 물 주는 장면, 한국어 책을 읽는 사람들을 다시 그렸어요','덩이점프: 다른 앱에 다녀와도 음악이 이어지고, 소리가 다음 문제와 겹치지 않아요']},530],
+['11.37','2026-12-27',{tr:['Deongi\'nin bıyığının sırrı: Kapalıçarşı\'da bir amca hediye etti! Hikâyede yeni sahne','Deongi\'nin hikâyesi: Kore\'den İstanbul\'a uçuş artık Deongi\'nin gözünden! Dağlar, çöl, Kapadokya…','Kore sarayı, bayrak, bulutlar, sulama sahnesi ve Korece çalışan İstanbullular yeniden çizildi','Başka uygulamadan dönünce müzik artık devam ediyor, oyunlara girince müzik hemen başlıyor, ses bir sonraki soruya karışmıyor'],ko:['덩이 콧수염의 비밀: 그랜드 바자르의 아저씨가 준 선물이었어요! 이야기에 새 장면','덩이 이야기: 한국에서 이스탄불까지 덩이의 눈으로 날아가요! 눈 덮인 산, 사막, 카파도키아…','궁궐, 국기, 구름, 물 주는 장면, 한국어 책을 읽는 사람들을 다시 그렸어요','다른 앱에 다녀와도 배경음악이 이어지고, 게임에 들어가면 음악이 바로 나오고, 소리가 다음 문제와 겹치지 않아요']},532],
 ['11.36','2026-12-27',{tr:['Zıpla Deongi\'de artık her zaman asıl Deongi zıplıyor, minik elleri ve ayaklarıyla','Zıpla Deongi\'de zıplama düğmesi daha geniş, basması kolay','Deongi\'nin hikâyesine yeni sahneler: Korece çalışan İstanbullular','Günün sorusu tek ekrana sığıyor: şıklar 2x2'],ko:['덩이점프에는 이제 언제나 기본 덩이가 나와요. 작은 손발도 생겼어요','덩이점프의 점프 단추를 옆으로 길게 키워 누르기 쉬워요','덩이 이야기에 새 장면이 생겼어요: 한국어를 공부하는 이스탄불 사람들','오늘의 문제 보기를 2x2로 놓아 한 화면에 다 보여요']},525],
 ['11.35','2026-12-27',{tr:['Zıpla Deongi: Deongi yeniden çizildi, metreler artık daha gerçekçi (bir zıplayış 3–5 m)','Balonlu Deongi ve Günün sorusu yeni İstanbul çizimleriyle'],ko:['덩이점프: 덩이를 다시 그리고 높이를 실제에 가깝게 바꿨어요 (한 번 점프에 3~5m)','풍선 탄 덩이와 오늘의 문제도 새 이스탄불 그림으로 바꿨어요']},518],
 ['11.34','2026-12-27',{tr:['Seviye atlayınca Deongi siyah bir örtünün altında dönüşüyor: altından ne çıkacak?','Çatı Kedisi arka planı artık hemen açılıyor, bulutlar daha zarif'],ko:['레벨이 오르면 덩이가 검은 베일 속에서 진화해요. 무엇이 나올까요?','지붕 고양이 배경이 바로 나오고 구름 선이 얇아졌어요']},517],
@@ -2929,13 +2931,20 @@ const BGM=(()=>{
  function tampon(c,out){let buf=null,src=null,off=0,t0=0,url='',want=false,ver=0,bitti=false,yuk=false;const H={},cal=(k)=>(H[k]||[]).forEach(f=>f());
   const bas=()=>{if(!buf||src||!want)return;const x=c.createBufferSource();x.buffer=buf;x.connect(out);x.onended=()=>{if(src!==x)return;src=null;off=0;want=false;bitti=true;cal('ended')};if(off>=buf.duration-.05)off=0;x.start(0,off);t0=c.currentTime;src=x;bitti=false};
   const al=()=>{const v=ver;if(yuk||buf||!url)return;yuk=true;fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>c.decodeAudioData(a,y,n))).then(b=>{if(v!==ver)return;yuk=false;buf=b;bas()}).catch(()=>{if(v!==ver)return;yuk=false;cal('error')})};
-  return{get paused(){return!want},get ended(){return bitti},get loading(){return yuk},get currentTime(){return src?off+c.currentTime-t0:off},get src(){return url},
+  return{yeni(c2,o2){if(src){off+=c.currentTime-t0;src.onended=null;try{src.stop()}catch(e){}src=null}c=c2;out=o2;bas()},get paused(){return!want},get ended(){return bitti},get loading(){return yuk},get currentTime(){return src?off+c.currentTime-t0:off},get src(){return url},
    set src(u){this.pause();ver++;yuk=false;buf=null;off=0;bitti=false;url=u},addEventListener(k,f){(H[k]=H[k]||[]).push(f)},
    play(){want=true;al();bas();return Promise.resolve()},pause(){want=false;if(!src)return;off+=c.currentTime-t0;const x=src;src=null;x.onended=null;try{x.stop()}catch(e){}}}}
+ function mYap(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+   const m=mctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});m.onstatechange=()=>{if(m===mctx&&on&&m.state!=='running'&&!document.hidden)setTimeout(()=>BGM.wake(),300)};
+   master=m.createGain();master.gain.value=Math.max(0,Math.min(1,cur*dk));master.connect(m.destination)}
+ // 다른 앱에 다녀오면 아이폰이 소리 장치를 끊어 놓음: 돌아와서 처음 누를 때 새로 만들고, 듣던 곳부터 이어서
+ let kirik=false;function tazele(){if(hushOn)return;
+  if(kirik){kirik=false;try{if(ctx){const o=ctx;init();o.close().catch(()=>{})}}catch(e){}
+   if(routed&&el&&el.yeni)try{const o=mctx;mYap();el.yeni(mctx,master);try{o.onstatechange=null;o.close().catch(()=>{})}catch(e){}sonT=-1;takil=0;if(on&&el.paused)play()}catch(e){}}
+  if(on){if(mctx&&mctx.state!=='running')mctx.resume().catch(()=>{});if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});if(el&&el.paused&&!voiceBusy())play()}}
+ ['pointerup','touchend','click'].forEach(n=>document.addEventListener(n,()=>{if(el&&(kirik||on&&(mctx&&mctx.state!=='running'||el.paused)))tazele()},true));
  function mkEl(){if(el)return;
-  if(IOSA)try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-   mctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});mctx.onstatechange=()=>{if(on&&mctx.state!=='running'&&!document.hidden)setTimeout(()=>BGM.wake(),300)};
-   master=mctx.createGain();master.gain.value=0;master.connect(mctx.destination);el=tampon(mctx,master);routed=true}catch(e){mctx=null;el=null;routed=false}
+  if(IOSA)try{mYap();el=tampon(mctx,master);routed=true}catch(e){mctx=null;el=null;routed=false}
   if(!el){el=new Audio();el.preload='auto';el.setAttribute('playsinline','')}
   el.addEventListener('ended',()=>{if(on){pick();play()}});
   el.addEventListener('error',()=>{if(on)setTimeout(()=>{if(on){pick();play()}},4000)});}
@@ -2984,6 +2993,7 @@ const BGM=(()=>{
   hush(v,quiet){hushSfx=!!quiet;if(v===hushOn)return;hushOn=v;clearTimeout(hushT);
    if(v){hushWas=hushWas||on;if(on)this.stop();if(ctx&&quiet)hushT=setTimeout(()=>{try{if(hushOn){ctx.suspend();if(mctx)mctx.suspend()}}catch(e){}},900)}
    else if(hushWas&&S.music){hushWas=false;this.start(true)}},
+  kir(){if(IOSA)kirik=true},taze:tazele,durum(){return[on,el&&el.paused,mctx&&mctx.state,el&&el.currentTime]},
   pause(){if(el&&on)el.pause();if(ctx)ctx.suspend();if(mctx)mctx.suspend()},resume(){if(ctx)ctx.resume();if(on){if(mctx)mctx.resume();play()}},
   // kullanıcı kontrolleri: çal/duraklat, sonraki türkü
   playing(){return on},cur(){return song},
@@ -2993,7 +3003,7 @@ const BGM=(()=>{
 })();
 $('bMusic').onclick=()=>{S.music=!S.music;save();renderSettings();if(S.music)BGM.start();else{BGM.stop();npShow(null)}};
 $('vol').addEventListener('input',e=>{S.vol=+e.target.value;save();BGM.setVol()});
-document.addEventListener('visibilitychange',()=>{document.hidden?BGM.pause():BGM.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){BGM.pause();BGM.kir();try{if(hmAC){hmAC.close();hmAC=null}}catch(e){}}else BGM.resume()});
 function voiceBusy(){try{return speechSynthesis.speaking||(!GTcur.paused&&!GTcur.ended)||(typeof GDA!=='undefined'&&!GDA.paused&&!GDA.ended)}catch(err){return false}}
 document.addEventListener('pointerdown',()=>setTimeout(()=>BGM.wake(),1500),{capture:true});
 // iOS sesi yalnızca dokunma anında yeniden açar: gecikmesiz de dene
@@ -4146,11 +4156,12 @@ const HMM=(()=>{let c=null,master=null,timer=0,next=0,step=0,on=false;
    const m=MEL[(bar*9+s)%MEL.length];if(m!=null)saz(next,f(m),e*1.6);
    next+=e;step++}}
  function vol(){return (S.vol/100)*.55}
- return{unlock(){try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state!=='running')c.resume();const b=c.createBuffer(1,1,22050),x=c.createBufferSource();x.buffer=b;x.connect(c.destination);x.start(0)}catch(e){}},
+ ['pointerup','touchend','click'].forEach(n=>document.addEventListener(n,()=>{if(on&&c&&c.state!=='running')c.resume().catch(()=>{})},true));
+ return{kir(){if(!IOSA||!c)return;const o=c;c=null;setTimeout(()=>{try{o.close()}catch(e){}},500)},unlock(){try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state!=='running')c.resume();const b=c.createBuffer(1,1,22050),x=c.createBufferSource();x.buffer=b;x.connect(c.destination);x.start(0)}catch(e){}},
   start(){if(!S.music||on)return;try{c=c||new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});if(c.state==='suspended')c.resume();
    master=c.createGain();master.gain.value=0;master.gain.linearRampToValueAtTime(vol(),c.currentTime+.4);master.connect(c.destination);on=true;step=0;next=c.currentTime+.08;timer=setInterval(sched,25);sched()}catch(e){}},
   stop(){if(!on)return;on=false;clearInterval(timer);try{const m=master;m.gain.cancelScheduledValues(c.currentTime);m.gain.setValueAtTime(m.gain.value,c.currentTime);m.gain.linearRampToValueAtTime(0,c.currentTime+.3);setTimeout(()=>{try{m.disconnect()}catch(e){}},400)}catch(e){}}}})();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)HMM.stop();else if(HM&&!$('hman').hidden&&!HM.done)HMM.start()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){HMM.stop();HMM.kir()}else if(HM&&!$('hman').hidden&&!HM.done)HMM.start()});
 // sahneyi ekran oranına uydur: balonlar ve deniz her zaman görünür
 let hmTop=0;
 function hmFit(){const sc=document.querySelector('#hman .hmscene');if(!sc)return;const sv=sc.querySelector('svg.hmsvg');const W=sc.clientWidth,H=sc.clientHeight;if(!sv||!W||!H)return;
@@ -4203,8 +4214,8 @@ function hmWhoosh(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.
  [523.3,659.3,784,1046.5].forEach((fr,i)=>{const o=c.createOscillator(),og=c.createGain(),s0=t+.55+i*.06;o.type='sine';o.frequency.value=fr;og.gain.setValueAtTime(.0001,s0);og.gain.exponentialRampToValueAtTime(.08,s0+.01);og.gain.exponentialRampToValueAtTime(.0001,s0+.35);o.connect(og);og.connect(c.destination);o.start(s0);o.stop(s0+.4)})}catch(e){}}
 function hmAt(el){try{const a=document.querySelector('.app').getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2]}catch(e){return [innerWidth/2,innerHeight/2]}}
 // giriş animasyonu her zaman ekranın ortasından (düğmenin yeri fark etmez)
-function crEnter(){if(CR.on&&!$('catrun').hidden)return;S.crIn=(S.crIn||0)+1;try{save()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이',crOpen,'cat')}
-function hmEnter(){try{HMM.unlock()}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'풍선 탄 덩이 🎈',hmOpen)}
+function crEnter(){if(CR.on&&!$('catrun').hidden)return;S.crIn=(S.crIn||0)+1;try{save()}catch(e){}try{BGM.hush(true);crMus(true)}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'지붕 고양이',crOpen,'cat')}
+function hmEnter(){try{HMM.unlock();if(!hmDone()){BGM.hush(true);HMM.start()}}catch(e){}const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'풍선 탄 덩이 🎈',hmOpen)}
 function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWidth/2:innerWidth/2,a?a.clientHeight/2:innerHeight/2,'덩이 🏠',hmCloseNow)}
 $('hmQuit').onclick=hmClose;$('hmAsk').onclick=()=>hmHow(true);
 $('hmHow').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('#hwGo'))hmHow(false)});
@@ -4215,8 +4226,8 @@ function renderHmBtn(){const b=$('bMnz');if(b){b.textContent=L2('Manzara seç','
 function djLink(){const C=window.SITE_CONFIG||{};return C.playLive&&C.storeUrl?C.storeUrl+(C.storeUrl.includes('?')?'&':'?')+'referrer=utm_source%3Djump_share':CARD_URL+'#jump'}
 let djL=null;function djYuk(){return djL||(djL=new Promise((ok,no)=>{if(window.DJUMP)return ok();const x=document.createElement('script');x.src='jump.js?v='+BUILD;x.onload=ok;x.onerror=()=>{djL=null;no()};document.head.appendChild(x)}))}
 // 첫 화면이 한가할 때 덩이점프 그림을 미리 받아 둠 (데이터 절약 모드면 안 함)
-let djOn=false;function djHazir(simdi){if(djOn)return;const c=navigator.connection;if(!simdi&&c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;djOn=true;const go=()=>djYuk().then(()=>DJUMP.load()).catch(()=>{djOn=false});simdi?go():setTimeout(()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):go(),2500)}
-let djGec=0;function djEnter(){if(djGec||!$('djump').hidden)return;djGec=1;djHazir(1);try{hmPortal(innerWidth/2,innerHeight/2,'',()=>{djGec=0;djOpen()},'lale',true)}catch(e){djGec=0;djOpen()}}
+let djOn=false;function djHazir(simdi){if(djOn)return;const c=navigator.connection;if(!simdi&&c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;djOn=true;const go=()=>djYuk().then(()=>{setTimeout(crMusYuk,1500);return DJUMP.load()}).catch(()=>{djOn=false});simdi?go():setTimeout(()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):go(),2500)}
+let djGec=0;function djEnter(){if(djGec||!$('djump').hidden)return;djGec=1;djHazir(1);if(S.music||S.sfx!==false)djYuk().then(()=>DJUMP.uyan()).catch(()=>{});if(window.DJUMP)try{DJUMP.uyan()}catch(e){}try{BGM.hush(true)}catch(e){}try{hmPortal(innerWidth/2,innerHeight/2,'',()=>{djGec=0;djOpen()},'lale',true)}catch(e){djGec=0;djOpen()}}
 function djOpen(){if(!$('djump').hidden)return;$('cheer').classList.remove('show','dq','hm');
  const load=djYuk();
  show('djump');S.dj=S.dj||{};const lv=LEVELS.find(l=>l.id==='TOPIK1')||LEVELS[0],ws=lv.words.filter(w=>w.ko.length<=12&&w.tr.length<=46);

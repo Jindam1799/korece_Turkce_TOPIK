@@ -29,7 +29,7 @@ function resimler(){var M=window.MANZARA,o={};
  o.gri=[sarM('-72 -32 144 42',576,168,M.Y.bulut(0,0,1,'firtina','').replace(/ style="[^"]*"/,' style="animation:none;transform:none"')),1.1];
  return o}
 // 땅의 차례: [시작 z, 색, 줄무늬 색, 이름 터키어, 한국어]
-var YER=[[-9,'#8cc66a','#7bb75b','Kore','한국'],[13,'#4f97dc','#4389d0','Sarı Deniz','서해'],[17,'#a3cf83','#93c273','Dağlar','높은 산'],[30,'#f2cd86','#eac075','Çöl','사막'],[43,'#4f97dc','#4389d0','Hazar Denizi','카스피해'],[47,'#ecd3a0','#e2c68e','Kapadokya','카파도키아'],[60,'#4688d2','#3b7bc6','İstanbul','이스탄불']],SON=62.5,SURE=14;
+var YER=[[-9,'#8cc66a','#7bb75b','Kore','한국'],[13,'#4f97dc','#4389d0','Sarı Deniz','서해'],[17,'#a3cf83','#93c273','Dağlar','높은 산'],[30,'#f2cd86','#eac075','Çöl','사막'],[43,'#4f97dc','#4389d0','Hazar Denizi','카스피해'],[47,'#ecd3a0','#e2c68e','Kapadokya','카파도키아'],[60,'#4688d2','#3b7bc6','İstanbul','이스탄불'],[68.9,'#9bcb74','#88ba62','İstanbul','이스탄불']],SON=62.5,SURE=14;
 var SOZ=[[.4,'살려 줘~!','İmdaat!'],[9,'으아아~ 어지러워!','Aaa, başım dönüyor!'],[17,'앗, 눈 덮인 산이다!','Aa, karlı dağlar!'],[27.5,'어? 낙타다! 안녕~','Aa, deve! Merhaba!'],[38,'살려 주세요~!','Yardım ediin!'],[46.5,'우와, 풍선이다!','Vay, balonlar!'],[59.5,'저기가 어디지?','Orası neresi?']];
 function dizi(){var L=[],i;function k(n,x,z,s,y){L.push({n:n,x:x,z:z,s:s||1,y:y||0})}
  k('saray',-.55,10.2,1);for(i=0;i<7;i++){k('han',(i%2?1:-1)*r(1.5,4.2,i+1),1.5+i*1.55,1);k(i%3?'cam':'cicek',(i%2?-1:1)*r(1.1,3.6,i+20),2+i*1.5,r(.8,1.2,i))}for(i=0;i<8;i++)k('dag',(i%2?1:-1)*r(3.4,8,i+31),4+i*1.1,r(.9,1.4,i+3));
@@ -39,7 +39,7 @@ function dizi(){var L=[],i;function k(n,x,z,s,y){L.push({n:n,x:x,z:z,s:s||1,y:y|
  k('gemi',1.4,44.8,.9);k('gemi',-2.3,45.6,.9);
  for(i=0;i<13;i++)k('peri',(i%2?1:-1)*r(1.2,6,i+101),47.6+i*.86,r(.75,1.3,i+8));
  [['b1',-1.1,50.5,1.7],['b2',1.5,52,2.1],['b3',-2.4,53.4,1.2],['b1',2.7,55,2.6],['b2',-1.5,57,2.5],['b3',.95,58.4,2.9]].forEach(function(q){k(q[0],q[1],q[2],1,q[3])});
- k('gemi',-2.1,65.2,.85);k('gemi',1.5,64.6,.75);k('kiz',2.05,67.4,.95);for(i=0;i<9;i++)k('evler',-9+i*2.25,71+(i%2)*.5,1.05);k('cami',-.75,70,1.12);k('kule',1.35,70.4,1);k('evler',3.6,69.8,.8);k('evler',-3.7,69.6,.8);
+ k('gemi',-2.1,65.2,.85);k('gemi',1.5,64.6,.75);k('kiz',2.05,67.4,.95);for(i=0;i<9;i++)k('evler',-9+i*2.25,71+(i%2)*.5,1.05);k('cami',-.75,70,1.12);k('kule',1.35,70.4,1);k('evler',3.6,70.2,.85);k('evler',-3.7,70,.85);for(i=0;i<9;i++){k('evler',-9.6+i*2.3,73+(i%2)*.4,1.15);k('evler',-8.8+i*2.3,75.4+(i%2)*.4,1.4)}for(i=0;i<8;i++)k('dag',-12+i*3.4,79+(i%2),r(1.1,1.5,i+60));for(i=0;i<16;i++)k(i%4===1?'cicek':'cam',(i%2?1:-1)*r(.5,6.5,i+160),69.45+(i%3)*.12,r(.42,.62,i+12));
  for(i=0;i<26;i++)k(i<4?'gri':'bulut',(i%2?1:-1)*r(1.3,5.5,i+130),2.5+i*2.55,r(.55,1.15,i+4),r(.7,3.9,i+9));
  return L.sort(function(a,b){return b.z-a.z})}
 function hazirla(){if(R)return R;var o=resimler();R=Promise.all(Object.keys(o).map(function(n){return new Promise(function(ok){var g=new Image();g.onload=function(){var c=document.createElement('canvas'),h=Math.min(520,g.naturalHeight||g.height),w=h*(g.naturalWidth||g.width)/(g.naturalHeight||g.height);if(w>760){h*=760/w;w=760}c.width=Math.ceil(w);c.height=Math.ceil(h);c.getContext('2d').drawImage(g,0,0,c.width,c.height);ok([n,c,o[n][1]])};g.onerror=function(){ok(null)};g.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(o[n][0])})})).then(function(a){YK={};a.forEach(function(q){if(q)YK[q[0]]={c:q[1],h:q[2]}});return YK});return R}
@@ -64,7 +64,7 @@ function basla(kutu,dil,surdur){dur();var cv=kutu.querySelector('canvas'),deo=ku
   function serit(a){// a = 세계 z에서 시작하는 곡선, 그 너머를 지평선까지 채움
    c.beginPath();c.moveTo(-W,hor);for(var x=-1.1;x<=1.11;x+=.11){var d=Math.max(.7,a-z);var wx=x*W*.95/f*d;d=Math.max(.7,a-z+Math.sin(wx*1.3+a)*.32+Math.sin(wx*3.1+a*2)*.12);c.lineTo(W/2+x*W*.95,Yp(d))}c.lineTo(2*W,hor);c.closePath()}
   c.fillStyle=YER[n0][1];c.fillRect(-W,hor,3*W,H*1.6);
-  for(var i=n0;i<YER.length;i++){if(i>n0){if(YER[i][0]-z>34)break;serit(YER[i][0]);c.fillStyle=YER[i][1];c.fill();c.strokeStyle=(i===1||i===4||i===6)?'#fff':K;c.lineWidth=Math.min(5,Math.max(.8,7/Math.max(1,YER[i][0]-z)));c.globalAlpha=.75;c.stroke();c.globalAlpha=1}
+  for(var i=n0;i<YER.length;i++){if(i>n0){if(YER[i][0]-z>34)break;serit(YER[i][0]);c.fillStyle=YER[i][1];c.fill();c.strokeStyle=(i===1||i===4||i===6)?'#fff':K;c.lineWidth=Math.min(5,Math.max(.8,7/Math.max(1,YER[i][0]-z)));c.globalAlpha=.75;c.stroke();c.globalAlpha=1;if(i===7){var kl=c.lineWidth;c.lineWidth=Math.max(2.4,34/Math.max(1,YER[i][0]-z));c.strokeStyle=K;c.stroke();c.lineWidth*=.68;c.strokeStyle='#f3e7cf';c.stroke();c.lineWidth=kl}}
    var a0=Math.max(YER[i][0]+.4,z+.5),b0=Math.min(YER[i+1]?YER[i+1][0]:99,z+22),dz=(i===1||i===4||i===6);c.fillStyle=dz?'rgba(255,255,255,.5)':YER[i][2];
    for(var k=Math.ceil(a0/.45);k*.45<b0;k++)for(var j=0;j<4;j++){var d=k*.45-z,wx=r(-1,1,k*7+j)*(1.2+d*.8),X=W/2+(wx-cx)*f/d,Yy=Yp(d);if(X<-W*.6||X>W*1.6||d<.55)continue;var w=(dz?.2:.42)*f/d,h=(dz?.012:.06)*f*cy/d/Math.max(.8,d*.55);c.beginPath();c.ellipse(X,Yy,w,Math.max(.6,h),0,0,7);c.fill()}}
   c.strokeStyle='rgba(27,23,54,.55)';c.lineWidth=1.4;c.beginPath();c.moveTo(-W,hor);c.lineTo(2*W,hor);c.stroke();

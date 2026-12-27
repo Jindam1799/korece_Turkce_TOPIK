@@ -120,7 +120,7 @@ function loop(now){if(!on)return;raf=requestAnimationFrame(loop);const dt=Math.m
 function hud(){$('djM').textContent=score+' m';$('djL').textContent=run?run.lale+'/'+LALE:''}
 /* ---------- 창 ---------- */
 function ov(h){const o=$('djO');o.innerHTML=`<div class="djcard">${h}</div>`;o.hidden=false;$('djPad').hidden=true}
-function menu(){st='menu';reset();music(0);const c=A.set(),un=A.units();
+function menu(){st='menu';reset();music(.3);const c=A.set(),un=A.units();
  ov(`<img src="jump/kapak.webp?v=12" alt="" width="768" height="480" class="djk" onload="this.classList.add('ok')"><h2>${L('Zıpla Deongi','덩이점프')}</h2><p>${L('Dalga gittikçe hızlanır! Nazar boncukları her 30 metrede yolu keser. Bilirsen hemen yükselirsin, üst üste iki yanlışta dev dalga gelir!','파도는 점점 빨라져요! 30m마다 나자르 구슬이 길을 막아요. 맞히면 바로 솟아오르고, 두 번 연달아 틀리면 큰 파도가 와요!')}</p>
  <label class="djl">${L('Konu','주제')} · TOPIK Ⅰ<select id="djT"><option value="">${L('Hepsi','모두')} (${A.words().length})</option>${un.map(u=>`<option value="${A.esc(u.key)}"${c.t===u.key?' selected':''}>${A.esc(A.unitName(u.key))} (${u.n})</option>`).join('')}</select></label>
  ${c.b?`<p class="djb">${L('Rekorun','내 최고 기록')}: <b>${c.b} m</b></p>`:''}<button type="button" class="primary" id="djGo">${L('Devam','다음')} ▶</button>`);
@@ -164,9 +164,11 @@ let mvE=0,ac=null,sb=null,mb=null,ms=null,mg=null,mv=0,mp=0,mt=0,mr=1,sesY=null,
 // 다른 앱에 다녀오면 아이폰이 소리 장치를 끊어 놓음: 돌아와서 처음 누를 때 새로 만듦
 let kirik=0;function acil(){try{if(ac&&kirik){kirik=0;const v=mv;dur();mv=v;try{ac.close().catch(()=>{})}catch(e){}ac=null}if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);if(mv&&mb)music(mv)}if(ac.state!=='running')ac.resume().then(()=>{if(mv&&!ms)music(mv)}).catch(()=>{})}catch(e){}}
 const coz=b=>new Promise((o,n)=>{const q=ac.decodeAudioData(b,o,n);if(q&&q.catch)q.catch(n)});
-function sesler(){acil();if(!ac)return;const al2=u=>fetch(u).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(coz);
- if(!sesY)sesY=al2('jump/ses.mp3?v=6').then(b=>{const d=b.getChannelData(0);let k=0;while(k<d.length&&d[k]<.4)k++;b.bas=k/b.sampleRate;sb=b}).catch(()=>{sesY=null});
- if(!muzY)muzY=al2('music/zipla.mp3?v=1').then(b=>{mb=b;if(mv)music(mv)}).catch(()=>{muzY=null})}
+// 소리 파일은 첫 화면이 한가할 때 미리 받아 두고, 들어갈 때 바로 풀어서 씀
+const BY={},SU=['music/zipla.mp3?v=1','jump/ses.mp3?v=6'],bayt=u=>BY[u]||(BY[u]=fetch(u).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).catch(e=>{delete BY[u];throw e}));
+function sesler(){acil();if(!ac)return;const al2=u=>bayt(u).then(b=>coz(b.slice(0)));
+ if(!sesY)sesY=al2(SU[1]).then(b=>{const d=b.getChannelData(0);let k=0;while(k<d.length&&d[k]<.4)k++;b.bas=k/b.sampleRate;sb=b}).catch(()=>{sesY=null});
+ if(!muzY)muzY=al2(SU[0]).then(b=>{mb=b;if(mv)music(mv)}).catch(()=>{muzY=null})}
 function ses(k,v,hz){if(!A.sesVar())return;if(!ac||!sb||!SES[k])return A.sfx({kon:'land',dogru:'ok',yanlis:'no',dus:'fall',super:'leap',kilim:'leap'}[k]||'jump');
  try{if(ac.state!=='running')acil();const s=ac.createBufferSource(),q=ac.createGain();s.buffer=sb;if(hz)s.playbackRate.value=hz;q.gain.value=v==null?.8:v;s.connect(q);q.connect(ac.destination);s.start(0,sb.bas+SES[k][0],SES[k][1])}catch(e){}}
 function dur(){if(ms){mp=(mp+(ac.currentTime-mt)*mr)%DON[1];try{ms.stop()}catch(e){}ms=null}}
@@ -183,11 +185,11 @@ let wired=false;function wire(){if(wired)return;wired=true;
  const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',Space:'j',KeyW:'j'};
  addEventListener('keydown',e=>{if(!on)return;if(st==='quiz'&&quiz&&$('djO').hidden){if(quiz.done==null&&!quiz.kil&&/^(Digit|Numpad)[1-3]$/.test(e.code)){e.preventDefault();answer(+e.code.slice(-1)-1)}else if(quiz.done!=null&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();close()}e.stopPropagation();return}if(e.code==='Escape'){e.preventDefault();e.stopPropagation();pause();return}const k=KM[e.code];if(k&&st==='play'){e.preventDefault();e.stopPropagation();key[k]=1;if(k==='j'&&!e.repeat)jump()}},true);
  addEventListener('keyup',e=>{const k=KM[e.code];if(k)key[k]=0});
- addEventListener('blur',()=>{key.l=key.r=key.j=0});document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){if(st==='play')pause();mvE=mv;music(0);kirik=1;A.sus&&A.sus()}else if(st==='quiz'&&$('djO').hidden)music(mvE||.2)});
+ addEventListener('blur',()=>{key.l=key.r=key.j=0});document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){if(st==='play')pause();mvE=mv;music(0);kirik=1;A.sus&&A.sus()}else if(st==='menu'||st==='quiz'&&$('djO').hidden)music(mvE||.2)});
  $('djump').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.closest('.djo')&&!b.closest('#djPad'))ses('tik',.6)});['pointerdown','pointerup','touchend','click'].forEach(n=>addEventListener(n,()=>{if(on)acil()},true));
  new ResizeObserver(()=>{if(on)size()}).observe($('djump'));$('djX').onclick=()=>{if(st==='menu'||st==='over'||!$('djO').hidden)quit();else pause()};$('djQn').onclick=quit}
 function hata(){if(!on)return;ov(`<h2>${L('Resimler açılamadı','그림을 불러오지 못했어요')}</h2><p>${L('İnternetini kontrol edip tekrar dene.','인터넷을 확인하고 다시 해 주세요.')}</p><button type="button" class="primary" id="djE">${L('Tamam','확인')}</button>`);$('djE').onclick=quit}
 // 메뉴는 바로 보이고, 그림이 다 오면 뒤의 하늘이 한 번에 부드럽게 나타남
 function open(api){A=api;{const c=A.set();if(!c.m2){c.m2=1;if(c.b)c.b=Math.round(c.b*7/22);A.save()}}/* 예전 기록을 새 높이 단위로 */on=true;sesler();mp=0;cv=$('djC');g=cv.getContext('2d');wire();$('djPad').hidden=true;cv.classList.toggle('yok',!I.hazir);size();menu();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
  load().then(()=>{I.hazir=1;requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.remove('yok')))},hata)}
-return{open,quit,load:()=>load().then(()=>{I.hazir=1}),_:()=>({st,p,score,sea,cam,quiz,run,items,pl,H,key,step,jump,ask,answer,close,make,reset,play,dalga,bekle,ses:()=>({ac:ac&&ac.state,sb:!!sb,bas:sb&&sb.bas,mb:mb&&mb.duration,cal:!!ms,mr}),set:()=>A.set()})}})();
+return{open,quit,load:()=>load().then(()=>{I.hazir=1;SU.forEach(u=>bayt(u).catch(()=>{}))}),uyan:()=>{try{sesler()}catch(e){}},_:()=>({st,p,score,sea,cam,quiz,run,items,pl,H,key,step,jump,ask,answer,close,make,reset,play,dalga,bekle,ses:()=>({ac:ac&&ac.state,sb:!!sb,bas:sb&&sb.bas,mb:mb&&mb.duration,cal:!!ms,mr}),set:()=>A.set()})}})();
