@@ -1752,7 +1752,7 @@ const NUM_KO=new Set('영 일 이 삼 사 오 육 칠 팔 구 십 백 천 만 �
 const NUM_RX=/^(sıfır|bir|iki|üç|dört|dörd|beş|altı|yedi|yeddi|sekiz|səkkiz|dokuz|doqquz|on|yirmi|iyirmi|otuz|kırk|qırx|elli|əlli|altmış|yetmiş|seksen|səksən|doksan|doxsan|yüz|bin|min|milyon|milyar)(?=$|[\s(,;])/i;
 const isNumW=w=>!!w&&NUM_KO.has(String(w.ko||'').trim())&&NUM_RX.test(String(w.tr||'').trim());
 const numTag=w=>isNumW(w)?` <small class="qnum">(${S.lang==='ko'?'숫자':'sayı'})</small>`:'';
-function crMus(on){try{if(on){if(!S.music)return;if(!CR.mus){CR.mus=new Audio('music/catrun.mp3');CR.mus.loop=true}CR.mus.volume=Math.min(1,(S.vol/100)*.55);const p=CR.mus.play();if(p&&p.catch)p.catch(()=>{})}else if(CR.mus)CR.mus.pause()}catch(e){}}
+function crMus(on){try{if(on){if(!S.music)return;if(!CR.mus){CR.mus=new Audio('music/catrun.mp3?v=2');CR.mus.loop=true}CR.mus.volume=Math.min(1,(S.vol/100)*.55);const p=CR.mus.play();if(p&&p.catch)p.catch(()=>{})}else if(CR.mus)CR.mus.pause()}catch(e){}}
 // iOS (özellikle ana ekrana eklenmiş uygulama): yatay→dikey dönünce dokunma noktaları kayıyor; görünümü sıfırla
 function crFixView(){const f=()=>{try{window.scrollTo(0,1);window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;
   // oyun içindeyken: sabit katmanı yeniden çizdir, açık kart varsa yeniden kur (iOS dokunma kayması)
@@ -2554,6 +2554,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.24','2026-12-27',{tr:['Gece modunda Çatı Kedisi oyununun cevapları artık okunuyor','Arka plan müziği temizlendi: cızırtı azaldı, müzik kesilirse kendiliğinden devam ediyor'],ko:['밤 모드에서 지붕 고양이 게임의 답 글씨가 잘 보여요','배경음악을 다듬었어요: 지직거리는 소리를 줄였고, 끊기면 저절로 다시 나와요']},496],
 ['11.23','2026-12-27',{tr:['Yeni: Gece modu! Akşam 7 ile sabah 7 arasında kendiliğinden açılır. Ayarlar → Genel bölümünden hep açık ya da kapalı yapabilirsin'],ko:['새 기능: 밤 모드! 저녁 7시부터 아침 7시까지 저절로 켜져요. 설정 → 일반에서 늘 켜거나 끌 수 있어요']},495],
 ['11.21','2026-12-26',{tr:['deongi.com Premium üyeleri için hazırlık: aynı Google hesabıyla girince Premium bölümler kendiliğinden açılacak','Gizlilik politikası güncellendi'],ko:['홈페이지 프리미엄 회원 준비: 같은 구글 계정으로 로그인하면 프리미엄이 저절로 열려요 (곧 시작)','개인정보처리방침을 고쳤어요']},493],
 ['11.20','2026-12-26',{tr:['Küçük iyileştirmeler'],ko:['작은 개선']},492],
@@ -2863,34 +2864,36 @@ const BGM=(()=>{
  //  · Kâtibim, Dere Geliyor Dere, Hey Onbeşli, Entarisi Ala Benziyor (Türk) · 아리랑, 밀양아리랑, 도라지타령 (Kore)
  const N=m=>440*Math.pow(2,(m-69)/12);
  const SONGS=['katibim','dere','arirang','miryang','onbesli','entari','doraji'];
- let hushSfx=false,hushOn=false,hushWas=false,hushT=null,studyOn=false,duckWatch=null,ctx=null,master=null,duckG=null,el=null,routed=false,on=false,song=null,lastSong=-1,offT=null;
- function init(){
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  ctx.onstatechange=()=>{if(on&&ctx.state!=='running'&&!document.hidden)setTimeout(()=>BGM.wake(),300)};
-  master=ctx.createGain();master.gain.value=0;duckG=ctx.createGain();duckG.gain.value=studyOn?.32:1;duckG.connect(master);master.connect(ctx.destination);
- }
+ let hushSfx=false,hushOn=false,hushWas=false,hushT=null,studyOn=false,duckWatch=null,ctx=null,master=null,el=null,routed=false,on=false,song=null,lastSong=-1,offT=null;
+ // Efekt sesleri ctx'ten (hızlı), müzik ayrı yoldan çalar: telefon meşgulken cızırdamasın.
+ // iOS dışında müzik doğrudan <audio> ile (WebAudio'dan geçmez); iOS'ta el.volume değişmediği için büyük tamponlu ayrı bir ctx (mctx) kullanılır.
+ let mctx=null,cur=0,tgt=0,rate=1,dk=1,dkT=1,rT=null,sonT=-1,takil=0;
+ function init(){ctx=new (window.AudioContext||window.webkitAudioContext)()}
+ function uygula(){const v=Math.max(0,Math.min(1,cur*dk));if(routed)master.gain.setTargetAtTime(v,mctx.currentTime,.03);else if(el)el.volume=v}
+ function adim(){if(rT)return;let o=performance.now();rT=setInterval(()=>{const n=performance.now(),d=Math.min(.2,(n-o)/1000);o=n;const git=(a,b,r)=>a<b?Math.min(b,a+r*d):Math.max(b,a-r*d);cur=git(cur,tgt,rate);dk=git(dk,dkT,dkT<dk?4:1.2);uygula();if(cur===tgt&&dk===dkT){clearInterval(rT);rT=null}},30)}
  function mkEl(){if(el)return;el=new Audio();el.preload='auto';el.setAttribute('playsinline','');
   el.addEventListener('ended',()=>{if(on){pick();play()}});
   el.addEventListener('error',()=>{if(on)setTimeout(()=>{if(on){pick();play()}},4000)});
-  try{ctx.createMediaElementSource(el).connect(duckG);routed=true}catch(e){routed=false}}
- function pick(){let i;do i=Math.floor(Math.random()*SONGS.length);while(i===lastSong&&SONGS.length>1);lastSong=i;song=SONGS[i];el.src='music/'+song+'.mp3';try{npShow(song)}catch(e){}}
+  if(!IOSA)return;try{mctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});mctx.onstatechange=()=>{if(on&&mctx.state!=='running'&&!document.hidden)setTimeout(()=>BGM.wake(),300)};master=mctx.createGain();master.gain.value=0;master.connect(mctx.destination);mctx.createMediaElementSource(el).connect(master);routed=true}catch(e){routed=false}}
+ function pick(){let i;do i=Math.floor(Math.random()*SONGS.length);while(i===lastSong&&SONGS.length>1);lastSong=i;song=SONGS[i];el.src='music/'+song+'.mp3?v=2';try{npShow(song)}catch(e){}}
  function play(){try{const p=el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
  function vol(){return (S.vol/100)*.5}
- function ramp(v,sec){if(!ctx)return;const g=master.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+sec);
-  if(!routed&&el){const d=studyOn?.32:1;el.volume=Math.max(0,Math.min(1,v*d))}}
+ function ramp(v,sec){tgt=v;rate=Math.max(.02,Math.abs(v-cur)/sec);adim()}
  return{
-  start(fast){if(!S.music)return;if(hushOn){hushWas=true;return}try{if(!ctx)init();mkEl();ctx.resume();if(on)return;on=true;clearTimeout(offT);if(!song||el.ended)pick();play();
-   ramp(vol(),fast?.6:2.5);try{npShow(song)}catch(e){}}catch(e){}},
-  stop(){if(!ctx||!on)return;on=false;ramp(0,.8);clearTimeout(offT);offT=setTimeout(()=>{if(!on&&el)el.pause()},900)},
-  setVol(){if(ctx&&on){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(vol(),ctx.currentTime,.1);if(!routed&&el)el.volume=Math.min(1,vol())}},
+  start(fast){if(!S.music)return;if(hushOn){hushWas=true;return}try{if(!ctx)init();mkEl();ctx.resume();if(mctx)mctx.resume();if(on)return;on=true;clearTimeout(offT);if(!song||el.ended)pick();if(el.paused)cur=0;play();
+   ramp(vol(),fast?.6:2.5);uygula();try{npShow(song)}catch(e){}}catch(e){}},
+  stop(){if(!on)return;on=false;ramp(0,.8);clearTimeout(offT);offT=setTimeout(()=>{if(!on&&el)el.pause()},900)},
+  setVol(){if(on)ramp(vol(),.15)},
   // çalışma ekranlarında müzik hep kısık kalır, okuma için açılıp kapanmaz (iOS'ta gecikme olmasın)
-  study(v){studyOn=v;clearInterval(duckWatch);if(ctx&&duckG){const g=duckG.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(v?.32:1,t,.6)}},
-  duck(d){if(!ctx||!duckG||studyOn)return;const g=duckG.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(d?.3:1,t,d?.12:.5);
+  study(v){studyOn=v;clearInterval(duckWatch);dkT=v?.32:1;adim()},
+  duck(d){if(!el||studyOn)return;dkT=d?.3:1;adim();
    clearInterval(duckWatch);if(d){let n=0;duckWatch=setInterval(()=>{n++;if(n>2&&!voiceBusy()||n>40)BGM.duck(false)},400)}else this.wake()},
   // okuma (TTS) sürerken ya da yeni bittiyse müziği yeniden başlatma: iOS'ta müzik çalmaya başlayınca okuma yarıda kesilir
-  wake(){if(hushOn||!on||document.hidden||voiceBusy()||performance.now()-lastSpeak<2500)return;
-   if(ctx&&ctx.state!=='running')try{ctx.resume().catch(()=>{})}catch(e){}
-   if(el&&el.paused)play()},
+  // say: 2,5 saniyede bir gelen denetim. Çalıyor görünüp ilerlemiyorsa (telefon sesi kestiyse) durdurup yeniden başlatır, olmazsa başka türküye geçer
+  wake(say){if(hushOn||!on||document.hidden||voiceBusy()||performance.now()-lastSpeak<2500){sonT=-1;takil=0;return}
+   if(mctx&&mctx.state!=='running')try{mctx.resume().catch(()=>{})}catch(e){}
+   if(!el)return;if(el.paused){play();return}
+   if(say){if(el.currentTime===sonT){takil++;if(takil===2||takil===4){el.pause();if(mctx)mctx.suspend().then(()=>mctx.resume()).catch(()=>{});play()}else if(takil>=6){takil=0;pick();play()}}else takil=0;sonT=el.currentTime}},
   sfx(kind){if(S.sfx===false||hushOn&&hushSfx)return;try{if(!ctx)init();if(ctx.state!=='running'){if(voiceBusy())return;ctx.resume()}
    const t0=ctx.currentTime+.02,out=ctx.createGain();out.gain.value=.9;out.connect(ctx.destination);
    const pl=(m,t,v,len,bright,tri)=>{const f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(bright,t);f.frequency.exponentialRampToValueAtTime(bright*.25,t+len*.6);
@@ -2912,13 +2915,13 @@ const BGM=(()=>{
   }catch(e){}},
   // iOS Hangıl dersi: müziği ve web sesini tamamen sustur (okuma temiz ve hızlı çıksın), çıkınca geri aç
   hush(v,quiet){hushSfx=!!quiet;if(v===hushOn)return;hushOn=v;clearTimeout(hushT);
-   if(v){hushWas=hushWas||on;if(on)this.stop();if(ctx&&quiet)hushT=setTimeout(()=>{try{if(hushOn)ctx.suspend()}catch(e){}},900)}
+   if(v){hushWas=hushWas||on;if(on)this.stop();if(ctx&&quiet)hushT=setTimeout(()=>{try{if(hushOn){ctx.suspend();if(mctx)mctx.suspend()}}catch(e){}},900)}
    else if(hushWas&&S.music){hushWas=false;this.start(true)}},
-  pause(){if(el&&on)el.pause();if(ctx)ctx.suspend()},resume(){if(ctx&&on){ctx.resume();play()}},
+  pause(){if(el&&on)el.pause();if(ctx)ctx.suspend();if(mctx)mctx.suspend()},resume(){if(ctx)ctx.resume();if(on){if(mctx)mctx.resume();play()}},
   // kullanıcı kontrolleri: çal/duraklat, sonraki türkü
   playing(){return on},cur(){return song},
   toggle(){if(on){this.stop();try{npShow(song)}catch(e){}}else{S.music=true;save();this.start(true)}return on},
-  skip(){try{if(!ctx)init();mkEl();if(on){const t=ctx.currentTime,g=duckG.gain;ramp(0,.35);setTimeout(()=>{if(!on)return;pick();play();ramp(vol(),.8)},380)}else{pick();this.start(true)}}catch(e){}}
+  skip(){try{if(!ctx)init();mkEl();if(on){ramp(0,.35);setTimeout(()=>{if(!on)return;pick();play();ramp(vol(),.8)},380)}else{pick();this.start(true)}}catch(e){}}
  };
 })();
 $('bMusic').onclick=()=>{S.music=!S.music;save();renderSettings();if(S.music)BGM.start();else{BGM.stop();npShow(null)}};
@@ -2926,7 +2929,9 @@ $('vol').addEventListener('input',e=>{S.vol=+e.target.value;save();BGM.setVol()}
 document.addEventListener('visibilitychange',()=>{document.hidden?BGM.pause():BGM.resume()});
 function voiceBusy(){try{return speechSynthesis.speaking||(!GTcur.paused&&!GTcur.ended)||(typeof GDA!=='undefined'&&!GDA.paused&&!GDA.ended)}catch(err){return false}}
 document.addEventListener('pointerdown',()=>setTimeout(()=>BGM.wake(),1500),{capture:true});
-setInterval(()=>BGM.wake(),2500);
+// iOS sesi yalnızca dokunma anında yeniden açar: gecikmesiz de dene
+['touchend','click'].forEach(k=>document.addEventListener(k,()=>BGM.wake(),{capture:true,passive:true}));
+setInterval(()=>{BGM.wake(true);try{if(CR.on&&CR.run&&S.music&&CR.mus&&CR.mus.paused&&!document.hidden)crMus(true)}catch(e){}},2500);
 
 // ---------- şu an çalan türkü (küçük durum çubuğu) ----------
 const NP={katibim:["Üsküdar'a Gider İken","Üsküdar'a Gider İken",'tr'],dere:["Dere Geliyor Dere","Dere Geliyor Dere",'tr'],onbesli:["Hey Onbeşli","Hey Onbeşli",'tr'],entari:["Entarisi Ala Benziyor","Entarisi Ala Benziyor",'tr'],
@@ -4060,7 +4065,7 @@ const HMM=(()=>{let c=null,master=null,timer=0,next=0,step=0,on=false;
    next+=e;step++}}
  function vol(){return (S.vol/100)*.55}
  return{unlock(){try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state!=='running')c.resume();const b=c.createBuffer(1,1,22050),x=c.createBufferSource();x.buffer=b;x.connect(c.destination);x.start(0)}catch(e){}},
-  start(){if(!S.music||on)return;try{c=c||new (window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();
+  start(){if(!S.music||on)return;try{c=c||new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});if(c.state==='suspended')c.resume();
    master=c.createGain();master.gain.value=0;master.gain.linearRampToValueAtTime(vol(),c.currentTime+.4);master.connect(c.destination);on=true;step=0;next=c.currentTime+.08;timer=setInterval(sched,25);sched()}catch(e){}},
   stop(){if(!on)return;on=false;clearInterval(timer);try{const m=master;m.gain.cancelScheduledValues(c.currentTime);m.gain.setValueAtTime(m.gain.value,c.currentTime);m.gain.linearRampToValueAtTime(0,c.currentTime+.3);setTimeout(()=>{try{m.disconnect()}catch(e){}},400)}catch(e){}}}})();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)HMM.stop();else if(HM&&!$('hman').hidden&&!HM.done)HMM.start()});
