@@ -151,7 +151,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 function readRec(){const p=k=>{try{const o=JSON.parse(lsGet(k)||'null');return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}};
  const a=p(SK),b=p(SK2);return b&&(!a||(+b.rev||0)>(+a.rev||0))?b:a}
 {const r0=readRec();Object.assign(S,r0||{});if(!r0)S.autoMig=1}S.rev=+S.rev||0;// yeni kullanıcı: kelimeyi otomatik oku varsayılan olarak AÇIK (2026-12-12)
-if(S.size!==0&&S.size!==10)S.size=10;
+if(![10,20,50].includes(S.size))S.size=S.size===0?50:10; // 한 판 단어 수는 10·20·50만 (예전 '전체'는 50으로)
 if(!S.autoMig){S.auto=false;S.autoMig=1} // 2026-12-10: oyunda ses yalnızca 🔊 düğmesiyle (Ayarlar'dan yeniden açılabilir)
 if(/^B[12]\.[12]$/.test(S.lv)){S.lv='B1-B2';S.unit='all'}
 S.retry=S.retry.filter(id=>BYID.has(id));if(!LEVELS.some(L=>L.id===S.lv))S.lv=LEVELS[0].id;
@@ -2275,7 +2275,7 @@ $('lvBody').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b
 
 // ---------- ayarlar ----------
 function renderSettings(){renderGoalChips();fbLabels();$('bMe').textContent=meLabel();try{$('rvSet').hidden=!(RV.unlocked||Object.keys(RV.items||{}).length)}catch(e){}
- $('sizeChips').innerHTML=[10,0].map(n=>`<button class="chip" data-size="${n}" aria-pressed="${n===S.size}">${n?n:t('sizeAll')+' · '+pool().length}</button>`).join('');
+ $('sizeChips').innerHTML=[10,20,50].map(n=>`<button class="chip" data-size="${n}" aria-pressed="${n===S.size}">${n}</button>`).join('');
  $('bTimer').textContent=S.timer?t('timerOn'):t('timerOff');$('bTimer').setAttribute('aria-pressed',S.timer);
  $('geceH').textContent=L2('Gece modu','밤 모드');$('geceChips').innerHTML=[['oto',L2('Otomatik (akşam)','자동 (저녁에)')],['gunduz',L2('Kapalı','끄기')],['gece',L2('Açık','켜기')]].map(x=>`<button type="button" class="chip${GECE.mod()===x[0]?' on':''}" data-gece="${x[0]}" aria-pressed="${GECE.mod()===x[0]}">${x[1]}</button>`).join('');
  $('bAuto').textContent=S.auto?t('autoOn'):t('autoOff');$('bSfx').textContent=S.sfx===false?t('sfxOff'):t('sfxOn');$('bAuto').setAttribute('aria-pressed',S.auto);
@@ -2570,7 +2570,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.29','2026-12-27',{tr:['İstanbul’da yağmur, kar, sis ya da rüzgâr varsa artık Deongi’nin manzarasında da var! Şimdiki havayı Ayarlar → Manzara seç’te görebilirsin','Kapalıçarşı’nın tavanı lale desenleri ve vitrayla yeniden çizildi','Güneş ve ay büyüdü; İstanbul saatine göre doğup batıyor. Gün doğumu gökyüzü de eklendi','Kız Kulesi ve Emirgan köşkü ayrıntılı olarak yeniden çizildi','Manzaradaki insanlar artık el sallıyor ve hareket ediyor'],ko:['지금 이스탄불에 비, 눈, 안개, 바람이 있으면 덩이의 풍경에도 나타나요! 설정의 풍경 고르기에서 지금 날씨를 볼 수 있어요','그랜드바자르 천장을 튤립 무늬와 색유리로 새로 그렸어요','해와 달이 커지고, 이스탄불 시각에 맞춰 뜨고 져요. 아침 해돋이 하늘도 생겼어요','크즈 쿨레시와 에미르간 별장을 자세히 다시 그렸어요','풍경 속 사람들이 손을 흔들고 고개를 까딱하며 살아 움직여요']},509],
+['11.29','2026-12-27',{tr:['İstanbul’da yağmur, kar, sis ya da rüzgâr varsa artık Deongi’nin manzarasında da var! Şimdiki havayı Ayarlar → Manzara seç’te görebilirsin','Kapalıçarşı’nın tavanı lale desenleri ve vitrayla yeniden çizildi','Güneş ve ay büyüdü; İstanbul saatine göre doğup batıyor. Gün doğumu gökyüzü de eklendi','Kız Kulesi ve Emirgan köşkü ayrıntılı olarak yeniden çizildi','Manzaradaki insanlar artık el sallıyor ve hareket ediyor'],ko:['지금 이스탄불에 비, 눈, 안개, 바람이 있으면 덩이의 풍경에도 나타나요! 설정의 풍경 고르기에서 지금 날씨를 볼 수 있어요','그랜드바자르 천장을 튤립 무늬와 색유리로 새로 그렸어요','해와 달이 커지고, 이스탄불 시각에 맞춰 뜨고 져요. 아침 해돋이 하늘도 생겼어요','크즈 쿨레시와 에미르간 별장을 자세히 다시 그렸어요','풍경 속 사람들이 손을 흔들고 고개를 까딱하며 살아 움직여요']},510],
 ['11.28','2026-12-27',{tr:['Yepyeni çizim tarzı: mürekkep çizgili, mor–turuncu gökyüzü; mor gölgeler ve canlı renkler','Artık hepsi İstanbul: Sultanahmet Meydanı, Kapalıçarşı, Galata, Kız Kulesi, Balat ve Emirgan','Yapılar büyüdü; meydanda gezenler, simitçi ve çarşıda esnaf var'],ko:['그림체를 새로 바꿨어요: 진한 먹선과 보라·살구빛 하늘. 보랏빛 그림자와 선명한 색을 썼어요','풍경이 모두 이스탄불이에요: 술탄아흐메트 광장, 그랜드바자르, 갈라타, 크즈 쿨레시, 발라트, 에미르간','건물이 커지고, 광장에는 산책하는 사람들과 시미트 장수, 시장에는 상인들이 있어요']},501],
 ['11.27','2026-12-27',{tr:['Yeni manzaralar: Galata Kulesi, Kız Kulesi, Kapadokya ve Seul Gyeongbokgung! Her gün değişir; Ayarlar’dan kendin de seçebilirsin','Kediler yeniden çizildi: artık daha büyük, daha çok ve Deongi’nin başına düzgünce oturuyorlar','Mini oyunlar ilk ekrandan kalktı, hepsi Oyunlar sekmesinde'],ko:['새 풍경: 갈라타 탑, 크즈 쿨레시, 카파도키아, 서울 경복궁! 날마다 바뀌고, 설정에서 직접 고를 수도 있어요','고양이를 새로 그렸어요: 더 크고, 여러 마리가 다니고, 덩이 머리에도 제대로 앉아요','미니게임은 첫 화면에서 빼고 게임 탭에 모았어요']},499],
 ['11.26','2026-12-27',{tr:['Yepyeni sulama: çini desenli sulama kabı, gerçek gibi düşen damlalar, gökkuşağı ve su sesi'],ko:['물 주기를 새로 그렸어요: 타일 무늬 물뿌리개, 진짜처럼 떨어지는 물방울, 무지개와 물소리']},498],
