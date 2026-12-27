@@ -2597,6 +2597,8 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.52','2026-12-27',{tr:['Yeni manzara: Taksim · İstiklal Caddesi 🚋 Kırmızı nostaljik tramvay, simitçi, midyeci, kestaneci ve mısırcı'],ko:['새 풍경: 탁심 · 이스티클랄 거리 🚋 빨간 옛 노면전차와 시미트·홍합·군밤·옥수수 수레']}],
+['11.51','2026-12-27',{tr:['Ortaköy canlandı: sıra sıra kumpirciler, banklarda kumpir yiyenler, çay içip tavla oynayanlar ve takı · nazar tezgâhı 🥔🎲🧿'],ko:['오르타쾨이가 북적여요: 줄지어 선 쿰피르 가게, 벤치에서 쿰피르 먹는 사람들, 차이 마시며 타블라 두는 아저씨들, 장신구·나자르 가판대 🥔🎲🧿']}],
 ['11.50','2026-12-27',{tr:['Sultanahmet Meydanı: manzara biraz geriye çekildi, meydana banklar geldi 🪑 İnsanlar oturup havanın tadını çıkarıyor'],ko:['술탄아흐메트 광장: 풍경을 조금 뒤로 물리고 광장에 벤치를 놓았어요 🪑 사람들이 앉아서 분위기를 즐겨요']}],
 ['11.49','2026-12-27',{tr:['Yeni manzara: Ortaköy 🥔 Boğaziçi Köprüsü\'nün altında Ortaköy Camii, kumpir ve waffle tezgâhları','Yeni manzara: Dolmabahçe Sarayı 🏛️ Saat Kulesi ve Saltanat Kapısı','Manzarayı seçmek için: Ayarlar → Manzara seç'],ko:['새 풍경: 오르타쾨이 🥔 보스포루스 다리 아래 오르타쾨이 모스크와 쿰피르·와플 가게','새 풍경: 돌마바흐체 궁전 🏛️ 시계탑과 살타나트 문','풍경 고르기: 설정 → 풍경 고르기']}],
 ['11.48','2026-12-27',{tr:['Kapalıçarşı\'daki bıyıklı amcanın adı: Haydar Amca 👨🏻'],ko:['그랜드 바자르 콧수염 아저씨의 이름은 Haydar Amca예요 👨🏻']}],
