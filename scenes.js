@@ -37,7 +37,7 @@ function istFloor(m){m=m==='auto'?istMode():m;return m==='dusk'||m==='night'?'#8
 /* dar ekranlarda Galata ve bayrak da görünsün: en az minW genişlik, gerekirse yukarıya gökyüzü ekle */
 const istRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>es.forEach(e=>istFit(e.target))):null,istObs=new WeakSet();
 function istFit(root,minW){(root||document).querySelectorAll('svg.istsvg').forEach(sv=>{const par=sv.parentElement;if(istRO&&!istObs.has(par)){istObs.add(par);istRO.observe(par)}const b=par.getBoundingClientRect();if(!b.width||!b.height)return;
- const a=b.width/b.height,mw=minW||+par.dataset.enaz||450;let w=Math.min(1000,700*a),h=700;if(w<mw){w=mw;h=w/a}sv.setAttribute('viewBox',`${(500-w/2).toFixed(1)} ${(700-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)})}
+ const a=b.width/b.height,mw=minW||(par.dataset.enaz&&+sv.dataset.enaz)||+par.dataset.enaz||450;let w=Math.min(1000,700*a),h=700;if(w<mw){w=mw;h=w/a}sv.setAttribute('viewBox',`${(500-w/2).toFixed(1)} ${(700-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)})}
 try{addEventListener('resize',()=>istFit())}catch(e){}
 /* İstanbul panoraması · mode: 'dusk' (intro) | 'day' (hikâye) */
 function istSVG(mode,extra,vb,lobi){

@@ -634,7 +634,7 @@ function mnzId(){const L=MANZARA.L;return S.mnz&&L.some(x=>x.id===S.mnz)?S.mnz:L
 function sceneSVG(){return MANZARA.ciz(mnzId(),sceneMode)}
 // 필름 같은 고운 알갱이: 작은 무늬를 한 번만 만들어 겹침
 try{const c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),d=k.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const r=Math.random();d.data[i]=d.data[i+1]=d.data[i+2]=r<.5?0:255;d.data[i+3]=Math.abs(r-.5)*22}k.putImageData(d,0,0);document.documentElement.style.setProperty('--gren',`url(${c.toDataURL()})`)}catch(e){}
-function sahneKur(){sceneMode=DSC.istMode();sceneId=mnzId();$('scene').innerHTML=sceneSVG();DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'));HAVA.getir(sceneId);MANZARA.gunes($('scene'),sahneKur.id!==sceneId);sahneKur.id=sceneId}
+function sahneKur(){sceneMode=DSC.istMode();sceneId=mnzId();$('scene').innerHTML=sceneSVG();DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'));HAVA.getir(sceneId);MANZARA.gunes($('scene'),sahneKur.id!==sceneId);if(sahneKur.id!==undefined&&(sahneKur.id==='car')!==(sceneId==='car'))petFit();sahneKur.id=sceneId}
 sahneKur();
 setInterval(()=>{if(DSC.istMode()!==sceneMode||mnzId()!==sceneId)sahneKur();else MANZARA.gunes($('scene'))},60000);
 function mnzAc(){{const h=$('mnzHv'),y=HAVA.yazi(S.lang==='ko');h.hidden=!y;if(y){h.textContent=y;const k=document.createElement('small');k.textContent=S.lang==='ko'?'날씨 자료: MET Norway (CC BY 4.0)':'Hava verisi: MET Norway (CC BY 4.0)';h.append(k)}}
@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.47','2026-12-27',{tr:['Kız Kulesi: mısırcı geldi! 🌽','Galata: köprüde balık tutanlar 🎣 ve balık ekmek teknesi 🐟','İnsanların kıyafet renkleri artık her açılışta değişiyor','Topkapı: dondurmacı geldi! 🍦','Sultanahmet Meydanı: Dikilitaş, Örme Dikilitaş, Yılanlı Sütun ve Alman Çeşmesi eklendi','Kapalıçarşı: artık çini ve lokum dükkânları da görünüyor','Manzaralardaki kadınların kıyafetleri yeniden çizildi'],ko:['크즈 쿨레시에 옥수수 아저씨가 왔어요 🌽','갈라타: 다리 위 낚시꾼 🎣과 발르크 에크멕(고등어 샌드위치) 배 🐟','앱을 열 때마다 사람들의 옷 색이 바뀌어요','톱카프에 장난꾸러기 돈두르마(아이스크림) 아저씨가 왔어요! 🍦','술탄아흐메트 광장: 디킬리타시, 외르메 돌기둥, 뱀 기둥, 독일 분수를 그렸어요','그랜드바자르: 도자기 가게와 로쿰 가게까지 한눈에 보여요','풍경 속 여자들의 옷을 새로 그렸어요']},544],
 ['11.46','2026-12-27',{tr:['Yeni manzara: Topkapı Sarayı ve Ayasofya (Ayarlar → Genel → Manzara)'],ko:['새 풍경: 톱카프 궁전과 아야소피아 (설정 → 일반 → 풍경)']},543],
 ['11.45','2026-12-27',{tr:['Ayarlar → Hesap: çıkış yapma ve hesabı silme düğmeleri artık hemen görünüyor'],ko:['설정 → 계정에서 로그아웃과 계정 삭제 단추가 바로 보여요']},542],
 ['11.44','2026-12-27',{tr:['Hikâyedeki Aslı ve Berk baştan çizildi: daha ince çizgiler, daha doğal saçlar, gözler ve eller'],ko:['이야기의 아슬르와 베르크를 처음부터 다시 그렸어요. 선은 얇게, 머리카락과 눈, 손은 더 자연스럽게']},541],
@@ -4010,7 +4011,7 @@ function scrollIcon(ok){return `<svg viewBox="0 0 48 48" aria-hidden="true"><rec
 // 첫 화면 단추 네 개의 자리: 식물이 크면 위로 밀지 않고 옆으로 비킴. 위 줄은 노래·목표 표시 아래까지만
 // 식물 크기 한도: 높이는 장면의 58%, 너비는 34%까지. 레벨이 오를수록 한도도 조금씩 커져서 자라는 느낌은 남김
 function petFit(){try{const m=$('mascot'),sv=m.querySelector('svg'),h=m.parentElement,H=h.clientHeight,W=h.clientWidth;if(!sv||!H||!W)return;const bb=sv.getBBox(),vb=sv.viewBox.baseVal;if(!bb.height||!vb.height)return;
- const w=m.clientWidth,mh=m.clientHeight,k=Math.min(w/vb.width,mh/vb.height),oy=(mh-vb.height*k)/2,g=.84+.16*Math.min(20,S.level)/20,s=Math.min(1,.47*H*g/(bb.height*k),(S.level>14?.38:.28)*W*g/(bb.width*k));
+ const w=m.clientWidth,mh=m.clientHeight,k=Math.min(w/vb.width,mh/vb.height),oy=(mh-vb.height*k)/2,g=(.84+.16*Math.min(20,S.level)/20)*(sceneId==='car'?.86:1),s=Math.min(1,.47*H*g/(bb.height*k),(S.level>14?.38:.28)*W*g/(bb.width*k));
  sv.style.transformOrigin='50% '+(oy+(bb.y+bb.height-vb.y)*k).toFixed(1)+'px';sv.style.transform=s<.995?'scale('+s.toFixed(3)+')':''}catch(e){}}
 function sidePos(){petFit();const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();if(!mr.width||!hr.width)return null;
  let half=0;try{const sv=m.querySelector('svg'),bb=sv.getBBox(),vb=sv.viewBox.baseVal;half=bb.width*Math.abs(sv.getScreenCTM().a)/2}catch(e){}
