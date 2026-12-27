@@ -364,6 +364,8 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .stbgw .mwind path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:0;animation:stMw .7s linear infinite}@keyframes stMw{0%{opacity:0;transform:translateX(-10px)}30%{opacity:.9}100%{opacity:0;transform:translateX(40px)}}
 .stbgw .mcloud{animation:iCloud 12s ease-in-out infinite alternate}
 .deo.fall{animation:stFall 2.3s linear both}.deo.fall .deoin{animation:stCarp 2.3s linear both}@keyframes stFall{0%{transform:translate(-250px,-720px)}10%{transform:translate(-198px,-690px)}20%{transform:translate(-146px,-598px)}30%{transform:translate(-94px,-444px)}38%{transform:translate(-44px,-240px)}45%{transform:translate(0,0)}52%{transform:translate(12px,-52px)}58%{transform:translate(22px,-66px)}65%{transform:translate(32px,-44px)}72%{transform:translate(38px,0)}78%{transform:translate(28px,-15px)}85%{transform:translate(14px,0)}100%{transform:none}}@keyframes stCarp{0%{transform:rotate(-900deg)}44%{transform:rotate(-14deg)}46%{transform:scale(1.3,.62)}52%{transform:scale(.9,1.12) rotate(6deg)}65%{transform:rotate(-6deg)}72%{transform:scale(1.14,.85)}79%{transform:scale(.97,1.04)}86%{transform:scale(1.05,.95)}100%{transform:none}}.dstory.fx-land .stbgw:not(.harita):not(.stcik)>svg{animation:stSars .5s 1.02s linear}@keyframes stSars{20%{transform:translate(-5px,6px)}40%{transform:translate(5px,-5px)}60%{transform:translate(-3px,3px)}80%{transform:translate(2px,-2px)}}
+.bsiz .stache,.fx-kutu .stache{display:none}.fx-biyik .hed .stache{transform-box:fill-box;transform-origin:center;animation:bgel 2.6s .4s cubic-bezier(.3,.1,.3,1) both}@keyframes bgel{0%{opacity:0;transform:translate(74px,-14px) scale(.2) rotate(0)}12%{opacity:1}45%{transform:translate(40px,-74px) scale(1.25) rotate(200deg)}78%{transform:translate(0,0) scale(1.3) rotate(360deg)}88%{transform:scale(.86) rotate(360deg)}100%{opacity:1;transform:scale(1) rotate(360deg)}}
+.hkutu{animation:hkutu 2.2s ease-in-out infinite}@keyframes hkutu{50%{transform:translateY(-6px)}}.hkapak{transform-box:fill-box;transform-origin:0 100%}.fx-kutu .hkapak{animation:hkip .5s ease-in-out infinite alternate}@keyframes hkip{0%,55%{transform:none}100%{transform:rotate(-7deg)}}.fx-biyik .hkapak,.fx-bhop .hkapak{transform:translate(-8px,-6px) rotate(-68deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.hisik,.hpar{opacity:0;transition:opacity .5s}.fx-biyik .hisik{opacity:.55}.fx-biyik .hpar,.fx-bhop .hpar{opacity:1;transition-delay:1.7s}.fx-bhop .hpar{transition-delay:0s}.fx-bhop .hed .deoin{animation:hedz .62s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes hedz{0%,100%{transform:scale(1.07,.92)}50%{transform:translateY(-26px) scale(.96,1.05)}}.fx-bhop .deo .expression-normal{display:none}.fx-bhop .deo .expression-happy{display:inline}
 .stbgw .bum{opacity:0}.fx-land .bum{animation:stBum 1.5s 1s both}@keyframes stBum{0%{opacity:0;transform:scale(.15) rotate(-20deg)}14%{opacity:1;transform:scale(1.22) rotate(5deg)}24%{transform:scale(.96) rotate(-2deg)}34%,72%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.08) translateY(-10px)}}
 .stbgw .toz2 circle{fill:#fff6e6;stroke:#1b1736;stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}.fx-land .toz2 circle{animation:stDust 1.1s ease-out both}@keyframes stDust{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:translate(calc(var(--x)*.4),-4px) scale(1)}100%{opacity:0;transform:translate(var(--x),-24px) scale(1.5)}}
 .stbgw .dizzy{opacity:0}.fx-dizzy .dizzy{opacity:1;transition:opacity .4s}.yx{animation:yx 1.5s cubic-bezier(.37,0,.63,1) infinite alternate}.yy{animation:yy 1.5s cubic-bezier(.37,0,.63,1) -.75s infinite alternate}.yg{animation:yg 3s linear infinite}@keyframes yx{from{transform:translateX(-46px)}to{transform:translateX(46px)}}@keyframes yy{from{transform:translateY(-13px) scale(.74)}to{transform:translateY(13px) scale(1.08)}}.dizzy.on .yg{animation-name:ygo}.dizzy.arka .yg{animation-name:yga}@keyframes ygo{0%,49.9%{visibility:visible}50%,100%{visibility:hidden}}@keyframes yga{0%,49.9%{visibility:hidden}50%,100%{visibility:visible}}
@@ -1236,7 +1238,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .isay{justify-content:flex-start;gap:12px;padding-top:calc(50vh + var(--dg)*.43 + 34px);animation:dgY .28s 1.72s ease-out backwards}@keyframes dgY{from{opacity:0;transform:translateY(18px)}}.isay .isr{font-size:clamp(62px,20.5vw,84px)}
 @media(prefers-reduced-motion:reduce){.intro.rdy .idg{opacity:0}}
 </style>
-<script src="gece.js?v=526"></script>
+<script src="gece.js?v=527"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1644,35 +1646,35 @@ setTimeout(function(){f=1},2500)})();</script>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=526"></script>
-<script src="config.js?v=526"></script>
-<script src="char.js?v=526"></script>
-<script src="data/a12.js?v=526"></script>
-<script src="data/b11.js?v=526"></script>
-<script src="data/b12.js?v=526"></script>
-<script src="data/b21.js?v=526"></script>
-<script src="data/b22.js?v=526"></script>
-<script src="data/c12.js?v=526"></script>
-<script src="data/topik1.js?v=526"></script>
-<script src="data/topik2.js?v=526"></script>
-<script src="data/hanja.js?v=526"></script>
-<script src="data/deyim.js?v=526"></script>
-<script src="data/new_words.js?v=526"></script>
-<script src="data/a0.js?v=526"></script>
-<script src="data/daily.js?v=526"></script>
-<script src="data/nouns.js?v=526"></script>
-<script src="kedi.js?v=526"></script>
-<script src="scenes.js?v=526"></script>
-<script src="manzara.js?v=526"></script>
-<script src="cizgi.js?v=526"></script>
-<script src="pencil.js?v=526"></script>
-<script src="evrim.js?v=526"></script>
-<script src="ucus.js?v=526"></script>
-<script src="ads.js?v=526"></script>
-<script src="prem.js?v=526"></script>
-<script src="sula.js?v=526"></script>
-<script src="hava.js?v=526"></script>
-<script src="app.js?v=526"></script>
+<script src="icons.js?v=527"></script>
+<script src="config.js?v=527"></script>
+<script src="char.js?v=527"></script>
+<script src="data/a12.js?v=527"></script>
+<script src="data/b11.js?v=527"></script>
+<script src="data/b12.js?v=527"></script>
+<script src="data/b21.js?v=527"></script>
+<script src="data/b22.js?v=527"></script>
+<script src="data/c12.js?v=527"></script>
+<script src="data/topik1.js?v=527"></script>
+<script src="data/topik2.js?v=527"></script>
+<script src="data/hanja.js?v=527"></script>
+<script src="data/deyim.js?v=527"></script>
+<script src="data/new_words.js?v=527"></script>
+<script src="data/a0.js?v=527"></script>
+<script src="data/daily.js?v=527"></script>
+<script src="data/nouns.js?v=527"></script>
+<script src="kedi.js?v=527"></script>
+<script src="scenes.js?v=527"></script>
+<script src="manzara.js?v=527"></script>
+<script src="cizgi.js?v=527"></script>
+<script src="pencil.js?v=527"></script>
+<script src="evrim.js?v=527"></script>
+<script src="ucus.js?v=527"></script>
+<script src="ads.js?v=527"></script>
+<script src="prem.js?v=527"></script>
+<script src="sula.js?v=527"></script>
+<script src="hava.js?v=527"></script>
+<script src="app.js?v=527"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
