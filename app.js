@@ -2597,7 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.37','2026-12-27',{tr:['Deongi\'nin bıyığının sırrı: Kapalıçarşı\'da bir amca hediye etti! Hikâyede yeni sahne','Deongi\'nin hikâyesi: Kore\'den İstanbul\'a uçuş artık Deongi\'nin gözünden! Dağlar, çöl, Kapadokya…','Kore sarayı, bayrak, bulutlar, sulama sahnesi ve Korece çalışan İstanbullular yeniden çizildi','Başka uygulamadan dönünce müzik artık devam ediyor, oyunlara girince müzik hemen başlıyor, ses bir sonraki soruya karışmıyor'],ko:['덩이 콧수염의 비밀: 그랜드 바자르의 아저씨가 준 선물이었어요! 이야기에 새 장면','덩이 이야기: 한국에서 이스탄불까지 덩이의 눈으로 날아가요! 눈 덮인 산, 사막, 카파도키아…','궁궐, 국기, 구름, 물 주는 장면, 한국어 책을 읽는 사람들을 다시 그렸어요','다른 앱에 다녀와도 배경음악이 이어지고, 게임에 들어가면 음악이 바로 나오고, 소리가 다음 문제와 겹치지 않아요']},532],
+['11.37','2026-12-27',{tr:['Deongi\'nin bıyığının sırrı: Kapalıçarşı\'da bir amca hediye etti! Hikâyede yeni sahne','Deongi\'nin hikâyesi: Kore\'den İstanbul\'a uçuş artık Deongi\'nin gözünden! Dağlar, çöl, Kapadokya…','Kore sarayı, bayrak, bulutlar, sulama sahnesi ve Korece çalışan İstanbullular yeniden çizildi','Başka uygulamadan dönünce müzik artık devam ediyor, oyunlara girince müzik hemen başlıyor, ses bir sonraki soruya karışmıyor'],ko:['덩이 콧수염의 비밀: 그랜드 바자르의 아저씨가 준 선물이었어요! 이야기에 새 장면','덩이 이야기: 한국에서 이스탄불까지 덩이의 눈으로 날아가요! 눈 덮인 산, 사막, 카파도키아…','궁궐, 국기, 구름, 물 주는 장면, 한국어 책을 읽는 사람들을 다시 그렸어요','다른 앱에 다녀와도 배경음악이 이어지고, 게임에 들어가면 음악이 바로 나오고, 소리가 다음 문제와 겹치지 않아요']},533],
 ['11.36','2026-12-27',{tr:['Zıpla Deongi\'de artık her zaman asıl Deongi zıplıyor, minik elleri ve ayaklarıyla','Zıpla Deongi\'de zıplama düğmesi daha geniş, basması kolay','Deongi\'nin hikâyesine yeni sahneler: Korece çalışan İstanbullular','Günün sorusu tek ekrana sığıyor: şıklar 2x2'],ko:['덩이점프에는 이제 언제나 기본 덩이가 나와요. 작은 손발도 생겼어요','덩이점프의 점프 단추를 옆으로 길게 키워 누르기 쉬워요','덩이 이야기에 새 장면이 생겼어요: 한국어를 공부하는 이스탄불 사람들','오늘의 문제 보기를 2x2로 놓아 한 화면에 다 보여요']},525],
 ['11.35','2026-12-27',{tr:['Zıpla Deongi: Deongi yeniden çizildi, metreler artık daha gerçekçi (bir zıplayış 3–5 m)','Balonlu Deongi ve Günün sorusu yeni İstanbul çizimleriyle'],ko:['덩이점프: 덩이를 다시 그리고 높이를 실제에 가깝게 바꿨어요 (한 번 점프에 3~5m)','풍선 탄 덩이와 오늘의 문제도 새 이스탄불 그림으로 바꿨어요']},518],
 ['11.34','2026-12-27',{tr:['Seviye atlayınca Deongi siyah bir örtünün altında dönüşüyor: altından ne çıkacak?','Çatı Kedisi arka planı artık hemen açılıyor, bulutlar daha zarif'],ko:['레벨이 오르면 덩이가 검은 베일 속에서 진화해요. 무엇이 나올까요?','지붕 고양이 배경이 바로 나오고 구름 선이 얇아졌어요']},517],
@@ -3353,7 +3353,7 @@ const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla
 let gdLang=null;
 const gdT=()=>GD[gdLang]||GD[S.lang]||GD[Object.keys(GD)[0]];
 /* 음성 나레이션: audio/guide/<언어>/01.mp3 … 09.mp3 를 올린 뒤 해당 언어를 true 로 바꾸세요. */
-const GD_VOICE={tr:true,ko:true}; // tr: Aslı'nın sesi, ko: Wonju'nun sesi (a=6)
+const GD_VOICE={}/* 사용자 요청으로 음성 뺌 (2026-12-27) */; // tr: Aslı'nın sesi, ko: Wonju'nun sesi (a=6)
 const GDA=new Audio();GDA.preload='auto';let gdAuto=null;
 function gdStopVoice(){clearTimeout(gdAuto);try{GDA.pause()}catch(e){}GDA.onended=GDA.onerror=GDA.onloadedmetadata=null;BGM.duck(false)}
 const GDPRE={};function gdPre(i){const g=gdT();if(i>=g.s.length)return;const src=`audio/guide/${gdLang}/${String(i+1).padStart(2,'0')}.mp3?a=6`;if(!GDPRE[src]){const a=new Audio();a.preload='auto';a.src=src;GDPRE[src]=a}}
