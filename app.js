@@ -598,10 +598,11 @@ function mnzId(){const L=MANZARA.L;return S.mnz&&L.some(x=>x.id===S.mnz)?S.mnz:L
 function sceneSVG(){return MANZARA.ciz(mnzId(),sceneMode)}
 // 필름 같은 고운 알갱이: 작은 무늬를 한 번만 만들어 겹침
 try{const c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),d=k.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}k.putImageData(d,0,0);document.documentElement.style.setProperty('--gren',`url(${c.toDataURL()})`)}catch(e){}
-function sahneKur(){sceneMode=DSC.istMode();sceneId=mnzId();$('scene').innerHTML=sceneSVG();DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'))}
+function sahneKur(){sceneMode=DSC.istMode();sceneId=mnzId();$('scene').innerHTML=sceneSVG();DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'));HAVA.getir(sceneId)}
 sahneKur();
 setInterval(()=>{if(DSC.istMode()!==sceneMode||mnzId()!==sceneId)sahneKur()},60000);
-function mnzAc(){const m=$('mMnz'),sec=S.mnz||'oto',md=DSC.istMode();
+function mnzAc(){{const h=$('mnzHv'),y=HAVA.yazi(S.lang==='ko');h.hidden=!y;if(y){h.textContent=y;const k=document.createElement('small');k.textContent=S.lang==='ko'?'날씨 자료: MET Norway (CC BY 4.0)':'Hava verisi: MET Norway (CC BY 4.0)';h.append(k)}}
+ const m=$('mMnz'),sec=S.mnz||'oto',md=DSC.istMode();
  $('mnzH').textContent=L2('Manzara seç','풍경 고르기');$('mnzX').textContent=L2('Kapat','닫기');$('mnzL').innerHTML=[{id:'oto',tr:'Her gün değişsin',ko:'날마다 바뀌기'}].concat(MANZARA.L).map(x=>`<button type="button" class="mnzb${x.id===sec?' on':''}" data-mnz="${x.id}" aria-pressed="${x.id===sec}"><span class="mnzr">${x.id==='oto'?`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25a14 14 0 0 1 25-8.5M38 23a14 14 0 0 1-25 8.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M36 8v10H26M12 40V30h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:MANZARA.ciz(x.id,md).replace('viewBox="0 0 1000 700"','viewBox="280 270 440 360"').replace(/id="([\w-]+)"/g,'id="z$1"').replace(/url\(#([\w-]+)\)/g,'url(#z$1)').replace(/href="#/g,'href="#z')}</span><b>${L2(x.tr,x.ko)}</b></button>`).join('');m.hidden=false}
 $('bMnz').addEventListener('click',e=>{e.stopPropagation();mnzAc()});
 $('mMnz').addEventListener('click',e=>{const b=e.target.closest('[data-mnz]');if(b){if(b.dataset.mnz==='oto')delete S.mnz;else S.mnz=b.dataset.mnz;save();sahneKur();try{renderSeason&&renderSeason()}catch(x){}}if(b||e.target===e.currentTarget||e.target.closest('#mnzX')){$('mMnz').hidden=true;$('mnzL').innerHTML=''}});
@@ -2303,7 +2304,7 @@ $('bReset').onclick=()=>{
   gq:null,gqn:0,gqp:0,hm:null,hmw:0,days:[],dd:{d:dayNo(),n:0},act:[],tsec:0,since:dayNo(),rq:{},wiped:1,
    // yol da baştan: seviye ve hedef yeniden seçilir
    path:null,pathI:0,pathAsked:0,pathDay:0,pathRun:null,rtnDay:0,obH:0,obDay:0});goalJust=false;
- save();$('mSet').hidden=true;if(hadP){location.reload();return}renderHome();try{CATS.mount($('scene'),2,$('mascot'))}catch(e){}setTimeout(()=>{try{ONB.pick()}catch(e){}},400)};
+ save();$('mSet').hidden=true;if(hadP){location.reload();return}renderHome();try{CATS.mount($('scene'),2,$('mascot'));HAVA.getir(sceneId)}catch(e){}setTimeout(()=>{try{ONB.pick()}catch(e){}},400)};
 
 // ---------- iletişim bağlantıları ----------
 function chromeURL(u){return /Android/i.test(navigator.userAgent)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end':u}
@@ -2569,6 +2570,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.29','2026-12-27',{tr:['İstanbul’da yağmur, kar, sis ya da rüzgâr varsa artık Deongi’nin manzarasında da var! Şimdiki havayı manzara düğmesinde görebilirsin','Kapalıçarşı’nın tavanı lale desenleri ve vitrayla yeniden çizildi','Manzaradaki insanlar artık el sallıyor ve hareket ediyor'],ko:['지금 이스탄불에 비, 눈, 안개, 바람이 있으면 덩이의 풍경에도 나타나요! 풍경 단추를 누르면 지금 날씨가 보여요','그랜드바자르 천장을 튤립 무늬와 색유리로 새로 그렸어요','풍경 속 사람들이 손을 흔들고 고개를 까딱하며 살아 움직여요']},502],
 ['11.28','2026-12-27',{tr:['Yepyeni çizim tarzı: mürekkep çizgili, mor–turuncu gökyüzü; mor gölgeler ve canlı renkler','Artık hepsi İstanbul: Sultanahmet Meydanı, Kapalıçarşı, Galata, Kız Kulesi, Balat ve Emirgan','Yapılar büyüdü; meydanda gezenler, simitçi ve çarşıda esnaf var'],ko:['그림체를 새로 바꿨어요: 진한 먹선과 보라·살구빛 하늘. 보랏빛 그림자와 선명한 색을 썼어요','풍경이 모두 이스탄불이에요: 술탄아흐메트 광장, 그랜드바자르, 갈라타, 크즈 쿨레시, 발라트, 에미르간','건물이 커지고, 광장에는 산책하는 사람들과 시미트 장수, 시장에는 상인들이 있어요']},501],
 ['11.27','2026-12-27',{tr:['Yeni manzaralar: Galata Kulesi, Kız Kulesi, Kapadokya ve Seul Gyeongbokgung! Her gün değişir; manzaranın sağ üstündeki düğmeden kendin de seçebilirsin','Kediler yeniden çizildi: artık daha büyük, daha çok ve Deongi’nin başına düzgünce oturuyorlar','Mini oyunlar ilk ekrandan kalktı, hepsi Oyunlar sekmesinde'],ko:['새 풍경: 갈라타 탑, 크즈 쿨레시, 카파도키아, 서울 경복궁! 날마다 바뀌고, 풍경 오른쪽 위 단추로 직접 고를 수도 있어요','고양이를 새로 그렸어요: 더 크고, 여러 마리가 다니고, 덩이 머리에도 제대로 앉아요','미니게임은 첫 화면에서 빼고 게임 탭에 모았어요']},499],
 ['11.26','2026-12-27',{tr:['Yepyeni sulama: çini desenli sulama kabı, gerçek gibi düşen damlalar, gökkuşağı ve su sesi'],ko:['물 주기를 새로 그렸어요: 타일 무늬 물뿌리개, 진짜처럼 떨어지는 물방울, 무지개와 물소리']},498],
@@ -3046,6 +3048,7 @@ function cheer(tap,line){
  if(nameIntro&&S.name){nameIntro=false;[ko,tr,act]=NM_INTRO[Math.floor(Math.random()*NM_INTRO.length)]}
  else if(tap&&S.name&&Math.random()<.35)[ko,tr,act]=NM_TAP[Math.floor(Math.random()*NM_TAP.length)];
  if(!tap&&!line&&!seaSaid&&SEA_SAY[seaDone]){seaSaid=true;line=SEA_SAY[seaDone]}
+ if(!tap&&!line)line=HAVA.soz();
  if(line)[ko,tr,act]=line;
  let inv=false,invH=false;if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
  else if(!tap&&!line&&hmInviteOn()){inv=invH=true;[ko,tr,act]=['풍선이 날 기다려! 오늘의 풍선 탄 덩이 할래?','Balonlar beni bekliyor! Bugünün Deongi oyununu oynayalım mı?','excited']}
