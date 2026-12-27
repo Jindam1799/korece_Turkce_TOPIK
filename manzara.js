@@ -166,7 +166,7 @@ function emirgan(m){var k='e',n=m==='dusk',g=m==='sunset',s=bas(k,m)+gok(k,m,392
  var er=n?'#7a4a70':g?'#c0687e':'#e07fa0';
  s+=cam(150,530,92)+cam(196,540,74)+yuv(286,540,25,er)+cam(330,538,104)+yuv(372,534,17,T[3])+yuv(560,528,20,T[3])+cam(790,526,98)+yuv(842,534,28,er)+cam(900,532,80)+cam(60,536,86);
  // 노란 쾨쉬크(별장)
- s+=kosk(m);
+ s+='<g transform="translate(-48 0)">'+kosk(m)+'</g>';
  s+='<path d="M0 552Q180 524 380 540T760 528T1000 540V620H0Z" fill="'+T[0]+'"/>';
  // 튤립 밭: 물결 줄무늬 + 앞줄 튤립
  var R0=n?['#a5304a','#c78a3a','#8a4a86','#b8a8c8','#a5304a']:g?['#e04a4a','#f2a53c','#c0609a','#fbe6d8','#e04a4a']:['#e8323c','#ffc93c','#e867a4','#ffffff','#8a4fc0'];

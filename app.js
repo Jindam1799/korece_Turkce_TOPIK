@@ -49,7 +49,7 @@ const clash=(a,b)=>{const x=norm(a),y=norm(b);return !x||!y||x===y||x.includes(y
 
 // ---------- dil ----------
 const TX={
-tr:{sub:'Korece öğren · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekle (uygulama gibi kullan)',igSub:'İletişim ve iş birliği',installBtn:'Ana ekrana ekle',
+tr:{sub:'Korece öğren\nA1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekle (uygulama gibi kullan)',igSub:'İletişim ve iş birliği',installBtn:'Ana ekrana ekle',
  and1:'Bu sayfayı Chrome\'da aç.',and2:'Sağ üstteki ⋮ menüsüne dokun.',and3:'“Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.',
  ios1:'Bu sayfayı Safari\'de aç.',ios2:'Alttaki Paylaş düğmesine (□↑) dokun.',ios3:'“Ana Ekrana Ekle”yi seç ve “Ekle”ye dokun.',feedback:'💬 덩이 düzenli olarak güncellenmeye devam edecek. Çalışırken zorlandığınız bir şey ya da ihtiyacınız olan bir özellik olursa lütfen bize yazın!',rvH:'Kelime kontrolü (editör)',rvOpen:'Kontrol modunu aç',rvTitle:'Kelime kontrolü',rvSend:'Gönder',rvMean:'Türkçe anlam',rvPairs:'Eş kelimeler (Korece = Türkçe)',rvAdd:'+ Eş kelime ekle',rvNote:'Not (isteğe bağlı)',rvNotePh:'Örn. bu kelime eski, yerine … daha doğal',rvEmpty:'Bu filtrede kelime yok.',
  rvAll:'Tümü',rvTodo:'Bakılmadı',rvOkF:'Doğru',rvEditF:'Düzeltildi',rvDelF:'Kaldırılacak',rvNewF:'Kontrol edilecek',rvOkBtn:'✓ Doğru',rvSaveBtn:'✓ Kaydet',rvDelBtn:'🗑 Kaldır',rvUndel:'↺ Geri al',
@@ -95,7 +95,7 @@ tr:{sub:'Korece öğren · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekl
  fam:{petal:'Gönül Çiçeği',mushroom:'Gönül Mantarı',succulent:'Gönül Sukulenti',clover:'Gönül Yaprağı',berry:'Gönül Meyvesi',tree:'Gönül Ağacı'},
  route:{sunflower:'Altın Ayçiçeği',rose:'Kraliçe Gül',hibiscus:'Cesur Hibiskus',matsutake:'Kral Matsutake',horn:'Şık Boynuzlu Mantar',reishi:'Parlak Reishi',undulata:'Dev Undulata',euphorbia:'Nazlı Sütleğen',cactus:'Azimli Kaktüs',lucky:'Şanslı Dört Yapraklı Yonca',silver:'Ay Işığı Yoncası',crimson:'Sevecen Kırmızı Yonca',strawberry:'Tatlı Dev Çilek',blueberry:'Yıldızlı Yaban Mersini',raspberry:'Canlı Ahududu',oak:'Sağlam Meşe',willow:'Rüzgârlı Söğüt',ginkgo:'Altın Ginkgo'},
  way:'Yol'},
-ko:{sub:'한국어 공부 · A1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면에 추가하기 (앱처럼 쓰기)',igSub:'문의 및 협업',installBtn:'홈 화면에 추가',
+ko:{sub:'한국어 공부\nA1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 홈 화면에 추가하기 (앱처럼 쓰기)',igSub:'문의 및 협업',installBtn:'홈 화면에 추가',
  and1:'이 페이지를 Chrome에서 열어요.',and2:'오른쪽 위 ⋮ 메뉴를 눌러요.',and3:'“홈 화면에 추가” 또는 “앱 설치”를 골라요.',
  ios1:'이 페이지를 Safari에서 열어요.',ios2:'아래쪽 공유 버튼(□↑)을 눌러요.',ios3:'“홈 화면에 추가”를 고르고 “추가”를 눌러요.',feedback:'💬 덩이는 앞으로도 꾸준히 업데이트돼요. 공부하면서 어려운 점이나 필요한 게 있으면 언제든 건의해 주세요!',rvH:'단어 검수 (편집자)',rvOpen:'검수 모드 열기',rvTitle:'단어 검수',rvSend:'보내기',rvMean:'튀르키예어 뜻',rvPairs:'짝꿍어휘 (한국어 = 튀르키예어)',rvAdd:'+ 짝꿍어휘 추가',rvNote:'메모 (선택)',rvNotePh:'예: 이 단어는 오래된 말, … 가 더 자연스러움',rvEmpty:'이 필터에 해당하는 단어가 없어요.',
  rvAll:'전체',rvTodo:'안 본 것',rvOkF:'맞음',rvEditF:'고침',rvDelF:'뺄 것',rvNewF:'검토할 단어',rvOkBtn:'✓ 맞아요',rvSaveBtn:'✓ 저장',rvDelBtn:'🗑 빼기',rvUndel:'↺ 되돌리기',
@@ -613,7 +613,7 @@ function pool(){const L=curLevel();return S.unit==='all'?L.words:(L.units.find(u
 // ---------- alt sekmeler (Ana sayfa · Kelime · Yazma · Dil bilgisi · Daha fazla) ----------
 let HTAB='home';
 const HSUB={words:'learn',write:'learn',gram:'learn'},SPEC=['SOKDAM','GWAN','SAJA','ONO','HANJA'],LGRP=id=>id==='HANJA'?'hanja':SPEC.includes(id)?'spec':'words';// 배우기 안쪽 화면, 특별 낱말
-function setTab(t){if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
+function setTab(t){$('home').classList.toggle('tam',t==='home');if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerB()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
  const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
  document.querySelectorAll('#tabBar [data-tab]').forEach((b,i)=>{const on=b.dataset.tab===(sub||t);b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('tabBar').style.setProperty('--ti',i)}else b.removeAttribute('aria-current')});renderTab(t)}
@@ -623,7 +623,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
  const lb={home:L2('Ana sayfa','홈'),learn:L2('Öğren','배우기'),play:L2('Oyunlar','게임'),more:L2('Menü','메뉴')},st={words:grp==='spec'?L2('Atasözü, Deyim ve Yansıma Sözcükler','속담·관용구·의성어'):grp==='hanja'?L2('Hanca','한자'):L2('Kelime','단어'),write:L2('Yazma','쓰기'),gram:L2('Dil bilgisi','문법')};
  document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.querySelector('span').textContent=lb[b.dataset.tab]);if(st[t])$('tabBackT').textContent=st[t];
  try{const n=dqDone()&&hmDone();document.querySelector('#tabBar [data-tab=play]').classList.toggle('dot',!n);document.querySelector('#tabBar [data-tab=more]').classList.toggle('dot',$('bMsg').classList.contains('dot'))}catch(e){}
- if(t==='home'){try{ONB.card()}catch(e){}const L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Kaldığın yerden devam et','이어서 공부하기'))}</b><small>${esc(nm)} · ${esc(t2quiz())}</small></span><span class="arr">›</span>`}
+ if(t==='home'){try{ONB.card()}catch(e){}const L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Devam et','이어서 공부'))}</b><small>${esc(nm)} · ${esc(t2quiz())}</small></span><span class="arr">›</span>`}
  if(t==='words')$('hpWordsH').textContent=st.words;
  if(t==='write'){yzTopics($('tabWrite'),()=>renderTab('write'))}
  if(t==='gram'){$('tabGram').innerHTML=grTab();$('tabGram').querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grOpen(b.dataset.gr));$('tabGram').querySelectorAll('.grgrp>.grsec').forEach(b=>b.onclick=()=>{const d=b.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);GR_OPEN[d.dataset.grg]=o})}
@@ -668,8 +668,8 @@ function renderHome(){try{renderSeason()}catch(e){}try{npShow(npCur);renderNameT
  const L=S.level,b=xpStart(L+1);let a=xpStart(L);if(S.xp<a)a=xpStart(levelOf(S.xp));
  $('mascot').innerHTML=art();petFit();
  $('cName').textContent=PN();
- $('cLv').textContent=LVN(L);$('cLvT').textContent=L2('Oyundaki aşamam','게임에서 내 단계');
- $('cGrowth').textContent=growthName()+' · '+t('nextGoal',L);
+ $('cLv').textContent=LVN(L);
+ $('xpText').parentNode.title=growthName()+' · '+t('nextGoal',L);
  $('xpText').textContent=t('xpLeft',Math.max(0,S.xp-a),b-a);
  $('xpBar').style.width=Math.max(0,Math.min(100,(S.xp-a)/(b-a)*100))+'%';
  const lw=curLevel().words,ln=lw.filter(w=>status(w)==='ok').length;
@@ -2570,6 +2570,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.30','2026-12-27',{tr:['Ana sayfa yenilendi: manzara artık ekranı dolduruyor, durum çubuğu tek satır, düğmeler yan yana','Sultanahmet Camii yeniden çizildi'],ko:['첫 화면을 새로 짰어요: 풍경이 화면을 꽉 채우고, 상태창은 한 줄, 단추는 좌우로 나란히','술탄아흐메트 모스크를 다시 그렸어요']},512],
 ['11.29','2026-12-27',{tr:['İstanbul’da yağmur, kar, sis ya da rüzgâr varsa artık Deongi’nin manzarasında da var! Şimdiki havayı Ayarlar → Manzara seç’te görebilirsin','Kapalıçarşı’nın tavanı lale desenleri ve vitrayla yeniden çizildi','Güneş ve ay büyüdü; İstanbul saatine göre doğup batıyor. Gün doğumu gökyüzü de eklendi','Sultanahmet Camii, Kız Kulesi ve Emirgan köşkü ayrıntılı olarak yeniden çizildi','Manzaradaki insanlar artık el sallıyor ve hareket ediyor'],ko:['지금 이스탄불에 비, 눈, 안개, 바람이 있으면 덩이의 풍경에도 나타나요! 설정의 풍경 고르기에서 지금 날씨를 볼 수 있어요','그랜드바자르 천장을 튤립 무늬와 색유리로 새로 그렸어요','해와 달이 커지고, 이스탄불 시각에 맞춰 뜨고 져요. 아침 해돋이 하늘도 생겼어요','술탄아흐메트 모스크, 크즈 쿨레시, 에미르간 별장을 자세히 다시 그렸어요','풍경 속 사람들이 손을 흔들고 고개를 까딱하며 살아 움직여요']},511],
 ['11.28','2026-12-27',{tr:['Yepyeni çizim tarzı: mürekkep çizgili, mor–turuncu gökyüzü; mor gölgeler ve canlı renkler','Artık hepsi İstanbul: Sultanahmet Meydanı, Kapalıçarşı, Galata, Kız Kulesi, Balat ve Emirgan','Yapılar büyüdü; meydanda gezenler, simitçi ve çarşıda esnaf var'],ko:['그림체를 새로 바꿨어요: 진한 먹선과 보라·살구빛 하늘. 보랏빛 그림자와 선명한 색을 썼어요','풍경이 모두 이스탄불이에요: 술탄아흐메트 광장, 그랜드바자르, 갈라타, 크즈 쿨레시, 발라트, 에미르간','건물이 커지고, 광장에는 산책하는 사람들과 시미트 장수, 시장에는 상인들이 있어요']},501],
 ['11.27','2026-12-27',{tr:['Yeni manzaralar: Galata Kulesi, Kız Kulesi, Kapadokya ve Seul Gyeongbokgung! Her gün değişir; Ayarlar’dan kendin de seçebilirsin','Kediler yeniden çizildi: artık daha büyük, daha çok ve Deongi’nin başına düzgünce oturuyorlar','Mini oyunlar ilk ekrandan kalktı, hepsi Oyunlar sekmesinde'],ko:['새 풍경: 갈라타 탑, 크즈 쿨레시, 카파도키아, 서울 경복궁! 날마다 바뀌고, 설정에서 직접 고를 수도 있어요','고양이를 새로 그렸어요: 더 크고, 여러 마리가 다니고, 덩이 머리에도 제대로 앉아요','미니게임은 첫 화면에서 빼고 게임 탭에 모았어요']},499],
@@ -3854,7 +3855,7 @@ const ONB=(()=>{
   const d=dayNo(),it=items(),n=it.filter(x=>x.ok).length,all=n===it.length,sk=streakDays();
   if(all&&S.rtnDay!==d){S.rtnDay=d;save();ev('rutin/tamam')}
   const fx=all?FUNY:FUN,f=fx[(d*7+3)%fx.length];k.className=all?'all':'';
-  k.innerHTML=`<span class="odm">${art()}</span><span class="odt"><b>${L2('Bugün 5 dakika','오늘의 5분')}${sk?` ${FLAME(true)}<small>${sk}</small>`:''}</b><small>${all?L2('Bugün tamam! Yarın görüşürüz','오늘 완료! 내일 또 만나요'):L2('Deongi ile birlikte 5 dakika çalışalım!','덩이랑 같이 5분만 공부하자!')}</small></span><span class="odn"><span class="odbar">${it.map(x=>`<i class="${x.ok?'on':''}"></i>`).join('')}</span>${n}/${it.length}</span>`;
+  k.innerHTML=`<span class="odm">${art()}</span><span class="odt"><b>${L2('Bugün 5 dakika','오늘의 5분')}</b><span class="odr"><span class="odbar">${it.map(x=>`<i class="${x.ok?'on':''}"></i>`).join('')}</span>${n}/${it.length}${sk?`<small>${FLAME(true)} ${sk}</small>`:''}</span></span>`;
   const m=$('mDay5');if(m&&!m.hidden)fillDay()}catch(e){}}
  function openDay(){let m=$('mDay5');if(!m){m=document.createElement('div');m.className='modal';m.id='mDay5';m.hidden=true;m.innerHTML='<div class="box" id="mDay5b"></div>';($('mNotes')||document.body).parentNode.appendChild(m);
    m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-odx]')){m.hidden=true;return}dayClick(e)})}
