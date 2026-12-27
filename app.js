@@ -633,7 +633,7 @@ let sceneMode=DSC.istMode(),sceneId='';
 function mnzId(){const L=MANZARA.L;return S.mnz&&L.some(x=>x.id===S.mnz)?S.mnz:L[((dayNo()%L.length)+L.length)%L.length].id}
 function sceneSVG(){return MANZARA.ciz(mnzId(),sceneMode)}
 // 필름 같은 고운 알갱이: 작은 무늬를 한 번만 만들어 겹침
-try{const c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),d=k.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}k.putImageData(d,0,0);document.documentElement.style.setProperty('--gren',`url(${c.toDataURL()})`)}catch(e){}
+try{const c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),d=k.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const r=Math.random();d.data[i]=d.data[i+1]=d.data[i+2]=r<.5?0:255;d.data[i+3]=Math.abs(r-.5)*22}k.putImageData(d,0,0);document.documentElement.style.setProperty('--gren',`url(${c.toDataURL()})`)}catch(e){}
 function sahneKur(){sceneMode=DSC.istMode();sceneId=mnzId();$('scene').innerHTML=sceneSVG();DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'));HAVA.getir(sceneId);MANZARA.gunes($('scene'),sahneKur.id!==sceneId);sahneKur.id=sceneId}
 sahneKur();
 setInterval(()=>{if(DSC.istMode()!==sceneMode||mnzId()!==sceneId)sahneKur();else MANZARA.gunes($('scene'))},60000);
@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.38','2026-12-27',{tr:['Hava bulutluyken ekranda kayan çizgi kalktı: gökyüzünün rengi artık hemen ve doğal değişiyor'],ko:['날씨가 흐릴 때 화면에 세로 선이 지나가던 것을 없앴어요. 이제 하늘 색만 자연스럽게 바뀌어요']},535],
 ['11.37','2026-12-27',{tr:['Deongi\'nin bıyığının sırrı: Kapalıçarşı\'da bir amca hediye etti! Hikâyede yeni sahne','Deongi\'nin hikâyesi: Kore\'den İstanbul\'a uçuş artık Deongi\'nin gözünden! Dağlar, çöl, Kapadokya…','Kore sarayı, bayrak, bulutlar, sulama sahnesi ve Korece çalışan İstanbullular yeniden çizildi','Başka uygulamadan dönünce müzik artık devam ediyor, oyunlara girince müzik hemen başlıyor, ses bir sonraki soruya karışmıyor'],ko:['덩이 콧수염의 비밀: 그랜드 바자르의 아저씨가 준 선물이었어요! 이야기에 새 장면','덩이 이야기: 한국에서 이스탄불까지 덩이의 눈으로 날아가요! 눈 덮인 산, 사막, 카파도키아…','궁궐, 국기, 구름, 물 주는 장면, 한국어 책을 읽는 사람들을 다시 그렸어요','다른 앱에 다녀와도 배경음악이 이어지고, 게임에 들어가면 음악이 바로 나오고, 소리가 다음 문제와 겹치지 않아요']},534],
 ['11.36','2026-12-27',{tr:['Zıpla Deongi\'de artık her zaman asıl Deongi zıplıyor, minik elleri ve ayaklarıyla','Zıpla Deongi\'de zıplama düğmesi daha geniş, basması kolay','Deongi\'nin hikâyesine yeni sahneler: Korece çalışan İstanbullular','Günün sorusu tek ekrana sığıyor: şıklar 2x2'],ko:['덩이점프에는 이제 언제나 기본 덩이가 나와요. 작은 손발도 생겼어요','덩이점프의 점프 단추를 옆으로 길게 키워 누르기 쉬워요','덩이 이야기에 새 장면이 생겼어요: 한국어를 공부하는 이스탄불 사람들','오늘의 문제 보기를 2x2로 놓아 한 화면에 다 보여요']},525],
 ['11.35','2026-12-27',{tr:['Zıpla Deongi: Deongi yeniden çizildi, metreler artık daha gerçekçi (bir zıplayış 3–5 m)','Balonlu Deongi ve Günün sorusu yeni İstanbul çizimleriyle'],ko:['덩이점프: 덩이를 다시 그리고 높이를 실제에 가깝게 바꿨어요 (한 번 점프에 3~5m)','풍선 탄 덩이와 오늘의 문제도 새 이스탄불 그림으로 바꿨어요']},518],
