@@ -414,7 +414,7 @@ $('rShare').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 
 $('rShare').onclick=()=>openShare('res');
 
 function applyLang(){
- {const b=$('brandL');if(b){b.src=S.lang==='ko'?'icons/logo-ko.svg':'icons/logo-tr.svg';b.alt=S.lang==='ko'?'덩이':'Deongi'}}
+ {const b=$('brandL');if(b){b.innerHTML=DLOGO[S.lang==='ko'?'ko':'tr'];b.setAttribute('aria-label',S.lang==='ko'?'덩이':'Deongi')}}
  document.documentElement.lang=S.lang;
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
  document.querySelectorAll('[data-al]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.al)));
@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.42','2026-12-27',{tr:['Galata, Kız Kulesi, Balat ve Emirgan manzaralarına insanlar geldi: fotoğraf çeken, simit yiyen, balonuyla gezen İstanbullular','Üstteki Deongi logosu bazen görünmüyordu, düzeltildi'],ko:['갈라타, 크즈 쿨레시, 발라트, 에미르간 풍경에도 사람들이 생겼어요. 사진 찍고, 시미트를 먹고, 풍선을 들고 산책해요','위쪽 덩이 로고가 가끔 깨져 보이던 것을 고쳤어요']},539],
 ['11.41','2026-12-27',{tr:['Manzaralardaki sokak lambaları yeniden çizildi: artık yere sağlam basıyor, akşamları yumuşak ışık veriyor'],ko:['풍경의 가로등을 새로 그렸어요. 이제 바닥에 단단히 서 있고, 저녁에는 은은하게 빛나요']},538],
 ['11.40','2026-12-27',{tr:['Sultanahmet Meydanı\'ndaki güvercinler ve kasketli amcalar yeniden çizildi'],ko:['술탄아흐메트 광장의 비둘기와 모자 쓴 아저씨를 새로 그렸어요']},537],
 ['11.39','2026-12-27',{tr:['Öğren, Oyunlar ve Menü ekranlarındaki büyük başlıklar kalktı: Menü artık kaydırmadan tek ekrana sığıyor'],ko:['배우기, 게임, 메뉴 화면의 큰 제목을 뺐어요. 메뉴가 스크롤 없이 한 화면에 다 보여요']},536],
