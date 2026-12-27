@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.48','2026-12-27',{tr:['Kapalıçarşı\'daki bıyıklı amcanın adı: Haydar Amca 👨🏻'],ko:['그랜드 바자르 콧수염 아저씨의 이름은 Haydar Amca예요 👨🏻']}],
 ['11.47','2026-12-27',{tr:['Kız Kulesi: mısırcı geldi! 🌽','Galata: köprüde balık tutanlar 🎣 ve balık ekmek teknesi 🐟','İnsanların kıyafet renkleri artık her açılışta değişiyor','Topkapı: dondurmacı geldi! 🍦','Sultanahmet Meydanı: Dikilitaş, Örme Dikilitaş, Yılanlı Sütun ve Alman Çeşmesi eklendi','Kapalıçarşı: artık çini ve lokum dükkânları da görünüyor','Manzaralardaki kadınların kıyafetleri yeniden çizildi'],ko:['크즈 쿨레시에 옥수수 아저씨가 왔어요 🌽','갈라타: 다리 위 낚시꾼 🎣과 발르크 에크멕(고등어 샌드위치) 배 🐟','앱을 열 때마다 사람들의 옷 색이 바뀌어요','톱카프에 장난꾸러기 돈두르마(아이스크림) 아저씨가 왔어요! 🍦','술탄아흐메트 광장: 디킬리타시, 외르메 돌기둥, 뱀 기둥, 독일 분수를 그렸어요','그랜드바자르: 도자기 가게와 로쿰 가게까지 한눈에 보여요','풍경 속 여자들의 옷을 새로 그렸어요']},544],
 ['11.46','2026-12-27',{tr:['Yeni manzara: Topkapı Sarayı ve Ayasofya (Ayarlar → Genel → Manzara)'],ko:['새 풍경: 톱카프 궁전과 아야소피아 (설정 → 일반 → 풍경)']},543],
 ['11.45','2026-12-27',{tr:['Ayarlar → Hesap: çıkış yapma ve hesabı silme düğmeleri artık hemen görünüyor'],ko:['설정 → 계정에서 로그아웃과 계정 삭제 단추가 바로 보여요']},542],
@@ -3573,8 +3574,8 @@ let introDone=false;
 // ---------- Deongi'nin hikâyesi (ilk açılışta otomatik, Ayarlar'dan tekrar izlenir) ----------
 /* ── 덩이 이야기 (hikâye) · tanıtım rehberiyle aynı stil: sahne + konuşma balonu + TR/KO ── */
 const SPROUT='<svg class="bsprout" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V16" stroke="#3f7a3a" stroke-width="3" stroke-linecap="round"/><path d="M16 17C10 17 5 13 4 7C10 6 15 10 16 17Z" fill="#5fae54"/><path d="M16 17C11 16 7 12 5.5 8C10 8 14 11 16 17Z" fill="#8cd06a"/><path d="M16 15C17 9 22 5 28 5C28 11 23 15 16 15Z" fill="#6fbe5c"/><path d="M16 15C18 10 22 7 26.5 6.5C25 11 21 14 16 15Z" fill="#a4e07c"/></svg>';
-const STUI={tr:{skip:'Geç ›',tap:'dokun ›',start:'Başla!',n:'📖 Hikâye',a:'Aslı',m:'Berk',u:'Amca',kr:'Kore',ist:'İstanbul'},
- ko:{skip:'건너뛰기 ›',tap:'터치 ›',start:'시작!',n:'📖 이야기',a:'아슬르',m:'베르크',u:'아저씨',kr:'한국',ist:'이스탄불'}};
+const STUI={tr:{skip:'Geç ›',tap:'dokun ›',start:'Başla!',n:'📖 Hikâye',a:'Aslı',m:'Berk',u:'Haydar Amca',kr:'Kore',ist:'İstanbul'},
+ ko:{skip:'건너뛰기 ›',tap:'터치 ›',start:'시작!',n:'📖 이야기',a:'아슬르',m:'베르크',u:'Haydar Amca',kr:'한국',ist:'이스탄불'}};
 const STB=[
  [0,'n',"Uzak doğuda, dağların ve çam ağaçlarının arasında <b>Kore</b> diye bir ülke vardı.","먼 동쪽, 산과 소나무 사이에 <b>한국</b>이라는 나라가 있었어요."],
  [0,'n',"Orada iyi kalpli, küçük bir tohum yaşıyordu: <b>Deongi</b>!","그곳에 마음씨 착한 작은 씨앗, <b>덩이</b>가 살고 있었어요!"],
