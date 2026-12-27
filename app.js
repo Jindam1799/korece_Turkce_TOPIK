@@ -1819,7 +1819,7 @@ function crLoop0(){CR.last=performance.now();const f=now=>{if(!CR.on)return;{con
   const ts=CR.quiz&&!CR.quiz.done?.24:1;if(CR.flash>0)CR.flash-=dt;CR.ts+=(ts-CR.ts)*Math.min(1,dt*6);if(CR.run&&!CR.over&&CR.cd<=0)crStep(dt*CR.ts);crDraw();requestAnimationFrame(f)};requestAnimationFrame(f)}
 // ---- çizim ----
 // 그림: jump/cr-*.webp (tools/oyun_art.js). 불러오기 전에는 비슷한 색의 하늘만 보임
-function crImg(){if(CR.im)return;CR.im={};['gok','uzak','orta'].forEach(n=>{const m=new Image();m.onload=async()=>{try{await m.decode()}catch(e){}CR.im[n]=m;CR.bgSky=CR.far=null;if(CR.on&&!CR.run)requestAnimationFrame(()=>{try{crDraw()}catch(e){}})};m.onerror=()=>{setTimeout(()=>{if(!CR.im[n])m.src='jump/cr-'+n+'.webp?v=9&r=1'},1500)};m.src='jump/cr-'+n+'.webp?v=9'})}
+function crImg(){if(CR.im)return;CR.im={};['gok','uzak','orta'].forEach(n=>{const m=new Image();m.onload=async()=>{try{await m.decode()}catch(e){}CR.im[n]=m;CR.bgSky=CR.far=null;if(CR.on&&!CR.run)requestAnimationFrame(()=>{try{crDraw()}catch(e){}})};m.onerror=()=>{setTimeout(()=>{if(!CR.im[n])m.src='jump/cr-'+n+'.webp?v=10&r=1'},1500)};m.src='jump/cr-'+n+'.webp?v=10'})}
 function crSky(g,W,H){if(!CR.bgSky||CR.bgSky.w!==W||CR.bgSky.h!==H){crImg();const d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);
   const gr=x.createLinearGradient(0,0,0,H);[[0,'#0f1238'],[.22,'#262a72'],[.42,'#5a479a'],[.55,'#b46a92'],[.64,'#f0a07c'],[.72,'#ffd39c'],[1,'#ffd39c']].forEach(q=>gr.addColorStop(q[0],q[1]));x.fillStyle=gr;x.fillRect(0,0,W,H);
   const m=CR.im.gok;if(m){const k=Math.max(W/m.width,H/m.height),w=m.width*k,h=m.height*k;x.imageSmoothingQuality='high';x.drawImage(m,W-w+(w-W)*.12,0,w,h)}c.w=W;c.h=H;CR.bgSky=c}
@@ -2595,6 +2595,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.36','2026-12-27',{tr:['Zıpla Deongi\'de artık her zaman asıl Deongi zıplıyor','Günün sorusu tek ekrana sığıyor: şıklar 2x2'],ko:['덩이점프에는 이제 언제나 기본 덩이가 나와요','오늘의 문제 보기를 2x2로 놓아 한 화면에 다 보여요']},519],
 ['11.35','2026-12-27',{tr:['Zıpla Deongi: Deongi yeniden çizildi, metreler artık daha gerçekçi (bir zıplayış 3–5 m)','Balonlu Deongi ve Günün sorusu yeni İstanbul çizimleriyle'],ko:['덩이점프: 덩이를 다시 그리고 높이를 실제에 가깝게 바꿨어요 (한 번 점프에 3~5m)','풍선 탄 덩이와 오늘의 문제도 새 이스탄불 그림으로 바꿨어요']},518],
 ['11.34','2026-12-27',{tr:['Seviye atlayınca Deongi bir lale tomurcuğunda dönüşüyor: içinden ne çıkacak?','Çatı Kedisi arka planı artık hemen açılıyor, bulutlar daha zarif'],ko:['레벨이 오르면 덩이가 튤립 꽃봉오리 속에서 진화해요. 무엇이 나올까요?','지붕 고양이 배경이 바로 나오고 구름 선이 얇아졌어요']},517],
 ['11.33','2026-12-27',{tr:['Ana sayfadaki manzara genişledi, İstanbul artık iki yandan daha çok görünüyor','Çatı Kedisi ve Zıpla Deongi yeni çizimlerle baştan resimlendi'],ko:['첫 화면 풍경이 넓어져 이스탄불의 양옆이 더 많이 보여요','지붕 고양이와 덩이점프의 그림을 새 그림체로 모두 바꿨어요']},516],
@@ -3971,7 +3972,7 @@ function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ
  if(q.cat==='prov')x=`<div class="full"><span lang="ko">${esc(q.p.full)}</span><button class="say sm" data-say="${esc(q.p.full)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div>${esc(ko?q.p.ko:q.p.tr)}</div>`+(q.p.eq?`<div class="eq"><b>${L2('Benzer Türk atasözü','비슷한 튀르키예 속담')}</b>${esc(q.p.eq)}</div>`:'');
  else if(q.cat==='idiom')x=`<div class="full"><span lang="ko">${esc(q.p.k)} · ${esc(q.p.h)}</span><button class="say sm" data-say="${esc(q.p.k)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div>${esc(ko?q.p.ko:q.p.tr)}</div>`;
  else x=`<div>${esc((ko?q.p.ko:q.p.tr).x)}</div>`;
- dqBox().querySelector('.dqxw').innerHTML=`<div class="dqx"><b style="color:${ok?'#3f8a5a':'#b33a2e'}">${ok?L2('Doğru! ✓','정답이에요! ✓'):L2('Olsun, şimdi öğrendin ↻','괜찮아요, 이제 알았어요 ↻')}</b><br>${x}</div><p class="dqnote" style="margin-top:8px">${L2('Yarın yeni bir soru seni bekliyor! 📜','내일 새 문제가 기다려요! 📜')}</p><button class="primary dqok" style="margin-top:6px;width:100%">${esc(t('ok'))}</button>`;
+ dqBox().querySelector('.dqxw').innerHTML=`<div class="dqx"><b style="color:${ok?'#3f8a5a':'#b33a2e'}">${ok?L2('Doğru! ✓','정답이에요! ✓'):L2('Olsun, şimdi öğrendin ↻','괜찮아요, 이제 알았어요 ↻')}</b><br>${x}</div><p class="dqnote" style="margin-top:8px">${L2('Yarın yeni bir soru seni bekliyor! 📜','내일 새 문제가 기다려요! 📜')}</p><button class="primary dqok" style="margin-top:6px;width:100%">${esc(t('ok'))}</button>`;if(DQ.el)dqSig();
 
  setTimeout(()=>{const n=dqBox().querySelector('.dqok');if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})},80)}
 $('dqBody').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){dqAnswer(+b.dataset.j);return}
@@ -3999,11 +4000,13 @@ function dqRes(){const q=DQ.qs[0],kr=['kr','prov','idiom'].includes(q.cat),L=MAN
  const sv=kr?DSC.koreaSVG(true):MANZARA.sahne(yer,sceneMode,'',yer==='ist'||yer==='car'||yer==='bal'?0:-70);
  b.innerHTML=sv.trim().replace(/viewBox="[^"]*"/,'viewBox="130 336 740 330"').replace(/preserveAspectRatio="[^"]*"/,'preserveAspectRatio="xMidYMax slice"')+`<div class="scdeo">${art(S.lvF||S.level)}</div>`;
  try{const s=b.querySelector('.scdeo svg'),x=s.getBBox();if(x.height)s.setAttribute('viewBox',[x.x-3,x.y-3,x.width+6,x.height+6].join(' '));s.setAttribute('preserveAspectRatio','xMidYMax meet')}catch(e){}}
+// 스크롤 없이 한눈에: 넘치면 그림과 글자를 조금 줄임
+function dqSig(){const w=$('scWrap'),p=w.querySelector('.paper');w.classList.remove('sik');const mh=innerHeight*.82;if(p.scrollHeight>mh)w.classList.add('sik')}
 function openScroll(){if(!window.DAILY)return;const done=dqDone(),g=S.gq,d=done?g.d:dayNo();DQ={d,qs:dqBuild(d),i:0,ans:[],ms:0,el:'scBody',rec:!done};if(!DQ.qs.length)return;
  $('scT').textContent='📜 '+L2("Günün sorusu","오늘의 문제")+' · '+fmtDay(d);
  $('scSub').textContent=done?L2('Bugünkü cevabın: ','오늘 내 답: ')+(g.sc?L2('Doğru ✓','정답 ✓'):L2('Yanlış ✗','오답 ✗'))+L2(' · Tekrar çözebilirsin, kayıt değişmez.',' · 다시 풀어도 기록은 그대로예요.')
   :L2('Herkese aynı soru, günde bir kez. İlk cevabın kaydedilir.','모두에게 같은 문제, 하루 한 번. 첫 답이 기록돼요.');
- dqAsk();$('cheer').classList.remove('show');const w=$('scWrap');w.classList.remove('open');$('mScroll').hidden=false;dqRes();void w.offsetWidth;
+ dqAsk();$('cheer').classList.remove('show');const w=$('scWrap');w.classList.remove('open');$('mScroll').hidden=false;dqRes();dqSig();void w.offsetWidth;
  try{flipSfx(true)}catch(e){}setTimeout(()=>w.classList.add('open'),60)}
 function closeScroll(){const w=$('scWrap');w.classList.remove('open');setTimeout(()=>{$('mScroll').hidden=true;$('scBody').innerHTML='';if(DQ&&DQ.el)DQ=null;if(!$('home').hidden)renderHome()},450)}
 $('mScroll').addEventListener('click',e=>{if(e.target.id==='mScroll'||e.target.closest('#scX')||e.target.closest('.rod')){closeScroll();return}
