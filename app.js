@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.44','2026-12-27',{tr:['Hikâyedeki Aslı ve Berk baştan çizildi: daha ince çizgiler, daha doğal saçlar, gözler ve eller'],ko:['이야기의 아슬르와 베르크를 처음부터 다시 그렸어요. 선은 얇게, 머리카락과 눈, 손은 더 자연스럽게']},541],
 ['11.43','2026-12-27',{tr:['Meydan okuma bağlantıları artık daha güvenli'],ko:['친구에게 보내는 도전장 링크를 더 안전하게 했어요']},540],
 ['11.42','2026-12-27',{tr:['Galata, Kız Kulesi, Balat ve Emirgan manzaralarına insanlar geldi: fotoğraf çeken, simit yiyen, balonuyla gezen İstanbullular','Üstteki Deongi logosu bazen görünmüyordu, düzeltildi'],ko:['갈라타, 크즈 쿨레시, 발라트, 에미르간 풍경에도 사람들이 생겼어요. 사진 찍고, 시미트를 먹고, 풍선을 들고 산책해요','위쪽 덩이 로고가 가끔 깨져 보이던 것을 고쳤어요']},539],
 ['11.41','2026-12-27',{tr:['Manzaralardaki sokak lambaları yeniden çizildi: artık yere sağlam basıyor, akşamları yumuşak ışık veriyor'],ko:['풍경의 가로등을 새로 그렸어요. 이제 바닥에 단단히 서 있고, 저녁에는 은은하게 빛나요']},538],
