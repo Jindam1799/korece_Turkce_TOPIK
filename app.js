@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.58','2026-12-27',{tr:['Deongi’nin yeni uygulama simgesi: mavi gökyüzü ve laleler 🌷'],ko:['덩이의 앱 아이콘이 새로워졌어요. 파란 하늘과 튤립 🌷']}],
 ['11.57','2026-12-27',{tr:['Deongi’nin hikâyesi yeniden çizildi: karlı dağlar, develer ve Kapadokya artık çok daha ayrıntılı 🐫🎈','Hikâyedeki arkadaşların çizgileri yumuşadı'],ko:['덩이 이야기를 새로 그렸어요. 눈 덮인 산, 낙타, 카파도키아가 훨씬 자세해졌어요 🐫🎈','이야기 속 친구들의 선도 부드러워졌어요']}],
 ['11.56','2026-12-27',{tr:['Manzaralardaki binalar ve tezgâhlar daha ince, daha yumuşak çizgilerle yenilendi','Açılış ekranında halay gerçekten oynanıyor, insanlar el sallıyor 👋'],ko:['풍경 속 건물과 수레의 선이 더 얇고 부드러워졌어요','시작 화면에서 사람들이 할라이를 추고 손을 흔들어요 👋']}],
 ['11.55','2026-12-27',{tr:['Bütün manzaralardaki insanlar yeniden çizildi: daha ince çizgiler, daha özenli kıyafetler 👗','Deongi artık her yerde aynı Deongi'],ko:['모든 풍경의 사람들을 새로 그렸어요. 선은 더 얇고 옷은 더 정성스럽게 👗','로고의 덩이도 같은 덩이로 맞췄어요']}],
@@ -3345,7 +3346,7 @@ if(inApp&&!standalone&&(isAndroid||/KAKAOTALK/i.test(ua))){
  let twa=false,hide=0;try{if(/^android-app:\/\//.test(document.referrer))sessionStorage.setItem('twa','1');twa=sessionStorage.getItem('twa')==='1';hide=+localStorage.getItem('playBarHide')||0}catch(e){}
  if(isAndroid&&!standalone&&!twa&&!inApp&&(live||force)&&(force||Date.now()>hide)){
   const ko=S.lang==='ko',bar=document.createElement('div');bar.className='playbar';bar.setAttribute('translate','no');
-  bar.innerHTML=`<img src="icons/icon-192.png?v=2" alt=""><div class="pbt"><b>${ko?'덩이 앱이 나왔어요!':'Deongi uygulaması çıktı!'}</b></div><a class="pbgo" href="https://play.google.com/store/apps/details?id=${PLAY_ID}&referrer=utm_source%3Dweb_bar" target="_blank" rel="noopener">▶ Google Play</a><button class="pbx" type="button" aria-label="${ko?'닫기':'Kapat'}">✕</button>`;
+  bar.innerHTML=`<img src="icons/icon-192.png?v=3" alt=""><div class="pbt"><b>${ko?'덩이 앱이 나왔어요!':'Deongi uygulaması çıktı!'}</b></div><a class="pbgo" href="https://play.google.com/store/apps/details?id=${PLAY_ID}&referrer=utm_source%3Dweb_bar" target="_blank" rel="noopener">▶ Google Play</a><button class="pbx" type="button" aria-label="${ko?'닫기':'Kapat'}">✕</button>`;
   // yalnızca giriş ekranında (ana sayfa düğmelerini kapatmasın); dokunuş giriş ekranını kapatmasın
   const host=$('intro');if(host&&!host.hidden){host.appendChild(bar);bar.addEventListener('click',e=>e.stopPropagation());requestAnimationFrame(()=>bar.classList.add('on'))}
   bar.querySelector('.pbx').onclick=()=>{bar.classList.remove('on');setTimeout(()=>bar.remove(),300);try{localStorage.setItem('playBarHide',String(Date.now()+7*864e5))}catch(e){}};
@@ -4487,7 +4488,7 @@ const PUAN=(()=>{const K='dgPuan',N=5,GUN=14*864e5,force=/[?&]puan=1/.test(locat
    m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#puNo'))kapat();else if(e.target.closest('#puGo')){const q=get();q.ok=1;put(q);kapat();
     const id=(url.match(/[?&]id=([\w.]+)/)||[])[1];if(id&&/Android/i.test(navigator.userAgent))location.href='intent://details?id='+id+'#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(url)+';end';else window.open(url,'_blank','noopener')}});
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)kapat()})}
-  m.innerHTML=`<div class="box" tabindex="-1" style="text-align:center;word-break:keep-all;text-wrap:balance;outline:none"><img src="icons/icon-192.png?v=2" alt="" width="84" height="84" style="border-radius:20px;display:block;margin:2px auto 12px"><h2 id="puT">${L2('Deongi’yi Google Play’de değerlendir','구글 플레이에 평가를 남겨 주세요')}</h2><p style="margin:6px 0 14px">${L2('Düşünceni yazarsan uygulamayı ona göre geliştiririz.','의견을 남겨 주시면 앱을 고치는 데 큰 도움이 돼요.')}</p><button class="primary" id="puGo" type="button">${L2('Google Play’i aç','구글 플레이 열기')}</button><button class="secondary" id="puNo" type="button" style="margin-top:8px">${L2('Daha sonra','나중에')}</button></div>`;
+  m.innerHTML=`<div class="box" tabindex="-1" style="text-align:center;word-break:keep-all;text-wrap:balance;outline:none"><img src="icons/icon-192.png?v=3" alt="" width="84" height="84" style="border-radius:20px;display:block;margin:2px auto 12px"><h2 id="puT">${L2('Deongi’yi Google Play’de değerlendir','구글 플레이에 평가를 남겨 주세요')}</h2><p style="margin:6px 0 14px">${L2('Düşünceni yazarsan uygulamayı ona göre geliştiririz.','의견을 남겨 주시면 앱을 고치는 데 큰 도움이 돼요.')}</p><button class="primary" id="puGo" type="button">${L2('Google Play’i aç','구글 플레이 열기')}</button><button class="secondary" id="puNo" type="button" style="margin-top:8px">${L2('Daha sonra','나중에')}</button></div>`;
   $('cheer').classList.remove('show');m.hidden=false;m.firstChild.focus({preventScroll:true})};
  setInterval(()=>{let bitti=false;try{bitti=!$('result').hidden||(CR.on&&!$('crOv').hidden&&CR.ovLast&&CR.ovLast[0]==='end')||!!(HM&&HM.done&&HM.show&&!HM.restored)}catch(e){}
   if(bitti&&!was)oyun();was=bitti;if(bitti||$('home').hidden)arm=true;
