@@ -708,6 +708,7 @@ function renderHome(){try{renderSeason()}catch(e){}try{npShow(npCur);renderNameT
  $('xpText').parentNode.title=growthName()+' · '+t('nextGoal',L);
  $('xpText').textContent=t('xpLeft',Math.max(0,S.xp-a),b-a);
  $('xpBar').style.width=Math.max(0,Math.min(100,(S.xp-a)/(b-a)*100))+'%';
+ $('xpText').className=(S.xp-a)/(b-a)>=.48?'ic':'';
  const lw=curLevel().words,ln=lw.filter(w=>status(w)==='ok').length;
  $('progSmall').textContent=`${S.lang==='ko'&&curLevel().nameKo?curLevel().nameKo:curLevel().name} · ${ln} / ${lw.length}`;
  $('progBar').style.width=(ln/lw.length*100)+'%';
@@ -2606,7 +2607,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.31','2026-12-27',{tr:['Kediler artık birlikte oynuyor: kovalamaca, güreş, yuvarlanma; bazen kızıp tıslıyor, bazen gülüyorlar. Dokununca farklı tepkiler veriyorlar','Bulutlar, martılar, ağaçlar, bayraklar ve tramvay hareket ediyor','İstanbul’un gerçek hava durumu bağlandı'],ko:['고양이들이 함께 놀아요: 쫓기, 씨름, 뒹굴기. 가끔 화내며 하악거리고, 웃기도 해요. 누르면 반응이 달라요','구름, 갈매기, 나무, 깃발, 전차가 움직여요','이스탄불의 실제 날씨를 연결했어요']},513],
+['11.31','2026-12-27',{tr:['Kediler artık birlikte oynuyor: kovalamaca, güreş, yuvarlanma; bazen kızıp tıslıyor, bazen gülüyorlar. Dokununca farklı tepkiler veriyorlar','Bulutlar, martılar, ağaçlar, bayraklar ve tramvay hareket ediyor','İstanbul’un gerçek hava durumu bağlandı'],ko:['고양이들이 함께 놀아요: 쫓기, 씨름, 뒹굴기. 가끔 화내며 하악거리고, 웃기도 해요. 누르면 반응이 달라요','구름, 갈매기, 나무, 깃발, 전차가 움직여요','이스탄불의 실제 날씨를 연결했어요']},514],
 ['11.30','2026-12-27',{tr:['Ana sayfa yenilendi: manzara artık ekranı dolduruyor, durum çubuğu tek satır, düğmeler yan yana','Sultanahmet Camii yeniden çizildi'],ko:['첫 화면을 새로 짰어요: 풍경이 화면을 꽉 채우고, 상태창은 한 줄, 단추는 좌우로 나란히','술탄아흐메트 모스크를 다시 그렸어요']},512],
 ['11.29','2026-12-27',{tr:['İstanbul’da yağmur, kar, sis ya da rüzgâr varsa artık Deongi’nin manzarasında da var! Şimdiki havayı Ayarlar → Manzara seç’te görebilirsin','Kapalıçarşı’nın tavanı lale desenleri ve vitrayla yeniden çizildi','Güneş ve ay büyüdü; İstanbul saatine göre doğup batıyor. Gün doğumu gökyüzü de eklendi','Sultanahmet Camii, Kız Kulesi ve Emirgan köşkü ayrıntılı olarak yeniden çizildi','Manzaradaki insanlar artık el sallıyor ve hareket ediyor'],ko:['지금 이스탄불에 비, 눈, 안개, 바람이 있으면 덩이의 풍경에도 나타나요! 설정의 풍경 고르기에서 지금 날씨를 볼 수 있어요','그랜드바자르 천장을 튤립 무늬와 색유리로 새로 그렸어요','해와 달이 커지고, 이스탄불 시각에 맞춰 뜨고 져요. 아침 해돋이 하늘도 생겼어요','술탄아흐메트 모스크, 크즈 쿨레시, 에미르간 별장을 자세히 다시 그렸어요','풍경 속 사람들이 손을 흔들고 고개를 까딱하며 살아 움직여요']},511],
 ['11.28','2026-12-27',{tr:['Yepyeni çizim tarzı: mürekkep çizgili, mor–turuncu gökyüzü; mor gölgeler ve canlı renkler','Artık hepsi İstanbul: Sultanahmet Meydanı, Kapalıçarşı, Galata, Kız Kulesi, Balat ve Emirgan','Yapılar büyüdü; meydanda gezenler, simitçi ve çarşıda esnaf var'],ko:['그림체를 새로 바꿨어요: 진한 먹선과 보라·살구빛 하늘. 보랏빛 그림자와 선명한 색을 썼어요','풍경이 모두 이스탄불이에요: 술탄아흐메트 광장, 그랜드바자르, 갈라타, 크즈 쿨레시, 발라트, 에미르간','건물이 커지고, 광장에는 산책하는 사람들과 시미트 장수, 시장에는 상인들이 있어요']},501],
