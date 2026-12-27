@@ -2554,6 +2554,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.26','2026-12-27',{tr:['Yepyeni sulama: çini desenli sulama kabı, gerçek gibi düşen damlalar, gökkuşağı ve su sesi'],ko:['물 주기를 새로 그렸어요: 타일 무늬 물뿌리개, 진짜처럼 떨어지는 물방울, 무지개와 물소리']},498],
 ['11.25','2026-12-27',{tr:['Sulama animasyonu artık hep Deongi’nin üstünde','Günün Sorusu’nda doğru ve yanlış cevaba ses eklendi','Oyundan ya da testten çıkınca müziğin susması için yeni düzeltme'],ko:['퀴즈 뒤 물 주기가 늘 덩이 위에서 나와요','오늘의 문제에서 맞거나 틀리면 효과음이 나요','게임이나 퀴즈를 하고 나오면 음악이 멈추던 문제를 다시 고쳤어요']},497],
 ['11.24','2026-12-27',{tr:['Gece modunda Çatı Kedisi oyununun cevapları artık okunuyor','Arka plan müziği temizlendi: cızırtı azaldı, müzik kesilirse kendiliğinden devam ediyor'],ko:['밤 모드에서 지붕 고양이 게임의 답 글씨가 잘 보여요','배경음악을 다듬었어요: 지직거리는 소리를 줄였고, 끊기면 저절로 다시 나와요']},496],
 ['11.23','2026-12-27',{tr:['Yeni: Gece modu! Akşam 7 ile sabah 7 arasında kendiliğinden açılır. Ayarlar → Genel bölümünden hep açık ya da kapalı yapabilirsin'],ko:['새 기능: 밤 모드! 저녁 7시부터 아침 7시까지 저절로 켜져요. 설정 → 일반에서 늘 켜거나 끌 수 있어요']},495],
@@ -2914,6 +2915,8 @@ const BGM=(()=>{
     f.connect(g);g.connect(out)};
    const sw=(f1,f2,len,v,ty,tt)=>{tt=tt||t0;const o=ctx.createOscillator(),g=ctx.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f1,tt);o.frequency.exponentialRampToValueAtTime(f2,tt+len*.8);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(v,tt+.008);g.gain.exponentialRampToValueAtTime(.0005,tt+len);o.connect(g);g.connect(out);o.start(tt);o.stop(tt+len+.02)};
    const wh=(len,v,f1,f2)=>{const n=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*len),ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=ctx.createBufferSource();src.buffer=n;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+len);const g=ctx.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+len*.3);g.gain.exponentialRampToValueAtTime(.0005,t0+len);src.connect(f);f.connect(g);g.connect(out);src.start(t0);src.stop(t0+len)};
+   // 물 주는 소리: 부드러운 물줄기 + 똑똑 떨어지는 방울
+   if(kind==='su'){wh(1.5,.09,2300,1700);for(let i=0;i<13;i++){const f=620+Math.random()*900;sw(f,f*1.7,.07,.05,'sine',t0+.12+i*.105+Math.random()*.05)}return}
    if(kind==='jump'){sw(380,820,.18,.32,'triangle');sw(760,1640,.14,.09,'sine');wh(.14,.1,700,2200);return}
    if(kind==='leap'){sw(300,1150,.34,.32,'triangle');sw(600,2300,.28,.09,'sine',t0+.03);wh(.42,.26,500,2600);return}
    if(kind==='land'){sw(160,70,.12,.32,'sine');wh(.1,.12,900,300);return}
@@ -3001,28 +3004,23 @@ const NM_INTRO=[["안녕! 내 이름은 {N}! 앞으로 잘 부탁해요!", "Merh
 let nameIntro=false,played=false,wTimer=[];
 // bir oyun bitince lobiye dönüşte: sulama + mutlu tepki + konuşma balonu
 const WATER=[["시원하다~ 고마워요!", "Oh, ferahladım! Teşekkürler!"], ["물 맛있어요! 꿀꺽꿀꺽", "Su çok lezzetli! Lık lık…"], ["{N} 쑥쑥 자라는 중!", "{N} hızla büyüyor!"], ["오늘도 수고했어요!", "Bugün de çok emek verdin!"], ["한 판 더 할까요?", "Bir el daha oynayalım mı?"], ["덕분에 힘이 나요!", "Senin sayende güçlendim!"], ["온몸이 반짝반짝해졌어요!", "Her yerim pırıl pırıl oldu!"], ["정답 하나하나가 다 양분이에요!", "Her doğru cevap bana besin oldu!"], ["와, 키가 조금 큰 것 같아요!", "Vay, sanki biraz uzadım!"], ["물이 신선하네요~ 더 줄 수 있나요?", "Su çok taze~ Biraz daha verir misin?"]];let wLast=-1;
-const WCAN='<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M22 20h34a4 4 0 0 1 4 4v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V24a4 4 0 0 1 4-4z" fill="#6fb6e6" stroke="#0b4da2" stroke-width="3"/><path d="M60 26c12 0 14 18 2 20" fill="none" stroke="#0b4da2" stroke-width="4" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#0b4da2" stroke-width="7" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#6fb6e6" stroke-width="3" stroke-linecap="round"/><ellipse cx="3" cy="13" rx="5" ry="3.4" transform="rotate(-45 3 13)" fill="#0b4da2"/><path d="M26 28h24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>';
 let wBekle=0,wSu=0;
 function waterCheer(){
  const h=$('home'),m=$('mascot');if(!m||h.hidden||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
  const hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();
  if(!mr.width||!hr.width){wBekle=Date.now();return} // başka sekmede (배우기·게임): Deongi görünmüyor, ana sekmeye geçince sula
- wBekle=0;wSu=Date.now();wTimer.forEach(clearTimeout);wTimer=[];hab.querySelectorAll('.wcan,.wdrops').forEach(e=>e.remove());
+ wBekle=0;wSu=Date.now();wTimer.forEach(clearTimeout);wTimer=[];SULA.dur();
  $('cheer').classList.remove('show');
  const cx=mr.left+mr.width/2-hr.left,top=hr.height-(cheerY()-18);
- const can=document.createElement('div');can.className='wcan';can.innerHTML=WCAN;can.style.left=(cx+6)+'px';can.style.top=Math.max(0,top-92)+'px';
- const dr=document.createElement('div');dr.className='wdrops';dr.style.left=(cx-34)+'px';dr.style.top=Math.max(0,top-62)+'px';dr.style.height=Math.max(40,Math.min(70,top))+'px';
- dr.innerHTML=[0,1,2,3,4,5,6].map(i=>`<i style="left:${4+i*9}px;animation-delay:${(i%4)*.12+(i>3?.06:0)}s"></i>`).join('');
- hab.append(can,dr);
- wTimer.push(setTimeout(()=>dr.classList.add('on'),450));
+ SULA.basla(hab,cx,top);
+ wTimer.push(setTimeout(()=>{try{BGM.sfx('su')}catch(e){}},560));
  wTimer.push(setTimeout(()=>{m.classList.add('happy');try{BGM.sfx('ok')}catch(e){}},1100));
- wTimer.push(setTimeout(()=>{can.classList.add('out');dr.classList.remove('on')},1900));
- wTimer.push(setTimeout(()=>{can.remove();dr.remove();let i;do i=Math.floor(Math.random()*WATER.length);while(i===wLast&&WATER.length>1);wLast=i;
+ wTimer.push(setTimeout(()=>{let i;do i=Math.floor(Math.random()*WATER.length);while(i===wLast&&WATER.length>1);wLast=i;
   wSu=0;cheer(false,[WATER[i][0],WATER[i][1],Math.random()<.5?'excited':'jump']);hab.querySelectorAll('.wspark').forEach(e=>e.remove());
-  const sp=document.createElement('div');sp.className='wspark';sp.style.left=(cx-60)+'px';sp.style.top=(top-10)+'px';sp.innerHTML='<i></i><i></i><i></i><i></i>';hab.append(sp);wTimer.push(setTimeout(()=>sp.remove(),1400))},2300));
+  const sp=document.createElement('div');sp.className='wspark';sp.style.left=(cx-60)+'px';sp.style.top=(top-10)+'px';sp.innerHTML='<i></i><i></i><i></i><i></i>';hab.append(sp);wTimer.push(setTimeout(()=>sp.remove(),1400))},2650));
 }
 function cheer(tap,line){
- if(!tap&&Date.now()-wSu<2600)return; // sulanırken balon çıkmasın
+ if(!tap&&Date.now()-wSu<2900)return; // sulanırken balon çıkmasın
  if(tap)wSu=0;
  const b=$('cheer'),h=$('home'),m=$('mascot');if(!b||h.hidden||(typeof HTAB!=='undefined'&&HTAB!=='home')||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
  let ko,tr,act;
