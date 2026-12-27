@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.43','2026-12-27',{tr:['Meydan okuma bağlantıları artık daha güvenli'],ko:['친구에게 보내는 도전장 링크를 더 안전하게 했어요']},540],
 ['11.42','2026-12-27',{tr:['Galata, Kız Kulesi, Balat ve Emirgan manzaralarına insanlar geldi: fotoğraf çeken, simit yiyen, balonuyla gezen İstanbullular','Üstteki Deongi logosu bazen görünmüyordu, düzeltildi'],ko:['갈라타, 크즈 쿨레시, 발라트, 에미르간 풍경에도 사람들이 생겼어요. 사진 찍고, 시미트를 먹고, 풍선을 들고 산책해요','위쪽 덩이 로고가 가끔 깨져 보이던 것을 고쳤어요']},539],
 ['11.41','2026-12-27',{tr:['Manzaralardaki sokak lambaları yeniden çizildi: artık yere sağlam basıyor, akşamları yumuşak ışık veriyor'],ko:['풍경의 가로등을 새로 그렸어요. 이제 바닥에 단단히 서 있고, 저녁에는 은은하게 빛나요']},538],
 ['11.40','2026-12-27',{tr:['Sultanahmet Meydanı\'ndaki güvercinler ve kasketli amcalar yeniden çizildi'],ko:['술탄아흐메트 광장의 비둘기와 모자 쓴 아저씨를 새로 그렸어요']},537],
@@ -4255,6 +4256,8 @@ function b64u(str){const u=new TextEncoder().encode(str);let s='';u.forEach(b=>s
 function ub64(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return new TextDecoder().decode(Uint8Array.from(atob(b),x=>x.charCodeAt(0)))}
 function chShort(p){const K=chKeys(),ix=p.ids.map(id=>K.indexOf(id));if(ix.some(i=>i<0))return null;
  return [(p.seed>>>0).toString(36),p.s.toString(36),p.q.toString(36),Math.round(p.t*10).toString(36),ix.map(i=>i.toString(36)).join('.'),p.n&&p.n!=='덩이'?b64u(p.n):''].join('~')}
+// 링크로 들어온 값은 믿지 않음: 숫자는 숫자로만, 이름은 짧은 글자로만, 낱말은 앱에 있는 것만
+function chTemiz(p){const N=(x,m)=>{x=Number(x);return Number.isFinite(x)?Math.min(m,Math.max(0,x)):0};return{v:2,seed:N(p.seed,4294967295)>>>0,s:Math.round(N(p.s,999)),q:Math.round(N(p.q,999)),t:Math.round(N(p.t,99999)*10)/10,ids:p.ids.slice(0,200).filter(x=>BYID.has(x)),n:typeof p.n==='string'?p.n.replace(/[\u0000-\u001f\u200e\u200f\u202a-\u202e]/g,'').slice(0,24):''}}
 function chUnshort(c){const [sd,s,q,t,ix,n]=c.split('~');const K=chKeys();return {v:2,seed:parseInt(sd,36),s:parseInt(s,36),q:parseInt(q,36),t:parseInt(t,36)/10,ids:ix.split('.').map(x=>K[parseInt(x,36)]).filter(Boolean),n:n?ub64(n):''}}
 async function chEncode(p){const js=JSON.stringify(p);let bytes=new TextEncoder().encode(js),tag='0';
  if(typeof CompressionStream!=='undefined'){try{bytes=new Uint8Array(await new Response(new Blob([js]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());tag='1'}catch(e){}}
@@ -4268,7 +4271,7 @@ function renderChal(){const b=$('rChal'),c=$('rCh');b.hidden=true;c.hidden=true;
  const full=me.q>=10&&me.q>=state.orig.length&&me.s===me.q;// tüm tur (en az 10 soru) eksiksiz ve hepsi doğrub.hidden=false;b.disabled=!full;b.classList.toggle('lock',!full);
  b.textContent=!full?L2(`🔒 ${me.q}/${me.q} yaparsan arkadaşına meydan okuyabilirsin`,`🔒 ${me.q}문제를 모두 맞히면 도전장을 보낼 수 있어요`):state.ch?L2('⚔️ Rövanş için meydan oku','⚔️ 다시 도전장 보내기'):L2('⚔️ Arkadaşına meydan oku','⚔️ 친구에게 도전장 보내기');
  if(state.ch){const o=state.ch,win=me.s>o.s||(me.s===o.s&&me.t<o.t),tie=me.s===o.s&&me.t===o.t;
-  c.hidden=false;c.innerHTML=`<div class="p"><b>${me.s}/${me.q}</b><small>${L2('Sen','나')} · ${me.t} ${L2('sn','초')}</small></div><span class="vs">VS</span><div class="p"><b>${o.s}/${o.q}</b><small>${esc(o.n||'?')} · ${o.t} ${L2('sn','초')}</small></div>`+
+  c.hidden=false;c.innerHTML=`<div class="p"><b>${me.s}/${me.q}</b><small>${L2('Sen','나')} · ${me.t} ${L2('sn','초')}</small></div><span class="vs">VS</span><div class="p"><b>${+o.s}/${+o.q}</b><small>${esc(o.n||'?')} · ${+o.t} ${L2('sn','초')}</small></div>`+
    `<div class="res">${tie?L2('Berabere! 🤝','무승부! 🤝'):win?L2('Kazandın! 🎉','이겼어요! 🎉'):L2('Bu sefer o kazandı. Rövanş? 💪','이번엔 졌어요. 다시 도전? 💪')}</div>`}}
 // 도전장 주소: deongi.com/oyna(앱 열기 화면). 깃허브 주소는 밖으로 보이지 않게
 const DAVET='https://deongi.com/oyna/';
@@ -4286,7 +4289,7 @@ $('chGo').onclick=()=>{$('mCh').hidden=true;const o=chIn;if(!o)return;const item
  if(items.length<3){chIn=null;cheer(false,['이 도전장은 열 수 없어요','Bu bağlantı açılamadı','jump']);return}start('ch',items)};
 $('chNo').onclick=()=>{$('mCh').hidden=true;chIn=null};
 async function chFromHash(){const m=location.hash.match(/^#c(h?)=([\w.~-]+)/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
- try{const p=m[1]?await chDecode(m[2]):chUnshort(m[2]);if(p&&Array.isArray(p.ids)&&p.ids.length){chIn=p;chOffer()}}catch(e){}}
+ try{const p=m[1]?await chDecode(m[2]):chUnshort(m[2]);if(p&&Array.isArray(p.ids)&&p.ids.length){chIn=chTemiz(p);chOffer()}}catch(e){}}
 window.addEventListener('hashchange',chFromHash);if(chPending){try{closeIntro()}catch(e){}}chFromHash();
 if(location.hash==='#gramkontrol'){try{closeIntro()}catch(e){}}if(location.hash==='#ilk'||location.hash==='#yol'||location.hash==='#metin'){try{closeIntro()}catch(e){}} // Aslı'nın kontrol bağlantısı: giriş ekranı beklemeden doğrudan açılır
 
