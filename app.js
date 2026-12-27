@@ -505,7 +505,9 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',KS=.42;
  // gövde: kedi.js'teki çizim (yürü · otur · uyu), üstünde Zz ve 야옹!
  const body=c=>`<g class="kic" transform="scale(${KS})">${KEDI.ciz(c)}</g>
   <g class="czz" opacity="0" font-family="Nunito,sans-serif" font-weight="900" fill="#fff" stroke="#3b4d6e" stroke-width="2.4" paint-order="stroke"><text x="20" y="-28" font-size="10">z</text><text x="27" y="-37" font-size="13">Z</text></g>
-  <g class="cmeow" opacity="0"><rect x="-20" y="-70" width="42" height="18" rx="9" fill="#fffaf0" stroke="#0b4da2" stroke-width="1.4"/><text x="1" y="-57.2" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>`;
+  <g class="cmeow" opacity="0"><rect x="-20" y="-70" width="42" height="18" rx="9" fill="#fffaf0" stroke="#0b4da2" stroke-width="1.4"/><text x="1" y="-57.2" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>
+  <g class="cem" opacity="0"><path class="e-kalp" d="M0 6C-11 -2 -8 -11 -2.5 -9.5Q-.6 -9 0 -6.5Q.6 -9 2.5 -9.5C8 -11 11 -2 0 6Z" fill="#f0506a" stroke="#7a1e34" stroke-width="1.2"/><g class="e-ofke" fill="none" stroke="#d8202f" stroke-width="2.6" stroke-linecap="round"><path d="M-2 -9V-5Q-2 -2 -5 -2H-9M2 -9V-5Q2 -2 5 -2H9M-2 9V5Q-2 2 -5 2H-9M2 9V5Q2 2 5 2H9"/></g><path class="e-nota" d="M-3 5V-8L6 -10V3M-3 5a3 2.4 0 1 1 -1 -2M6 3a3 2.4 0 1 1 -1 -2" fill="#0b4da2" stroke="#0b4da2" stroke-width="1.8" stroke-linecap="round"/><g class="e-unlem"><path d="M0 -10V0" stroke="#e8862a" stroke-width="4" stroke-linecap="round"/><circle cy="6.5" r="2.3" fill="#e8862a"/></g></g>
+  <g class="ctoz" opacity="0" fill="#fff" stroke="#6a5a6e" stroke-width="1.2"><circle cx="-16" cy="-6" r="6"/><circle cx="16" cy="-5" r="7"/><circle cx="-4" cy="-3" r="5"/><circle cx="8" cy="-14" r="4"/></g>`;
  let list=[],raf=0,last=0,host=null,ov=null,masc=null;
  // Deongi'nin başında kedinin gerçekten oturabileceği yer: yukarıdan aşağı, kedinin altı kadar geniş ve dolu ilk sıra (yaprak uçlarının boşluğuna oturmasın)
  let otur=null;
@@ -522,7 +524,7 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',KS=.42;
  function mount(el,n,mascot){host=el;masc=mascot||null;list=[];const sv=el&&el.querySelector('svg');if(!sv)return;
   if(ov)ov.remove();ov=document.createElementNS(NS,'svg');ov.setAttribute('class','catov');ov.setAttribute('preserveAspectRatio',sv.getAttribute('preserveAspectRatio')||'xMidYMax slice');ov.setAttribute('viewBox',sv.getAttribute('viewBox'));
   (masc&&masc.parentElement===el.parentElement?masc:el).after(ov);const vb=sv.viewBox.baseVal;hint=null;
-  otur=null;clearTimeout(spawnT);maxN=vb.width>620?5:4;const cnt=maxN-(Math.random()<.5?1:0);for(let i=0;i<cnt;i++)add(vb.x+vb.width*(.1+.8*(i+Math.random()*.7)/cnt),Math.random()<.45?'walk':'sit');if(list.length<maxN)schedule();
+  otur=null;oyun=null;oyunT=6+Math.random()*8;clearTimeout(spawnT);maxN=vb.width>620?5:4;const cnt=maxN-(Math.random()<.5?1:0);for(let i=0;i<cnt;i++)add(vb.x+vb.width*(.1+.8*(i+Math.random()*.7)/cnt),Math.random()<.45?'walk':'sit');if(list.length<maxN)schedule();
   if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
  const CAT_UST=340; // 머리가 이보다 높으면(그림 단위) 뛰어오르지 않고 옆에서 쉼
  let spawnT=0,maxN=2,hint=null;
@@ -544,24 +546,54 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',KS=.42;
  let renk=(Math.random()*5)|0;
  function add(x,st,dir){const yavru=Math.random()<.25&&!list.some(o=>o.yavru),e=document.createElementNS(NS,'g'),base=654+Math.random()*38;renk=(renk+1+((Math.random()*2)|0))%5;while(list.some(o=>o.renk===renk)&&list.length<5)renk=(renk+1)%5;e.innerHTML=body(renk);e.style.cursor='pointer';e.style.pointerEvents='auto';
   const k={e,renk,yavru,x,y:base,base,kat:base,dir:dir||(Math.random()<.5?-1:1),v:st==='walk'?20+Math.random()*14:0,st,t:st==='walk'?3+Math.random()*4:1+Math.random()*2,vy:0,ph:Math.random()*6,s:(yavru?.74:1.06+Math.random()*.16)*(.9+(base-654)/38*.16),meow:0,gz:1+Math.random()*4,poz:''};
-  const q=c=>e.querySelector(c);k.n={yuru:q('.kyuru'),otur:q('.kotur'),uyu:q('.kuyu'),bac:[0,1,2,3].map(i=>q('.b'+i)),kuy:q('.kkuy'),kuy2:q('.kkuy2'),bas:[...e.querySelectorAll('.kbas')],goz:[...e.querySelectorAll('.kgoz')],nef:q('.knef'),zz:q('.czz'),mi:q('.cmeow')};
+  const q=c=>e.querySelector(c);k.n={yuru:q('.kyuru'),otur:q('.kotur'),uyu:q('.kuyu'),bac:[0,1,2,3].map(i=>q('.b'+i)),kuy:q('.kkuy'),kuy2:q('.kkuy2'),bas:[...e.querySelectorAll('.kbas')],goz:[...e.querySelectorAll('.kgoz')],nef:q('.knef'),zz:q('.czz'),mi:q('.cmeow'),soz:q('.cmeow text'),yuvar:q('.kyuvar'),kambur:q('.kkambur'),pt:[0,1,2,3].map(i=>q('.p'+i)),kuy3:q('.kkuy3'),em:q('.cem'),toz:q('.ctoz')};
   const son=[...ov.children].find(c=>c.__b>base);e.__b=base;son?ov.insertBefore(e,son):ov.appendChild(e);
-  e.addEventListener('pointerdown',ev=>{ev.stopPropagation();k.meow=1.4;if(k.st==='top'){knock();return}if(k.st!=='jump'&&k.st!=='arc'){k.st='jump';k.vy=-260;k.v=k.dir*40;k.base=k.kat}});list.push(k);return k}
+  e.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(k.st==='oyun'){de(k,'야옹!');return}if(k.st==='top'){de(k,'야옹!');knock();return}const z=Math.random();if((k.st==='sit'||k.st==='walk')&&z<.5){z<.2?yap(k,'yuvar',3.4,'g','히히','nota'):z<.36?yap(k,'otur',2.2,'g','헤헤','kalp'):yap(k,'kambur',1.9,'k','하악!','ofke');return}de(k,'야옹!');if(k.st!=='jump'&&k.st!=='arc'){k.st='jump';k.vy=-260;k.v=k.dir*40;k.base=k.kat}});list.push(k);return k}
  // ekrandan çıkan kedi gider; bir süre sonra yeni renkte bir kedi kenardan gelir (1–2 kedi)
  function schedule(){clearTimeout(spawnT);spawnT=setTimeout(()=>{if(!ov||!host||!document.body.contains(host))return;const sv=host.querySelector('svg');if(!sv)return;const vb=sv.viewBox.baseVal;
   if(list.length<maxN){const side=Math.random()<.5?-1:1;add(side<0?vb.x-35:vb.x+vb.width+35,'walk',-side)}
   if(list.length<maxN)schedule()},3000+Math.random()*7000)}
+ // ---- 감정과 놀이 ----
+ // de: 말풍선 · em: 머리 위 그림(kalp 하트, ofke 화남, nota 노래, unlem 깜짝) · yap: 혼자 하는 동작(뒹굴기, 웃기, 위협)
+ function de(k,t,s){if(k.sozY!==t){k.sozY=t;k.n.soz.textContent=t}k.meow=s||1.4}
+ function em(k,t,s){k.emA=t;k.emT=s||1.6;for(const c of k.n.em.children)c.style.display=c.getAttribute('class')==='e-'+t?'':'none'}
+ function yuz(k,y){if(k.yz!==y){k.yz=y;k.e.setAttribute('class',y?'if'+y:'')}}
+ function yap(k,pz,t,y,soz,e){k.st='yap';k.pz=pz;k.t=k.t0=t;k.v=0;yuz(k,y);if(soz)de(k,soz,Math.min(1.6,t));if(e)em(k,e,Math.min(2,t))}
+ let ustT=Date.now()+4e4+Math.random()*3e4,oyun=null,oyunT=8+Math.random()*8; // 덩이 머리에는 1분 반~3분에 한 번만
+ const OYUN={ // 짧은 장면들의 차례: [초, 시작할 때, 움직이는 동안]
+  kovala:[[1.1,o=>{for(const k of[o.a,o.b]){k.pz='yuru';yuz(k,'g')}em(o.a,'nota');de(o.a,'놀자!')}],
+   [3.6,o=>{o.y=o.a.x<o.b.x?-1:1;if((o.y<0?o.a.x-o.x0:o.x1-o.a.x)<140)o.y*=-1;yuz(o.a,'g');yuz(o.b,'g');em(o.b,'unlem',.8)},(o,dt,u)=>{const v=92*Math.min(1,u*6)*Math.min(1,(1-u)*5);if(o.a.x<o.x0+22&&o.y<0||o.a.x>o.x1-22&&o.y>0)o.y*=-1;o.a.dir=o.y;o.a.x+=o.y*v*dt;const h=o.a.x-o.y*46;o.b.dir=h>o.b.x?1:-1;o.b.x+=Math.max(-104*dt,Math.min(104*dt,h-o.b.x));o.a.kos=o.b.kos=v>12}],
+   [2,o=>{o.a.kos=o.b.kos=false;yuzyuze(o);o.a.pz=o.b.pz='otur';em(o.a,'kalp');em(o.b,'kalp');de(o.b,'히히')}]],
+  gures:[[1,o=>{for(const k of[o.a,o.b])k.pz='yuru';em(o.a,'unlem',.8)}],
+   [3,o=>{o.a.pz='yuvar';o.b.pz='yuru';yuz(o.a,'g');yuz(o.b,'g');o.toz=o.a;de(o.a,'히히')},(o,dt)=>{o.b.vur=true;o.b.hop=Math.abs(Math.sin(o.t*7))*5}],
+   [2.6,o=>{o.b.vur=false;o.b.hop=0;o.b.pz='yuvar';o.a.pz='yuru';o.toz=o.b;de(o.b,'하하')},(o,dt)=>{o.a.vur=true;o.a.hop=Math.abs(Math.sin(o.t*7))*5}],
+   [1.9,o=>{o.a.vur=false;o.a.hop=0;o.toz=null;o.a.pz=o.b.pz='otur';em(o.a,'kalp');em(o.b,'kalp')}]],
+  kavga:[[1.2,o=>{for(const k of[o.a,o.b]){k.pz='yuru';yuz(k,'k')}em(o.a,'ofke',1.2)}],
+   [2.6,o=>{o.a.pz=o.b.pz='kambur';de(o.a,'하악!');em(o.b,'ofke',2.4)},(o,dt)=>{if(o.t>1.2&&!o.d){o.d=1;de(o.b,'으르렁!')}o.a.tit=o.b.tit=1}],
+   [1.7,o=>{o.a.tit=o.b.tit=0;o.b.pz='yuru';yuz(o.b,'');em(o.b,'unlem',1);o.y=o.b.x>o.a.x?1:-1;if((o.y<0?o.b.x-o.x0:o.x1-o.b.x)<90)o.y*=-1;o.b.dir=o.y;o.b.kos=true},(o,dt)=>{o.b.x=Math.max(o.x0+16,Math.min(o.x1-16,o.b.x+o.y*125*dt))}],
+   [2,o=>{o.b.kos=false;o.b.pz='otur';o.a.pz='otur';yuz(o.a,'g');de(o.a,'흥!')}]]};
+ function yuzyuze(o){o.a.dir=o.b.x>o.a.x?1:-1;o.b.dir=-o.a.dir}
+ function oyunAc(a,b,tip){for(const k of[a,b]){k.st='oyun';k.pz='yuru';k.goal=null;k.v=0;yuz(k,'')}a.base=a.kat=b.base=b.kat=676;for(const k of[b,a]){k.e.__b=676;const o=[...ov.children].find(c=>c!==k.e&&c.__b>676);o?ov.insertBefore(k.e,o):ov.appendChild(k.e)}oyun={a,b,tip,f:-1,t:0}}
+ function oyunBit(){if(!oyun)return;for(const k of[oyun.a,oyun.b]){k.kos=k.vur=false;k.hop=k.tit=0;yuz(k,'');if(k.st==='oyun'){k.st='sit';k.t=1+Math.random()*2}}oyun=null;oyunT=14+Math.random()*16}
+ function oyunTik(dt,vb){
+  if(!oyun){oyunT-=dt;if(oyunT>0||document.querySelector('.modal:not([hidden])'))return;const u=list.filter(k=>(k.st==='sit'||k.st==='walk')&&k.goal==null&&k.x>vb.x+20&&k.x<vb.x+vb.width-20);let e=null;for(const a of u)for(const b of u)if(a!==b&&(!e||Math.abs(a.x-b.x)<e[2]))e=[a,b,Math.abs(a.x-b.x)];if(e&&e[2]<230){const r=Math.random();oyunAc(e[0],e[1],r<.4?'gures':r<.76?'kovala':'kavga')}else oyunT=5;return}
+  const o=oyun,{a,b}=o;if(!list.includes(a)||!list.includes(b)){oyunBit();return}o.x0=vb.x+14;o.x1=vb.x+vb.width-14;o.t+=dt;
+  if(o.f<0){const or=Math.max(o.x0+50,Math.min(o.x1-50,(a.x+b.x)/2)),sg=a.x<b.x?-1:1,g=(a.s+b.s)*(o.tip==='kavga'?25:19);let ok=true;[[a,or+sg*g/2],[b,or-sg*g/2]].forEach(([k,h])=>{const d=h-k.x;if(Math.abs(d)>2){ok=false;k.dir=d>0?1:-1;k.x+=Math.sign(d)*Math.min(Math.abs(d),52*dt);k.kos=true}else k.kos=false});if(ok||o.t>5){a.kos=b.kos=false;yuzyuze(o);o.f=0;o.t=0;OYUN[o.tip][0][1](o)}return}
+  const F=OYUN[o.tip][o.f];if(F[2])F[2](o,dt,o.t/F[0]);if(o.t>=F[0]){o.f++;o.t=0;const n=OYUN[o.tip][o.f];if(n)n[1](o);else oyunBit()}}
  function pick(k){const r=Math.random(),busy=list.some(o=>o!==k&&(o.st==='top'||(o.st==='arc'&&o.a.next==='top')));
-  if(r<.14&&!busy&&masc&&!document.querySelector('.modal:not([hidden])')){
-   const yer=yerBul(),tp=yer&&deoTop(),vb=ov.viewBox.baseVal;if(S.level<10&&tp&&688-tp.y<=CAT_UST&&tp.y-vb.y>130){const p=tp;{k.dir=p.x>k.x?1:-1;jumpTo(k,p.x,p.y,.8,'top');return}}
-   else{const p=deoTop();if(p){const side=k.x<p.x?-1:1;k.st='walk';k.v=24;k.dir=-side;k.goal=p.x+side*(48+Math.random()*12);k.t=99;return}}}
+  if(r<.3&&!busy&&masc&&Date.now()>ustT&&!document.querySelector('.modal:not([hidden])')){
+   const yer=yerBul(),tp=yer&&deoTop(),vb=ov.viewBox.baseVal;if(S.level<10&&tp&&688-tp.y<=CAT_UST&&tp.y-vb.y>130){const p=tp;{ustT=Date.now()+9e4+Math.random()*9e4;k.dir=p.x>k.x?1:-1;jumpTo(k,p.x,p.y,.8,'top');return}}
+   else{const p=deoTop();if(p){ustT=Date.now()+9e4+Math.random()*9e4;const side=k.x<p.x?-1:1;k.st='walk';k.v=24;k.dir=-side;k.goal=p.x+side*(48+Math.random()*12);k.t=99;return}}}
   if(r<.2&&list.filter(o=>o.st==='nap').length<1){k.st='nap';k.v=0;k.t=7+Math.random()*8;return}
-  if(r<.62){k.st='walk';k.v=(18+Math.random()*16)*(k.yavru?1.35:1);if(Math.random()<.4)k.dir*=-1;k.t=2+Math.random()*(Math.random()<.3?12:4)}
+  if(r<.27){yap(k,'yuvar',3+Math.random()*2,'g',Math.random()<.5?'히히':'',Math.random()<.5?'nota':'');return}if(r<.33){yap(k,'otur',2.4,'g','헤헤','kalp');return}
+  if(r<.66){k.st='walk';k.v=(18+Math.random()*16)*(k.yavru?1.35:1);if(Math.random()<.4)k.dir*=-1;k.t=2+Math.random()*(Math.random()<.3?12:4)}
   else if(r<.88){k.st='sit';k.v=0;k.t=2.5+Math.random()*5}else{k.st='jump';k.vy=-200-Math.random()*90;k.v=k.dir*(20+Math.random()*25);k.base=k.kat}}
  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;raf=0;
   if(!host||!document.body.contains(host))return;if(document.hidden||host.offsetParent===null){raf=requestAnimationFrame(loop);return}
   const sv=host.querySelector('svg');if(!sv)return;const vbA=sv.getAttribute('viewBox');if(ov.getAttribute('viewBox')!==vbA)ov.setAttribute('viewBox',vbA);const vb=sv.viewBox.baseVal;
-  for(const k of list){k.t-=dt;k.ph+=dt*(k.st==='walk'?11:2);
+  try{oyunTik(dt,vb)}catch(e){oyunBit()}
+  for(const k of list){k.t-=dt;k.ph+=dt*(k.st==='walk'?11:k.kos?17:k.vur?9:2);
+   if(k.st==='yap'){if(k.t<=0||(masc&&masc.className.includes('m-')&&k.pz!=='otur')){yuz(k,'');k.st='sit';k.t=.8+Math.random()}}else
    if(k.st==='walk'&&k.goal!=null){k.dir=k.goal>k.x?1:-1;k.x+=k.dir*k.v*dt;if(Math.abs(k.goal-k.x)<2){k.goal=null;k.st='nap';k.t=6+Math.random()*6;k.dir=-k.dir}}
    else if(k.st==='walk'){k.x+=k.dir*k.v*dt;const out=k.x<vb.x-40||k.x>vb.x+vb.width+40,edge=k.x<vb.x+10||k.x>vb.x+vb.width-10;if(out){k.gone=true}else if(k.t<=0&&!edge)pick(k)}
    else if(k.st==='sit'){if(k.t<=0)pick(k)}
@@ -575,23 +607,27 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',KS=.42;
    else if(k.st==='land'){k.sq=Math.max(0,k.t);if(k.t<=0){k.st='sit';k.t=.6+Math.random()*1.2;k.sq=0}}
    else if(k.st==='top'){const p=deoTop();if(!p||masc.className.includes('m-')){knock()}else{k.x=p.x;k.y=p.y}if(k.t<=0){k.dir=Math.random()<.5?-1:1;jumpTo(k,k.x+k.dir*(80+Math.random()*60),k.kat,.75,'sit')}}
    if(k.st==='sit')k.x=Math.max(vb.x+20,Math.min(vb.x+vb.width-20,k.x));
-   if((k.st==='walk'||k.st==='sit')&&k.y!==k.base)k.y+=(k.base-k.y)*Math.min(1,dt*8);
-   const N=k.n,yu=k.st==='walk',air=k.st==='jump'||k.st==='arc'||k.st==='startle',poz=k.st==='nap'?'uyu':k.st==='sit'||k.st==='top'?'otur':'yuru';
-   if(poz!==k.poz){k.poz=poz;for(const p of['yuru','otur','uyu'])N[p].style.display=p===poz?'':'none'}
-   const tilt=k.st==='arc'&&k.a&&k.a.next!=='top'?(-22+44*Math.min(1,k.a.t)):k.st==='arc'?(-20+26*Math.min(1,k.a.t)):0,sqy=k.st==='land'?1-.2*(k.t/.18):1,hop=yu?Math.abs(Math.sin(k.ph))*1.1:0;
-   k.e.setAttribute('transform',`translate(${k.x.toFixed(1)} ${(k.y-hop).toFixed(1)}) rotate(${(tilt*k.dir).toFixed(1)}) scale(${(k.dir*k.s*(2-sqy)).toFixed(3)} ${(k.s*sqy).toFixed(3)})`);
-   if(poz==='yuru'){const w=Math.sin(k.ph);[-1,1,1,-1].forEach((q,i)=>N.bac[i].setAttribute('transform',`rotate(${(yu?q*w*21:air?(i%2?-34:36):0).toFixed(1)} 0 -8)`));N.kuy.setAttribute('transform',`rotate(${(Math.sin(k.ph*.5)*9+(air?-26:0)).toFixed(1)} -46 -66)`)}
+   if((k.st==='walk'||k.st==='sit'||k.st==='yap'||k.st==='oyun')&&k.y!==k.base)k.y+=(k.base-k.y)*Math.min(1,dt*8);
+   const N=k.n,yu=k.st==='walk'||(k.st==='oyun'&&k.kos&&k.pz==='yuru'),air=k.st==='jump'||k.st==='arc'||k.st==='startle',poz=k.st==='yap'||k.st==='oyun'?k.pz:k.st==='nap'?'uyu':k.st==='sit'||k.st==='top'?'otur':'yuru';
+   if(poz!==k.poz){k.poz=poz;for(const p of['yuru','otur','uyu','yuvar','kambur'])N[p].style.display=p===poz?'':'none'}
+   const tilt=k.st==='arc'&&k.a&&k.a.next!=='top'?(-22+44*Math.min(1,k.a.t)):k.st==='arc'?(-20+26*Math.min(1,k.a.t)):0,sqy=k.st==='land'?1-.2*(k.t/.18):1,hop=(yu?Math.abs(Math.sin(k.ph))*(k.kos?4:1.1):0)+(k.hop||0)+(k.yz==='g'&&poz==='otur'?Math.abs(Math.sin(k.ph*5))*2:0),sal=poz==='yuvar'?Math.sin(k.ph*2.2)*13:k.tit||poz==='kambur'?Math.sin(k.ph*40)*.9:0;
+   k.e.setAttribute('transform',`translate(${k.x.toFixed(1)} ${(k.y-hop).toFixed(1)}) rotate(${(tilt*k.dir+sal).toFixed(1)}) scale(${(k.dir*k.s*(2-sqy)).toFixed(3)} ${(k.s*sqy).toFixed(3)})`);
+   if(poz==='yuru'){const w=Math.sin(k.ph);[-1,1,1,-1].forEach((q,i)=>N.bac[i].setAttribute('transform',`rotate(${(yu?q*w*(k.kos?33:21):k.vur&&(i===3||i===1)?-50+Math.sin(k.ph*3+i)*34:air?(i%2?-34:36):0).toFixed(1)} 0 -8)`));N.kuy.setAttribute('transform',`rotate(${(Math.sin(k.ph*.5)*9+(air?-26:0)).toFixed(1)} -46 -66)`)}
    else if(poz==='otur')N.kuy2.setAttribute('transform',`rotate(${(Math.sin(k.ph*.8)*7).toFixed(1)} -26 -7)`);
-   else N.nef.setAttribute('transform',`scale(1 ${(1+Math.sin(k.ph*.9)*.025).toFixed(3)})`);
+   else if(poz==='yuvar'){N.pt.forEach((x,i)=>x.setAttribute('transform',`rotate(${(Math.sin(k.ph*4+i*1.7)*24).toFixed(1)})`));N.kuy3.setAttribute('transform',`rotate(${(Math.sin(k.ph*3)*12).toFixed(1)} -42 -10)`)}
+   else if(poz==='uyu')N.nef.setAttribute('transform',`scale(1 ${(1+Math.sin(k.ph*.9)*.025).toFixed(3)})`);
    if(poz!=='uyu'){const b=yu?Math.sin(k.ph*2)*2:Math.sin(k.ph*.45)*5;N.bas.forEach(x=>x.setAttribute('transform',`rotate(${b.toFixed(1)})`));k.gz-=dt;const kap=k.gz<.13;if(kap!==k.kap){k.kap=kap;N.goz.forEach(x=>x.setAttribute('transform',kap?'scale(1 .12)':''))}if(k.gz<=0)k.gz=2+Math.random()*4}
    N.zz.setAttribute('opacity',poz==='uyu'?(.55+.45*Math.sin(k.ph*1.5)).toFixed(2):0);N.zz.setAttribute('transform',k.dir<0?'scale(-1 1) translate(-54 0)':'');
+   {const mir=k.dir<0?'scale(-1 1) ':'';if(k.emT>0){k.emT-=dt;const q=Math.min(1,k.emT*3);N.em.setAttribute('opacity',q.toFixed(2));N.em.setAttribute('transform',`${mir}translate(${(k.dir<0?-1:1)*(poz==='otur'?20:30)} ${(-62-Math.sin(k.ph*3)*2-(1-Math.min(1,k.emT))*6).toFixed(1)}) scale(${(1+Math.sin(k.ph*6)*.08).toFixed(2)})`)}else if(k.emA){k.emA='';N.em.setAttribute('opacity',0)}
+    const tz=oyun&&oyun.toz===k;if(tz||k.tzA){k.tzA=tz;N.toz.setAttribute('opacity',tz?(.55+.35*Math.sin(k.ph*9)).toFixed(2):0);if(tz)N.toz.setAttribute('transform',`scale(${(1+.25*Math.sin(k.ph*7)).toFixed(2)})`)}}
    if(k.meow>0)k.meow-=dt;N.mi.setAttribute('opacity',Math.max(0,Math.min(1,k.meow*2)).toFixed(2));N.mi.setAttribute('transform',k.dir<0?'scale(-1 1) translate(-2 0)':'')}
   try{hintTick(now,vb)}catch(e){}
   if(list.some(k=>k.gone)){list=list.filter(k=>{if(k.gone){k.e.remove();return false}return true});schedule()}
   raf=requestAnimationFrame(loop)}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&host&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}});
  function cikar(){const k=list.find(k=>k.st==='sit'||k.st==='walk'),p=yerBul()&&deoTop();if(k&&p){k.dir=p.x>k.x?1:-1;jumpTo(k,p.x,p.y,.8,'top')}}
- return{mount,knock,cikar}})();
+ function oyna(t){oyunBit();const u=list.slice(0,2);for(const k of u){k.st='sit';k.y=k.base=k.kat}if(u[1])oyunAc(u[0],u[1],t)}
+ return{mount,knock,cikar,oyna,yap:(i,...a)=>yap(list[i],...a)}})();
 // ---------- ilk ekranın manzarası (manzara.js): her gün başka bir yer ya da kullanıcının seçtiği yer; gündüz · gün batımı · gece İstanbul saatine göre ----------
 let sceneMode=DSC.istMode(),sceneId='';
 function mnzId(){const L=MANZARA.L;return S.mnz&&L.some(x=>x.id===S.mnz)?S.mnz:L[((dayNo()%L.length)+L.length)%L.length].id}
@@ -2570,6 +2606,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.31','2026-12-27',{tr:['Kediler artık birlikte oynuyor: kovalamaca, güreş, yuvarlanma; bazen kızıp tıslıyor, bazen gülüyorlar. Dokununca farklı tepkiler veriyorlar','Bulutlar, martılar, ağaçlar, bayraklar ve tramvay hareket ediyor','İstanbul’un gerçek hava durumu bağlandı'],ko:['고양이들이 함께 놀아요: 쫓기, 씨름, 뒹굴기. 가끔 화내며 하악거리고, 웃기도 해요. 누르면 반응이 달라요','구름, 갈매기, 나무, 깃발, 전차가 움직여요','이스탄불의 실제 날씨를 연결했어요']},513],
 ['11.30','2026-12-27',{tr:['Ana sayfa yenilendi: manzara artık ekranı dolduruyor, durum çubuğu tek satır, düğmeler yan yana','Sultanahmet Camii yeniden çizildi'],ko:['첫 화면을 새로 짰어요: 풍경이 화면을 꽉 채우고, 상태창은 한 줄, 단추는 좌우로 나란히','술탄아흐메트 모스크를 다시 그렸어요']},512],
 ['11.29','2026-12-27',{tr:['İstanbul’da yağmur, kar, sis ya da rüzgâr varsa artık Deongi’nin manzarasında da var! Şimdiki havayı Ayarlar → Manzara seç’te görebilirsin','Kapalıçarşı’nın tavanı lale desenleri ve vitrayla yeniden çizildi','Güneş ve ay büyüdü; İstanbul saatine göre doğup batıyor. Gün doğumu gökyüzü de eklendi','Sultanahmet Camii, Kız Kulesi ve Emirgan köşkü ayrıntılı olarak yeniden çizildi','Manzaradaki insanlar artık el sallıyor ve hareket ediyor'],ko:['지금 이스탄불에 비, 눈, 안개, 바람이 있으면 덩이의 풍경에도 나타나요! 설정의 풍경 고르기에서 지금 날씨를 볼 수 있어요','그랜드바자르 천장을 튤립 무늬와 색유리로 새로 그렸어요','해와 달이 커지고, 이스탄불 시각에 맞춰 뜨고 져요. 아침 해돋이 하늘도 생겼어요','술탄아흐메트 모스크, 크즈 쿨레시, 에미르간 별장을 자세히 다시 그렸어요','풍경 속 사람들이 손을 흔들고 고개를 까딱하며 살아 움직여요']},511],
 ['11.28','2026-12-27',{tr:['Yepyeni çizim tarzı: mürekkep çizgili, mor–turuncu gökyüzü; mor gölgeler ve canlı renkler','Artık hepsi İstanbul: Sultanahmet Meydanı, Kapalıçarşı, Galata, Kız Kulesi, Balat ve Emirgan','Yapılar büyüdü; meydanda gezenler, simitçi ve çarşıda esnaf var'],ko:['그림체를 새로 바꿨어요: 진한 먹선과 보라·살구빛 하늘. 보랏빛 그림자와 선명한 색을 썼어요','풍경이 모두 이스탄불이에요: 술탄아흐메트 광장, 그랜드바자르, 갈라타, 크즈 쿨레시, 발라트, 에미르간','건물이 커지고, 광장에는 산책하는 사람들과 시미트 장수, 시장에는 상인들이 있어요']},501],
