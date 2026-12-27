@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.46','2026-12-27',{tr:['Yeni manzara: Topkapı Sarayı ve Ayasofya (Ayarlar → Genel → Manzara)'],ko:['새 풍경: 톱카프 궁전과 아야소피아 (설정 → 일반 → 풍경)']},543],
 ['11.45','2026-12-27',{tr:['Ayarlar → Hesap: çıkış yapma ve hesabı silme düğmeleri artık hemen görünüyor'],ko:['설정 → 계정에서 로그아웃과 계정 삭제 단추가 바로 보여요']},542],
 ['11.44','2026-12-27',{tr:['Hikâyedeki Aslı ve Berk baştan çizildi: daha ince çizgiler, daha doğal saçlar, gözler ve eller'],ko:['이야기의 아슬르와 베르크를 처음부터 다시 그렸어요. 선은 얇게, 머리카락과 눈, 손은 더 자연스럽게']},541],
 ['11.43','2026-12-27',{tr:['Meydan okuma bağlantıları artık daha güvenli'],ko:['친구에게 보내는 도전장 링크를 더 안전하게 했어요']},540],

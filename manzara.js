@@ -1,4 +1,4 @@
-/* © 2026 JINDAM LANGUAGE LAB (WONJU) · 첫 화면 풍경 (직접 그림): 이스탄불만: 술탄아흐메트 광장 · 그랜드바자르 · 갈라타 · 크즈 쿨레시 · 발라트 · 에미르간. 낮 day · 노을 sunset · 밤 dusk
+/* © 2026 JINDAM LANGUAGE LAB (WONJU) · 첫 화면 풍경 (직접 그림): 이스탄불만: 술탄아흐메트 광장 · 그랜드바자르 · 갈라타 · 크즈 쿨레시 · 발라트 · 에미르간 · 톱카프. 낮 day · 노을 sunset · 밤 dusk
  * 좌표는 istSVG와 같음: 1000×700, 휴대폰에서는 x 275~725만 보이고 덩이가 x 500에 섬. 바닥은 y 618부터 */
 (function(){
 var Y=DSC.yrd,R=Y.R;
@@ -216,6 +216,7 @@ function halk(k,m){var s='';function d(x,y,b,o){return insan(x,y,b,o,m)}
  if(k==='k')s=d(568,651,.75,{ust:'#d8604a',alt:'#3b4a6b',sac:'#4a2f24',kol:[10,38],dir:[0,-60]})+d(596,651,.73,{ust:'#4f9a8a',etek:1,uzun:1,sac:'#8a5230',kol:[118,10]})+gezen(662,650,.72,[{ust:'#6a5aa8',etek:1,ort:'#f2c9d6'},{dx:-24,b:.64,ust:'#f2b23a',alt:'#3f6f9f',elS:'balon',kol:[70,8],dir:[60,0]}],m)+d(404,650,.76,{ust:'#fffaf0',alt:'#2f3448',onluk:'#8f2f38',biyik:1,elS:'tepsi',kol:[52,10],dir:[45,0]});
  if(k==='b')s=d(346,651,.75,{ust:'#8fa9c8',alt:'#4a3f3a',sapka:'#9a7a5a',biyik:1,gomlek:1,sac:'#8a8490'})+d(374,651,.72,{ust:'#b5506a',etek:1,ort:'#e9dfc8',kol:[10,60],dir:[0,60]})+d(432,650,.5,{ust:'#f0c04a',alt:'#3f6f9f',sac:'#6b4226',kol:[125,125]})+gezen(570,651,.5,[{ust:'#e8605a',alt:'#4a5a7a',sac:'#2f2530',elS:'balon',kol:[70,8],dir:[60,0]}],m)+d(646,651,.75,{ust:'#4f8fb0',etek:1,uzun:1,sac:'#a8692f',canta:1})+d(674,651,.77,{ust:'#7a9a6a',alt:'#3b3f55',elG:'foto',kol:[12,122],dir:[0,45]});
  if(k==='e')s=gezen(416,651,.75,[{ust:'#4f7fb0',alt:'#5a4a3c',sac:'#3a2a22'},{dx:-30,ust:'#e28a5a',etek:1,uzun:1,sac:'#6b4226'}],m)+d(570,650,.74,{ust:'#8a5aa0',etek:1,ort:'#f0d9b0',kol:[10,40],dir:[0,20]})+d(598,650,.48,{ust:'#f2b23a',alt:'#3f6f9f',kol:[120,10]})+d(666,651,.77,{ust:'#c9505a',alt:'#3b4a6b',sapka:'#d8b98a',gomlek:1,elS:'foto',kol:[122,12],dir:[45,0]});
+ if(k==='t')s=d(332,650,.74,{ust:'#4f8fb0',alt:'#4a4660',sac:'#6b4226',elG:'foto',kol:[12,122],dir:[0,45]})+d(362,651,.73,{ust:'#d9738f',etek:1,uzun:1,sac:'#3a2a22',kol:[10,150]})+gezen(412,651,.74,[{ust:'#7a5aa0',etek:1,ort:'#f2dcc0'},{dx:-24,b:.64,ust:'#f2b23a',alt:'#3f6f9f',elS:'balon',kol:[70,8],dir:[60,0]}],m)+d(584,651,.76,{ust:'#5b8f7a',alt:'#4a3f3a',sapka:'#c79a62',gomlek:1,biyik:1})+d(614,650,.73,{ust:'#c95a5a',etek:1,uzun:1,sac:'#a8692f',canta:1,kol:[10,38],dir:[0,-60]})+d(752,651,.76,{ust:'#fffaf0',alt:'#2f3448',yelek:'#8f2f38',biyik:1,elS:'simit',kol:[58,10],dir:[70,0]});
  return s}
 // ---- 0 술탄아흐메트 광장 ----
 // ---- 모스크 몸체: 큰 돔 → 창 있는 원통벽 → 기대어 붙은 반돔 셋 → 몸체 → 타일 정문 ----
@@ -331,7 +332,67 @@ function carsi(m){var k='c',n=m==='dusk',g=m==='sunset',s=bas(k,m),i,j,x,D=n?['#
  // 차 배달과 손님
  s+=gezen(420,634,.86,[{ust:'#fffaf0',alt:'#2f3448',yelek:'#2b2d3a',biyik:1,elG:'tepsi',kol:[10,60],dir:[0,60]}],'day')+gezen(716,632,.8,[{ust:'#4f9ac0',etek:1,uzun:1,sac:'#7a4a2a',canta:1},{dx:30,ust:'#7a9a6a',alt:'#5a4a3c',sac:'#2f2530',elS:'hali',kol:[24,10],dir:[-20,0]}],'day');
  return s+'</svg>'}
-var L=[{id:'ist',tr:'Sultanahmet',ko:'술탄아흐메트',f:sultan},{id:'car',tr:'Kapalıçarşı',ko:'그랜드바자르',f:carsi},{id:'gal',tr:'Galata Kulesi',ko:'갈라타 탑',f:galata},{id:'kiz',tr:'Kız Kulesi',ko:'크즈 쿨레시(처녀의 탑)',f:kiz},{id:'bal',tr:'Balat',ko:'발라트 골목',f:balat},{id:'emi',tr:'Emirgan Korusu',ko:'에미르간 튤립 공원',f:emirgan}];
+// ---- 6 톱카프 궁전 문과 아야소피아 (문은 실제와 닮게, 두 건물의 자리는 한 화면에 모은 것) ----
+function ayasofya(m){var n=m==='dusk',g=m==='sunset',A=n?['#8d6488','#5c4272','#b48cae']:g?['#eda488','#b26c7c','#ffd3b4']:['#efb093','#cc8478','#ffdcc0'],T=n?['#a497c0','#6b5c94','#c8bcdc']:g?['#fbdcc4','#c794a0','#fff0dc']:['#fbf1e2','#cdbfcb','#ffffff'],K=n?['#4c4c86','#2f2f62']:g?['#7a78ae','#514f8a']:['#8aa2c4','#58749e'],P=n?'#ffd27a':g?'#5f4270':'#56608f',B=n?['#8a4a58','#5e3350']:g?['#cf6d58','#96455a']:['#d9765e','#a84e50'],s='',i;
+ function pn(x,y,w,h){var r=w/2;return'<path d="M'+(x-r-1.5)+' '+y+'v-'+(h-r)+'a'+(r+1.5)+' '+(r+1.5)+' 0 0 1 '+(w+3)+' 0v'+(h-r)+'z" fill="'+A[2]+'" stroke-width=".7"/><path d="M'+(x-r)+' '+y+'v-'+(h-r)+'a'+r+' '+r+' 0 0 1 '+w+' 0v'+(h-r)+'z" fill="'+P+'" stroke-width=".7"/>'}
+ function mn(x,h,w,c,t){var y=-h;return'<path d="M'+(x-w*.75)+' 0V-52L'+(x-w/2)+' -64V'+(y+36)+'H'+(x+w/2)+'V-64L'+(x+w*.75)+' -52V0Z" fill="url(#'+t+')'+CZ+'/><path d="M'+(x-w/2-1)+' '+(y+36)+'L'+x+' '+y+'L'+(x+w/2+1)+' '+(y+36)+'Z" fill="url(#af3)'+CZ+'/><path d="M'+(x-w/2)+' '+(y+72)+'L'+(x-w/2-4)+' '+(y+65)+'H'+(x+w/2+4)+'L'+(x+w/2)+' '+(y+72)+'Z" fill="'+c[1]+'"/><rect x="'+(x-w/2-5)+'" y="'+(y+59)+'" width="'+(w+10)+'" height="6" rx="1" fill="'+T[2]+'"/><rect x="'+(x-w*.75-1.500)+'" y="-55" width="'+(w*1.5+3)+'" height="4" fill="'+T[2]+'"/>'+alemi(x,y+1.500,1)}
+ function kb(x,y,r,h){return'<path d="M'+(x-r)+' '+y+'C'+(x-r)+' '+(y-h*.75)+' '+(x-r*.5)+' '+(y-h)+' '+x+' '+(y-h)+'S'+(x+r)+' '+(y-h*.75)+' '+(x+r)+' '+y+'Z" fill="url(#af3)'+CZ+'/>'}
+ s+='<defs>'+silindir('af1',A[0],A[1],karis(A[0],A[2],.5))+silindir('af2',T[0],T[1],T[2])+silindir('af3',K[0],K[1],karis(K[0],'#ffffff',.18))+silindir('af4',B[0],B[1])+'</defs>';
+ s+=mn(-84,208,9,T,'af2')+mn(84,208,9,T,'af2');
+ // 양옆 반돔과 몸체
+ s+='<path d="M-98 -78C-98 -100 -82 -114 -56 -116H56C82 -114 98 -100 98 -78Z" fill="url(#af3)'+CZ+'/>'+[-76,76].map(function(x){return'<path d="M'+x*.76+' -115Q'+x+' -108 '+x*1.04+' -78" stroke="'+K[1]+'" stroke-width="1" fill="none"/>'}).join('');
+ s+='<rect x="-104" y="-80" width="208" height="80" fill="url(#af1)'+CZ+'/>';for(i=0;i<8;i++){var x=-94+i*27;if(Math.abs(x)<66&&Math.abs(x)>40||Math.abs(x)<40)continue;s+=pn(x,-52,8,16)}
+ // 큰 아치 벽과 창
+ s+='<rect x="-58" y="-136" width="116" height="60" fill="url(#af1)'+CZ+'/><path d="M-44 -76V-92C-44 -116 -25 -131 0 -131S44 -116 44 -92V-76Z" fill="'+A[2]+'"/><path d="M-39 -76V-92C-39 -112 -22 -126 0 -126S39 -112 39 -92V-76Z" fill="'+karis(A[0],A[1],.45)+'"/>'+[-26,-13,0,13,26].map(function(x){return pn(x,-82,7,14)}).join('')+[-15,0,15].map(function(x){return pn(x,-102,7,13)}).join('');
+ // 원통벽과 납작하고 넓은 큰 돔
+ s+='<rect x="-51" y="-154" width="102" height="18" fill="url(#af1)'+CZ+'/>';for(i=0;i<11;i++)s+=pn(-45+i*9,-139,4,11);
+ s+='<path d="M-53 -154C-51 -178 -29 -192 0 -192S51 -178 53 -154Z" fill="url(#af3)'+CZ+'/>'+[-.76,-.46,-.16,.16,.46,.76].map(function(k){return'<path d="M'+(k*53).toFixed(1)+' -154.500Q'+(k*50).toFixed(1)+' -179 '+(k*5).toFixed(1)+' -191.500" stroke="'+K[1]+'" stroke-width=".9" fill="none"/>'}).join('')+'<path d="M-43 -163C-40 -173 -32 -180 -22 -184" stroke="#fff" stroke-width="2.400" stroke-linecap="round" fill="none" opacity="'+(n?.18:.36)+'"/><rect x="-55" y="-157" width="110" height="4" rx="1" fill="'+A[2]+'"/>'+alemi(0,-191,1.6);
+ // 받침벽 넷: 아야소피아의 두꺼운 부벽
+ s+=[-62,62].map(function(x){return'<path d="M'+(x-11)+' 0V-126L'+(x+(x<0?11:-11))+' -140V0Z" fill="none" stroke="none"/><path d="M'+(x-11)+' 0V-130H'+(x+11)+'V0Z" fill="url(#af1)'+CZ+'/><path d="M'+(x-13)+' -130L'+x+' -141L'+(x+13)+' -130Z" fill="'+K[0]+'"/><path d="M'+(x-11)+' -72h22M'+(x-11)+' -36h22" stroke="'+A[1]+'" stroke-width="1.600"/>'+pn(x,-98,5,13)}).join('');
+ // 낮은 앞건물과 작은 돔
+ s+=[-30,0,30].map(function(x){return kb(x,-44,15,13)}).join('')+'<rect x="-50" y="-45" width="100" height="45" fill="url(#af1)'+CZ+'/><rect x="-52" y="-47" width="104" height="4" fill="'+A[2]+'"/>'+[-36,-18,18,36].map(function(x){return pn(x,-12,8,20)}).join('')+'<path d="M-9 0V-23a9 9 0 0 1 18 0V0Z" fill="'+A[2]+'"/><path d="M-6 0V-22a6 6 0 0 1 12 0V0Z" fill="'+(n?'#ffd98a':'#7a4638')+'"/>'+[-91,91].map(function(x){return pn(x,-14,8,18)}).join('');
+ return s+mn(-122,236,11,T,'af2')+mn(122,236,11,B,'af4')}
+function babusselam(m){var n=m==='dusk',g=m==='sunset',A=n?['#a493b8','#6a5a88','#c8bad8']:g?['#eccbb0','#b98a8c','#ffe8cf']:['#ece0c8','#c3b09c','#fffaf0'],K=n?['#4a4a80','#2d2d5e']:g?['#6f6ca4','#484680']:['#6f8db8','#456494'],AL='#e7b54a',YS=n?'#1f5a52':g?'#2f6f5e':'#1f7a62',P=n?'#ffd27a':g?'#5f4668':'#5a6488',KR=n?'#a04458':'#c8404a',s='',i;
+ function mz(x0,x1,y,w){var t='',N=Math.round((x1-x0)/(w*1.7)),q=(x1-x0-w)/(N-1);for(var i=0;i<N;i++){var x=x0+i*q;t+='<path d="M'+x.toFixed(1)+' '+y+'v-8l'+w/2+' -5l'+w/2+' 5v8z" fill="'+A[2]+'" stroke-width="1"/>'}return t}
+ function tas(x0,x1,y0,y1){var t='';for(var y=y0,a=0;y<y1;y+=12,a++)for(var x=x0+(a*19)%27;x<x1-10;x+=36)t+='<path d="M'+x+' '+y+'h10m-10 0v5" stroke="'+A[1]+'" stroke-width="1.200" fill="none" stroke-linecap="round"/>';return t}
+ s+='<defs>'+silindir('bs1',A[0],A[1],A[2])+silindir('bs2',K[0],K[1],karis(K[0],'#ffffff',.16))+'</defs>';if(n)s+='<ellipse cy="-90" rx="150" ry="130" fill="url(#ptdusk)" opacity=".4"/>';
+ // 양옆으로 이어지는 성벽
+ s+=mz(-150,-96,-66,8)+mz(96,420,-66,8)+'<path d="M-152 0V-66H-90V0ZM90 0V-66H424V0Z" fill="'+A[0]+'"/>'+tas(-146,-104,-54,-6)+tas(112,414,-54,-6)+'<path d="M-154 -68H-90V-63H-154ZM90 -68H424V-63H90Z" fill="'+A[2]+'"/>';
+ // 가운데 벽
+ s+=mz(-54,54,-138,9)+'<rect x="-58" y="-138" width="116" height="138" fill="'+A[0]+'"/><rect x="-60" y="-140" width="120" height="6" fill="'+A[2]+'"/>'+tas(-52,-28,-60,-8)+tas(34,56,-60,-8);
+ // 초록 바탕 금빛 글씨판과 둥근 장식 둘
+ s+='<rect x="-40" y="-128" width="80" height="19" rx="2" fill="'+AL+'"/><rect x="-37" y="-125.500" width="74" height="14" rx="1" fill="'+YS+'"/>'+[-28,-14,0,14,28].map(function(x,q){return'<path d="M'+x+' -123.500l4.200 5l-4.200 5l-4.200 -5z" fill="'+(q%2?KR:AL)+'" stroke="none"/>'}).join('')+[-21,-7,7,21].map(function(x){return'<circle cx="'+x+'" cy="-118.500" r="1.500" fill="#fff4dc" stroke="none"/>'}).join('')+[-46,46].map(function(x){return'<circle cx="'+x+'" cy="-94" r="8.500" fill="'+AL+'"/><circle cx="'+x+'" cy="-94" r="6.300" fill="'+YS+'"/>'+[0,45,90,135].map(function(d){return'<ellipse cx="'+x+'" cy="-94" rx="1.300" ry="4.800" fill="'+AL+'" stroke="none" transform="rotate('+d+' '+x+' -94)"/>'}).join('')}).join('');
+ // 큰 문: 붉고 흰 돌이 번갈아 도는 아치
+ function yay(w,y,h){return'M'+-w+' 0V'+y+'C'+-w+' '+(y-h*.62)+' '+-w*.45+' '+(y-h*.86)+' 0 '+(y-h)+'C'+w*.45+' '+(y-h*.86)+' '+w+' '+(y-h*.62)+' '+w+' '+y+'V0'}
+ s+='<path d="'+yay(35,-60,43)+'Z" fill="'+A[2]+'"/><path d="'+yay(31,-59,38)+'" fill="none" stroke="'+KR+'" stroke-width="7.500"/><path d="'+yay(31,-59,38)+'" fill="none" stroke="'+A[2]+'" stroke-width="7.500" stroke-dasharray="7 7"/><path d="'+yay(27,-58,33)+'Z" fill="'+karis(A[1],INK,.42)+'"/>';
+ s+='<path d="'+yay(18,-42,24)+'Z" fill="'+(n?'#ffdf9a':g?'#ffd9a4':'#d8efc4')+'"/>'+(n?'':'<path d="M-18 -20Q-9 -28 0 -21T18 -22V0H-18Z" fill="'+(g?'#94985c':'#7fb568')+'" stroke-width="1"/>')+'<path d="M-8 0L-3 -20H3L8 0Z" fill="'+(n?'#c98f62':'#f2d5a8')+'" stroke-width="1"/>';
+ s+=[[-27,-18],[18,27]].map(function(q){return'<path d="M'+q[0]+' 0V-56Q'+(q[0]+q[1])/2+' -62 '+q[1]+' -56V0Z" fill="'+(n?'#5e3a48':'#8a5236')+'"/><path d="M'+q[0]+' -40H'+q[1]+'M'+q[0]+' -22H'+q[1]+'" stroke="'+AL+'" stroke-width="1.600"/><circle cx="'+(q[0]+q[1])/2+'" cy="-31" r="1.700" fill="'+AL+'"/>'}).join('')+'<path d="M-42 0H42V4H-42Z" fill="'+A[2]+'"/>';
+ // 여덟모 탑 둘과 뾰족한 납 지붕
+ [-76,76].forEach(function(x){function X(v){return x+v}
+  s+='<path d="M'+X(-23)+' 0L'+X(-21)+' -164H'+X(21)+'L'+X(23)+' 0Z" fill="url(#bs1)'+CZ+'/>'+tas(X(-16),X(18),-150,-14)+'<path d="M'+X(-24)+' 0L'+X(-23)+' -10H'+X(23)+'L'+X(24)+' 0Z" fill="'+A[2]+'"/><rect x="'+X(-23)+'" y="-92" width="46" height="4.500" fill="'+A[2]+'"/>';
+  s+=[-128,-58].map(function(y){return'<path d="M'+X(-7)+' '+(y+13)+'v-19a7 7 0 0 1 14 0v19z" fill="'+A[2]+'"/><path d="M'+X(-4)+' '+(y+11)+'v-17a4 4 0 0 1 8 0v17z" fill="'+P+'" stroke-width="1"/>'}).join('');
+  for(i=0;i<6;i++)s+='<path d="M'+(X(-22)+i*7.500).toFixed(1)+' -168h6.500v5a3.250 3.250 0 0 1 -6.500 0z" fill="'+A[1]+'" stroke-width=".9"/>';
+  s+='<rect x="'+X(-27)+'" y="-178" width="54" height="11" fill="url(#bs1)'+CZ+'/>'+mz(X(-27),X(27),-178,7.500);
+  s+='<path d="M'+X(-20)+' -184C'+X(-13)+' -206 '+X(-5)+' -232 '+x+' -252C'+X(5)+' -232 '+X(13)+' -206 '+X(20)+' -184Q'+x+' -178 '+X(-20)+' -184Z" fill="url(#bs2)'+CZ+'/><path d="M'+X(-8)+' -182Q'+X(-4)+' -216 '+x+' -250M'+X(8)+' -182Q'+X(4)+' -216 '+x+' -250" stroke="'+K[1]+'" stroke-width="1.100" fill="none"/>'+alemi(x,-250.500,1.5)});
+ return s}
+function topkapi(m,sade){var k='t',n=m==='dusk',g=m==='sunset',s=bas(k,m)+gok(k,m),Y1=n?['#2f4a4a','#3c5c55','#263c40']:g?['#7f8a58','#97a068','#5d6d4c']:['#5fa05a','#7fbd6c','#4c8a58'];
+ s+='<path d="M-200 530Q120 494 330 512T720 500T1200 514V620H-200Z" fill="'+(n?'#4d4066':g?'#b38fa8':'#b7c4d6')+'"/>'+evler(m,-190,1200,function(){return 556},53,24);
+ function agac(x,y,r){return ek(x,y,'agsal','<path d="M'+(x-3)+' '+y+'v-'+(r*1.3)+'h6v'+(r*1.3)+'z" fill="'+kar('#7a5236',m)+'"/><circle cx="'+x+'" cy="'+(y-r*1.8)+'" r="'+r+'" fill="'+Y1[0]+'"/><circle cx="'+(x-r*.7)+'" cy="'+(y-r*1.3)+'" r="'+r*.7+'" fill="'+Y1[0]+'"/><circle cx="'+(x+r*.7)+'" cy="'+(y-r*1.35)+'" r="'+r*.7+'" fill="'+Y1[0]+'"/><circle cx="'+(x-r*.25)+'" cy="'+(y-r*2)+'" r="'+r*.6+'" fill="'+Y1[1]+'"/>',(x%7).toFixed(1))}
+ function servi(x,y,h){return ek(x,y,'agsal','<rect x="'+(x-2)+'" y="'+(y-10)+'" width="4" height="10" fill="'+kar('#7a5236',m)+'"/><path d="M'+x+' '+(y-h)+'C'+(x+h*.13)+' '+(y-h*.62)+' '+(x+h*.15)+' '+(y-h*.2)+' '+(x+h*.07)+' '+(y-7)+'H'+(x-h*.07)+'C'+(x-h*.15)+' '+(y-h*.2)+' '+(x-h*.13)+' '+(y-h*.62)+' '+x+' '+(y-h)+'Z" fill="'+Y1[2]+'"/><path d="M'+(x-h*.04)+' '+(y-h*.66)+'q-3 14 -2 26M'+(x+h*.03)+' '+(y-h*.45)+'q3 12 1 24" stroke="'+Y1[1]+'" stroke-width="1.300" fill="none" stroke-linecap="round"/>',(x%7).toFixed(1))}
+ s+='<g transform="translate(335 566) scale(1.06)">'+ayasofya(m)+'</g>';
+ s+='<path d="M-200 560Q100 548 330 556T700 552T1200 560V622H-200Z" fill="'+Y1[1]+'"/>';
+ s+=[[60,568,24],[120,572,20],[176,568,18],[462,568,17],[920,560,24]].map(function(q){return agac(q[0],q[1],q[2])}).join('')+servi(498,572,92)+servi(478,576,70)+servi(850,560,118)+servi(880,560,92);
+ // 궁전 문
+ s+='<g transform="translate(668 588) scale(1.12)">'+babusselam(m)+'</g>';
+ s+='<path d="M908 512V424" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><path d="M908 512V424" stroke="#e9e4da" stroke-width="2.400" stroke-linecap="round"/>'+bayrak(910,427,.9);
+ // 문으로 가는 돌길과 튤립 꽃밭
+ s+='<path d="M622 590H714L772 622H520Z" fill="'+(n?'#6a5a88':g?'#dfae92':'#f2dabb')+'"/><path d="M604 600H732M573 611H752M668 590V622M645 590L598 622M691 590L735 622" stroke="'+(n?'#4d4070':g?'#b98274':'#d3b294')+'" stroke-width="1.400" fill="none"/>';
+ var TR=n?['#a5304a','#c78a3a','#b8a8c8']:g?['#e04a4a','#f2a53c','#fbe6d8']:['#e8323c','#ffc93c','#ffffff'];
+ function tarh(x0,x1,kes){var t='<path d="M'+x0+' 590Q'+(x0+x1)/2+' 583 '+x1+' 590V618H'+x0+'Z" fill="'+(n?'#2c4a3c':g?'#6b7d4a':'#4f9448')+'"/>';for(var i=0;i<3;i++)for(var x=x0+9+i%2*6;x<x1-4;x+=13){if(kes&&!kes(x,i))continue;var y=597+i*8.5,q=.72+i*.14;t+='<path transform="translate('+x.toFixed(0)+' '+y+') scale('+q.toFixed(2)+')" d="M-5 -9C-5.500 -2 -3 1 0 1S5.500 -2 5 -9L2.500 -6L0 -10L-2.500 -6Z" fill="'+TR[i]+'"/>'}return t}
+ s+=tarh(-190,440)+tarh(790,1190);
+ s+=insan(640,596,.4,{ust:'#4f7fb0',alt:'#3b3f55',canta:1},m)+insan(655,597,.4,{ust:'#e28a5a',etek:1,uzun:1,sac:'#6b4226'},m)+gezen(686,607,.46,[{ust:'#7a9a6a',alt:'#5a4a3c',sac:'#2f2530'},{dx:19,ust:'#c95a7a',etek:1,ort:'#f3d9c0'}],m);
+ return s+marti(300,4,n?'#f6efe3':'#fff')+zemin(k,m)+Y.lamp(288,n||g)+Y.tulipPot(236)+Y.tulipPot(792)+(sade?'':halk(k,m))+'</svg>'}
+var L=[{id:'ist',tr:'Sultanahmet',ko:'술탄아흐메트',f:sultan},{id:'top',tr:'Topkapı Sarayı ve Ayasofya',ko:'톱카프·아야소피아',f:topkapi},{id:'car',tr:'Kapalıçarşı',ko:'그랜드바자르',f:carsi},{id:'gal',tr:'Galata Kulesi',ko:'갈라타 탑',f:galata},{id:'kiz',tr:'Kız Kulesi',ko:'크즈 쿨레시(처녀의 탑)',f:kiz},{id:'bal',tr:'Balat',ko:'발라트 골목',f:balat},{id:'emi',tr:'Emirgan Korusu',ko:'에미르간 튤립 공원',f:emirgan}];
 // 먹선 만화 느낌: 모든 면에 진한 테두리. 비치는 면(opacity), 빛(url), 글자에는 두르지 않음
 var SAY=0;
 function murekkep(v){SAY++;v=v.replace(/(id="|url\(#)([^")]+)/g,'$1$2_'+SAY);var a=v.indexOf('</defs>')+7,b=v.lastIndexOf('</svg>');return v.slice(0,a)+'<g stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round">'+v.slice(a,b).replace(/<(path|rect|circle|ellipse|g|text)([^>]*?)(\/?)>/g,function(t,n,o,son){if(/ stroke="/.test(o))return t;var yari=/ opacity="\.(5\d?|6\d?)"/.test(o)&&(n==='rect'||n==='path')&&!/fill="url/.test(o);if(yari)return'<'+n+o+' stroke-width="1"'+son+'>';return n==='text'||/ (fill-)?opacity="/.test(o)||/fill="url\(/.test(o)||/r="(\.\d+|1(\.\d+)?|2|2\.\d)"/.test(o)&&n==='circle'?'<'+n+o+' stroke="none"'+son+'>':t})+'</g></svg>'}
