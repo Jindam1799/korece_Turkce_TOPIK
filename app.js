@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.56','2026-12-27',{tr:['Manzaralardaki binalar ve tezgâhlar daha ince, daha yumuşak çizgilerle yenilendi','Açılış ekranında halay gerçekten oynanıyor, insanlar el sallıyor 👋'],ko:['풍경 속 건물과 수레의 선이 더 얇고 부드러워졌어요','시작 화면에서 사람들이 할라이를 추고 손을 흔들어요 👋']}],
 ['11.55','2026-12-27',{tr:['Bütün manzaralardaki insanlar yeniden çizildi: daha ince çizgiler, daha özenli kıyafetler 👗','Deongi artık her yerde aynı Deongi'],ko:['모든 풍경의 사람들을 새로 그렸어요. 선은 더 얇고 옷은 더 정성스럽게 👗','로고의 덩이도 같은 덩이로 맞췄어요']}],
 ['11.54','2026-12-27',{tr:['Yağmur yağınca Deongi şemsiyesini açar ☂️','Kar yağdıkça çatılarda, ağaçlarda ve Deongi’nin üstünde birikir; durunca yavaş yavaş erir ⛄','Yeni açılış ekranı: tüm Türkiye bir arada 🎈 Kapadokya, Ağrı Dağı, Pamukkale, Efes ve el ele halay çekenler'],ko:['비가 오면 덩이가 우산을 써요 ☂️','눈이 오면 지붕과 나무, 덩이 위에 점점 쌓이고, 그치면 천천히 녹아요 ⛄','새 시작 화면: 튀르키예가 한눈에 🎈 카파도키아, 아으르 산, 파묵칼레, 에페스와 손잡고 할라이를 추는 사람들']}],
 ['11.53','2026-12-27',{tr:['İstiklal: nostaljik tramvay artık hareket ediyor 🚋 Her dükkânın kendi tabelası var','Ortaköy: kumpirciler, takıcı ve çaycı tezgâhlarının başında 🥔','Ortaköy, Dolmabahçe ve İstiklal telefonda daha geniş görünüyor'],ko:['이스티클랄: 옛 노면전차가 이제 달려요 🚋 가게마다 간판도 달라졌어요','오르타쾨이: 쿰피르·장신구·차이 가게에 점원이 생겼어요 🥔','오르타쾨이·돌마바흐체·이스티클랄이 휴대폰에서 더 넓게 보여요']}],
