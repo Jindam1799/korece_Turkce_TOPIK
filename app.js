@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.41','2026-12-27',{tr:['Manzaralardaki sokak lambaları yeniden çizildi: artık yere sağlam basıyor, akşamları yumuşak ışık veriyor'],ko:['풍경의 가로등을 새로 그렸어요. 이제 바닥에 단단히 서 있고, 저녁에는 은은하게 빛나요']},538],
 ['11.40','2026-12-27',{tr:['Sultanahmet Meydanı\'ndaki güvercinler ve kasketli amcalar yeniden çizildi'],ko:['술탄아흐메트 광장의 비둘기와 모자 쓴 아저씨를 새로 그렸어요']},537],
 ['11.39','2026-12-27',{tr:['Öğren, Oyunlar ve Menü ekranlarındaki büyük başlıklar kalktı: Menü artık kaydırmadan tek ekrana sığıyor'],ko:['배우기, 게임, 메뉴 화면의 큰 제목을 뺐어요. 메뉴가 스크롤 없이 한 화면에 다 보여요']},536],
 ['11.38','2026-12-27',{tr:['Hava bulutluyken ekranda kayan çizgi kalktı: gökyüzünün rengi artık hemen ve doğal değişiyor'],ko:['날씨가 흐릴 때 화면에 세로 선이 지나가던 것을 없앴어요. 이제 하늘 색만 자연스럽게 바뀌어요']},535],
