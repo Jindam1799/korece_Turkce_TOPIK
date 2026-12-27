@@ -204,24 +204,54 @@ function insan(x,y,s,o,m){var gc=(++KISI*3.7%11).toFixed(1);function c(q){return
 function gezen(x,y,s,liste,m){var g=(KISI*2.9%13).toFixed(1);return'<g class="adimla" style="animation-delay:-'+g+'s">'+liste.map(function(o){o.yuru=1;return insan(x+(o.dx||0),y+(o.dy||0),s*(o.b||1),o,m).replace(/class="bc(\d)" style="[^"]*"/g,'class="bc$1" style="animation-delay:-'+g+'s"')}).join('')+'</g>'}
 var kus=function(x,y,s,m){return'<g transform="translate('+x+' '+y+') scale('+s+' '+Math.abs(s)+')"><path d="M-7 -3Q-4 -8 1 -7Q2 -11 5 -10.5L8 -9L5 -8Q5 -2 -1 -1.5L-9 -2Z" fill="'+kar('#8c93a8',m)+'"/><path d="M-1 -2V0M1 -2V0" stroke="#d0604a" stroke-width="1"/><circle cx="4.6" cy="-9" r=".7" fill="#222"/></g>'};
 // ---- 0 술탄아흐메트 광장 ----
+// ---- 모스크 몸체: 큰 돔 → 창 있는 원통벽 → 기대어 붙은 반돔 셋 → 몸체 → 타일 정문 ----
+function alemi(x,y,b){return'<path d="M'+(x-b*.9)+' '+y+'L'+(x-b*.35)+' '+(y-b*5)+'H'+(x+b*.35)+'L'+(x+b*.9)+' '+y+'Z" fill="#e7b54a" stroke-width=".7"/><circle cx="'+x+'" cy="'+(y-b*2.2)+'" r="'+b*1.25+'" fill="#f2c860" stroke="'+INK+'" stroke-width=".7"/><path d="M'+(x-b*1.1)+' '+(y-b*7.4)+'A'+b*1.35+' '+b*1.35+' 0 1 0 '+(x+b*1.1)+' '+(y-b*7.4)+'A'+b*1.25+' '+b*1.25+' 0 0 1 '+(x-b*1.1)+' '+(y-b*7.4)+'Z" fill="#f2c860" stroke-width=".6"/>'}
+function camii(m,A){var n=m==='dusk',g=m==='sunset',s='',i,CN=n?'#3a5fb0':g?'#4a5fa8':'#2f74c0',KR=n?'#a8425c':'#c9404a',AL='#e7b54a',GO=karis(A[0],A[1],.75),KP=n?['#ffd98a','#f0a94e']:g?['#8a4a52','#6a3444']:['#94603c','#6e4430'];
+ function kn(x,y,w,h){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(h||3.6)+'" fill="url(#sm4)'+CZ+' stroke-width=".9"/>'}
+ function dl(x,r,y,h,ks){return ks.map(function(k){return'<path d="M'+(x+k*r).toFixed(1)+' '+y+'Q'+(x+k*r*1.03).toFixed(1)+' '+(y-h*.72).toFixed(1)+' '+x+' '+(y-h+.6).toFixed(1)+'" stroke="'+A[4]+'" stroke-width=".9" fill="none" opacity=".85"/>'}).join('')}
+ function dom(x,y,r,h){return'<path d="M'+(x-r)+' '+y+'C'+(x-r)+' '+(y-h*.62)+' '+(x-r*.55)+' '+(y-h*.95)+' '+x+' '+(y-h)+'C'+(x+r*.55)+' '+(y-h*.95)+' '+(x+r)+' '+(y-h*.62)+' '+(x+r)+' '+y+'Z" fill="url(#sm2)'+CZ+'/>'}
+ function pr(x,y,w,h){var r=w/2;return'<path d="M'+(x-r-1.3)+' '+y+'v-'+(h-r)+'a'+(r+1.3)+' '+(r+1.3)+' 0 0 1 '+(w+2.6)+' 0v'+(h-r)+'z" fill="'+A[2]+'" stroke-width=".7"/><path d="M'+(x-r)+' '+y+'v-'+(h-r)+'a'+r+' '+r+' 0 0 1 '+w+' 0v'+(h-r)+'z" fill="'+A[5]+'" stroke-width=".7"/>'}
+ function bp(x,y,w,h){return pr(x,y,w,h)+'<path d="M'+x+' '+(y-h+.8)+'V'+(y-.5)+'M'+(x-w/2)+' '+(y-h*.45).toFixed(1)+'h'+w+'" stroke="'+A[2]+'" stroke-width=".7"/><rect x="'+(x-w/2-2.2)+'" y="'+y+'" width="'+(w+4.4)+'" height="1.9" fill="'+A[2]+'" stroke-width=".6"/>'}
+ function kulecik(x,y,w,h){return'<rect x="'+(x-w/2)+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" fill="url(#sm3)'+CZ+'/>'+pr(x,y-3,w*.34,h*.55)+kn(x-w/2-1.4,y-h-2.4,w+2.8,2.8)+dom(x,y-h-2.4,w*.52,w*.6)+dl(x,w*.52,y-h-2.4,w*.6,[-.4,.4])+alemi(x,y-h-2.4-w*.58,.9)}
+ s+='<defs>'+silindir('sm3',A[0],GO,karis(A[0],A[2],.5))+silindir('sm4',A[2],karis(A[2],A[1],.6),A[2])+'</defs>';
+ // 큰 돔과 원통벽: 창이 모두 보이게
+ s+=dom(500,396,49,49)+dl(500,49,396,49,[-.74,-.4,0,.4,.74])+'<path d="M461 384C463 371 471 361 482 355" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="'+(n?.16:.32)+'"/>'+alemi(500,347.5,1.7);
+ s+='<rect x="452" y="399" width="96" height="20" fill="url(#sm3)'+CZ+'/>';for(i=0;i<9;i++)s+=pr(460+i*10,416,4.6,11.5);for(i=0;i<8;i++)s+='<rect x="'+(464+i*10)+'" y="400" width="2" height="18.5" fill="'+A[2]+'" stroke-width=".5"/>';
+ s+=kn(448,395.5,104);
+ // 돔을 받치는 네모 몸체와 모서리 작은 탑
+ s+='<path d="M446 419H554V452H446Z" fill="url(#sm3)'+CZ+'/>'+kulecik(449,424,9,22)+kulecik(551,424,9,22);
+ // 양옆 반돔: 몸체에 기대어 비스듬히 내려옴
+ [[1,454],[-1,546]].forEach(function(q){var d=q[0],x=q[1],X=function(v){return x-d*v};s+='<path d="M'+x+' 421C'+X(16)+' 421 '+X(31)+' 431 '+X(34)+' 449H'+x+'Z" fill="url(#sm2)'+CZ+'/>'+[10,21].map(function(v){return'<path d="M'+x+' 421.5Q'+X(v)+' 428 '+X(v*1.16)+' 449" stroke="'+A[4]+'" stroke-width=".9" fill="none" opacity=".85"/>'}).join('')});
+ // 앞 반돔
+ s+='<path d="M462 449C462 432 478 422 500 421C522 422 538 432 538 449Z" fill="url(#sm2)'+CZ+'/>'+dl(500,38,449,28,[-.7,-.36,0,.36,.7])+'<path d="M470 442C472 435 478 430 485 427.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="'+(n?.14:.3)+'"/>';
+ // 반돔을 받치는 창 띠
+ s+='<rect x="418" y="451" width="164" height="17" fill="url(#sm3)'+CZ+'/>';for(i=0;i<15;i++)s+=pr(427+i*10.43,465.5,4.4,9.5);s+=kn(414,448,172);
+ // 바깥 모서리 돔
+ s+=kulecik(408,474,17,14)+kulecik(592,474,17,14);
+ // 본체
+ s+='<rect x="396" y="474" width="208" height="78" fill="url(#sm3)'+CZ+'/>'+kn(391,469,218,5);for(i=0;i<34;i++)s+='<path d="M'+(394+i*6.3).toFixed(1)+' 474h4l-1 2.6h-2z" fill="'+A[2]+'" stroke-width=".5"/>';
+ [396,430,570,604].forEach(function(x){s+='<rect x="'+(x-(x>600?5:x<400?0:2.5))+'" y="477" width="5" height="75" fill="url(#sm4)'+CZ+' stroke-width=".7"/>'});
+ s+=kn(396,512,70,2.8)+kn(534,512,70,2.8)+[408,421,441,455,545,559,579,592].map(function(x){return bp(x,506,6.6,18)+bp(x,543,6.6,20)}).join('');
+ // 정문: 겹겹의 틀, 타일 띠, 종유석 장식 아치, 나무 문
+ s+='<rect x="463" y="466" width="74" height="96" fill="url(#sm4)'+CZ+'/>';for(i=0;i<9;i++)s+='<path d="M'+(464+i*8.1).toFixed(1)+' 466v-3.5q3.6 -5.5 7.2 0v3.5z" fill="'+A[2]+'" stroke-width=".7"/>';s+=kn(460,465,80,3.2);
+ s+='<path d="M467 562V472H533V562H526V479H474V562Z" fill="'+CN+'" stroke-width=".8"/>';
+ function kr(x,y,q){return'<path d="M'+x+' '+(y-2.6)+'l2.3 2.6l-2.3 2.6l-2.3 -2.6z" fill="'+(q%2?'#fff4dc':AL)+'" stroke="none"/>'}
+ for(i=0;i<9;i++)s+=kr(474+i*6.5,475.5,i);for(i=0;i<11;i++)s+=kr(470.5,483+i*7.2,i)+kr(529.5,483+i*7.2,i);
+ s+='<path d="M474 562V479H526V562Z" fill="'+A[0]+'" stroke-width=".8"/><path d="M479 562V511C479 497 489 489 500 482.5C511 489 521 497 521 511V562Z" fill="'+karis(A[1],INK,.28)+'"/>';
+ for(var k=0;k<4;k++){var yy=493+k*4.6,w=5+k*4.1,N=2+k;for(i=0;i<N;i++){var ww=w*2/N;s+='<path d="M'+(500-w+i*ww).toFixed(1)+' '+yy+'h'+ww.toFixed(1)+'q0 4.6 -'+(ww/2).toFixed(1)+' 5.2q-'+(ww/2).toFixed(1)+' -.6 -'+(ww/2).toFixed(1)+' -5.2z" fill="'+(k%2?A[2]:A[0])+'" stroke-width=".6"/>'}}
+ s+='<rect x="484" y="513" width="32" height="5.5" fill="'+KR+'" stroke-width=".7"/><path d="M487 515.8q2.3 -2.6 4.6 0t4.6 0t4.6 0t4.6 0t4.6 0" stroke="'+AL+'" stroke-width="1" fill="none"/>';
+ s+='<path d="M485 562V527C485 522 491 519.5 500 519.5S515 522 515 527V562Z" fill="'+KP[0]+'"/><path d="M500 520V562" stroke-width="1"/>'+[[487.5,10],[502.5,10]].map(function(p){return'<rect x="'+p[0]+'" y="527" width="'+p[1]+'" height="12" rx="1" fill="'+KP[1]+'" stroke-width=".6"/><rect x="'+p[0]+'" y="543" width="'+p[1]+'" height="15" rx="1" fill="'+KP[1]+'" stroke-width=".6"/><path d="M'+(p[0]+5)+' 530l2.5 3l-2.5 3l-2.5 -3zM'+(p[0]+5)+' 546l2.7 4.5l-2.7 4.5l-2.7 -4.5z" fill="'+AL+'" stroke="none"/>'}).join('')+'<circle cx="498.3" cy="541" r="1" fill="'+AL+'"/><circle cx="501.7" cy="541" r="1" fill="'+AL+'"/>';
+ [479,517.5].forEach(function(x){s+='<rect x="'+x+'" y="517" width="3.6" height="42" fill="url(#sm4)'+CZ+' stroke-width=".6"/><path d="M'+(x-1)+' 517h5.6l-1 -3h-3.6zM'+(x-1)+' 559h5.6v3h-5.6z" fill="'+AL+'" stroke-width=".6"/>'});
+ s+='<path d="M459 565V561H541V565ZM454 569V565H546V569Z" fill="'+A[2]+'" stroke-width=".8"/>';
+ return s}
 function sultan(m,sade){var k='s',n=m==='dusk',g=m==='sunset',s=bas(k,m)+gok(k,m,392,270),A=n?['#6a5c98','#483d78','#a08cc0','#3a3a80','#262760','#ffd27a']:g?['#f2bfa4','#b07a9c','#ffe2c0','#6a68b0','#484a90','#5a3f74']:['#fbe8d0','#c9aac0','#fffaf0','#6f94cc','#4a6cab','#3f4f8a'],alem='#e7b54a';
- function kub(x,y,r,h){return'<path d="M'+(x-r)+' '+y+'C'+(x-r)+' '+(y-h*.75)+' '+(x-r*.45)+' '+(y-h)+' '+x+' '+(y-h)+'S'+(x+r)+' '+(y-h*.75)+' '+(x+r)+' '+y+'Z" fill="url(#sm2)'+CZ+'/><path d="M'+(x-r*.4)+' '+y+'Q'+(x-r*.42)+' '+(y-h*.7)+' '+x+' '+(y-h)+'" stroke="'+A[4]+'" stroke-width=".9" fill="none" opacity=".7"/>'+(r>14?'<path d="M'+x+' '+(y-h)+'v-'+(r*.2+4).toFixed(0)+'" stroke="'+INK+'" stroke-width="3.6"/><path d="M'+x+' '+(y-h)+'v-'+(r*.2+4).toFixed(0)+'" stroke="'+alem+'" stroke-width="1.8"/><circle cx="'+x+'" cy="'+(y-h-3)+'" r="1.8" fill="'+alem+'"/>':'')}
+ function kub(x,y,r,h){return'<path d="M'+(x-r)+' '+y+'C'+(x-r)+' '+(y-h*.75)+' '+(x-r*.45)+' '+(y-h)+' '+x+' '+(y-h)+'S'+(x+r)+' '+(y-h*.75)+' '+(x+r)+' '+y+'Z" fill="url(#sm2)'+CZ+'/><path d="M'+(x-r*.4)+' '+y+'Q'+(x-r*.42)+' '+(y-h*.7)+' '+x+' '+(y-h)+'" stroke="'+A[4]+'" stroke-width=".9" fill="none" opacity=".7"/>'+(r>14?alemi(x,y-h+.6,1.1):'')}
  function pn(x,y,w,h){return'<path d="M'+x+' '+y+'v-'+(h-w/2)+'a'+w/2+' '+w/2+' 0 0 1 '+w+' 0v'+(h-w/2)+'z" fill="'+A[5]+'"/>'}
- function min(x,top,w,b){var t='<rect x="'+(x-w/2)+'" y="'+(top+34)+'" width="'+w+'" height="'+(b-top-34)+'" fill="url(#sm1)'+CZ+'/><path d="M'+(x-w/2-.6)+' '+(top+34)+'L'+x+' '+top+'L'+(x+w/2+.6)+' '+(top+34)+'Z" fill="'+A[3]+'"/><path d="M'+x+' '+top+'v-8" stroke="'+INK+'" stroke-width="3.2"/><path d="M'+x+' '+top+'v-8" stroke="'+alem+'" stroke-width="1.6"/>';[56,92,128].forEach(function(d){if(top+d<b-40)t+='<path d="M'+(x-w/2-3.5)+' '+(top+d)+'h'+(w+7)+'v-5h-'+(w+7)+'zM'+(x-w/2)+' '+(top+d+6)+'L'+(x-w/2-3)+' '+(top+d)+'H'+(x+w/2+3)+'L'+(x+w/2)+' '+(top+d+6)+'Z" fill="'+A[2]+'"/>'+(n?'<path d="M'+(x-w/2-3)+' '+(top+d-6)+'h'+(w+6)+'" stroke="#ffd27a" stroke-width="1.5"/>':'')});return t}
+ function min(x,top,w,b){var t='<rect x="'+(x-w/2)+'" y="'+(top+34)+'" width="'+w+'" height="'+(b-top-34)+'" fill="url(#sm1)'+CZ+'/><path d="M'+(x-w/2-.6)+' '+(top+34)+'L'+x+' '+top+'L'+(x+w/2+.6)+' '+(top+34)+'Z" fill="'+A[3]+'"/>'+alemi(x,top+1.5,1.1)+'';[56,92,128].forEach(function(d){if(top+d<b-40)t+='<path d="M'+(x-w/2-3.5)+' '+(top+d)+'h'+(w+7)+'v-5h-'+(w+7)+'zM'+(x-w/2)+' '+(top+d+6)+'L'+(x-w/2-3)+' '+(top+d)+'H'+(x+w/2+3)+'L'+(x+w/2)+' '+(top+d+6)+'Z" fill="'+A[2]+'"/>'+(n?'<path d="M'+(x-w/2-3)+' '+(top+d-6)+'h'+(w+6)+'" stroke="#ffd27a" stroke-width="1.5"/>':'')});return t}
  s+='<defs>'+silindir('sm1',A[0],A[1],A[2])+silindir('sm2',A[3],A[4])+'</defs>';if(n)s+='<ellipse cx="500" cy="490" rx="250" ry="120" fill="url(#p'+k+m+')" opacity=".5"/>';
  s+=evler(m,-10,1010,function(){return 545},83,26);
  s+='<g transform="translate(500 560) scale('+(sade?1.4:1.72)+') translate(-500 -560)" stroke-width=".95">'+min(330,318,9,550)+min(670,318,9,550)+min(388,276,10,540)+min(612,276,10,540);
- // 몸체와 돔 폭포 (뒤에서 앞으로: 원통벽과 창 → 큰 돔 → 옆 돔 → 몸체 → 앞 돔)
- var kap=n?'#ffcf87':g?'#8a4f5c':'#8a5a3c',gol=n?'#554a86':g?'#d39aa0':'#dcc3cc';
- function korn(x,y,w){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="5" fill="'+A[2]+'"/>'}
- s+='<rect x="448" y="410" width="104" height="26" fill="'+A[2]+'"/>'+[458,471,484,497.5,511,524,537].map(function(x){return pn(x-1,427,6.5,12)}).join('')+korn(445,407,110)+kub(500,408,53,49)
- +kub(452,436,29,25)+kub(548,436,29,25)
- +'<rect x="430" y="436" width="140" height="38" fill="'+A[0]+'"/><path d="M548 436H570V474H548Z" fill="'+gol+'"/>'+korn(426,433,148)+kub(500,454,37,27)+korn(461,452,78)+[438,554].map(function(x){return pn(x,467,8,17)}).join('')+[472,486,500,514].map(function(x){return pn(x+3,470,8,11)}).join('')
- +kub(412,470,15,17)+kub(588,470,15,17)
- +'<rect x="396" y="474" width="208" height="78" fill="'+A[0]+'"/><path d="M566 474H604V552H566Z" fill="'+gol+'"/>'+korn(391,469.5,218)+'<rect x="396" y="512" width="70" height="3" fill="'+A[2]+'"/><rect x="534" y="512" width="70" height="3" fill="'+A[2]+'"/>'
- +[404,424,444,548,570,588].map(function(x){return pn(x,507,9,21)+pn(x,540,9,19)}).join('');
- // 정문: 벽 기둥, 뾰족 아치, 나무 문과 계단
- s+='<rect x="468" y="476" width="64" height="86" fill="'+A[2]+'"/><path d="M475 562V508Q475 488 500 481Q525 488 525 508V562Z" fill="'+A[1]+'"/><path d="M482 562V511Q482 496 500 490Q518 496 518 511V562Z" fill="'+kap+'"/><path d="M500 490V562M482 518H518" stroke="'+INK+'" stroke-width="1.3"/><path d="M486 524H496V540H486ZM504 524H514V540H504Z" fill="none" stroke="'+(n?'#c98a4a':'#c9a06a')+'" stroke-width="1.2"/><circle cx="497" cy="546" r="1.3" fill="#e7b54a"/><circle cx="503" cy="546" r="1.3" fill="#e7b54a"/>';
+ s+=camii(m,A);
  s+=min(352,300,9,556)+min(648,300,9,556)+'</g>';
  // 안뜰 담과 작은 돔
  for(var i=0;i<22;i++){var x=60+i*40;if(x>455&&x<545)continue;s+=kub(x,538,14,12)}
@@ -235,7 +265,7 @@ function sultan(m,sade){var k='s',n=m==='dusk',g=m==='sunset',s=bas(k,m)+gok(k,m
  // 사람들
  s+=insan(462,574,.3,{ust:'#4f7fb0',alt:'#3b3f55',canta:1},m)+insan(474,575,.3,{ust:'#e28a5a',etek:1,uzun:1,sac:'#6b4226'},m)+insan(556,574,.3,{ust:'#7a9a6a',alt:'#5a4a3c',sapka:'#e8dcc0'},m)+insan(350,577,.33,{ust:'#c95a6a',etek:1,ort:'#f0d9b0'},m)+insan(363,578,.33,{ust:'#4a5a7a',biyik:1},m)+insan(612,577,.33,{ust:'#f0c04a',uzun:1,sac:'#2f2530'},m);
  s+=gezen(580,585,.42,[{ust:'#5b8f7a',alt:'#3f4660',sapka:'#d9c49a'},{dx:20,ust:'#d9738f',etek:1,uzun:1,sac:'#7a4a2a'}],m)+gezen(424,592,.46,[{ust:'#7a5aa0',etek:1,ort:'#e9c7d6'},{dx:-19,b:.68,ust:'#f2b23a',alt:'#3f6f9f',elS:'balon',kol:[70,8],dir:[60,0]}],m);
- if(sade)return s+Y.gulls(sade?300:150,4,n?'#f6efe3':'#fff')+zemin(k,m)+Y.lamp(290,n||g)+Y.lamp(710,n||g)+'</svg>';
+ if(sade)return s+'<g transform="translate(-190 0)">'+Y.gulls(262,4,n?'#f6efe3':'#fff')+'</g>'+zemin(k,m)+Y.lamp(290,n||g)+Y.lamp(710,n||g)+'</svg>';
  // 시미트 수레
  s+='<g transform="translate(664 612)"><ellipse rx="40" ry="4" fill="#000" opacity=".15"/><path d="M-30 -62V-26M30 -62V-26" stroke="'+kar('#c9973a',m)+'" stroke-width="2.5"/><path d="M-30 -30H30V-10H-30Z" fill="'+kar('#d8202f',m)+'"/><path d="M-30 -30H30V-26H-30ZM-30 -13H30V-10H-30Z" fill="'+kar('#f2c14a',m)+'"/><text y="-15" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">SİMİT</text><g fill="'+kar('#fffaf0',m)+'"><circle cx="-18" cy="-6" r="7" stroke="'+kar('#6b4226',m)+'" stroke-width="2.5"/><circle cx="18" cy="-6" r="7" stroke="'+kar('#6b4226',m)+'" stroke-width="2.5"/></g><rect x="-28" y="-52" width="56" height="22" fill="'+(n?'#ffe3a0':'#dff0f6')+'" opacity=".75"/>'
  +[0,1].map(function(r){return[-21,-10.5,0,10.5,21].map(function(q){return'<circle cx="'+q+'" cy="'+(-35-r*9)+'" r="3.8" fill="none" stroke="'+kar('#c57a30',m)+'" stroke-width="2.6"/>'}).join('')}).join('')+[0,1,2,3,4,5].map(function(q){return'<path d="M'+(-36+q*12)+' -62h12v7a6 5 0 0 1 -12 0zM'+(-36+q*12)+' -62L'+(-28+q*9.3)+' -72h9.3L'+(-24+q*12)+' -62Z" fill="'+kar(q%2?'#fffaf0':'#d8202f',m)+'"/>'}).join('')+'</g>';
