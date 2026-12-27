@@ -88,4 +88,4 @@ function basla(kutu,dil,surdur){dur();var cv=kutu.querySelector('canvas'),deo=ku
   nk.style.left=(Math.min(1,z/SON)*100).toFixed(1)+'%'}
  kutu.ucus=ciz;function adim(s){if(!surdur()||!document.body.contains(cv)){raf=0;return}if(!t0)t0=s;if(!YK&&s-t0<2500)t0=s-0;ciz((s-t0)/1000);raf=requestAnimationFrame(adim)}raf=requestAnimationFrame(adim)}
 function dur(){if(raf)cancelAnimationFrame(raf);raf=0}
-return{basla:basla,dur:dur,hazirla:hazirla}})();
+return{resimler:resimler,basla:basla,dur:dur,hazirla:hazirla}})();
