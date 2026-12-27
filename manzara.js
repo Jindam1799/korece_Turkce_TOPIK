@@ -214,7 +214,7 @@ function ek(x,y,c,v,g){return'<g transform="translate('+x+' '+y+')"><g class="'+
 // 첫 화면을 새로 그릴 때마다 옷 색을 섞음 (장사하는 사람과 이야기 장면은 그대로)
 var RENK=0,TUR={};
 function sira(k,L){var q=TUR[k];if(!q||!q.length){q=TUR[k]=L.slice();for(var i=q.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),z=q[i];q[i]=q[j];q[j]=z}}return q.pop()}
-function giydir(o){if(!RENK||o.onluk||o.fes||o.yelek)return o;var y={},k;for(k in o)y[k]=o[k];y.ust=sira('ust',['#d8604a','#f0b445','#4f8fb0','#5b8f7a','#c95a7a','#7a5aa0','#e28a5a','#3f9a9a','#8fb860','#e07fa0','#5f74c0','#c9505a','#f2d06a','#8fa9c8']);
+function giydir(o){if(!RENK||o.sabit||o.onluk||o.fes||o.yelek)return o;var y={},k;for(k in o)y[k]=o[k];y.ust=sira('ust',['#d8604a','#f0b445','#4f8fb0','#5b8f7a','#c95a7a','#7a5aa0','#e28a5a','#3f9a9a','#8fb860','#e07fa0','#5f74c0','#c9505a','#f2d06a','#8fa9c8']);
  if(o.etek&&!o.ort){y.giy=o.giy!=null&&o.elS?o.giy:sira('giy',[0,0,1,2]);y.alt=sira('kot',['#3f5f94','#5a78a8','#3b3f55','#8a6a4a'])}else y.alt=sira('alt',['#3b4a6b','#4a4660','#5a4a3c','#3f6f9f','#6b5a48','#3f5a50']);
  if(o.ort)y.ort=sira('ort',['#f0d9b0','#f2c9d6','#cfe0ee','#f3e6c8','#d9c7ea','#bfe0d0']);if(o.sapka)y.sapka=sira('sapka',['#c79a62','#9a7a5a','#5f6f8a','#d8b98a','#7a8a5a']);return y}
 function insan(x,y,s,o,m){o=giydir(o);var gc=(++KISI*3.7%11).toFixed(1);function c(q){return kar(q,m)}var ten=c(o.ten||'#f2c6a0'),ust=c(o.ust),alt=c(o.alt||'#3b4a6b'),sac=c(o.sac||'#3a2a22'),yr=o.yuru,a='';
@@ -340,10 +340,13 @@ function meydan(m){var n=m==='dusk',g=m==='sunset';function c(q){return kar(q,m)
 // 광장 벤치: 나무 판과 검은 쇠다리. 앉은 사람(o.L 목록)은 등받이 앞, 앉는 판 위에
 function bank(x,y,s,L,m){function c(q){return kar(q,m)}var W=c('#b07a46'),W2=c('#8a5a34'),D=c('#2f3340'),t='<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse rx="62" ry="4" fill="#000" opacity=".15"/>';
  t+='<path d="M-50 -17L-53 -44M50 -17L53 -44" stroke="'+D+'" stroke-width="3.400" stroke-linecap="round"/>'+[-41,-33].map(function(q){return'<rect x="-56" y="'+q+'" width="112" height="6" rx="2" fill="'+W+'"/>'}).join('');
- var on='';(L||[]).forEach(function(o){var px=o.x||0,g=c(o.alt||'#3b4a6b');o.govde=1;
-  on+='<path d="M'+(px-6.500)+' -17V-3M'+(px+6.500)+' -17V-3" stroke="'+g+'" stroke-width="8"/><path d="M'+(px-12)+' -4H'+(px-1)+'V0H'+(px-14)+'Q'+(px-14)+' -3 '+(px-12)+' -4ZM'+(px+12)+' -4H'+(px+1)+'V0H'+(px+14)+'Q'+(px+14)+' -3 '+(px+12)+' -4Z" fill="'+c('#33303c')+'"/>';
-  t+=insan(px,-17+34,1,o,m)+'<path d="M'+(px-12.500)+' -21H'+(px+12.500)+'V-15H'+(px-12.500)+'Z" fill="'+g+'"/>'});
- t+='<path d="M-58 -20H58V-14H-58Z" fill="'+W2+'"/><path d="M-58 -23H58V-18H-58Z" fill="'+W+'"/>'+on+'<path d="M-48 -15Q-52 -8 -46 0M48 -15Q52 -8 46 0" stroke="'+D+'" stroke-width="3.400" fill="none" stroke-linecap="round"/>';
+ // 앞에서 본 앉은 다리: 허벅지가 앉는 판 위로 앞으로 나오고, 무릎에서 꺾여 정강이가 판 앞으로 내려옴
+ var on='';(L||[]).forEach(function(o){o=giydir(o);o.sabit=1;var px=o.x||0,dr=o.etek&&(o.giy===1||o.giy===2),g=c(dr?o.ust:o.alt||(o.etek&&o.ort?'#4a4f6b':o.etek?'#3f5f94':'#3b4a6b')),sh=c(dr?(o.ten||'#f2c6a0'):g===c(o.ust)?'#3b4a6b':o.alt||'#3b4a6b'),ay=c(o.etek&&o.giy!==3&&!o.ort?'#f4f0ea':'#33303c');o.govde=1;if(dr)sh=c(o.ten||'#f2c6a0');else sh=g;
+  t+=insan(px,-21+34,1,o,m);
+  on+='<path d="M'+(px-12.500)+' -26H'+(px+12.500)+'V-17Q'+(px+12.500)+' -12.500 '+(px+8)+' -12.500H'+(px-8)+'Q'+(px-12.500)+' -12.500 '+(px-12.500)+' -17Z" fill="'+g+'"/><path d="M'+px+' -24V-13" stroke="'+karis(g,'#1b1736',.35)+'" stroke-width="1"/>';
+  on+='<path d="M'+(px-6.500)+' -14L'+(px-7.500)+' -3.500M'+(px+6.500)+' -14L'+(px+7.500)+' -3.500" stroke="'+sh+'" stroke-width="7.500" stroke-linecap="round"/>';
+  on+='<ellipse cx="'+(px-8.500)+'" cy="-1.800" rx="5.200" ry="2.800" fill="'+ay+'"/><ellipse cx="'+(px+8.500)+'" cy="-1.800" rx="5.200" ry="2.800" fill="'+ay+'"/>'});
+ t+='<path d="M-58 -20H58V-14H-58Z" fill="'+W2+'"/><path d="M-58 -23H58V-18H-58Z" fill="'+W+'"/><path d="M-48 -15Q-52 -8 -46 0M48 -15Q52 -8 46 0" stroke="'+D+'" stroke-width="3.400" fill="none" stroke-linecap="round"/>'+on;
  return t+'</g>'}
 // 갈색 관광 안내판
 function levha(x,y,m){function c(q){return kar(q,m)}return'<g transform="translate('+x+' '+y+')"><ellipse rx="26" ry="3" fill="#000" opacity=".15"/><path d="M-20 0V-40H-17V0ZM17 0V-40H20V0Z" fill="'+c('#7a7f90')+'"/><rect x="-37" y="-51" width="74" height="30" rx="3.500" fill="'+c('#7a4526')+'"/><rect x="-34.500" y="-48.500" width="69" height="25" rx="2" fill="none" stroke="#fff" stroke-width="1"/><g fill="#fff" font-family="Nunito,sans-serif" font-weight="800" text-anchor="middle"><text y="-38.500" font-size="8.800">SULTANAHMET</text><text y="-28" font-size="8.800">MEYDANI</text></g></g>'}
