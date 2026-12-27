@@ -26,7 +26,9 @@ function istSun(d){d=d||new Date();const loc=new Date(d.getTime()+180*60000),y=l
  const g=2*Math.PI/365*(N-1),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
  dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
  lat=41.01*Math.PI/180,lng=28.98,ha=Math.acos(Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec))*180/Math.PI;
- return{rise:720-4*(lng+ha)-eq+180,set:720-4*(lng-ha)-eq+180,now:loc.getUTCHours()*60+loc.getUTCMinutes()}}
+ return{rise:720-4*(lng+ha)-eq+180,set:720-4*(lng-ha)-eq+180,now:SAAT!==null?SAAT:loc.getUTCHours()*60+loc.getUTCMinutes()+loc.getUTCSeconds()/60}}
+// 시험: ?saat=17:20 (이스탄불 시각)
+var SAAT=(function(){try{var q=/^(\d+):(\d+)$/.exec(new URLSearchParams(location.search).get('saat')||'');return q?+q[1]*60+ +q[2]:null}catch(e){return null}})();
 function istMode(d){try{const q=new URLSearchParams(location.search).get('tod');if(q)return q==='night'?'dusk':q}catch(e){}
  const t=istSun(d),n=t.now;if(n>=t.rise-30&&n<t.rise+30)return'sunset';if(n>=t.set-45&&n<t.set+35)return'sunset';if(n>=t.rise+30&&n<t.set-45)return'day';return'dusk'}
 function istFloor(m){m=m==='auto'?istMode():m;return m==='dusk'||m==='night'?'#80596a':m==='sunset'?'#c98d6a':'#e0ac78'}
