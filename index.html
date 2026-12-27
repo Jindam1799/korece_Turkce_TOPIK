@@ -412,8 +412,8 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .season .hyer{top:auto;height:11%;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.82))}
 .season .hsis{top:38%;height:34%;right:-40%;left:-40%;background:linear-gradient(rgba(232,236,246,0),rgba(232,236,246,.75) 45%,rgba(232,236,246,0));animation:hsis 16s ease-in-out infinite alternate}.season .hsis.iki{top:58%;animation-duration:23s;animation-direction:alternate-reverse}@keyframes hsis{from{transform:translateX(-14%)}to{transform:translateX(14%)}}
 .hyel{position:absolute;left:-140px;animation:hyel 5.2s ease-in infinite}.hyel path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;opacity:.75}@keyframes hyel{to{transform:translateX(1150px)}}.hyap{position:absolute;left:-20px;width:13px;animation:hyap 6s linear infinite}@keyframes hyap{25%{transform:translate(130px,34px) rotate(140deg)}50%{transform:translate(270px,-8px) rotate(300deg)}75%{transform:translate(480px,40px) rotate(480deg)}100%{transform:translate(1100px,20px) rotate(720deg)}}
-.ruz #mascot>svg{transform-origin:50% 96%;animation:hsal 1.5s ease-in-out infinite alternate}@keyframes hsal{from{transform:rotate(.4deg)}to{transform:rotate(3.4deg)}}.ruz .camasir{animation-duration:.7s}.mnzhv{margin:2px 0 10px;font-weight:700;font-size:.95em}.mnzhv small{display:block;font-weight:400;opacity:.7;font-size:.78em}
-@media (prefers-reduced-motion:reduce){.season i,.season u,.season s,.hyel,.hyap{display:none}.season .hsis,.ruz #mascot>svg{animation:none}}
+.ruz #mascot>svg{transform-origin:50% 96%;animation:hsal 1.5s ease-in-out infinite alternate}@keyframes hsal{from{rotate:.4deg}to{rotate:3.4deg}}.season .hyerk{position:absolute;left:0;bottom:0;width:100%;transition:height 3s}.season .hsu{position:absolute;height:7px;border-radius:50%;background:#8fb6e6;opacity:.6;border:1px solid #dbe8ff}.mascot{isolation:isolate}.mascot .dghv{position:absolute;inset:0;pointer-events:none}.mascot .dghv.arka{z-index:-1}.dgsem{transform-origin:0 60px;animation:dgac .55s cubic-bezier(.3,1.5,.5,1)}.dghv.git .dgsem{animation:dgkap .5s ease-in forwards}@keyframes dgac{from{transform:scale(.12,.9);opacity:0}}@keyframes dgkap{to{transform:scale(.1,.9);opacity:0}}.dgdam{opacity:0;animation:dgdam 2.1s ease-in infinite}@keyframes dgdam{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translateY(52px);opacity:0}}.ruz .camasir{animation-duration:.7s}.mnzhv{margin:2px 0 10px;font-weight:700;font-size:.95em}.mnzhv small{display:block;font-weight:400;opacity:.7;font-size:.78em}
+@media (prefers-reduced-motion:reduce){.season i,.season u,.season s,.hyel,.hyap{display:none}.season .hsis,.ruz #mascot>svg,.dgsem{animation:none}.dgdam{display:none}}
 .scene{position:absolute;inset:0}.scene svg{width:100%;height:100%;display:block}
 .scene .bal{animation:float 7s ease-in-out infinite}.scene .bal:nth-of-type(2){animation-duration:9s;animation-delay:-3s}.scene .bal:nth-of-type(3){animation-duration:8s;animation-delay:-5s}
 .scene .ferry{animation:sail 40s linear infinite}
@@ -792,24 +792,20 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .ihead,.imascot,.ifoot{position:relative;text-align:center}
 @keyframes iIn{from{opacity:0;transform:translateY(-16px) scale(.96)}}
 .ihead{padding:26px 10px 10px;min-width:min(92vw,360px);animation:iIn 1s cubic-bezier(.3,1.3,.5,1) both}
-.ihead:before{content:"";position:absolute;left:50%;top:50%;width:130%;height:120%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,252,240,.85),rgba(255,252,240,.45) 55%,rgba(255,252,240,0));z-index:-1;pointer-events:none}
-.intro h1{margin:0;padding:0 .08em .1em;font:900 clamp(78px,24vw,108px)/1.15 "Deongi Title","Noto Serif KR","Nanum Myeongjo",serif;letter-spacing:-1px;color:#0b4da2;text-shadow:0 -3px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 7px 0 #e9c46a,0 10px 14px rgba(20,40,80,.28);animation:iBob 3.6s ease-in-out 1s infinite}
+.ihead:before{content:none}
+.intro h1{margin:0 auto;width:min(66vw,270px);aspect-ratio:1712/1030;font:900 clamp(70px,22vw,100px)/1.1 "Deongi Title","Noto Serif KR",serif;color:#1f4f9f;animation:iBob 3.6s ease-in-out 1s infinite}.intro h1 svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes iBob{50%{transform:translateY(-5px)}}
-.isub{margin:6px 0 0}
-.irib{position:relative;display:inline-block;padding:7px 26px 8px;background:linear-gradient(#b8432f,#9a3022);color:#fffaf0;font:italic 700 clamp(18px,5.3vw,22px)/1.15 Lora,Georgia,"Times New Roman",serif;letter-spacing:.2px;box-shadow:0 4px 0 #6e2016,0 8px 14px rgba(0,0,0,.18);border-radius:4px}
-.irib i{font-style:italic;color:#f6d36a}
-.irib:before,.irib:after{content:"";position:absolute;top:9px;width:22px;height:100%;background:#86281b;z-index:-1}
-.irib:before{left:-16px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
-.irib:after{right:-16px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.isub{margin:14px 0 0}
+.irib{display:inline-flex;align-items:stretch;border:3px solid #1b1736;border-radius:18px;overflow:hidden;background:#fffdf7;box-shadow:0 5px 0 #1b1736;font:900 clamp(18px,5.4vw,23px)/1 Nunito,"Intro KR",sans-serif;letter-spacing:-.2px}.irib b,.irib em{white-space:nowrap}.itag{white-space:nowrap}.irib b{padding:12px 15px 12px 18px;color:#1f3f86;font-weight:900}.irib em{padding:12px 17px 12px 14px;font-style:normal;color:#fff;background:#c8302c;border-left:3px solid #1b1736}
 .intro:not(.rdy) .ihead,.intro:not(.rdy) .imascot,.intro:not(.rdy) .ipress,.intro:not(.rdy) .ifoot{animation:none!important;opacity:0!important}.iscene{opacity:0;transition:opacity .35s}.intro.cz:not(.rdy) .iscene{opacity:.01}.intro.rdy .iscene{opacity:1}
 .isay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;pointer-events:none;transition:opacity .3s,transform .3s}.intro.rdy .isay{opacity:0;transform:scale(1.12)}.isr{display:flex;align-items:flex-end;font:900 clamp(76px,24vw,120px)/1 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 5px 0 rgba(11,45,98,.35)}.isk{display:block;height:1.12em;width:.62em;overflow:hidden;text-align:center;transition:width .2s}.isk i{display:block;font-style:normal;line-height:1.12;will-change:transform}.isay:not(.y2) .isk:nth-child(1),.isay:not(.y1) .isk:nth-child(2){width:0}.isr b{font-size:.42em;margin:0 0 .28em .12em;opacity:.9}.isb{width:min(56vw,240px);height:8px;border-radius:8px;background:rgba(255,255,255,.28);overflow:hidden}.isb u{display:block;height:100%;border-radius:8px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--p,0))}.isay p{margin:0;min-height:1.3em;font:800 17px/1.3 Nunito,"Noto Sans KR",sans-serif}.isay.hata .isr,.isay.hata .isb{display:none}.imascot,.ifoot{transition:opacity .45s}
 .itag,.itopik{font-family:Nunito,"Intro KR","Noto Sans KR",sans-serif}
-.itag{display:inline-block;margin:14px 0 0;padding:5px 14px;border-radius:999px;background:rgba(255,250,240,.92);box-shadow:0 2px 0 rgba(31,79,143,.25);font-size:12.5px;font-weight:800;letter-spacing:1.4px;color:#0b4da2}
-.itopik{display:flex;justify-content:center;gap:10px;margin:10px 0 0;letter-spacing:.8px}.itopik span{padding:5px 16px;border-radius:999px;background:#0b4da2;border:1.5px solid #fff;font-size:12.5px;font-weight:900;color:#fff;box-shadow:0 2px 0 #e9c46a}
+.itag{margin:17px 0 0;font-size:14.5px;font-weight:900;letter-spacing:1.1px;color:#fff;text-shadow:0 2px 0 rgba(18,36,90,.55),0 0 10px rgba(18,36,90,.45)}
 .imascot{width:min(50vw,220px);aspect-ratio:180/210;margin-top:auto;margin-bottom:6px;animation:breathe 3.5s ease-in-out infinite}
 .imascot svg{width:100%;height:100%;overflow:visible}.imascot{z-index:2}
 .ifoot{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));margin:0;z-index:1}
-.ipress{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);white-space:nowrap;z-index:3;margin:0;font:800 17px Nunito,sans-serif;color:#fff;background:linear-gradient(#2558a3,#1b427f);border:2px solid #e9c46a;border-radius:14px;padding:10px 24px;box-shadow:0 4px 0 #122d58,0 8px 18px rgba(0,0,0,.25);animation:iBlink 1.3s ease-in-out infinite}
+.ipress{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);white-space:nowrap;z-index:3;margin:0;font:900 17px/1 Nunito,sans-serif;color:#fff;background:#1f5fb0;border:3px solid #1b1736;border-radius:99px;padding:14px 26px;box-shadow:0 5px 0 #1b1736;animation:iBlink 1.3s ease-in-out infinite}
+@media(max-height:700px){.intro{padding-top:calc(6px + env(safe-area-inset-top))}.ihead{padding-top:14px}.intro h1{width:min(46vw,185px)}.irib{font-size:17px}.irib b,.irib em{padding-top:9px;padding-bottom:9px}.isub{margin-top:9px}.itag{font-size:12px;margin-top:13px}.ipress{top:56%;font-size:15.5px;padding:12px 22px}.imascot{width:min(36vw,140px)}}
 .intro.rdy .ipress{animation:iPin .4s .3s ease-out both,iBlink 1.3s .9s ease-in-out infinite}@keyframes iPin{from{opacity:0}to{opacity:1}}
 @keyframes iBlink{0%,100%{opacity:1}50%{opacity:.15}}
 .icopy{display:inline-block;margin:0;padding:4px 12px;border-radius:14px;max-width:calc(100% - 16px);box-sizing:border-box;line-height:1.35;background:rgba(255,250,240,.88);box-shadow:0 2px 6px rgba(0,0,0,.15);font-size:min(10.5px,2.8vw);font-weight:800;color:#3b2a1f;letter-spacing:.2px}.icopy span{display:block}.icopy i{display:none}#hFoot span{display:inline-block}#hFoot i{font-style:normal}
@@ -1244,7 +1240,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 #tabMore .mlist .mitem{flex:1 1 auto;min-height:50px;max-height:68px;padding:4px 12px}
 @media(max-height:700px){#tabMore .mitem small{display:none}#tabMore .mlist,#tabMore{gap:4px}#tabMore .mlist .mitem{min-height:44px;padding:2px 12px}#tabMore .mitem .mi{width:34px;height:34px}#tabLearn .mitem{min-height:60px;padding:6px 12px}#tabLearn,#tabLearn .mlist{gap:6px}#tabLearn .hsub{margin:0 2px}}
 </style>
-<script src="gece.js?v=550"></script>
+<script src="gece.js?v=551"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1287,9 +1283,8 @@ setTimeout(function(){f=1},2500)})();</script>
   <div class="isay" id="iSay" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Yükleniyor"><div class="isr" aria-hidden="true"><span class="isk"><i>0<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>1</i></span><span class="isk"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>0</i></span><span class="isk"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>0</i></span><b>%</b></div><div class="isb"><u></u></div><p></p></div>
   <div class="ihead">
    <h1 lang="ko">덩이</h1>
-   <p class="isub"><span class="irib">Korece Öğren <i>&amp;</i> TOPIK</span></p>
+   <p class="isub"><span class="irib"><b>Korece Öğren</b><em>TOPIK Ⅰ·Ⅱ</em></span></p>
    <p class="itag"><span lang="ko">한글</span> · A1 · A2 · B1 · B2 · C1 · C2 · <span lang="ko">漢字</span></p>
-   <p class="itopik"><span>TOPIK Ⅰ</span><span>TOPIK Ⅱ</span></p>
   </div>
   <div class="imascot" id="iMascot" aria-hidden="true"></div>
   <p class="ipress" id="iPress">Başlamak için ekrana dokun</p>
@@ -1652,36 +1647,36 @@ setTimeout(function(){f=1},2500)})();</script>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=550"></script>
-<script src="config.js?v=550"></script>
-<script src="char.js?v=550"></script>
-<script src="data/a12.js?v=550"></script>
-<script src="data/b11.js?v=550"></script>
-<script src="data/b12.js?v=550"></script>
-<script src="data/b21.js?v=550"></script>
-<script src="data/b22.js?v=550"></script>
-<script src="data/c12.js?v=550"></script>
-<script src="data/topik1.js?v=550"></script>
-<script src="data/topik2.js?v=550"></script>
-<script src="data/hanja.js?v=550"></script>
-<script src="data/deyim.js?v=550"></script>
-<script src="data/new_words.js?v=550"></script>
-<script src="data/a0.js?v=550"></script>
-<script src="data/daily.js?v=550"></script>
-<script src="data/nouns.js?v=550"></script>
-<script src="kedi.js?v=550"></script>
-<script src="scenes.js?v=550"></script>
-<script src="manzara.js?v=550"></script>
-<script src="cizgi.js?v=550"></script>
-<script src="pencil.js?v=550"></script>
-<script src="evrim.js?v=550"></script>
-<script src="ucus.js?v=550"></script>
-<script src="ads.js?v=550"></script>
-<script src="prem.js?v=550"></script>
-<script src="sula.js?v=550"></script>
-<script src="hava.js?v=550"></script>
-<script src="logo.js?v=550"></script>
-<script src="app.js?v=550"></script>
+<script src="icons.js?v=551"></script>
+<script src="config.js?v=551"></script>
+<script src="char.js?v=551"></script>
+<script src="data/a12.js?v=551"></script>
+<script src="data/b11.js?v=551"></script>
+<script src="data/b12.js?v=551"></script>
+<script src="data/b21.js?v=551"></script>
+<script src="data/b22.js?v=551"></script>
+<script src="data/c12.js?v=551"></script>
+<script src="data/topik1.js?v=551"></script>
+<script src="data/topik2.js?v=551"></script>
+<script src="data/hanja.js?v=551"></script>
+<script src="data/deyim.js?v=551"></script>
+<script src="data/new_words.js?v=551"></script>
+<script src="data/a0.js?v=551"></script>
+<script src="data/daily.js?v=551"></script>
+<script src="data/nouns.js?v=551"></script>
+<script src="kedi.js?v=551"></script>
+<script src="scenes.js?v=551"></script>
+<script src="manzara.js?v=551"></script>
+<script src="cizgi.js?v=551"></script>
+<script src="pencil.js?v=551"></script>
+<script src="evrim.js?v=551"></script>
+<script src="ucus.js?v=551"></script>
+<script src="ads.js?v=551"></script>
+<script src="prem.js?v=551"></script>
+<script src="sula.js?v=551"></script>
+<script src="hava.js?v=551"></script>
+<script src="logo.js?v=551"></script>
+<script src="app.js?v=551"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
