@@ -702,9 +702,9 @@ function renderSeason(){const k=seasonNow();if(k===seaDone)return;seaDone=k;seaS
 const SEA_SAY={xmas:['메리 크리스마스!','Mutlu Noeller!','excited'],ny:['새해 복 많이 받으세요! 🎉','Mutlu yıllar!','excited']};
 function renderHome(){try{renderSeason()}catch(e){}try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()}catch(e){}
  const L=S.level,b=xpStart(L+1);let a=xpStart(L);if(S.xp<a)a=xpStart(levelOf(S.xp));
- $('mascot').innerHTML=art();petFit();
+ $('mascot').innerHTML=art(S.lvF||S.level);petFit();if(S.lvF)evBak(700);
  $('cName').textContent=PN();
- $('cLv').textContent=LVN(L);
+ $('cLv').textContent=LVN(S.lvF||L);
  $('xpText').parentNode.title=growthName()+' · '+t('nextGoal',L);
  $('xpText').textContent=t('xpLeft',Math.max(0,S.xp-a),b-a);
  $('xpBar').style.width=Math.max(0,Math.min(100,(S.xp-a)/(b-a)*100))+'%';
@@ -1249,7 +1249,7 @@ function tick(){
  if(left<=0)answer(null);
 }
 function addRetry(id){if(!S.retry.includes(id))S.retry=[...S.retry,id].slice(-200);S.rq[id]={s:0,d:dayNo()}}
-function gain(n){const before=S.level;S.xp+=n;S.level=Math.max(S.level,levelOf(S.xp));save();if(S.level>before)setTimeout(levelUp,350)}
+function gain(n){const before=S.level;S.xp+=n;S.level=Math.max(S.level,levelOf(S.xp));if(S.level>before&&!S.lvF)S.lvF=before;save();if(S.lvF)evBak(350)}
 function answer(id){
  if(!state||state.phase!=='q')return;
  clearInterval(timer);state.phase='fb';
@@ -1719,6 +1719,7 @@ function crPortrait(){return false}
 function crOrient(){const r=$('crRot');if(!r||!CR.on)return;const p=crPortrait();r.hidden=!(p&&(CR.run||CR.rotP)&&!CR.over);if(p&&CR.run&&!CR.over){CR.run=false;CR.rotP=true;crMus(false)}else if(!p&&CR.rotP&&!CR.resuming){CR.resuming=true;const fresh=CR.t<1.5;
   // dikey başlatıldıysa: yan çevrilince dünyayı yatay ekrana göre sıfırdan kur (dar çatıdan düşmesin)
   setTimeout(()=>{CR.resuming=false;if(!CR.on||crPortrait()){return}CR.rotP=false;crSize();if(fresh)crReset();CR.run=true;CR.cd=3;CR.last=performance.now();crMus(true)},180)}}
+setTimeout(()=>window.requestIdleCallback?requestIdleCallback(crImg,{timeout:1500}):crImg(),1200);
 function crOpen(){crLand();show('catrun');CR.on=true;crRot90();CR.ws=crWords();crSize();crReset();crOverlay('start');crLoop0();setTimeout(crOrient,50)}
 function crSize(){const cv=$('crCv'),r={width:cv.parentNode.clientWidth,height:cv.parentNode.clientHeight},d=Math.min(2,devicePixelRatio||1);if(r.width<50||r.height<50)return;const oW=CR.W,oH=CR.H,oS=CR.sc;CR.W=r.width;CR.H=r.height;if(oW===CR.W&&oH===CR.H&&CR.g2)return;cv.width=CR.W*d;cv.height=CR.H*d;cv.style.width='100%';cv.style.height='100%';CR.g2=cv.getContext('2d');CR.g2.setTransform(d,0,0,d,0,0);CR.far=null;CR.bgSky=null;CR.sc=Math.min(1.4,Math.max(.5,CR.H/620));
  // boyut değişince (döndürme, tam ekran) dünyayı yeni yüksekliğe uydur
@@ -1818,7 +1819,7 @@ function crLoop0(){CR.last=performance.now();const f=now=>{if(!CR.on)return;{con
   const ts=CR.quiz&&!CR.quiz.done?.24:1;if(CR.flash>0)CR.flash-=dt;CR.ts+=(ts-CR.ts)*Math.min(1,dt*6);if(CR.run&&!CR.over&&CR.cd<=0)crStep(dt*CR.ts);crDraw();requestAnimationFrame(f)};requestAnimationFrame(f)}
 // ---- çizim ----
 // 그림: jump/cr-*.webp (tools/oyun_art.js). 불러오기 전에는 비슷한 색의 하늘만 보임
-function crImg(){if(CR.im)return;CR.im={};['gok','uzak','orta'].forEach(n=>{const m=new Image();m.onload=()=>{CR.im[n]=m;CR.bgSky=CR.far=null;if(CR.on&&!CR.run)requestAnimationFrame(()=>{try{crDraw()}catch(e){}})};m.onerror=()=>{setTimeout(()=>{if(!CR.im[n])m.src='jump/cr-'+n+'.webp?v=7&r=1'},1500)};m.src='jump/cr-'+n+'.webp?v=7'})}
+function crImg(){if(CR.im)return;CR.im={};['gok','uzak','orta'].forEach(n=>{const m=new Image();m.onload=async()=>{try{await m.decode()}catch(e){}CR.im[n]=m;CR.bgSky=CR.far=null;if(CR.on&&!CR.run)requestAnimationFrame(()=>{try{crDraw()}catch(e){}})};m.onerror=()=>{setTimeout(()=>{if(!CR.im[n])m.src='jump/cr-'+n+'.webp?v=8&r=1'},1500)};m.src='jump/cr-'+n+'.webp?v=8'})}
 function crSky(g,W,H){if(!CR.bgSky||CR.bgSky.w!==W||CR.bgSky.h!==H){crImg();const d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);
   const gr=x.createLinearGradient(0,0,0,H);[[0,'#0f1238'],[.22,'#262a72'],[.42,'#5a479a'],[.55,'#b46a92'],[.64,'#f0a07c'],[.72,'#ffd39c'],[1,'#ffd39c']].forEach(q=>gr.addColorStop(q[0],q[1]));x.fillStyle=gr;x.fillRect(0,0,W,H);
   const m=CR.im.gok;if(m){const k=Math.max(W/m.width,H/m.height),w=m.width*k,h=m.height*k;x.imageSmoothingQuality='high';x.drawImage(m,W-w+(w-W)*.12,0,w,h)}c.w=W;c.h=H;CR.bgSky=c}
@@ -2229,7 +2230,7 @@ function praiseSay(good){const L=good?PRAISE:CHEERUP;let p;do{p=L[Math.floor(Mat
  $('rPraise').classList.remove('pop');void $('rPraise').offsetWidth;$('rPraise').classList.add('pop');setTimeout(()=>{if(!$('result').hidden)speak(p[0],true)},650)}
 $('rPraise').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b)speak(b.dataset.pk,true)});
 function renderResult(){
- $('rMini').innerHTML=art();
+ $('rMini').innerHTML=art(S.lvF||S.level);
  if(deck){$('rTitle').textContent=t('cardRes');$('rSub').textContent=t('cardSub',deck.known,deck.list.length);
   $('rCorrect').textContent=deck.known;$('rL1').textContent=t('known');$('rXp').textContent='+'+deck.xp;$('rStreak').textContent=deck.unknown.size;$('rL3').textContent=t('unknown');lastList=[...deck.unknown.values()]}
  else{$('rTitle').textContent=t('resTitle');$('rSub').textContent=t('resSub',state.correct,state.answered);
@@ -2241,7 +2242,7 @@ function renderResult(){
  {let q=$('rQuiz');if(deck&&deck.unit){if(!q){q=document.createElement('button');q.id='rQuiz';q.type='button';q.className='primary';q.style.marginBottom='8px';$('rHome').parentNode.parentNode.insertBefore(q,$('rHome').parentNode);q.onclick=()=>{const u=deck&&deck.unit;deck=null;if(u){const[lv,...k]=u.split('|');S.lv=lv;S.unit=k.join('|');save()}start('normal')}}q.hidden=false;q.textContent=deck.done?L2('Şimdi bu bölümün testini çöz ›','이제 이 단원 퀴즈 풀기 ›'):L2(`Kaldığın yer kaydedildi (${deck.off+deck.i}/${deck.tot}) · Teste geç ›`,`여기까지 저장했어요 (${deck.off+deck.i}/${deck.tot}) · 퀴즈 풀기 ›`)}else if(q)q.hidden=true}
 }
 $('rList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(sayText(BYID.get(b.dataset.s)),true)});
-$('rHome').onclick=()=>{state=null;deck=null;show('home');renderHome();if(played){played=false;setTimeout(waterCheer,350)}};
+$('rHome').onclick=()=>{state=null;deck=null;show('home');renderHome();if(played){played=false;if(!S.lvF)setTimeout(waterCheer,350)}};
 $('rRetry').onclick=()=>{const list=shuffle(lastList.slice());if(deck)startCards(list);else start('review',list)};
 $('bStart').onclick=()=>start('normal');
 $('bCards').onclick=()=>startCards();$('bYaz').onclick=()=>startYaz();
@@ -2260,6 +2261,18 @@ document.addEventListener('keydown',e=>{
 });
 
 // ---------- seviye atlama / evrim ----------
+// 레벨이 오르면 하던 공부·게임을 막지 않고 적어 두었다가(S.lvF = 오르기 전 레벨), 첫 화면으로 돌아왔을 때 진화 장면을 보여 줌
+let evT=0,evDev=null;
+function evBak(ms){clearTimeout(evT);evT=setTimeout(evDene,ms)}
+function evDene(){if(!S.lvF||EVRIM.acik())return;if(S.lvF>=S.level){S.lvF=0;save();return}
+ if($('home').hidden)return;const e=document.elementFromPoint(innerWidth/2,innerHeight*.45);
+ if(!introDone||document.hidden||document.querySelector('.portal,.modal:not([hidden])')||!e||!e.closest('#home')){evBak(700);return}
+ const L=S.level,need=(L>=3&&!S.pet)||(L>=10&&!S.route)||(L>=15&&!S.branch),ko=S.lang==='ko',bil=()=>({yeni:art(),ad:growthName()});
+ const bitti=()=>{S.lvF=0;save();renderHome();setTimeout(()=>{try{waterCheer()}catch(e){}},300)};
+ EVRIM.oyna({eski:art(S.lvF),yeni:art(),ad:growthName(),sahne:MANZARA.ciz(sceneId,'dusk'),soz:ko?['어? 덩이가 이상해요…','무슨 일이 일어나는 걸까요?','곧 나와요!']:['A! Deongi\'ye bir şeyler oluyor…','Acaba içinden ne çıkacak?','Çıkıyor!'],baslik:t('lvUp'),alt:t('lvSub',L),dugme:t('great'),ses:evSes,yeniden:bil,sec:need?f=>{evDev=f;levelUp()}:null,bitti})}
+function evSes(k,v){if(k==='ac'){hmSparkle(true);try{BGM.sfx('ok')}catch(e){}return}if(k==='sar'){hmPopSfx();return}
+ if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
+  [[110,48,.32,0,'sine'],[330+v*260,500+v*520,.07,.05,'triangle']].forEach(q=>{const o=c.createOscillator(),g=c.createGain(),s=t+q[3];o.type=q[4];o.frequency.setValueAtTime(q[0],s);o.frequency.exponentialRampToValueAtTime(q[1],s+.26);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(q[2]*v,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.34);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+.36)})}catch(e){}}
 function levelUp(){
  const L=S.level;const box=$('lvBody');$('mLv').hidden=false;
  const need=L>=3&&!S.pet?'fam':L>=10&&!S.route?'route':L>=15&&!S.branch?'branch':null;
@@ -2279,7 +2292,7 @@ function levelUp(){
   $('lvOk').onclick=closeLv;
  }
 }
-function closeLv(){$('mLv').hidden=true;renderHome();if(state&&state.phase==='q'&&S.timer)state.deadline=performance.now()+state.secs*1000}
+function closeLv(){$('mLv').hidden=true;if(evDev){const f=evDev;evDev=null;f();return}renderHome();if(state&&state.phase==='q'&&S.timer)state.deadline=performance.now()+state.secs*1000}
 $('lvBody').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;
  if(b.dataset.pet)S.pet=b.dataset.pet;if(b.dataset.route)S.route=b.dataset.route;if(b.dataset.branch)S.branch=b.dataset.branch;save();
  const L=S.level;if((L>=3&&!S.pet)||(L>=10&&!S.route)||(L>=15&&!S.branch))levelUp();else closeLv();
@@ -2582,6 +2595,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.34','2026-12-27',{tr:['Seviye atlayınca Deongi bir lale tomurcuğunda dönüşüyor: içinden ne çıkacak?','Çatı Kedisi arka planı artık hemen açılıyor, bulutlar daha zarif'],ko:['레벨이 오르면 덩이가 튤립 꽃봉오리 속에서 진화해요. 무엇이 나올까요?','지붕 고양이 배경이 바로 나오고 구름 선이 얇아졌어요']},517],
 ['11.33','2026-12-27',{tr:['Ana sayfadaki manzara genişledi, İstanbul artık iki yandan daha çok görünüyor','Çatı Kedisi ve Zıpla Deongi yeni çizimlerle baştan resimlendi'],ko:['첫 화면 풍경이 넓어져 이스탄불의 양옆이 더 많이 보여요','지붕 고양이와 덩이점프의 그림을 새 그림체로 모두 바꿨어요']},516],
 ['11.32','2026-12-27',{tr:['Deongi’nin hikâyesi baştan çizildi: Kore sarayı, fenerler, kiraz ağacı; İstanbul’da her sahne başka bir yerde','Aslı ve Berk artık göz kırpıyor, konuşuyor ve el sallıyor; Deongi’nin uçuşu ve düşüşü daha doğal','Tanıtım, yol seçimi ve Hangıl dersi de aynı tarzda'],ko:['덩이 이야기를 처음부터 다시 그렸어요: 한국 궁궐과 청사초롱, 벚나무, 그리고 장면마다 다른 이스탄불','아슬르와 베르크가 눈을 깜박이고 말하고 손을 흔들어요. 덩이가 날아가고 떨어지는 모습도 자연스러워졌어요','소개, 레벨과 목표, 3분 한글도 같은 그림체예요']},515],
 ['11.31','2026-12-27',{tr:['Kediler artık birlikte oynuyor: kovalamaca, güreş, yuvarlanma; bazen kızıp tıslıyor, bazen gülüyorlar. Dokununca farklı tepkiler veriyorlar','Bulutlar, martılar, ağaçlar, bayraklar ve tramvay hareket ediyor','İstanbul’un gerçek hava durumu bağlandı'],ko:['고양이들이 함께 놀아요: 쫓기, 씨름, 뒹굴기. 가끔 화내며 하악거리고, 웃기도 해요. 누르면 반응이 달라요','구름, 갈매기, 나무, 깃발, 전차가 움직여요','이스탄불의 실제 날씨를 연결했어요']},514],
