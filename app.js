@@ -450,7 +450,7 @@ function art(L=S.level,pet=S.pet,route=S.route,branch=S.branch){
  const p=pet||'',r=L>=10?route||null:null,b=L>=15?branch||null:null;
  CH.setProfile({routes:p&&r?{[p]:r}:{},branches:p&&b?{[p]:b}:{}});
  const lv=!p&&L>=3?2:(L>=10&&!r?9:(L>=15&&!b?14:L));
- const svg=CIZGI.bitki(CH.creatureSVG(p||'tree',r,lv,undefined,false,b||null));
+ const svg=CH.creatureSVG(p||'tree',r,lv,undefined,false,b||null);
  if(!S.stache)return svg;
  const g=CH.plantGeometry(p||'tree',r,lv,b||null),[fx,fy]=g.face,k=g.form?(g.form.fs||1):1;
  return withStache(svg,fx,fy,k);
@@ -2569,7 +2569,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.28','2026-12-27',{tr:['Yepyeni çizim tarzı: mürekkep çizgili, mor–turuncu gökyüzü; Deongi, bitkiler ve kediler de aynı tarzda','Artık hepsi İstanbul: Sultanahmet Meydanı, Kapalıçarşı, Galata, Kız Kulesi, Balat ve Emirgan','Yapılar büyüdü; meydanda gezenler, simitçi ve çarşıda esnaf var'],ko:['그림체를 새로 바꿨어요: 진한 먹선과 보라·살구빛 하늘. 덩이와 식물, 고양이도 같은 그림체예요','풍경이 모두 이스탄불이에요: 술탄아흐메트 광장, 그랜드바자르, 갈라타, 크즈 쿨레시, 발라트, 에미르간','건물이 커지고, 광장에는 산책하는 사람들과 시미트 장수, 시장에는 상인들이 있어요']},500],
+['11.28','2026-12-27',{tr:['Yepyeni çizim tarzı: mürekkep çizgili, mor–turuncu gökyüzü; mor gölgeler ve canlı renkler','Artık hepsi İstanbul: Sultanahmet Meydanı, Kapalıçarşı, Galata, Kız Kulesi, Balat ve Emirgan','Yapılar büyüdü; meydanda gezenler, simitçi ve çarşıda esnaf var'],ko:['그림체를 새로 바꿨어요: 진한 먹선과 보라·살구빛 하늘. 보랏빛 그림자와 선명한 색을 썼어요','풍경이 모두 이스탄불이에요: 술탄아흐메트 광장, 그랜드바자르, 갈라타, 크즈 쿨레시, 발라트, 에미르간','건물이 커지고, 광장에는 산책하는 사람들과 시미트 장수, 시장에는 상인들이 있어요']},501],
 ['11.27','2026-12-27',{tr:['Yeni manzaralar: Galata Kulesi, Kız Kulesi, Kapadokya ve Seul Gyeongbokgung! Her gün değişir; manzaranın sağ üstündeki düğmeden kendin de seçebilirsin','Kediler yeniden çizildi: artık daha büyük, daha çok ve Deongi’nin başına düzgünce oturuyorlar','Mini oyunlar ilk ekrandan kalktı, hepsi Oyunlar sekmesinde'],ko:['새 풍경: 갈라타 탑, 크즈 쿨레시, 카파도키아, 서울 경복궁! 날마다 바뀌고, 풍경 오른쪽 위 단추로 직접 고를 수도 있어요','고양이를 새로 그렸어요: 더 크고, 여러 마리가 다니고, 덩이 머리에도 제대로 앉아요','미니게임은 첫 화면에서 빼고 게임 탭에 모았어요']},499],
 ['11.26','2026-12-27',{tr:['Yepyeni sulama: çini desenli sulama kabı, gerçek gibi düşen damlalar, gökkuşağı ve su sesi'],ko:['물 주기를 새로 그렸어요: 타일 무늬 물뿌리개, 진짜처럼 떨어지는 물방울, 무지개와 물소리']},498],
 ['11.25','2026-12-27',{tr:['Sulama animasyonu artık hep Deongi’nin üstünde','Günün Sorusu’nda doğru ve yanlış cevaba ses eklendi','Oyundan ya da testten çıkınca müziğin susması için yeni düzeltme'],ko:['퀴즈 뒤 물 주기가 늘 덩이 위에서 나와요','오늘의 문제에서 맞거나 틀리면 효과음이 나요','게임이나 퀴즈를 하고 나오면 음악이 멈추던 문제를 다시 고쳤어요']},497],
