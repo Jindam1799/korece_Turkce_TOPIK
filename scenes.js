@@ -29,7 +29,7 @@ function istSun(d){d=d||new Date();const loc=new Date(d.getTime()+180*60000),y=l
  return{rise:720-4*(lng+ha)-eq+180,set:720-4*(lng-ha)-eq+180,now:loc.getUTCHours()*60+loc.getUTCMinutes()}}
 function istMode(d){try{const q=new URLSearchParams(location.search).get('tod');if(q)return q==='night'?'dusk':q}catch(e){}
  const t=istSun(d),n=t.now;if(n>=t.rise-30&&n<t.rise+30)return'sunset';if(n>=t.set-45&&n<t.set+35)return'sunset';if(n>=t.rise+30&&n<t.set-45)return'day';return'dusk'}
-function istFloor(m){m=m==='auto'?istMode():m;return m==='dusk'||m==='night'?'#c9a77c':m==='sunset'?'#e4c597':'#ead2a4'}
+function istFloor(m){m=m==='auto'?istMode():m;return m==='dusk'||m==='night'?'#80596a':m==='sunset'?'#c98d6a':'#e0ac78'}
 
 /* dar ekranlarda Galata ve bayrak da görünsün: en az minW genişlik, gerekirse yukarıya gökyüzü ekle */
 const istRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>es.forEach(e=>istFit(e.target))):null,istObs=new WeakSet();

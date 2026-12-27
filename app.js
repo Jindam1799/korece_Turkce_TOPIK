@@ -450,7 +450,7 @@ function art(L=S.level,pet=S.pet,route=S.route,branch=S.branch){
  const p=pet||'',r=L>=10?route||null:null,b=L>=15?branch||null:null;
  CH.setProfile({routes:p&&r?{[p]:r}:{},branches:p&&b?{[p]:b}:{}});
  const lv=!p&&L>=3?2:(L>=10&&!r?9:(L>=15&&!b?14:L));
- const svg=CH.creatureSVG(p||'tree',r,lv,undefined,false,b||null);
+ const svg=CIZGI.bitki(CH.creatureSVG(p||'tree',r,lv,undefined,false,b||null));
  if(!S.stache)return svg;
  const g=CH.plantGeometry(p||'tree',r,lv,b||null),[fx,fy]=g.face,k=g.form?(g.form.fs||1):1;
  return withStache(svg,fx,fy,k);
@@ -596,6 +596,8 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',KS=.42;
 let sceneMode=DSC.istMode(),sceneId='';
 function mnzId(){const L=MANZARA.L;return S.mnz&&L.some(x=>x.id===S.mnz)?S.mnz:L[((dayNo()%L.length)+L.length)%L.length].id}
 function sceneSVG(){return MANZARA.ciz(mnzId(),sceneMode)}
+// 필름 같은 고운 알갱이: 작은 무늬를 한 번만 만들어 겹침
+try{const c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),d=k.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}k.putImageData(d,0,0);document.documentElement.style.setProperty('--gren',`url(${c.toDataURL()})`)}catch(e){}
 function sahneKur(){sceneMode=DSC.istMode();sceneId=mnzId();$('scene').innerHTML=sceneSVG();DSC.istFit($('scene'));CATS.mount($('scene'),2,$('mascot'))}
 sahneKur();
 setInterval(()=>{if(DSC.istMode()!==sceneMode||mnzId()!==sceneId)sahneKur()},60000);
@@ -657,14 +659,9 @@ function t2quiz(){return L2('Test','테스트')}
 document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('hCont').onclick=()=>$('bStart').click();
 // yılbaşı süsü: 24–25 Aralık Noel, 26 Aralık – 2 Ocak yeni yıl; tarih geçince kendiliğinden kalkar (?season=xmas|ny ile denenir)
-function seasonNow(){try{const q=new URLSearchParams(location.search).get('season');if(q==='xmas'||q==='ny')return q}catch(e){}const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11&&(n===24||n===25)?'xmas':(m===11&&n>25)||(m===0&&n<3)?'ny':''}
+function seasonNow(){try{const q=new URLSearchParams(location.search).get('season');if(q==='xmas'||q==='ny')return q}catch(e){}const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11&&(n===24||n===25)?'':(m===11&&n>25)||(m===0&&n<3)?'ny':''}
 let seaDone='',seaSaid=false;
-function renderSeason(){const e=$('season'),k=seasonNow();if(!e||k===seaDone)return;seaDone=k;seaSaid=false;e.hidden=!k;if(!k){e.innerHTML='';return}
- const C=['#e5484d','#ffd54a','#4caf6e','#58a6e8'],Y=x=>{const t=(x%200)/200;return 50+72*t*(1-t)*1.35};let g='',f='';
- for(let i=0;i<16;i++){const x=12.5+i*25,y=Y(x);g+=`<g class="bl${i%2?' b2':''}"><circle cx="${x}" cy="${(y+7).toFixed(1)}" r="10" fill="${C[i%4]}" opacity=".28"/><rect x="${x-1.6}" y="${(y-1).toFixed(1)}" width="3.2" height="4" fill="#2f5d46"/><ellipse cx="${x}" cy="${(y+7.5).toFixed(1)}" rx="4.2" ry="5.8" fill="${C[i%4]}"/></g>`}
- for(let i=0;i<16;i++){const r=3+(i*7%4),t=7+(i*5%6);f+=`<i style="left:${(i*37+5)%100}%;width:${r}px;height:${r}px;animation-duration:${t}s;animation-delay:-${(i*2.3%t).toFixed(1)}s"></i>`}
- e.innerHTML=f+`<svg class="sgar" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M200 0V50M0 50Q100 98.6 200 50Q300 98.6 400 50" fill="none" stroke="#3f7d5c" stroke-width="2"/>${g}<path d="M200 41l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z" fill="#ffd54a"/></svg>`+
- `<svg class="stree" viewBox="0 0 70 96"><ellipse cx="35" cy="92" rx="24" ry="3.5" fill="#000" opacity=".15"/><rect x="30" y="76" width="10" height="15" rx="2" fill="#7a4a28"/><path d="M35 40L64 78Q35 86 6 78z" fill="#2f7d4f"/><path d="M35 24L57 57Q35 65 13 57z" fill="#378d5a"/><path d="M35 9L50 36Q35 43 20 36z" fill="#43a069"/><path d="M35 1l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#ffd54a"/>${[[28,33,0],[42,30,1],[22,53,3],[36,50,0],[48,54,1],[14,74,1],[27,70,3],[41,73,0],[55,73,3]].map(([x,y,c],i)=>`<circle class="bl${i%2?' b2':''}" cx="${x}" cy="${y}" r="3" fill="${C[c]}"/>`).join('')}</svg>`}
+function renderSeason(){const k=seasonNow();if(k===seaDone)return;seaDone=k;seaSaid=false} // 트리·전구·눈 장식은 뺌(사용자 결정). 새해 인사말만 남음
 const SEA_SAY={xmas:['메리 크리스마스!','Mutlu Noeller!','excited'],ny:['새해 복 많이 받으세요! 🎉','Mutlu yıllar!','excited']};
 function renderHome(){try{renderSeason()}catch(e){}try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()}catch(e){}
  const L=S.level,b=xpStart(L+1);let a=xpStart(L);if(S.xp<a)a=xpStart(levelOf(S.xp));
@@ -2572,6 +2569,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.28','2026-12-27',{tr:['Yepyeni çizim tarzı: mürekkep çizgili, mor–turuncu gökyüzü; Deongi, bitkiler ve kediler de aynı tarzda','Artık hepsi İstanbul: Sultanahmet Meydanı, Kapalıçarşı, Galata, Kız Kulesi, Balat ve Emirgan','Yapılar büyüdü; meydanda gezenler, simitçi ve çarşıda esnaf var'],ko:['그림체를 새로 바꿨어요: 진한 먹선과 보라·살구빛 하늘. 덩이와 식물, 고양이도 같은 그림체예요','풍경이 모두 이스탄불이에요: 술탄아흐메트 광장, 그랜드바자르, 갈라타, 크즈 쿨레시, 발라트, 에미르간','건물이 커지고, 광장에는 산책하는 사람들과 시미트 장수, 시장에는 상인들이 있어요']},500],
 ['11.27','2026-12-27',{tr:['Yeni manzaralar: Galata Kulesi, Kız Kulesi, Kapadokya ve Seul Gyeongbokgung! Her gün değişir; manzaranın sağ üstündeki düğmeden kendin de seçebilirsin','Kediler yeniden çizildi: artık daha büyük, daha çok ve Deongi’nin başına düzgünce oturuyorlar','Mini oyunlar ilk ekrandan kalktı, hepsi Oyunlar sekmesinde'],ko:['새 풍경: 갈라타 탑, 크즈 쿨레시, 카파도키아, 서울 경복궁! 날마다 바뀌고, 풍경 오른쪽 위 단추로 직접 고를 수도 있어요','고양이를 새로 그렸어요: 더 크고, 여러 마리가 다니고, 덩이 머리에도 제대로 앉아요','미니게임은 첫 화면에서 빼고 게임 탭에 모았어요']},499],
 ['11.26','2026-12-27',{tr:['Yepyeni sulama: çini desenli sulama kabı, gerçek gibi düşen damlalar, gökkuşağı ve su sesi'],ko:['물 주기를 새로 그렸어요: 타일 무늬 물뿌리개, 진짜처럼 떨어지는 물방울, 무지개와 물소리']},498],
 ['11.25','2026-12-27',{tr:['Sulama animasyonu artık hep Deongi’nin üstünde','Günün Sorusu’nda doğru ve yanlış cevaba ses eklendi','Oyundan ya da testten çıkınca müziğin susması için yeni düzeltme'],ko:['퀴즈 뒤 물 주기가 늘 덩이 위에서 나와요','오늘의 문제에서 맞거나 틀리면 효과음이 나요','게임이나 퀴즈를 하고 나오면 음악이 멈추던 문제를 다시 고쳤어요']},497],
