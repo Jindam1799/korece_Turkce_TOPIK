@@ -2595,7 +2595,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.36','2026-12-27',{tr:['Zıpla Deongi\'de artık her zaman asıl Deongi zıplıyor, minik elleri ve ayaklarıyla','Zıpla Deongi\'de zıplama düğmesi daha geniş, basması kolay','Günün sorusu tek ekrana sığıyor: şıklar 2x2'],ko:['덩이점프에는 이제 언제나 기본 덩이가 나와요. 작은 손발도 생겼어요','덩이점프의 점프 단추를 옆으로 길게 키워 누르기 쉬워요','오늘의 문제 보기를 2x2로 놓아 한 화면에 다 보여요']},522],
+['11.36','2026-12-27',{tr:['Zıpla Deongi\'de artık her zaman asıl Deongi zıplıyor, minik elleri ve ayaklarıyla','Zıpla Deongi\'de zıplama düğmesi daha geniş, basması kolay','Günün sorusu tek ekrana sığıyor: şıklar 2x2'],ko:['덩이점프에는 이제 언제나 기본 덩이가 나와요. 작은 손발도 생겼어요','덩이점프의 점프 단추를 옆으로 길게 키워 누르기 쉬워요','오늘의 문제 보기를 2x2로 놓아 한 화면에 다 보여요']},523],
 ['11.35','2026-12-27',{tr:['Zıpla Deongi: Deongi yeniden çizildi, metreler artık daha gerçekçi (bir zıplayış 3–5 m)','Balonlu Deongi ve Günün sorusu yeni İstanbul çizimleriyle'],ko:['덩이점프: 덩이를 다시 그리고 높이를 실제에 가깝게 바꿨어요 (한 번 점프에 3~5m)','풍선 탄 덩이와 오늘의 문제도 새 이스탄불 그림으로 바꿨어요']},518],
 ['11.34','2026-12-27',{tr:['Seviye atlayınca Deongi siyah bir örtünün altında dönüşüyor: altından ne çıkacak?','Çatı Kedisi arka planı artık hemen açılıyor, bulutlar daha zarif'],ko:['레벨이 오르면 덩이가 검은 베일 속에서 진화해요. 무엇이 나올까요?','지붕 고양이 배경이 바로 나오고 구름 선이 얇아졌어요']},517],
 ['11.33','2026-12-27',{tr:['Ana sayfadaki manzara genişledi, İstanbul artık iki yandan daha çok görünüyor','Çatı Kedisi ve Zıpla Deongi yeni çizimlerle baştan resimlendi'],ko:['첫 화면 풍경이 넓어져 이스탄불의 양옆이 더 많이 보여요','지붕 고양이와 덩이점프의 그림을 새 그림체로 모두 바꿨어요']},516],
