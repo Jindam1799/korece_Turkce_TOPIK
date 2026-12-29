@@ -1184,7 +1184,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','hman','gram','catrun','djump'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz'||id==='catrun')}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','hman','gram','catrun','djump'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz'||id==='catrun');try{yzRot()}catch(e){}}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -2095,13 +2095,13 @@ function hgStart(k,r,j){const s=HG_SETS[k],c=s.rows[r];
  YZ={list,i:0,stage:0,score:0,topic:{id:'hg_'+k,hg:true,set:k,row:r}};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';$('yBody').hidden=false;$('yEnd').hidden=true;
  const go=()=>{if(YZ&&YZ.list===list)renderYaz()};try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
 function hgEnd(){const ko=S.lang==='ko',tp=YZ.topic,s=HG_SETS[tp.set],nx=tp.row+1<s.rows.length?tp.row+1:-1,sc=YZ.score;if(sc)gain(sc);played=true;save();
- $('yProg').style.width='100%';$('yBody').hidden=true;$('yEnd').hidden=false;
+ $('yProg').style.width='100%';$('yBody').hidden=true;$('yEnd').hidden=false;yzRot();
  $('yEnd').innerHTML=`<div class="hcard yend done"><div class="rmini">${art()}</div><h3>${ko?'한 줄 완성!':'Satır tamam!'}</h3><div class="ywords">${YZ.list.map(w=>`<span lang="ko">${esc(w.ko)}</span>`).join('')}</div><p>+${sc} ${ko?'양분':'besin'}</p></div>
   <div class="hbtns"><button class="secondary" type="button" id="hgB">${ko?'글자표':'Harf tablosu'}</button>${nx>=0?`<button class="primary" type="button" id="hgN">${ko?'다음 줄':'Sonraki satır'}: <span lang="ko">${s.rows[nx]}</span> →</button>`:''}</div>`;
  $('hgB').onclick=hgBoard;if(nx>=0)$('hgN').onclick=()=>hgStart(tp.set,nx,0)}
 function yzTopics(el,again){const ko=S.lang==='ko',tab=el.id==='tabWrite';
  el.innerHTML=`<div class="hcard ytopics${tab?' ytab':''}"><h3${tab?' class="hph"':''}>${tab?(ko?'쓰기':'Yazma'):(ko?'주제 고르기':'Konu seç')}</h3><p class="ysub">${ko?'회색 글씨 위에 단어를 따라 써 보세요':'Kelimeyi gri harflerin üzerinden yaz'}</p>
-  <p class="ytip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></svg><span>${standalone?(ko?'태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'Tablet ve kalemle daha rahat yazarsın'):(ko?'폰을 가로로 돌리거나 터치펜을 쓰면 더 편해요':'Telefonu yan çevir ya da kalem kullan, daha rahat yazarsın')}</span></p>
+  <p class="ytip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></svg><span>${standalone?(ko?'태블릿·터치펜을 쓰면 더 편하게 쓸 수 있어요':'Tablet ve kalemle daha rahat yazarsın'):(ko?'쓰기를 시작하면 가로 화면으로 바뀌어요. 폰을 옆으로 눕혀서 쓰세요':'Yazma yan ekranda açılır. Telefonunu yan çevirip yaz.')}</span></p>
   <div class="ytabs"><button type="button" data-ytab="free" class="${YZTAB==='free'?'on':''}">${ko?'무료':'Ücretsiz'}</button><button type="button" data-ytab="prem" class="${YZTAB==='prem'?'on':''}">⭐ ${ko?'프리미엄':'Premium'}</button></div>
   ${YZTAB==='free'?`<button class="hgbig" type="button" data-hg="1"><span class="hgi" lang="ko">가</span><span><b>${ko?'한글 글자 쓰기':'Hangıl harf yazma'}</b></span><span class="hgp">${hgAll()[0]}/${hgAll()[1]}</span></button><p class="msec">${ko?'단어 쓰기':'Kelime yazma'}</p><div class="ytgrid">${YZT.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti">${YZPIC[tp.pic]||''}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>${tp.w.length} ${ko?'단어':'kelime'}</small></button>`).join('')}</div>`
   :`<div class="ytgrid">${YZT_P.map(tp=>`<button class="ytbtn" type="button" data-yt="${tp.id}"><span class="yti ytsj">${tp.ic||'四'}</span><b>${esc(ko?tp.ko:tp.tr)}</b><small>🆓 ${ko?`무료 체험 ${tp.trial}개`:`Ücretsiz deneme · ${tp.trial}`}</small></button>`).join('')}
@@ -2115,13 +2115,17 @@ function yzTopics(el,again){const ko=S.lang==='ko',tab=el.id==='tabWrite';
 function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id===id)||YZT_PF.find(x=>x.id===id);if(!tp)return;
  let list=(tp.trial?(x=>x):shuffle)(tp.w.map(([k,m,hz])=>tp.long?{id:'yz_'+k,ko:k,tr:m,lit:hz}:{id:'yz_'+k,ko:k,tr:m,hz}));if(tp.full)list=list.slice(0,10);
  YZ={list,i:0,stage:0,score:0,topic:tp};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
-function yzSize(){const pad=$('yPad'),r=pad.getBoundingClientRect();return{W:Math.max(200,Math.round(r.width)),H:Math.max(90,Math.round(r.height))}}
+function yzSize(){const pad=$('yPad');return{W:Math.max(200,pad.clientWidth),H:Math.max(90,pad.clientHeight)}}
+// 쓰기를 시작하면 가로로: 휴대폰이 세로여도 화면을 90° 돌려 칸을 크게 (지붕 고양이와 같은 방식). 폰을 직접 눕히면 그대로 가로
+function yzRot(){const el=$('yaz');if(!el)return;const w=!!(YZ&&YZ.list&&!el.hidden&&!$('yBody').hidden),p=w&&innerHeight>innerWidth&&innerWidth<=600;
+ if(w!==!!window.__yzL){window.__yzL=w;if(w)crLand();else try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}
+ el.classList.toggle('r90',p);if(p){el.style.width=innerHeight+'px';el.style.height=innerWidth+'px'}else{el.style.width='';el.style.height=''}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
  $('yMean').textContent=w.tr;if(w.lit)$('yMean').insertAdjacentHTML('afterbegin',`<small class="qlit">(${esc(w.lit)})</small>`);if(w.hz)$('yMean').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);if(w.full)$('yMean').innerHTML=`<span class="ysok" lang="ko">${w.full.split(' ').map((x,j)=>j===w.part?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</span>${w.lit?`<small class="qlit">(${esc(w.lit)})</small>`:''}<small>${esc(w.tr)}</small>`;{const big=YZSAJA[word]||(typeof SOKPIC!=='undefined'?SOKPIC[word]:'');$('yPic').innerHTML=big||YZPIC[word]||'';$('yPic').hidden=!(big||YZPIC[word]);$('yPic').classList.toggle('ycomic',!!big);$('yPic').closest('.ymean').classList.toggle('ycol',!!big)}$('yStep').textContent=(yzRowMode()&&Math.min(innerWidth,innerHeight)<600?(ko?'📱 태블릿 같은 큰 화면이나 가로 화면에서 쓰면 더 편해요 · ':'📱 Tablet gibi büyük bir ekranda ya da yatay ekranda yazmak daha rahat · '):'')+(ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas');
  $('yFb').textContent='';$('yFb').className='hfb';
  $('yClear').textContent=ko?'지우기':'Sil';$('ySkip').textContent=ko?'다음 →':'Sonraki →';
- $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;
+ $('yBody').hidden=false;$('yEnd').hidden=true;$('ySay').innerHTML=SPK;yzRot();
  yvBtn();requestAnimationFrame(()=>{yzSetup(word);if(!YZ.stage)setTimeout(()=>{try{speak(word,true);sayOn($('ySay'))}catch(e){}},200)})}
 function yzRowMode(){return!!(YZ&&YZ.topic&&(YZ.topic.long||YZ.topic.id==='saja'))}
 function yzSetup(word){const{W,H}=yzSize(),dpr=Math.min(3,window.devicePixelRatio||1),g=$('yGuide'),ink=$('yInk');
@@ -2194,7 +2198,7 @@ function yzNext(){YZ.stage=0;YZ.i++;if(YZ.i>=YZ.list.length)yzFinish();else rend
 function yzFinish(){if(YZ.topic&&YZ.topic.hg){hgEnd();return}const ko=S.lang==='ko',n=YZ.list.length,sc=YZ.score;try{JR.add('yz',n)}catch(e){}$('yProg').style.width='100%';
  if(sc)gain(sc);played=true;save();try{gcEv('tr/yaz/'+(YZ.topic?YZ.topic.id:'x'))}catch(e){}try{ONB.onFinish()}catch(e){}
  const st=sc>=n?3:sc>=Math.ceil(n*.6)?2:sc>0?1:0;
- $('yBody').hidden=true;$('yEnd').hidden=false;
+ $('yBody').hidden=true;$('yEnd').hidden=false;yzRot();
  $('yEnd').innerHTML=`<div class="hcard yend done"><div class="rmini">${art()}</div><h3>${st>=3?(ko?'완벽해요!':'Mükemmel!'):st>=2?(ko?'아주 잘했어요!':'Çok iyi!'):(ko?'조금 더 연습해요':'Biraz daha pratik yapalım')}</h3>${a0Stars(st)}
   <p>${ko?`${n}개 중 ${sc}개를 썼어요 · +${sc} 양분`:`${n} kelimeden ${sc} tanesini yazdın · +${sc} besin`}</p>
   <div class="ywords">${YZ.list.map(w=>`<span lang="ko">${esc(sayText(w))}</span>`).join('')}</div></div>
@@ -2208,11 +2212,11 @@ $('ySkip').onclick=()=>{if(!YZ)return;const c=YZ.cur;
  // yarım kalan kelime: bir kez uyar, ikinci basışta puansız geç
  if(c&&!c.complete&&c.h&&c.h.st.flat().length&&c.inked&&!c.warn){c.warn=1;$('yFb').textContent=L2("Henüz bitmedi! Geçmek için 'Sonraki'ye bir daha bas",'아직 다 안 썼어요! 넘어가려면 「다음」을 한 번 더 눌러요');$('yFb').className='hfb no';return}
  if(c&&(c.complete||c.h&&!c.h.st.flat().length)){YZ.score++;if(YZ.topic&&YZ.topic.hg){S.hgw=S.hgw||{};S.hgw[YZ.cur.word]=1}}yzNext()};
-window.addEventListener('resize',()=>{clearTimeout(window.__yzR);window.__yzR=setTimeout(()=>{if(YZ&&YZ.cur&&!$('yaz').hidden&&!YZ.cur.complete){const c=YZ.cur,r=$('yPad').getBoundingClientRect();if(Math.abs(r.width-c.W)>20||Math.abs(r.height-c.H)>20)yzSetup(c.word)}},250)});
+window.addEventListener('resize',()=>{yzRot();clearTimeout(window.__yzR);window.__yzR=setTimeout(()=>{yzRot();if(YZ&&YZ.cur&&!$('yaz').hidden&&!YZ.cur.complete){const c=YZ.cur,r=yzSize();if(Math.abs(r.W-c.W)>20||Math.abs(r.H-c.H)>20)yzSetup(c.word)}},250)});
 $('ySay').onclick=()=>{if(YZ&&YZ.cur)speak(YZ.cur.word,true)};
 // kalem / parmak: basınca kalınlaşan çizgi, kalem kullanılırken avuç içi dokunuşları yok sayılır
 {let pid=null,last=null,penAt=0,pts=null;const ink=$('yInk');
- const pos=e=>{const r=ink.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const pos=e=>{const r=ink.getBoundingClientRect();return $('yaz').classList.contains('r90')?[e.clientY-r.top,r.right-e.clientX]:[e.clientX-r.left,e.clientY-r.top]};// 90° 돌린 화면에서는 손끝 좌표도 돌려서 읽음
  const wid=e=>{const c=YZ.cur;return e.pointerType==='pen'?Math.max(2.5,c.lw*(.55+(e.pressure||.5)*.9)):c.lw*1.15};
  ink.addEventListener('pointerdown',e=>{if(!YZ||!YZ.cur||YZ.cur.complete)return;if(e.pointerType==='pen')penAt=Date.now();else if(e.pointerType==='touch'&&Date.now()-penAt<4000)return;
   if(pid!==null)return;pid=e.pointerId;try{ink.setPointerCapture(pid)}catch(_){}last=pos(e);const x=ink.getContext('2d');x.fillStyle='#2b2b2b';x.beginPath();x.arc(last[0],last[1],wid(e)/2,0,7);x.fill();pts=[[...last,wid(e)]];e.preventDefault()});
@@ -2597,7 +2601,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.59','2026-12-29',{tr:['Bitki arkadaşların yüzleri gövdelerine tam oturdu: gözler ve yanaklar artık ince gövdelerden taşmıyor 🌿'],ko:['식물 친구들의 표정이 몸에 꼭 맞게 들어갔어요. 가는 줄기에서도 눈과 볼이 삐져나오지 않아요 🌿']}],
+['11.60','2026-12-29',{tr:['Yazma artık yan ekranda açılıyor: kutular çok daha büyük ✍️','Bitki arkadaşların yüzleri gövdelerine tam oturdu: gözler ve yanaklar artık ince gövdelerden taşmıyor 🌿'],ko:['쓰기를 시작하면 화면이 가로로 바뀌어 칸이 훨씬 커져요 ✍️','식물 친구들의 표정이 몸에 꼭 맞게 들어갔어요. 가는 줄기에서도 눈과 볼이 삐져나오지 않아요 🌿']}],
 ['11.58','2026-12-27',{tr:['Deongi’nin yeni uygulama simgesi: mavi gökyüzü ve laleler 🌷'],ko:['덩이의 앱 아이콘이 새로워졌어요. 파란 하늘과 튤립 🌷']}],
 ['11.57','2026-12-27',{tr:['Deongi’nin hikâyesi yeniden çizildi: karlı dağlar, develer ve Kapadokya artık çok daha ayrıntılı 🐫🎈','Hikâyedeki arkadaşların çizgileri yumuşadı'],ko:['덩이 이야기를 새로 그렸어요. 눈 덮인 산, 낙타, 카파도키아가 훨씬 자세해졌어요 🐫🎈','이야기 속 친구들의 선도 부드러워졌어요']}],
 ['11.56','2026-12-27',{tr:['Manzaralardaki binalar ve tezgâhlar daha ince, daha yumuşak çizgilerle yenilendi','Açılış ekranında halay gerçekten oynanıyor, insanlar el sallıyor 👋'],ko:['풍경 속 건물과 수레의 선이 더 얇고 부드러워졌어요','시작 화면에서 사람들이 할라이를 추고 손을 흔들어요 👋']}],
