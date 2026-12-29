@@ -1288,7 +1288,7 @@ function renderFeedback(){
  $('fWord').textContent=e.ko;$('fWord').insertAdjacentHTML('beforeend',numTag(e));$('fMean').textContent=e.tr;
  const w=e.parent||e;
  $('fPairs').innerHTML=(w.lit&&!state.offerBonus?`<span class="note">(${esc(w.lit)}) → ${esc(w.tr)}</span>`:'')+(w.note&&!state.offerBonus?`<span class="note">${esc(w.note)}</span>`:'')+(!state.offerBonus?w.pairs:[]).map(p=>`<span>${esc(p.ko)} · ${esc(p.tr)}</span>`).join('');
- $('fMine').hidden=!state.chosen;if(state.chosen){const c=state.chosen,ck=sayText(c.parent||c)||c.ko;$('fMine').innerHTML=`${esc(t('mine'))}<b>${esc(c.tr)}</b> = <button type="button" class="fmko" data-say="${esc(ck)}">🔊 ${esc(c.ko)}</button>`;const bt=$('fMine').querySelector('.fmko');if(bt)bt.onclick=ev=>{ev.stopPropagation();speak(bt.dataset.say,true)}}
+ $('fMine').hidden=!state.chosen;if(state.chosen){const c=state.chosen,ck=sayText(c)||c.ko;$('fMine').innerHTML=`${esc(t('mine'))}<b>${esc(c.tr)}</b> = <button type="button" class="fmko" data-say="${esc(ck)}">🔊 ${esc(c.ko)}</button>`;const bt=$('fMine').querySelector('.fmko');if(bt)bt.onclick=ev=>{ev.stopPropagation();speak(bt.dataset.say,true)}}
  $('fNote').textContent=state.offerBonus?t('askBonus'):correct?t('sayIt'):'';
  const last=state.index===state.queue.length-1;
  $('fNext').textContent=state.offerBonus?t('bonusBtn'):last?t('seeRes'):t('next');
@@ -2601,6 +2601,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.62','2026-12-29',{tr:['Kelime öbeği sorularında “Senin cevabın” düğmesi artık seçtiğin öbeği okuyor 🔊'],ko:['짝꿍어휘 문제에서 ‘내가 고른 답’ 버튼을 누르면 이제 고른 표현 그대로 들려요 🔊']}],
 ['11.61','2026-12-29',{tr:['Yazma tablette de yan ekranda açılıyor ✍️','Yazma artık yan ekranda açılıyor: kutular çok daha büyük ✍️','Bitki arkadaşların yüzleri gövdelerine tam oturdu: gözler ve yanaklar artık ince gövdelerden taşmıyor 🌿'],ko:['태블릿에서도 쓰기가 가로 화면으로 열려요 ✍️','쓰기를 시작하면 화면이 가로로 바뀌어 칸이 훨씬 커져요 ✍️','식물 친구들의 표정이 몸에 꼭 맞게 들어갔어요. 가는 줄기에서도 눈과 볼이 삐져나오지 않아요 🌿']}],
 ['11.58','2026-12-27',{tr:['Deongi’nin yeni uygulama simgesi: mavi gökyüzü ve laleler 🌷'],ko:['덩이의 앱 아이콘이 새로워졌어요. 파란 하늘과 튤립 🌷']}],
 ['11.57','2026-12-27',{tr:['Deongi’nin hikâyesi yeniden çizildi: karlı dağlar, develer ve Kapadokya artık çok daha ayrıntılı 🐫🎈','Hikâyedeki arkadaşların çizgileri yumuşadı'],ko:['덩이 이야기를 새로 그렸어요. 눈 덮인 산, 낙타, 카파도키아가 훨씬 자세해졌어요 🐫🎈','이야기 속 친구들의 선도 부드러워졌어요']}],
