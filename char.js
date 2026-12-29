@@ -157,14 +157,14 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
       const eyes=eye(fx-d)+eye(fx+d);
       const arcs=(up=true)=>L(`M${n(fx-d-3*s)} ${n(fy+(up?1:-1)*s)}q${n(3*s)} ${n((up?-4:4)*s)} ${n(6*s)} 0M${n(fx+d-3*s)} ${n(fy+(up?1:-1)*s)}q${n(3*s)} ${n((up?-4:4)*s)} ${n(6*s)} 0`,ink,1.9*s);
       const smile=(w=4)=>L(`M${n(fx-w*s)} ${n(fy+6.5*s)}Q${n(fx)} ${n(fy+10.5*s)} ${n(fx+w*s)} ${n(fy+6.5*s)}`,ink,1.9*s);
-      const open=()=>P(`M${n(fx-4.5*s)} ${n(fy+6*s)}Q${n(fx)} ${n(fy+13*s)} ${n(fx+4.5*s)} ${n(fy+6*s)}Z`,'#8a4a3e','',0);
+      const open=()=>P(`M${n(fx-4.5*s)} ${n(fy+6*s)}Q${n(fx)} ${n(fy+13*s)} ${n(fx+4.5*s)} ${n(fy+6*s)}Z`,ink===INK?'#7a2f28':'#ffb9a4','',0);
       switch(style){
         case 'laugh':case 'star':return arcs(true)+open();
         case 'wink':return L(`M${n(fx-d-3*s)} ${n(fy+1*s)}q${n(3*s)} ${n(-4*s)} ${n(6*s)} 0`,ink,1.9*s)+eye(fx+d)+smile(4);
-        case 'sleepy':return arcs(false)+E(fx,fy+8*s,1.8*s,2.2*s,'#8a4a3e');
+        case 'sleepy':return arcs(false)+E(fx,fy+8*s,1.8*s,2.2*s,ink===INK?'#7a2f28':'#ffb9a4');
         case 'cool':return L(`M${n(fx-d-3*s)} ${n(fy-1*s)}h${n(6*s)}M${n(fx+d-3*s)} ${n(fy-1*s)}h${n(6*s)}`,ink,1.4*s)+eyes+smile(3.5);
         case 'fierce':return L(`M${n(fx-d-3.5*s)} ${n(fy-5*s)}l${n(6*s)} ${n(2*s)}M${n(fx+d+3.5*s)} ${n(fy-5*s)}l${n(-6*s)} ${n(2*s)}`,ink,1.6*s)+eyes+smile(4);
-        case 'surprise':return eyes+E(fx,fy+8*s,2*s,2.6*s,'#8a4a3e');
+        case 'surprise':return eyes+E(fx,fy+8*s,2*s,2.6*s,ink===INK?'#7a2f28':'#ffb9a4');
         case 'heart':return eyes+smile(4)+heart(fx+d+8*s,fy-6*s,2.2*s,'#ef8aa0');
         case 'sparkle':return eyes+smile(4)+star(fx+d+9*s,fy-8*s,3*s,'#fff3b0','#e8c85a');
         default:return eyes+smile(4);
@@ -417,7 +417,7 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
         for(let i=0;i<8;i++)a+=G(`rotate(${i*45} 90 92)`,`<path d="M90 92C80 80 80 62 90 52C100 62 100 80 90 92Z" fill="#dfe6e2"/><path d="M90 88C84 78 84 64 90 56Z" fill="#ffffff"/>`);
         for(let i=0;i<7;i++){const an=i*0.9;a+=C(90+Math.cos(an)*7,92+Math.sin(an)*7,3.4,'#e8d86a')}a+=C(90,92,4,'#f2e48a');return a;}},
       {name:'오천 살 브리슬콘 소나무',face:[90,150],head:[70,24],neck:[90,170],st:'star',draw(){let a=soil()+P('M0 196L50 170L100 186L150 166L180 196Z','#c8b8a0');
-        a+=`<path d="M74 196Q66 150 84 124Q100 100 76 70Q60 50 70 30" stroke="#8a7a68" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M72 194Q64 150 80 126Q94 104 72 74" stroke="#c8b8a0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 124Q110 110 130 86" stroke="#8a7a68" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+        a+=`<path d="M52 197Q64 182 63 160Q62 138 76 122L95 126Q98 142 101 160Q103 182 118 197Q85 202 52 197Z" fill="#8a7a68"/><path d="M96 128Q99 144 101 160Q103 182 118 197Q106 200 96 199.500Q88 170 92 146Z" fill="#6f6152"/><path d="M75 186Q67 150 84 124Q100 100 76 70Q60 50 70 30" stroke="#8a7a68" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M72 194Q64 150 80 126Q94 104 72 74" stroke="#c8b8a0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 124Q110 110 130 86" stroke="#8a7a68" stroke-width="10" fill="none" stroke-linecap="round"/>`;
         for(const [x,y,s] of [[70,28,1],[130,84,1.1],[50,60,.8],[110,104,.7]])a+=G(`translate(${x} ${y}) scale(${s})`,`<ellipse cx="0" cy="2" rx="22" ry="9" fill="#2f5a3a"/><ellipse cx="0" cy="0" rx="20" ry="7" fill="#4f7a4a"/><ellipse cx="-5" cy="-2" rx="10" ry="3" fill="#7aa86a"/>`);return a;}});
     def('frostclover',
       {name:'알록달록 수국',face:[90,90],head:[90,36],neck:[90,132],st:'laugh',draw(){let a=soil()+sstem('M90 194Q92 160 90 130',6)+nleaf(88,176,-60,.85)+nleaf(92,170,60,.8,'#7cab5f');
@@ -598,7 +598,7 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
     def('moonginkgo',
       {name:'향기로운 매화나무',face:[92,160],head:[70,20],neck:[92,178],st:'sleepy',draw(){let a=soil();
         a+=C(146,34,20,'#fff4c8',op(.9));
-        a+=`<path d="M82 196Q78 152 94 130Q106 110 88 90Q70 70 82 42" stroke="#3a2c2c" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 194Q76 152 90 132Q100 112 84 92" stroke="#5a4646" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`;
+        a+=`<path d="M58 197Q69 184 69 164Q70 144 86 126L103 130Q102 146 105 164Q107 184 120 197Q89 202 58 197Z" fill="#3a2c2c"/><path d="M84 188Q79 152 94 130Q106 110 88 90Q70 70 82 42" stroke="#3a2c2c" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M74 192Q75 156 90 132Q100 112 84 92" stroke="#5a4646" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`;
         a+=L('M94 130Q122 120 140 96','#3a2c2c',7)+L('M88 90Q62 88 42 70','#3a2c2c',6)+L('M100 110Q120 96 126 74','#3a2c2c',4)+L('M84 60Q64 52 58 36','#3a2c2c',4);
         for(const [x,y] of [[82,42],[140,96],[42,70],[110,112],[66,84],[96,64],[122,108],[126,74],[58,36],[132,86],[52,64]])a+=bloom(x,y,6,'#ffffff','#f6d66b')+C(x+9,y+7,3.2,'#ffc0d0')+C(x-8,y+5,2.2,'#ffe0ea');
         for(let i=0;i<10;i++)a+=bloom(48+(i*19)%96,40+((i*29)%80),3.2,'#ffe0ea','#f6d66b');
@@ -663,6 +663,12 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
     if(tintCache.size>300)tintCache.clear();tintCache.set(key,out);return out;
   }
   let shadeSeq=0;
+  // 모습마다 얼굴 자리: [옆으로, 아래로, 너비, 높이, 밝은 표정, 볼 없음, 옹이색]. 얼굴이 몸 밖으로 나가지 않게 맞춘 값
+  const YUZ={'mushroom':[0,0,.86,.95],'mushroom/matsutake':[0,0,.9,.96],'mushroom/horn':[0,0,.9,.96],'mushroom/reishi':[-3,2,.6,.86,1,1],'petal/sunflower':[0,0,1,1,1],
+   starclover20:[-8,10,.8,.92],moonginkgo15:[-5,5,.7,.88,1],violeteuphorbia20:[0,15,.85,.72],redreishi20:[0,-15,1,1,1],redreishi15:[0,0,.95,.95,1],goldclover20:[0,0,.62,.9,1,1],frostclover20:[0,2,.72,.86,1,0,'#5a3f2c'],goldraspberry20:[0,-2,.78,.88,0,0,'#5fa83e'],
+   baekdansim15:[0,0,.72,.8],fiveleaf15:[0,-23,.72,.84,1],bouquetclover20:[0,0,.8,.9],goldcactus15:[0,0,.78,.88],starclover15:[0,2,.72,.8],firehorn15:[0,-17,1,1],twinmatsutake20:[0,-19,1,1],twinmatsutake15:[0,-11,.95,.95,1],nightreishi20:[0,-17,1,1,1],nightreishi15:[0,0,.95,.95,-1],moonflower15:[0,-3,.8,.85],goldmatsutake15:[0,15,.95,.95],goldmatsutake20:[0,0,.92,.95],bluerose15:[0,0,.8,.86],
+   bamboo15:[0,0,.82,.95],bamboo20:[0,0,.86,.95],silverwave20:[0,0,.74,.92],elderginkgo20:[0,0,.84,.95],elderginkgo15:[0,0,.6,.84],baekdansim20:[0,0,.8,.93],bloomcactus20:[0,0,.7,.88],'succulent/cactus':[0,0,.86,.95],
+   fiveleaf20:[0,0,.84,.95],whiteberry20:[0,0,.78,.93,1],moonflower20:[0,0,.88,.95,1],blackberry20:[0,0,.88,.95,1],elderoak15:[0,0,.8,.94],elderoak20:[0,0,.95,1],maple15:[0,0,.8,.94,1],weepingcherry15:[0,0,.66,.86,1],weepingcherry20:[0,0,.82,.94],moonginkgo20:[0,0,.9,.95],ringclover20:[-1,0,.76,.92],tree:[0,0,.74,.9],'tree/oak':[0,0,.86,.95],'tree/willow':[0,0,.86,.95],'tree/ginkgo':[0,0,.86,.95],blackberry15:[0,0,.92,.95],violetberry20:[0,0,1,1,1]};
   function creatureSVG(pet,route,level,color='#aac875',silhouette=false,branch,tint,rich=false){
     const g=plantGeometry(pet,route,level,branch),kind=g.family,adult=g.adult;let richOverlay='';
     const C=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
@@ -786,17 +792,19 @@ let profile={routes:{},branches:{}};const EDITION='student';const STUDENT_BG='x'
       // Lv.16 ~ 19: 레벨마다 신비한 빛 알갱이가 하나씩 늘어나요.
       else if(level>15&&!silhouette)art=`<ellipse cx="90" cy="110" rx="${60+(level-15)*6}" ry="${70+(level-15)*6}" fill="#fff6c8" opacity="${(0.18+(level-15)*0.08).toFixed(2)}"/>`+art+[[24,40],[158,30],[164,120],[16,112]].slice(0,level-15).map(([x,y])=>star(x,y,5)).join('');
     }
-    const [fx,fy]=g.face;
-    const baseFace=C(fx-10,fy,level>=5?2.3:3,'#38442d')+C(fx+10,fy,level>=5?2.3:3,'#38442d')+`<path d="M${fx-4} ${fy+7}Q${fx} ${fy+11} ${fx+4} ${fy+7}" stroke="#38442d" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-    const face=g.form?LEGEND.face(g.form.st,fx,fy,g.form.fs||1,g.form.ink):baseFace;
-    const charm=`<ellipse cx="${fx-18}" cy="${fy+7}" rx="4" ry="2.5" fill="${color}"/><ellipse cx="${fx+18}" cy="${fy+7}" rx="4" ry="2.5" fill="${color}"/>`;
+    const [fx,fy]=g.face,YZ=YUZ[g.form?branchOf(pet,route,level,adult,branch)+(level>=20?'20':'15'):g.family+(adult?'/'+route:'')]||[0,0,1,1],BI=YZ[4]>0?'#fff2dc':'#38442d';
+    const baseFace=C(fx-10,fy,level>=5?2.3:3,BI)+C(fx+10,fy,level>=5?2.3:3,BI)+`<path d="M${fx-4} ${fy+7}Q${fx} ${fy+11} ${fx+4} ${fy+7}" stroke="${BI}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    const face=g.form?LEGEND.face(g.form.st,fx,fy,g.form.fs||1,YZ[4]>0?'#fff2dc':YZ[4]<0?undefined:g.form.ink):baseFace;
+    const BL=level<3?`fill="${color}"`:'fill="#f0907c" opacity=".72"',charm=YZ[5]?'':`<ellipse cx="${fx-18}" cy="${fy+7}" rx="4" ry="2.5" ${BL}/><ellipse cx="${fx+18}" cy="${fy+7}" rx="4" ry="2.5" ${BL}/>`,
+     BUR=YZ[6]?`<ellipse cx="${fx}" cy="${fy+4}" rx="25" ry="20" fill="${YZ[6]}"/><path d="M${fx-17} ${fy-6}Q${fx-10} ${fy-13} ${fx} ${fy-13.5}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/><path d="M${fx+6} ${fy+23}Q${fx+22} ${fy+18} ${fx+24.5} ${fy+4}Q${fx+16} ${fy+16} ${fx+6} ${fy+23}Z" fill="#000" opacity=".16"/>`:'',
+     YT=`<g class="yuz" transform="translate(${fx+YZ[0]} ${fy+YZ[1]}) scale(${YZ[2]} ${YZ[3]}) translate(${-fx} ${-fy})">`;
     if(rich&&!silhouette&&kind!=='seed'){const id='shade'+(++shadeSeq),mask=art.replace(/fill="(?!none)[^"]+"/g,'fill="#fff"').replace(/stroke="(?!none)[^"]+"/g,'stroke="#fff"');
       // 빛이 왼쪽 위에서 비치는 것처럼 은은한 명암을 입혀 입체감을 더해요.
       richOverlay=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#1d2a1a" stop-opacity="0"/><stop offset="1" stop-color="#1d2a1a" stop-opacity=".2"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="-40" y="-40" width="260" height="290">${mask}</mask></defs><rect x="-40" y="-40" width="260" height="290" fill="url(#${id}g)" mask="url(#${id}m)" pointer-events="none"/>`;}
     if(tint&&tint!=='original'&&!silhouette)art=tintArt(art,tint,kind,g.form&&branchOf(pet,route,level,adult,branch)==='bamboo');
     // SVG filter is local to each SVG. Silhouette removes all fill/stroke colors and facial detail.
     if(silhouette)art=art.replace(/fill="[^"]+"/g,'fill="#34453d"').replace(/stroke="[^"]+"/g,'stroke="#34453d"').replace(/opacity="[^"]+"/g,'opacity="1"');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" aria-hidden="true"><g transform="translate(${90*(1-g.scale)} ${197*(1-g.scale)}) scale(${g.scale})"><g class="plant-body"><g class="plant-art">${art}</g>${richOverlay}</g>${silhouette?'':charm+`<g class="expression-normal">${face}</g><g class="expression-happy"><path d="M${fx-16} ${fy+1}q6 -10 12 0M${fx+4} ${fy+1}q6 -10 12 0" fill="none" stroke="#38442d" stroke-width="2.6" stroke-linecap="round"/><path d="M${fx-7} ${fy+8}q7 4 14 0q-1 14-7 14t-7-14" fill="#79473f"/><path d="M${fx-4} ${fy+17}q4 -4 8 0" fill="none" stroke="#edaaa0" stroke-width="3"/><ellipse cx="${fx-19}" cy="${fy+9}" rx="6" ry="3.5" fill="#eaa28d" opacity=".8"/><ellipse cx="${fx+19}" cy="${fy+9}" rx="6" ry="3.5" fill="#eaa28d" opacity=".8"/></g><g class="expression-lift"><circle cx="${fx-10}" cy="${fy}" r="4" fill="#38442d"/><circle cx="${fx+10}" cy="${fy}" r="4" fill="#38442d"/><ellipse cx="${fx}" cy="${fy+10}" rx="4" ry="6" fill="#68483a"/></g><g class="expression-land"><path d="M${fx-15} ${fy-4}l7 4-7 4M${fx+15} ${fy-4}l-7 4 7 4M${fx-5} ${fy+12}q5 -5 10 0" stroke="#38442d" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`}</g></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" aria-hidden="true"><g transform="translate(${90*(1-g.scale)} ${197*(1-g.scale)}) scale(${g.scale})"><g class="plant-body"><g class="plant-art">${art}</g>${richOverlay}</g>${silhouette?'':YT+BUR+charm+`<g class="expression-normal">${face}</g><g class="expression-happy"><path d="M${fx-16} ${fy+1}q6 -10 12 0M${fx+4} ${fy+1}q6 -10 12 0" fill="none" stroke="${BI}" stroke-width="2.6" stroke-linecap="round"/><path d="M${fx-7} ${fy+8}q7 4 14 0q-1 14-7 14t-7-14" fill="#79473f"/><path d="M${fx-4} ${fy+17}q4 -4 8 0" fill="none" stroke="#edaaa0" stroke-width="3"/><ellipse cx="${fx-19}" cy="${fy+9}" rx="6" ry="3.5" fill="#eaa28d" opacity=".8"/><ellipse cx="${fx+19}" cy="${fy+9}" rx="6" ry="3.5" fill="#eaa28d" opacity=".8"/></g><g class="expression-lift"><circle cx="${fx-10}" cy="${fy}" r="4" fill="${BI}"/><circle cx="${fx+10}" cy="${fy}" r="4" fill="${BI}"/><ellipse cx="${fx}" cy="${fy+10}" rx="4" ry="6" fill="#68483a"/></g><g class="expression-land"><path d="M${fx-15} ${fy-4}l7 4-7 4M${fx+15} ${fy-4}l-7 4 7 4M${fx-5} ${fy+12}q5 -5 10 0" stroke="${BI}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>`}</g></svg>`;
   }
 window.FOREST_CHAR={creatureSVG,GROWTH,plantGeometry,setProfile:p=>{profile=p}};
 })();

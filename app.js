@@ -2356,7 +2356,7 @@ document.querySelectorAll('.logo-seed').forEach(el=>el.innerHTML=logoSVG());
 // ---------- bitki rehberi (도감) ----------
 let bookFam=null;
 // 색연필 그림(dogam/, tools/dogam.py): c- = 색, s- = 그림자
-const bkImg=(n,lock)=>`<img src="dogam/${lock?'s':'c'}-${n}.webp?v=1" alt="" loading="lazy" decoding="async">`;
+const bkImg=(n,lock)=>`<img src="dogam/${lock?'s':'c'}-${n}.webp?v=2" alt="" loading="lazy" decoding="async">`;
 const bkAt=(pet,lv,route,branch,lock)=>bkImg(lv<2?'seed':lv<3?'sprout':lv<4?pet+'-3':lv<10?pet+'-6':lv<15?route:lv<20?branch+'-15':branch+'-20',lock);
 function renderBook(){
  const L=S.level,stageIdx=L>=20?6:L>=15?5:L>=10?4:L>=4?3:L>=3?2:L>=2?1:0,mins=[1,2,3,4,10,15,20];
@@ -2597,6 +2597,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.59','2026-12-29',{tr:['Bitki arkadaşların yüzleri gövdelerine tam oturdu: gözler ve yanaklar artık ince gövdelerden taşmıyor 🌿'],ko:['식물 친구들의 표정이 몸에 꼭 맞게 들어갔어요. 가는 줄기에서도 눈과 볼이 삐져나오지 않아요 🌿']}],
 ['11.58','2026-12-27',{tr:['Deongi’nin yeni uygulama simgesi: mavi gökyüzü ve laleler 🌷'],ko:['덩이의 앱 아이콘이 새로워졌어요. 파란 하늘과 튤립 🌷']}],
 ['11.57','2026-12-27',{tr:['Deongi’nin hikâyesi yeniden çizildi: karlı dağlar, develer ve Kapadokya artık çok daha ayrıntılı 🐫🎈','Hikâyedeki arkadaşların çizgileri yumuşadı'],ko:['덩이 이야기를 새로 그렸어요. 눈 덮인 산, 낙타, 카파도키아가 훨씬 자세해졌어요 🐫🎈','이야기 속 친구들의 선도 부드러워졌어요']}],
 ['11.56','2026-12-27',{tr:['Manzaralardaki binalar ve tezgâhlar daha ince, daha yumuşak çizgilerle yenilendi','Açılış ekranında halay gerçekten oynanıyor, insanlar el sallıyor 👋'],ko:['풍경 속 건물과 수레의 선이 더 얇고 부드러워졌어요','시작 화면에서 사람들이 할라이를 추고 손을 흔들어요 👋']}],
