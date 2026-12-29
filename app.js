@@ -1714,7 +1714,7 @@ const crShort=t=>{const all=String(t||'').trim(),noP=all.replace(/\([^)]*\)/g,' 
 // 전체 화면 API는 쓰지 않아요: 안드로이드 Chrome이 '전체 화면 종료' 검은 안내를 계속 띄워서 게임을 가려요. 가로 고정만 시도(안 되면 회전 안내로)
 function crLand(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
 // 세로 화면이면 게임 화면을 CSS로 90° 돌려 가로로 보여 줘요 (자동 회전이 꺼진 휴대폰도 바로 게임 가능)
-function crRot90(){const el=$('catrun');if(!el)return;const p=CR.on&&innerHeight>innerWidth&&!CR.shP;el.classList.toggle('r90',p);if(p){el.style.width=innerHeight+'px';el.style.height=innerWidth+'px'}else{el.style.width='';el.style.height=''}}
+function crRot90(){const el=$('catrun');if(!el)return;const p=CR.on&&innerHeight>innerWidth&&!CR.shP;el.classList.toggle('r90',p);el.classList.toggle('r90b',p&&innerWidth>600);if(p){el.style.width=innerHeight+'px';el.style.height=innerWidth+'px'}else{el.style.width='';el.style.height=''}}
 function crPortrait(){return false}
 function crOrient(){const r=$('crRot');if(!r||!CR.on)return;const p=crPortrait();r.hidden=!(p&&(CR.run||CR.rotP)&&!CR.over);if(p&&CR.run&&!CR.over){CR.run=false;CR.rotP=true;crMus(false)}else if(!p&&CR.rotP&&!CR.resuming){CR.resuming=true;const fresh=CR.t<1.5;
   // dikey başlatıldıysa: yan çevrilince dünyayı yatay ekrana göre sıfırdan kur (dar çatıdan düşmesin)
@@ -2117,9 +2117,9 @@ function startYazTopic(id){const tp=YZT.find(x=>x.id===id)||YZT_P.find(x=>x.id==
  YZ={list,i:0,stage:0,score:0,topic:tp};show('yaz');$('yCount').textContent='';$('yProg').style.width='0%';const go=()=>{if(YZ&&YZ.list===list)renderYaz()};$('yBody').hidden=false;$('yEnd').hidden=true;try{document.fonts.load('800 80px "Noto Sans KR"').then(go,go)}catch(e){go()}}
 function yzSize(){const pad=$('yPad');return{W:Math.max(200,pad.clientWidth),H:Math.max(90,pad.clientHeight)}}
 // 쓰기를 시작하면 가로로: 휴대폰이 세로여도 화면을 90° 돌려 칸을 크게 (지붕 고양이와 같은 방식). 폰을 직접 눕히면 그대로 가로
-function yzRot(){const el=$('yaz');if(!el)return;const w=!!(YZ&&YZ.list&&!el.hidden&&!$('yBody').hidden),p=w&&innerHeight>innerWidth&&innerWidth<=600;
+function yzRot(){const el=$('yaz');if(!el)return;const w=!!(YZ&&YZ.list&&!el.hidden&&!$('yBody').hidden),p=w&&innerHeight>innerWidth&&(innerWidth<=600||matchMedia('(any-pointer:coarse)').matches);
  if(w!==!!window.__yzL){window.__yzL=w;if(w)crLand();else try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}
- el.classList.toggle('r90',p);if(p){el.style.width=innerHeight+'px';el.style.height=innerWidth+'px'}else{el.style.width='';el.style.height=''}}
+ el.classList.toggle('r90',p);el.classList.toggle('r90b',p&&innerWidth>600);if(p){el.style.width=innerHeight+'px';el.style.height=innerWidth+'px'}else{el.style.width='';el.style.height=''}}
 function renderYaz(){const ko=S.lang==='ko',w=YZ.list[YZ.i],word=sayText(w);
  $('yCount').textContent=`${YZ.i+1} / ${YZ.list.length}`;$('yProg').style.width=(YZ.i/YZ.list.length*100)+'%';
  $('yMean').textContent=w.tr;if(w.lit)$('yMean').insertAdjacentHTML('afterbegin',`<small class="qlit">(${esc(w.lit)})</small>`);if(w.hz)$('yMean').insertAdjacentHTML('beforeend',`<small class="qhz" lang="zh-Hant">${esc(w.hz)}</small>`);if(w.full)$('yMean').innerHTML=`<span class="ysok" lang="ko">${w.full.split(' ').map((x,j)=>j===w.part?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</span>${w.lit?`<small class="qlit">(${esc(w.lit)})</small>`:''}<small>${esc(w.tr)}</small>`;{const big=YZSAJA[word]||(typeof SOKPIC!=='undefined'?SOKPIC[word]:'');$('yPic').innerHTML=big||YZPIC[word]||'';$('yPic').hidden=!(big||YZPIC[word]);$('yPic').classList.toggle('ycomic',!!big);$('yPic').closest('.ymean').classList.toggle('ycol',!!big)}$('yStep').textContent=(yzRowMode()&&Math.min(innerWidth,innerHeight)<600?(ko?'📱 태블릿 같은 큰 화면이나 가로 화면에서 쓰면 더 편해요 · ':'📱 Tablet gibi büyük bir ekranda ya da yatay ekranda yazmak daha rahat · '):'')+(ko?'회색 글씨를 따라 쓰고 「다음」을 눌러요':'Gri harflerin üzerinden yaz, sonra \'Sonraki\'ye bas');
@@ -2601,7 +2601,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
-['11.60','2026-12-29',{tr:['Yazma artık yan ekranda açılıyor: kutular çok daha büyük ✍️','Bitki arkadaşların yüzleri gövdelerine tam oturdu: gözler ve yanaklar artık ince gövdelerden taşmıyor 🌿'],ko:['쓰기를 시작하면 화면이 가로로 바뀌어 칸이 훨씬 커져요 ✍️','식물 친구들의 표정이 몸에 꼭 맞게 들어갔어요. 가는 줄기에서도 눈과 볼이 삐져나오지 않아요 🌿']}],
+['11.61','2026-12-29',{tr:['Yazma tablette de yan ekranda açılıyor ✍️','Yazma artık yan ekranda açılıyor: kutular çok daha büyük ✍️','Bitki arkadaşların yüzleri gövdelerine tam oturdu: gözler ve yanaklar artık ince gövdelerden taşmıyor 🌿'],ko:['태블릿에서도 쓰기가 가로 화면으로 열려요 ✍️','쓰기를 시작하면 화면이 가로로 바뀌어 칸이 훨씬 커져요 ✍️','식물 친구들의 표정이 몸에 꼭 맞게 들어갔어요. 가는 줄기에서도 눈과 볼이 삐져나오지 않아요 🌿']}],
 ['11.58','2026-12-27',{tr:['Deongi’nin yeni uygulama simgesi: mavi gökyüzü ve laleler 🌷'],ko:['덩이의 앱 아이콘이 새로워졌어요. 파란 하늘과 튤립 🌷']}],
 ['11.57','2026-12-27',{tr:['Deongi’nin hikâyesi yeniden çizildi: karlı dağlar, develer ve Kapadokya artık çok daha ayrıntılı 🐫🎈','Hikâyedeki arkadaşların çizgileri yumuşadı'],ko:['덩이 이야기를 새로 그렸어요. 눈 덮인 산, 낙타, 카파도키아가 훨씬 자세해졌어요 🐫🎈','이야기 속 친구들의 선도 부드러워졌어요']}],
 ['11.56','2026-12-27',{tr:['Manzaralardaki binalar ve tezgâhlar daha ince, daha yumuşak çizgilerle yenilendi','Açılış ekranında halay gerçekten oynanıyor, insanlar el sallıyor 👋'],ko:['풍경 속 건물과 수레의 선이 더 얇고 부드러워졌어요','시작 화면에서 사람들이 할라이를 추고 손을 흔들어요 👋']}],
