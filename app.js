@@ -2340,7 +2340,16 @@ function evDene(){if(!S.lvF||EVRIM.acik())return;if(S.lvF>=S.level){S.lvF=0;save
  const L=S.level,need=(L>=3&&!S.pet)||(L>=10&&!S.route)||(L>=15&&!S.branch),ko=S.lang==='ko',bil=()=>({yeni:art(),ad:growthName()});
  const bitti=()=>{S.lvF=0;save();renderHome();setTimeout(()=>{try{waterCheer()}catch(e){}},300)};
  EVRIM.oyna({eski:art(S.lvF),yeni:art(),ad:growthName(),sahne:MANZARA.ciz(sceneId,'dusk'),soz:ko?['어? 덩이가 이상해요…','무슨 일이 일어나는 걸까요?','곧 나와요!']:['A! Deongi\'ye bir şeyler oluyor…','Acaba altından ne çıkacak?','Çıkıyor!'],baslik:t('lvUp'),alt:t('lvSub',L),dugme:t('great'),ses:evSes,yeniden:bil,sec:need?f=>{evDev=f;levelUp()}:null,bitti})}
-function evSes(k,v){if(k==='ac'){flipSfx();hmSparkle(true);try{BGM.sfx('ok')}catch(e){}return}if(k==='sar'){flipSfx();return}
+// ── 진동(햅틱): 안드로이드에서만. 아이폰은 웹 앱에 진동을 허락하지 않음. 소리와 따로 켜고 끔(S.tit, 기본 켜짐) ──
+const TITV=/Android/i.test(navigator.userAgent)&&typeof navigator.vibrate==='function';
+const TITK={dok:9,pop:14,ok:22,no:[38,55,38],jump:10,leap:24,land:8,fall:[0,90],bul:[25,50,25,50,70],vur:30,vur2:55,ac:[60,60,40,50,120],
+ kon:0,tik:9,lale:9,simit:14,lokum:12,buz:14,kilim:24,zipla:0,super:[20,30,60],davul:[30,40,30],soru:12,dogru:22,yanlis:[38,55,38],dalga:[40,40,70],firtina:[30,40,30,40,60],hizlan:30,dus:120,rekor:[25,50,25,50,70],bitti:40};
+let titT=0,titO=0;
+function TIT(k){if(!TITV||S.tit===false||document.hidden)return;const v=TITK[k];if(!v)return;const o=Array.isArray(v)?2:1,n=performance.now();if(n<titT&&titO===2)return; // 울리는 긴 진동은 끝까지
+ titO=o;titT=n+(o===2?v.reduce((a,b)=>a+b,0):v);try{navigator.vibrate(v)}catch(e){}}
+window.TIT=TIT;
+if(TITV)document.addEventListener('click',e=>{if(e.target.closest('#tabBar button,.chip'))TIT('dok')},true);
+function evSes(k,v){TIT(k==='ac'?'ac':k==='vur'?(v===1?'vur2':'vur'):'');if(k==='ac'){flipSfx();hmSparkle(true);try{BGM.sfx('ok')}catch(e){}return}if(k==='sar'){flipSfx();return}
  if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
   [[110,48,.32,0,'sine'],[330+v*260,500+v*520,.07,.05,'triangle']].forEach(q=>{const o=c.createOscillator(),g=c.createGain(),s=t+q[3];o.type=q[4];o.frequency.setValueAtTime(q[0],s);o.frequency.exponentialRampToValueAtTime(q[1],s+.26);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(q[2]*v,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.34);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+.36)})}catch(e){}}
 function levelUp(){
@@ -2373,7 +2382,7 @@ function renderSettings(){renderGoalChips();fbLabels();$('bMe').textContent=meLa
  $('sizeChips').innerHTML=[10,20,50].map(n=>`<button class="chip" data-size="${n}" aria-pressed="${n===S.size}">${n}</button>`).join('');
  $('bTimer').textContent=S.timer?t('timerOn'):t('timerOff');$('bTimer').setAttribute('aria-pressed',S.timer);
  $('geceH').textContent=L2('Gece modu','밤 모드');$('geceChips').innerHTML=[['oto',L2('Otomatik (akşam)','자동 (저녁에)')],['gunduz',L2('Kapalı','끄기')],['gece',L2('Açık','켜기')]].map(x=>`<button type="button" class="chip${GECE.mod()===x[0]?' on':''}" data-gece="${x[0]}" aria-pressed="${GECE.mod()===x[0]}">${x[1]}</button>`).join('');
- $('bAuto').textContent=S.auto?t('autoOn'):t('autoOff');$('bSfx').textContent=S.sfx===false?t('sfxOff'):t('sfxOn');$('bAuto').setAttribute('aria-pressed',S.auto);
+ $('bAuto').textContent=S.auto?t('autoOn'):t('autoOff');$('bSfx').textContent=S.sfx===false?t('sfxOff'):t('sfxOn');$('bSfx').setAttribute('aria-pressed',S.sfx!==false);$('bTit').hidden=!TITV;$('bTit').textContent=S.tit===false?L2('Titreşim: Kapalı','진동: 꺼짐'):L2('Titreşim: Açık','진동: 켜짐');$('bTit').setAttribute('aria-pressed',S.tit!==false);$('bAuto').setAttribute('aria-pressed',S.auto);
  $('bMusic').textContent=S.music?t('musicOn'):t('musicOff');$('bMusic').setAttribute('aria-pressed',S.music);$('vol').value=S.vol;
  $('bStache').textContent=S.stache?t('stacheOn'):t('stacheOff');$('bStache').setAttribute('aria-pressed',S.stache);
  renderVoices();
@@ -2386,6 +2395,7 @@ $('bStache').onclick=()=>{S.stache=!S.stache;save();renderSettings();renderHome(
 $('bAuto').onclick=()=>{S.auto=!S.auto;save();renderSettings()};
 $('geceChips').onclick=e=>{const b=e.target.closest('[data-gece]');if(!b)return;GECE.set(b.dataset.gece);renderSettings();const y=$('geceChips').querySelector('.on');if(y)y.focus()};
 $('bSfx').onclick=()=>{S.sfx=S.sfx===false;save();renderSettings();if(S.sfx)BGM.sfx('ok')};
+$('bTit').onclick=()=>{S.tit=S.tit===false;save();renderSettings();titT=0;TIT('ok')};
 $('bTest').onclick=()=>speak('안녕하세요. 토픽 합격을 응원해요!',true);
 $('voiceSel').onchange=e=>{S.voice=e.target.value;save();pickVoice();speak('안녕하세요. 반가워요!',true)};
 $('rateChips').addEventListener('click',e=>{const b=e.target.closest('[data-rate]');if(!b)return;S.rate=+b.dataset.rate;save();renderSettings();speak('천천히 따라 읽어 보세요.',true)});
@@ -2665,6 +2675,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.86','2026-12-31',{tr:['Telefon artık doğru ve yanlış cevaplarda, oyunlarda ve seviye atlarken hafifçe titriyor (Android)','Ayarlar’dan titreşimi kapatabilirsin'],ko:['정답과 오답, 게임, 레벨 업 때 휴대폰이 살짝 울려요(안드로이드)','설정에서 진동을 끌 수 있어요']},583],
  ['11.85','2026-12-30',{tr:['Deongi Nerede: üç yeni yer! Galata Kulesi, Topkapı Sarayı ve Dolmabahçe Sarayı','Artık 60 bulmaca var, 60 gün boyunca her gün yenisi'],ko:['덩이는 어디에: 새 장소 세 곳! 갈라타 탑, 톱카프 궁전, 돌마바흐체 궁전','이제 60문제예요. 60일 동안 날마다 새 문제가 나와요']},582],
  ['11.84','2026-12-30',{tr:['Deongi Nerede: bonus artık kalabalıktaki 7 Koreli için! Kimleri arayacağını başlamadan önce gör','Deongi’yi kaç saniyede bulduğunu resimli paylaş'],ko:['덩이는 어디에: 이제 사람들 속 한국 사람 7명을 찾으면 보너스를 받아요. 누구를 찾는지 시작 전에 보여 줘요','덩이를 몇 초 만에 찾았는지 그림으로 공유할 수 있어요']},581],
  ['11.83','2026-12-30',{tr:['Deongi Nerede: telefonda büyüteç düğmesi kalktı, resmi iki parmağınla büyütebilirsin'],ko:['덩이는 어디에: 휴대폰에서 돋보기 단추를 없앴어요. 두 손가락으로 키우면 돼요']},580],
@@ -3082,7 +3093,7 @@ const BGM=(()=>{
    if(mctx&&mctx.state!=='running')try{mctx.resume().catch(()=>{})}catch(e){}
    if(!el)return;if(el.paused){play();return}
    if(say){if(el.loading){takil=0;return}if(el.currentTime===sonT){takil++;if(takil===2||takil===4){el.pause();if(mctx)mctx.suspend().then(()=>mctx.resume()).catch(()=>{});play()}else if(takil>=6){takil=0;pick();play()}}else takil=0;sonT=el.currentTime}},
-  sfx(kind){if(S.sfx===false||hushOn&&hushSfx)return;try{if(!ctx)init();if(ctx.state!=='running'){if(voiceBusy())return;ctx.resume()}
+  sfx(kind){TIT(kind);if(S.sfx===false||hushOn&&hushSfx)return;try{if(!ctx)init();if(ctx.state!=='running'){if(voiceBusy())return;ctx.resume()}
    const t0=ctx.currentTime+.02,out=ctx.createGain();out.gain.value=.9;out.connect(ctx.destination);
    const pl=(m,t,v,len,bright,tri)=>{const f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(bright,t);f.frequency.exponentialRampToValueAtTime(bright*.25,t+len*.6);
     const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+len);
@@ -4284,12 +4295,12 @@ function hmFit(){const sc=document.querySelector('#hman .hmscene');if(!sc)return
  const bg=$('hmBg');if(bg){bg.setAttribute('y',(hmTop-10).toFixed(1));bg.setAttribute('height',(440-hmTop).toFixed(1))}}
 let hmRO=null;
 // balon patlama: keskin 'pat' (yüksek geçiren gürültü) + kısa boğuk vuruş
-function hmPopSfx(){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
+function hmPopSfx(){TIT('no');if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
  const n=c.createBuffer(1,c.sampleRate*.16,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,5);
  const s=c.createBufferSource();s.buffer=n;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const g=c.createGain();g.gain.value=.9;s.connect(hp);hp.connect(g);g.connect(c.destination);s.start(t);
  const o=c.createOscillator(),og=c.createGain();o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(og);og.connect(c.destination);o.start(t);o.stop(t+.18)}catch(e){}}
 // 뾰로롱: yukarı çıkan çan sesleri (doğru harf kısa, kurtarınca uzun)
-function hmSparkle(big){if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
+function hmSparkle(big){TIT(big?'bul':'ok');if(S.sfx===false)return;try{const c=hmAC||(hmAC=new (window.AudioContext||window.webkitAudioContext)());if(c.state==='suspended')c.resume();const t=c.currentTime+.01;
  const notes=big?[1046.5,1318.5,1568,2093,2637,3136]:[1318.5,1760,2349.3];notes.forEach((f,i)=>{const s0=t+i*(big?.07:.055);[1,2.01].forEach((m,j)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
   g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(j?.04:.16,s0+.006);g.gain.exponentialRampToValueAtTime(.0001,s0+(big?.5:.32));o.connect(g);g.connect(c.destination);o.start(s0);o.stop(s0+.55)})})}catch(e){}}
 function hmRender(){$('hmBody').innerHTML=`<div class="hmscene">${hmSceneSVG()}</div><div class="hmui" id="hmUI"></div>`;hmFit();hmSceneUpdate();hmUI();hmAnimStart();
@@ -4359,7 +4370,7 @@ let nrGec=0;function nrEnter(){if(nrGec||!$('nerede').hidden)return;nrGec=1;try{
  try{hmPortal(innerWidth/2,innerHeight/2,'',ac,'lale',true)}catch(e){ac()}}
 function nrGeri(){const f=$('nerede').querySelector('iframe');try{f.contentWindow.GERI()}catch(e){NRD.quit()}}
 const NRD=window.NRD={link:()=>{const C=window.SITE_CONFIG||{};return C.playLive&&C.storeUrl?C.storeUrl+(C.storeUrl.includes('?')?'&':'?')+'referrer=utm_source%3Dnerede_share':CARD_URL},kayit:()=>S.nr||(S.nr={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,sfx:()=>S.sfx!==false,
- gain:n=>gain(n),bitti:()=>{attend();try{PUAN.oyun()}catch(e){}},
+ gain:n=>{TIT(n>=5?'bul':'ok');return NRD.gain0(n)},gain0:n=>gain(n),bitti:()=>{attend();try{PUAN.oyun()}catch(e){}},
  quit:()=>{if(nrGec||$('nerede').hidden)return;nrGec=1;const f=()=>{nrGec=0;$('nerede').replaceChildren();show('home');renderHome()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}};
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
 function hmInviteOn(){try{return !!window.NOUNS&&introDone&&dqDone()&&!hmDone()}catch(e){return false}}

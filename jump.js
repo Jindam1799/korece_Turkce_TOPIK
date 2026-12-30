@@ -169,7 +169,7 @@ const BY={},SU=['music/zipla.mp3?v=1','jump/ses.mp3?v=6'],bayt=u=>BY[u]||(BY[u]=
 function sesler(){acil();if(!ac)return;const al2=u=>bayt(u).then(b=>coz(b.slice(0)));
  if(!sesY)sesY=al2(SU[1]).then(b=>{const d=b.getChannelData(0);let k=0;while(k<d.length&&d[k]<.4)k++;b.bas=k/b.sampleRate;sb=b}).catch(()=>{sesY=null});
  if(!muzY)muzY=al2(SU[0]).then(b=>{mb=b;if(mv)music(mv)}).catch(()=>{muzY=null})}
-function ses(k,v,hz){if(!A.sesVar())return;if(!ac||!sb||!SES[k])return A.sfx({kon:'land',dogru:'ok',yanlis:'no',dus:'fall',super:'leap',kilim:'leap'}[k]||'jump');
+function ses(k,v,hz){if(window.TIT)TIT(k);if(!A.sesVar())return;if(!ac||!sb||!SES[k])return A.sfx({kon:'land',dogru:'ok',yanlis:'no',dus:'fall',super:'leap',kilim:'leap'}[k]||'jump');
  try{if(ac.state!=='running')acil();const s=ac.createBufferSource(),q=ac.createGain();s.buffer=sb;if(hz)s.playbackRate.value=hz;q.gain.value=v==null?.8:v;s.connect(q);q.connect(ac.destination);s.start(0,sb.bas+SES[k][0],SES[k][1])}catch(e){}}
 function dur(){if(ms){mp=(mp+(ac.currentTime-mt)*mr)%DON[1];try{ms.stop()}catch(e){}ms=null}}
 function tempo(x){if(ms&&x!==mr){mp=(mp+(ac.currentTime-mt)*mr)%DON[1];mt=ac.currentTime;ms.playbackRate.setTargetAtTime(x,mt,.25)}mr=x}

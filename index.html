@@ -975,6 +975,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 #fb .acard{position:relative}#fb .acard:has(.flink:not([hidden])){padding-bottom:22px}
 .flink{position:absolute;right:8px;bottom:4px;background:none;border:0;color:#9aa3b2;font-size:11px;font-weight:700;padding:2px 4px;min-height:0;line-height:1.2;opacity:.85}.flink:active{opacity:.5}
 .box.fbk{text-align:left}.fbk textarea{width:100%;box-sizing:border-box;margin:10px 0 6px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:600 15px/1.45 Nunito,"Noto Sans KR",sans-serif;resize:vertical}
+.tit2:has(#bTit:not([hidden])){display:grid!important;grid-template-columns:1fr 1fr!important}.tit2:has(#bTit:not([hidden])) .chip{min-width:0;padding-left:8px;padding-right:8px;word-break:keep-all}
 .fbk .chips .chip[aria-pressed="true"]{background:#0b4da2;color:#fff;border-color:#0b4da2}
 .fbk .chips .chip{flex:none;font-size:13.5px;padding:6px 11px;white-space:nowrap;min-height:38px}
 .fbor{display:flex;align-items:center;gap:10px;margin:10px 0 2px;font-size:12.5px;font-weight:800;color:#8a97ab}.fbor::before,.fbor::after{content:"";flex:1;height:1.5px;background:var(--line)}
@@ -1253,7 +1254,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 #tabMore .mlist .mitem{flex:1 1 auto;min-height:50px;max-height:68px;padding:4px 12px}
 @media(max-height:700px){#tabMore .mitem small{display:none}#tabMore .mlist,#tabMore{gap:4px}#tabMore .mlist .mitem{min-height:44px;padding:2px 12px}#tabMore .mitem .mi{width:34px;height:34px}#tabLearn .mitem{min-height:60px;padding:6px 12px}#tabLearn,#tabLearn .mlist{gap:6px}#tabLearn .hsub{margin:0 2px}}
 </style>
-<script src="gece.js?v=582"></script>
+<script src="gece.js?v=583"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1561,7 +1562,7 @@ setTimeout(function(){f=1},2500)})();</script>
   <div id="rvSet" hidden><h3 data-t="rvH"></h3><div class="chips"><button class="chip" id="bReview2" data-t="rvOpen"></button></div></div>
   </div>
   <div class="stp" data-sp="sound" hidden>
-  <h3 data-t="sound"></h3><div class="chips"><button class="chip" id="bAuto"></button><button class="chip" id="bSfx"></button><button class="chip" id="bTest" data-t="test"></button></div>
+  <h3 data-t="sound"></h3><div class="chips tit2"><button class="chip" id="bAuto"></button><button class="chip" id="bSfx"></button><button class="chip" id="bTit" hidden></button><button class="chip" id="bTest" data-t="test"></button></div>
   <h3 data-t="voiceH"></h3><div class="field"><select id="voiceSel" aria-label="voice"></select></div>
   <h3 data-t="speedH"></h3><div class="chips" id="rateChips"></div>
   <h3 data-t="music"></h3><div class="chips"><button class="chip" id="bMusic"></button><input type="range" id="vol" min="0" max="100" aria-label="volume"></div>
@@ -1664,36 +1665,36 @@ setTimeout(function(){f=1},2500)})();</script>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=582"></script>
-<script src="config.js?v=582"></script>
-<script src="char.js?v=582"></script>
-<script src="data/a12.js?v=582"></script>
-<script src="data/b11.js?v=582"></script>
-<script src="data/b12.js?v=582"></script>
-<script src="data/b21.js?v=582"></script>
-<script src="data/b22.js?v=582"></script>
-<script src="data/c12.js?v=582"></script>
-<script src="data/topik1.js?v=582"></script>
-<script src="data/topik2.js?v=582"></script>
-<script src="data/hanja.js?v=582"></script>
-<script src="data/deyim.js?v=582"></script>
-<script src="data/new_words.js?v=582"></script>
-<script src="data/a0.js?v=582"></script>
-<script src="data/daily.js?v=582"></script>
-<script src="data/nouns.js?v=582"></script>
-<script src="kedi.js?v=582"></script>
-<script src="scenes.js?v=582"></script>
-<script src="manzara.js?v=582"></script>
-<script src="cizgi.js?v=582"></script>
-<script src="pencil.js?v=582"></script>
-<script src="evrim.js?v=582"></script>
-<script src="ucus.js?v=582"></script>
-<script src="ads.js?v=582"></script>
-<script src="prem.js?v=582"></script>
-<script src="sula.js?v=582"></script>
-<script src="hava.js?v=582"></script>
-<script src="logo.js?v=582"></script>
-<script src="app.js?v=582"></script>
+<script src="icons.js?v=583"></script>
+<script src="config.js?v=583"></script>
+<script src="char.js?v=583"></script>
+<script src="data/a12.js?v=583"></script>
+<script src="data/b11.js?v=583"></script>
+<script src="data/b12.js?v=583"></script>
+<script src="data/b21.js?v=583"></script>
+<script src="data/b22.js?v=583"></script>
+<script src="data/c12.js?v=583"></script>
+<script src="data/topik1.js?v=583"></script>
+<script src="data/topik2.js?v=583"></script>
+<script src="data/hanja.js?v=583"></script>
+<script src="data/deyim.js?v=583"></script>
+<script src="data/new_words.js?v=583"></script>
+<script src="data/a0.js?v=583"></script>
+<script src="data/daily.js?v=583"></script>
+<script src="data/nouns.js?v=583"></script>
+<script src="kedi.js?v=583"></script>
+<script src="scenes.js?v=583"></script>
+<script src="manzara.js?v=583"></script>
+<script src="cizgi.js?v=583"></script>
+<script src="pencil.js?v=583"></script>
+<script src="evrim.js?v=583"></script>
+<script src="ucus.js?v=583"></script>
+<script src="ads.js?v=583"></script>
+<script src="prem.js?v=583"></script>
+<script src="sula.js?v=583"></script>
+<script src="hava.js?v=583"></script>
+<script src="logo.js?v=583"></script>
+<script src="app.js?v=583"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
