@@ -652,10 +652,9 @@ const HSUB={words:'learn',write:'learn',gram:'learn'},SPEC=['SOKDAM','GWAN','SAJ
 // ---------- TOPIK sekmesi (topik.js) ----------
 const TK_OK=(()=>{try{const m=location.search.match(/[?&]topik=([01])/);if(m)localStorage.setItem('dgTopikTest',m[1]);return localStorage.getItem('dgTopikTest')==='1'}catch(e){return false}})()||!!(window.SITE_CONFIG&&SITE_CONFIG.topikLive);
 let tkL=null;function tkYuk(){return tkL||(tkL=new Promise((ok,no)=>{const kur=()=>{TOPIK.kur({duz:(window.SITE_CONFIG&&SITE_CONFIG.topikUrl)||'',S:()=>S,save,gain,ko:()=>S.lang==='ko',acik:()=>TK_OK,show,calisti:()=>studied(1),
- sfx:k=>{try{BGM.sfx(k)}catch(e){}},sus:()=>{try{AZ.stop();speechSynthesis.cancel()}catch(e){}},ac:u=>window.open(u,'_blank','noopener'),ev:()=>{HTAB='topik';show('home');renderHome()},bitti:()=>{played=true;try{gcEv('tr/topik/1')}catch(e){}},
- kelime:id=>{HSUB.words='topik';if(LGRP(S.lv)==='words')S.lvW=S.lv;S.lv=id;S.unit='all';save();HTAB='words';renderHome()}});ok()};
+ sfx:k=>{try{BGM.sfx(k)}catch(e){}},sus:()=>{try{AZ.stop();speechSynthesis.cancel()}catch(e){}},ac:u=>window.open(u,'_blank','noopener'),ev:()=>{HTAB='topik';show('home');renderHome()},bitti:()=>{played=true;try{gcEv('tr/topik/1')}catch(e){}}});ok()};
  if(window.TOPIK)return kur();const x=document.createElement('script');x.src='topik.js?v='+BUILD;x.onload=kur;x.onerror=()=>{tkL=null;no()};document.head.appendChild(x)}))}
-function setTab(t){if(t==='learn'||t==='home')HSUB.words='learn';$('home').classList.toggle('tam',t==='home');if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
+function setTab(t){$('home').classList.toggle('tam',t==='home');if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerB()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
  const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
  document.querySelectorAll('#tabBar [data-tab]').forEach((b,i)=>{const on=b.dataset.tab===(sub||t);b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('tabBar').style.setProperty('--ti',i)}else b.removeAttribute('aria-current')});renderTab(t)}
@@ -674,7 +673,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
  let el=null;
  if(t==='learn'){el=$('tabLearn');el.innerHTML=hd(lb.learn,L2('Ne çalışmak istersin?','무엇을 공부할까요?'))+ls(
    it('a0','ㄱ',L2('Hangıl','한글'),L2('Harfler ve sesler. Yeni başlıyorsan buradan başla','글자와 소리. 처음이라면 여기부터'))
-  +it('words','<span lang="ko">가</span>',L2('Kelime','단어'),L2('A1’den C2’ye kelimeler','A1부터 C2까지 단어'))
+  +it('words','<span lang="ko">가</span>',L2('Kelime','단어'),L2('A1’den C2’ye ve TOPIK kelimeleri','A1부터 C2까지, TOPIK 단어'))
   +it('hanja','<span lang="zh-Hant">漢</span>',L2('Hanca','한자'),L2('Korece kelimelerin içindeki Çince kökler','한국어 단어 속의 한자'))
   +it('gram','🧩',L2('Dil bilgisi','문법'),L2('Kısa açıklama, ardından oyun','짧은 설명 뒤에 게임'))
   +it('write','✏',L2('Yazma','쓰기'),L2('Harfleri ve kelimeleri parmağınla yaz','글자와 단어를 손가락으로 써 보기'))
@@ -2608,6 +2607,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.65','2026-12-30',{tr:['TOPIK sekmesinde yeni Takvim: sınava kaç gün kaldı, sınav tarihleri ve başvuru yerleri','TOPIK kelimeleri Öğren › Kelime bölümünde'],ko:['TOPIK 탭에 일정이 생겼어요: 시험까지 남은 날, 시험 날짜, 접수하는 곳','TOPIK 단어는 배우기 › 단어에 있어요']},562],
 ['11.64','2026-12-30',{tr:['Yeni TOPIK sekmesi: TOPIK kelimeleri ve sınav bilgisi tek yerde','TOPIK Ⅰ alıştırma soruları yakında burada'],ko:['TOPIK 탭이 생겼어요: TOPIK 단어와 시험 안내를 한곳에','TOPIK Ⅰ 연습문제도 곧 여기서 풀 수 있어요']},561],
 ['11.63','2026-12-30',{tr:['Google ile girişte politikayı okuma ve onay artık iki ayrı kutu. Gizlilik Politikası da daha ayrıntılı 🔒'],ko:['Google 로그인에서 방침 확인과 동의를 따로 골라요. 개인정보처리방침도 더 자세해졌어요 🔒']}],
 ['11.62','2026-12-29',{tr:['Kelime öbeği sorularında “Senin cevabın” düğmesi artık seçtiğin öbeği okuyor 🔊'],ko:['짝꿍어휘 문제에서 ‘내가 고른 답’ 버튼을 누르면 이제 고른 표현 그대로 들려요 🔊']}],
