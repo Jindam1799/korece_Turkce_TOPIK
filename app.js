@@ -2664,6 +2664,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.78','2026-12-30',{tr:['TOPIK bölümündeki dil bilgisi derslerinin tanıtımı ve başlıklar, Aslı Hoca’nın önerileriyle düzeltildi.'],ko:['아슬르 선생님 의견으로 TOPIK 문법 강의 소개와 제목을 고쳤어요.']},575],
 ['11.77','2026-12-30',{tr:['TOPIK takvimindeki başvuru bilgisi ve dil bilgisi derslerinin tanıtımı, Aslı Hoca’nın önerileriyle düzeltildi.'],ko:['아슬르 선생님 의견으로 TOPIK 접수 안내와 문법 강의 소개를 고쳤어요.']},574],
 ['11.76','2026-12-30',{tr:['TOPIK takvimindeki Türkçe başlık, Aslı Hoca’nın önerisiyle düzeltildi.'],ko:['아슬르 선생님 의견으로 TOPIK 일정의 터키어 제목을 고쳤어요.']},573],
 ['11.75','2026-12-30',{tr:['Hazırlanan TOPIK seviye testinde dinleme sorularının metni artık test sırasında gösterilmiyor.'],ko:['준비 중인 TOPIK 레벨 테스트의 듣기에서 글을 볼 수 없게 했어요.']},572],
