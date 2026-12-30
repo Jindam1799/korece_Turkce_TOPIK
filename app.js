@@ -2665,6 +2665,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.85','2026-12-30',{tr:['Deongi Nerede: üç yeni yer! Galata Kulesi, Topkapı Sarayı ve Dolmabahçe Sarayı','Artık 60 bulmaca var, 60 gün boyunca her gün yenisi'],ko:['덩이는 어디에: 새 장소 세 곳! 갈라타 탑, 톱카프 궁전, 돌마바흐체 궁전','이제 60문제예요. 60일 동안 날마다 새 문제가 나와요']},582],
  ['11.84','2026-12-30',{tr:['Deongi Nerede: bonus artık kalabalıktaki 7 Koreli için! Kimleri arayacağını başlamadan önce gör','Deongi’yi kaç saniyede bulduğunu resimli paylaş'],ko:['덩이는 어디에: 이제 사람들 속 한국 사람 7명을 찾으면 보너스를 받아요. 누구를 찾는지 시작 전에 보여 줘요','덩이를 몇 초 만에 찾았는지 그림으로 공유할 수 있어요']},581],
  ['11.83','2026-12-30',{tr:['Deongi Nerede: telefonda büyüteç düğmesi kalktı, resmi iki parmağınla büyütebilirsin'],ko:['덩이는 어디에: 휴대폰에서 돋보기 단추를 없앴어요. 두 손가락으로 키우면 돼요']},580],
  ['11.82','2026-12-30',{tr:['Deongi Nerede: resmin altındaki boş yer kalktı, kalabalık en alta kadar devam ediyor'],ko:['덩이는 어디에: 그림 아래쪽 빈 곳을 없애고 맨 아래까지 사람들로 채웠어요']},579],
