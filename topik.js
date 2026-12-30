@@ -24,7 +24,7 @@ var CSS='#topik{gap:0}#topik .tkb{display:flex;align-items:center;gap:10px;flex:
 function kayit(){var s=X.S();s.tk=s.tk||{};return s.tk[V]=s.tk[V]||{c:{},y:[]}}
 function q(n){return D.q[n-1]}
 function bas(n){while(!q(n).t)n--;return n}
-function ses(n){var b=bas(n);return b<31?'topik/'+V+'/ses/q'+('0'+b).slice(-2)+'.mp3?v=1':''}
+function ses(n){var b=bas(n);return b<31?'topik/'+V+'/ses/q'+('0'+b).slice(-2)+'.mp3?v=2':''}
 function sus(){try{au.pause()}catch(e){}var p=$('tkG')&&$('tkG').querySelector('.tkp');if(p){p.classList.remove('cal');var b=p.querySelector('button');if(b)b.innerHTML=svg(ON)}}
 // 아슬르 선생님이 deongi.com에서 고친 글. 받으면 이 기기에 두고, 인터넷이 없으면 지난번 것을 씀
 function duzelt(){var u=X.duz,K='dgTopikDuz'+V,eski=null;try{eski=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!u)return Promise.resolve(eski);

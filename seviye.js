@@ -63,7 +63,7 @@ const kar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.
 function sus(){clearTimeout(tm);try{au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}const p=document.querySelector('#tkG .tkp');if(p)p.classList.remove('cal')}
 function yazi(){const y=$('svD');if(y){y.hidden=false;D.yz=1}const b=$('svY');if(b)b.hidden=true}
 function cal(){const q=cur,p=document.querySelector('#tkG .tkp');sus();H.X.sus();p.classList.add('cal');
- if(SES){au.src=KL+SES+q.id+'.mp3?v=1';au.onended=sus;au.onerror=()=>{sus();yazi()};au.play().catch(()=>{sus();yazi()});return}
+ if(SES){au.src=KL+SES+q.id+'.mp3?v=2';au.onended=sus;au.onerror=()=>{sus();yazi()};au.play().catch(()=>{sus();yazi()});return}
  if(!self.speechSynthesis){sus();return yazi()}
  let g=false;const V=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang));q.d.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x[1]);u.lang='ko-KR';u.rate=.86;u.pitch=x[0]==='남자'?.75:1.12;if(V.length)u.voice=V[i%V.length];u.onstart=()=>{g=true};if(i===q.d.length-1)u.onend=()=>{if(cur===q)sus()};speechSynthesis.speak(u)});tm=setTimeout(()=>{if(!g&&cur===q){sus();yazi()}},2200)}
 function duzelt(z){const d=z&&z.d;if(!d)return;const L=Object.values(Q).flat();Object.keys(d).forEach(n=>{const q=L[n-1],f=d[n];if(!q||!f)return;['x','tr'].forEach(k=>{if(typeof f[k]==='string'&&f[k])q[k]=f[k]});if(typeof f.k==='string'&&f.k)YN[q.q||q.t][0]=f.k})}

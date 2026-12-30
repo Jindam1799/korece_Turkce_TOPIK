@@ -2606,6 +2606,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.73','2026-12-30',{tr:['TOPIK dinleme kayıtlarında soru cümlelerinin tonlaması daha doğal oldu.'],ko:['TOPIK 듣기에서 질문 문장의 끝 억양을 더 자연스럽게 고쳤어요.']},570],
 ['11.72','2026-12-30',{tr:['TOPIK I 1. deneme sınavı açıldı! Alıştırma yapabilir ya da sınav gibi çözebilirsin.','Eksiklerim sekmesinde zorlandığın soru türlerini seçip çözebilirsin.'],ko:['TOPIK Ⅰ 모의고사 1회를 열었어요! 연습하거나 시험처럼 풀 수 있어요.','약한 유형 탭에서 어려운 유형만 골라 풀 수 있어요.']},569],
 ['11.71','2026-12-30',{tr:['TOPIK deneme sınavları 1’den 5’e kadar kutularla gösteriliyor. Sınavlar hazırlanıyor.'],ko:['TOPIK 모의고사를 1회부터 5회까지 칸으로 보여 줘요. 문제는 준비 중이에요.']},568],
 ['11.70','2026-12-30',{tr:['Hazırlanan TOPIK deneme sınavında artık alıştırma ya da sınav gibi çözmeyi, tümünü, yalnızca dinlemeyi ya da okumayı seçebileceksin.'],ko:['준비 중인 TOPIK 모의고사에서 연습과 시험처럼 풀기를 고르고, 전체·듣기·읽기로 나눠 풀 수 있게 했어요.']},567],
