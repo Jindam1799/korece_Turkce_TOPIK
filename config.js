@@ -27,6 +27,10 @@ window.SITE_CONFIG = {
   // 홈페이지 회원과 잇기: true면 로그인한 사람의 계정 창에 deongi.com 회원 등급이 보여요. 그 전에는 주소 뒤에 ?hesap=1을 붙여 연 브라우저에서만
   hesapLive: false,
   hesapUrl: 'https://deongi.com/wp-json/deongi/v1/uyelik',
+  // TOPIK 연습문제 1회: 아슬르 선생님 검수가 끝나면 true. 그 전에는 '준비 중'으로 보이고, 주소 뒤에 ?topik=1 을 붙여 연 브라우저에서만 풀 수 있음
+  topikLive: false,
+  // 선생님이 deongi.com 검수 화면에서 고친 글을 읽어 오는 곳 (뒤에 회차 번호가 붙음)
+  topikUrl: 'https://deongi.com/wp-json/deongi/v1/topik-duzelt/',
   // 첫 화면 날씨(이스탄불): 홈페이지가 30분마다 받아 둔 것을 읽음
   havaUrl: 'https://deongi.com/wp-json/deongi/v1/hava',
   // 광고: live:true로 바꾸기 전에는 아무것도 안 보여요. 켤 때는 Play Console '광고 포함'도 '예'로 바꾸세요
