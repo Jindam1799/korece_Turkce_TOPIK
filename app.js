@@ -2665,6 +2665,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.84','2026-12-30',{tr:['Deongi Nerede: bonus artık kalabalıktaki 7 Koreli için! Kimleri arayacağını başlamadan önce gör','Deongi’yi kaç saniyede bulduğunu resimli paylaş'],ko:['덩이는 어디에: 이제 사람들 속 한국 사람 7명을 찾으면 보너스를 받아요. 누구를 찾는지 시작 전에 보여 줘요','덩이를 몇 초 만에 찾았는지 그림으로 공유할 수 있어요']},581],
  ['11.83','2026-12-30',{tr:['Deongi Nerede: telefonda büyüteç düğmesi kalktı, resmi iki parmağınla büyütebilirsin'],ko:['덩이는 어디에: 휴대폰에서 돋보기 단추를 없앴어요. 두 손가락으로 키우면 돼요']},580],
  ['11.82','2026-12-30',{tr:['Deongi Nerede: resmin altındaki boş yer kalktı, kalabalık en alta kadar devam ediyor'],ko:['덩이는 어디에: 그림 아래쪽 빈 곳을 없애고 맨 아래까지 사람들로 채웠어요']},579],
  ['11.81','2026-12-30',{tr:['Yeni oyun: Deongi Nerede? İstanbul kalabalığında saklanan Deongi’yi bul. Her gün yeni bir yer','Kedileri, bisikletlileri, hanbok giyenleri de bul, bonus besin kazan','Zorlanırsan ampule dokun, Korece bir ipucu çıkar'],ko:['새 게임: 덩이는 어디에? 이스탄불 사람들 속에 숨은 덩이를 찾아요. 하루에 한 곳씩 열려요','고양이, 자전거 타는 사람, 한복 입은 사람을 찾으면 보너스 양분을 받아요','어려우면 전구를 눌러 한국어 힌트를 봐요']},578],
@@ -4353,10 +4354,10 @@ function djOpen(){if(!$('djump').hidden)return;$('cheer').classList.remove('show
 const nrGun=()=>{try{return Math.floor(Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'})+'T00:00:00Z')/864e5)}catch(e){return Math.floor(Date.now()/864e5)}};
 function nrBitti(){return !!(S.nr&&S.nr.d&&S.nr.g===nrGun())}
 let nrGec=0;function nrEnter(){if(nrGec||!$('nerede').hidden)return;nrGec=1;try{BGM.hush(true)}catch(e){}const ac=()=>{nrGec=0;$('cheer').classList.remove('show','dq','hm');show('nerede');S.nr=S.nr||{};
-  const f=document.createElement('iframe');f.title=L2('Deongi Nerede?','덩이는 어디에?');f.setAttribute('allow','autoplay');f.src='nerede/index.html?v='+BUILD;$('nerede').replaceChildren(f)};
+  const f=document.createElement('iframe');f.title=L2('Deongi Nerede?','덩이는 어디에?');f.setAttribute('allow','autoplay; web-share; clipboard-write');f.src='nerede/index.html?v='+BUILD;$('nerede').replaceChildren(f)};
  try{hmPortal(innerWidth/2,innerHeight/2,'',ac,'lale',true)}catch(e){ac()}}
 function nrGeri(){const f=$('nerede').querySelector('iframe');try{f.contentWindow.GERI()}catch(e){NRD.quit()}}
-const NRD=window.NRD={kayit:()=>S.nr||(S.nr={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,sfx:()=>S.sfx!==false,
+const NRD=window.NRD={link:()=>{const C=window.SITE_CONFIG||{};return C.playLive&&C.storeUrl?C.storeUrl+(C.storeUrl.includes('?')?'&':'?')+'referrer=utm_source%3Dnerede_share':CARD_URL},kayit:()=>S.nr||(S.nr={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,sfx:()=>S.sfx!==false,
  gain:n=>gain(n),bitti:()=>{attend();try{PUAN.oyun()}catch(e){}},
  quit:()=>{if(nrGec||$('nerede').hidden)return;nrGec=1;const f=()=>{nrGec=0;$('nerede').replaceChildren();show('home');renderHome()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}};
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
