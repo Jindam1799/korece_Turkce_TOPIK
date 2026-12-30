@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   hesapLive: false,
   hesapUrl: 'https://deongi.com/wp-json/deongi/v1/uyelik',
   // TOPIK 연습문제 1회: 아슬르 선생님 검수가 끝나면 true. 그 전에는 '준비 중'으로 보이고, 주소 뒤에 ?topik=1 을 붙여 연 브라우저에서만 풀 수 있음
-  topikLive: false,
+  topikLive: true,
   // 문법: 아슬르 선생님의 TOPIK 문법 목록이 정해지면 true. 그 전에는 강의 소개만 보임 (홈페이지 /dilbilgisi/ 와 같은 내용)
   gramLive: false,
   // 레벨 테스트(15문제): 아슬르 선생님 확인이 끝나면 true. 그 전에는 '준비 중'
