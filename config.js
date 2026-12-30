@@ -31,6 +31,8 @@ window.SITE_CONFIG = {
   topikLive: false,
   // 문법: 아슬르 선생님의 TOPIK 문법 목록이 정해지면 true. 그 전에는 강의 소개만 보임 (홈페이지 /dilbilgisi/ 와 같은 내용)
   gramLive: false,
+  // 레벨 테스트(15문제): 아슬르 선생님 확인이 끝나면 true. 그 전에는 '준비 중'
+  seviyeLive: false,
   // 선생님이 deongi.com 검수 화면에서 고친 글을 읽어 오는 곳 (뒤에 회차 번호가 붙음)
   topikUrl: 'https://deongi.com/wp-json/deongi/v1/topik-duzelt/',
   // 첫 화면 날씨(이스탄불): 홈페이지가 30분마다 받아 둔 것을 읽음

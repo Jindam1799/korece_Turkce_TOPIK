@@ -34,11 +34,11 @@ function hazir(){return yuk||(yuk=Promise.all([fetch('topik/'+V+'/soru.json?v=1'
 // ── 탭 ──
 // 공개: config의 topikLive, 시험 주소(?topik=1), 또는 deongi.com 검수 화면의 "앱에 공개하기"
 function acik(){if(X.acik())return true;try{return!!(JSON.parse(localStorage.getItem('dgTopikDuz'+V)||'null')||{}).acik}catch(e){return false}}
-var ALT='tak',SEC=[];
+var HZ=[0,0],ALT='tak',SEC=[];
 function hero(b,p,ek){return'<div class="tkhero"><div class="pt" aria-hidden="true"><img src="topik/deongi.webp?v=1" alt="" width="76" height="98"></div><h3>'+b+'</h3><p>'+p+'</p>'+ek+'</div>'}
 function tab(el,b){css();var k=kayit(),a=acik();if(!b)duzelt().then(function(){if(acik()!==a&&el.isConnected)tab(el,1)});
  var nd=Object.keys(k.c).length,hz='<span class="hz">'+T('Hazırlanıyor','준비 중이에요')+'</span>',it=function(id,i,b,s,g){return'<button class="mitem" type="button" data-tk="'+id+'"><span class="mi">'+i+'</span><span><b>'+b+'</b><small>'+s+'</small></span>'+(g?'<span class="tag">'+g+'</span>':'<span class="arr">›</span>')+'</button>'},h='<div class="tkseg" role="tablist">'+[['tak','Takvim','일정'],['gram','Dil bilgisi','문법'],['sinav','Deneme','모의고사'],['tur','Eksiklerim','약한 유형']].map(function(x){return'<button type="button" role="tab" data-alt="'+x[0]+'" aria-selected="'+(ALT===x[0])+'">'+T(x[1],x[2])+'</button>'}).join('')+'</div>';
- if(ALT==='sinav')h+=hero(T('TOPIK Ⅰ<br>1. deneme','TOPIK Ⅰ<br>모의고사 1회'),T('Dinleme ve okuma, toplam 70 soru. Her sorunun açıklaması Türkçe.','듣기와 읽기 70문제. 문제마다 터키어 해설이 있어요.'),a?'<div class="pg"><i style="width:'+nd/70*100+'%"></i></div><small>'+T(nd+' / 70 soru çözdün',nd+' / 70문제 풀었어요')+'</small><button type="button" data-tk="on">'+T('10 soru çöz','10문제 풀기')+'</button>':hz)+'<div class="mlist">'+
+ if(ALT==='sinav')h+=hero(T('TOPIK Ⅰ<br>1. deneme','TOPIK Ⅰ<br>모의고사 1회'),T('Dinleme ve okuma, toplam 70 soru. Her sorunun açıklaması Türkçe.','듣기와 읽기 70문제. 문제마다 터키어 해설이 있어요.'),a?'<div class="pg"><i style="width:'+nd/70*100+'%"></i></div><small>'+T(nd+' / 70 soru çözdün',nd+' / 70문제 풀었어요')+'</small><button type="button" data-tk="on">'+T('10 soru çöz','10문제 풀기')+'</button>':hz)+'<div class="mlist">'+svKart(it)+
   (a?it('sin',svg('<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 2M9.500 2.500h5M12 2.500V6"/>'),T('Sınav gibi çöz','시험처럼 풀기'),T('70 soru, 100 dakika. Cevaplar en sonda','70문제, 100분. 답은 마지막에'))+(k.y.length?it('yan',svg('<path d="M5 12a7 7 0 0 1 12-5l2 2M19 12a7 7 0 0 1-12 5l-2-2M19 4.500V9h-4.500M5 19.500V15h4.500"/>'),T('Yanlışlarım','틀린 문제'),T('Doğru çözünce listeden çıkar','맞히면 목록에서 빠져요'),k.y.length):''):'')+'</div>';
  else if(ALT==='tak')h+=takvim();
  else if(ALT==='gram')h+=X.gram?'<div id="tkGr"></div>':ders();
@@ -47,13 +47,16 @@ function tab(el,b){css();var k=kayit(),a=acik();if(!b)duzelt().then(function(){i
   h+=(zy.length?'<div class="tkzy"><p><b>'+T('Biraz daha çalışalım','조금 더 연습해요')+'</b>'+zy.map(function(z){return T(z.x[2],z.x[3])}).join(' · ')+'</p><button type="button" data-zy="'+zy.map(function(z){return z.i}).join()+'">'+T('Zayıf türlerimi çöz','약한 유형만 풀기')+'</button></div>':'<p class="tkip">'+T('Çözmek istediğin türleri seç. Birkaç tane seçebilirsin.','풀고 싶은 유형을 고르세요. 여러 개도 돼요.')+'</p>')+
   '<p class="tkh">'+T('Dinleme','듣기')+'</p><div class="tkt">'+Z.slice(0,5).map(ka).join('')+'</div><p class="tkh">'+T('Okuma','읽기')+'</p><div class="tkt">'+Z.slice(5).map(ka).join('')+'</div><div class="tkgo"'+(SEC.length?'':' hidden')+'><button class="primary" type="button" id="tkGo"></button></div>'}
  el.innerHTML=h;if(ALT==='gram'&&X.gram)X.gram($('tkGr'));var go=$('tkGo'),yz=function(){if(!go)return;go.parentNode.hidden=!SEC.length;go.textContent=T('Seçtiğim '+SEC.length+' türü çöz','고른 유형 '+SEC.length+'개 풀기')};yz();
- el.onclick=function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ el.onclick=function(e){if(e.target.closest('.hz')){clearTimeout(HZ[1]);HZ[1]=setTimeout(function(){HZ[0]=0},2500);if(++HZ[0]>=7){HZ[0]=0;X.dene();tab(el,1)}return}var b=e.target.closest('button');if(!b)return;var d=b.dataset;
   if(d.alt){ALT=d.alt;tab(el,1)}
   else if(d.t){var i=+d.t,p=SEC.indexOf(i);p<0?SEC.push(i):SEC.splice(p,1);b.setAttribute('aria-pressed',p<0);yz()}
   else if(d.zy){SEC=d.zy.split(',').map(Number);ac('sec')}else if(b===go)ac('sec');
-  else if(d.tk==='tak')X.ac('https://deongi.com/topik-takvim/'+(X.ko()?'?dil=ko':''));else if(d.tk)ac(d.tk)}}
+  else if(d.tk==='sev')sevAc();else if(d.tk==='tak')X.ac('https://deongi.com/topik-takvim/'+(X.ko()?'?dil=ko':''));else if(d.tk)ac(d.tk)}}
 // ── 문법 강의 소개: 홈페이지 /dilbilgisi/ 와 같은 글 (inc/strings.php 의 gk_). 가격·신청·링크는 넣지 않음(구글 결제 규정)
 function ders(){var li=function(a,b,c,d){return'<li><b>'+T(a,b)+'</b>'+T(c,d)+'</li>'};return hero(T('TOPIK Ⅰ<br>dil bilgisi dersi','TOPIK Ⅰ<br>문법 강의'),T('TOPIK I’de çıkan yapıları adım adım, birlikte çalışacağız.','TOPIK Ⅰ에 나오는 문법을 차근차근 함께 공부해요.'),'<span class="hz">'+T('Hazırlanıyor','준비 중이에요')+'</span>')+'<p class="tkh">'+T('Derste neler olacak?','강의에서 무엇을 하나요?')+'</p><div class="tkcard tkders"><ul>'+li('Ders notları','수업 교안','Her yapı için kısa açıklama, örnek cümleler ve küçük bir test.','문법마다 짧은 설명, 예문, 작은 문제가 있어요.')+li('Haftada bir canlı ders','일주일에 한 번 라이브 클래스','Öğretmenle birlikte internetten TOPIK I soruları çözeceğiz.','선생님과 온라인으로 만나 TOPIK Ⅰ 문제를 풀어요.')+li('Soru ve cevap','질문과 답','Takıldığın yeri yaz, öğretmen cevaplasın.','막히는 것을 쓰면 선생님이 답해 줘요.')+'</ul></div>'}
+// ── 레벨 테스트 (seviye.js, 누를 때 불러옴)
+function svKart(it){var l=((X.S().tk||{}).sv||[]).slice(-1)[0],o=X.sacik();return it(o?'sev':'',svg('<path d="M4.500 19.500V14M10 19.500V10M15.500 19.500V6M20.500 19.500V3.500" stroke-width="2.800"/>'),'TOPIK Ⅰ '+T('seviye testi','레벨 테스트'),!o?T('15 soruda 1. ve 2. seviyeye bak','15문제로 1·2급을 알아봐요'):l?T('Son sonuç: ','지난 결과: ')+l.al+'–'+l.us+' / 200':T('15 soru, yaklaşık 10 dakika','15문제, 10분쯤'),o?'':T('Hazırlanıyor','준비 중'))+it('',svg('<path d="M4.500 19.500V14M10 19.500V10M15.500 19.500V6M20.500 19.500V3.500" stroke-width="2.800"/>'),'TOPIK Ⅱ '+T('seviye testi','레벨 테스트'),T('3.–6. seviye','3~6급'),T('Hazırlanıyor','준비 중'))}
+function sevAc(){css();X.show('topik');$('topik').innerHTML='<p style="margin:auto">'+T('Yükleniyor…','불러오는 중…')+'</p>';var g=function(){SEVIYE.ac({X:X,T:T,E:E,svg:svg,ON:ON,CAR:CAR,kutu:kutu,cik:cik})};if(window.SEVIYE)return g();var x=document.createElement('script');x.src='seviye.js?v='+X.surum;x.onload=g;x.onerror=function(){x.remove();cik()};document.head.appendChild(x)}
 // ── 일정: 한국 밖에서도 보는 종이 시험. 홈페이지 inc/topik-bilgi.php 와 같은 숫자 (2026-12-30 확인, 공식: topik.go.kr)
 var SNV=[[111,'2027-04-10',11],[112,'2027-05-15',16],[113,'2027-07-03',4],[114,'2027-10-16',17]],AY='Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık'.split(',');
 function gunu(s,e){var m=+s.slice(5,7),g=+s.slice(8,10);return X.ko()?m+'월 '+g+(e?'~'+e:'')+'일':g+(e?'–'+e:'')+' '+AY[m-1]}
@@ -113,5 +116,5 @@ function bitir(){dur();var e=S.m==='e',l=S.l;if(e)l.forEach(function(n){if(S.c[n
  $('tkX').onclick=$('tkB').onclick=cik;if(yn.length)$('tkY').onclick=function(){basla(yn,'y')};if(S.xp||e)X.bitti(o)}
 function css(){if($('tkCss'))return;var s=document.createElement('style');s.id='tkCss';s.textContent=CSS;document.head.appendChild(s)}
 document.addEventListener('visibilitychange',function(){if(document.hidden)sus()});
-return{alt:function(x){ALT=x},kur:function(x){X=x},uygula:uygula,tab:tab,ac:ac,geri:function(){if(!S)return cik();sor()}}
+return{alt:function(x){ALT=x},kur:function(x){X=x},uygula:uygula,tab:tab,ac:ac,geri:function(){if(window.SEVIYE&&SEVIYE.acik())return SEVIYE.geri();if(!S)return cik();sor()}}
 })();

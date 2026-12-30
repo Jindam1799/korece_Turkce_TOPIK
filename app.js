@@ -650,8 +650,8 @@ function pool(){const L=curLevel();return S.unit==='all'?L.words:(L.units.find(u
 let HTAB='home';
 const HSUB={words:'learn',write:'learn'},SPEC=['SOKDAM','GWAN','SAJA','ONO','HANJA'],LGRP=id=>id==='HANJA'?'hanja':SPEC.includes(id)?'spec':'words';// 배우기 안쪽 화면, 특별 낱말
 // ---------- TOPIK sekmesi (topik.js) ----------
-const TK_OK=(()=>{try{const m=location.search.match(/[?&]topik=([01])/);if(m)localStorage.setItem('dgTopikTest',m[1]);return localStorage.getItem('dgTopikTest')==='1'}catch(e){return false}})()||!!(window.SITE_CONFIG&&SITE_CONFIG.topikLive);
-let tkL=null,TKA='';function tkYuk(){return tkL||(tkL=new Promise((ok,no)=>{const kur=()=>{TOPIK.kur({duz:(window.SITE_CONFIG&&SITE_CONFIG.topikUrl)||'',S:()=>S,save,gain,ko:()=>S.lang==='ko',acik:()=>TK_OK,show,calisti:()=>studied(1),
+let TK_DN=(()=>{try{const m=location.search.match(/[?&]topik=([01])/);if(m)localStorage.setItem('dgTopikTest',m[1]);return localStorage.getItem('dgTopikTest')==='1'}catch(e){return false}})();const TK_OK=()=>TK_DN||!!(window.SITE_CONFIG&&SITE_CONFIG.topikLive);// TK_DN: 이 기기만 시험 모드 (?topik=1 또는 '준비 중'을 7번 누름)
+let tkL=null,TKA='';function tkYuk(){return tkL||(tkL=new Promise((ok,no)=>{const kur=()=>{TOPIK.kur({duz:(window.SITE_CONFIG&&SITE_CONFIG.topikUrl)||'',S:()=>S,save,gain,ko:()=>S.lang==='ko',acik:()=>TK_OK(),sacik:()=>TK_DN||!!(window.SITE_CONFIG&&SITE_CONFIG.seviyeLive),surum:BUILD,dene:()=>{TK_DN=!TK_DN;try{localStorage.setItem('dgTopikTest',TK_DN?'1':'0')}catch(e){}},show,calisti:()=>studied(1),
  sfx:k=>{try{BGM.sfx(k)}catch(e){}},sus:()=>{try{AZ.stop();speechSynthesis.cancel()}catch(e){}},ac:u=>window.open(u,'_blank','noopener'),gram:GR_ACIK?grBagla:null,ev:()=>{HTAB='topik';show('home');renderHome()},bitti:()=>{played=true;try{gcEv('tr/topik/1')}catch(e){}}});ok()};
  if(window.TOPIK)return kur();const x=document.createElement('script');x.src='topik.js?v='+BUILD;x.onload=kur;x.onerror=()=>{tkL=null;no()};document.head.appendChild(x)}))}
 function setTab(t){if(t==='gram'){TKA='gram';t='topik'}/* 문법은 TOPIK 탭 안에만 */$('home').classList.toggle('tam',t==='home');if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
@@ -2606,6 +2606,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.67','2026-12-30',{tr:['TOPIK Ⅰ seviye testi hazırlanıyor: 15 soruda 1. ve 2. seviyeye ne kadar yakın olduğunu göreceksin'],ko:['TOPIK Ⅰ 레벨 테스트를 준비하고 있어요: 15문제로 1급과 2급에 얼마나 가까운지 알아봐요']},564],
 ['11.66','2026-12-30',{tr:['TOPIK sekmesi yenilendi: önce takvim, sonra dil bilgisi, deneme ve eksik konular','Dil bilgisi konularını TOPIK’e göre yeniden hazırlıyoruz'],ko:['TOPIK 탭을 새로 정리했어요: 일정, 문법, 모의고사, 약한 유형 차례예요','문법은 TOPIK에 맞춰 새로 준비하고 있어요']},563],
 ['11.65','2026-12-30',{tr:['TOPIK sekmesinde yeni Takvim: sınava kaç gün kaldı, sınav tarihleri ve başvuru yerleri','TOPIK kelimeleri Öğren › Kelime bölümünde'],ko:['TOPIK 탭에 일정이 생겼어요: 시험까지 남은 날, 시험 날짜, 접수하는 곳','TOPIK 단어는 배우기 › 단어에 있어요']},562],
 ['11.64','2026-12-30',{tr:['Yeni TOPIK sekmesi: TOPIK kelimeleri ve sınav bilgisi tek yerde','TOPIK Ⅰ alıştırma soruları yakında burada'],ko:['TOPIK 탭이 생겼어요: TOPIK 단어와 시험 안내를 한곳에','TOPIK Ⅰ 연습문제도 곧 여기서 풀 수 있어요']},561],
