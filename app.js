@@ -2606,6 +2606,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.69','2026-12-30',{tr:['Hazırlanan TOPIK seviye testine Korece ses kayıtları eklendi.'],ko:['준비 중인 TOPIK 레벨 테스트에 한국어 음성을 넣었어요.']},566],
 ['11.68','2026-12-30',{tr:['TOPIK seviye testi hazırlanıyor: Türkçe çeviri, cevap ve açıklamalar eklendi.','Her soru için 90 saniyelik süre eklendi.'],ko:['준비 중인 TOPIK 레벨 테스트에 번역, 정답, 해설을 넣었어요.','한 문제에 90초씩 시간이 생겼어요.']},565],
 ['11.67','2026-12-30',{tr:['TOPIK Ⅰ seviye testi hazırlanıyor: 15 soruda 1. ve 2. seviyeye ne kadar yakın olduğunu göreceksin'],ko:['TOPIK Ⅰ 레벨 테스트를 준비하고 있어요: 15문제로 1급과 2급에 얼마나 가까운지 알아봐요']},564],
 ['11.66','2026-12-30',{tr:['TOPIK sekmesi yenilendi: önce takvim, sonra dil bilgisi, deneme ve eksik konular','Dil bilgisi konularını TOPIK’e göre yeniden hazırlıyoruz'],ko:['TOPIK 탭을 새로 정리했어요: 일정, 문법, 모의고사, 약한 유형 차례예요','문법은 TOPIK에 맞춰 새로 준비하고 있어요']},563],

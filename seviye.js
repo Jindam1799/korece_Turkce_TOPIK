@@ -51,7 +51,7 @@ function tahmin(A){let W=0,M=0,g=[];for(let t=-4;t<=4.01;t+=.1){let l=-t*t/(2*1.
 
 
 const SURE=90;// 한 문제 시간(초). 실제 시험과 비슷하게. 넘으면 '모르겠어요'로 셈. 빨리 풀어도 점수는 같음
-const SES='';// 녹음 파일을 만들면 'seviye/' (KL 폴더 안, 파일 이름: 문제 번호.mp3). 비어 있으면 기기 음성
+const SES='seviye/';// Azure 음성(KL 폴더 안, 문제 번호.mp3). 비우면 기기 음성
 let KL='topik/',GC=0;// KL: 그림·소리 폴더. 홈페이지는 H.kl로 바꿈
 let H,D=null,cur,yer,sec,t0,tm,sy,au=new Audio();const $=i=>document.getElementById(i),T=(a,b)=>H.T(a,b),E=s=>H.E(s);
 const TUR={konus:['Kısa cevaplar','짧은 대답'],yer:['Yer bulma','장소 알기'],konusma:['Konuşmayı anlama','대화 이해'],kelime:['Kelime','단어'],gram:['Dil bilgisi','문법'],metin:['Metni anlama','글 이해']};
