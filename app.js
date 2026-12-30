@@ -659,13 +659,71 @@ function setTab(t){if(t==='gram'){TKA='gram';t='topik'}/* 문법은 TOPIK 탭 �
  const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
  document.querySelectorAll('#tabBar [data-tab]').forEach((b,i)=>{const on=b.dataset.tab===(sub||t);b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('tabBar').style.setProperty('--ti',i)}else b.removeAttribute('aria-current')});renderTab(t)}
 $('tabBar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('tabBar').querySelectorAll('.go').forEach(x=>x.classList.remove('go'));void b.offsetWidth;b.classList.add('go')});
-$('tabBack').onclick=()=>setTab(HSUB[HTAB]||'home');
+$('tabBack').onclick=()=>{if(!kGeri())setTab(HSUB[HTAB]||'home')};
+// ── 단어: 주제 고르기 (급수 단추 → 주제 칸 → 주제 화면). 원주 님 요청: 주제가 잘 보이게. "동사 1~6"처럼 나뉜 단원은 한 칸으로 묶음
+let KN=null;// 열어 둔 주제 이름('*' = 전체 섞기, null = 주제 칸)
+const KNI=[[/^\*$/,'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'],
+[/인사/,'<path d="M4 5h16v11H11l-4.500 4v-4H4zM8.500 9.500h7M8.500 12.500h4"/>'],
+[/가족/,'<circle cx="8" cy="8" r="3"/><circle cx="16.500" cy="9.500" r="2.300"/><path d="M2.500 19c0-3.500 2.300-5.500 5.500-5.500s5.500 2 5.500 5.500M15 14.200c3.300-.6 6 1.200 6 4.800"/>'],
+[/직장|사람과 직업/,'<rect x="3.500" y="7.500" width="17" height="12" rx="2.500"/><path d="M8.500 7.500V5.500a1.500 1.500 0 0 1 1.500-1.500h4a1.500 1.500 0 0 1 1.500 1.500v2M3.500 12.500h17M12 11.500v2.500"/>'],
+[/성격|사람/,'<path d="M12 20C6.500 16.200 3.500 13 3.500 9.300 3.500 6.800 5.400 5 7.700 5c1.800 0 3.400 1 4.300 2.600C12.900 6 14.500 5 16.300 5c2.300 0 4.200 1.800 4.200 4.300 0 3.700-3 6.900-8.500 10.700z"/>'],
+[/학교|교육/,'<path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.500c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/>'],
+[/숫자/,'<path d="M9 4L7 20M17 4l-2 16M4 9h16M3.500 15h16"/>'],
+[/시간/,'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.300l3.500 2"/>'],
+[/날씨/,'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/>'],
+[/교통/,'<rect x="4.500" y="4" width="15" height="13" rx="3"/><path d="M4.500 11h15M8 17v2.500M16 17v2.500M8 14h.01M16 14h.01"/>'],
+[/장소/,'<path d="M5 20.500V5.500L13 3v17.500M13 9h6v11.500M3 20.500h18M8 8.500h2M8 12h2M8 15.500h2M16 12.500h.01M16 16h.01"/>'],
+[/여행/,'<path d="M21 3L3 10.500l6.500 3L13 21zM9.500 13.500L21 3"/>'],
+[/음식/,'<path d="M3.500 11h17a8.500 8.500 0 0 1-17 0zM8.500 7.500c-1-1.500 1-2 0-4M12.500 7.500c-1-1.500 1-2 0-4"/>'],
+[/쇼핑/,'<path d="M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/>'],
+[/옷/,'<path d="M8.500 3.500L3 7l2 4.500 2-1v10h10v-10l2 1L21 7l-5.500-3.500a3.500 3.500 0 0 1-7 0z"/>'],
+[/건강/,'<path d="M3 12h4l2.500-6 4 12 2.500-6h5"/>'],
+[/취미/,'<path d="M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.9z"/>'],
+[/문화/,'<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>'],
+[/감정/,'<circle cx="12" cy="12" r="8.500"/><path d="M8.500 14.500c1.800 2.300 5.200 2.300 7 0M9 9.500h.01M15 9.500h.01"/>'],
+[/높임말/,'<circle cx="9" cy="6.500" r="2.500"/><path d="M9 9.500c4 .5 6.500 2.500 7.500 5.500M9 9.500c-2 2.500-2.500 6-2.500 11M6.500 20.500h5M12 12.500l-1.500 4"/>'],
+[/색깔/,'<path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800h2a3 3 0 0 0 3-3c0-5-3.800-9-8.500-9zM8 10h.01M12 7.500h.01M16 10h.01M7.500 14h.01"/>'],
+[/동물/,'<path d="M12 12.500c-2.500 0-5 2.700-5 5 0 1.500 1 2.500 2.500 2.500 1 0 1.500-.5 2.500-.5s1.500.5 2.500.5c1.500 0 2.500-1 2.500-2.500 0-2.300-2.500-5-5-5z"/><circle cx="8.500" cy="7" r="1.700"/><circle cx="15.500" cy="7" r="1.700"/><circle cx="4.800" cy="11.500" r="1.500"/><circle cx="19.200" cy="11.500" r="1.500"/>'],
+[/가정/,'<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>'],
+[/경제/,'<path d="M4 20h16M6 16.500v-4M11 16.500V8M16 16.500v-6M5 7.500l5-3.500 5 3 4.500-3.500"/>'],
+[/정치/,'<path d="M12 4v16M7.500 20h9M5 7h14M5 7l-2.500 6.500h5zM19 7l-2.500 6.500h5z"/>'],
+[/언론/,'<path d="M4 5h13v15H6a2 2 0 0 1-2-2zM17 9h3.500v9a2 2 0 0 1-2 2M7.500 9h6M7.500 12.500h6M7.500 16h4"/>'],
+[/과학/,'<path d="M9.500 3.500h5M10.500 3.500v6L5 18.500a1.500 1.500 0 0 0 1.300 2h11.400a1.500 1.500 0 0 0 1.300-2l-5.500-9v-6M7.500 15h9"/>'],
+[/생각/,'<path d="M9 17.500c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5.500-3 7.500zM9.500 20.500h5"/>'],
+[/역사/,'<path d="M3 9.500C6 9 9 7.500 12 4.500c3 3 6 4.500 9 5M5.500 10v9M18.500 10v9M10 10.500V19M14 10.500V19M3.500 20h17M5 10h14"/>'],
+[/의사소통/,'<path d="M3.500 4.500h11v8H8l-3 2.700v-2.700H3.500zM17 8.500h3.500v8H19v2.700l-3-2.700H10.500v-1.500"/>'],
+[/관용/,'<path d="M5 17c-1-6 1.500-9.500 5-10.500M13.500 17c-1-6 1.500-9.500 5-10.500M5 13h4.500v5H5zM13.500 13H18v5h-4.500z"/>'],
+[/동사/,'<circle cx="14.500" cy="4.500" r="2"/><path d="M6 10l4-2.500 3.500 2-2.500 5 3.500 2.500-1 4.500M11 14.500L9 18l-4.500.5M13.500 9.500l2 2.500h3.500"/>'],
+[/형용사/,'<path d="M12 3.500c.7 4.500 2.500 6.800 8 8.500-5.500 1.700-7.300 4-8 8.500-.7-4.500-2.500-6.800-8-8.500 5.500-1.700 7.300-4 8-8.500z"/>'],
+[/부사/,'<path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.700-5.700l-1.300 1.300M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.700 5.700l1.300-1.300"/>'],
+[/./,'<path d="M6 4h12v16l-6-4-6 4z"/>']];
+const kSvg=x=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(KNI.find(i=>i[0].test(x))||KNI[KNI.length-1])[1]}</svg>`;
+function kPar(key){let k=key,n=0,m=k.match(/^(.+) · (\d+)$/);if(m){k=m[1];n=+m[2]}m=k.match(/^(.+?)(?: (\d+))?(?: \((.+)\))?$/);const tr=m[3]||m[1];return{b:/^\d+$/.test(k)?key:m[1],n:n||+m[2]||0,ko:/^\d+$/.test(k)?k+'단원':m[1],tr:/^\d+$/.test(k)?'Bölüm '+k:(tr[0]==='i'?'İ':tr[0].toUpperCase())+tr.slice(1)}}
+function kList(){const G=[];curLevel().units.forEach(u=>{const p=kPar(u.key);let g=G.find(x=>x.b===p.b);if(!g)G.push(g={b:p.b,ko:p.ko,tr:p.tr,u:[]});g.u.push(u)});return G}
+const kOk=ws=>ws.filter(w=>status(w)==='ok').length;
+function renderKonu(){const el=$('konu'),on=LGRP(S.lv)==='words',pn=el.closest('.hpanel');pn.classList.toggle('kn',on);el.hidden=!on;if(!on){KN=null;return}
+ const ko=S.lang==='ko',G=kList(),due=dueIds().length,nm=g=>ko?g.ko:g.tr;let g=KN&&KN!=='*'?G.find(x=>x.b===KN):null;if(KN&&KN!=='*'&&!g)KN=null;$('trialNote').classList.toggle('kgiz',!!KN);
+ if(!KN){el.innerHTML=`<div class="knl" role="group" aria-label="${L2('Seviye','급수')}">${LEVELS.filter(L=>LGRP(L.id)==='words').map(L=>`<button type="button" data-kl="${esc(L.id)}" aria-pressed="${L.id===S.lv}">${esc({TOPIK1:'TOPIK Ⅰ',TOPIK2:'TOPIK Ⅱ'}[L.id]||L.name)}</button>`).join('')}</div>
+  <div class="knh"><h3>${L2('Hangi konuyu çalışalım?','어떤 주제를 공부할까요?')}</h3></div>
+  <div class="kns"><button type="button" data-kp="1">${L2('İlerlemem','나의 진도표')}</button>${S.retry.length?`<button type="button" data-kr="1">${due?L2('Tekrar et','복습하기')+` <b>${due}</b>`:L2('Tekrar ✓','복습 ✓')}</button>`:''}</div>
+  <div class="kng">${[{b:'*',ko:'전체 섞기',tr:'Hepsi karışık',u:[{words:curLevel().words}]}].concat(G).map(x=>{const ws=x.u.flatMap(u=>u.words),n=kOk(ws);return`<button type="button" class="${x.b==='*'?'all':''}" data-kk="${esc(x.b)}"><span class="ki">${kSvg(x.b)}</span><b>${esc(nm(x))}</b><span class="kb" role="img" aria-label="${n} / ${ws.length}"><u style="width:${n?Math.max(6,n/ws.length*100):0}%"></u></span></button>`}).join('')}</div>`}
+ else{if(!g)S.unit='all';else if(!g.u.some(u=>u.key===S.unit))S.unit=(g.u.find(u=>kOk(u.words)<u.words.length)||g.u[0]).key;$('selUnit').value=S.unit;
+  const ws=pool(),n=kOk(ws),pw=g?ws.slice(0,8):[];
+  el.innerHTML=`<div class="knd"><span class="ki">${kSvg(KN)}</span><h3>${esc(g?nm(g):L2('Hepsi karışık','전체 섞기'))}</h3><p>${ko?`단어 ${ws.length}개 · ${n}개 외웠어요`:`${ws.length} kelime · ${n} tanesini öğrendin`}</p><div class="kb"><u style="width:${n/ws.length*100}%"></u></div>
+   ${g&&g.u.length>1?`<div class="knp" role="group" aria-label="${L2('Bölüm','단원')}">${g.u.map((u,i)=>`<button type="button" data-ku="${esc(u.key)}" aria-pressed="${u.key===S.unit}" aria-label="${L2('Bölüm','단원')} ${i+1}">${i+1}${kOk(u.words)===u.words.length?'<i>✓</i>':''}</button>`).join('')}</div>`:''}
+   ${pw.length?`<div class="knw">${pw.map(w=>`<button type="button" lang="ko" data-ks="${esc(w.id)}">${esc(w.ko)}</button>`).join('')}</div>`:''}</div>
+  <div class="kno"><button type="button" class="k1" data-kc="1"><b>${L2('Kartlarla öğren','카드로 외우기')}</b><small>${L2('Anlamına ve sesine bakarak, acele etmeden','뜻과 소리를 보며 천천히')}</small></button><button type="button" data-kq="1"><b>${L2('Testi çöz','퀴즈 풀기')}</b><small>${L2('Öğrendiklerini kontrol et','외운 단어를 확인해요')}</small></button></div>`}
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,top=()=>{const w=el.closest('.wscroll').parentNode;el.closest('.wscroll').scrollTop=0;w.scrollTop=0};
+  if(d.kl){S.lv=d.kl;S.unit='all';KN=null;save();renderHome()}else if(d.kk){KNY=el.closest('.wscroll').scrollTop;KN=d.kk;S.unit='all';renderKonu();save();top();$('tabBack').focus({preventScroll:true})}
+  else if(d.ku){S.unit=d.ku;save();renderKonu()}else if(d.ks){const w=BYID.get(d.ks);if(w)speak(sayText(w),true)}
+  else if(d.kc)startCards();else if(d.kq)start('normal');else if(d.kp)$('bProg').click();else if(d.kr)$('bReview').click()}}
+let KNY=0;function kGeri(){if(HTAB!=='words'||!KN)return false;KN=null;renderKonu();$('konu').closest('.wscroll').scrollTop=KNY;return true}
 function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
  const lb={home:L2('Ana sayfa','홈'),learn:L2('Öğren','배우기'),topik:'TOPIK',play:L2('Oyunlar','게임'),more:L2('Menü','메뉴')},st={words:grp==='spec'?L2('Atasözü, Deyim ve Yansıma Sözcükler','속담·관용구·의성어'):grp==='hanja'?L2('Hanca','한자'):L2('Kelime','단어'),write:L2('Yazma','쓰기'),gram:L2('Dil bilgisi','문법')};
  document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.querySelector('span').textContent=lb[b.dataset.tab]);if(st[t])$('tabBackT').textContent=st[t];
  try{const n=dqDone()&&hmDone();document.querySelector('#tabBar [data-tab=play]').classList.toggle('dot',!n);document.querySelector('#tabBar [data-tab=more]').classList.toggle('dot',$('bMsg').classList.contains('dot'))}catch(e){}
  if(t==='home'){try{ONB.card()}catch(e){}const L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Devam et','이어서 공부'))}</b><small>${esc(nm)} · ${esc(t2quiz())}</small></span><span class="arr">›</span>`}
- if(t==='words')$('hpWordsH').textContent=st.words;
+ if(t==='words'){$('hpWordsH').textContent=st.words;renderKonu()}
  if(t==='write'){yzTopics($('tabWrite'),()=>renderTab('write'))}
  // 한 기능은 한 곳에만: 배우기 / 게임 / 메뉴. 모두 그림 + 이름 + 한 줄 설명
  const it=(id,i,b,s,tag)=>`<button class="mitem" type="button" data-mo="${id}"><span class="mi">${i}</span><span><b>${b}</b><small>${esc(s)}</small></span>${tag?`<span class="tag">${tag}</span>`:'<span class="arr">›</span>'}</button>`,hd=(b,s)=>`<h2 class="hph">${b}</h2>${s?`<p class="hsub">${s}</p>`:''}`,sec=x=>`<p class="msec">${x}</p>`,ls=x=>`<div class="mlist">${x}</div>`,ok=d=>d?L2('Bugün tamam ✓','오늘 완료 ✓'):L2('Bugün yeni','오늘 새 문제');
@@ -692,7 +750,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
    +it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, bildirim, hesap ve yedek','소리, 알림, 계정, 백업')))}
  if(el)el.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo,click=id=>{const x=$(id);if(x)x.click()},lv=x=>{S.lv=x;S.unit='all';save();HTAB='words';renderHome()};
   if(m==='hman')hmEnter();else if(m==='djump')djEnter();else if(m==='cat')crEnter();else if(m==='daily')openScroll();else if(m==='a0')openHangul();else if(m==='write')setTab(m);
-  else if(m==='words'||m==='spec'||m==='hanja'){if(grp===m){setTab('words');return}if(grp==='words')S.lvW=S.lv;const ok=x=>LEVELS.some(L=>L.id===x);
+  else if(m==='words'||m==='spec'||m==='hanja'){KN=null;if(grp===m){setTab('words');return}if(grp==='words')S.lvW=S.lv;const ok=x=>LEVELS.some(L=>L.id===x);
    lv(m==='hanja'?'HANJA':m==='spec'?SPEC.find(ok):S.lvW&&ok(S.lvW)&&LGRP(S.lvW)==='words'?S.lvW:LEVELS[0].id)}
   else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open()})}
 function LVN(n){return L2('Level ','레벨 ')+n}
@@ -2606,6 +2664,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+['11.74','2026-12-30',{tr:['Kelime ekranı yenilendi: Önce konunu seç, sonra kartlarla öğren ya da testi çöz.','Her konunun ne kadarını öğrendiğini çubukta görebilirsin.'],ko:['단어 화면을 새로 바꿨어요. 주제를 그림 칸에서 고르고, 카드나 퀴즈로 공부해요.','주제마다 얼마나 외웠는지 막대로 보여요.']},571],
 ['11.73','2026-12-30',{tr:['TOPIK dinleme kayıtlarında soru cümlelerinin tonlaması daha doğal oldu.'],ko:['TOPIK 듣기에서 질문 문장의 끝 억양을 더 자연스럽게 고쳤어요.']},570],
 ['11.72','2026-12-30',{tr:['TOPIK I 1. deneme sınavı açıldı! Alıştırma yapabilir ya da sınav gibi çözebilirsin.','Eksiklerim sekmesinde zorlandığın soru türlerini seçip çözebilirsin.'],ko:['TOPIK Ⅰ 모의고사 1회를 열었어요! 연습하거나 시험처럼 풀 수 있어요.','약한 유형 탭에서 어려운 유형만 골라 풀 수 있어요.']},569],
 ['11.71','2026-12-30',{tr:['TOPIK deneme sınavları 1’den 5’e kadar kutularla gösteriliyor. Sınavlar hazırlanıyor.'],ko:['TOPIK 모의고사를 1회부터 5회까지 칸으로 보여 줘요. 문제는 준비 중이에요.']},568],
@@ -4349,6 +4408,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
   for(const [m,b] of MCL)if(vis(m)){const bt=b&&$(b);if(bt)bt.click();else $(m).hidden=true;return true}
   if(vis('mBack')){$('mBack').hidden=true;return true}
   if(vis('hman')&&!$('hmHow').hidden){hmHow(false);return true}
+  if(vis('home')&&kGeri())return true;
   if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab(HSUB[HTAB]||'home');return true}
   if(vis('gram')){$('grQuit').click();return true}
   if(vis('topik')&&window.TOPIK){TOPIK.geri();return true}
