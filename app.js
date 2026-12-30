@@ -2665,6 +2665,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.82','2026-12-30',{tr:['Deongi Nerede: resmin altındaki boş yer kalktı, kalabalık en alta kadar devam ediyor'],ko:['덩이는 어디에: 그림 아래쪽 빈 곳을 없애고 맨 아래까지 사람들로 채웠어요']},579],
  ['11.81','2026-12-30',{tr:['Yeni oyun: Deongi Nerede? İstanbul kalabalığında saklanan Deongi’yi bul. Her gün yeni bir yer','Kedileri, bisikletlileri, hanbok giyenleri de bul, bonus besin kazan','Zorlanırsan ampule dokun, Korece bir ipucu çıkar'],ko:['새 게임: 덩이는 어디에? 이스탄불 사람들 속에 숨은 덩이를 찾아요. 하루에 한 곳씩 열려요','고양이, 자전거 타는 사람, 한복 입은 사람을 찾으면 보너스 양분을 받아요','어려우면 전구를 눌러 한국어 힌트를 봐요']},578],
  ['11.80','2026-12-30',{tr:['TOPIK I 2. Deneme açıldı: 30 dinleme, 40 okuma sorusu, Türkçe açıklamalı','Eksiklerim bölümünde artık iki denemenin soruları birlikte geliyor','Gece görünümünde sarı mesaj balonundaki yazı artık rahat okunuyor'],ko:['TOPIK Ⅰ 모의고사 2회가 열렸어요: 듣기 30문제, 읽기 40문제, 터키어 풀이','약한 유형에 1회와 2회 문제가 함께 나와요','밤 화면에서 노란 말풍선의 글자가 잘 보여요']},577],
 ['11.79','2026-12-30',{tr:['Eksiklerim sekmesindeki bazı ifadeler, Aslı Hoca’nın önerileriyle düzeltildi.'],ko:['아슬르 선생님 의견으로 약한 유형 탭의 표현을 고쳤어요.']},576],
