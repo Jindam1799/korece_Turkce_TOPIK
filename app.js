@@ -2676,6 +2676,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.92','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: büyükanne artık gerçek oyun ezgisiyle sesleniyor','Hafif, gerilimli bir fon müziği eklendi'],ko:['덩이 꽃이 피었습니다: 할머니가 이제 놀이 가락에 맞춰 외쳐요','조용하고 긴장되는 배경음악이 깔려요']},590],
  ['11.91','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: oyun bitince sonucunu resimli paylaş'],ko:['덩이 꽃이 피었습니다: 게임이 끝나면 기록을 그림으로 공유할 수 있어요']},589],
  ['11.90','2026-12-31',{tr:['Yeni oyun: Hibiskus Çiçeği Açtı! Basılı tut ve koş, büyükanne dönünce dur','Büyükannenin sözünü dinle, doğru resmi seç. 120 yeni söz var'],ko:['새 게임: 덩이 꽃이 피었습니다! 꾹 눌러 달리고, 할머니가 돌아보면 멈춰요','할머니 말을 듣고 맞는 그림을 골라요. 행동 말이 120개 있어요']},588],
  ['11.89','2026-12-31',{tr:['Eksiklerim: sen bırakana kadar sorular devam ediyor','Öğretmenin onayladığı yeni sorular da burada çıkacak'],ko:['약한 유형: 그만할 때까지 문제가 계속 나와요','선생님이 확인한 새 문제도 여기에 나와요']},587],
@@ -4384,7 +4385,7 @@ let kkGec=0;function kkEnter(){if(kkGec||!$('kkot').hidden)return;kkGec=1;try{BG
   const f=document.createElement('iframe');f.title=L2('Hibiskus Çiçeği Açtı','덩이 꽃이 피었습니다');f.setAttribute('allow','autoplay; web-share; clipboard-write');f.src='kkot/index.html?v='+BUILD;$('kkot').replaceChildren(f)};
  try{hmPortal(innerWidth/2,innerHeight/2,'',ac,'lale',true)}catch(e){ac()}}
 function kkGeri(){const f=$('kkot').querySelector('iframe');try{f.contentWindow.GERI()}catch(e){MGD.quit()}}
-const MGD=window.MGD={link:()=>NRD.link().replace('nerede_share','kkot_share'),kayit:()=>S.kk||(S.kk={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',sfx:()=>S.sfx!==false,tit:k=>TIT(k),
+const MGD=window.MGD={link:()=>NRD.link().replace('nerede_share','kkot_share'),kayit:()=>S.kk||(S.kk={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,sfx:()=>S.sfx!==false,tit:k=>TIT(k),
  bitti:(n,sn)=>{const K=MGD.kayit(),g=nrGun();if(K.g!==g){K.g=g;K.n=0}K.t=(K.t||0)+1;K.r=Math.min(K.r||1e9,sn);attend();const v=K.n<3?n*2+5:0;if(v){K.n++;gain(v)}else save();try{PUAN.oyun()}catch(e){}return v},
  quit:()=>{if(kkGec||$('kkot').hidden)return;kkGec=1;const f=()=>{kkGec=0;$('kkot').replaceChildren();show('home');renderHome()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}};
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
