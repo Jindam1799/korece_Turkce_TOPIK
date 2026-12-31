@@ -763,6 +763,39 @@ $('hCont').onclick=()=>$('bStart').click();
 function seasonNow(){try{const q=new URLSearchParams(location.search).get('season');if(q==='xmas'||q==='ny')return q}catch(e){}const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11&&(n===24||n===25)?'':(m===11&&n>25)||(m===0&&n<3)?'ny':''}
 let seaDone='',seaSaid=false;
 function renderSeason(){const k=seasonNow();if(k===seaDone)return;seaDone=k;seaSaid=false} // 트리·전구·눈 장식은 뺌(사용자 결정). 새해 인사말만 남음
+// ---------- 새해 불꽃놀이: 12월 31일 ~ 1월 2일(휴대폰 날짜) 첫 화면 풍경 위. 날짜가 지나면 저절로 없어짐. ?season=ny 로 미리 봄, &geri=8 은 자정 8초 전 ----------
+// 처음 20초는 활짝, 그다음은 드문드문. 12월 31일 마지막 10초는 거꾸로 세고, 자정에 크게 터지며 새해 숫자가 불꽃으로 나옴. 풍경을 누르면 그 자리에서도 터짐
+const FF=(()=>{let c=null,x=null,W=0,H=0,D=1,raf=0,son=0,P=[],R=[],bas=0,sir=0,yaz=0,ev=0,kay=0;
+ const Qs=k=>{try{return new URLSearchParams(location.search).get(k)}catch(e){return null}};if(Qs('geri')&&Qs('season')==='ny'){const n=new Date();kay=new Date(n.getFullYear(),11,31,24,0,0)-n-(+Qs('geri')||8)*1000}
+ const now=()=>new Date(Date.now()+kay),RN=['#ff3b4e','#ffc629','#2f8bff','#25c46b','#ff5fb0','#a25bff','#ff8a1f','#19c3d6'],az=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,rs=(a,b)=>a+Math.random()*(b-a),gece=()=>sceneMode!=='day';
+ const gun=()=>{if(Qs('season')==='ny')return true;const d=now(),m=d.getMonth(),n=d.getDate();return(m===11&&n===31)||(m===0&&n<3)};
+ const acik=()=>!document.hidden&&!$('home').hidden&&HTAB==='home'&&!document.querySelector('.modal:not([hidden])')&&!$('intro');
+ function boy(){const h=c.parentNode;D=Math.min(1.75,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;c.width=W*D;c.height=H*D}
+ function kivil(X,Y,vx,vy,r,o,b,g,k){if(P.length<900)P.push({X,Y,vx,vy,r,o,t:0,b,g:g==null?52:g,k:k||0,X0:X,Y0:Y})}
+ // 터지는 모양: 0 둥근 꽃, 1 두 겹, 2 하트, 3 금빛 버들, 4 별
+ function patla(X,Y,bu,tur){const r=RN[Math.random()*RN.length|0],r2=RN[Math.random()*RN.length|0],t=tur==null?[0,0,1,1,2,3,3,4][Math.random()*8|0]:tur,U=Math.min(W,H*.7)*.36*(bu||1),n=t===3?64:t===1?84:t===0?78:54;P.push({X,Y,vx:0,vy:0,r:'#fff',o:.3,t:0,b:U*.3,g:0,k:9});
+  for(let i=0;i<n;i++){const a=i/n*6.2832;let h=U*1.900,vx,vy;if(t===2){const s=Math.sin(a);vx=1.050*s*s*s*h;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16*h}else if(t===4){const q=i%9/9,u=a*5/6.2832,f=Math.abs(u%1-.5)*2;h*=.5+.62*f;vx=Math.cos(a)*h;vy=Math.sin(a)*h}else{const u=t===1&&i%2?.5:t===0&&i%3===0?rs(.3,.75):1;h*=u*(t===3?rs(.35,1.100):rs(.86,1.060));vx=Math.cos(a)*h;vy=Math.sin(a)*h}
+   kivil(X,Y,vx,vy,t===3?'#ffc629':t===1&&i%2?r2:r,t===3?rs(1.900,2.600):rs(1.200,1.700),t===3?2:2.700,t===3?70:t===2||t===4?22:46,t===3?1:0)}}
+ function at(X,Y,bu,tur){X=X==null?rs(W*.12,W*.88):X;Y=Y==null?rs(H*.09,H*.4):Y;R.push({X:X+rs(-24,24),Y:H*.8,X2:X,Y2:Y,t:0,s:rs(.7,.95),r:RN[Math.random()*RN.length|0],bu,tur})}
+ // 새해 숫자: 불꽃이 모여 숫자가 됨
+ function sayi(m){const o=document.createElement('canvas'),w=Math.min(W*.86,420)|0,h=w*.34|0;o.width=w;o.height=h;const y=o.getContext('2d');y.textAlign='center';y.textBaseline='middle';y.font=`800 ${h*.95}px Nunito,sans-serif`;y.fillText(m,w/2,h*.54);const d=y.getImageData(0,0,w,h).data,l=[],a=Math.max(5,w/62|0);for(let j=0;j<h;j+=a)for(let i=0;i<w;i+=a)if(d[(j*w+i)*4+3]>130)l.push([i,j]);const cx=W/2,cy=H*.27;l.forEach(p=>P.push({X:cx,Y:cy,hx:cx-w/2+p[0]+a/2,hy:cy-h/2+p[1]+a/2,vx:0,vy:0,r:RN[(p[0]/w*4|0)%4],o:4.600+rs(0,.5),t:0,b:a*.4,g:0,k:5}))}
+ let sn=null,sayT=0;function geri(){const d=now();if(d.getMonth()!==11||d.getDate()!==31){if(sn!==null&&d.getMonth()===0){sn=null;final_(d.getFullYear())}return}const k=Math.ceil((new Date(d.getFullYear()+1,0,1)-d)/1000);if(k<=10&&k!==sn){sn=k;sayT=performance.now()}}
+ function final_(y){for(let i=0;i<9;i++)setTimeout(()=>c&&at(null,null,rs(.9,1.250)),i*170);setTimeout(()=>c&&sayi(String(y)),900);bas=performance.now();sir=bas+3800;try{TIT('rekor');cheer(false,SEA_SAY.ny)}catch(e){}}
+ function ciz(n){raf=0;if(!c)return;if(!acik()||!gun()){kapat();return}const dt=Math.min(.04,(n-son)/1000||0);son=n;geri();const g=n-bas;if(n>sir&&sn===null){at();if(g<2e4&&Math.random()<.4)at();sir=n+(g<2e4?rs(480,1000):rs(2400,4600))}
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.lineCap='round';const kr=!gece();
+  R=R.filter(f=>{f.t+=dt/f.s;const e=1-Math.pow(1-Math.min(1,f.t),2),X=f.X+(f.X2-f.X)*e,Y=f.Y+(f.Y2-f.Y)*e;const e0=Math.max(0,e-.11),X0=f.X+(f.X2-f.X)*e0,Y0=f.Y+(f.Y2-f.Y)*e0;x.strokeStyle=kr?'#ff9d1f':'#ffe08a';x.lineWidth=3;x.globalAlpha=.9;x.beginPath();x.moveTo(X0,Y0);x.lineTo(X,Y);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(X,Y,2.400,0,7);x.fill();if(f.t>=1){patla(f.X2,f.Y2,f.bu,f.tur);return false}return true});
+  P=P.filter(p=>{p.t+=dt;const u=p.t/p.o;if(u>=1)return false;if(p.k===9){x.globalAlpha=(1-u)*.8;x.fillStyle='#fff';x.beginPath();x.arc(p.X,p.Y,p.b*(.4+u),0,7);x.fill();return true}
+   if(p.k===5){const e=1-Math.pow(1-Math.min(1,p.t/.7),3),d=Math.max(0,u-.72)/.28;const X=p.X+(p.hx-p.X)*e,Y=p.Y+(p.hy-p.Y)*e+d*d*H*.12;x.globalAlpha=(1-d)*(.82+.18*Math.sin(p.t*9+p.hx));const ga=x.globalAlpha;x.fillStyle=kr?'#fff':p.r;x.globalAlpha=kr?ga:ga*.3;x.beginPath();x.arc(X,Y,p.b*(kr?1.450:2.300),0,7);x.fill();x.globalAlpha=ga;x.fillStyle=p.r;x.beginPath();x.arc(X,Y,p.b*1.100,0,7);x.fill();return true}
+   const s=Math.pow(.13,dt);p.vx*=s;p.vy=p.vy*s+p.g*dt;const Xe=p.X,Ye=p.Y;p.X+=p.vx*dt;p.Y+=p.vy*dt;const a=u<.55?1:1-(u-.55)/.45,ti=u>.5&&Math.random()<.25?.35:1,tl=(p.k?.2:.13),kx=p.vx*tl,ky=p.vy*tl;
+   x.globalAlpha=a*ti;if(kr){x.strokeStyle='#ffffffcc';x.lineWidth=p.b+2;x.beginPath();x.moveTo(p.X-kx,p.Y-ky);x.lineTo(p.X,p.Y);x.stroke()}else{x.globalAlpha=a*ti*.28;x.strokeStyle=p.r;x.lineWidth=p.b*3.400;x.beginPath();x.moveTo(p.X-kx,p.Y-ky);x.lineTo(p.X,p.Y);x.stroke();x.globalAlpha=a*ti}
+   x.strokeStyle=p.r;x.lineWidth=p.b;x.beginPath();x.moveTo(p.X-kx,p.Y-ky);x.lineTo(p.X,p.Y);x.stroke();if(!kr){x.fillStyle='#fff';x.beginPath();x.arc(p.X,p.Y,p.b*.42,0,7);x.fill()}return true});
+  if(sn!==null){const k=Math.min(1,(n-sayT)/220);x.globalAlpha=1;x.font=`800 ${Math.min(W*.4,H*.24)*(1.500-.5*k)}px Nunito,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=16;x.strokeStyle='#fff';x.strokeText(sn,W/2,H*.27);x.fillStyle='#d8202f';x.fillText(sn,W/2,H*.27)}
+  x.globalAlpha=1;raf=requestAnimationFrame(ciz)}
+ function kapat(){if(raf)cancelAnimationFrame(raf);raf=0;P=[];R=[];sn=null;if(c){c.remove();c=null}}
+ function ac(){if(c||az()||!gun()||!acik())return;const h=$('scene').parentNode;c=document.createElement('canvas');c.id='havai';c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';$('scene').after(c);x=c.getContext('2d');boy();const n=performance.now();son=n;if(!ev){ev=1;bas=n;if(now().getMonth()===0)setTimeout(()=>c&&sayi(String(now().getFullYear())),1500)}sir=n+350;raf=requestAnimationFrame(ciz);
+  if(!h.dataset.ff){h.dataset.ff=1;h.addEventListener('pointerdown',e=>{if(!c||e.target.closest('button,.mascot'))return;const b=h.getBoundingClientRect(),Y=e.clientY-b.top;if(Y<H*.62)patla(e.clientX-b.left,Y,.85)},{passive:true})}}
+ addEventListener('resize',()=>{if(c)boy()});setInterval(()=>{if(gun())ac()},700);
+ return{ac,s:()=>({c:!!c,P:P.length,R:R.length,sn})}})();
 const SEA_SAY={xmas:['메리 크리스마스!','Mutlu Noeller!','excited'],ny:['새해 복 많이 받으세요! 🎉','Mutlu yıllar!','excited']};
 function renderHome(){try{renderSeason()}catch(e){}try{npShow(npCur);renderNameTag()}catch(e){}try{ONB.card()}catch(e){}
  const L=S.level,b=xpStart(L+1);let a=xpStart(L);if(S.xp<a)a=xpStart(levelOf(S.xp));
@@ -2676,6 +2709,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.99','2026-12-31',{tr:['Mutlu yıllar! 2 Ocak’a kadar ana sayfada havai fişekler var. Gökyüzüne dokun, orada da patlasın','31 Aralık gece yarısına 10 saniye kala geri sayım başlıyor'],ko:['새해 복 많이 받으세요! 1월 2일까지 첫 화면에 불꽃놀이가 나와요. 하늘을 누르면 그 자리에서도 터져요','12월 31일 자정 10초 전부터 함께 숫자를 세요']},597],
  ['11.98','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: internet yavaşken büyükannenin sesinin çıkmaması düzeltildi'],ko:['덩이 꽃이 피었습니다: 인터넷이 느릴 때 할머니 말소리가 안 나오던 것을 고쳤어요']},596],
  ['11.97','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: başlangıç ekranı hemen açılıyor, süre “başla” sözüyle birlikte başlıyor'],ko:['덩이 꽃이 피었습니다: 시작 화면이 바로 나오고, 시간은 "시작한다!"부터 흘러요']},595],
  ['11.96','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: hibiskus ağacı artık kocaman'],ko:['덩이 꽃이 피었습니다: 무궁화나무가 아주 커졌어요']},594],
