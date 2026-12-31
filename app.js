@@ -2675,7 +2675,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['11.89','2026-12-31',{tr:['Eksiklerim: sen bırakana kadar sorular devam ediyor','Öğretmenin onayladığı yeni sorular da burada çıkacak'],ko:['약한 유형: 그만할 때까지 문제가 계속 나와요','선생님이 확인한 새 문제도 여기에 나와요']},586],
+ ['11.89','2026-12-31',{tr:['Eksiklerim: sen bırakana kadar sorular devam ediyor','Öğretmenin onayladığı yeni sorular da burada çıkacak'],ko:['약한 유형: 그만할 때까지 문제가 계속 나와요','선생님이 확인한 새 문제도 여기에 나와요']},587],
  ['11.88','2026-12-31',{tr:['TOPIK Ⅰ Seviye Testi açıldı: 15 soruda tahminî puanını gör','6–10. deneme sınavları hazırlanıyor'],ko:['TOPIK Ⅰ 레벨 테스트를 열었어요. 15문제로 예상 점수를 알아봐요','모의고사 6~10회를 준비하고 있어요']},585],
  ['11.87','2026-12-31',{tr:['Deongi Nerede: resmi kaydırırken ya da büyütürken menüler gizleniyor, durunca geri geliyor','İpucuna iki kez dokununca kapanıyor'],ko:['덩이는 어디에: 그림을 움직이거나 키우는 동안 메뉴가 숨고, 멈추면 다시 나와요','힌트를 두 번 누르면 접혀요']},584],
  ['11.86','2026-12-31',{tr:['Telefon artık doğru ve yanlış cevaplarda, oyunlarda ve seviye atlarken hafifçe titriyor (Android)','Ayarlar’dan titreşimi kapatabilirsin'],ko:['정답과 오답, 게임, 레벨 업 때 휴대폰이 살짝 울려요(안드로이드)','설정에서 진동을 끌 수 있어요']},583],
