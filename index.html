@@ -1218,7 +1218,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 @keyframes tHop{40%{transform:translateY(-3px) scale(1.1)}}@keyframes tDr{0%{transform:translateY(6px);opacity:0}}@keyframes tPg{45%{transform:scaleX(.45)}}@keyframes tJo{30%{transform:rotate(-14deg)}65%{transform:rotate(12deg)}}@keyframes tLn{45%{transform:translateX(4px)}}
 /* 덩이점프 */
 @media(max-height:720px){#tabPlay .mitem{min-height:66px;padding-top:4px;padding-bottom:4px}#tabPlay .mitem small{font-size:13px;line-height:1.25}#tabPlay .mitem b{line-height:1.25}#tabPlay .mlist{gap:7px}}
-#nerede{position:fixed;inset:0;z-index:60;background:#e3b27c;overflow:hidden}#nerede[hidden]{display:none}#nerede iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#nerede,#kkot{position:fixed;inset:0;z-index:60;background:#e3b27c;overflow:hidden}#nerede[hidden],#kkot[hidden]{display:none}#nerede iframe,#kkot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 #djump{position:fixed;inset:0;z-index:60;background:linear-gradient(#e0f0f3,#deded7 55%,#a2d5eb 80%,#4a9ccf);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:Nunito,"Noto Sans KR",system-ui,sans-serif;color:#14264a}#djump[hidden]{display:none}#djC{position:absolute;inset:0;width:100%;height:100%;display:block}
 .djtop{position:absolute;z-index:1;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;pointer-events:none}.djx{pointer-events:auto;width:46px;height:46px;min-height:0;border:0;border-radius:50%;background:#fff;color:#0b3b80;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px #0b2a5c44}#djump svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#djM{margin:0 auto;padding:7px 18px;border-radius:99px;background:#0b3b80;color:#fff;font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}.djla{display:flex;align-items:center;gap:6px;min-width:46px;height:42px;padding:0 13px;border-radius:99px;background:#fff;font-weight:900;font-size:15px;box-shadow:0 2px 8px #0b2a5c44}.djla i{font-style:normal;font-variant-numeric:tabular-nums}
 .djpad{position:absolute;left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}.djpad[hidden]{display:none}.djpad>div{display:flex;gap:10px}.djpad button{pointer-events:auto;touch-action:none;width:78px;height:82px;min-height:0;padding:0;border:3px solid #0b3b80;border-radius:26px;background:rgba(255,255,255,.86);color:#0b3b80;display:grid;place-items:center;transition:transform .06s}.djpad{gap:22px}.djpad .jmp{position:relative;flex:1 1 auto;width:auto;min-width:120px;max-width:300px;height:82px;border-radius:26px;background:rgba(216,32,47,.93);border-color:#fff;color:#fff}.djpad button.on{transform:scale(.93);background:#ffe9a8}#djump.yan .djpad .jmp{max-width:min(230px,calc((100vw - 330px)/2));margin-left:auto}.djpad .jmp::before{content:"";position:absolute;inset:-16px -12px -18px}.djpad .jmp.on{background:#a9131f}#djump .djpad svg{width:38px;height:38px}
@@ -1254,7 +1254,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 #tabMore .mlist .mitem{flex:1 1 auto;min-height:50px;max-height:68px;padding:4px 12px}
 @media(max-height:700px){#tabMore .mitem small{display:none}#tabMore .mlist,#tabMore{gap:4px}#tabMore .mlist .mitem{min-height:44px;padding:2px 12px}#tabMore .mitem .mi{width:34px;height:34px}#tabLearn .mitem{min-height:60px;padding:6px 12px}#tabLearn,#tabLearn .mlist{gap:6px}#tabLearn .hsub{margin:0 2px}}
 </style>
-<script src="gece.js?v=587"></script>
+<script src="gece.js?v=588"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1659,42 +1659,43 @@ setTimeout(function(){f=1},2500)})();</script>
  </div></div>
 
 <section id="nerede" hidden></section>
+<section id="kkot" hidden></section>
 <section id="djump" hidden>
  <canvas id="djC" aria-hidden="true"></canvas>
  <div class="djtop"><button type="button" class="djx" id="djX" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="djM">0 m</b><span class="djla"><img src="jump/lale.webp?v=12" alt="" width="16" height="22" loading="lazy"><i id="djL"></i></span></div>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=587"></script>
-<script src="config.js?v=587"></script>
-<script src="char.js?v=587"></script>
-<script src="data/a12.js?v=587"></script>
-<script src="data/b11.js?v=587"></script>
-<script src="data/b12.js?v=587"></script>
-<script src="data/b21.js?v=587"></script>
-<script src="data/b22.js?v=587"></script>
-<script src="data/c12.js?v=587"></script>
-<script src="data/topik1.js?v=587"></script>
-<script src="data/topik2.js?v=587"></script>
-<script src="data/hanja.js?v=587"></script>
-<script src="data/deyim.js?v=587"></script>
-<script src="data/new_words.js?v=587"></script>
-<script src="data/a0.js?v=587"></script>
-<script src="data/daily.js?v=587"></script>
-<script src="data/nouns.js?v=587"></script>
-<script src="kedi.js?v=587"></script>
-<script src="scenes.js?v=587"></script>
-<script src="manzara.js?v=587"></script>
-<script src="cizgi.js?v=587"></script>
-<script src="pencil.js?v=587"></script>
-<script src="evrim.js?v=587"></script>
-<script src="ucus.js?v=587"></script>
-<script src="ads.js?v=587"></script>
-<script src="prem.js?v=587"></script>
-<script src="sula.js?v=587"></script>
-<script src="hava.js?v=587"></script>
-<script src="logo.js?v=587"></script>
-<script src="app.js?v=587"></script>
+<script src="icons.js?v=588"></script>
+<script src="config.js?v=588"></script>
+<script src="char.js?v=588"></script>
+<script src="data/a12.js?v=588"></script>
+<script src="data/b11.js?v=588"></script>
+<script src="data/b12.js?v=588"></script>
+<script src="data/b21.js?v=588"></script>
+<script src="data/b22.js?v=588"></script>
+<script src="data/c12.js?v=588"></script>
+<script src="data/topik1.js?v=588"></script>
+<script src="data/topik2.js?v=588"></script>
+<script src="data/hanja.js?v=588"></script>
+<script src="data/deyim.js?v=588"></script>
+<script src="data/new_words.js?v=588"></script>
+<script src="data/a0.js?v=588"></script>
+<script src="data/daily.js?v=588"></script>
+<script src="data/nouns.js?v=588"></script>
+<script src="kedi.js?v=588"></script>
+<script src="scenes.js?v=588"></script>
+<script src="manzara.js?v=588"></script>
+<script src="cizgi.js?v=588"></script>
+<script src="pencil.js?v=588"></script>
+<script src="evrim.js?v=588"></script>
+<script src="ucus.js?v=588"></script>
+<script src="ads.js?v=588"></script>
+<script src="prem.js?v=588"></script>
+<script src="sula.js?v=588"></script>
+<script src="hava.js?v=588"></script>
+<script src="logo.js?v=588"></script>
+<script src="app.js?v=588"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
