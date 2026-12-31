@@ -2676,6 +2676,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.96','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: hibiskus ağacı artık kocaman'],ko:['덩이 꽃이 피었습니다: 무궁화나무가 아주 커졌어요']},594],
  ['11.95','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: yazılar başlar başlamaz görünüyor'],ko:['덩이 꽃이 피었습니다: 시작하자마자 글자가 바로 보여요']},593],
  ['11.94','2026-12-31',{tr:['Oyun listesindeki resimler artık hemen açılıyor'],ko:['게임 목록의 그림이 이제 바로 나와요']},592],
  ['11.93','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: büyükanneye yaklaştıkça sorular zorlaşıyor','Yazılar artık sesle aynı anda çıkıyor'],ko:['덩이 꽃이 피었습니다: 할머니와 가까워질수록 문제가 어려워져요','글자가 이제 소리와 같은 때에 나와요']},591],
