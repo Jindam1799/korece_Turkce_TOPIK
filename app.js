@@ -2676,6 +2676,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.98','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: internet yavaşken büyükannenin sesinin çıkmaması düzeltildi'],ko:['덩이 꽃이 피었습니다: 인터넷이 느릴 때 할머니 말소리가 안 나오던 것을 고쳤어요']},596],
  ['11.97','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: başlangıç ekranı hemen açılıyor, süre “başla” sözüyle birlikte başlıyor'],ko:['덩이 꽃이 피었습니다: 시작 화면이 바로 나오고, 시간은 "시작한다!"부터 흘러요']},595],
  ['11.96','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: hibiskus ağacı artık kocaman'],ko:['덩이 꽃이 피었습니다: 무궁화나무가 아주 커졌어요']},594],
  ['11.95','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: yazılar başlar başlamaz görünüyor'],ko:['덩이 꽃이 피었습니다: 시작하자마자 글자가 바로 보여요']},593],
@@ -4387,7 +4388,7 @@ const NRD=window.NRD={link:()=>{const C=window.SITE_CONFIG||{};return C.playLive
 // ---------- 덩이 꽃이 피었습니다 (kkot/): 달리다 멈추고, 할머니 말을 듣고 그림 고르기. 놀이는 iframe 안, 기록·양분·소리 설정은 여기서 ----------
 // S.kk = {k:[맞힌 말], g:날짜, n:그날 양분 받은 판, t:모두 이긴 판, r:가장 빠른 초}. 양분은 맞힌 말마다 2 + 이기면 5, 하루 세 판까지
 // 게임 탭을 열면 게임 파일을 미리 받아 둠(한 번). 누르는 순간 화면을 뒤에서 먼저 만들고, 넘어가는 그림이 끝나면 보여 줌
-let kkAl=0;function kkOn(){if(kkAl)return;kkAl=1;setTimeout(()=>{fetch('kkot/index.html?v='+BUILD).then(r=>r.text()).then(t=>{const v=(t.match(/NV='(\?v=\d+)'/)||[])[1];if(v)['deo.js','ses.js','n-arka.webp','n-bak.webp','n-gul.webp','n-sas.webp','agac.webp','uzak.webp','cicek.webp','c0.webp','c1.webp','c2.webp','c3.webp','yuz.webp','sr.mp3','bgm.mp3'].reduce((p,f)=>p.then(()=>fetch('kkot/'+f+v).then(r=>r.blob())),Promise.resolve()).catch(()=>{})}).catch(()=>{kkAl=0})},250)}
+let kkAl=0;function kkOn(){if(kkAl)return;kkAl=1;setTimeout(()=>{fetch('kkot/index.html?v='+BUILD).then(r=>r.text()).then(t=>{const v=(t.match(/NV='(\?v=\d+)'/)||[])[1];if(v)['deo.js','ses.js','n-arka.webp','n-bak.webp','n-gul.webp','n-sas.webp','agac.webp','uzak.webp','cicek.webp','c0.webp','c1.webp','c2.webp','c3.webp','yuz.webp','sr.mp3','bgm.mp3','s0.mp3','s1.mp3','s2.mp3','s3.mp3','s4.mp3','s5.mp3','s6.mp3','s7.mp3','s8.mp3','s9.mp3'].reduce((p,f)=>p.then(()=>fetch('kkot/'+f+v).then(r=>r.blob())),Promise.resolve()).catch(()=>{})}).catch(()=>{kkAl=0})},250)}
 let kkGec=0;function kkEnter(){if(kkGec||!$('kkot').hidden)return;kkGec=1;try{BGM.hush(true)}catch(e){}const ac=()=>{kkGec=0;$('cheer').classList.remove('show','dq','hm');$('kkot').style.visibility='';show('kkot')};
   const f=document.createElement('iframe');f.title=L2('Hibiskus Çiçeği Açtı','덩이 꽃이 피었습니다');f.setAttribute('allow','autoplay; web-share; clipboard-write');f.src='kkot/index.html?v='+BUILD;$('kkot').style.visibility='hidden';$('kkot').hidden=false;$('kkot').replaceChildren(f);
  try{hmPortal(innerWidth/2,innerHeight/2,'',ac,'lale',true)}catch(e){ac()}}
