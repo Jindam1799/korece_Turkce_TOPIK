@@ -2,7 +2,7 @@
 <!-- © 2026 JINDAM LANGUAGE LAB (WONJU) · 덩이 꽃이 피었습니다 --><html lang="ko"><head><meta charset="utf-8"><title>덩이 꽃이 피었습니다</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
-@font-face{font-family:Jua;src:url(j.woff2?v=6);font-display:swap}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin.woff2)}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin-ext.woff2);unicode-range:U+100-24F,U+20BA}
+@font-face{font-family:Jua;src:url(j.woff2?v=7);font-display:swap}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin.woff2)}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin-ext.woff2);unicode-range:U+100-24F,U+20BA}
 :root{color-scheme:light;--sg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l6 5V4L7 9zM16 8.200a5 5 0 0 1 0 7.600M18.600 5.400a9 9 0 0 1 0 13.200' fill='%23000' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--r:#d8202f;--b:#0b4da2;--i:#1d2230}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#f2b36c;color:var(--i);font:17px/1.45 Jua,Nunito,"Apple SD Gothic Neo",sans-serif;overscroll-behavior:none}
@@ -43,7 +43,7 @@ ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:lef
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="o"><canvas id="c" aria-label="운동장에서 덩이가 할머니에게 달려가요"></canvas>
-<div id="ust" hidden><div id="yol"><i></i><img class="n" src="yuz.webp?v=6" alt=""><img class="d" alt=""></div><span id="sr">0.0</span></div>
+<div id="ust" hidden><div id="yol"><i></i><img class="n" src="yuz.webp?v=7" alt=""><img class="d" alt=""></div><span id="sr">0.0</span></div>
 <div id="soz" lang="ko" hidden></div><div id="dur" hidden></div>
 <div id="bal" role="status" hidden><b lang="ko"></b><small lang="tr"></small></div>
 <div id="bas" hidden></div>
@@ -52,11 +52,11 @@ ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:lef
 <div class="k" id="gir"><section><h1></h1><ol></ol><button class="go" type="button" id="bBas" disabled></button><button class="dl" type="button" id="bDil"></button></section></div>
 <div class="k" id="son" hidden><section><h1></h1><div id="pu"></div><p id="ya" hidden></p><ul id="ke"></ul><button class="go" type="button" id="bPay"></button><button class="lo" type="button" id="bLobi"></button></section></div>
 </div>
-<script src="deo.js?v=6"></script><script src="ses.js?v=6"></script>
+<script src="deo.js?v=7"></script><script src="ses.js?v=7"></script>
 <script>
 {
 // 앱 안(kkot/)에서는 앱의 다리(MGD)로 언어·소리·진동·양분·기록을 씀. 혼자 열리면 G 는 null
-const G=(()=>{try{return parent!==window&&parent.MGD||null}catch(e){return null}})(),NV='?v=6',SF=!G||G.sfx(),tit=k=>{if(G)G.tit(k)};
+const G=(()=>{try{return parent!==window&&parent.MGD||null}catch(e){return null}})(),NV='?v=7',SF=!G||G.sfx(),tit=k=>{if(G)G.tit(k)};
 // 말 120개와 움직임은 deo.js (MG_IS). SOZ: [한국어, 터키어, 이름, 묶음]
 const SOZ=Object.keys(MG_IS).map(k=>[MG_IS[k][0],MG_IS[k][1],k,MG_IS[k][2]]);
 // CIFT: 함께 나오면 좋은 헷갈리는 짝. YOK: 그림이 둘 다 맞아 보일 수 있어 함께 내지 않는 짝
@@ -64,8 +64,8 @@ const cf=s=>s.split(',').map(p=>p.split(' '));
 const CIFT=cf('elsag elsol,ayaksag ayaksol,elsag ayaksag,elsol ayaksol,yumruk elac,yukari asagi,agizac agizkapa,gozkapa gozac,su kahve,kahve cay,sut meyve,pirinc bibim,ekmek burger,gozluk gunes,ayakkabi corap,eldiven corap,sapka semsiye,otur kalk,kos yuru,gul agla,hapsir osur,kapiac kapikapa,isikac isikkapa,telefon mesaj,yazi resim,hediye cicekver,piyano gitar,elyika yuzyika,dis tara,karin bas,yanak biyik,kiz gul,zipla ip');
 const YOK=cf('kimci tteok,uyu yat,uyu gozkapa,uyu esne,gozac sasir,agizac gul,agizac esne,agizac sarki,agizac sasir,yumruk kiz,gerin esne,gerin eliki,gerin kalp,salla selam,don firil,spor ip,spor basket,spor top,spor yuz,spor bisiklet,spor kos,spor yuru,spor zipla,muzik dans,elyika bulasik,eliki elac,eliki kalk,eliki kalp,supur camsil,supur bulasik,supur cop,eliki elsag,eliki elsol,sarki dans,elac salla,elac dur,don elsag,zipla dans,isikac yukari,agla hapsir,mesaj telefon');
 const yokMu=(a,b)=>YOK.some(p=>p.includes(a)&&p.includes(b)&&a!==b);
-const L={ko:{ad:'덩이 꽃이 피었습니다',yol:[['h_kos','꾹 누르고 있으면 달려요.'],['n-bak','할머니가 돌아보면 손을 떼고 멈춰요!'],['kimci','할머니 말을 듣고, 맞는 그림을 골라요. 가까워질수록 어려워져요!']],go:'시작하기',dil:'Türkçe',bas:'꾹 누르고 있기',kos:'달리는 중!',dur:'멈춰!',az:'아슬아슬!',din:'잘 들어 보세요',di2:'듣고 차례대로 고르세요',hz:'준비 중…',ku:'귀로 맞힘',ya:'양분',yb:'오늘 양분은 다 받았어요. 놀이는 계속할 수 있어요!',cik:'나가기',yak:'움직였지? 뒤로!',gec:'시간이 다 됐어요',iyi:['잘했어요!','옳지!','그렇지!'],tak:'탁!',son:'할머니를 이겼어요!',sure:'걸린 시간',yil:'별',top:'모은 말',pay:'공유하기',lob:'로비로 돌아가기',pk:'그림을 저장했어요',kr1:n=>n+'초 만에 할머니를 이겼어요!',pt:n=>"'덩이 꽃이 피었습니다'에서 "+n+'초 만에 할머니를 이겼어요! 나보다 빨리 이길 수 있어요?',ok:'맞음',no:'다시 보기',sn:'초'},
-tr:{ad:'Hibiskus Çiçeği Açtı',yol:[['h_kos','Basılı tut, Deongi koşsun.'],['n-bak','Büyükanne dönünce elini çek ve dur!'],['kimci','Büyükanneyi dinle, doğru resmi seç. Yaklaştıkça zorlaşır!']],go:'Başla',dil:'한국어',bas:'Basılı tut',kos:'Koşuyor!',dur:'Dur!',az:'Kıl payı!',din:'İyi dinle',di2:'Dinle, sırayla seç',hz:'Hazırlanıyor…',ku:'dinleyerek',ya:'Besin',yb:'Bugünkü besini aldın. Oynamaya devam edebilirsin!',cik:'Çık',yak:'Kıpırdadın! Geri!',gec:'Süre doldu',iyi:['Aferin!','İşte bu!','Harika!'],tak:'Tak!',son:'Büyükanneyi yendin!',sure:'Süre',yil:'Yıldız',top:'Kelimeler',pay:'Paylaş',lob:'Oyunlara dön',pk:'Resim kaydedildi',kr1:n=>'Büyükanneyi '+n+' saniyede yendim!',pt:n=>'Hibiskus Çiçeği Açtı oyununda büyükanneyi '+n+' saniyede yendim! Sen daha hızlı yenebilir misin?',ok:'doğru',no:'tekrar bak',sn:''}};
+const L={ko:{ad:'덩이 꽃이 피었습니다',yol:[['h_kos','꾹 누르고 있으면 달려요.'],['n-bak','할머니가 돌아보면 손을 떼고 멈춰요!'],['kimci','할머니 말을 듣고, 맞는 그림을 골라요. 가까워질수록 어려워져요!']],go:'시작하기',dil:'Türkçe',bas:'꾹 누르고 있기',kos:'달리는 중!',dur:'멈춰!',az:'아슬아슬!',din:'잘 들어 보세요',di2:'듣고 차례대로 고르세요',hz:'준비 중…',b1:'준비',b2:'시작!',ku:'귀로 맞힘',ya:'양분',yb:'오늘 양분은 다 받았어요. 놀이는 계속할 수 있어요!',cik:'나가기',yak:'움직였지? 뒤로!',gec:'시간이 다 됐어요',iyi:['잘했어요!','옳지!','그렇지!'],tak:'탁!',son:'할머니를 이겼어요!',sure:'걸린 시간',yil:'별',top:'모은 말',pay:'공유하기',lob:'로비로 돌아가기',pk:'그림을 저장했어요',kr1:n=>n+'초 만에 할머니를 이겼어요!',pt:n=>"'덩이 꽃이 피었습니다'에서 "+n+'초 만에 할머니를 이겼어요! 나보다 빨리 이길 수 있어요?',ok:'맞음',no:'다시 보기',sn:'초'},
+tr:{ad:'Hibiskus Çiçeği Açtı',yol:[['h_kos','Basılı tut, Deongi koşsun.'],['n-bak','Büyükanne dönünce elini çek ve dur!'],['kimci','Büyükanneyi dinle, doğru resmi seç. Yaklaştıkça zorlaşır!']],go:'Başla',dil:'한국어',bas:'Basılı tut',kos:'Koşuyor!',dur:'Dur!',az:'Kıl payı!',din:'İyi dinle',di2:'Dinle, sırayla seç',hz:'Hazırlanıyor…',b1:'Hazır',b2:'Başla!',ku:'dinleyerek',ya:'Besin',yb:'Bugünkü besini aldın. Oynamaya devam edebilirsin!',cik:'Çık',yak:'Kıpırdadın! Geri!',gec:'Süre doldu',iyi:['Aferin!','İşte bu!','Harika!'],tak:'Tak!',son:'Büyükanneyi yendin!',sure:'Süre',yil:'Yıldız',top:'Kelimeler',pay:'Paylaş',lob:'Oyunlara dön',pk:'Resim kaydedildi',kr1:n=>'Büyükanneyi '+n+' saniyede yendim!',pt:n=>'Hibiskus Çiçeği Açtı oyununda büyükanneyi '+n+' saniyede yendim! Sen daha hızlı yenebilir misin?',ok:'doğru',no:'tekrar bak',sn:''}};
 const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),AZ=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let dil='ko';if(G)dil=G.dil();else try{dil=localStorage.getItem('mgDil')||'ko'}catch(e){}
 const RS=(id,t)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MG_SVG(id,t,300,1));
@@ -124,7 +124,7 @@ function karistir(l){l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.rand
 // 맞힌 말은 이 기기에 모아 두고, 아직 안 나온 말부터 냄
 const gor0=()=>{if(G)return G.kayit().k||[];try{return JSON.parse(localStorage.getItem('mgGor')||'[]')}catch(e){return[]}};
 function basla(){ac();setTimeout(bgBas,60);temiz();if(MS)coz('sr.mp3').then(()=>{if(st==='hazir'&&!tur)nine('basla')});else soyle('준비, 시작!');if(!NX||tuk)kur();P=0;hiz=0;bas=false;tur=0;hata=0;kayit=[];par=[];kor=0;C=[0,1,2,3].map(i=>({k:i,x:[-1.18,1.12,-.62,.68][i],d:[1.5,.6,3.2,2.6][i],v:0,h:2.3+Math.random()*1.2,s:0}));
- $('gir').hidden=$('son').hidden=true;$('ust').hidden=false;$('bas').hidden=false;koy('h_dur');t0=performance.now();sure=0;st='hazir';yuzu='arka';son(don1,MS?2100:700)}
+ $('gir').hidden=$('son').hidden=true;$('ust').hidden=false;$('bas').hidden=false;koy('h_dur');t0=performance.now();sure=0;st='hazir';yuzu='arka';[...$('soz').children].forEach(b=>b.className=b.className.replace(/ v| da/g,''));$('soz').hidden=false;const e=$('dur'),yz=m=>{e.hidden=true;e.textContent=m;e.offsetWidth;e.hidden=false};yz(L[dil].b1);son(()=>yz(L[dil].b2),800);son(don1,MS?1700:1500)}
 $('bBas').onclick=basla;
 // 끝난 뒤에는 공유하기와 로비만(원주 님 결정). "한 번 더"는 나중에 광고를 보면 할 수 있게 넣을 예정
 $('bLobi').onclick=()=>{if(G){GERI();return}temiz();susS();bgDur();st='gir';yuzu='arka';hedefB=1;P=0;kor=0;koy('h_dur');kur();$('son').hidden=true;$('gir').hidden=false};
@@ -160,7 +160,7 @@ function don1(){if(tuk){NX=NY||hazirla(zor(P));NY=null;tuk=0}TK=null;st='git';bg
  if(MS&&BF['sr.mp3']){const n=tur++,z=MS.m[n<1?0:n<3?1+n%2:Math.random()*MS.m.length|0],hz=1;son(()=>{if(st!=='git')return;const gc=.06;TK={t:A.currentTime+gc,p:performance.now()+gc*1000,z:z[3],e:z[2]+.04,i:0,say};calS('sr.mp3',z[0],z[1],1,gc)},300);return}
  const m=tempo(tur++);let t=250;m.forEach((ms,i)=>{t+=i?ms:0;son(()=>{say(i);if(st==='git')ses.hece(i)},t)});son(bak,t+90)}
 // 글자와 돌아보는 때는 타이머가 아니라 소리의 시계를 따라감: 화면이 바빠도 밀리지 않음
-let TK=null;function takip(n){if(!TK||st!=='git')return;const k=A.state==='running'?A.currentTime-TK.t-Math.min(.4,A.outputLatency||0):(n-TK.p)/1000,on=Math.min(.06,FR/1000*.8);while(TK.i<10&&k+on>=TK.z[TK.i])TK.say(TK.i++);if(k+on*.5>=TK.e){TK=null;bak()}}
+let TK=null;function takip(n){if(!TK||st!=='git')return;const h=A.state==='running'?A.currentTime-TK.t:(n-TK.p)/1000,gc=Math.min(.3,A.outputLatency||0),on=Math.min(.06,FR/1000*.8)+.02;while(TK.i<10&&h-Math.min(.04,gc)+on>=TK.z[TK.i])TK.say(TK.i++);if(h-gc+on*.5>=TK.e){TK=null;bak()}}
 function bak(){if(st!=='git')return;bgSes(.12,.06);$('dur').textContent=L[dil].dur;st='bak';yuzu='bak';kor=1;hedefB=1.35;sars=AZ?0:9;cizgi=1;$('soz').hidden=true;$('dur').hidden=false;ses.don();tit('vur');
  C.forEach(q=>{if(q.d<YOL-6&&Math.random()<.16&&tur>1)son(()=>{q.s=1;son(()=>{q.d=Math.max(0,q.d-7);q.s=0},1100)},420)});
  const sab=tur<2?430:tur<3?340:tur<4?280:240;donT=performance.now();son(()=>{if(bas){yakala();return}if(birT-donT>sab*.62){$('dur').textContent=L[dil].az;$('dur').hidden=true;$('dur').offsetWidth;$('dur').hidden=false}son(()=>{if(st!=='bak')return;if(bas){yakala();return}komut()},480)},sab)}
@@ -171,7 +171,7 @@ let SN=8000,ad=0; // ad: 두 말 가운데 맞힌 수
 const soyK=()=>{const l=NX.Q.slice(ad),d=soyle(l[0][0],l[0][2]);if(l[1])son(()=>{if(st==='sor'&&!ad)soyle(l[1][0],l[1][2])},(d||1.5)*1000+260);return d},metin=()=>NX.Q.length>1?NX.Q.map((q,i)=>(i+1)+'. '+q[0]).join('\n'):KM[0];
 function komut(){st='sor';bgSes(.45,.9);$('dur').hidden=true;$('bas').hidden=true;const z=NX.z,iki=NX.Q.length>1,D3=NX.D,no=NX;KM=NX.Q[0];ad=0;tuk=1;SN=[8000,8000,7500,12000][z];
  // 음성이 있으면 먼저 귀로 듣고, 조금 뒤에 글자가 나옴(어려울수록 늦게). 말풍선을 누르면 다시 들음
- const dn=soyK();dinle=!!(dn&&MS&&NX.Q.every(q=>BF['s'+MS.k[q[2]][0]+'.mp3']));balon(dinle?iki?L[dil].di2:L[dil].din:metin(),'',dinle?1:0);$('bal').classList.toggle('d',dinle);if(dinle){son(()=>{if(st==='sor'&&NX===no){balon(metin());dinle=false}},[4000,4500,5500,8500][z]);if(!iki)son(()=>{if(st==='sor'&&NX===no)nine('sure')},z>1?6300:5600)}
+ const dn=soyK();dinle=!!(dn&&MS&&NX.Q.every(q=>BF['s'+MS.k[q[2]][0]+'.mp3']));balon(dinle?iki?L[dil].di2:L[dil].din:metin(),'',dinle?1:0);$('bal').classList.toggle('d',dinle);if(dinle){son(()=>{if(st==='sor'&&NX===no){balon(metin());dinle=false}},[2500,3000,4000,7000][z]);if(!iki)son(()=>{if(st==='sor'&&NX===no)nine('sure')},z>1?6300:5600)}
  ses.kalp();const d=$('sec').lastElementChild;d.className=D3.length>3?'dort':'';d.innerHTML=D3.map((s,i)=>`<button type="button" data-k="${s[2]}" aria-label="${dil==='ko'?'그림':'Resim'} ${i+1}"><canvas width="${KBY}" height="${KBY}"></canvas></button>`).join('');KT=T;KC=[...d.querySelectorAll('canvas')].map((e,i)=>[e.getContext('2d'),KR[D3[i][2]+'@'+KBY],null]);$('sec').hidden=false;zam=performance.now();sec0=performance.now();
  son(()=>{if(NX===no&&!NY)NY=hazirla(zor(P+11))},350)}
 let YA=0,dinle=false,sec0=0,KC=[],KT=0;
