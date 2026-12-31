@@ -2,7 +2,7 @@
 <!-- © 2026 JINDAM LANGUAGE LAB (WONJU) · 덩이 꽃이 피었습니다 --><html lang="ko"><head><meta charset="utf-8"><title>덩이 꽃이 피었습니다</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
-@font-face{font-family:Jua;src:url(j.woff2?v=3);font-display:swap}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin.woff2)}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin-ext.woff2);unicode-range:U+100-24F,U+20BA}
+@font-face{font-family:Jua;src:url(j.woff2?v=6);font-display:swap}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin.woff2)}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin-ext.woff2);unicode-range:U+100-24F,U+20BA}
 :root{color-scheme:light;--sg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l6 5V4L7 9zM16 8.200a5 5 0 0 1 0 7.600M18.600 5.400a9 9 0 0 1 0 13.200' fill='%23000' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--r:#d8202f;--b:#0b4da2;--i:#1d2230}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#f2b36c;color:var(--i);font:17px/1.45 Jua,Nunito,"Apple SD Gothic Neo",sans-serif;overscroll-behavior:none}
@@ -21,11 +21,11 @@ button:focus-visible{outline:4px solid var(--b);outline-offset:3px}
 #dur{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:clamp(50px,17vw,110px);line-height:1;color:#fff;-webkit-text-stroke:14px var(--r);paint-order:stroke fill;pointer-events:none;white-space:nowrap;animation:vur .32s}
 #bal{position:absolute;left:50%;transform:translateX(-50%);top:calc(50px + env(safe-area-inset-top));background:#fff;border-radius:24px;padding:11px 20px 12px;text-align:center;max-width:calc(100% - 24px);animation:pat .2s;box-shadow:0 5px 0 #0002}
 #bal::after{content:"";position:absolute;left:50%;top:100%;margin-left:-13px;border:13px solid transparent;border-top:16px solid #fff;border-bottom:0}
-#bal b{font-weight:400;font-size:clamp(25px,7.400vw,38px);line-height:1.2;display:block;white-space:nowrap}#bal.d{cursor:pointer}#bal.d b::before{content:"";display:inline-block;width:1.150em;height:1.150em;vertical-align:-.22em;margin-right:.3em;background:var(--r);-webkit-mask:var(--sg) center/contain no-repeat;mask:var(--sg) center/contain no-repeat;animation:sg .7s ease-in-out infinite alternate}@keyframes sg{to{transform:scale(1.22)}}#bal small{display:block;font-size:16px;color:#4d566b}
+#bal b{font-weight:400;font-size:clamp(25px,7.400vw,38px);line-height:1.25;display:block;white-space:pre}#bal.d{cursor:pointer}#bal.d b::before{content:"";display:inline-block;width:1.150em;height:1.150em;vertical-align:-.22em;margin-right:.3em;background:var(--r);-webkit-mask:var(--sg) center/contain no-repeat;mask:var(--sg) center/contain no-repeat;animation:sg .7s ease-in-out infinite alternate}@keyframes sg{to{transform:scale(1.22)}}#bal small{display:block;font-size:16px;color:#4d566b}
 #sec{position:absolute;left:0;right:0;bottom:0;padding:12px 12px calc(16px + env(safe-area-inset-bottom));animation:cik .22s}
 #sec div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:auto}
 #sec button{background:#fff6e6;border:4px solid #fff;border-radius:22px;aspect-ratio:1/1.080;padding:0;box-shadow:0 5px 0 #0003;overflow:hidden}#sec canvas{position:static;width:100%;height:auto;padding:3%;display:block;pointer-events:none}
-#sec .ok{border-color:#2c9a5a;background:#dff5e6}#sec .no{border-color:var(--r);background:#fde4e4;opacity:.8}
+#sec .dort{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 -5px;max-width:570px}#sec .dort button{border-radius:17px;border-width:3px;aspect-ratio:1/1.150;display:grid;place-items:center}#sec .dort canvas{padding:0;width:112%;margin:0 -6%}#sec button{position:relative}#sec [data-n]::after{content:attr(data-n);position:absolute;right:5px;top:5px;width:25px;height:25px;border-radius:50%;background:#2c9a5a;color:#fff;font:400 17px/25px Jua,sans-serif}#sec .ok{border-color:#2c9a5a;background:#dff5e6}#sec .no{border-color:var(--r);background:#fde4e4;opacity:.8}
 #za{display:block;height:9px;border-radius:9px;background:#fff9;max-width:560px;margin:0 auto 11px;overflow:hidden}#za i{display:block;height:100%;background:var(--r);transform-origin:0 0}
 #bas{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;border-radius:99px;padding:12px 26px;font-size:20px;white-space:nowrap;pointer-events:none;box-shadow:0 5px 0 #0002}#bas.t{background:var(--b);color:#fff;transform:translate(-50%,4px);box-shadow:none}
 .k{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px calc(18px + env(safe-area-inset-bottom));overflow:auto}
@@ -33,7 +33,7 @@ button:focus-visible{outline:4px solid var(--b);outline-offset:3px}
 h1{font-weight:400;font-size:clamp(28px,8.200vw,38px);line-height:1.12;margin:0 0 10px;color:#0b3b80;text-wrap:balance}.k p{margin:0 0 14px;color:#4d566b}#ya{color:#1f7a4d!important;font-size:18px}
 #cik{position:absolute;z-index:6;left:10px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:#fffffff0;color:#0b3b80;padding:12px;box-shadow:0 2px 8px #0003}#cik svg{display:block}.app #ust{left:64px}
 ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:left}ol li{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;font-size:17.500px;line-height:1.3}ol img{width:58px;height:58px;object-fit:contain}
-.go{background:var(--r);color:#fff;border-radius:20px;min-height:58px;width:100%;font-size:23px;box-shadow:0 5px 0 #9c1520}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #9c1520}
+.go{background:var(--r);color:#fff;border-radius:20px;min-height:58px;width:100%;font-size:23px;box-shadow:0 5px 0 #9c1520}.go:disabled{background:#e9a9ad;box-shadow:0 5px 0 #d08a90;cursor:default}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #9c1520}
 .lo{width:100%;min-height:52px;margin-top:12px;border-radius:18px;background:#e8eef7;color:var(--b);font-size:19px}.lo:active{background:#d5e0f0}
 .dl{background:none;color:var(--b);min-height:44px;margin-top:8px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 #pu{display:flex;justify-content:center;gap:8px;margin:0 0 14px}#pu span{white-space:nowrap;background:#f3f6fb;border-radius:16px;padding:8px 6px;flex:1;font-size:15px;color:#4d566b}#pu b{display:block;white-space:nowrap;font-weight:400;font-size:24px;color:var(--i)}
@@ -43,48 +43,51 @@ ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:lef
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="o"><canvas id="c" aria-label="운동장에서 덩이가 할머니에게 달려가요"></canvas>
-<div id="ust" hidden><div id="yol"><i></i><img class="n" src="yuz.webp?v=3" alt=""><img class="d" alt=""></div><span id="sr">0.0</span></div>
+<div id="ust" hidden><div id="yol"><i></i><img class="n" src="yuz.webp?v=6" alt=""><img class="d" alt=""></div><span id="sr">0.0</span></div>
 <div id="soz" lang="ko" hidden></div><div id="dur" hidden></div>
-<div id="bal" role="status" hidden><b lang="ko"></b><small></small></div>
+<div id="bal" role="status" hidden><b lang="ko"></b><small lang="tr"></small></div>
 <div id="bas" hidden></div>
 <div id="sec" hidden><span id="za"><i></i></span><div></div></div>
 <button id="cik" type="button" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
-<div class="k" id="gir"><section><h1></h1><ol></ol><button class="go" type="button" id="bBas"></button><button class="dl" type="button" id="bDil"></button></section></div>
+<div class="k" id="gir"><section><h1></h1><ol></ol><button class="go" type="button" id="bBas" disabled></button><button class="dl" type="button" id="bDil"></button></section></div>
 <div class="k" id="son" hidden><section><h1></h1><div id="pu"></div><p id="ya" hidden></p><ul id="ke"></ul><button class="go" type="button" id="bPay"></button><button class="lo" type="button" id="bLobi"></button></section></div>
 </div>
-<script src="deo.js?v=3"></script><script src="ses.js?v=3"></script>
+<script src="deo.js?v=6"></script><script src="ses.js?v=6"></script>
 <script>
 {
 // 앱 안(kkot/)에서는 앱의 다리(MGD)로 언어·소리·진동·양분·기록을 씀. 혼자 열리면 G 는 null
-const G=(()=>{try{return parent!==window&&parent.MGD||null}catch(e){return null}})(),NV='?v=3',SF=!G||G.sfx(),tit=k=>{if(G)G.tit(k)};
+const G=(()=>{try{return parent!==window&&parent.MGD||null}catch(e){return null}})(),NV='?v=6',SF=!G||G.sfx(),tit=k=>{if(G)G.tit(k)};
 // 말 120개와 움직임은 deo.js (MG_IS). SOZ: [한국어, 터키어, 이름, 묶음]
 const SOZ=Object.keys(MG_IS).map(k=>[MG_IS[k][0],MG_IS[k][1],k,MG_IS[k][2]]);
 // CIFT: 함께 나오면 좋은 헷갈리는 짝. YOK: 그림이 둘 다 맞아 보일 수 있어 함께 내지 않는 짝
 const cf=s=>s.split(',').map(p=>p.split(' '));
-const CIFT=cf('elsag elsol,ayaksag ayaksol,elsag ayaksag,elsol ayaksol,yumruk elac,yukari asagi,agizac agizkapa,gozkapa gozac,su kahve,kahve cay,sut meyve,kimci tteok,pirinc bibim,ekmek burger,gozluk gunes,ayakkabi corap,eldiven corap,sapka semsiye,otur kalk,kos yuru,gul agla,hapsir osur,kapiac kapikapa,isikac isikkapa,telefon mesaj,yazi resim,hediye cicekver,piyano gitar,elyika yuzyika,dis tara,karin bas,yanak biyik,kiz gul,zipla ip');
-const YOK=cf('uyu yat,uyu gozkapa,uyu esne,gozac sasir,agizac gul,agizac esne,agizac sarki,agizac sasir,yumruk kiz,gerin esne,gerin eliki,gerin kalp,salla selam,don firil,spor ip,spor basket,spor top,spor yuz,spor bisiklet,spor kos,spor yuru,spor zipla,muzik dans,elyika bulasik,eliki elac,eliki kalk,eliki kalp,supur camsil,supur bulasik,supur cop,eliki elsag,eliki elsol,sarki dans,elac salla,elac dur,don elsag,zipla dans,isikac yukari,agla hapsir,mesaj telefon');
+const CIFT=cf('elsag elsol,ayaksag ayaksol,elsag ayaksag,elsol ayaksol,yumruk elac,yukari asagi,agizac agizkapa,gozkapa gozac,su kahve,kahve cay,sut meyve,pirinc bibim,ekmek burger,gozluk gunes,ayakkabi corap,eldiven corap,sapka semsiye,otur kalk,kos yuru,gul agla,hapsir osur,kapiac kapikapa,isikac isikkapa,telefon mesaj,yazi resim,hediye cicekver,piyano gitar,elyika yuzyika,dis tara,karin bas,yanak biyik,kiz gul,zipla ip');
+const YOK=cf('kimci tteok,uyu yat,uyu gozkapa,uyu esne,gozac sasir,agizac gul,agizac esne,agizac sarki,agizac sasir,yumruk kiz,gerin esne,gerin eliki,gerin kalp,salla selam,don firil,spor ip,spor basket,spor top,spor yuz,spor bisiklet,spor kos,spor yuru,spor zipla,muzik dans,elyika bulasik,eliki elac,eliki kalk,eliki kalp,supur camsil,supur bulasik,supur cop,eliki elsag,eliki elsol,sarki dans,elac salla,elac dur,don elsag,zipla dans,isikac yukari,agla hapsir,mesaj telefon');
 const yokMu=(a,b)=>YOK.some(p=>p.includes(a)&&p.includes(b)&&a!==b);
-const L={ko:{ad:'덩이 꽃이 피었습니다',yol:[['h_kos','꾹 누르고 있으면 달려요.'],['n-bak','할머니가 돌아보면 손을 떼고 멈춰요!'],['kimci','할머니 말을 듣고, 맞는 그림을 골라요.']],go:'시작하기',dil:'Türkçe',bas:'꾹 누르고 있기',kos:'달리는 중!',dur:'멈춰!',az:'아슬아슬!',din:'잘 들어 보세요',ku:'귀로 맞힘',ya:'양분',yb:'오늘 양분은 다 받았어요. 놀이는 계속할 수 있어요!',cik:'나가기',yak:'움직였지? 뒤로!',gec:'시간이 다 됐어요',iyi:['잘했어요!','옳지!','그렇지!'],tak:'탁!',son:'할머니를 이겼어요!',sure:'걸린 시간',yil:'별',top:'모은 말',pay:'공유하기',lob:'로비로 돌아가기',pk:'그림을 저장했어요',kr1:n=>n+'초 만에 할머니를 이겼어요!',pt:n=>"'덩이 꽃이 피었습니다'에서 "+n+'초 만에 할머니를 이겼어요! 나보다 빨리 이길 수 있어요?',ok:'맞음',no:'다시 보기',sn:'초'},
-tr:{ad:'Hibiskus Çiçeği Açtı',yol:[['h_kos','Basılı tut, Deongi koşsun.'],['n-bak','Büyükanne dönünce elini çek ve dur!'],['kimci','Büyükanneyi dinle, doğru resmi seç.']],go:'Başla',dil:'한국어',bas:'Basılı tut',kos:'Koşuyor!',dur:'Dur!',az:'Kıl payı!',din:'İyi dinle',ku:'dinleyerek',ya:'Besin',yb:'Bugünkü besini aldın. Oynamaya devam edebilirsin!',cik:'Çık',yak:'Kıpırdadın! Geri!',gec:'Süre doldu',iyi:['Aferin!','İşte bu!','Harika!'],tak:'Tak!',son:'Büyükanneyi yendin!',sure:'Süre',yil:'Yıldız',top:'Kelimeler',pay:'Paylaş',lob:'Oyunlara dön',pk:'Resim kaydedildi',kr1:n=>'Büyükanneyi '+n+' saniyede yendim!',pt:n=>'Hibiskus Çiçeği Açtı oyununda büyükanneyi '+n+' saniyede yendim! Sen daha hızlı yenebilir misin?',ok:'doğru',no:'tekrar bak',sn:''}};
+const L={ko:{ad:'덩이 꽃이 피었습니다',yol:[['h_kos','꾹 누르고 있으면 달려요.'],['n-bak','할머니가 돌아보면 손을 떼고 멈춰요!'],['kimci','할머니 말을 듣고, 맞는 그림을 골라요. 가까워질수록 어려워져요!']],go:'시작하기',dil:'Türkçe',bas:'꾹 누르고 있기',kos:'달리는 중!',dur:'멈춰!',az:'아슬아슬!',din:'잘 들어 보세요',di2:'듣고 차례대로 고르세요',hz:'준비 중…',ku:'귀로 맞힘',ya:'양분',yb:'오늘 양분은 다 받았어요. 놀이는 계속할 수 있어요!',cik:'나가기',yak:'움직였지? 뒤로!',gec:'시간이 다 됐어요',iyi:['잘했어요!','옳지!','그렇지!'],tak:'탁!',son:'할머니를 이겼어요!',sure:'걸린 시간',yil:'별',top:'모은 말',pay:'공유하기',lob:'로비로 돌아가기',pk:'그림을 저장했어요',kr1:n=>n+'초 만에 할머니를 이겼어요!',pt:n=>"'덩이 꽃이 피었습니다'에서 "+n+'초 만에 할머니를 이겼어요! 나보다 빨리 이길 수 있어요?',ok:'맞음',no:'다시 보기',sn:'초'},
+tr:{ad:'Hibiskus Çiçeği Açtı',yol:[['h_kos','Basılı tut, Deongi koşsun.'],['n-bak','Büyükanne dönünce elini çek ve dur!'],['kimci','Büyükanneyi dinle, doğru resmi seç. Yaklaştıkça zorlaşır!']],go:'Başla',dil:'한국어',bas:'Basılı tut',kos:'Koşuyor!',dur:'Dur!',az:'Kıl payı!',din:'İyi dinle',di2:'Dinle, sırayla seç',hz:'Hazırlanıyor…',ku:'dinleyerek',ya:'Besin',yb:'Bugünkü besini aldın. Oynamaya devam edebilirsin!',cik:'Çık',yak:'Kıpırdadın! Geri!',gec:'Süre doldu',iyi:['Aferin!','İşte bu!','Harika!'],tak:'Tak!',son:'Büyükanneyi yendin!',sure:'Süre',yil:'Yıldız',top:'Kelimeler',pay:'Paylaş',lob:'Oyunlara dön',pk:'Resim kaydedildi',kr1:n=>'Büyükanneyi '+n+' saniyede yendim!',pt:n=>'Hibiskus Çiçeği Açtı oyununda büyükanneyi '+n+' saniyede yendim! Sen daha hızlı yenebilir misin?',ok:'doğru',no:'tekrar bak',sn:''}};
 const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),AZ=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let dil='ko';if(G)dil=G.dil();else try{dil=localStorage.getItem('mgDil')||'ko'}catch(e){}
 const RS=(id,t)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MG_SVG(id,t,300,1));
 const I={};['n-arka','n-bak','n-gul','n-sas','c0','c1','c2','c3','agac','uzak','cicek'].forEach(k=>{const m=new Image;m.src=k+'.webp'+NV;I[k]=m});
 // 움직임을 미리 그려 둠: 이름@크기 → 그림 여러 장. 두 장씩만 함께 만들어 화면이 끊기지 않게
 const KR={},SIRA=[],BY=420,KBY=250,TN=24,DN=1.900;let isl=0;
-function hazir(id,n,b){const a=id+'@'+b;if(KR[a])return KR[a];const o=KR[a]={f:[],n};for(let i=0;i<n;i++)SIRA.push([o,id,i,n,b]);isle();return o}
-function isle(){while(isl<2&&SIRA.length){const q=SIRA.shift();isl++;const m=new Image,bit=()=>{isl--;isle()};m.onload=()=>{const k=document.createElement('canvas');k.width=k.height=q[4];try{k.getContext('2d').drawImage(m,0,0,q[4],q[4]);q[0].f[q[2]]=k}catch(e){}bit()};m.onerror=bit;m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MG_SVG(q[1],q[2]/q[3],q[4],q[4]===KBY))}}
+function hazir(id,n,b){const a=id+'@'+b;if(KR[a])return KR[a];const o=KR[a]={f:[],n};for(let i=0;i<n;i++)SIRA.push([o,id,i,n,b]);return o}
+// ciz() 가 화면마다 부름: 외치고 멈추는 동안은 거의 쉬고, 다른 때 부지런히
+function isle(k){while(isl<k&&SIRA.length){const q=SIRA.shift();isl++;const m=new Image,bit=()=>{isl--};m.onload=()=>{const k=document.createElement('canvas');k.width=k.height=q[4];try{k.getContext('2d').drawImage(m,0,0,q[4],q[4]);q[0].f[q[2]]=k}catch(e){}bit()};m.onerror=bit;m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MG_SVG(q[1],q[2]/q[3],q[4],q[4]===KBY))}}
 function kare(o,t){if(!o)return null;const i=Math.floor(((t%1)+1)%1*o.n);for(let k=0;k<o.n;k++){const m=o.f[(i-k+o.n)%o.n];if(m)return m}return null}
 function birak(l){Object.keys(KR).forEach(k=>{if(k.startsWith('h_')||l.includes(k.split('@')[0]))return;KR[k].f.forEach(c=>c.width=0);delete KR[k]});const v=Object.values(KR);for(let i=SIRA.length-1;i>=0;i--)if(!v.includes(SIRA[i][0]))SIRA.splice(i,1)}
-let W,H,D=1;function boy(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D}boy();addEventListener('resize',boy);
+let W,H,D=1,DK=Math.min(2,devicePixelRatio||1),FR=16,FN=0;function boy(){D=DK;W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D}boy();addEventListener('resize',boy);
 // ── 상태 ──
 const YOL=70,CK=24;let st='gir',P=0,hiz=0,bas=false,T=0,t0=0,sure=0,tur=0,kor=0,poz='h_dur',pz=0,yuzu='arka',buyu=1,hedefB=1,sars=0,pat=0,gor=null,kuyruk=[],kayit=[],hata=0,C=[],par=[],adim=0,cizgi=0,bek=[];
-const son=(f,ms)=>{const i=setTimeout(()=>{bek=bek.filter(z=>z!==i);f()},ms);bek.push(i)},temiz=()=>{bek.forEach(clearTimeout);bek=[]};
+const son=(f,ms)=>{const i=setTimeout(()=>{bek=bek.filter(z=>z!==i);f()},ms);bek.push(i)},temiz=()=>{bek.forEach(clearTimeout);bek=[];TK=null};
 const TAS=Array.from({length:120},(_,i)=>[((i*7919)%997/997-.5)*9,((i*6151)%1009/1009)*60,1+(i%3)]);
 const CIC=Array.from({length:26},(_,i)=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.03,r:Math.random()*6,s:.5+Math.random()*.7}));
 const koy=p=>{if(poz!==p){poz=p;pz=T}};['h_kos','h_dur','h_titre','h_dus','h_kazan'].forEach((k,i)=>hazir(k,[16,10,6,12,14][i],BY));
 // ── 소리: 모두 그 자리에서 만듦 ──
-let A=null;function ac(){if(!A){const Z=window.AudioContext||window.webkitAudioContext;if(Z)A=new Z}if(A&&A.state!=='running')A.resume()}
+let A=null;// 누르기 전에도 소리를 풀어 둘 수 있게 먼저 만들어 둠(소리는 누른 뒤에만 남)
+function ac0(){if(!A){const Z=window.AudioContext||window.webkitAudioContext;if(Z)try{A=new Z}catch(e){}}}
+function ac(){if(!A){const Z=window.AudioContext||window.webkitAudioContext;if(Z)A=new Z}if(A&&A.state!=='running')A.resume()}
 function ton(f,s,v,tip,k,f2){if(!A||!SF)return;const t=A.currentTime+(k||0),o=A.createOscillator(),g=A.createGain();o.type=tip||'triangle';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+s);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+s);o.connect(g).connect(A.destination);o.start(t);o.stop(t+s+.03)}
 function pus(s,v,f,k){if(!A||!SF)return;const n=A.sampleRate*s|0,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const q=A.createBufferSource(),w=A.createBiquadFilter(),g=A.createGain();q.buffer=b;w.type='bandpass';w.frequency.value=f;g.gain.value=v;q.connect(w).connect(g).connect(A.destination);q.start(A.currentTime+(k||0))}
 const NOT=[196,261.63,261.63,261.63,233.08,261.63,261.63,196,196,233.08]; // 놀이 가락: 미라라라솔 라라미미솔
@@ -94,7 +97,8 @@ let KS=null;function kses(){try{KS=speechSynthesis.getVoices().find(v=>/^ko/i.te
 // 할머니 음성: 묶음 파일(sr.mp3 외치기·반응, s0~s9.mp3 말 12개씩)을 받아 두고 필요한 토막만 틂. 못 받으면 기기 음성과 글자로
 const MS=window.MG_SES||null,DY={},BF={};
 function al(f){if(!DY[f])DY[f]=fetch(f+NV).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{DY[f]=null;return null});return DY[f]}
-async function coz(f){if(BF[f]||!A)return;const b=await al(f);if(!b||BF[f])return;try{BF[f]=await new Promise((o,n)=>{const p=A.decodeAudioData(b.slice(0),o,n);if(p&&p.catch)p.catch(n)})}catch(e){}}
+const CZ={},YK={}; // CZ 푸는 중, YK 못 받음
+function coz(f){if(BF[f]||!A)return Promise.resolve();return CZ[f]||(CZ[f]=(async()=>{const b=await al(f);if(!b){YK[f]=1;CZ[f]=null;return}try{BF[f]=await new Promise((o,n)=>{const p=A.decodeAudioData(b.slice(0),o,n);if(p&&p.catch)p.catch(n)})}catch(e){YK[f]=1}CZ[f]=null})())}
 if(MS){al('sr.mp3');al('bgm.mp3')}
 // 배경음악: 외칠 때 조용히 깔리고, 돌아보면 뚝 작아졌다가, 고르는 동안 조금 돌아옴. 앱의 음악 설정을 따름
 let BQ=null,BG=null;const BV=()=>(G?G.vol():.45)*.75;
@@ -102,13 +106,13 @@ function bgBas(){if(!A||BQ||!BV())return;coz('bgm.mp3').then(()=>{if(BQ||!BF['bg
 function bgSes(k,s){if(!BG)return;const g=BG.gain,t=A.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(BV()*k,t,(s||.3)/3)}
 function bgDur(s){if(!BQ)return;const q=BQ;bgSes(0,s||.05);BQ=BG=null;try{q.stop(A.currentTime+(s||.05)*2)}catch(e){}}
 let SQ=null;function susS(){if(SQ){try{SQ.stop()}catch(e){}SQ=null}}
-function calS(f,a,d,hz){if(!A||!BF[f])return 0;susS();const q=A.createBufferSource();q.buffer=BF[f];q.playbackRate.value=hz||1;q.connect(A.destination);q.start(0,a,d+.03);SQ=q;return d/(hz||1)}
+function calS(f,a,d,hz,gc){if(!A||!BF[f])return 0;susS();const q=A.createBufferSource();q.buffer=BF[f];q.playbackRate.value=hz||1;q.connect(A.destination);q.start(gc?A.currentTime+gc:0,a,d+.03);SQ=q;return d/(hz||1)}
 const nine=(...l)=>{if(!MS)return 0;const z=MS.r[l[Math.random()*l.length|0]];return z?calS('sr.mp3',z[0],z[1],1.040):0};
 const sesAl=id=>{if(MS&&MS.k[id])coz('s'+MS.k[id][0]+'.mp3')};
 const kel=id=>{const z=MS&&MS.k[id];return z?calS('s'+z[0]+'.mp3',z[1],z[2]):0};
 function soyle(t,id){const d=id?kel(id):0;if(d)return d;if(!KS)return 0;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=KS;u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);return 1.500}catch(e){return 0}}
 // ── 글자 ──
-function yaz(){const t=L[dil];document.documentElement.lang=dil;$('gir').querySelector('h1').textContent=t.ad;$('gir').querySelector('ol').innerHTML=t.yol.map(y=>`<li><img src="${y[0]==='n-bak'?'yuz.webp'+NV:RS(y[0],.1)}" alt=""><span>${y[1]}</span></li>`).join('');$('bBas').textContent=t.go;$('bDil').textContent=t.dil;$('bPay').textContent=t.pay;$('bLobi').textContent=t.lob;$('dur').textContent=t.dur}
+function yaz(){const t=L[dil];document.documentElement.lang=dil;$('gir').querySelector('h1').textContent=t.ad;$('gir').querySelector('ol').innerHTML=t.yol.map(y=>`<li><img src="${y[0]==='n-bak'?'yuz.webp'+NV:RS(y[0],.1)}" alt=""><span>${y[1]}</span></li>`).join('');$('bBas').textContent=hzr?t.go:t.hz;$('bDil').textContent=t.dil;$('bPay').textContent=t.pay;$('bLobi').textContent=t.lob;$('dur').textContent=t.dur}
 $('bDil').onclick=()=>{dil=dil==='ko'?'tr':'ko';try{localStorage.setItem('mgDil',dil)}catch(e){}yaz()};yaz();if(G){$('bDil').hidden=true;$('cik').hidden=false;$('cik').setAttribute('aria-label',L[dil].cik);$('o').classList.add('app')}
 window.GERI=()=>{temiz();susS();bgDur();st='gir';if(G)G.quit()};$('cik').onclick=()=>GERI();
 $('yol').querySelector('.d').src=RS('h_kazan',0);
@@ -119,11 +123,11 @@ const tempo=n=>{const d=(a,b)=>HC.map((_,i)=>a+(b-a)*i/9);const M=[()=>d(330,330
 function karistir(l){l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l}
 // 맞힌 말은 이 기기에 모아 두고, 아직 안 나온 말부터 냄
 const gor0=()=>{if(G)return G.kayit().k||[];try{return JSON.parse(localStorage.getItem('mgGor')||'[]')}catch(e){return[]}};
-function basla(){ac();setTimeout(bgBas,60);temiz();if(MS)coz('sr.mp3').then(()=>{if(st==='hazir'&&!tur)nine('basla')});else soyle('준비, 시작!');P=0;hiz=0;bas=false;tur=0;hata=0;kayit=[];par=[];kor=0;{const g=new Set(gor0());kuyruk=karistir(SOZ.filter(z=>!g.has(z[2]))).concat(karistir(SOZ.filter(z=>g.has(z[2]))))}C=[0,1,2,3].map(i=>({k:i,x:[-1.18,1.12,-.62,.68][i],d:[1.5,.6,3.2,2.6][i],v:0,h:2.3+Math.random()*1.2,s:0}));
+function basla(){ac();setTimeout(bgBas,60);temiz();if(MS)coz('sr.mp3').then(()=>{if(st==='hazir'&&!tur)nine('basla')});else soyle('준비, 시작!');if(!NX||tuk)kur();P=0;hiz=0;bas=false;tur=0;hata=0;kayit=[];par=[];kor=0;C=[0,1,2,3].map(i=>({k:i,x:[-1.18,1.12,-.62,.68][i],d:[1.5,.6,3.2,2.6][i],v:0,h:2.3+Math.random()*1.2,s:0}));
  $('gir').hidden=$('son').hidden=true;$('ust').hidden=false;$('bas').hidden=false;koy('h_dur');t0=performance.now();sure=0;st='hazir';yuzu='arka';son(don1,MS?2100:700)}
 $('bBas').onclick=basla;
 // 끝난 뒤에는 공유하기와 로비만(원주 님 결정). "한 번 더"는 나중에 광고를 보면 할 수 있게 넣을 예정
-$('bLobi').onclick=()=>{if(G){GERI();return}temiz();susS();bgDur();st='gir';yuzu='arka';hedefB=1;P=0;kor=0;koy('h_dur');$('son').hidden=true;$('gir').hidden=false};
+$('bLobi').onclick=()=>{if(G){GERI();return}temiz();susS();bgDur();st='gir';yuzu='arka';hedefB=1;P=0;kor=0;koy('h_dur');kur();$('son').hidden=true;$('gir').hidden=false};
 // ── 공유: 그림 한 장과 글 ──
 let KRT=null,KNO=0;const sny=()=>dil==='tr'?sure.toFixed(1).replace('.',','):sure.toFixed(1);
 function kart(yl){const no=++KNO,t=L[dil],F=dil==='tr'?'800 %px Nunito,sans-serif':'%px Jua,sans-serif',nt=gor0().length;KRT=null;const de=new Image;de.onload=async()=>{try{await Promise.all([document.fonts.load(F.replace('%','60'),'Aş가'),document.fonts.load('60px Jua','덩')])}catch(e){}if(no!==KNO)return;
@@ -141,44 +145,60 @@ $('bPay').onclick=async e=>{const b=e.currentTarget,t=L[dil],ln=G&&G.link?G.link
  if(KRT){const a=document.createElement('a');a.href=URL.createObjectURL(KRT);a.download='deongi-hibiskus.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}try{await N.clipboard.writeText(tx+'\n'+ln)}catch(z){}b.textContent=t.pk;setTimeout(()=>{b.textContent=L[dil].pay},3500)};
 // 할머니가 외침
 // 낼 말과 헷갈리는 그림 둘을 고름. 처음 두 문제는 쉽게, 그다음은 짝이나 같은 묶음에서
-function sec3(n){const K=kuyruk.shift()||SOZ[Math.random()*SOZ.length|0],id=K[2],l=[],uy=s=>s&&s!==K&&!l.includes(s)&&!yokMu(s[2],id)&&!l.some(z=>yokMu(z[2],s[2]));
- const A1=n>2?karistir(CIFT.filter(p=>p.includes(id))).map(p=>SOZ.find(s=>s[2]===(p[0]===id?p[1]:p[0]))):[];
- for(const s of A1.concat(karistir(SOZ.filter(s=>(s[3]===K[3])===(n>2))),karistir(SOZ))){if(l.length>1)break;if(uy(s))l.push(s)}return[K,karistir([K,...l])]}
-let NX=null;function hazirla(n){NX=sec3(n);birak(NX[1].map(s=>s[2]));NX[1].forEach(s=>hazir(s[2],TN,KBY));hazir(NX[0][2],TN,BY);sesAl(NX[0][2])}
-function don1(){hazirla(tur+1);st='git';bgSes(1,.5);yuzu='arka';hedefB=1;cizgi=0;$('bal').hidden=$('sec').hidden=$('dur').hidden=true;$('bas').hidden=$('soz').hidden=false;koy('h_dur');const B=[...$('soz').children];B.forEach(b=>b.className=b.className.replace(/ v| da/g,''));C.forEach(q=>{q.h=2.5+Math.random()*1.25;q.dur=Math.random()*.25});
+// 난이도 0~3: 할머니에게 가까울수록 어려움. 0 쉬운 그림 3개, 1 헷갈리는 그림 3개, 2 헷갈리는 그림 4개, 3 말 두 개를 듣고 차례대로
+const zor=p=>{const k=p/YOL;return k<.22?0:k<.46?1:k<.7?2:3};
+function sec3(z){const cek=()=>kuyruk.shift()||SOZ[Math.random()*SOZ.length|0],K=cek(),Q=[K],l=[],ol=s=>s&&!Q.includes(s)&&!l.includes(s)&&![...Q,...l].some(q=>yokMu(q[2],s[2])),es=k=>karistir(CIFT.filter(p=>p.includes(k[2]))).map(p=>SOZ.find(s=>s[2]===(p[0]===k[2]?p[1]:p[0])));
+ if(z>2){const i=kuyruk.findIndex(s=>ol(s)&&s[2]!=='osur');if(i>=0)Q.push(kuyruk.splice(i,1)[0])}
+ const A1=z?karistir(Q.flatMap(es)):[],bn=Q.map(q=>q[3]),n=(z>1?4:3)-Q.length;
+ for(const s of A1.concat(karistir(SOZ.filter(s=>bn.includes(s[3])===(z>0))),karistir(SOZ))){if(l.length>=n)break;if(ol(s))l.push(s)}return{z,Q,D:karistir([...Q,...l])}}
+// NX 지금 문제, NY 다음 문제(지금 문제를 푸는 동안 미리 그려 둠), tuk 지금 문제를 이미 냈음
+let NX=null,NY=null,tuk=0;function hazirla(z){const q=sec3(z);birak([NX,q].flatMap(e=>e?e.D.map(s=>s[2]):[]));q.Q.forEach(s=>{hazir(s[2],TN,BY);sesAl(s[2])});q.D.forEach(s=>hazir(s[2],TN,KBY));return q}
+function kur(){const g=new Set(gor0());kuyruk=karistir(SOZ.filter(z=>!g.has(z[2]))).concat(karistir(SOZ.filter(z=>g.has(z[2]))));NX=NY=null;tuk=0;NX=hazirla(0)}
+function don1(){if(tuk){NX=NY||hazirla(zor(P));NY=null;tuk=0}TK=null;st='git';bgSes(1,.5);yuzu='arka';hedefB=1;cizgi=0;$('bal').hidden=$('sec').hidden=$('dur').hidden=true;$('bas').hidden=$('soz').hidden=false;koy('h_dur');const B=[...$('soz').children];B.forEach(b=>b.className=b.className.replace(/ v| da/g,''));C.forEach(q=>{q.h=2.5+Math.random()*1.25;q.dur=Math.random()*.25});
  const say=i=>{if(st!=='git')return;B[i].className+=i===9?' v da':' v'};
  // 음성이 있으면 음성의 때에 글자를 맞춤
- if(MS&&BF['sr.mp3']){const n=tur++,z=MS.m[n<1?0:n<3?1+n%2:Math.random()*MS.m.length|0],hz=1;son(()=>{if(st!=='git')return;calS('sr.mp3',z[0],z[1],hz);z[3].forEach((q,i)=>son(()=>say(i),q/hz*1000));son(bak,z[2]/hz*1000+40)},300);return}
+ if(MS&&BF['sr.mp3']){const n=tur++,z=MS.m[n<1?0:n<3?1+n%2:Math.random()*MS.m.length|0],hz=1;son(()=>{if(st!=='git')return;const gc=.06;TK={t:A.currentTime+gc,p:performance.now()+gc*1000,z:z[3],e:z[2]+.04,i:0,say};calS('sr.mp3',z[0],z[1],1,gc)},300);return}
  const m=tempo(tur++);let t=250;m.forEach((ms,i)=>{t+=i?ms:0;son(()=>{say(i);if(st==='git')ses.hece(i)},t)});son(bak,t+90)}
+// 글자와 돌아보는 때는 타이머가 아니라 소리의 시계를 따라감: 화면이 바빠도 밀리지 않음
+let TK=null;function takip(n){if(!TK||st!=='git')return;const k=A.state==='running'?A.currentTime-TK.t-Math.min(.4,A.outputLatency||0):(n-TK.p)/1000,on=Math.min(.06,FR/1000*.8);while(TK.i<10&&k+on>=TK.z[TK.i])TK.say(TK.i++);if(k+on*.5>=TK.e){TK=null;bak()}}
 function bak(){if(st!=='git')return;bgSes(.12,.06);$('dur').textContent=L[dil].dur;st='bak';yuzu='bak';kor=1;hedefB=1.35;sars=AZ?0:9;cizgi=1;$('soz').hidden=true;$('dur').hidden=false;ses.don();tit('vur');
  C.forEach(q=>{if(q.d<YOL-6&&Math.random()<.16&&tur>1)son(()=>{q.s=1;son(()=>{q.d=Math.max(0,q.d-7);q.s=0},1100)},420)});
  const sab=tur<2?430:tur<3?340:tur<4?280:240;donT=performance.now();son(()=>{if(bas){yakala();return}if(birT-donT>sab*.62){$('dur').textContent=L[dil].az;$('dur').hidden=true;$('dur').offsetWidth;$('dur').hidden=false}son(()=>{if(st!=='bak')return;if(bas){yakala();return}komut()},480)},sab)}
 function yakala(){st='yan';tit('no');hata++;koy('h_dus');hiz=0;ses.kotu();$('dur').hidden=true;$('bas').hidden=true;balon(L[dil].yak,'',1);const d=nine('yak1','yak2','yak3');const a=P,b=Math.max(0,P-6),z=performance.now();gor=()=>{const k=Math.min(1,(performance.now()-z)/600);P=a+(b-a)*k;if(k===1)gor=null};son(()=>{bas=false;don1()},Math.max(1700,d*1000+250))}
 function balon(a,b,s){const e=$('bal');e.classList.remove('d');e.hidden=true;e.offsetWidth;e.firstChild.textContent=a;e.firstChild.lang=s?dil:'ko';e.lastChild.textContent=b||'';e.lastChild.hidden=!b;e.hidden=false}
 let KM=null,zam=0,donT=0,birT=0; // 돌아본 때, 손을 뗀 때
-function komut(){st='sor';bgSes(.45,.9);$('dur').hidden=true;$('bas').hidden=true;KM=NX[0];const D3=NX[1];
- // 음성이 있으면 먼저 귀로 듣고, 4초 뒤에 글자가 나옴. 말풍선을 누르면 다시 들음
- const dn=soyle(KM[0],KM[2]);dinle=!!(dn&&MS&&BF['s'+MS.k[KM[2]][0]+'.mp3']);balon(dinle?L[dil].din:KM[0],'',dinle?1:0);$('bal').classList.toggle('d',dinle);if(dinle){const q=KM;son(()=>{if(st==='sor'&&KM===q){balon(q[0]);dinle=false}},4000);son(()=>{if(st==='sor'&&KM===q)nine('sure')},5600)}ses.kalp();const d=$('sec').lastElementChild;d.innerHTML=D3.map((s,i)=>`<button type="button" data-k="${s[2]}" aria-label="${dil==='ko'?'그림':'Resim'} ${i+1}"><canvas width="${KBY}" height="${KBY}"></canvas></button>`).join('');KT=T;KC=[...d.querySelectorAll('canvas')].map((e,i)=>[e.getContext('2d'),KR[D3[i][2]+'@'+KBY]]);$('sec').hidden=false;zam=performance.now();sec0=performance.now()}
-let YA=0,dinle=false,sec0=0,KC=[],KT=0;const SN=8000;
-$('bal').onclick=()=>{if(st==='sor')soyle(KM[0],KM[2])};
+let SN=8000,ad=0; // ad: 두 말 가운데 맞힌 수
+const soyK=()=>{const l=NX.Q.slice(ad),d=soyle(l[0][0],l[0][2]);if(l[1])son(()=>{if(st==='sor'&&!ad)soyle(l[1][0],l[1][2])},(d||1.5)*1000+260);return d},metin=()=>NX.Q.length>1?NX.Q.map((q,i)=>(i+1)+'. '+q[0]).join('\n'):KM[0];
+function komut(){st='sor';bgSes(.45,.9);$('dur').hidden=true;$('bas').hidden=true;const z=NX.z,iki=NX.Q.length>1,D3=NX.D,no=NX;KM=NX.Q[0];ad=0;tuk=1;SN=[8000,8000,7500,12000][z];
+ // 음성이 있으면 먼저 귀로 듣고, 조금 뒤에 글자가 나옴(어려울수록 늦게). 말풍선을 누르면 다시 들음
+ const dn=soyK();dinle=!!(dn&&MS&&NX.Q.every(q=>BF['s'+MS.k[q[2]][0]+'.mp3']));balon(dinle?iki?L[dil].di2:L[dil].din:metin(),'',dinle?1:0);$('bal').classList.toggle('d',dinle);if(dinle){son(()=>{if(st==='sor'&&NX===no){balon(metin());dinle=false}},[4000,4500,5500,8500][z]);if(!iki)son(()=>{if(st==='sor'&&NX===no)nine('sure')},z>1?6300:5600)}
+ ses.kalp();const d=$('sec').lastElementChild;d.className=D3.length>3?'dort':'';d.innerHTML=D3.map((s,i)=>`<button type="button" data-k="${s[2]}" aria-label="${dil==='ko'?'그림':'Resim'} ${i+1}"><canvas width="${KBY}" height="${KBY}"></canvas></button>`).join('');KT=T;KC=[...d.querySelectorAll('canvas')].map((e,i)=>[e.getContext('2d'),KR[D3[i][2]+'@'+KBY],null]);$('sec').hidden=false;zam=performance.now();sec0=performance.now();
+ son(()=>{if(NX===no&&!NY)NY=hazirla(zor(P+11))},350)}
+let YA=0,dinle=false,sec0=0,KC=[],KT=0;
+$('bal').onclick=()=>{if(st==='sor')soyK()};
 $('sec').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&st==='sor'&&performance.now()-sec0>200)cevap(b.dataset.k)});
-function cevap(k){const iyi=k===KM[2],t=L[dil];st='cvp';[...$('sec').querySelectorAll('button')].forEach(b=>{b.className=b.dataset.k===KM[2]?'ok':b.dataset.k===k?'no':''});kayit=kayit.filter(q=>q[0]!==KM);kayit.push([KM,iyi,dinle&&iyi]);tit(iyi?'ok':'no');if(iyi){const l=[...new Set(gor0()).add(KM[2])];if(G){G.kayit().k=l;G.sakla()}else try{localStorage.setItem('mgGor',JSON.stringify(l))}catch(e){}}
+function ogren(){const l=[...new Set(gor0()).add(KM[2])];if(G){G.kayit().k=l;G.sakla()}else try{localStorage.setItem('mgGor',JSON.stringify(l))}catch(e){}}
+function cevap(k){const iyi=k===KM[2],t=L[dil];if($('sec').querySelector(`.ok[data-k="${k}"]`))return;
+ if(iyi&&!ad&&NX.Q.length>1){ad=1;tit('ok');ses.iyi();const b=$('sec').querySelector(`[data-k="${k}"]`);b.className='ok';b.dataset.n=1;kayit=kayit.filter(q=>q[0]!==KM);kayit.push([KM,true,dinle]);ogren();koy(k);pz=T;KM=NX.Q[1];sec0=performance.now();return}
+ st='cvp';[...$('sec').querySelectorAll('button')].forEach(b=>{b.className=b.dataset.k===KM[2]||b.className==='ok'?'ok':b.dataset.k===k?'no':''});kayit=kayit.filter(q=>q[0]!==KM);kayit.push([KM,iyi,dinle&&iyi]);tit(iyi?'ok':'no');if(iyi)ogren();
  if(iyi){son(()=>KM[2]==='osur'?son(()=>nine('osur'),900):nine('iyi1','iyi2','iyi3','iyi4'),260);koy(KM[2]);pz=T;yuzu=KM[2]==='osur'||KM[2]==='hapsir'?'sas':'gul';ses.iyi();({osur:()=>son(ses.osur,560),zipla:()=>son(ses.hop,230),ip:ses.hop,foto:()=>son(ses.cat,850),davul:ses.dum,kapikapa:()=>son(ses.dum,1050),alkis:ses.cat,top:()=>son(ses.dum,600)}[KM[2]]||(()=>{}))();balon(KM[0],KM[1]);son(()=>{const a=P,z=performance.now();gor=()=>{const q=Math.min(1,(performance.now()-z)/350);P=Math.min(YOL-1,a+2.5*q);if(q===1)gor=null}},1300);son(don1,2150)}
- else{hata++;koy('h_dus');ses.kotu();balon(KM[0],KM[1]);const dy=nine('yan1','yan2');if(dy)son(()=>{if(st==='cvp')soyle(KM[0],KM[2])},dy*1000+250);kuyruk.splice(1,0,KM);const a=P,b=Math.max(0,P-3),z=performance.now();gor=()=>{const q=Math.min(1,(performance.now()-z)/500);P=a+(b-a)*q;if(q===1)gor=null};son(()=>{if(st==='cvp'){koy(KM[2]);pz=T}},700);son(don1,dy?dy*1000+2300:2900)}}
+ else{hata++;koy('h_dus');ses.kotu();balon(KM[0],KM[1]);const dy=nine('yan1','yan2');if(dy)son(()=>{if(st==='cvp')soyle(KM[0],KM[2])},dy*1000+250);kuyruk.splice(NY?0:1,0,KM);const a=P,b=Math.max(0,P-3),z=performance.now();gor=()=>{const q=Math.min(1,(performance.now()-z)/500);P=a+(b-a)*q;if(q===1)gor=null};son(()=>{if(st==='cvp'){koy(KM[2]);pz=T}},700);son(don1,dy?dy*1000+2300:2900)}}
 function bitti(){st='bitti';bgDur(.5);tit('rekor');YA=G?G.bitti(kayit.filter(q=>q[1]).length,Math.round((performance.now()-t0)/100)/10):0;temiz();gor=null;sure=(performance.now()-t0)/1000;yuzu='sas';hedefB=1.12;koy('h_kazan');hiz=0;bas=false;$('soz').hidden=$('bas').hidden=true;const e=$('dur');e.textContent=L[dil].tak;e.style.top='13%';e.hidden=false;ses.tak();son(()=>nine('tak'),380);son(()=>nine('son'),2300);sars=AZ?0:12;for(let i=0;i<70;i++)par.push({x:i%2?-20:W+20,y:H*(.55+Math.random()*.3),a:(i%2?1:-1)*W*(.1+Math.random()*.55),b:-H*(.35+Math.random()*.7),r:Math.random()*6,s:14+Math.random()*22,t:0});
  son(()=>{yuzu='gul'},1100);son(()=>{e.hidden=true;e.style.top='';e.textContent=L[dil].dur;const t=L[dil],yl=hata===0?3:hata<3?2:1;
   $('son').querySelector('h1').textContent=t.son;$('pu').innerHTML=`<span>${t.sure}<b>${sure.toFixed(1)}${t.sn}</b></span><span>${t.yil}<b>${'★'.repeat(yl)}${'☆'.repeat(3-yl)}</b></span><span>${t.top}<b>${gor0().length}/${SOZ.length}</b></span>`;$('ke').innerHTML=kayit.map(q=>`<li><img src="${RS(q[0][2],.52)}" alt=""><span><span lang="ko">${q[0][0]}</span><small lang="tr">${q[0][1]}</small></span><em class="${q[1]?'':'x'}">${q[1]?q[2]?t.ku:t.ok:t.no}</em></li>`).join('');$('ya').hidden=!G;$('ya').textContent=YA?t.ya+' +'+YA:t.yb;kart(yl);$('son').hidden=false;$('ust').hidden=true},2600)}
 // ── 누르기 ──
 const O=$('o');function bs(v){if(bas&&!v)birT=performance.now();bas=v;$('bas').classList.toggle('t',v);$('bas').textContent=v?L[dil].kos:L[dil].bas}bs(false);
 O.addEventListener('pointerdown',e=>{if(e.target.closest('button,.k,#sec,#bal'))return;ac();if(st==='git'||st==='hazir')bs(true)});['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>bs(false)));addEventListener('blur',()=>bs(false));O.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('touchmove',e=>{if(!e.target.closest('.k'))e.preventDefault()},{passive:false});
-addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();if(st==='git'||st==='hazir')bs(true)}const n='123'.indexOf(e.key);if(st==='sor'&&n>=0&&e.key)$('sec').querySelectorAll('button')[n].click()});addEventListener('keyup',e=>{if(e.code==='Space')bs(false)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){susS();bgDur()}if(document.hidden&&!['gir','bitti'].includes(st)){temiz();gor=null;st='gir';$('soz').hidden=$('bal').hidden=$('sec').hidden=$('dur').hidden=$('bas').hidden=$('ust').hidden=true;$('gir').hidden=false;kor=0;hedefB=1;yuzu='arka';P=0;koy('h_dur')}});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();if(st==='git'||st==='hazir')bs(true)}const n='1234'.indexOf(e.key);if(st==='sor'&&n>=0&&e.key)$('sec').querySelectorAll('button')[n]?.click()});addEventListener('keyup',e=>{if(e.code==='Space')bs(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){susS();bgDur()}if(document.hidden&&!['gir','bitti'].includes(st)){temiz();gor=null;st='gir';$('soz').hidden=$('bal').hidden=$('sec').hidden=$('dur').hidden=$('bas').hidden=$('ust').hidden=true;$('gir').hidden=false;kor=0;hedefB=1;yuzu='arka';P=0;koy('h_dur');kur()}});
 // ── 그리기 ──
 const kar=(a,b,t)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),p=h(a),q=h(b);return`rgb(${p.map((v,i)=>v+(q[i]-v)*t|0)})`};
 let kr=0,sonT=0;
-function ciz(n){const dt=Math.min(.05,(n-sonT)/1000||0);sonT=n;T+=dt;
- const oyun=st!=='gir';if((st==='git'||st==='bak')&&bas){hiz=Math.min(3.5,hiz+dt*16)}else hiz=Math.max(0,hiz-dt*(st==='bak'?40:22));if(st==='git'||st==='bak'){P=Math.min(YOL,P+hiz*dt);if(P>=YOL&&st==='git')bitti()}if(gor)gor();
- if(st==='git'){koy(hiz>.4?'h_kos':'h_dur');if(hiz>.4&&Math.floor(T*9)!==adim){adim=Math.floor(T*9);ses.adim()}C.forEach(q=>{q.v=q.dur>0?(q.dur-=dt,0):q.h;q.d=Math.min(YOL-4-q.k*.8,q.d+q.v*dt)})}else C.forEach(q=>q.v=0);if(st==='bak'||st==='sor')koy('h_titre');if(st==='sor'||st==='cvp')KC.forEach(k=>{const m=kare(k[1],(T-KT)/DN);if(m){k[0].clearRect(0,0,KBY,KBY);k[0].drawImage(m,0,0,KBY,KBY)}});
+// 처음 화면: 소리와 그림이 다 준비되면 시작 단추가 켜짐(늦어도 10초)
+var hzr=0;const HB=performance.now();function hazirMi(n){if(hzr)return;const d='s'+(MS&&NX?MS.k[NX.Q[0][2]][0]:0)+'.mp3',se=!MS||!A||((BF['sr.mp3']||YK['sr.mp3'])&&(BF[d]||YK[d])),gr=!SIRA.length&&!isl&&I['n-arka'].complete&&I.agac.complete&&(!document.fonts||document.fonts.status==='loaded');if((se&&gr)||n-HB>10000){hzr=1;$('bBas').disabled=false;$('bBas').textContent=L[dil].go}}
+function ciz(n){const ger=Math.min(250,n-sonT||16);if(!document.hidden)FR+=(ger-FR)*.06;isle(st==='git'||st==='bak'?(FN%4?0:1):st==='gir'||st==='hazir'?4:2);if(++FN%50===0&&FR>27&&DK>1&&hzr){DK=Math.max(1,DK-.35);boy()}hazirMi(n);const dt=Math.min(.05,(n-sonT)/1000||0);sonT=n;T+=dt;
+ const oyun=st!=='gir';if((st==='git'||st==='bak')&&bas){hiz=Math.min(3.5,hiz+dt*16)}else hiz=Math.max(0,hiz-dt*(st==='bak'?40:22));if(st==='git'||st==='bak'){P=Math.min(YOL,P+hiz*dt);if(P>=YOL&&st==='git')bitti()}takip(n);if(gor)gor();
+ if(st==='git'){koy(hiz>.4?'h_kos':'h_dur');if(hiz>.4&&Math.floor(T*9)!==adim){adim=Math.floor(T*9);ses.adim()}C.forEach(q=>{q.v=q.dur>0?(q.dur-=dt,0):q.h;q.d=Math.min(YOL-4-q.k*.8,q.d+q.v*dt)})}else C.forEach(q=>q.v=0);if(st==='bak'||st==='sor')koy(st==='sor'&&ad?NX.Q[0][2]:'h_titre');if(st==='sor'||st==='cvp')KC.forEach(k=>{const m=kare(k[1],(T-KT)/DN);if(m&&m!==k[2]){k[2]=m;k[0].clearRect(0,0,KBY,KBY);k[0].drawImage(m,0,0,KBY,KBY)}});
  if(oyun&&st!=='bitti'){$('sr').textContent=((n-t0)/1000).toFixed(1);const y=P/YOL*100;$('yol').firstElementChild.style.width=y+'%';$('yol').querySelector('.d').style.left=y*.86+'%'}
  if(st==='sor'){const k=1-(n-zam)/SN;$('za').firstElementChild.style.transform=`scaleX(${Math.max(0,k)})`;if(k<=0)cevap('')}
  const hk=(st==='bak'||st==='sor'||st==='yan')?1:0;kr+=(hk-kr)*Math.min(1,dt*(hk?16:5));buyu+=(hedefB-buyu)*Math.min(1,dt*14);if(st==='cvp'&&yuzu!=='bak')hedefB=1.25;sars*=Math.pow(.02,dt);cizgi=Math.max(0,cizgi-dt*1.7);
@@ -210,7 +230,8 @@ function ciz(n){const dt=Math.min(.05,(n-sonT)/1000||0);sonT=n;T+=dt;
  CIC.forEach(q=>{if(!oyun||kr<.6){q.y+=q.v*dt*2.2;q.x+=Math.sin(T+q.r)*dt*.03;if(q.y>1.05){q.y=-.05;q.x=Math.random()}}x.save();x.globalAlpha=.85;x.translate(q.x*W,q.y*H);x.rotate(q.r+T*(kr<.6?.7:0));x.fillStyle='#f7b9d3';x.beginPath();x.ellipse(0,0,6*q.s,3.6*q.s,0,0,7);x.fill();x.restore()});
  par=par.filter(q=>q.t<2.6);par.forEach(q=>{q.t+=dt;const X=q.x+q.a*q.t*.7,Yy=q.y+q.b*q.t+H*.62*q.t*q.t;x.save();x.translate(X,Yy);x.rotate(q.r+q.t*4);x.drawImage(I.cicek,-q.s,-q.s,q.s*2,q.s*2);x.restore()});
  requestAnimationFrame(ciz)}
+ac0();kur();if(MS)coz('sr.mp3').then(()=>coz('bgm.mp3'));
 requestAnimationFrame(ciz);
-window.MG={s:()=>({st,P,hata,tur,KM,bas,sure,dinle,ses:Object.keys(BF),bg:BG?+BG.gain.value.toFixed(3):0,kart:!!KRT}),krt:()=>new Promise(o=>{const q=new FileReader;q.onload=()=>o(q.result);q.readAsDataURL(KRT)}),SOZ,sec3,YOK};
+window.MG={s:()=>({st,P,hata,tur,KM,bas,sure,dinle,z:NX&&NX.z,D:DK,FR:Math.round(FR),kuy:SIRA.length,ses:Object.keys(BF),bg:BG?+BG.gain.value.toFixed(3):0,kart:!!KRT}),krt:()=>new Promise(o=>{const q=new FileReader;q.onload=()=>o(q.result);q.readAsDataURL(KRT)}),SOZ,sec3,YOK};
 }
 </script></body></html>

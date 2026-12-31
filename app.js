@@ -2676,6 +2676,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.93','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: büyükanneye yaklaştıkça sorular zorlaşıyor','Yazılar artık sesle aynı anda çıkıyor'],ko:['덩이 꽃이 피었습니다: 할머니와 가까워질수록 문제가 어려워져요','글자가 이제 소리와 같은 때에 나와요']},591],
  ['11.92','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: büyükanne artık gerçek oyun ezgisiyle sesleniyor','Hafif, gerilimli bir fon müziği eklendi'],ko:['덩이 꽃이 피었습니다: 할머니가 이제 놀이 가락에 맞춰 외쳐요','조용하고 긴장되는 배경음악이 깔려요']},590],
  ['11.91','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: oyun bitince sonucunu resimli paylaş'],ko:['덩이 꽃이 피었습니다: 게임이 끝나면 기록을 그림으로 공유할 수 있어요']},589],
  ['11.90','2026-12-31',{tr:['Yeni oyun: Hibiskus Çiçeği Açtı! Basılı tut ve koş, büyükanne dönünce dur','Büyükannenin sözünü dinle, doğru resmi seç. 120 yeni söz var'],ko:['새 게임: 덩이 꽃이 피었습니다! 꾹 눌러 달리고, 할머니가 돌아보면 멈춰요','할머니 말을 듣고 맞는 그림을 골라요. 행동 말이 120개 있어요']},588],
