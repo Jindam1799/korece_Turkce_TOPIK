@@ -2676,6 +2676,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['11.91','2026-12-31',{tr:['Hibiskus Çiçeği Açtı: oyun bitince sonucunu resimli paylaş'],ko:['덩이 꽃이 피었습니다: 게임이 끝나면 기록을 그림으로 공유할 수 있어요']},589],
  ['11.90','2026-12-31',{tr:['Yeni oyun: Hibiskus Çiçeği Açtı! Basılı tut ve koş, büyükanne dönünce dur','Büyükannenin sözünü dinle, doğru resmi seç. 120 yeni söz var'],ko:['새 게임: 덩이 꽃이 피었습니다! 꾹 눌러 달리고, 할머니가 돌아보면 멈춰요','할머니 말을 듣고 맞는 그림을 골라요. 행동 말이 120개 있어요']},588],
  ['11.89','2026-12-31',{tr:['Eksiklerim: sen bırakana kadar sorular devam ediyor','Öğretmenin onayladığı yeni sorular da burada çıkacak'],ko:['약한 유형: 그만할 때까지 문제가 계속 나와요','선생님이 확인한 새 문제도 여기에 나와요']},587],
  ['11.88','2026-12-31',{tr:['TOPIK Ⅰ Seviye Testi açıldı: 15 soruda tahminî puanını gör','6–10. deneme sınavları hazırlanıyor'],ko:['TOPIK Ⅰ 레벨 테스트를 열었어요. 15문제로 예상 점수를 알아봐요','모의고사 6~10회를 준비하고 있어요']},585],
@@ -4380,10 +4381,10 @@ const NRD=window.NRD={link:()=>{const C=window.SITE_CONFIG||{};return C.playLive
 // ---------- 덩이 꽃이 피었습니다 (kkot/): 달리다 멈추고, 할머니 말을 듣고 그림 고르기. 놀이는 iframe 안, 기록·양분·소리 설정은 여기서 ----------
 // S.kk = {k:[맞힌 말], g:날짜, n:그날 양분 받은 판, t:모두 이긴 판, r:가장 빠른 초}. 양분은 맞힌 말마다 2 + 이기면 5, 하루 세 판까지
 let kkGec=0;function kkEnter(){if(kkGec||!$('kkot').hidden)return;kkGec=1;try{BGM.hush(true)}catch(e){}const ac=()=>{kkGec=0;$('cheer').classList.remove('show','dq','hm');show('kkot');
-  const f=document.createElement('iframe');f.title=L2('Hibiskus Çiçeği Açtı','덩이 꽃이 피었습니다');f.setAttribute('allow','autoplay');f.src='kkot/index.html?v='+BUILD;$('kkot').replaceChildren(f)};
+  const f=document.createElement('iframe');f.title=L2('Hibiskus Çiçeği Açtı','덩이 꽃이 피었습니다');f.setAttribute('allow','autoplay; web-share; clipboard-write');f.src='kkot/index.html?v='+BUILD;$('kkot').replaceChildren(f)};
  try{hmPortal(innerWidth/2,innerHeight/2,'',ac,'lale',true)}catch(e){ac()}}
 function kkGeri(){const f=$('kkot').querySelector('iframe');try{f.contentWindow.GERI()}catch(e){MGD.quit()}}
-const MGD=window.MGD={kayit:()=>S.kk||(S.kk={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',sfx:()=>S.sfx!==false,tit:k=>TIT(k),
+const MGD=window.MGD={link:()=>NRD.link().replace('nerede_share','kkot_share'),kayit:()=>S.kk||(S.kk={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',sfx:()=>S.sfx!==false,tit:k=>TIT(k),
  bitti:(n,sn)=>{const K=MGD.kayit(),g=nrGun();if(K.g!==g){K.g=g;K.n=0}K.t=(K.t||0)+1;K.r=Math.min(K.r||1e9,sn);attend();const v=K.n<3?n*2+5:0;if(v){K.n++;gain(v)}else save();try{PUAN.oyun()}catch(e){}return v},
  quit:()=>{if(kkGec||$('kkot').hidden)return;kkGec=1;const f=()=>{kkGec=0;$('kkot').replaceChildren();show('home');renderHome()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}};
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
