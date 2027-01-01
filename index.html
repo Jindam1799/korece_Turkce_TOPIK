@@ -1194,7 +1194,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .hpanel[data-hp=home]>.companion{grid-column:1/-1;margin:calc(-64px - env(safe-area-inset-top)) -14px 0;border-radius:0 0 26px 26px}
 .companion .habitat::before{content:"";position:absolute;inset:0 0 auto;height:calc(120px + env(safe-area-inset-top));z-index:1;pointer-events:none;background:linear-gradient(rgba(12,14,50,.62),rgba(12,14,50,.34) 55%,rgba(12,14,50,0))}
 #home .nowplay,#home .dpill{top:calc(66px + env(safe-area-inset-top))}#home .nowplay{left:12px}#home .dpill{right:12px}
-.cinfo{display:flex;align-items:center;gap:10px;padding:9px 16px 10px}.cinfo .cname{flex:none;max-width:46%;font-size:17px;padding-right:0}.cinfo .xpb{flex:1;min-width:0;height:20px;margin:0;position:relative;border-radius:99px;overflow:hidden}.cinfo .xpb i{height:100%;display:block}.cinfo #xpText{position:absolute;inset:0;display:grid;place-items:center;font:800 11.5px/1 Nunito,"Noto Sans KR",sans-serif;color:var(--ink);white-space:nowrap}.cinfo #xpText{place-items:center end;padding:0 10px}.cinfo #xpText.ic{place-items:center start;color:#fff}.cinfo .tag{flex:none;font-size:13.5px;padding:5px 11px;white-space:nowrap}
+.cinfo{display:flex;align-items:center;gap:10px;padding:9px 16px 10px}.cinfo .cname{flex:none;max-width:46%;font-size:17px;padding-right:0}.cinfo .xpb{flex:1;min-width:0;height:20px;margin:0;position:relative;border-radius:99px;overflow:hidden}.cinfo .xpb i{height:100%;display:block}.cinfo #xpText{position:absolute;inset:0;display:grid;place-items:center;font:800 11.5px/1 Nunito,"Noto Sans KR",sans-serif;color:var(--ink);white-space:nowrap}.cinfo #xpText{place-items:center end;padding:0 10px}.cinfo #xpText.ic{place-items:center start;color:#fff}.cinfo .tag{flex:none;font-size:13.5px;padding:5px 11px;white-space:nowrap}.cinfo .nbtn.new{max-width:none;gap:4px}.cinfo .nbtn.new>span:first-child{flex:none;max-width:5em}.cinfo .nbtn.new .nthint{padding:4px 7px;margin:0;white-space:nowrap}@media(max-width:380px){.cinfo:has(.nbtn.new){gap:7px;padding-left:12px;padding-right:12px}.cinfo .nbtn.new~.xpb #xpText{padding:0 7px;font-size:11px}}@media(max-width:345px){.cinfo .nbtn.new .nthint{display:none}}
 #home #obDay,#home #hCont{height:64px;min-height:0;margin:0;border-radius:18px;padding:8px 11px;gap:9px;min-width:0}#home #obDay .odm{width:36px;height:36px}#home #obDay .odt b{font-size:clamp(13px,3.75vw,15.5px);letter-spacing:-.2px;white-space:nowrap}#home #obDay .odr{display:flex;align-items:center;gap:6px;margin-top:5px;font:800 13px/1 Nunito,sans-serif}#home #obDay .odr .odbar{margin:0}#home #obDay .odr small{color:#fff;font-size:12px}
 #home #hCont .hci{width:36px;height:36px;font-size:13px}#home #hCont>span:nth-child(2){min-width:0;flex:1}#home #hCont b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#home #hCont small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#home #hCont .arr{display:none}
 @media(max-width:350px){#home #obDay .odm,#home #hCont .hci{display:none}}
@@ -1248,13 +1248,14 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .intro.rdy .imascot{animation:dgOut .42s .5s cubic-bezier(.3,1.5,.5,1) both,breathe 3.5s .95s ease-in-out infinite}@keyframes dgOut{from{opacity:0;transform:scale(.55)}40%{opacity:1}}.imascot{transform-origin:50% 95%}
 .isay{justify-content:flex-start;gap:12px;padding-top:calc(50vh + var(--dg)*.43 + 34px);animation:dgY .28s 1.72s ease-out backwards}@keyframes dgY{from{opacity:0;transform:translateY(18px)}}.isay .isr{font-size:clamp(62px,20.5vw,84px)}
 @media(prefers-reduced-motion:reduce){.intro.rdy .idg{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.dgkisa .isay{animation-delay:0s}.dgkisa .dga,.dgkisa .dgb,.dgkisa .dgr,.dgkisa .dgs{animation:none}.dgkisa .dgj{animation:dgN 1.05s ease-in-out infinite alternate}.dgkisa .dgm{animation:dgM 2.1s ease-in-out infinite}}
 /* 큰 제목은 읽어 주기용으로만 남기고(아래 단추에 이름이 있음) 띠무늬만 보임. 메뉴는 한 화면에 다 들어오게 */
 #tabLearn .hph,#tabPlay .hph,#tabMore .hph{font-size:0;line-height:0;margin:0 2px}#tabLearn .hph::after,#tabPlay .hph::after,#tabMore .hph::after{margin-top:0}
 #tabLearn{padding-bottom:0}#tabMore{min-height:100%;gap:6px;padding-bottom:0;box-sizing:border-box}#tabMore .mlist{gap:6px;flex:4 1 auto}#tabMore .msec+.mlist:not(:last-child){flex-grow:3}#tabMore .msec{margin-top:2px}#tabMore .mlang{padding:4px 8px 4px 14px}
 #tabMore .mlist .mitem{flex:1 1 auto;min-height:50px;max-height:68px;padding:4px 12px}
 @media(max-height:700px){#tabMore .mitem small{display:none}#tabMore .mlist,#tabMore{gap:4px}#tabMore .mlist .mitem{min-height:44px;padding:2px 12px}#tabMore .mitem .mi{width:34px;height:34px}#tabLearn .mitem{min-height:60px;padding:6px 12px}#tabLearn,#tabLearn .mlist{gap:6px}#tabLearn .hsub{margin:0 2px}}
 </style>
-<script src="gece.js?v=598"></script>
+<script src="gece.js?v=599"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1264,14 +1265,16 @@ window.INTRO_SKY=function(m){var x=c[m]||c.day,d=document.documentElement;d.styl
 window.INTRO_END=function(){var d=document.documentElement;d.style.background='';document.body.style.background='';document.getElementById('topcap').style.background='';GECE.bar('#ffffff')};
 INTRO_SKY('yuk');
 /* 0'dan 100'e sayaç: gerçek yüklemeyi izler (dosyalar + yazı tipleri + sahne); 100 olunca giriş ekranı açılır */
-var W={'app.js':34,'char.js':6,'a12.js':7,'c12.js':8,'scenes.js':5},hedef=2,v=0,f=0,s=0,hz=0,done=0,b0=0,t0=performance.now(),son=t0,az=matchMedia('(prefers-reduced-motion:reduce)').matches,E=function(){return document.getElementById('iSay')};
+var W={'app.js':34,'char.js':6,'a12.js':7,'c12.js':8,'scenes.js':5},hedef=2,v=0,f=0,s=0,hz=0,done=0,b0=0,t0=performance.now(),son=t0,kisa=0,az=matchMedia('(prefers-reduced-motion:reduce)').matches,E=function(){return document.getElementById('iSay')};
+/* 덩이의 "안녕!" 인사는 하루에 한 번. 같은 날 다시 열면 숫자부터 바로 */
+try{var bg=new Date().toDateString();kisa=localStorage.getItem('dgSelam')===bg;localStorage.setItem('dgSelam',bg)}catch(x){}if(kisa)document.documentElement.classList.add('dgkisa');
 function ekle(n){hedef=Math.min(94,hedef+n)}
 document.addEventListener('load',function(e){var x=e.target;if(x&&x.tagName==='SCRIPT'&&x.src&&!done){var n=x.src.split('/').pop().split('?')[0];ekle(W[n]||1.4)}},true);
 function yaz(){var e=E();if(!e)return;var o=v%10,t=v/10%10,T=Math.floor(t)+Math.max(0,o-9),h=v>99?v-99:0,c=e.querySelectorAll('.isk i');if(az){o=Math.floor(v)%10;T=Math.floor(v/10)%10;h=v>=100?1:0}
  [h,T,o].forEach(function(x,k){if(c[k])c[k].style.transform='translateY('+(-x*100/11).toFixed(3)+'%)'});e.style.setProperty('--p',v/100);e.classList.toggle('y1',v>=9);e.classList.toggle('y2',v>99);e.setAttribute('aria-valuenow',Math.round(v))}
-function don(){if(done)return;var n=performance.now(),dt=Math.min(.05,(n-son)/1000);son=n;if(!b0)b0=n;if(!az&&n-b0<1750){requestAnimationFrame(don);return}/* 인사하는 동안 숫자는 0. 불러오기는 뒤에서 계속 */var tam=hz&&f,g=tam?100:hedef;
+function don(){if(done)return;var n=performance.now(),dt=Math.min(.05,(n-son)/1000);son=n;if(!b0)b0=n;if(!az&&!kisa&&n-b0<1750){requestAnimationFrame(don);return}/* 인사하는 동안 숫자는 0. 불러오기는 뒤에서 계속 */var tam=hz&&f,g=tam?100:hedef;
  /* hedefe yumuşak yaklaş; beklerken de çok yavaş ilerle, hiç durmasın */
- if(v<g)v=Math.min(g,v+Math.min(az?1e4:135,Math.max((g-v)*(tam?7:3.2),tam?70:9))*dt);else if(!tam&&v<97)v+=1.1*dt;
+ if(v<g)v=Math.min(g,v+Math.min(az?1e4:kisa?260:135,Math.max((g-v)*(tam?7:3.2),tam?(kisa?150:70):9))*dt);else if(!tam&&v<97)v+=1.1*dt;
  yaz();if(v>=100){done=1;setTimeout(function(){var e=document.getElementById('intro');INTRO_SKY(SM);if(e)e.classList.add('rdy')},az?0:160);return}
  if(n-t0>25000&&!s){done=1;var e=E(),ko=0;try{ko=JSON.parse(localStorage.getItem('deongeoriForestTR2')||'{}').lang==='ko'}catch(x){}if(e){e.classList.add('hata');e.querySelector('p').textContent=ko?'연결이 느려요. 눌러서 다시 열기':'Bağlantı yavaş. Yeniden açmak için dokun';document.getElementById('intro').addEventListener('click',function(){if(!s)location.reload()})}return}
  requestAnimationFrame(don)}
@@ -1666,36 +1669,36 @@ setTimeout(function(){f=1},2500)})();</script>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=598"></script>
-<script src="config.js?v=598"></script>
-<script src="char.js?v=598"></script>
-<script src="data/a12.js?v=598"></script>
-<script src="data/b11.js?v=598"></script>
-<script src="data/b12.js?v=598"></script>
-<script src="data/b21.js?v=598"></script>
-<script src="data/b22.js?v=598"></script>
-<script src="data/c12.js?v=598"></script>
-<script src="data/topik1.js?v=598"></script>
-<script src="data/topik2.js?v=598"></script>
-<script src="data/hanja.js?v=598"></script>
-<script src="data/deyim.js?v=598"></script>
-<script src="data/new_words.js?v=598"></script>
-<script src="data/a0.js?v=598"></script>
-<script src="data/daily.js?v=598"></script>
-<script src="data/nouns.js?v=598"></script>
-<script src="kedi.js?v=598"></script>
-<script src="scenes.js?v=598"></script>
-<script src="manzara.js?v=598"></script>
-<script src="cizgi.js?v=598"></script>
-<script src="pencil.js?v=598"></script>
-<script src="evrim.js?v=598"></script>
-<script src="ucus.js?v=598"></script>
-<script src="ads.js?v=598"></script>
-<script src="prem.js?v=598"></script>
-<script src="sula.js?v=598"></script>
-<script src="hava.js?v=598"></script>
-<script src="logo.js?v=598"></script>
-<script src="app.js?v=598"></script>
+<script src="icons.js?v=599"></script>
+<script src="config.js?v=599"></script>
+<script src="char.js?v=599"></script>
+<script src="data/a12.js?v=599"></script>
+<script src="data/b11.js?v=599"></script>
+<script src="data/b12.js?v=599"></script>
+<script src="data/b21.js?v=599"></script>
+<script src="data/b22.js?v=599"></script>
+<script src="data/c12.js?v=599"></script>
+<script src="data/topik1.js?v=599"></script>
+<script src="data/topik2.js?v=599"></script>
+<script src="data/hanja.js?v=599"></script>
+<script src="data/deyim.js?v=599"></script>
+<script src="data/new_words.js?v=599"></script>
+<script src="data/a0.js?v=599"></script>
+<script src="data/daily.js?v=599"></script>
+<script src="data/nouns.js?v=599"></script>
+<script src="kedi.js?v=599"></script>
+<script src="scenes.js?v=599"></script>
+<script src="manzara.js?v=599"></script>
+<script src="cizgi.js?v=599"></script>
+<script src="pencil.js?v=599"></script>
+<script src="evrim.js?v=599"></script>
+<script src="ucus.js?v=599"></script>
+<script src="ads.js?v=599"></script>
+<script src="prem.js?v=599"></script>
+<script src="sula.js?v=599"></script>
+<script src="hava.js?v=599"></script>
+<script src="logo.js?v=599"></script>
+<script src="app.js?v=599"></script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

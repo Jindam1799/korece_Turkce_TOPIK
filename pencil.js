@@ -77,9 +77,11 @@ function scan(root){if(root.nodeType===1&&root.ownerSVGElement&&root.localName!=
  for(const s of L){if(done.has(s)||s===meas||s.closest('.ei')||!inZone(s))continue;if(s.parentNode&&s.parentNode.closest&&s.parentNode.closest('svg')&&s.parentNode.closest('svg')!==s){if(todo(s)){done.add(s);walk(s,s)}continue}
   if(s.classList.contains('istsvg')||s.querySelector('.pcbg')){done.add(s);const t=[...s.querySelectorAll('.pp,.plant-body,.pccat,.ferry2,.cloud,.cloudrun')];t.forEach(g=>{if(!g.closest('svg svg')||g.closest('svg')===s)walk(g,s)});continue}
   if(todo(s)){done.add(s);walk(s,s)}}}
-let q=[],busy=0;function later(n){q.push(n);if(!busy){busy=1;requestAnimationFrame(()=>{busy=0;const z=q;q=[];z.forEach(n=>{try{if(n.isConnected)scan(n)}catch(e){}})})}}
+let q=[],busy=0;/* 시작 화면을 준비하는 동안에는 쉬고(느린 휴대폰에서 1초쯤 걸림), "눌러서 시작"이 나온 뒤에 그림 */
+const bos=()=>{const i=document.getElementById('intro');return !i||i.classList.contains('out')||i.classList.contains('rdy')&&(i.dataset.pc?Date.now()-i.dataset.pc>900:(i.dataset.pc=Date.now(),false))};
+function later(n){q.push(n);if(!busy){busy=1;const f=()=>{if(!bos()){setTimeout(f,150);return}requestAnimationFrame(()=>{busy=0;const z=q;q=[];z.forEach(n=>{try{if(n.isConnected)scan(n)}catch(e){}})})};f()}}
 
 window.PC={bake,hatch,scan,on:true};
-const go=()=>{scan(document.body);new MutationObserver(ms=>{for(const m of ms)if(m.type==='attributes'&&!m.target.hidden)later(m.target)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.localName!=='image')later(n.ownerSVGElement&&!n.isConnected?document.body:n)}).observe(document.body,{childList:true,subtree:true})};
+const go=()=>{later(document.body);new MutationObserver(ms=>{for(const m of ms)if(m.type==='attributes'&&!m.target.hidden)later(m.target)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.localName!=='image')later(n.ownerSVGElement&&!n.isConnected?document.body:n)}).observe(document.body,{childList:true,subtree:true})};
 if(document.body)go();else addEventListener('DOMContentLoaded',go);
 })();
