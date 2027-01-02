@@ -1,5 +1,5 @@
 /* 덩어리숲 · çevrimdışı önbellek. Yeni sürüm yayınlarken VERSION'ı değiştirin. */
-const VERSION='deongeori-v609';
+const VERSION='deongeori-v610';
 const FILES=['./','index.html','app.js','gece.js','sula.js','kedi.js','manzara.js','cizgi.js','hava.js','evrim.js','ucus.js','icons.js','data/a0.js','char.js','config.js','cloud.js','manifest.webmanifest','icons/icon-192.png','logo.js','topik.js','seviye.js','icons/icon-512.png','og-image.png','scenes.js','pencil.js','ads.js','prem.js','fonts/deongi-title.woff','fonts/lora-italic.woff','fonts/nunito-latin.woff2','fonts/nunito-latin-ext.woff2','fonts/nunito-tr.woff2','fonts/intro-kr.woff2','sfx/flip.wav',
  'data/a12.js','data/b11.js','data/b12.js','data/b21.js','data/b22.js','data/c12.js','data/hanja.js','data/deyim.js','data/topik2.js','data/topik1.js','data/new_words.js','data/daily.js','data/nouns.js'];
 // 앱 본체(FILES)는 저장해 둔 것을 바로 엶. 새 버전은 이 파일(sw.js)이 바뀐 것을 브라우저가 알아채고 뒤에서 통째로 받음.
