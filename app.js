@@ -3531,9 +3531,9 @@ const ONB=(()=>{
    '<ellipse cx="80" cy="105" rx="70" ry="5" fill="#1d2a44" opacity=".18"/>'),
   PP(['<g><path d="M36 66H124V98Q124 108 114 108H46Q36 108 36 98Z" fill="#8cc4ec"/><path d="M36 66H46V98Q46 105 50 108H46Q36 108 36 98Z" fill="#6aabd9"/><rect x="33" y="60" width="94" height="9" rx="4.500" fill="#b5daf3"/></g>',
    '<g><rect x="50" y="75" width="60" height="25" rx="8" fill="#fff"/><text x="80" y="93" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#0b4da2">KREM</text></g>',
-   '<g><path d="M38 62Q32 46 52 45H108Q128 46 122 62Z" fill="#fff6e4"/><path d="M38 62Q36 55 42 50Q52 60 80 59T118 50Q124 55 122 62Z" fill="#ecd9b6"/></g>',
-   '<g><path d="M52 48Q46 33 62 32H98Q114 33 108 48Q96 54 80 54T52 48Z" fill="#fffaf0"/><path d="M52 48Q50 42 54 38Q62 46 80 45.500T106 38Q110 43 108 48Q96 54 80 54T52 48Z" fill="#efdfc0"/></g>',
-   '<g><path d="M64 35Q58 24 72 22Q82 20 80 7Q98 14 97 26Q97 31 96 35Q88 39 80 39T64 35Z" fill="#fffdf7"/><path d="M64 35Q62 31 64 28Q74 33 84 28Q94 22 90 12Q98 17 97 26Q97 31 96 35Q88 39 80 39T64 35Z" fill="#f1e3c7"/></g>'],
+   '<g><path d="M38 62Q32 46 52 45H108Q128 46 122 62Z" fill="#fff6e4" stroke="#dcc697" stroke-width="1.600" stroke-linejoin="round"/><path d="M38 62Q36 55 42 50Q52 60 80 59T118 50Q124 55 122 62Z" fill="#ecd9b6"/></g>',
+   '<g><path d="M52 48Q46 33 62 32H98Q114 33 108 48Q96 54 80 54T52 48Z" fill="#fffaf0" stroke="#dcc697" stroke-width="1.600" stroke-linejoin="round"/><path d="M52 48Q50 42 54 38Q62 46 80 45.500T106 38Q110 43 108 48Q96 54 80 54T52 48Z" fill="#efdfc0"/></g>',
+   '<g><path d="M64 35Q58 24 72 22Q82 20 80 7Q98 14 97 26Q97 31 96 35Q88 39 80 39T64 35Z" fill="#fffdf7" stroke="#dcc697" stroke-width="1.600" stroke-linejoin="round"/><path d="M64 35Q62 31 64 28Q74 33 84 28Q94 22 90 12Q98 17 97 26Q97 31 96 35Q88 39 80 39T64 35Z" fill="#f1e3c7"/></g>'],
    '<ellipse cx="80" cy="110" rx="52" ry="5" fill="#1d2a44" opacity=".16"/>')];
  const AB=[['ㅍ','p','프'],['ㅣ','i','이'],['ㅈ','c','즈'],['ㅏ','a','아'],['ㅌ','t','트'],['ㅐ','e','애'],['ㄱ','k','그'],['ㅅ','s','스'],['ㅋ','k','크'],['ㅡ','ı','으'],['ㄹ','r','르'],['ㅁ','m','므']];
  const CH=[{k:'스키',r:'sı·ki',a:'ski (kayak)',o:['ski (kayak)','sigara','sakız']},{k:'스타',r:'sı·ta',a:'star (yıldız, ünlü)',o:['star (yıldız, ünlü)','saat','sıra']},{k:'크리스마스',r:'kı·ri·sı·ma·sı',a:'Christmas (Noel)',o:['Christmas (Noel)','kristal','kırmızı']}];
