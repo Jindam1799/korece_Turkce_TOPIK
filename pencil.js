@@ -78,7 +78,7 @@ function scan(root){if(root.nodeType===1&&root.ownerSVGElement&&root.localName!=
   if(s.classList.contains('istsvg')||s.querySelector('.pcbg')){done.add(s);const t=[...s.querySelectorAll('.pp,.plant-body,.pccat,.ferry2,.cloud,.cloudrun')];t.forEach(g=>{if(!g.closest('svg svg')||g.closest('svg')===s)walk(g,s)});continue}
   if(todo(s)){done.add(s);walk(s,s)}}}
 let q=[],busy=0;/* 시작 화면을 준비하는 동안에는 쉬고(느린 휴대폰에서 1초쯤 걸림), "눌러서 시작"이 나온 뒤에 그림 */
-const bos=()=>{const i=document.getElementById('intro');return !i||i.classList.contains('out')||i.classList.contains('rdy')&&(i.dataset.pc?Date.now()-i.dataset.pc>900:(i.dataset.pc=Date.now(),false))};
+const bos=()=>{const i=document.getElementById('intro');/* 첫 화면이 app.js 보다 먼저 열리므로 앱 준비(UYG)까지 기다림 */if(i&&window.ILK&&!window.UYG)return false;return !i||i.classList.contains('out')||i.classList.contains('rdy')&&(i.dataset.pc?Date.now()-i.dataset.pc>900:(i.dataset.pc=Date.now(),false))};
 function later(n){q.push(n);if(!busy){busy=1;const f=()=>{if(!bos()){setTimeout(f,150);return}requestAnimationFrame(()=>{busy=0;const z=q;q=[];z.forEach(n=>{try{if(n.isConnected)scan(n)}catch(e){}})})};f()}}
 
 window.PC={bake,hatch,scan,on:true};

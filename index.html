@@ -42,9 +42,8 @@ setTimeout(function(){d.style.visibility=''},2500)})();</script>
 <link rel="preconnect" href="https://translate.google.com">
 <link rel="dns-prefetch" href="https://translate.google.com">
 <link rel="preload" href="fonts/deongi-title.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="fonts/lora-italic.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-tr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/intro-kr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -791,7 +790,8 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .a2hs .primary{margin-top:6px;min-height:44px;font-size:15px}
 .fb-note{background:#fbf3df;border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0 0;line-height:1.5}
 @font-face{font-family:Nunito;src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Nunito;src:url(fonts/nunito-latin-ext.woff2) format("woff2");font-weight:200 1000;font-display:block;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* 튀르키예어 글자(ğ Ğ İ ş Ş)만 따로: 첫 화면에서 36KB 대신 3KB */@font-face{font-family:Nunito;src:url(fonts/nunito-tr.woff2) format("woff2");font-weight:200 1000;font-display:block;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-ext.woff2) format("woff2");font-weight:200 1000;font-display:block;unicode-range:U+0100-011D,U+0120-012F,U+0132-0151,U+0154-015D,U+0160-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Intro KR";src:url(fonts/intro-kr.woff2) format("woff2");font-weight:200 900;font-display:block}
 @font-face{font-family:"Deongi Title";src:url(fonts/deongi-title.woff) format("woff");font-weight:900;font-display:block}
 @font-face{font-family:"Lora";src:url(fonts/lora-italic.woff) format("woff");font-style:italic;font-weight:400 700;font-display:block}
@@ -816,7 +816,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .imascot svg{width:100%;height:100%;overflow:visible}.imascot{z-index:2}
 .ipress{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);white-space:nowrap;z-index:3;margin:0;font:900 17px/1 Nunito,sans-serif;color:#fff;background:#1f5fb0;border:3px solid #1b1736;border-radius:99px;padding:14px 26px;box-shadow:0 5px 0 #1b1736;animation:iBlink 1.3s ease-in-out infinite}
 @media(max-height:700px){.intro{padding-top:calc(6px + env(safe-area-inset-top))}.ihead{padding-top:14px}.intro h1{width:min(46vw,185px)}.irib{font-size:17px}.irib b,.irib em{padding-top:9px;padding-bottom:9px}.isub{margin-top:9px}.itag{font-size:12px;margin-top:13px}.ipress{top:56%;font-size:15.5px;padding:12px 22px}.imascot{width:min(36vw,140px)}}
-.intro.rdy .ipress{animation:iPin .4s .3s ease-out both,iBlink 1.3s .9s ease-in-out infinite}@keyframes iPin{from{opacity:0}to{opacity:1}}
+/* 첫 화면이 열릴 때까지 뒤에 가려진 홈은 그리지 않음(느린 휴대폰에서 숫자가 느려지지 않게). 자리는 그대로 재어짐 */.intro:not(.rdy):not(.out)~#home{visibility:hidden}.intro.rdy .ipress.bek,.intro.rdy .ipress.hat{animation:none;opacity:1}.ipress.hat{white-space:normal;width:min(80vw,290px);box-sizing:border-box;text-align:center;line-height:1.35;border-radius:24px}.ipress.bek{display:flex;gap:9px;padding:16px 30px}.ipress.bek i{width:10px;height:10px;border-radius:50%;background:#fff;animation:iNokta .9s ease-in-out infinite}.ipress.bek i:nth-child(2){animation-delay:.15s}.ipress.bek i:nth-child(3){animation-delay:.3s}@keyframes iNokta{0%,60%,100%{transform:none;opacity:.55}30%{transform:translateY(-6px);opacity:1}}.intro.rdy .ipress{animation:iPin .4s .3s ease-out both,iBlink 1.3s .9s ease-in-out infinite}@keyframes iPin{from{opacity:0}to{opacity:1}}
 @keyframes iBlink{0%,100%{opacity:1}50%{opacity:.15}}
 .iscene .gull{animation:iGull 11s ease-in-out infinite}.iscene .gw,.stbg .gw{animation:iFlap .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes iGull{0%,100%{transform:translate(-20px,6px)}50%{transform:translate(26px,-10px)}}
@@ -1255,7 +1255,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 #tabMore .mlist .mitem{flex:1 1 auto;min-height:50px;max-height:68px;padding:4px 12px}
 @media(max-height:700px){#tabMore .mitem small{display:none}#tabMore .mlist,#tabMore{gap:4px}#tabMore .mlist .mitem{min-height:44px;padding:2px 12px}#tabMore .mitem .mi{width:34px;height:34px}#tabLearn .mitem{min-height:60px;padding:6px 12px}#tabLearn,#tabLearn .mlist{gap:6px}#tabLearn .hsub{margin:0 2px}}
 </style>
-<script src="gece.js?v=599"></script>
+<script src="gece.js?v=600"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1265,14 +1265,14 @@ window.INTRO_SKY=function(m){var x=c[m]||c.day,d=document.documentElement;d.styl
 window.INTRO_END=function(){var d=document.documentElement;d.style.background='';document.body.style.background='';document.getElementById('topcap').style.background='';GECE.bar('#ffffff')};
 INTRO_SKY('yuk');
 /* 0'dan 100'e sayaç: gerçek yüklemeyi izler (dosyalar + yazı tipleri + sahne); 100 olunca giriş ekranı açılır */
-var W={'app.js':34,'char.js':6,'a12.js':7,'c12.js':8,'scenes.js':5},hedef=2,v=0,f=0,s=0,hz=0,done=0,b0=0,t0=performance.now(),son=t0,kisa=0,az=matchMedia('(prefers-reduced-motion:reduce)').matches,E=function(){return document.getElementById('iSay')};
+var W={'scenes.js':12,'manzara.js':34,'char.js':18,'app.js':20},hedef=2,v=0,f=0,s=0,hz=0,done=0,b0=0,t0=performance.now(),son=t0,kisa=0,az=matchMedia('(prefers-reduced-motion:reduce)').matches,E=function(){return document.getElementById('iSay')};
 /* 덩이의 "안녕!" 인사는 하루에 한 번. 같은 날 다시 열면 숫자부터 바로 */
 try{var bg=new Date().toDateString();kisa=localStorage.getItem('dgSelam')===bg;localStorage.setItem('dgSelam',bg)}catch(x){}if(kisa)document.documentElement.classList.add('dgkisa');
 function ekle(n){hedef=Math.min(94,hedef+n)}
 document.addEventListener('load',function(e){var x=e.target;if(x&&x.tagName==='SCRIPT'&&x.src&&!done){var n=x.src.split('/').pop().split('?')[0];ekle(W[n]||1.4)}},true);
 function yaz(){var e=E();if(!e)return;var o=v%10,t=v/10%10,T=Math.floor(t)+Math.max(0,o-9),h=v>99?v-99:0,c=e.querySelectorAll('.isk i');if(az){o=Math.floor(v)%10;T=Math.floor(v/10)%10;h=v>=100?1:0}
  [h,T,o].forEach(function(x,k){if(c[k])c[k].style.transform='translateY('+(-x*100/11).toFixed(3)+'%)'});e.style.setProperty('--p',v/100);e.classList.toggle('y1',v>=9);e.classList.toggle('y2',v>99);e.setAttribute('aria-valuenow',Math.round(v))}
-function don(){if(done)return;var n=performance.now(),dt=Math.min(.05,(n-son)/1000);son=n;if(!b0)b0=n;if(!az&&!kisa&&n-b0<1750){requestAnimationFrame(don);return}/* 인사하는 동안 숫자는 0. 불러오기는 뒤에서 계속 */var tam=hz&&f,g=tam?100:hedef;
+function don(){if(done)return;var n=performance.now(),dt=Math.min(.12,(n-son)/1000);son=n;if(!b0)b0=n;if(!az&&!kisa&&n-b0<1750){requestAnimationFrame(don);return}/* 인사하는 동안 숫자는 0. 불러오기는 뒤에서 계속 */var tam=hz&&f,g=tam?100:hedef;
  /* hedefe yumuşak yaklaş; beklerken de çok yavaş ilerle, hiç durmasın */
  if(v<g)v=Math.min(g,v+Math.min(az?1e4:kisa?260:135,Math.max((g-v)*(tam?7:3.2),tam?(kisa?150:70):9))*dt);else if(!tam&&v<97)v+=1.1*dt;
  yaz();if(v>=100){done=1;setTimeout(function(){var e=document.getElementById('intro');INTRO_SKY(SM);if(e)e.classList.add('rdy')},az?0:160);return}
@@ -1281,7 +1281,7 @@ function don(){if(done)return;var n=performance.now(),dt=Math.min(.05,(n-son)/10
 requestAnimationFrame(don);
 /* sahne %1 görünürlükle önceden çizilir; böylece açıldığında boş ekran görünmez */
 window.INTRO_SCENE=function(m){SM=m;s=1;hedef=96;var e=document.getElementById('iScene');if(e)e.style.opacity='.01';requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){if(e)e.style.opacity='';hz=1;if(document.getElementById('intro'))document.getElementById('intro').classList.add('cz')},60)})});if(done){var i=document.getElementById('intro');INTRO_SKY(SM);if(i)i.classList.add('rdy')}};
-var F=document.fonts;(F&&F.load?Promise.all(['900 90px "Deongi Title"','italic 700 20px Lora','800 16px Nunito','900 14px "Intro KR"'].map(function(x){return F.load(x,x.indexOf('Title')>0?'덩이':x.indexOf('KR')>0?'한글漢字':'Korece Öğren ışŞ').then(function(){ekle(3)})})):Promise.resolve()).catch(function(){}).then(function(){f=1});
+var F=document.fonts;(F&&F.load?Promise.all(['900 90px "Deongi Title"','800 16px Nunito','900 14px "Intro KR"'].map(function(x){return F.load(x,x.indexOf('Title')>0?'덩이':x.indexOf('KR')>0?'한글漢字':'Korece Öğren ışŞ').then(function(){ekle(3)})})):Promise.resolve()).catch(function(){}).then(function(){f=1});
 setTimeout(function(){f=1},2500)})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
@@ -1669,36 +1669,34 @@ setTimeout(function(){f=1},2500)})();</script>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=599"></script>
-<script src="config.js?v=599"></script>
-<script src="char.js?v=599"></script>
-<script src="data/a12.js?v=599"></script>
-<script src="data/b11.js?v=599"></script>
-<script src="data/b12.js?v=599"></script>
-<script src="data/b21.js?v=599"></script>
-<script src="data/b22.js?v=599"></script>
-<script src="data/c12.js?v=599"></script>
-<script src="data/topik1.js?v=599"></script>
-<script src="data/topik2.js?v=599"></script>
-<script src="data/hanja.js?v=599"></script>
-<script src="data/deyim.js?v=599"></script>
-<script src="data/new_words.js?v=599"></script>
-<script src="data/a0.js?v=599"></script>
-<script src="data/daily.js?v=599"></script>
-<script src="data/nouns.js?v=599"></script>
-<script src="kedi.js?v=599"></script>
-<script src="scenes.js?v=599"></script>
-<script src="manzara.js?v=599"></script>
-<script src="cizgi.js?v=599"></script>
-<script src="pencil.js?v=599"></script>
-<script src="evrim.js?v=599"></script>
-<script src="ucus.js?v=599"></script>
-<script src="ads.js?v=599"></script>
-<script src="prem.js?v=599"></script>
-<script src="sula.js?v=599"></script>
-<script src="hava.js?v=599"></script>
-<script src="logo.js?v=599"></script>
-<script src="app.js?v=599"></script>
+<!-- 첫 화면에 꼭 필요한 파일만 먼저. 단어 자료와 app.js 는 그다음(첫 화면을 보는 동안 뒤에서 받음) -->
+<script src="kedi.js?v=600"></script>
+<script src="scenes.js?v=600"></script>
+<script src="manzara.js?v=600"></script>
+<script src="char.js?v=600"></script>
+<script src="logo.js?v=600"></script>
+<script>/* 풍경과 덩이를 app.js 보다 먼저 그림. 여기서 실패하면 app.js 가 예전처럼 그림(app.js 의 ILK) */
+(function(){var d=document,I=d.getElementById('intro'),P=d.getElementById('iPress'),tik=0,hata=0;
+try{var C=FOREST_CHAR,b=d.getElementById('iScene'),g,k,x,y,v,m,li,ci;b.innerHTML=DSC.turkiye('auto');DSC.istFit(b);
+ /* 콧수염: app.js 의 withStache, stache 와 같은 계산 */
+ C.setProfile({routes:{},branches:{}});v=C.creatureSVG('tree',null,1,undefined,false,null);g=C.plantGeometry('tree',null,1,null);x=g.face[0];y=g.face[1];k=g.form?(g.form.fs||1):1;
+ m=function(s){var X=function(q){return x+s*q*1.15*k},Y=function(q){return y+(q+2)*k};return'M'+X(0)+' '+Y(5)+'C'+X(5)+' '+Y(1)+' '+X(13)+' '+Y(1)+' '+X(19)+' '+Y(5)+'C'+X(23)+' '+Y(8)+' '+X(27)+' '+Y(8)+' '+X(29)+' '+Y(3)+'C'+X(31)+' '+Y(9)+' '+X(27)+' '+Y(15)+' '+X(19)+' '+Y(14)+'C'+X(12)+' '+Y(13)+' '+X(5)+' '+Y(11)+' '+X(0)+' '+Y(10)+'Z'};
+ var A='<g class="expression-normal">',B='<g class="stache"><path d="'+m(-1)+m(1)+'" fill="#3a2a1f" stroke="#2a1d14" stroke-width="'+.8*k+'" stroke-linejoin="round"/><path d="M'+(x-17*k)+' '+(y+7.5*k)+'Q'+(x-9*k)+' '+(y+5.5*k)+' '+(x-2*k)+' '+(y+8*k)+'M'+(x+17*k)+' '+(y+7.5*k)+'Q'+(x+9*k)+' '+(y+5.5*k)+' '+(x+2*k)+' '+(y+8*k)+'" fill="none" stroke="#6b5140" stroke-width="'+1.2*k+'" stroke-linecap="round" opacity=".8"/></g>',
+ o=v.replace(A,A+'<path class="smouth" d="M'+(x-4*k)+' '+(y+14*k)+'Q'+x+' '+(y+18*k)+' '+(x+4*k)+' '+(y+14*k)+'" stroke="#38442d" stroke-width="'+2*k+'" fill="none" stroke-linecap="round"/>');
+ li=o.indexOf('class="expression-land"');ci=li<0?-1:o.indexOf('</g>',li);v=ci<0?v.replace(A,B+A):o.slice(0,ci+4)+B+o.slice(ci+4);
+ d.getElementById('iMascot').innerHTML=v;window.ILK=v;INTRO_SCENE(DSC.istMode())}catch(e){window.ILK=0}
+/* app.js 가 오기 전에 눌렀으면 점 세 개를 보이고 기다렸다가 저절로 들어감(app.js 끝의 ILK_HAZIR) */
+function yavas(){if(window.UYG||!tik)return;hata=1;var ko=0;try{ko=JSON.parse(localStorage.getItem('deongeoriForestTR2')||'{}').lang==='ko'}catch(x){}P.classList.remove('bek');P.classList.add('hat');P.textContent=ko?'연결이 느려요. 눌러서 다시 열기':'Bağlantı yavaş. Yeniden açmak için dokun'}
+function bas(e){if(window.UYG||!I.classList.contains('rdy'))return;if(hata){location.reload();return}if(tik)return;tik=1;I.setAttribute('aria-busy','true');P.classList.add('bek');P.innerHTML='<i></i><i></i><i></i>';if(dusen)yavas();else setTimeout(yavas,25000)}
+var dusen=0;d.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/app\.js/.test(t.src)){dusen=1;yavas()}},true);
+I.addEventListener('click',bas);d.addEventListener('keydown',function(e){if(!window.UYG&&(e.key==='Enter'||e.key===' '))bas()});
+window.ILK_HAZIR=function(gir){window.UYG=1;if(tik)gir()}})();</script>
+<script>/* 나머지: 첫 화면을 그린 다음에 받기 시작. 적힌 차례대로 실행됨(app.js 가 마지막). 새 파일은 app.js 앞에 더함 */
+["icons.js?v=600","config.js?v=600","data/a12.js?v=600","data/b11.js?v=600","data/b12.js?v=600",
+ "data/b21.js?v=600","data/b22.js?v=600","data/c12.js?v=600","data/topik1.js?v=600","data/topik2.js?v=600",
+ "data/hanja.js?v=600","data/deyim.js?v=600","data/new_words.js?v=600","data/a0.js?v=600","data/daily.js?v=600",
+ "data/nouns.js?v=600","cizgi.js?v=600","pencil.js?v=600","evrim.js?v=600","ucus.js?v=600",
+ "ads.js?v=600","prem.js?v=600","sula.js?v=600","hava.js?v=600","app.js?v=600"].forEach(function(u){var x=document.createElement("script");x.src=u;x.async=false;document.body.appendChild(x)})</script>
 <script data-goatcounter="https://korece.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
