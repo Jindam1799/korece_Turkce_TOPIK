@@ -652,7 +652,7 @@ const HSUB={words:'learn',write:'learn'},SPEC=['SOKDAM','GWAN','SAJA','ONO','HAN
 // ---------- TOPIK sekmesi (topik.js) ----------
 let TK_DN=(()=>{try{const m=location.search.match(/[?&]topik=([01])/);if(m)localStorage.setItem('dgTopikTest',m[1]);return localStorage.getItem('dgTopikTest')==='1'}catch(e){return false}})();const TK_OK=()=>TK_DN||!!(window.SITE_CONFIG&&SITE_CONFIG.topikLive);// TK_DN: 이 기기만 시험 모드 (?topik=1 또는 '준비 중'을 7번 누름)
 let tkL=null,TKA='';function tkYuk(){return tkL||(tkL=new Promise((ok,no)=>{const kur=()=>{TOPIK.kur({duz:(window.SITE_CONFIG&&SITE_CONFIG.topikUrl)||'',S:()=>S,save,gain,ko:()=>S.lang==='ko',acik:()=>TK_OK(),sacik:()=>TK_DN||!!(window.SITE_CONFIG&&SITE_CONFIG.seviyeLive),surum:BUILD,dene:()=>{TK_DN=!TK_DN;try{localStorage.setItem('dgTopikTest',TK_DN?'1':'0')}catch(e){}},show,calisti:()=>studied(1),
- sfx:k=>{try{BGM.sfx(k)}catch(e){}},sus:()=>{try{AZ.stop();speechSynthesis.cancel()}catch(e){}},ac:u=>window.open(u,'_blank','noopener'),gram:GR_ACIK?grBagla:null,ev:()=>{HTAB='topik';show('home');renderHome()},bitti:()=>{played=true;try{gcEv('tr/topik/1')}catch(e){}}});ok()};
+ sfx:k=>{try{BGM.sfx(k)}catch(e){}},sus:()=>{try{AZ.stop();speechSynthesis.cancel()}catch(e){}},ac:u=>window.open(u,'_blank','noopener'),gram:GR_ACIK?grBagla:null,ev:()=>{HTAB='topik';show('home');renderHome()},say:(p,t)=>gcEv('tr/'+p,t),bitti:()=>{played=true;try{gcEv('tr/topik/1')}catch(e){}}});ok()};
  if(window.TOPIK)return kur();const x=document.createElement('script');x.src='topik.js?v='+BUILD;x.onload=kur;x.onerror=()=>{tkL=null;no()};document.head.appendChild(x)}))}
 function setTab(t){if(t==='gram'){TKA='gram';t='topik'}/* 문법은 TOPIK 탭 안에만 */$('home').classList.toggle('tam',t==='home');if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerB()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
@@ -1446,7 +1446,10 @@ function cardAnswer(knew){
 
 $('cQuit').onclick=()=>{if(deck.i)finishCards();else{deck=null;show('home');renderHome()}};
 // GoatCounter: bitirilen oyunları say (çerez yok, kişisel veri yok)
-function gcEv(p){try{const g=window.goatcounter;if(g&&g.count)g.count({path:p,title:p,event:true})}catch(e){}}
+// t: 통계 화면에 보이는 이름. 세는 파일이 아직 안 왔으면 5초 뒤에 다시(여섯 번까지)
+function gcEv(p,t,n=0){try{const g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:true});else if(n<6)setTimeout(()=>gcEv(p,t,n+1),5000)}catch(e){}}
+// 게임을 연 수와 끝까지 한 수. 하루에 한 번 하는 게임은 아직 안 끝냈을 때 연 것만
+function gcOy(k,son){gcEv('tr/oyun/'+k+(son?'/bitti':'/ac'),'게임 '+(son?'끝':'열기')+' · '+{cat:'지붕 고양이',balon:'풍선 탄 덩이',jump:'덩이점프',nerede:'덩이는 어디에',kkot:'덩이꽃',soru:'오늘의 문제'}[k])}
 function finishCards(){played=true;save();if(!deck.unit||deck.done||deck.i>=15)try{ONB.onFinish()}catch(e){}gcEv('tr/kart/'+S.lv);show('result');renderResult();adAfter()}
 // kartı basılı tutup kaydır: sağa = biliyorum, sola = bilmiyorum
 {const dg=$('cDrag');let st=null,moved=false;
@@ -1823,7 +1826,7 @@ function crOrient(){const r=$('crRot');if(!r||!CR.on)return;const p=crPortrait()
   // dikey başlatıldıysa: yan çevrilince dünyayı yatay ekrana göre sıfırdan kur (dar çatıdan düşmesin)
   setTimeout(()=>{CR.resuming=false;if(!CR.on||crPortrait()){return}CR.rotP=false;crSize();if(fresh)crReset();CR.run=true;CR.cd=3;CR.last=performance.now();crMus(true)},180)}}
 setTimeout(()=>window.requestIdleCallback?requestIdleCallback(crImg,{timeout:1500}):crImg(),1200);
-function crOpen(){crLand();show('catrun');CR.on=true;crRot90();CR.ws=crWords();crSize();crReset();crOverlay('start');crLoop0();setTimeout(crOrient,50)}
+function crOpen(){gcOy('cat');crLand();show('catrun');CR.on=true;crRot90();CR.ws=crWords();crSize();crReset();crOverlay('start');crLoop0();setTimeout(crOrient,50)}
 function crSize(){const cv=$('crCv'),r={width:cv.parentNode.clientWidth,height:cv.parentNode.clientHeight},d=Math.min(2,devicePixelRatio||1);if(r.width<50||r.height<50)return;const oW=CR.W,oH=CR.H,oS=CR.sc;CR.W=r.width;CR.H=r.height;if(oW===CR.W&&oH===CR.H&&CR.g2)return;cv.width=CR.W*d;cv.height=CR.H*d;cv.style.width='100%';cv.style.height='100%';CR.g2=cv.getContext('2d');CR.g2.setTransform(d,0,0,d,0,0);CR.far=null;CR.bgSky=null;CR.sc=Math.min(1.4,Math.max(.5,CR.H/620));
  // boyut değişince (döndürme, tam ekran) dünyayı yeni yüksekliğe uydur
  if(oH&&CR.roofs&&CR.roofs.length&&oH!==CR.H){const k=CR.H/oH,ks=CR.sc/(oS||CR.sc);CR.roofs.forEach(q=>{q.y*=k});const c=CR.cat;if(c){c.y*=k;c.vy*=k;c.x=CR.W*.28}CR.g=1900*CR.sc;CR.jv=Math.sqrt(2*CR.g*CR.H*.25);CR.cam*=1;CR.pfx=[]}}
@@ -1852,7 +1855,7 @@ function crMinW(gap){const air=2*CR.jv/CR.g;return CR.v*1.15*air*1.05-gap+40*CR.
 function crJump(){if(!CR.run||CR.over||CR.quiz&&!CR.quiz.done)return;CR.buf=.13}
 // 손을 빨리 떼도 점프 높이를 줄이지 않아요: 휴대폰에서 짧게 톡 누르면 낮은 점프가 돼 건물 사이에 떨어지던 문제
 function crRelease(){}
-function crEnd(){if(CR.endDone)return;CR.endDone=true;crMus(false);CR.run=false;CR.over=true;$('crQ').hidden=true;const m=Math.floor(CR.cam/(40*CR.sc));
+function crEnd(){if(CR.endDone)return;CR.endDone=true;gcOy('cat',1);crMus(false);CR.run=false;CR.over=true;$('crQ').hidden=true;const m=Math.floor(CR.cam/(40*CR.sc));
  S.cat=S.cat||{};const rec=m>(S.cat.best||0);if(rec)S.cat.best=m;S.cat.n=(S.cat.n||0)+1;save();
  crOverlay('end',{m,rec})}
 function crFree(){if((window.SITE_CONFIG||{}).catDaily===false)return true;const c=S.cat||{};return c.day!==dayNo()}
@@ -2714,6 +2717,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['12.02','2027-01-02',{tr:['Gizlilik politikası yenilendi: hangi oyunun ve TOPIK çalışmasının kaç kez açıldığını isimsiz olarak sayıyoruz'],ko:['개인정보 처리방침을 고쳤어요. 어떤 게임과 TOPIK 연습을 몇 번 열었는지 이름 없이 세요']},601],
  ['12.01','2027-01-02',{tr:['Uygulama ilk kez açılırken başlangıç ekranı çok daha çabuk geliyor'],ko:['앱을 처음 열 때 시작 화면이 훨씬 빨리 나와요']},600],
  ['12.00','2027-01-01',{tr:['Uygulama artık daha hızlı açılıyor. Yeni sürüm arka planda iniyor','İlk rehberde konuşma balonu düğmelerin üstüne gelmiyor','Hangıl’a yeni başlayanlar ana sayfadan doğrudan harflere geçiyor'],ko:['앱이 더 빨리 열려요. 새 버전은 뒤에서 받아요','첫 안내에서 말풍선이 단추를 가리지 않아요','한글을 처음 배우는 사람은 첫 화면에서 바로 글자로 가요']},599],
  ['11.99','2026-12-31',{tr:['Mutlu yıllar! 2 Ocak’a kadar ana sayfada havai fişekler var. Gökyüzüne dokun, orada da patlasın','31 Aralık’ta İstanbul saatiyle gece yarısına 10 saniye kala geri sayım başlıyor'],ko:['새해 복 많이 받으세요! 1월 2일까지 첫 화면에 불꽃놀이가 나와요. 하늘을 누르면 그 자리에서도 터져요','이스탄불 시간으로 12월 31일 자정 10초 전부터 함께 숫자를 세요']},598],
@@ -3843,7 +3847,7 @@ function dqAsk(){const q=DQ.qs[DQ.i];if(!DQ.el){$('dqCount').textContent=fmtDay(
 function dqAnswer(j,review){if(!DQ||DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ.i],ok=q.opts[j].ok;if(!review)try{BGM.sfx(ok?'ok':'no')}catch(e){}
  if(!review&&DQ.el&&!DQ.rec){try{BGM.sfx(ok?'ok':'no')}catch(e){}}
  if(!review&&(!DQ.el||DQ.rec)){DQ.ms+=performance.now()-DQ.t0;DQ.ans.push(ok);try{BGM.sfx(ok?'ok':'no')}catch(e){}
-  if(!dqDone()){S.gq={d:DQ.d,sc:ok?1:0,t:Math.round(DQ.ms/100)/10,r:[ok],j};S.gqn=(S.gqn||0)+1;if(ok)S.gqp=(S.gqp||0)+1;save()}}
+  if(!dqDone()){gcOy('soru',1);S.gq={d:DQ.d,sc:ok?1:0,t:Math.round(DQ.ms/100)/10,r:[ok],j};S.gqn=(S.gqn||0)+1;if(ok)S.gqp=(S.gqp||0)+1;save()}}
  if(DQ.el)$('scRes').classList.add(ok?'dogru':'yanlis');dqBox().querySelectorAll('.answer').forEach((b,k)=>{b.disabled=true;b.classList.add(q.opts[k].ok?'ok':k===j?'no':'dim')});
  const ko=S.lang==='ko';let x='';
  if(q.cat==='prov')x=`<div class="full"><span lang="ko">${esc(q.p.full)}</span><button class="say sm" data-say="${esc(q.p.full)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div>${esc(ko?q.p.ko:q.p.tr)}</div>`+(q.p.eq?`<div class="eq"><b>${L2('Benzer Türk atasözü','비슷한 튀르키예 속담')}</b>${esc(q.p.eq)}</div>`:'');
@@ -3879,7 +3883,7 @@ function dqRes(){const q=DQ.qs[0],kr=['kr','prov','idiom'].includes(q.cat),L=MAN
  try{const s=b.querySelector('.scdeo svg'),x=s.getBBox();if(x.height)s.setAttribute('viewBox',[x.x-3,x.y-3,x.width+6,x.height+6].join(' '));s.setAttribute('preserveAspectRatio','xMidYMax meet')}catch(e){}}
 // 스크롤 없이 한눈에: 넘치면 그림과 글자를 조금 줄임
 function dqSig(){const w=$('scWrap'),p=w.querySelector('.paper');w.classList.remove('sik');const mh=innerHeight*.82;if(p.scrollHeight>mh)w.classList.add('sik')}
-function openScroll(){if(!window.DAILY)return;const done=dqDone(),g=S.gq,d=done?g.d:dayNo();DQ={d,qs:dqBuild(d),i:0,ans:[],ms:0,el:'scBody',rec:!done};if(!DQ.qs.length)return;
+function openScroll(){if(!window.DAILY)return;const done=dqDone(),g=S.gq,d=done?g.d:dayNo();DQ={d,qs:dqBuild(d),i:0,ans:[],ms:0,el:'scBody',rec:!done};if(!DQ.qs.length)return;if(!done)gcOy('soru');
  $('scT').textContent='📜 '+L2("Günün sorusu","오늘의 문제")+' · '+fmtDay(d);
  $('scSub').textContent=done?L2('Bugünkü cevabın: ','오늘 내 답: ')+(g.sc?L2('Doğru ✓','정답 ✓'):L2('Yanlış ✗','오답 ✗'))+L2(' · Tekrar çözebilirsin, kayıt değişmez.',' · 다시 풀어도 기록은 그대로예요.')
   :L2('Herkese aynı soru, günde bir kez. İlk cevabın kaydedilir.','모두에게 같은 문제, 하루 한 번. 첫 답이 기록돼요.');
@@ -3903,7 +3907,7 @@ function hmSave(){S.hm={d:HM.d,got:[...HM.got],bad:HM.bad.slice(),done:HM.done,w
 // kaybedince önce cevabı göstermeden 'reklam izle, bir şans daha' sorulur
 function hmOffer(){try{return !!(HM&&HM.done&&!HM.win&&!HM.cont&&!HM.gu&&window.Ads&&Ads.canReward())}catch(e){return false}}
 function hmDone(){return !!(S.hm&&S.hm.d===dayNo()&&S.hm.done)}
-function hmOpen(){if(!window.NOUNS)return;hmNew();$('cheer').classList.remove('show');show('hman');hmRender();if(!HM.done&&!HM.got.size&&!HM.bad.length&&!S.hmNoHow)hmHow(true)}
+function hmOpen(){if(!window.NOUNS)return;hmNew();if(!HM.done)gcOy('balon');$('cheer').classList.remove('show');show('hman');hmRender();if(!HM.done&&!HM.got.size&&!HM.bad.length&&!S.hmNoHow)hmHow(true)}
 // oyunun nasıl oynandığı: yeni oyun başlarken çıkar, sağ üstteki ? ile yeniden açılır
 function hmHow(on){const p=$('hmHow');if(!on){if(!p.hidden){S.hmNoHow=$('hmNoHow').checked?1:0;save()}p.hidden=true;return}
  const bal=(n,x)=>`<svg viewBox="0 0 ${n*19+4} 34" aria-hidden="true">${HM_COL.slice(0,n).map((c,i)=>i===x?`<g transform="translate(${i*19+11} 14)" stroke="${c}" stroke-width="2.6" stroke-linecap="round"><path d="M-7 0h-2M7 0h2M0-8v-3M0 8v3M-5-5l-2-3M5-5l2-3M-5 5l-2 3M5 5l2 3"/></g>`:`<path d="M${i*19+11} 23v9" stroke="#5b6b85" stroke-width="1.4"/><ellipse cx="${i*19+11}" cy="13" rx="8.4" ry="10.4" fill="${c}" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="${i*19+8}" cy="9" rx="2" ry="3" fill="#fff" opacity=".6"/>`).join('')}</svg>`,
@@ -4048,7 +4052,7 @@ function hmKey(k){if(!HM||HM.done||HM.got.has(k)||HM.bad.includes(k))return;let 
   const sc=document.querySelector('#hman .hmscene');if(sc&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sc.classList.remove('shk');void sc.offsetWidth;sc.classList.add('shk')}}
  const win=[...HM.need].every(x=>HM.got.has(x)),lose=HM.bad.length>=HM_MAX;
  if(win)setTimeout(()=>hmSparkle(true),120);
- if(win||lose){HM.done=true;HM.win=win;if(win){S.hmw=(S.hmw||0)+1}
+ if(win||lose){HM.done=true;HM.win=win;gcOy('balon',1);if(win){S.hmw=(S.hmw||0)+1}
   if(lose&&HMA){HMA.fall=true;HMA.vy=-60}
   const cur=HM;setTimeout(()=>{if(HM!==cur)return;HM.show=true;hmUI()},win?250:1600)}
  hmSave();hmSceneUpdate(pop);hmUI()}
@@ -4092,33 +4096,33 @@ let djOn=false;function djHazir(simdi){if(djOn)return;const c=navigator.connecti
 let djGec=0;function djEnter(){if(djGec||!$('djump').hidden)return;djGec=1;djHazir(1);if(S.music||S.sfx!==false)djYuk().then(()=>DJUMP.uyan()).catch(()=>{});if(window.DJUMP)try{DJUMP.uyan()}catch(e){}try{BGM.hush(true)}catch(e){}try{hmPortal(innerWidth/2,innerHeight/2,'',()=>{djGec=0;djOpen()},'lale',true)}catch(e){djGec=0;djOpen()}}
 function djOpen(){if(!$('djump').hidden)return;$('cheer').classList.remove('show','dq','hm');
  const load=djYuk();
- show('djump');S.dj=S.dj||{};const lv=LEVELS.find(l=>l.id==='TOPIK1')||LEVELS[0],ws=lv.words.filter(w=>w.ko.length<=12&&w.tr.length<=46);
+ show('djump');gcOy('jump');S.dj=S.dj||{};const lv=LEVELS.find(l=>l.id==='TOPIK1')||LEVELS[0],ws=lv.words.filter(w=>w.ko.length<=12&&w.tr.length<=46);
  const back=()=>{show('home');renderHome()};
  load.then(()=>{if($('djump').hidden)return;DJUMP.open({lang:()=>S.lang,esc,words:()=>ws,units:()=>lv.units.map(u=>({key:u.key,n:ws.filter(w=>w.unit===u.key).length})).filter(u=>u.n>=12),
   unitName:k=>{const m=k.match(/^(.*?)\s*\((.*)\)\s*$/);return m?(S.lang==='ko'?m[1]:m[2]):k},weight:w=>{const m=S.mem[w.id];return(m?m.c*2-m.w:-1)+Math.random()*2},set:()=>S.dj,save,
   speak:t=>{try{speak(t,true)}catch(e){}},sus:()=>{try{AZ.stop();GTA.pause();if(GTcur!==GTA)GTcur.pause();speechSynthesis.cancel();window.__utt=null;ttsWait(false)}catch(e){}},sfx:k=>{try{BGM.sfx(k)}catch(e){}},sesVar:()=>S.sfx!==false,vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,
   mark:(w,ok)=>{const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});if(ok)m.c++;else m.w++;attend();try{JR.word(w.id,ok)}catch(e){}if(ok){rqRight(w.id);gain(1)}else{addRetry(w.id);save()}},
-  done:m=>{try{JR.max('dj',m)}catch(e){}save();try{PUAN.oyun()}catch(e){}},magaza:()=>!!((window.SITE_CONFIG||{}).playLive&&(window.SITE_CONFIG||{}).storeUrl),link:djLink,qr:()=>qrMatrix(djLink()),quit:()=>{try{speechSynthesis.cancel()}catch(e){}if(djGec)return;djGec=1;const f=()=>{djGec=0;back()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}})}).catch(back)}
+  done:m=>{gcOy('jump',1);try{JR.max('dj',m)}catch(e){}save();try{PUAN.oyun()}catch(e){}},magaza:()=>!!((window.SITE_CONFIG||{}).playLive&&(window.SITE_CONFIG||{}).storeUrl),link:djLink,qr:()=>qrMatrix(djLink()),quit:()=>{try{speechSynthesis.cancel()}catch(e){}if(djGec)return;djGec=1;const f=()=>{djGec=0;back()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}})}).catch(back)}
 // ---------- 덩이는 어디에? (nerede/): 하루에 한 곳, 사람들 속에서 덩이 찾기. 그림과 놀이는 iframe 안, 기록·양분·소리는 여기서 ----------
 const nrGun=()=>{try{return Math.floor(Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'})+'T00:00:00Z')/864e5)}catch(e){return Math.floor(Date.now()/864e5)}};
 function nrBitti(){return !!(S.nr&&S.nr.d&&S.nr.g===nrGun())}
-let nrGec=0;function nrEnter(){if(nrGec||!$('nerede').hidden)return;nrGec=1;try{BGM.hush(true)}catch(e){}const ac=()=>{nrGec=0;$('cheer').classList.remove('show','dq','hm');show('nerede');S.nr=S.nr||{};
+let nrGec=0;function nrEnter(){if(nrGec||!$('nerede').hidden)return;nrGec=1;try{BGM.hush(true)}catch(e){}const ac=()=>{nrGec=0;$('cheer').classList.remove('show','dq','hm');show('nerede');S.nr=S.nr||{};if(!nrBitti())gcOy('nerede');
   const f=document.createElement('iframe');f.title=L2('Deongi Nerede?','덩이는 어디에?');f.setAttribute('allow','autoplay; web-share; clipboard-write');f.src='nerede/index.html?v='+BUILD;$('nerede').replaceChildren(f)};
  try{hmPortal(innerWidth/2,innerHeight/2,'',ac,'lale',true)}catch(e){ac()}}
 function nrGeri(){const f=$('nerede').querySelector('iframe');try{f.contentWindow.GERI()}catch(e){NRD.quit()}}
 const NRD=window.NRD={link:()=>{const C=window.SITE_CONFIG||{};return C.playLive&&C.storeUrl?C.storeUrl+(C.storeUrl.includes('?')?'&':'?')+'referrer=utm_source%3Dnerede_share':CARD_URL},kayit:()=>S.nr||(S.nr={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,sfx:()=>S.sfx!==false,
- gain:n=>{TIT(n>=5?'bul':'ok');return NRD.gain0(n)},gain0:n=>gain(n),bitti:()=>{attend();try{PUAN.oyun()}catch(e){}},
+ gain:n=>{TIT(n>=5?'bul':'ok');return NRD.gain0(n)},gain0:n=>gain(n),bitti:()=>{gcOy('nerede',1);attend();try{PUAN.oyun()}catch(e){}},
  quit:()=>{if(nrGec||$('nerede').hidden)return;nrGec=1;const f=()=>{nrGec=0;$('nerede').replaceChildren();show('home');renderHome()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}};
 // ---------- 덩이 꽃이 피었습니다 (kkot/): 달리다 멈추고, 할머니 말을 듣고 그림 고르기. 놀이는 iframe 안, 기록·양분·소리 설정은 여기서 ----------
 // S.kk = {k:[맞힌 말], g:날짜, n:그날 양분 받은 판, t:모두 이긴 판, r:가장 빠른 초}. 양분은 맞힌 말마다 2 + 이기면 5, 하루 세 판까지
 // 게임 탭을 열면 게임 파일을 미리 받아 둠(한 번). 누르는 순간 화면을 뒤에서 먼저 만들고, 넘어가는 그림이 끝나면 보여 줌
 let kkAl=0;function kkOn(){if(kkAl)return;kkAl=1;setTimeout(()=>{fetch('kkot/index.html?v='+BUILD).then(r=>r.text()).then(t=>{const v=(t.match(/NV='(\?v=\d+)'/)||[])[1];if(v)['deo.js','ses.js','n-arka.webp','n-bak.webp','n-gul.webp','n-sas.webp','agac.webp','uzak.webp','cicek.webp','c0.webp','c1.webp','c2.webp','c3.webp','yuz.webp','sr.mp3','bgm.mp3','s0.mp3','s1.mp3','s2.mp3','s3.mp3','s4.mp3','s5.mp3','s6.mp3','s7.mp3','s8.mp3','s9.mp3'].reduce((p,f)=>p.then(()=>fetch('kkot/'+f+v).then(r=>r.blob())),Promise.resolve()).catch(()=>{})}).catch(()=>{kkAl=0})},250)}
-let kkGec=0;function kkEnter(){if(kkGec||!$('kkot').hidden)return;kkGec=1;try{BGM.hush(true)}catch(e){}const ac=()=>{kkGec=0;$('cheer').classList.remove('show','dq','hm');$('kkot').style.visibility='';show('kkot')};
+let kkGec=0;function kkEnter(){if(kkGec||!$('kkot').hidden)return;kkGec=1;try{BGM.hush(true)}catch(e){}const ac=()=>{kkGec=0;$('cheer').classList.remove('show','dq','hm');$('kkot').style.visibility='';show('kkot');gcOy('kkot')};
   const f=document.createElement('iframe');f.title=L2('Hibiskus Çiçeği Açtı','덩이 꽃이 피었습니다');f.setAttribute('allow','autoplay; web-share; clipboard-write');f.src='kkot/index.html?v='+BUILD;$('kkot').style.visibility='hidden';$('kkot').hidden=false;$('kkot').replaceChildren(f);
  try{hmPortal(innerWidth/2,innerHeight/2,'',ac,'lale',true)}catch(e){ac()}}
 function kkGeri(){const f=$('kkot').querySelector('iframe');try{f.contentWindow.GERI()}catch(e){MGD.quit()}}
 const MGD=window.MGD={link:()=>NRD.link().replace('nerede_share','kkot_share'),kayit:()=>S.kk||(S.kk={}),sakla:()=>save(),dil:()=>S.lang==='ko'?'ko':'tr',vol:()=>S.music?(S.vol==null?60:S.vol)/100:0,sfx:()=>S.sfx!==false,tit:k=>TIT(k),
- bitti:(n,sn)=>{const K=MGD.kayit(),g=nrGun();if(K.g!==g){K.g=g;K.n=0}K.t=(K.t||0)+1;K.r=Math.min(K.r||1e9,sn);attend();const v=K.n<3?n*2+5:0;if(v){K.n++;gain(v)}else save();try{PUAN.oyun()}catch(e){}return v},
+ bitti:(n,sn)=>{gcOy('kkot',1);const K=MGD.kayit(),g=nrGun();if(K.g!==g){K.g=g;K.n=0}K.t=(K.t||0)+1;K.r=Math.min(K.r||1e9,sn);attend();const v=K.n<3?n*2+5:0;if(v){K.n++;gain(v)}else save();try{PUAN.oyun()}catch(e){}return v},
  quit:()=>{if(kkGec||$('kkot').hidden)return;kkGec=1;const f=()=>{kkGec=0;$('kkot').replaceChildren();show('home');renderHome()};try{hmPortal(innerWidth/2,innerHeight/2,'',f,'lale',true)}catch(e){f()}}};
 window.addEventListener('resize',()=>{if(!$('home').hidden)renderHmBtn()});
 function hmInviteOn(){try{return !!window.NOUNS&&introDone&&dqDone()&&!hmDone()}catch(e){return false}}
