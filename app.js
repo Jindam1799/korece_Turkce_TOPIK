@@ -661,7 +661,8 @@ function setTab(t){if(t==='gram'){TKA='gram';t='topik'}/* 문법은 TOPIK 탭 �
  const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
  document.querySelectorAll('#tabBar [data-tab]').forEach((b,i)=>{const on=b.dataset.tab===(sub||t);b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('tabBar').style.setProperty('--ti',i)}else b.removeAttribute('aria-current')});renderTab(t)}
 $('tabBar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('tabBar').querySelectorAll('.go').forEach(x=>x.classList.remove('go'));void b.offsetWidth;b.classList.add('go')});
-$('tabBack').onclick=()=>{if(!kGeri())setTab(HSUB[HTAB]||'home')};
+const ustTab=()=>HTAB==='uni'&&uniEv?'home':HSUB[HTAB]||'home';// 덩이 말풍선에서 왔으면 로비로
+$('tabBack').onclick=()=>{if(!kGeri())setTab(ustTab())};
 // ── 단어: 주제 고르기 (급수 단추 → 주제 칸 → 주제 화면). 원주 님 요청: 주제가 잘 보이게. "동사 1~6"처럼 나뉜 단원은 한 칸으로 묶음
 let KN=null;// 열어 둔 주제 이름('*' = 전체 섞기, null = 주제 칸)
 const KNI=[[/^\*$/,'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'],
@@ -736,7 +737,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
   +it('hanja','<span lang="zh-Hant">漢</span>',L2('Hanca','한자'),L2('Korece kelimelerin içindeki Çince kökler','한국어 단어 속의 한자'))
   +it('write','✏',L2('Yazma','쓰기'),L2('Harfleri ve kelimeleri parmağınla yaz','글자와 단어를 손가락으로 써 보기'))
   +it('spec','💬',L2('Atasözü, Deyim ve Yansıma Sözcükler','속담·관용구·의성어'),L2('Resimlerle öğren. Dörtlü deyimler de burada','사자성어도 여기 있어요. 그림으로 배워요')))}
- if(t==='uni'){unYuk().then(()=>{if(HTAB==='uni')UNI.tab($('tabUni'))}).catch(()=>{$('tabUni').textContent=L2('Açılamadı. İnternet bağlantını kontrol et.','열지 못했어요. 인터넷을 확인해 주세요.')})}
+ if(t==='uni'){S.uni={...S.uni,t:dayNo()};save();unYuk().then(()=>{if(HTAB==='uni')UNI.tab($('tabUni'))}).catch(()=>{$('tabUni').textContent=L2('Açılamadı. İnternet bağlantını kontrol et.','열지 못했어요. 인터넷을 확인해 주세요.')})}
  if(t==='topik'){tkYuk().then(()=>{if(HTAB!=='topik')return;if(TKA){TOPIK.alt(TKA);TKA=''}TOPIK.tab($('tabTopik'))}).catch(()=>{$('tabTopik').textContent=L2('Açılamadı. İnternet bağlantını kontrol et.','열지 못했어요. 인터넷을 확인해 주세요.')})}
  if(t==='play'){kkOn();el=$('tabPlay');let d1=false,d2=false;try{d1=dqDone();d2=hmDone()}catch(e){}el.innerHTML=hd(lb.play,L2('Oynayarak öğren','놀면서 배워요'))+ls(
    it('hman','🎈',L2("Deongi'yi Kurtar",'풍선 탄 덩이'),L2('Harfleri tahmin et, günün kelimesini bul','자모를 맞혀서 오늘의 단어 찾기'),ok(d2))
@@ -755,7 +756,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
    +it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','이야기, 소개, 한글 레슨'))
    +it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, hesap ve yedek','소리, 계정, 백업')))}
  if(el)el.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo,click=id=>{const x=$(id);if(x)x.click()},lv=x=>{S.lv=x;S.unit='all';save();HTAB='words';renderHome()};
-  if(m==='hman')hmEnter();else if(m==='djump')djEnter();else if(m==='nerede')nrEnter();else if(m==='kkot')kkEnter();else if(m==='cat')crEnter();else if(m==='daily')openScroll();else if(m==='a0')openHangul();else if(m==='write'||m==='uni')setTab(m);
+  if(m==='hman')hmEnter();else if(m==='djump')djEnter();else if(m==='nerede')nrEnter();else if(m==='kkot')kkEnter();else if(m==='cat')crEnter();else if(m==='daily')openScroll();else if(m==='a0')openHangul();else if(m==='write'||m==='uni'){uniEv=0;setTab(m)}
   else if(m==='words'||m==='spec'||m==='hanja'){KN=null;if(grp===m){setTab('words');return}if(grp==='words')S.lvW=S.lv;const ok=x=>LEVELS.some(L=>L.id===x);
    lv(m==='hanja'?'HANJA':m==='spec'?SPEC.find(ok):S.lvW&&ok(S.lvW)&&LGRP(S.lvW)==='words'?S.lvW:LEVELS[0].id)}
   else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open()})}
@@ -2723,6 +2724,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['12.05','2027-01-02',{tr:['Kore’de okumak isteyenlere harita geldi: 33 üniversite, TOPIK bursları ve Türkiye’den giden öğrenci sayısı. Menü, Kore’de Üniversite','Hangıl’ın ilk dersinde artık Türkiye kelimesini de okuyorsun'],ko:['한국 유학 지도가 생겼어요. 대학교 33곳, TOPIK 장학금, 튀르키예 학생 수를 볼 수 있어요. 메뉴 › 한국 유학','한글 첫 수업에서 이제 튀르키예라는 단어도 읽어요']},604],
  ['12.04','2027-01-02',{tr:['Hangıl derslerinde harf sesleri daha net: artık hepsi Sun-hi’nin sesiyle. İlk derste harfe dokununca önce harfi, sonra heceyi duyuyorsun'],ko:['한글 공부의 글자 소리가 더 또렷해졌어요. 이제 모두 선희 목소리예요. 첫 수업에서는 글자 소리가 먼저 나오고 음절 소리가 이어져요']},603],
  ['12.03','2027-01-02',{tr:['Hangıl’ın ilk dersi yenilendi: harflere dokun, blokları birleştir, resmi tamamla. Artık beklemek yok'],ko:['한글 첫 수업이 새로워졌어요. 글자를 눌러 블록을 합치고 그림을 완성해요. 이제 기다리지 않아도 돼요']},602],
  ['12.02','2027-01-02',{tr:['Gizlilik politikası yenilendi: hangi oyunun ve TOPIK çalışmasının kaç kez açıldığını isimsiz olarak sayıyoruz'],ko:['개인정보 처리방침을 고쳤어요. 어떤 게임과 TOPIK 연습을 몇 번 열었는지 이름 없이 세요']},601],
@@ -2952,11 +2954,15 @@ function waterCheer(){
   wSu=0;cheer(false,[WATER[i][0],WATER[i][1],Math.random()<.5?'excited':'jump']);hab.querySelectorAll('.wspark').forEach(e=>e.remove());
   const sp=document.createElement('div');sp.className='wspark';sp.style.left=(cx-60)+'px';sp.style.top=(top-10)+'px';sp.innerHTML='<i></i><i></i><i></i><i></i>';hab.append(sp);wTimer.push(setTimeout(()=>sp.remove(),1400))},2650));
 }
+// 한국 유학: 로비에 두 번째로 말할 때 물어봄. 하루 두 번까지, 유학 화면을 본 뒤에는 사흘 동안 안 물어봄. 아직 한 번도 공부하지 않은 사람에게는 안 물어봄
+let uniC=0,uniEv=0;
+function uniDavet(){const u=S.uni||{},d=dayNo();return introDone&&++uniC===2&&!!(S.obH||S.xp>0)&&!(d-(u.t||-9)<3)&&!(u.d===d&&u.n>=2)}
+function uniGit(){uniEv=1;setTab('uni')}
 function cheer(tap,line){
  if(!tap&&Date.now()-wSu<2900)return; // sulanırken balon çıkmasın
  if(tap)wSu=0;
  const b=$('cheer'),h=$('home'),m=$('mascot');if(!b||h.hidden||(typeof HTAB!=='undefined'&&HTAB!=='home')||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
- let ko,tr,act;
+ let ko,tr,act;const line0=line;
  if(tap){let i;do i=Math.floor(Math.random()*TAPS.length);while(i===tpLast&&TAPS.length>1);tpLast=i;[ko,tr,act]=TAPS[i]}
  else{let i;do i=Math.floor(Math.random()*CHEERS.length);while(i===chLast&&CHEERS.length>1);chLast=i;[ko,tr]=CHEERS[i];act=M_ACTS[Math.floor(Math.random()*M_ACTS.length)]}
  if(nameIntro&&S.name){nameIntro=false;[ko,tr,act]=NM_INTRO[Math.floor(Math.random()*NM_INTRO.length)]}
@@ -2964,15 +2970,16 @@ function cheer(tap,line){
  if(!tap&&!line&&!seaSaid&&SEA_SAY[seaDone]){seaSaid=true;line=SEA_SAY[seaDone]}
  if(!tap&&!line)line=HAVA.soz();
  if(line)[ko,tr,act]=line;
- let inv=false,invH=false;if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
+ let inv=false,invH=false,invU=false;if(!tap&&!line0&&uniDavet()){inv=invU=true;const d=dayNo();S.uni={...S.uni,d,n:S.uni&&S.uni.d===d?(S.uni.n||0)+1:1};save();[ko,tr,act]=['한국 유학 가고 싶니? 여기를 눌러 봐!','Kore’de okumak ister misin? Buraya dokun!','excited']}
+ else if(!tap&&!line&&dqInviteOn()){inv=true;[ko,tr,act]=['오늘의 퀴즈 풀고 공부 시작해 봐~','Günün sorusunu çöz, sonra derse başlayalım!','excited']}
  else if(!tap&&!line&&hmInviteOn()){inv=invH=true;[ko,tr,act]=['풍선이 날 기다려! 오늘의 풍선 탄 덩이 할래?','Balonlar beni bekliyor! Bugünün Deongi oyununu oynayalım mı?','excited']}
  ko=ko.split('{N}').join(PN());tr=tr.split('{N}').join(PN());
- b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">${invH?'🎈':'📜'} ${L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);b.classList.toggle('hm',invH);
+ b.innerHTML=`<b>${esc(ko)}</b>`+(S.lang==='ko'?'':`<small>${esc(tr)}</small>`)+(inv?`<span class="dqgo">${invU?'🎓 '+L2('Üniversite haritası','대학교 지도 보기'):(invH?'🎈 ':'📜 ')+L2('Dokun, başla','눌러서 시작')} ›</span>`:'');b.classList.toggle('dq',inv);b.classList.toggle('hm',invH);b.classList.toggle('uv',invU);
  b.style.bottom=cheerB()+'px';requestAnimationFrame(()=>{b.style.bottom=cheerB()+'px'});
  b.classList.remove('show');void b.offsetWidth;b.classList.add('show');mAct(act);
  clearTimeout(chHide);chHide=setTimeout(()=>b.classList.remove('show'),inv?9500:6000);
 }
-$('cheer').addEventListener('click',e=>{e.stopPropagation();const c=$('cheer');if(c.classList.contains('hm')&&!hmDone()){c.classList.remove('show','dq','hm');hmEnter($('cheer'));return}if(c.classList.contains('dq')&&!dqDone()){c.classList.remove('show','dq');openScroll();return}cheer(true)});
+$('cheer').addEventListener('click',e=>{e.stopPropagation();const c=$('cheer');if(c.classList.contains('uv')){c.classList.remove('show','dq','uv');uniGit();return}if(c.classList.contains('hm')&&!hmDone()){c.classList.remove('show','dq','hm');hmEnter($('cheer'));return}if(c.classList.contains('dq')&&!dqDone()){c.classList.remove('show','dq');openScroll();return}cheer(true)});
 setInterval(()=>{if(!document.hidden&&!$('cheer').classList.contains('show'))cheer()},10000);
 window.addEventListener('resize',()=>{const c=$('cheer');if(c&&c.classList.contains('show'))requestAnimationFrame(()=>{c.style.bottom=cheerB()+'px'})});
 
@@ -4243,7 +4250,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
   if(vis('hman')&&!$('hmHow').hidden){hmHow(false);return true}
   if(vis('home')&&kGeri())return true;
   if(vis('home')&&HTAB==='uni'&&window.UNI&&UNI.geri())return true;
-  if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab(HSUB[HTAB]||'home');return true}
+  if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab(ustTab());return true}
   if(vis('gram')){$('grQuit').click();return true}
   if(vis('topik')&&window.TOPIK){TOPIK.geri();return true}
   for(const [sc,b] of SCR)if(vis(sc)){const go=()=>{const bt=$(b);if(bt)bt.click();else{show('home');renderHome()}};
