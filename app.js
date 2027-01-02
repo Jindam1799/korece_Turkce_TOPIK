@@ -4279,7 +4279,7 @@ const CL=(()=>{const G='tr',FL='deongiCloud',T=L2;
  try{const m=location.search.match(/[?&]cloud=([01])/);if(m)localStorage.setItem(FL+'Test',m[1]);const h=location.search.match(/[?&]hesap=([01])/);if(h)localStorage.setItem('dgHesapTest',h[1])}catch(e){}
  const on=()=>!!(window.SITE_CONFIG&&SITE_CONFIG.cloudLive)||lsGet(FL+'Test')==='1',signed=()=>lsGet(FL)==='1',mark=v=>{try{v?localStorage.setItem(FL,'1'):localStorage.removeItem(FL)}catch(e){}};
  // cihaza özel ayarlar ve eşitleme bilgileri buluta karışmaz
- const LOC=['voice','vol','music','rate','sfx','auto','lang','timer','size','lv','unit','gdMute','a0tab','gnMode','gnV','gnC','goal'],META=['rev','cu','cv','ch','noRest'];
+ const LOC=['voice','vol','music','rate','sfx','auto','lang','timer','size','lv','unit','gdMute','a0tab','gnMode','gnV','gnC','goal','uni'],META=['rev','cu','cv','ch','noRest'];
  const prog=o=>{const r={};for(const k of Object.keys(o).sort())if(!LOC.includes(k)&&!META.includes(k))r[k]=o[k];return r};
  const sum=o=>{const t=JSON.stringify(prog(o));let x=2166136261,y=5381;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);x=Math.imul(x^c,16777619);y=Math.imul(y,33)+c|0}return(x>>>0).toString(36)+(y>>>0).toString(36)};
  const has=o=>(+o.xp||0)>0||Object.keys(o.mem||{}).length>0||(o.retry||[]).length>0||Object.keys(o.a0||{}).length>0;
