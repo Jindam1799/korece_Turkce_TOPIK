@@ -2840,6 +2840,7 @@ const BGM=(()=>{
    const wh=(len,v,f1,f2)=>{const n=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*len),ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=ctx.createBufferSource();src.buffer=n;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+len);const g=ctx.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+len*.3);g.gain.exponentialRampToValueAtTime(.0005,t0+len);src.connect(f);f.connect(g);g.connect(out);src.start(t0);src.stop(t0+len)};
    // 물 주는 소리: 부드러운 물줄기 + 똑똑 떨어지는 방울
    if(kind==='su'){wh(1.5,.09,2300,1700);for(let i=0;i<13;i++){const f=620+Math.random()*900;sw(f,f*1.7,.07,.05,'sine',t0+.12+i*.105+Math.random()*.05)}return}
+   if(/^har\d/.test(kind)){const f=523*2**([0,2,4,7,9][kind[3]%5]/12);sw(f*.8,f,.16,.26,'triangle');sw(f*2,f*2.02,.12,.07,'sine');return}// 한글 첫 수업: 글자를 누를 때마다 한 음씩 올라감
    if(kind==='jump'){sw(380,820,.18,.32,'triangle');sw(760,1640,.14,.09,'sine');wh(.14,.1,700,2200);return}
    if(kind==='leap'){sw(300,1150,.34,.32,'triangle');sw(600,2300,.28,.09,'sine',t0+.03);wh(.42,.26,500,2600);return}
    if(kind==='land'){sw(160,70,.12,.32,'sine');wh(.1,.12,900,300);return}
@@ -3510,14 +3511,30 @@ const ONB=(()=>{
  // ---- Hangıl dersi verisi ----
  const WB=[
   {k:'피자',r:'pi·ca',m:'pizza',b:[{j:[['ㅍ','p'],['ㅣ','i']],s:'피',r:'pi'},{j:[['ㅈ','c'],['ㅏ','a']],s:'자',r:'ca'}],
-   a:['Korece harfleri <b>bloklar gibi</b> birleşir. Bak: ㅍ (p) ile ㅣ (i) birleşince <b>피</b> olur!','한글은 <b>블록처럼</b> 합쳐져요. 봐요: ㅍ(p)과 ㅣ(i)가 만나면 <b>피</b>!'],
+   a:['Kore harfleri <b>bloklar gibi</b> birleşir. Aşağıdaki harflere <b>dokun</b>!','한글은 <b>블록처럼</b> 합쳐져요. 아래 글자를 <b>눌러</b> 봐요!'],
    z:['<b>피자 = pi·ca</b> → pizza! İlk Korece kelimeni okudun!','<b>피자 = pi·ca</b> → 피자! 첫 단어를 읽었어요!'],an:'a-jump'},
   {k:'택시',r:'tek·si',m:'taksi',b:[{j:[['ㅌ','t'],['ㅐ','e'],['ㄱ','k',1]],s:'택',r:'tek'},{j:[['ㅅ','s'],['ㅣ','i']],s:'시',r:'si'}],
-   a:['Bazen üçüncü harf <b>alta</b> gelir ve en sonda okunur: ㅌ + ㅐ + ㄱ = <b>택 (tek)</b>.','가끔 세 번째 글자는 <b>아래</b>에 붙고 맨 끝에 읽어요: ㅌ + ㅐ + ㄱ = <b>택</b>.'],
+   a:['Bazen üçüncü harf <b>alta</b> gelir ve en son okunur. Bak bakalım hangisi?','가끔 세 번째 글자는 <b>아래</b>에 붙고 맨 끝에 읽어요. 어떤 글자일까요?'],
    z:['<b>택시 = tek·si</b> → taksi! Alttaki harf kuralını da öğrendin.','<b>택시 = tek·si</b> → 택시! 받침 규칙도 배웠어요.'],an:'a-bounce'},
-  {k:'크림',r:'kı·rim',m:'krem',b:[{j:[['ㅋ','k'],['ㅡ','ı']],s:'크',r:'kı'},{j:[['ㄹ','r'],['ㅣ','i'],['ㅁ','m',1]],s:'림',r:'rim',dev:1}],
-   a:['Şimdi en sevdiğim harf: <b>ㅡ</b>. Bu tam bizim <b>ı</b>! ㅋ + ㅡ = <b>크 (kı)</b>.','이제 제가 제일 좋아하는 글자: <b>ㅡ</b>. 튀르키예어 <b>ı</b>와 똑같아요! ㅋ + ㅡ = <b>크</b>.'],
+  {k:'크림',r:'kı·rim',m:'krem',b:[{j:[['ㅋ','k'],['ㅡ','ı']],s:'크',r:'kı'},{j:[['ㄹ','r'],['ㅣ','i'],['ㅁ','m',1]],s:'림',r:'rim'}],
+   a:['Şimdi en sevdiğim harf: <b>ㅡ</b>. Bu tam bizim <b>ı</b>!','이제 제가 제일 좋아하는 글자: <b>ㅡ</b>. 튀르키예어 <b>ı</b>와 똑같아요!'],
    z:['<b>크림 = kı·rim</b> → krem! Çoğu yabancı ㅡ sesini zor çıkarır. Sen zaten biliyorsun!','<b>크림 = kı·rim</b> → 크림! 외국인 대부분이 ㅡ를 어려워하는데, 이미 알고 있어요!'],an:'a-spin'}];
+ // 글자 하나에 그림 한 조각: 피자 네 쪽, 택시 부품 다섯, 크림 통 다섯. 흐린 그림(gh) 위에 조각(p)이 채워짐
+ const PP=(a,base)=>`<svg viewBox="0 0 160 120">${base}<g class="gh">${a.join('')}</g>${a.map(x=>x.replace('<g>','<g class="p">')).join('')}<g class="kv">${[[18,24],[142,20],[10,74],[151,70],[46,8],[116,8]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${i%2?.8:1.1})" d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8Z" fill="${i%2?'#ffd45e':'#f2a33a'}"/>`).join('')}</g></svg>`;
+ const PIC=[
+  PP([0,90,180,270].map((a,i)=>`<g transform="rotate(${a} 80 59)"><g><path d="M82 57V14A43 43 0 0 1 125 57Z" fill="#ffd064"/><path d="M82 12.500A44.500 44.500 0 0 1 126.500 57" fill="none" stroke="#d58f45" stroke-width="8" stroke-linecap="round"/><circle cx="${i%2?96:101}" cy="${i%2?32:40}" r="6.500" fill="#d8452f"/><circle cx="${i%2?109:91}" cy="${i%2?47:27}" r="${i%2?6:4.500}" fill="#d8452f"/><path d="${i%2?'M88 48q5-7 11-4q-3 7-11 4Z':'M104 51q6-6 11-2q-4 6-11 2Z'}" fill="#4f9a4a"/></g></g>`),
+   '<ellipse cx="80" cy="112" rx="50" ry="5" fill="#1d2a44" opacity=".16"/><circle cx="80" cy="60" r="55" fill="#b98550"/><circle cx="80" cy="58" r="54" fill="#dcb27c"/><circle cx="80" cy="58" r="47" fill="none" stroke="#c99a63" stroke-width="1.500"/>'),
+  PP(['<g><path d="M12 84V69Q12 59 23 57L46 54H116L138 59Q148 61 148 71V84Q148 90 142 90H18Q12 90 12 84Z" fill="#fbc520"/><path d="M12 80H148V84Q148 90 142 90H18Q12 90 12 84Z" fill="#dd9f10"/><path d="M80 57V80" stroke="#dd9f10" stroke-width="1.600"/><path d="M68 64H75M101 64H108" stroke="#b9840a" stroke-width="2.600" stroke-linecap="round"/><path d="M148 66H142Q138 66 138 70T142 74H148Z" fill="#fff6cf"/><path d="M12 66H16Q19 66 19 69.500T16 73H12Z" fill="#d8452f"/></g>',
+   '<g><path d="M38 57L53 33Q56 28 62 28H101Q107 28 110 32L128 57Z" fill="#fbc520"/><path d="M48 55L59 37Q60.500 34.500 64 34.500H77V55ZM83 55V34.500H99Q102.500 34.500 104.500 37L117 55Z" fill="#bfe2f6"/><path d="M52 55L62 38L67 38L57 55ZM88 55L95 36H100L93 55Z" fill="#fff" opacity=".55"/></g>',
+   '<g><rect x="60" y="13" width="42" height="15" rx="4" fill="#23304d"/><text x="81" y="24.300" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="11" fill="#ffd45e">TAKSİ</text></g>',
+   ...[42,118].map(x=>`<g><circle cx="${x}" cy="90" r="14" fill="#2c3447"/><g class="tk"><circle cx="${x}" cy="90" r="7.500" fill="#d6dde9"/><path d="M${x-6} 90H${x+6}M${x} 84V96" stroke="#8d99ae" stroke-width="2"/></g></g>`)],
+   '<ellipse cx="80" cy="105" rx="70" ry="5" fill="#1d2a44" opacity=".18"/>'),
+  PP(['<g><path d="M36 66H124V98Q124 108 114 108H46Q36 108 36 98Z" fill="#8cc4ec"/><path d="M36 66H46V98Q46 105 50 108H46Q36 108 36 98Z" fill="#6aabd9"/><rect x="33" y="60" width="94" height="9" rx="4.500" fill="#b5daf3"/></g>',
+   '<g><rect x="50" y="75" width="60" height="25" rx="8" fill="#fff"/><text x="80" y="93" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#0b4da2">KREM</text></g>',
+   '<g><path d="M38 62Q32 46 52 45H108Q128 46 122 62Z" fill="#fff6e4"/><path d="M38 62Q36 55 42 50Q52 60 80 59T118 50Q124 55 122 62Z" fill="#ecd9b6"/></g>',
+   '<g><path d="M52 48Q46 33 62 32H98Q114 33 108 48Q96 54 80 54T52 48Z" fill="#fffaf0"/><path d="M52 48Q50 42 54 38Q62 46 80 45.500T106 38Q110 43 108 48Q96 54 80 54T52 48Z" fill="#efdfc0"/></g>',
+   '<g><path d="M64 35Q58 24 72 22Q82 20 80 7Q98 14 97 26Q97 31 96 35Q88 39 80 39T64 35Z" fill="#fffdf7"/><path d="M64 35Q62 31 64 28Q74 33 84 28Q94 22 90 12Q98 17 97 26Q97 31 96 35Q88 39 80 39T64 35Z" fill="#f1e3c7"/></g>'],
+   '<ellipse cx="80" cy="110" rx="52" ry="5" fill="#1d2a44" opacity=".16"/>')];
  const AB=[['ㅍ','p','프'],['ㅣ','i','이'],['ㅈ','c','즈'],['ㅏ','a','아'],['ㅌ','t','트'],['ㅐ','e','애'],['ㄱ','k','그'],['ㅅ','s','스'],['ㅋ','k','크'],['ㅡ','ı','으'],['ㄹ','r','르'],['ㅁ','m','므']];
  const CH=[{k:'스키',r:'sı·ki',a:'ski (kayak)',o:['ski (kayak)','sigara','sakız']},{k:'스타',r:'sı·ta',a:'star (yıldız, ünlü)',o:['star (yıldız, ünlü)','saat','sıra']},{k:'크리스마스',r:'kı·ri·sı·ma·sı',a:'Christmas (Noel)',o:['Christmas (Noel)','kristal','kırmızı']}];
  // Hangıl okuyabiliyor mu? (kısa kontrol)
@@ -3533,12 +3550,17 @@ const ONB=(()=>{
 #onb .onbct{flex:1;display:flex;flex-direction:column;justify-content:center;gap:11px;max-width:460px;width:100%;margin:0 auto}
 #onb h2{margin:0;font-size:20px;line-height:1.25;text-align:center}#onb .onbsub{margin:0;text-align:center;color:var(--muted);font-size:14px;line-height:1.4}
 #onb .onbrow{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;border:2px solid var(--line);background:#f1f6fc;border-radius:18px;padding:10px 14px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);animation:onbin .4s both}#onb .onbrow .onbbd{flex:none;min-width:64px;text-align:center;font:900 17px "Noto Sans KR",sans-serif;color:var(--green)}#onb .onbrow b{display:block;font:900 17px Nunito,sans-serif}#onb .onbrow small{color:var(--muted);font-size:13px;font-weight:700}
-#onb .onbbuild{display:flex;justify-content:center;align-items:flex-start;gap:14px;min-height:178px;padding-top:6px}
-#onb .onbblk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
-#onb .onbjs{display:flex;flex-wrap:wrap;justify-content:center;max-width:120px;gap:6px;transition:opacity .45s,transform .45s}#onb .onbj{width:54px;height:66px;border:2px solid var(--line);border-radius:14px;background:#f1f6fc;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(-26px) scale(.6);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}#onb .onbj.in{opacity:1;transform:none}#onb .onbj b{font:700 30px/1 "Noto Sans KR",sans-serif}#onb .onbj span{font:900 15px Nunito,sans-serif;color:var(--orange)}#onb .onbj.hot{border-color:var(--orange);background:#fff3ea}#onb .onbj.dn{border-style:dashed;border-color:var(--orange)}
-#onb .onbblk.mg .onbjs{opacity:0;transform:scale(.4)}
-#onb .onbsy{position:absolute;top:0;left:50%;transform:translateX(-50%) scale(.3);opacity:0;display:flex;flex-direction:column;align-items:center;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .3s}#onb .onbblk.mg .onbsy{opacity:1;transform:translateX(-50%) scale(1)}#onb .onbsy b{font:800 76px/1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbsy span{font:900 20px Nunito,sans-serif;color:var(--orange);margin-top:4px}
-#onb .onbeq{text-align:center;font:900 24px Nunito,sans-serif;color:var(--ok);min-height:34px;opacity:0;transform:translateY(8px);transition:.4s}#onb .onbeq.in{opacity:1;transform:none}
+#onb .onbpic{height:min(17vh,128px);text-align:center}#onb .onbpic svg{height:100%;width:auto;overflow:visible}#onb .onbpic .gh{opacity:.17}#onb .onbpic .p{opacity:0;transform:translate(14px,-16px) scale(.4);transform-box:fill-box;transform-origin:center;transition:transform .32s cubic-bezier(.3,1.6,.5,1),opacity .12s}#onb .onbpic .p.in{opacity:1;transform:none}#onb .onbpic .kv path{opacity:0}#onb .onbpic.ok .kv path{animation:onbkv .9s .1s both}#onb .onbpic.ok .kv path:nth-child(even){animation-delay:.28s}#onb .onbpic .tk{transform-box:fill-box;transform-origin:center}
+#onb .onbpic.ok.r0 svg{animation:onbpz .7s cubic-bezier(.3,1.4,.5,1)}#onb .onbpic.ok.r1 svg{animation:onbtk 1.1s cubic-bezier(.4,0,.3,1)}#onb .onbpic.ok.r1 .tk{animation:onbdn 1.1s cubic-bezier(.4,0,.3,1)}#onb .onbpic.ok.r2 svg{transform-origin:50% 92%;animation:onbkr .8s ease-in-out}
+#onb .onbbuild{--q:min(116px,16.5vh);display:flex;justify-content:center;gap:14px}#onb .onbblk{display:flex;flex-direction:column;align-items:center;gap:2px}
+#onb .onbsq{position:relative;width:var(--q);height:var(--q);border-radius:22px;border:2px solid var(--line);background:#f1f6fc;transition:border-color .2s}#onb .onbblk.mg .onbsq{border-color:var(--green);animation:onbmg .38s cubic-bezier(.3,1.5,.5,1)}
+#onb .onbsl{position:absolute;left:9%;top:12%;width:42%;height:74%;border:2px dashed #b4c4da;border-radius:12px;display:flex;align-items:center;justify-content:center}#onb .onbsl.v{left:57%;width:33%}#onb .onbsl.in{border-color:transparent}#onb .onbsl b{font:700 calc(var(--q)*.4)/1 "Noto Sans KR",sans-serif;visibility:hidden}#onb .onbsl.in b{visibility:visible}
+#onb .alt3 .onbsl{top:8%;height:46%}#onb .alt3 .onbsl b{font-size:calc(var(--q)*.33)}#onb .alt3 .onbsl.f{left:22%;top:59%;width:56%;height:33%}#onb .yat .onbsl{left:22%;top:8%;width:56%;height:50%}#onb .yat .onbsl.v{left:9%;top:64%;width:82%;height:26%}
+#onb .onbsy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 calc(var(--q)*.68)/1 "Noto Sans KR",sans-serif;opacity:0}#onb .onbblk.mg .onbsy{opacity:1}#onb .onbblk.mg .onbsl{opacity:0}#onb .onbr{font:900 20px/1.3 Nunito,sans-serif;color:var(--orange);opacity:0}#onb .onbblk.mg .onbr{opacity:1}
+#onb .onbeq{text-align:center;font:900 24px/1.3 Nunito,sans-serif;color:var(--ok);opacity:0;transform:scale(.7);transition:.3s cubic-bezier(.3,1.6,.5,1)}#onb .onbeq.in{opacity:1;transform:none}
+#onb .onbtray{display:flex;justify-content:center;gap:8px;flex:1}#onb .onbh{flex:0 1 62px;min-width:0;min-height:74px;padding:0;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#onb .onbh b{font:700 31px/1 "Noto Sans KR",sans-serif}#onb .onbh span{font:900 16px/1 Nunito,sans-serif;color:var(--orange)}#onb .onbh.hot{border-color:var(--orange)}#onb .onbh.gt{visibility:hidden}#onb .onbh.ip{animation:onbip 1.1s 1s infinite}#onb .onbbtns.bit{animation:onbin .25s both}#onb .onbbtns.bit{min-height:74px;align-items:center}
+@keyframes onbip{0%,55%,100%{transform:none}20%{transform:translateY(-9px) scale(1.06)}38%{transform:translateY(0)}}@keyframes onbmg{0%{transform:scale(.86)}60%{transform:scale(1.07)}}@keyframes onbkv{0%{opacity:0}35%{opacity:1}100%{opacity:0}}@keyframes onbpz{40%{transform:scale(1.13) rotate(-9deg)}70%{transform:scale(1.05) rotate(5deg)}}@keyframes onbtk{0%{transform:none}30%{transform:translateX(-16px)}70%{transform:translateX(20px)}}@keyframes onbdn{to{transform:rotate(360deg)}}@keyframes onbkr{25%{transform:scale(1.1,.88)}55%{transform:scale(.94,1.1)}80%{transform:scale(1.03,.97)}}
+@media (prefers-reduced-motion:reduce){#onb .onbpic *,#onb .onbpic svg,#onb .onbsq,#onb .onbh,#onb .onbeq{animation:none!important;transition:none!important}}
 #onb .onbab{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#onb .onbab button{border:2px solid var(--line);background:#f1f6fc;border-radius:14px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;animation:onbin .4s both}#onb .onbab b{font:700 28px/1.1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbab span{font:900 16px Nunito,sans-serif;color:var(--orange)}#onb .onbab .hot{border-color:var(--orange);background:#fff3ea}#onb .onbab .said{border-color:var(--green)}
 #onb .onbword{font:800 60px/1.1 "Noto Sans KR",sans-serif;text-align:center;letter-spacing:3px}#onb .onbword.sm{font-size:46px}#onb .onbbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}#onb .onbbar i{display:block;height:100%;width:100%;background:var(--green);transform-origin:left;transition:transform 3s linear}#onb .onbbar.late i{background:var(--orange)}
 #onb .onbopts{display:grid;gap:8px}#onb .onbopts[hidden]{display:none}#onb .onbwr{background:#f1f6fc;border:2px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none}#onb .onbwr canvas{display:block;width:100%;height:auto;touch-action:none}#onb .onbko .onbopt{font:800 26px "Noto Sans KR",sans-serif;min-height:58px}#onb .onbtap{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}#onb .onbtb{width:64px;min-height:88px;border:2px solid var(--line);background:#f1f6fc;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:inherit}#onb .onbtb b{font:800 36px/1 "Noto Sans KR",sans-serif;color:var(--ink)}#onb .onbtb span{font:900 16px Nunito,sans-serif;color:var(--orange);visibility:hidden}#onb .onbtb.on span{visibility:visible}#onb .onbtb.on{border-color:var(--green);background:#eef4fb}#onb .onbtb.glow{border-color:var(--orange);background:#fff3ea}#onb .onbtap .onbtb:only-child{width:80px}#onb .onbopt{min-height:52px;border:2px solid var(--line);background:#f1f6fc;border-radius:16px;font:800 17px Nunito,sans-serif;color:var(--ink);cursor:pointer}#onb .onbopt.ok{border-color:var(--ok);background:#e5efdc;color:var(--ok)}#onb .onbopt.no{border-color:var(--red);background:#f8e4e0;color:var(--red)}#onb .onbhint{text-align:center;font:900 18px Nunito,sans-serif;color:var(--orange);min-height:24px}
@@ -3563,7 +3585,7 @@ const ONB=(()=>{
  function talk(tr,ko,a){const h=L2(tr,ko),t=$o('.onbtx'),m=$o('.gm');clearInterval(ty);if(a)anim(a);const plain=h.replace(/<[^>]+>/g,'');let i=0;m.classList.add('talk');sigdir(t,h);t.innerHTML='';
   ty=setInterval(()=>{i+=2;if(i>=plain.length){clearInterval(ty);ty=null;t.innerHTML=h;m.classList.remove('talk');return}t.textContent=plain.slice(0,i)},28)}
  function frame(step,n,body,btns){clr();$o('.onbdots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');$o('.onbskip').textContent=st.mode==='pick'?L2('Sonra','나중에'):L2('Kapat','닫기');$o('.onbdots').style.visibility=st.mode==='pay'?'hidden':'';
-  $o('.gm').innerHTML=art();$o('.onbct').innerHTML=body;$o('.onbbtns').innerHTML=btns||'';$o('.onbpn').scrollTop=0;const yr=st.mode==='lesson'?['bal','bal','car','kiz','emi'][Math.min(4,st.step)]:st.mode==='pay'?'gal':['ist','gal','emi'][Math.min(2,st.step)],bx=$o('.onbscn');if(bx.dataset.y!==yr){bx.dataset.y=yr;sahneDeg(bx,yr)}}
+  $o('.gm').innerHTML=art();$o('.onbct').innerHTML=body;$o('.onbbtns').className='onbbtns';$o('.onbbtns').innerHTML=btns||'';$o('.onbpn').scrollTop=0;const yr=st.mode==='lesson'?['bal','bal','car','kiz','emi'][Math.min(4,st.step)]:st.mode==='pay'?'gal':['ist','gal','emi'][Math.min(2,st.step)],bx=$o('.onbscn');if(bx.dataset.y!==yr){bx.dataset.y=yr;sahneDeg(bx,yr)}}
  function ovl(mode,extra){const d=el();st=Object.assign({mode,step:0,wi:0,ci:0,fast:0},extra||{});d.hidden=false}
  // ================= 1) Yolum: seviye → (kontrol) → hedef / TOPIK Ⅰ·Ⅱ → yol =================
  function pick(){ovl('pick');ev('yol/basla');level()}
@@ -3620,15 +3642,24 @@ const ONB=(()=>{
  // ================= 2) Deongi ile Hangıl dersi (A0'dan · Ayarlar'dan) =================
  function lesson(onEnd){ovl('lesson',{onEnd});ev('ilk/basla');word()}
  const LN=6;
- function word(){st.step=0;const w=WB[st.wi];
-  frame(Math.min(st.wi,2),LN,`<div class="onbbuild">${w.b.map((B,bi)=>`<div class="onbblk" data-b="${bi}"><div class="onbjs">${B.j.map(j=>`<div class="onbj${j[0]==='ㅡ'?' hot':''}${j[2]?' dn':''}"><b>${j[0]}</b><span>${j[1]}</span></div>`).join('')}</div><div class="onbsy"><b>${B.s}</b><span>${B.r}</span></div></div>`).join('')}</div><div class="onbeq"></div><p class="onbsub">${L2(`Kelime ${st.wi+1} / 3`,`단어 ${st.wi+1} / 3`)}</p>`,
-   `<button class="onbgo alt" data-onb="again">↺</button><button class="onbgo" data-onb="next" disabled>${L2('Devam ›','다음 ›')}</button>`);
-  talk(w.a[0],w.a[1]);play()}
- function play(){const w=WB[st.wi];tl.forEach(clearTimeout);tl=[];const bl=[...$('onb').querySelectorAll('.onbblk')];bl.forEach(b=>{b.classList.remove('mg');b.querySelectorAll('.onbj').forEach(j=>j.classList.remove('in'))});$o('.onbeq').classList.remove('in');$o('[data-onb=next]').disabled=true;
-  let t=900;w.b.forEach((B,bi)=>{const js=[...bl[bi].querySelectorAll('.onbj')];js.forEach((j,k)=>at(t+k*650,()=>j.classList.add('in')));t+=js.length*650+500;at(t,()=>{bl[bi].classList.add('mg');try{speak(B.s,true)}catch(e){devSay(B.s)}});t+=B.dev?2400:1300});
-  at(t,()=>{const q=$o('.onbeq');q.textContent=`${w.r} → ${w.m}!`;q.classList.add('in');try{speak(w.k,true)}catch(e){}talk(w.z[0],w.z[1],w.an);$o('[data-onb=next]').disabled=false})}
- // AI sesi olmayan hece (림): cihaz sesiyle oku, sonraki ses onu kesmesin diye daha uzun bekle
- function devSay(x){try{const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='ko-KR';const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;u.rate=.85;ss.speak(u)}catch(e){try{speak(x,true)}catch(_){}}}
+ // 글자를 누르면 제자리로 날아가 붙고 그림도 한 조각 채워짐. 차례는 자유, 기다리는 시간 없음
+ const jSes=j=>(AB.find(x=>x[0]===j)||[])[2]||j;
+ function word(){st.step=0;st.got=0;const w=WB[st.wi];st.n=w.b.reduce((n,B)=>n+B.j.length,0);
+  frame(Math.min(st.wi,2),LN,`<div class="onbpic r${st.wi}" aria-hidden="true">${PIC[st.wi]}</div><div class="onbbuild">${w.b.map(B=>`<div class="onbblk${B.j[2]?' alt3':B.j[1][0]==='ㅡ'?' yat':''}"><div class="onbsq">${B.j.map((j,k)=>`<i class="onbsl ${'cvf'[k]}"><b lang="ko">${j[0]}</b></i>`).join('')}<b class="onbsy" lang="ko">${B.s}</b></div><span class="onbr">${B.r}</span></div>`).join('')}</div><div class="onbeq">${w.r} → ${w.m}!</div>`,
+   `<div class="onbtray">${w.b.map((B,bi)=>B.j.map((j,k)=>`<button class="onbh${j[0]==='ㅡ'?' hot':''}" type="button" data-onb="h" data-b="${bi}" data-k="${k}"><b lang="ko">${j[0]}</b><span>${j[1]}</span></button>`).join('')).join('')}</div>`);
+  $o('.onbh').classList.add('ip');
+  try{if(AZ.on())AZ.pre(w.b.flatMap(B=>[B.s,...B.j.map(j=>jSes(j[0]))]).concat(w.k))}catch(e){}
+  talk(w.a[0],w.a[1])}
+ function koy(t){if(t.classList.contains('gt'))return;const w=WB[st.wi],B=w.b[+t.dataset.b],q=$('onb').querySelectorAll('.onbblk')[+t.dataset.b],sl=q.querySelectorAll('.onbsl')[+t.dataset.k],x=sl.firstChild,r=t.firstChild.getBoundingClientRect();
+  t.classList.add('gt');t.classList.remove('ip');sl.classList.add('in');const z=x.getBoundingClientRect();
+  if(x.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)x.animate([{transform:`translate(${r.left+r.width/2-z.left-z.width/2}px,${r.top+r.height/2-z.top-z.height/2}px) scale(${(r.height/z.height).toFixed(2)})`},{transform:'none'}],{duration:210,easing:'cubic-bezier(.3,1.25,.5,1)'});
+  const p=$('onb').querySelectorAll('.onbpic .p')[st.got];if(p)p.classList.add('in');try{BGM.sfx('har'+st.got);TIT('dok')}catch(e){}st.got++;
+  const nx=$o('.onbh:not(.gt)');if(nx)nx.classList.add('ip');
+  if(q.querySelector('.onbsl:not(.in)')){try{speak(jSes(B.j[+t.dataset.k][0]),true)}catch(e){}return}
+  const son=st.got===st.n;at(190,()=>{q.classList.add('mg');try{speak(B.s,true)}catch(e){}if(son)wOk();else{const m=`${B.j.map(j=>j[0]).join(' + ')} = <b>${B.s} (${B.r})</b>!`;talk(m,m,'a-bounce')}})}
+ function wOk(){const w=WB[st.wi],b=$o('.onbbtns');ev('ilk/kelime/'+(st.wi+1));$o('.onbpic').classList.add('ok');$o('.onbeq').classList.add('in');talk(w.z[0],w.z[1],w.an);
+  b.innerHTML=`<button class="onbgo alt" data-onb="again" aria-label="${L2('Tekrar','다시')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M4 5v5h5M4.600 10A8 8 0 1 1 4.300 14.500"/></svg></button><button class="onbgo" data-onb="next">${L2('Devam ›','다음 ›')}</button>`;b.classList.add('bit');
+  at(620,()=>{try{BGM.sfx('ok')}catch(e){}try{speak(w.k,true)}catch(e){}})}
  function abc(){st.step=1;frame(3,LN,`<div class="onbab">${AB.map((x,i)=>`<button class="${x[0]==='ㅡ'?'hot':''}" data-onb="t" data-i="${i}" style="animation-delay:${i*60}ms"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div><p class="onbsub">${L2('Dokun ve dinle','눌러서 들어 봐요')}</p>`,`<button class="onbgo" data-onb="next">${L2('Şimdi sen oku ›','이제 직접 읽기 ›')}</button>`);
   talk('Tebrikler, <b>12 harf</b> öğrendin! Şimdi sana daha önce <b>hiç görmediğin</b> kelimeler göstereceğim. Sadece bu harflerle okuyabilirsin!','축하해요, <b>12글자</b>를 배웠어요! 이제 <b>처음 보는</b> 단어들을 보여 줄게요. 이 글자들만으로 읽을 수 있어요!','a-bounce')}
  // okuma: 1) dinle ve seç (스키) → 2) bloklara dokunarak oku (스타) → 3) isteğe bağlı bonus: 3 saniyede 크리스마스
@@ -3686,7 +3717,8 @@ const ONB=(()=>{
   if(a==='tp'){st.lv=b.dataset.v;summary();return}
   if(a==='g'){st.goal=b.dataset.g;ev('yol/hedef/'+st.goal);summary();return}
   if(a==='run'){close(false);setTimeout(()=>run(),250);return}
-  if(a==='again')return play();
+  if(a==='again')return word();
+  if(a==='h')return koy(b);
   if(a==='t'){const x=AB[+b.dataset.i];b.classList.add('said');try{speak(x[2],true)}catch(e){}return}
   if(a==='next'){if(b.disabled)return;if(st.mode==='lesson'){if(st.step===0){if(st.wi<WB.length-1){st.wi++;word()}else{ev('ilk/harf');abc()}}else if(st.step===1){st.ci=0;st.fast=0;read()}else if(st.step===3){fin()}}return}
   if(a==='hear'){try{speak('스키',true)}catch(e){}return}
