@@ -2350,16 +2350,16 @@ let rSesT=0;function rSes(p,q){clearInterval(rSesT);speak(p,true);if(!q)return;c
  rSesT=setInterval(()=>{const g=performance.now();if($('result').hidden||document.hidden||lastSpeak!==ls||g-t0>9000){clearInterval(rSesT);return}
   if(g-t0<500||voiceBusy()||document.body.classList.contains('tts-wait')){bos=0;return}if(!bos)bos=g;else if(g-bos>=150){clearInterval(rSesT);speak(q,true)}},50)}
 function praiseSay(good){const L=good?PRAISE:CHEERUP;let p;do{p=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&p[0]===praiseLast);praiseLast=p[0];praiseCur=p;
- // 잘했을 때는 말풍선이 이어서 물어봄(번갈아: TOPIK 접수, 한국 유학). 누르면 홈페이지, 스피커는 소리
- const q=good?RSOR[rSorN++%RSOR.length]:null;$('rPraise').innerHTML=`<div class="rpb${q?' sor':''}"><button type="button" class="rpp" data-pk="${esc(p[0])}"><b lang="ko">${esc(p[0])}</b>${S.lang==='ko'?'':`<small>${esc(p[1])}</small>`}<span class="rps">${SPK}</span></button>${q?`<button type="button" class="rpg" data-web="${q[0]}" data-pq="${esc(q[3])}"><span><span lang="ko">${esc(q[2])}</span>${S.lang==='ko'?'':`<small>${esc(q[1])}</small>`}</span><i aria-hidden="true">›</i></button>`:''}</div>`;if(q)gtPre([p[0],q[3]],2);
+ // 잘했을 때는 말풍선이 이어서 물어봄(번갈아: TOPIK 접수, 한국 유학). 말풍선을 누르면 다시 들려주고, 물음 글을 누르면 홈페이지
+ const q=good?RSOR[rSorN++%RSOR.length]:null;$('rPraise').innerHTML=`<div class="rpb${q?' sor':''}"><button type="button" class="rpp" data-pk="${esc(p[0])}"><b lang="ko">${esc(p[0])}</b>${S.lang==='ko'?'':`<small>${esc(p[1])}</small>`}</button>${q?`<button type="button" class="rpg" data-web="${q[0]}" data-pq="${esc(q[3])}"><span><span lang="ko">${esc(q[2])}</span>${S.lang==='ko'?'':`<small>${esc(q[1])}</small>`}</span><i aria-hidden="true">›</i></button>`:''}</div>`;if(q)gtPre([p[0],q[3]],2);
  $('rPraise').classList.remove('pop');void $('rPraise').offsetWidth;$('rPraise').classList.add('pop');setTimeout(()=>{if(!$('result').hidden)rSes(p[0],q&&q[3])},650)}
-$('rPraise').addEventListener('click',e=>{const g=e.target.closest('.rpb')&&$('rPraise').querySelector('[data-web]');if(g&&!e.target.closest('.rps')){clearInterval(rSesT);webAc(g.dataset.web,'sonuc');return}const b=e.target.closest('[data-pk]');if(b)rSes(b.dataset.pk,g&&g.dataset.pq)});
+$('rPraise').addEventListener('click',e=>{const g=e.target.closest('.rpb')&&$('rPraise').querySelector('[data-web]');if(g&&e.target.closest('.rpg')){clearInterval(rSesT);webAc(g.dataset.web,'sonuc');return}const k=e.target.closest('.rpb'),b=k&&k.querySelector('[data-pk]');if(b){rSes(b.dataset.pk,g&&g.dataset.pq);try{k.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],260)}catch(x){}}});
 function renderResult(){
  $('rMini').innerHTML=art(S.lvF||S.level);
  if(deck){$('rTitle').textContent=t('cardRes');$('rSub').textContent=t('cardSub',deck.known,deck.list.length);
   $('rCorrect').textContent=deck.known;$('rL1').textContent=t('known');$('rXp').textContent='+'+deck.xp;$('rStreak').textContent=deck.unknown.size;$('rL3').textContent=t('unknown');lastList=[...deck.unknown.values()]}
  else{$('rTitle').textContent=t('resTitle');$('rSub').textContent=t('resSub',state.correct,state.answered);
-  $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.mistakes.size;$('rL3').textContent=L2('Tekrar edilecek','다시 익힐 단어');lastList=[...state.mistakes.values()]}
+  $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.mistakes.size;$('rL3').textContent=L2('Tekrar','다시 익히기');lastList=[...state.mistakes.values()]}
  $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}${numTag(e)}</strong><small>${e.lit?`(${esc(e.lit)}) · `:''}${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
  $('rHome').textContent=t('home');$('rRetry').textContent=t('retryWrong');$('rRetry').disabled=!lastList.length;
  {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6);shareData={cards:!!deck,a:k,b:n}}
@@ -2733,7 +2733,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['12.08','2027-01-02',{tr:['Ders bitince Deongi sorusunu artık Korece sesli soruyor; altında Türkçesi de var'],ko:['공부를 마치면 덩이가 물음도 한국어로 말해 줘요. 아래에 터키어도 나와요']},608],
+ ['12.08','2027-01-02',{tr:['Ders bitince Deongi artık Korece sesli soruyor. Konuşma balonuna dokunursan yeniden dinlersin','Ders sonu ekranında yanlış yaptığın kelimeler daha rahat görünüyor'],ko:['공부를 마치면 덩이가 한국어로 물어봐요. 말풍선을 누르면 다시 들을 수 있어요','끝 화면에서 틀린 단어가 더 많이 보여요']},608],
  ['12.07','2027-01-02',{tr:['Üniversite haritasında won tutarlarının yanında TL ve dolar karşılığı da görünüyor'],ko:['유학 지도의 원화 옆에 리라와 달러가 함께 보여요']},607],
  ['12.06','2027-01-02',{tr:['Deongi kâğıt uçağıyla geliyor! Bayrağa dokun, deongi.com’daki Kore üniversite haritası açılsın','Ders bitince Deongi sana bir şey soruyor: konuşma balonuna dokun, TOPIK başvurusuna ya da Kore’de üniversite bilgilerine bak','TOPIK sekmesinde başvuru adımları artık sınav tarihinin hemen altında'],ko:['덩이가 종이비행기를 타고 와요! 깃발을 누르면 deongi.com의 한국 유학 지도가 열려요','공부를 마치면 덩이가 물어봐요. 말풍선을 누르면 TOPIK 접수 방법이나 유학 정보를 볼 수 있어요','TOPIK 탭에서 접수 방법이 시험 날짜 바로 아래에 있어요']},606],
  ['12.05','2027-01-02',{tr:['Kore’de okumak isteyenlere harita geldi: 33 üniversite, TOPIK bursları ve Türkiye’den giden öğrenci sayısı. Menü, Kore’de Üniversite','Hangıl’ın ilk dersinde artık Türkiye kelimesini de okuyorsun'],ko:['한국 유학 지도가 생겼어요. 대학교 33곳, TOPIK 장학금, 튀르키예 학생 수를 볼 수 있어요. 메뉴 › 한국 유학','한글 첫 수업에서 이제 튀르키예라는 단어도 읽어요']},604],
