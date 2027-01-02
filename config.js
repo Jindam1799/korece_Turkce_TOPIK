@@ -21,7 +21,7 @@ window.SITE_CONFIG = {
   catDaily: false,
   // AI 음성(선희·지민·인준) mp3 주소. 비워 두면 선택지가 보이지 않아요. 주소에 /audio/ 가 들어가야 해요
   aiVoice: 'audio/v1',
-  aiVoiceAdd: ['audio/x1'],   // yeni eklenen cümlelerin sesi (tools/make_audio_add.py)
+  aiVoiceAdd: ['audio/x1','audio/x2'],   // yeni eklenen cümlelerin sesi (tools/make_audio_add.py)
   // Google 로그인 기록 저장: true로 바꾸면 모두에게 보여요. 그 전에는 주소 뒤에 ?cloud=1을 붙여 연 브라우저에서만 보여요
   cloudLive: true,
   // 홈페이지 회원과 잇기: true면 로그인한 사람의 계정 창에 deongi.com 회원 등급이 보여요. 그 전에는 주소 뒤에 ?hesap=1을 붙여 연 브라우저에서만
@@ -31,8 +31,8 @@ window.SITE_CONFIG = {
   topikLive: true,
   // 앱에 공개한 모의고사 회차. 회차를 더 열려면 topik/번호/ 폴더를 넣고 여기에 번호를 더함 (저장소가 공개라서 유료로 할 회차는 넣지 않기)
   topikAcik: [1, 2],
-  // 문법: 아슬르 선생님의 TOPIK 문법 목록이 정해지면 true. 그 전에는 강의 소개만 보임 (홈페이지 /dilbilgisi/ 와 같은 내용)
-  gramLive: false,
+  // 배우기 > 문법: A1 18개 무료(설명과 미니게임). A2부터는 나중에 유료라 준비 중으로만 보임. false 면 문법 칸이 사라짐. TOPIK 탭의 문법은 이와 따로 강의 소개
+  gramA1: true,
   // 한국 유학 지도(메뉴): 일단 숨김. 말풍선은 TOPIK 이야기만. 다시 보이려면 true. 홈페이지는 덩이 설정의 '한국 유학 보이기'
   uniLive: false,
   // 레벨 테스트(15문제): 아슬르 선생님 확인이 끝나면 true. 그 전에는 '준비 중'
