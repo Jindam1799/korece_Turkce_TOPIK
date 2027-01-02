@@ -2344,12 +2344,16 @@ let lastList=[];
 const PRAISE=[['잘했어!','Aferin!'],['최고야!','Sen bir numarasın!'],['대박!','Vay be, harika!'],['짱이야!','Süpersin!'],['멋지다!','Çok havalısın!'],['쓰담쓰담~','(başını okşar) Aferin sana~'],['수고했어!','Emeğine sağlık!'],['역시 너야!','Tabii ki sensin, başka kim!'],['천재 아니야?','Yoksa dâhi misin?'],['오늘도 해냈어!','Bugün de başardın!']],
  CHEERUP=[['괜찮아, 할 수 있어!','Sorun yok, yapabilirsin!'],['조금만 더 힘내!','Biraz daha gayret!'],['천천히 해도 돼.','Yavaş yavaş da olur.'],['다시 해 보자!','Hadi bir daha deneyelim!'],['포기하지 마!','Pes etme!']];
 let praiseLast='';
-const RSOR=[['topik-takvim/','TOPIK’e nasıl başvurulur, bakalım mı?','TOPIK 접수 방법 보러 갈까?'],['kore-universiteleri/','Kore’de okumayı merak ediyor musun?','한국 유학이 궁금해?']];let rSorN=Math.floor(Math.random()*2);
+const RSOR=[['topik-takvim/','TOPIK’e nasıl başvurulur, bakalım mı?','TOPIK 접수 방법 보러 갈까?','토픽 접수 방법 보러 갈까?'],['kore-universiteleri/','Kore’de okumayı merak ediyor musun?','한국 유학이 궁금해?','한국 유학이 궁금해?']];let rSorN=Math.floor(Math.random()*2);
+// 칭찬이 끝나면 물음을 이어서 읽음(넷째 글이 읽는 글, audio/x1 에 세 목소리). 그 사이 다른 소리를 누르거나 화면을 떠나면 읽지 않음
+let rSesT=0;function rSes(p,q){clearInterval(rSesT);speak(p,true);if(!q)return;const ls=lastSpeak,t0=performance.now();let bos=0;
+ rSesT=setInterval(()=>{const g=performance.now();if($('result').hidden||document.hidden||lastSpeak!==ls||g-t0>9000){clearInterval(rSesT);return}
+  if(g-t0<500||voiceBusy()||document.body.classList.contains('tts-wait')){bos=0;return}if(!bos)bos=g;else if(g-bos>=150){clearInterval(rSesT);speak(q,true)}},50)}
 function praiseSay(good){const L=good?PRAISE:CHEERUP;let p;do{p=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&p[0]===praiseLast);praiseLast=p[0];praiseCur=p;
  // 잘했을 때는 말풍선이 이어서 물어봄(번갈아: TOPIK 접수, 한국 유학). 누르면 홈페이지, 스피커는 소리
- const q=good?RSOR[rSorN++%RSOR.length]:null;$('rPraise').innerHTML=`<div class="rpb${q?' sor':''}"><button type="button" class="rpp" data-pk="${esc(p[0])}"><b lang="ko">${esc(p[0])}</b>${S.lang==='ko'?'':`<small>${esc(p[1])}</small>`}<span class="rps">${SPK}</span></button>${q?`<button type="button" class="rpg" data-web="${q[0]}"><span>${esc(L2(q[1],q[2]))}</span><i aria-hidden="true">›</i></button>`:''}</div>`;
- $('rPraise').classList.remove('pop');void $('rPraise').offsetWidth;$('rPraise').classList.add('pop');setTimeout(()=>{if(!$('result').hidden)speak(p[0],true)},650)}
-$('rPraise').addEventListener('click',e=>{const g=e.target.closest('.rpb')&&$('rPraise').querySelector('[data-web]');if(g&&!e.target.closest('.rps')){webAc(g.dataset.web,'sonuc');return}const b=e.target.closest('[data-pk]');if(b)speak(b.dataset.pk,true)});
+ const q=good?RSOR[rSorN++%RSOR.length]:null;$('rPraise').innerHTML=`<div class="rpb${q?' sor':''}"><button type="button" class="rpp" data-pk="${esc(p[0])}"><b lang="ko">${esc(p[0])}</b>${S.lang==='ko'?'':`<small>${esc(p[1])}</small>`}<span class="rps">${SPK}</span></button>${q?`<button type="button" class="rpg" data-web="${q[0]}" data-pq="${esc(q[3])}"><span><span lang="ko">${esc(q[2])}</span>${S.lang==='ko'?'':`<small>${esc(q[1])}</small>`}</span><i aria-hidden="true">›</i></button>`:''}</div>`;if(q)gtPre([p[0],q[3]],2);
+ $('rPraise').classList.remove('pop');void $('rPraise').offsetWidth;$('rPraise').classList.add('pop');setTimeout(()=>{if(!$('result').hidden)rSes(p[0],q&&q[3])},650)}
+$('rPraise').addEventListener('click',e=>{const g=e.target.closest('.rpb')&&$('rPraise').querySelector('[data-web]');if(g&&!e.target.closest('.rps')){clearInterval(rSesT);webAc(g.dataset.web,'sonuc');return}const b=e.target.closest('[data-pk]');if(b)rSes(b.dataset.pk,g&&g.dataset.pq)});
 function renderResult(){
  $('rMini').innerHTML=art(S.lvF||S.level);
  if(deck){$('rTitle').textContent=t('cardRes');$('rSub').textContent=t('cardSub',deck.known,deck.list.length);
@@ -2729,6 +2733,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['12.08','2027-01-02',{tr:['Ders bitince Deongi sorusunu artık Korece sesli soruyor; altında Türkçesi de var'],ko:['공부를 마치면 덩이가 물음도 한국어로 말해 줘요. 아래에 터키어도 나와요']},608],
  ['12.07','2027-01-02',{tr:['Üniversite haritasında won tutarlarının yanında TL ve dolar karşılığı da görünüyor'],ko:['유학 지도의 원화 옆에 리라와 달러가 함께 보여요']},607],
  ['12.06','2027-01-02',{tr:['Deongi kâğıt uçağıyla geliyor! Bayrağa dokun, deongi.com’daki Kore üniversite haritası açılsın','Ders bitince Deongi sana bir şey soruyor: konuşma balonuna dokun, TOPIK başvurusuna ya da Kore’de üniversite bilgilerine bak','TOPIK sekmesinde başvuru adımları artık sınav tarihinin hemen altında'],ko:['덩이가 종이비행기를 타고 와요! 깃발을 누르면 deongi.com의 한국 유학 지도가 열려요','공부를 마치면 덩이가 물어봐요. 말풍선을 누르면 TOPIK 접수 방법이나 유학 정보를 볼 수 있어요','TOPIK 탭에서 접수 방법이 시험 날짜 바로 아래에 있어요']},606],
  ['12.05','2027-01-02',{tr:['Kore’de okumak isteyenlere harita geldi: 33 üniversite, TOPIK bursları ve Türkiye’den giden öğrenci sayısı. Menü, Kore’de Üniversite','Hangıl’ın ilk dersinde artık Türkiye kelimesini de okuyorsun'],ko:['한국 유학 지도가 생겼어요. 대학교 33곳, TOPIK 장학금, 튀르키예 학생 수를 볼 수 있어요. 메뉴 › 한국 유학','한글 첫 수업에서 이제 튀르키예라는 단어도 읽어요']},604],
