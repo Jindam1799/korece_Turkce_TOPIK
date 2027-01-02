@@ -2344,10 +2344,12 @@ let lastList=[];
 const PRAISE=[['잘했어!','Aferin!'],['최고야!','Sen bir numarasın!'],['대박!','Vay be, harika!'],['짱이야!','Süpersin!'],['멋지다!','Çok havalısın!'],['쓰담쓰담~','(başını okşar) Aferin sana~'],['수고했어!','Emeğine sağlık!'],['역시 너야!','Tabii ki sensin, başka kim!'],['천재 아니야?','Yoksa dâhi misin?'],['오늘도 해냈어!','Bugün de başardın!']],
  CHEERUP=[['괜찮아, 할 수 있어!','Sorun yok, yapabilirsin!'],['조금만 더 힘내!','Biraz daha gayret!'],['천천히 해도 돼.','Yavaş yavaş da olur.'],['다시 해 보자!','Hadi bir daha deneyelim!'],['포기하지 마!','Pes etme!']];
 let praiseLast='';
+const RSOR=[['topik-takvim/','TOPIK’e nasıl başvurulur, bakalım mı?','TOPIK 접수 방법 보러 갈까?'],['kore-universiteleri/','Kore’de okumayı merak ediyor musun?','한국 유학이 궁금해?']];let rSorN=Math.floor(Math.random()*2);
 function praiseSay(good){const L=good?PRAISE:CHEERUP;let p;do{p=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&p[0]===praiseLast);praiseLast=p[0];praiseCur=p;
- $('rPraise').innerHTML=`<button type="button" class="rpb" data-pk="${esc(p[0])}"><b lang="ko">${esc(p[0])}</b>${S.lang==='ko'?'':`<small>${esc(p[1])}</small>`}<span class="rps">${SPK}</span></button>`;
+ // 잘했을 때는 말풍선이 이어서 물어봄(번갈아: TOPIK 접수, 한국 유학). 누르면 홈페이지, 스피커는 소리
+ const q=good?RSOR[rSorN++%RSOR.length]:null;$('rPraise').innerHTML=`<div class="rpb${q?' sor':''}"><button type="button" class="rpp" data-pk="${esc(p[0])}"><b lang="ko">${esc(p[0])}</b>${S.lang==='ko'?'':`<small>${esc(p[1])}</small>`}<span class="rps">${SPK}</span></button>${q?`<button type="button" class="rpg" data-web="${q[0]}"><span>${esc(L2(q[1],q[2]))}</span><i aria-hidden="true">›</i></button>`:''}</div>`;
  $('rPraise').classList.remove('pop');void $('rPraise').offsetWidth;$('rPraise').classList.add('pop');setTimeout(()=>{if(!$('result').hidden)speak(p[0],true)},650)}
-$('rPraise').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b)speak(b.dataset.pk,true)});
+$('rPraise').addEventListener('click',e=>{const g=e.target.closest('.rpb')&&$('rPraise').querySelector('[data-web]');if(g&&!e.target.closest('.rps')){webAc(g.dataset.web,'sonuc');return}const b=e.target.closest('[data-pk]');if(b)speak(b.dataset.pk,true)});
 function renderResult(){
  $('rMini').innerHTML=art(S.lvF||S.level);
  if(deck){$('rTitle').textContent=t('cardRes');$('rSub').textContent=t('cardSub',deck.known,deck.list.length);
@@ -2355,8 +2357,6 @@ function renderResult(){
  else{$('rTitle').textContent=t('resTitle');$('rSub').textContent=t('resSub',state.correct,state.answered);
   $('rCorrect').textContent=state.correct;$('rL1').textContent=t('correct');$('rXp').textContent='+'+state.xp;$('rStreak').textContent=state.mistakes.size;$('rL3').textContent=L2('Tekrar edilecek','다시 익힐 단어');lastList=[...state.mistakes.values()]}
  $('rList').innerHTML=lastList.length?lastList.map(e=>`<div class="ritem"><div><strong>${esc(e.ko)}${numTag(e)}</strong><small>${e.lit?`(${esc(e.lit)}) · `:''}${esc(e.tr)}</small></div><button class="say sm" data-s="${esc(e.id)}" aria-label="${esc(t('listen'))}">${SPK}</button></div>`).join(''):`<div class="empty">${esc(t('noMistake'))}</div>`;
- $('rList').insertAdjacentHTML('beforeend',`<div class="sirada"><p>${L2('Şimdi bunlara bakalım mı?','다음은 이걸 해 볼까요?')}</p><button type="button" data-web="topik-takvim/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.500v4M16 2.500v4M3 10h18M8.500 15.300l2.500 2.500 4.500-4.700"/></svg><b>${L2('TOPIK’e nasıl başvurulur?','TOPIK 접수 방법')}</b><small>deongi.com</small></button><button type="button" data-web="kore-universiteleri/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.300L12 4.800l9.500 4.500L12 13.800z"/><path d="M6.500 11.500v4.300c3 2.700 8 2.700 11 0v-4.300M21.500 9.500v5.500"/></svg><b>${L2('Kore’de üniversite bilgileri','유학 정보 보러 가기')}</b><small>deongi.com</small></button></div>`);
- $('rList').querySelectorAll('[data-web]').forEach(b=>b.onclick=()=>webAc(b.dataset.web,'sonuc'));
  $('rHome').textContent=t('home');$('rRetry').textContent=t('retryWrong');$('rRetry').disabled=!lastList.length;
  {const n=deck?deck.list.length:state.answered,k=deck?deck.known:state.correct;praiseSay(!n||k/n>=.6);shareData={cards:!!deck,a:k,b:n}}
  renderRGoal();renderChal();
@@ -2729,7 +2729,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['12.06','2027-01-02',{tr:['Deongi kâğıt uçağıyla geliyor! Bayrağa dokun, deongi.com’daki Kore üniversite haritası açılsın','Ders bitince TOPIK başvurusu ve Kore’de üniversite bilgileri tek dokunuşta','TOPIK sekmesinde başvuru adımları artık sınav tarihinin hemen altında'],ko:['덩이가 종이비행기를 타고 와요! 깃발을 누르면 deongi.com의 한국 유학 지도가 열려요','공부를 마치면 TOPIK 접수 방법과 유학 정보를 바로 볼 수 있어요','TOPIK 탭에서 접수 방법이 시험 날짜 바로 아래에 있어요']},605],
+ ['12.06','2027-01-02',{tr:['Deongi kâğıt uçağıyla geliyor! Bayrağa dokun, deongi.com’daki Kore üniversite haritası açılsın','Ders bitince Deongi sana bir şey soruyor: konuşma balonuna dokun, TOPIK başvurusuna ya da Kore’de üniversite bilgilerine bak','TOPIK sekmesinde başvuru adımları artık sınav tarihinin hemen altında'],ko:['덩이가 종이비행기를 타고 와요! 깃발을 누르면 deongi.com의 한국 유학 지도가 열려요','공부를 마치면 덩이가 물어봐요. 말풍선을 누르면 TOPIK 접수 방법이나 유학 정보를 볼 수 있어요','TOPIK 탭에서 접수 방법이 시험 날짜 바로 아래에 있어요']},606],
  ['12.05','2027-01-02',{tr:['Kore’de okumak isteyenlere harita geldi: 33 üniversite, TOPIK bursları ve Türkiye’den giden öğrenci sayısı. Menü, Kore’de Üniversite','Hangıl’ın ilk dersinde artık Türkiye kelimesini de okuyorsun'],ko:['한국 유학 지도가 생겼어요. 대학교 33곳, TOPIK 장학금, 튀르키예 학생 수를 볼 수 있어요. 메뉴 › 한국 유학','한글 첫 수업에서 이제 튀르키예라는 단어도 읽어요']},604],
  ['12.04','2027-01-02',{tr:['Hangıl derslerinde harf sesleri daha net: artık hepsi Sun-hi’nin sesiyle. İlk derste harfe dokununca önce harfi, sonra heceyi duyuyorsun'],ko:['한글 공부의 글자 소리가 더 또렷해졌어요. 이제 모두 선희 목소리예요. 첫 수업에서는 글자 소리가 먼저 나오고 음절 소리가 이어져요']},603],
  ['12.03','2027-01-02',{tr:['Hangıl’ın ilk dersi yenilendi: harflere dokun, blokları birleştir, resmi tamamla. Artık beklemek yok'],ko:['한글 첫 수업이 새로워졌어요. 글자를 눌러 블록을 합치고 그림을 완성해요. 이제 기다리지 않아도 돼요']},602],
