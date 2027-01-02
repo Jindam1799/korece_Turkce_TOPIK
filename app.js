@@ -1754,7 +1754,7 @@ function grQ(g,type){if(g.gen)return grQG(g,type);
  if(type==='ox'){const r=Math.random()<.5,tk2=tk.slice();if(!r)tk2[h]='~'+grPair(g,t);return{type,tk,txt:grTxt(tk2)+'.',good:grTxt(tk)+'.',tr,ctx,ok:r}}
  // bd: cümle kur
  const dis=grPair(g,t)||(GR_J(prev)?'이에요':'예요');const tiles=shuffle(tk.map((x,i)=>({x,i})).concat([{x:'~'+dis,i:-1}]));return{type,tk,tr,ctx,tiles,pick:[]}}
-function grSet(g,mode){const n=mode==='mix'?10:8;let types=mode==='mix'?['bl','ox','bd','sp','bl','ox','bd','bl','ox','sp']:Array(n).fill(mode);if(!g.sp)types=types.map((x,i)=>x==='sp'?(i%2?'bd':'bl'):x);
+function grSet(g,mode){const n=mode==='mix'?10:8;let types=mode==='mix'?['bl','ox','bd','sp','bl','ox','bd','bl','ox','sp']:Array(n).fill(mode);/* 4·5·18과의 스피드 답(모자를)은 녹음이 없어 섞어 풀기에는 넣지 않음: 들려주는 말은 모두 녹음된 것만 */if(!g.sp||g.gen)types=types.map((x,i)=>x==='sp'?(i%2?'bd':'bl'):x);
  const qs=[],var_=new Set();let last='';types.forEach(ty=>{let q,k=0,a;do{q=grQ(g,ty);k++;a=q.n||q.good||grTxt(q.tk)+'.'}while(k<24&&(a===last||k<14&&var_.has(a)));last=a;var_.add(a);qs.push(q)});return qs}// 한 판에 같은 문장이 되도록 두 번 안 나오게
 // ---- ekranlar ----
 function grOpen(id){if(!GR_ACIK){show('home');setTab('gram');return}const g=GRAM.find(x=>x.id===id);if(!g){if(!grL||!window.GR_A1)grYuk().then(()=>grOpen(id)).catch(()=>alert(L2('Açılamadı. İnternet bağlantını kontrol et.','열지 못했어요. 인터넷을 확인해 주세요.')));return}try{JR.gram(g)}catch(e){}GR={g};show('gram');grIntro()}
@@ -2751,6 +2751,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['12.12','2027-01-02',{tr:['Dil bilgisi sorularındaki tüm cümleler kayıtlı sesle okunuyor'],ko:['문법 문제의 모든 문장을 녹음된 목소리로 들을 수 있어요']},612],
  ['12.11','2027-01-02',{tr:['Öğren sekmesine dil bilgisi geri geldi: A1’in 18 konusu ücretsiz','Her konuda kısa anlatım, örnek cümleler ve mini oyunlar: hızlı tur, boşluk doldurma, cümle kurma, doğru mu?'],ko:['배우기 탭에 문법이 돌아왔어요. A1 문법 18개가 모두 무료예요','문법마다 짧은 설명, 예문, 미니게임이 있어요: 스피드, 빈칸, 문장 만들기, OX']},611],
  ['12.10','2027-01-02',{tr:['Deongi artık TOPIK’ten konuşuyor: konuşma balonuna dokun, deneme sınavları açılsın'],ko:['덩이가 이제 TOPIK 이야기를 해요. 말풍선을 누르면 모의고사가 열려요']},610],
  ['12.09','2027-01-02',{tr:['Menü ve Deongi’nin konuşma balonları sadeleşti'],ko:['메뉴와 덩이 말풍선을 간결하게 정리했어요']},609],
