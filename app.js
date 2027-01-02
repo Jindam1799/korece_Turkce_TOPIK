@@ -2729,6 +2729,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['12.07','2027-01-02',{tr:['Üniversite haritasında won tutarlarının yanında TL ve dolar karşılığı da görünüyor'],ko:['유학 지도의 원화 옆에 리라와 달러가 함께 보여요']},607],
  ['12.06','2027-01-02',{tr:['Deongi kâğıt uçağıyla geliyor! Bayrağa dokun, deongi.com’daki Kore üniversite haritası açılsın','Ders bitince Deongi sana bir şey soruyor: konuşma balonuna dokun, TOPIK başvurusuna ya da Kore’de üniversite bilgilerine bak','TOPIK sekmesinde başvuru adımları artık sınav tarihinin hemen altında'],ko:['덩이가 종이비행기를 타고 와요! 깃발을 누르면 deongi.com의 한국 유학 지도가 열려요','공부를 마치면 덩이가 물어봐요. 말풍선을 누르면 TOPIK 접수 방법이나 유학 정보를 볼 수 있어요','TOPIK 탭에서 접수 방법이 시험 날짜 바로 아래에 있어요']},606],
  ['12.05','2027-01-02',{tr:['Kore’de okumak isteyenlere harita geldi: 33 üniversite, TOPIK bursları ve Türkiye’den giden öğrenci sayısı. Menü, Kore’de Üniversite','Hangıl’ın ilk dersinde artık Türkiye kelimesini de okuyorsun'],ko:['한국 유학 지도가 생겼어요. 대학교 33곳, TOPIK 장학금, 튀르키예 학생 수를 볼 수 있어요. 메뉴 › 한국 유학','한글 첫 수업에서 이제 튀르키예라는 단어도 읽어요']},604],
  ['12.04','2027-01-02',{tr:['Hangıl derslerinde harf sesleri daha net: artık hepsi Sun-hi’nin sesiyle. İlk derste harfe dokununca önce harfi, sonra heceyi duyuyorsun'],ko:['한글 공부의 글자 소리가 더 또렷해졌어요. 이제 모두 선희 목소리예요. 첫 수업에서는 글자 소리가 먼저 나오고 음절 소리가 이어져요']},603],
