@@ -654,9 +654,11 @@ let TK_DN=(()=>{try{const m=location.search.match(/[?&]topik=([01])/);if(m)local
 let tkL=null,TKA='';function tkYuk(){return tkL||(tkL=new Promise((ok,no)=>{const kur=()=>{TOPIK.kur({duz:(window.SITE_CONFIG&&SITE_CONFIG.topikUrl)||'',S:()=>S,save,gain,ko:()=>S.lang==='ko',acik:()=>TK_OK(),sacik:()=>TK_DN||!!(window.SITE_CONFIG&&SITE_CONFIG.seviyeLive),surum:BUILD,dene:()=>{TK_DN=!TK_DN;try{localStorage.setItem('dgTopikTest',TK_DN?'1':'0')}catch(e){}},show,calisti:()=>studied(1),
  sfx:k=>{try{BGM.sfx(k)}catch(e){}},sus:()=>{try{AZ.stop();speechSynthesis.cancel()}catch(e){}},ac:u=>webAc(u,'topik'),gram:GR_ACIK?grBagla:null,ev:()=>{HTAB='topik';show('home');renderHome()},say:(p,t)=>gcEv('tr/'+p,t),bitti:()=>{played=true;try{gcEv('tr/topik/1')}catch(e){}}});ok()};
  if(window.TOPIK)return kur();const x=document.createElement('script');x.src='topik.js?v='+BUILD;x.onload=kur;x.onerror=()=>{tkL=null;no()};document.head.appendChild(x)}))}
+// 한국 유학은 일단 모두 숨김(원주 님, 2027-01-02). config.js 의 uniLive 를 true 로 하면 메뉴, 말풍선, 종이비행기, 공부 마친 뒤 물음, 새 소식에 한꺼번에 다시 나옴
+const UNI_AC=!!(window.SITE_CONFIG&&SITE_CONFIG.uniLive);
 // 한국 유학 지도(uni.js, 메뉴 안): 처음 누를 때만 받음. 자세한 조건은 홈페이지에서
 let unL=null;function unYuk(){return unL||(unL=new Promise((ok,no)=>{const x=document.createElement('script');x.src='uni.js?v='+BUILD;x.onload=()=>{UNI.kur({ko:()=>S.lang==='ko',sfx:k=>{try{BGM.sfx(k)}catch(e){}},ac:u=>webAc(u,'harita'),v:BUILD,deongi:logoSVG});ok()};x.onerror=()=>{unL=null;no()};document.head.appendChild(x)}))}
-function setTab(t){if(t==='gram'){TKA='gram';t='topik'}/* 문법은 TOPIK 탭 안에만 */$('home').classList.toggle('tam',t==='home');if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
+function setTab(t){if(t==='uni'&&!UNI_AC)t='home';if(t==='gram'){TKA='gram';t='topik'}/* 문법은 TOPIK 탭 안에만 */$('home').classList.toggle('tam',t==='home');if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerB()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
  const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
  document.querySelectorAll('#tabBar [data-tab]').forEach((b,i)=>{const on=b.dataset.tab===(sub||t);b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('tabBar').style.setProperty('--ti',i)}else b.removeAttribute('aria-current')});renderTab(t)}
@@ -747,7 +749,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
   +it('daily','📜',L2('Günün sorusu','오늘의 문제'),L2('Kore ve Türkiye üzerine her gün bir soru','한국과 튀르키예에 관한 문제가 매일 하나'),ok(d1))
   +it('cat','🐱',L2('Çatı Kedisi','지붕 고양이'),L2('Çatıdan çatıya atla, doğru anlamı seç','지붕을 달리며 알맞은 뜻 고르기'),crFree()?L2('Bugün ücretsiz','오늘 무료'):''))}
  if(t==='more'){el=$('tabMore');el.innerHTML=hd(lb.more)+`<div class="mlang"><span>${L2('Dil','언어')}</span><div class="lang"><button data-lang="tr" aria-pressed="${!ko}">Türkçe</button><button data-lang="ko" aria-pressed="${ko}">한국어</button></div></div>`
-  +sec(L2('Kore’de okumak','한국에서 공부하기'))+ls(it('uni','<svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M2.5 8.800 12 4.500l9.500 4.300L12 13.200z" fill="#2f6fc4" stroke="#1d2b4f" stroke-width="1.300" stroke-linejoin="round"/><path d="M6.500 10.800v4.700c2.800 2.600 8.200 2.600 11 0v-4.700L12 13.200z" fill="#7db4ee" stroke="#1d2b4f" stroke-width="1.300" stroke-linejoin="round"/><path d="M21.300 9v5.500" stroke="#1d2b4f" stroke-width="1.300" stroke-linecap="round"/><circle cx="21.300" cy="15.600" r="1.500" fill="#d8202f"/></svg>',L2('Kore’de Üniversite','한국 유학'),L2('Harita ve burslar','지도와 장학금'))+it('web','<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="#2f6fc4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke="#d8202f" d="M3 12h18"/><path d="M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>',L2('Web sitesi','홈페이지'),'deongi.com')).replace('mlist','mlist iki')
+  +(UNI_AC?sec(L2('Kore’de okumak','한국에서 공부하기'))+ls(it('uni','<svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M2.5 8.800 12 4.500l9.500 4.300L12 13.200z" fill="#2f6fc4" stroke="#1d2b4f" stroke-width="1.300" stroke-linejoin="round"/><path d="M6.500 10.800v4.700c2.800 2.600 8.200 2.600 11 0v-4.700L12 13.200z" fill="#7db4ee" stroke="#1d2b4f" stroke-width="1.300" stroke-linejoin="round"/><path d="M21.300 9v5.500" stroke="#1d2b4f" stroke-width="1.300" stroke-linecap="round"/><circle cx="21.300" cy="15.600" r="1.500" fill="#d8202f"/></svg>',L2('Kore’de Üniversite','한국 유학'),L2('Harita ve burslar','지도와 장학금'))+it('web','<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="#2f6fc4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke="#d8202f" d="M3 12h18"/><path d="M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>',L2('Web sitesi','홈페이지'),'deongi.com')).replace('mlist','mlist iki'):'')
   +sec(L2('Benim çalışmam','내 공부'))+ls(it('prog','📊',L2('İlerleme','진도표'),L2('Hangi seviyede ne kadar öğrendin','단계마다 얼마나 익혔는지'))
    +it('jr','✍',L2('Günlüğüm','학습 일기'),L2('Her gün ne çalıştığın takvimde','날마다 공부한 것을 달력으로'))
    +it('book','📖',L2('Bitki rehberi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록')))
@@ -2350,8 +2352,8 @@ let rSesT=0;function rSes(p,q){clearInterval(rSesT);speak(p,true);if(!q)return;c
  rSesT=setInterval(()=>{const g=performance.now();if($('result').hidden||document.hidden||lastSpeak!==ls||g-t0>9000){clearInterval(rSesT);return}
   if(g-t0<500||voiceBusy()||document.body.classList.contains('tts-wait')){bos=0;return}if(!bos)bos=g;else if(g-bos>=150){clearInterval(rSesT);speak(q,true)}},50)}
 function praiseSay(good){const L=good?PRAISE:CHEERUP;let p;do{p=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&p[0]===praiseLast);praiseLast=p[0];praiseCur=p;
- // 잘했을 때는 말풍선이 이어서 물어봄(번갈아: TOPIK 접수, 한국 유학). 칭찬과 물음은 한 말처럼 같은 글씨로. 말풍선을 누르면 다시 들려주고, 오른쪽 '보기 ›'를 누르면 홈페이지
- const q=good?RSOR[rSorN++%RSOR.length]:null;const ko=S.lang==='ko',iki=(a,b)=>`<span>${esc(a)}</span>${b?` <span>${esc(b)}</span>`:''}`;
+ // 잘했을 때는 말풍선이 이어서 물어봄(번갈아: TOPIK 접수, 한국 유학. 유학을 숨긴 동안은 한 번 걸러 TOPIK 접수만). 칭찬과 물음은 한 말처럼 같은 글씨로. 말풍선을 누르면 다시 들려주고, 오른쪽 '보기 ›'를 누르면 홈페이지
+ const q=good&&(rSorN++%2?UNI_AC&&RSOR[1]:RSOR[0])||null;const ko=S.lang==='ko',iki=(a,b)=>`<span>${esc(a)}</span>${b?` <span>${esc(b)}</span>`:''}`;
  $('rPraise').innerHTML=`<div class="rpb"><button type="button" class="rpp" data-pk="${esc(p[0])}"><b lang="ko">${iki(p[0],q&&q[2])}</b>${ko?'':`<small>${iki(p[1],q&&q[1])}</small>`}</button>${q?`<button type="button" class="rpg" data-web="${q[0]}" data-pq="${esc(q[3])}" aria-label="${esc(L2(q[1],q[2]))}">${L2('Bak','보기')}<i aria-hidden="true">›</i></button>`:''}</div>`;if(q)gtPre([p[0],q[3]],2);
  $('rPraise').classList.remove('pop');void $('rPraise').offsetWidth;$('rPraise').classList.add('pop');setTimeout(()=>{if(!$('result').hidden)rSes(p[0],q&&q[3])},650)}
 $('rPraise').addEventListener('click',e=>{const g=e.target.closest('.rpb')&&$('rPraise').querySelector('[data-web]');if(g&&e.target.closest('.rpg')){clearInterval(rSesT);webAc(g.dataset.web,'sonuc');return}const k=e.target.closest('.rpb'),b=k&&k.querySelector('[data-pk]');if(b){rSes(b.dataset.pk,g&&g.dataset.pq);try{k.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],260)}catch(x){}}});
@@ -2734,6 +2736,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['12.09','2027-01-02',{tr:['Menü ve Deongi’nin konuşma balonları sadeleşti'],ko:['메뉴와 덩이 말풍선을 간결하게 정리했어요']},609],
  ['12.08','2027-01-02',{tr:['Ders bitince Deongi artık Korece sesli soruyor. Konuşma balonuna dokunursan yeniden dinlersin','Ders sonu ekranında yanlış yaptığın kelimeler daha rahat görünüyor'],ko:['공부를 마치면 덩이가 한국어로 물어봐요. 말풍선을 누르면 다시 들을 수 있어요','끝 화면에서 틀린 단어가 더 많이 보여요']},608],
  ['12.07','2027-01-02',{tr:['Üniversite haritasında won tutarlarının yanında TL ve dolar karşılığı da görünüyor'],ko:['유학 지도의 원화 옆에 리라와 달러가 함께 보여요']},607],
  ['12.06','2027-01-02',{tr:['Deongi kâğıt uçağıyla geliyor! Bayrağa dokun, deongi.com’daki Kore üniversite haritası açılsın','Ders bitince Deongi sana bir şey soruyor: konuşma balonuna dokun, TOPIK başvurusuna ya da Kore’de üniversite bilgilerine bak','TOPIK sekmesinde başvuru adımları artık sınav tarihinin hemen altında'],ko:['덩이가 종이비행기를 타고 와요! 깃발을 누르면 deongi.com의 한국 유학 지도가 열려요','공부를 마치면 덩이가 물어봐요. 말풍선을 누르면 TOPIK 접수 방법이나 유학 정보를 볼 수 있어요','TOPIK 탭에서 접수 방법이 시험 날짜 바로 아래에 있어요']},606],
@@ -2783,6 +2786,8 @@ const NOTES=[
 ['11.62','2026-12-29',{tr:['Kelime öbeği sorularında “Senin cevabın” düğmesi artık seçtiğin öbeği okuyor 🔊'],ko:['짝꿍어휘 문제에서 ‘내가 고른 답’ 버튼을 누르면 이제 고른 표현 그대로 들려요 🔊']}],
 ['11.61','2026-12-29',{tr:['Yazma tablette de yan ekranda açılıyor ✍️','Yazma artık yan ekranda açılıyor: kutular çok daha büyük ✍️','Bitki arkadaşların yüzleri gövdelerine tam oturdu: gözler ve yanaklar artık ince gövdelerden taşmıyor 🌿'],ko:['태블릿에서도 쓰기가 가로 화면으로 열려요 ✍️','쓰기를 시작하면 화면이 가로로 바뀌어 칸이 훨씬 커져요 ✍️','식물 친구들의 표정이 몸에 꼭 맞게 들어갔어요. 가는 줄기에서도 눈과 볼이 삐져나오지 않아요 🌿']}]
 ];
+// 유학을 숨긴 동안은 새 소식에서도 유학 글을 뺌
+if(!UNI_AC)for(let i=NOTES.length;i--;){const n=NOTES[i][2],f=l=>l.filter(x=>!/[Üü]niversite|Kore’de oku|유학/.test(x));n.tr=f(n.tr);n.ko=f(n.ko);if(!n.tr.length)NOTES.splice(i,1)}
 const BUILD=((document.querySelector('script[src*="app.js?v="]')||{}).src||'').replace(/.*v=(\d+).*/,'$1');
 function renderNotes(acik){// tarihe göre grupla; yalnızca en yeni gün açık, diğerleri kapalı
  const ko=S.lang==='ko',g=[];NOTES.concat(window.ESKI_NOT||[]).forEach(([v,d,n,b])=>{let x=g.find(y=>y.d===d);if(!x)g.push(x={d,v:[],it:[],b:0});x.v.push(v);if(b>x.b)x.b=b;x.it.push(...n[S.lang])});
@@ -2978,8 +2983,8 @@ function ucUc(){ucOldu=true;S.uni={...S.uni,p:dayNo(),pn:((S.uni||{}).pn||0)+1,p
  b.innerHTML=`<span class="uby">${L2('Kore üniversite haritası','한국 유학 지도')} ›</span><i></i><span class="ugv" aria-hidden="true"><svg viewBox="0 0 120 50"><path ${K} d="M118 17 12 3l8 24z" fill="#dce9f8"/><path ${K} d="M118 17 20 27l-3-9z" fill="#b9d0ec"/></svg>${logoSVG()}<svg viewBox="0 0 120 50"><path ${K} d="M118 17 26 27l12 21z" fill="#c3d7f0"/><path ${K} d="M118 17 20 24 1 40z" fill="#fff"/></svg></span>`;
  b.onclick=e=>{e.stopPropagation();S.uni={...S.uni,pw:1};save();b.remove();webAc('kore-universiteleri/','ucak')};
  b.addEventListener('animationend',e=>{if(e.target===b)b.remove()});setTimeout(()=>b.remove(),2e4);$('mascot').parentElement.append(b)}
-setInterval(()=>{if(ucOldu||navigator.onLine===false||!(S.obH||S.xp>0))return;if(!ucBosMu()){ucBos=0;return}if(++ucBos>=2){if(ucGun())ucUc();else ucBos=-600}},1000);// 말풍선이 사라진 뒤 2초
-function uniDavet(){const u=S.uni||{},d=dayNo();return introDone&&!ucOldu&&++uniC===2&&!!(S.obH||S.xp>0)&&!(d-(u.t||-9)<3)&&!(u.d===d&&u.n>=2)}
+if(UNI_AC)setInterval(()=>{if(ucOldu||navigator.onLine===false||!(S.obH||S.xp>0))return;if(!ucBosMu()){ucBos=0;return}if(++ucBos>=2){if(ucGun())ucUc();else ucBos=-600}},1000);// 말풍선이 사라진 뒤 2초
+function uniDavet(){if(!UNI_AC)return false;const u=S.uni||{},d=dayNo();return introDone&&!ucOldu&&++uniC===2&&!!(S.obH||S.xp>0)&&!(d-(u.t||-9)<3)&&!(u.d===d&&u.n>=2)}
 function uniGit(){uniEv=1;setTab('uni')}
 function cheer(tap,line){
  if(!tap&&Date.now()-wSu<2900)return; // sulanırken balon çıkmasın

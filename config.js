@@ -33,6 +33,8 @@ window.SITE_CONFIG = {
   topikAcik: [1, 2],
   // 문법: 아슬르 선생님의 TOPIK 문법 목록이 정해지면 true. 그 전에는 강의 소개만 보임 (홈페이지 /dilbilgisi/ 와 같은 내용)
   gramLive: false,
+  // 한국 유학(지도, 말풍선, 종이비행기, 물음): 일단 숨김. 다시 보이려면 true. 홈페이지는 덩이 설정의 '한국 유학 보이기'
+  uniLive: false,
   // 레벨 테스트(15문제): 아슬르 선생님 확인이 끝나면 true. 그 전에는 '준비 중'
   seviyeLive: true,
   // 선생님이 deongi.com 검수 화면에서 고친 글을 읽어 오는 곳 (뒤에 회차 번호가 붙음)
