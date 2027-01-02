@@ -767,18 +767,18 @@ document.querySelectorAll('#tabBar [data-tab]').forEach(b=>b.onclick=()=>setTab(
 function hangulda(){try{return ONB.hangulda()}catch(e){return false}}
 function hContYaz(){const ko=S.lang==='ko',L=curLevel(),nm=ko&&L.nameKo?L.nameKo:L.name;$('hCont').innerHTML=`<span class="hci">▶</span><span><b>${esc(L2('Devam et','이어서 공부'))}</b><small>${hangulda()?L2('Hangıl · Harfler','한글 · 글자'):esc(nm)+' · '+esc(t2quiz())}</small></span><span class="arr">›</span>`}
 $('hCont').onclick=()=>hangulda()?openHangul():$('bStart').click();
-// yılbaşı süsü: 24–25 Aralık Noel, 26 Aralık – 2 Ocak yeni yıl; tarih geçince kendiliğinden kalkar (?season=xmas|ny ile denenir)
+// yılbaşı süsü: 24–25 Aralık Noel, 26 Aralık – 1 Ocak yeni yıl; tarih geçince kendiliğinden kalkar (?season=xmas|ny ile denenir)
 // 이스탄불의 지금(UTC+3). 어느 나라에서 열어도 새해는 이스탄불 시간으로 맞음
 function istAn(ek){const d=new Date(Date.now()+(ek||0));return new Date(d.getTime()+(d.getTimezoneOffset()+180)*6e4)}
-function seasonNow(){try{const q=new URLSearchParams(location.search).get('season');if(q==='xmas'||q==='ny')return q}catch(e){}const d=istAn(),m=d.getMonth(),n=d.getDate();return m===11&&(n===24||n===25)?'':(m===11&&n>25)||(m===0&&n<3)?'ny':''}
+function seasonNow(){try{const q=new URLSearchParams(location.search).get('season');if(q==='xmas'||q==='ny')return q}catch(e){}const d=istAn(),m=d.getMonth(),n=d.getDate();return m===11&&(n===24||n===25)?'':(m===11&&n>25)||(m===0&&n<2)?'ny':''}
 let seaDone='',seaSaid=false;
 function renderSeason(){const k=seasonNow();if(k===seaDone)return;seaDone=k;seaSaid=false} // 트리·전구·눈 장식은 뺌(사용자 결정). 새해 인사말만 남음
-// ---------- 새해 불꽃놀이: 12월 31일 ~ 1월 2일(이스탄불 날짜) 첫 화면 풍경 위. 날짜가 지나면 저절로 없어짐. ?season=ny 로 미리 봄, &geri=8 은 자정 8초 전 ----------
+// ---------- 새해 불꽃놀이: 12월 31일 ~ 1월 1일(이스탄불 날짜) 첫 화면 풍경 위. 날짜가 지나면 저절로 없어짐. ?season=ny 로 미리 봄, &geri=8 은 자정 8초 전 ----------
 // 처음 20초는 활짝, 그다음은 드문드문. 12월 31일 마지막 10초는 거꾸로 세고, 자정에 크게 터지며 새해 숫자가 불꽃으로 나옴. 풍경을 누르면 그 자리에서도 터짐
 const FF=(()=>{let c=null,x=null,W=0,H=0,D=1,raf=0,son=0,P=[],R=[],bas=0,sir=0,yaz=0,ev=0,kay=0;
  const Qs=k=>{try{return new URLSearchParams(location.search).get(k)}catch(e){return null}};if(Qs('geri')&&Qs('season')==='ny'){const n=istAn();kay=new Date(n.getFullYear(),11,31,24,0,0)-n-(+Qs('geri')||8)*1000}
  const now=()=>istAn(kay),RN=['#ff3b4e','#ffc629','#2f8bff','#25c46b','#ff5fb0','#a25bff','#ff8a1f','#19c3d6'],az=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,rs=(a,b)=>a+Math.random()*(b-a),gece=()=>sceneMode!=='day';
- const gun=()=>{if(Qs('season')==='ny')return true;const d=now(),m=d.getMonth(),n=d.getDate();return(m===11&&n===31)||(m===0&&n<3)};
+ const gun=()=>{if(Qs('season')==='ny')return true;const d=now(),m=d.getMonth(),n=d.getDate();return(m===11&&n===31)||(m===0&&n<2)};
  const acik=()=>!document.hidden&&!$('home').hidden&&HTAB==='home'&&!document.querySelector('.modal:not([hidden])')&&!$('intro');
  function boy(){const h=c.parentNode;D=Math.min(1.75,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;c.width=W*D;c.height=H*D}
  function kivil(X,Y,vx,vy,r,o,b,g,k){if(P.length<900)P.push({X,Y,vx,vy,r,o,t:0,b,g:g==null?52:g,k:k||0,X0:X,Y0:Y})}
