@@ -2717,6 +2717,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['12.03','2027-01-02',{tr:['Hangıl’ın ilk dersi yenilendi: harflere dokun, blokları birleştir, resmi tamamla. Artık beklemek yok'],ko:['한글 첫 수업이 새로워졌어요. 글자를 눌러 블록을 합치고 그림을 완성해요. 이제 기다리지 않아도 돼요']},602],
  ['12.02','2027-01-02',{tr:['Gizlilik politikası yenilendi: hangi oyunun ve TOPIK çalışmasının kaç kez açıldığını isimsiz olarak sayıyoruz'],ko:['개인정보 처리방침을 고쳤어요. 어떤 게임과 TOPIK 연습을 몇 번 열었는지 이름 없이 세요']},601],
  ['12.01','2027-01-02',{tr:['Uygulama ilk kez açılırken başlangıç ekranı çok daha çabuk geliyor'],ko:['앱을 처음 열 때 시작 화면이 훨씬 빨리 나와요']},600],
  ['12.00','2027-01-01',{tr:['Uygulama artık daha hızlı açılıyor. Yeni sürüm arka planda iniyor','İlk rehberde konuşma balonu düğmelerin üstüne gelmiyor','Hangıl’a yeni başlayanlar ana sayfadan doğrudan harflere geçiyor'],ko:['앱이 더 빨리 열려요. 새 버전은 뒤에서 받아요','첫 안내에서 말풍선이 단추를 가리지 않아요','한글을 처음 배우는 사람은 첫 화면에서 바로 글자로 가요']},599],
