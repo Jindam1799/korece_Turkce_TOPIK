@@ -3083,19 +3083,20 @@ const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replac
   let ix=null;for(const bs of [base].concat(adds)){const pp=bs+'/'+v.slice(3)+'/'+hash(t);let j=null;try{j=await idx(pp)}catch(e){}if(j&&Object.prototype.hasOwnProperty.call(j,t)){p=pp;ix=j;break}}if(!ix){const pb=await premAudio(v.slice(3),hash(t),t);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}throw 0}const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
   let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(o,o+n);if(b.byteLength!==n)throw 0;b=new Blob([b],{type:'audio/mpeg'});
   try{if(c)await c.put(key,new Response(b))}catch(e){}return b}
- const get=t=>{const v=cur()||AZV[0][0],k=v+'|'+t;if(!BL.has(k)){const q=load(v,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
+ const get=(t,w)=>{const v=w||cur()||AZV[0][0],k=v+'|'+t;if(!BL.has(k)){const q=load(v,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
  // ses yoksa ya da internet yoksa telefonun kendi sesi okur
- function say(t){const me=++id;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}window.__utt=null;
+ function say(t,w){const me=++id;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}window.__utt=null;
   const fail=()=>{if(me!==id)return;id++;BGM.duck(false);ttsWait(false);try{speakDevice(t,false,true)}catch(e){}};
   ttsWait(true);const late=setTimeout(fail,5000);
-  get(t).then(b=>{clearTimeout(late);if(me!==id)return;ttsWait(false);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);GTcur=GTA;
+  get(t,w).then(b=>{clearTimeout(late);if(me!==id)return;ttsWait(false);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);GTcur=GTA;
    GTA.onended=()=>BGM.duck(false);GTA.onerror=fail;GTA.src=url;try{GTA.preservesPitch=true;GTA.playbackRate=Math.max(.35,+S.rate||1)}catch(e){}
    BGM.duck(true);const p=GTA.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;fail()})}).catch(()=>{clearTimeout(late);fail()})}
- return{on,cur,say,ready:!!base,stop:()=>{id++},pre:(l,m)=>{if(navigator.onLine!==false)[...new Set((l||[]).filter(Boolean).map(String))].slice(0,m||14).forEach(t=>get(t).catch(()=>{}))}}})();
-function speak(text,force){
+ return{on,cur,say,ready:!!base,stop:()=>{id++},pre:(l,m,w)=>{if(navigator.onLine!==false)[...new Set((l||[]).filter(Boolean).map(String))].slice(0,m||14).forEach(t=>get(t,w).catch(()=>{}))}}})();
+// v: bu sesi zorla (ör. 'az:sunhi'); boşsa ayarlarda seçilen ses
+function speak(text,force,v){
  if(!S.auto&&!force)return;lastSpeak=performance.now();
  try{try{GTA.pause();if(GTcur!==GTA)GTcur.pause()}catch(e){}
-  AZ.stop();if(AZ.on()){AZ.say(String(text));return}
+  AZ.stop();if(AZ.ready&&v||AZ.on()){AZ.say(String(text),v);return}
   // cihazda Korece ses yoksa (ör. Windows'ta Firefox) yabancı ses Hangıl'ı garip okur → Google sesine geç
   if((S.voice==='gt'||noKoVoice()||weakAuto())&&navigator.onLine!==false)speakGT(text);else speakDevice(text,S.voice==='male')}catch(e){}
 }
@@ -3645,22 +3646,24 @@ const ONB=(()=>{
  const LN=6;
  // 글자를 누르면 제자리로 날아가 붙고 그림도 한 조각 채워짐. 차례는 자유, 기다리는 시간 없음
  const jSes=j=>(AB.find(x=>x[0]===j)||[])[2]||j;
+ // dersteki harf ve kelimeler hep Sun-hi'nin sesiyle (diğer seslerde tek ünlüler çok kısa ya da cihaza göre değişiyor)
+ const SES='az:sunhi',ses=t=>speak(t,true,SES);
  function word(){st.step=0;st.got=0;const w=WB[st.wi];st.n=w.b.reduce((n,B)=>n+B.j.length,0);
   frame(Math.min(st.wi,2),LN,`<div class="onbpic r${st.wi}" aria-hidden="true">${PIC[st.wi]}</div><div class="onbbuild">${w.b.map(B=>`<div class="onbblk${B.j[2]?' alt3':B.j[1][0]==='ㅡ'?' yat':''}"><div class="onbsq">${B.j.map((j,k)=>`<i class="onbsl ${'cvf'[k]}"><b lang="ko">${j[0]}</b></i>`).join('')}<b class="onbsy" lang="ko">${B.s}</b></div><span class="onbr">${B.r}</span></div>`).join('')}</div><div class="onbeq">${w.r} → ${w.m}!</div>`,
    `<div class="onbtray">${w.b.map((B,bi)=>B.j.map((j,k)=>`<button class="onbh${j[0]==='ㅡ'?' hot':''}" type="button" data-onb="h" data-b="${bi}" data-k="${k}"><b lang="ko">${j[0]}</b><span>${j[1]}</span></button>`).join('')).join('')}</div>`);
   $o('.onbh').classList.add('ip');
-  try{if(AZ.on())AZ.pre(w.b.flatMap(B=>[B.s,...B.j.map(j=>jSes(j[0]))]).concat(w.k))}catch(e){}
+  try{AZ.ready&&AZ.pre(w.b.flatMap(B=>[B.s,...B.j.map(j=>jSes(j[0]))]).concat(w.k),0,SES)}catch(e){}
   talk(w.a[0],w.a[1])}
  function koy(t){if(t.classList.contains('gt'))return;const w=WB[st.wi],B=w.b[+t.dataset.b],q=$('onb').querySelectorAll('.onbblk')[+t.dataset.b],sl=q.querySelectorAll('.onbsl')[+t.dataset.k],x=sl.firstChild,r=t.firstChild.getBoundingClientRect();
   t.classList.add('gt');t.classList.remove('ip');sl.classList.add('in');const z=x.getBoundingClientRect();
   if(x.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)x.animate([{transform:`translate(${r.left+r.width/2-z.left-z.width/2}px,${r.top+r.height/2-z.top-z.height/2}px) scale(${(r.height/z.height).toFixed(2)})`},{transform:'none'}],{duration:210,easing:'cubic-bezier(.3,1.25,.5,1)'});
   const p=$('onb').querySelectorAll('.onbpic .p')[st.got];if(p)p.classList.add('in');try{BGM.sfx('har'+st.got);TIT('dok')}catch(e){}st.got++;
   const nx=$o('.onbh:not(.gt)');if(nx)nx.classList.add('ip');
-  if(q.querySelector('.onbsl:not(.in)')){try{speak(jSes(B.j[+t.dataset.k][0]),true)}catch(e){}return}
-  const son=st.got===st.n;at(190,()=>{q.classList.add('mg');try{speak(B.s,true)}catch(e){}if(son)wOk();else{const m=`${B.j.map(j=>j[0]).join(' + ')} = <b>${B.s} (${B.r})</b>!`;talk(m,m,'a-bounce')}})}
+  if(q.querySelector('.onbsl:not(.in)')){try{ses(jSes(B.j[+t.dataset.k][0]))}catch(e){}return}
+  const son=st.got===st.n;at(190,()=>{q.classList.add('mg');try{ses(B.s)}catch(e){}if(son)wOk();else{const m=`${B.j.map(j=>j[0]).join(' + ')} = <b>${B.s} (${B.r})</b>!`;talk(m,m,'a-bounce')}})}
  function wOk(){const w=WB[st.wi],b=$o('.onbbtns');ev('ilk/kelime/'+(st.wi+1));$o('.onbpic').classList.add('ok');$o('.onbeq').classList.add('in');talk(w.z[0],w.z[1],w.an);
   b.innerHTML=`<button class="onbgo alt" data-onb="again" aria-label="${L2('Tekrar','다시')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M4 5v5h5M4.600 10A8 8 0 1 1 4.300 14.500"/></svg></button><button class="onbgo" data-onb="next">${L2('Devam ›','다음 ›')}</button>`;b.classList.add('bit');
-  at(620,()=>{try{BGM.sfx('ok')}catch(e){}try{speak(w.k,true)}catch(e){}})}
+  at(620,()=>{try{BGM.sfx('ok')}catch(e){}try{ses(w.k)}catch(e){}})}
  function abc(){st.step=1;frame(3,LN,`<div class="onbab">${AB.map((x,i)=>`<button class="${x[0]==='ㅡ'?'hot':''}" data-onb="t" data-i="${i}" style="animation-delay:${i*60}ms"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div><p class="onbsub">${L2('Dokun ve dinle','눌러서 들어 봐요')}</p>`,`<button class="onbgo" data-onb="next">${L2('Şimdi sen oku ›','이제 직접 읽기 ›')}</button>`);
   talk('Tebrikler, <b>12 harf</b> öğrendin! Şimdi sana daha önce <b>hiç görmediğin</b> kelimeler göstereceğim. Sadece bu harflerle okuyabilirsin!','축하해요, <b>12글자</b>를 배웠어요! 이제 <b>처음 보는</b> 단어들을 보여 줄게요. 이 글자들만으로 읽을 수 있어요!','a-bounce')}
  // okuma: 1) dinle ve seç (스키) → 2) bloklara dokunarak oku (스타) → 3) isteğe bağlı bonus: 3 saniyede 크리스마스
@@ -3676,17 +3679,17 @@ const ONB=(()=>{
   const pt=e=>{const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*c.width/r.width,(t.clientY-r.top)*c.height/r.height]};
   const down=e=>{e.preventDefault();dn=true;[lx,ly]=pt(e)},move=e=>{if(!dn)return;e.preventDefault();const[x,y]=pt(e);g.strokeStyle='#0b4da2';g.lineWidth=22;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();st.ink+=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(st.ink>700){const b=$o('[data-onb=wdone]');if(b)b.disabled=false}},up=()=>{dn=false};
   c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointerleave',up)}
- function wDone(){if(st.ans)return;st.ans=true;try{BGM.sfx('ok')}catch(e){}try{speak('스키',true)}catch(e){}$('onbWh').textContent='스키 = sı·ki → ski!';anim('a-jump');
+ function wDone(){if(st.ans)return;st.ans=true;try{BGM.sfx('ok')}catch(e){}try{ses('스키')}catch(e){}$('onbWh').textContent='스키 = sı·ki → ski!';anim('a-jump');
   talk('Bu, az önce yazdığın kelimenin sesi: <b>스키 (kayak) = sı·ki</b> → ski! Hem yazdın hem de okudun!','방금 쓴 단어의 소리예요: <b>스키 = sı·ki</b> → 스키! 쓰고 읽기까지 했어요!');
   $o('.onbbtns').innerHTML=`<button class="onbgo alt" data-onb="hear">🔊</button><button class="onbgo" data-onb="wnext">${L2('Devam ›','다음 ›')}</button>`}
  function blocks(B,tap){return `<div class="onbtap">${B.b.map((x,i)=>`<button class="onbtb" data-onb="${tap}" data-i="${i}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>`}
  function decode(){st.step=2;st.ans=false;st.tap=new Set();
   frame(4,LN,`${blocks(DC,'tb')}<p class="onbsub">${L2('Bloklara tek tek bas','블록을 하나씩 눌러요')}</p><div class="onbopts" hidden>${shuffle(DC.o.slice()).map(o=>`<button class="onbopt" data-onb="dc" data-o="${o}">${o}</button>`).join('')}</div>`,'');
   talk('Bu sefer yeni bir kelime! Bloklara tek tek basıp sesi dinle.','이번엔 새 단어예요! 블록을 하나씩 눌러서 소리를 들어요.','a-bounce')}
- function tapBlock(b,W){const i=+b.dataset.i,x=W.b[i];b.classList.add('on');try{speak(x[0],true)}catch(e){}st.tap.add(i);
-  if(st.tap.size===W.b.length&&W===DC){const o=$o('.onbopts');if(o&&o.hidden){o.hidden=false;at(500,()=>{try{speak(W.k,true)}catch(e){}});talk(`<b>${W.b.map(y=>y[1]).join('·')}</b>! Acaba ne anlama geliyor?`,`<b>${W.b.map(y=>y[1]).join('·')}</b>! 무슨 뜻일까요?`)}}}
+ function tapBlock(b,W){const i=+b.dataset.i,x=W.b[i];b.classList.add('on');try{ses(x[0])}catch(e){}st.tap.add(i);
+  if(st.tap.size===W.b.length&&W===DC){const o=$o('.onbopts');if(o&&o.hidden){o.hidden=false;at(500,()=>{try{ses(W.k)}catch(e){}});talk(`<b>${W.b.map(y=>y[1]).join('·')}</b>! Acaba ne anlama geliyor?`,`<b>${W.b.map(y=>y[1]).join('·')}</b>! 무슨 뜻일까요?`)}}}
  function dcAns(b){if(st.ans)return;if(b.dataset.o!==DC.a){b.classList.add('no');anim('a-wiggle');try{BGM.sfx('no')}catch(e){}talk('Sesli söyle: <b>sı·ta</b>… İngilizceye benziyor, değil mi?','소리 내어 말해 봐요: <b>sı·ta</b>… 영어 같죠!');return}
-  st.ans=true;b.classList.add('ok');try{BGM.sfx('ok')}catch(e){}try{speak(DC.k,true)}catch(e){}talk('Harika! <b>스타 = star</b>. İlk kez gördüğün bir kelimeyi kendi başına okudun!','최고예요! <b>스타 = star</b>. 처음 보는 단어를 혼자 읽었어요!','a-jump');at(1900,bonusAsk)}
+  st.ans=true;b.classList.add('ok');try{BGM.sfx('ok')}catch(e){}try{ses(DC.k)}catch(e){}talk('Harika! <b>스타 = star</b>. İlk kez gördüğün bir kelimeyi kendi başına okudun!','최고예요! <b>스타 = star</b>. 처음 보는 단어를 혼자 읽었어요!','a-jump');at(1900,bonusAsk)}
  function bonusAsk(){st.step=2;frame(4,LN,`<div class="onbword sm">${BN.k}</div><button class="onbrow" data-onb="bgo"><span class="onbbd">3초</span><span><b>${L2('Meydan okuma! 3 saniye','도전! 3초')}</b><small>${L2('Beş heceli uzun bir kelime','다섯 글자 긴 단어')}</small></span></button><button class="onbrow" data-onb="bskip" style="animation-delay:80ms"><span class="onbbd">›</span><span><b>${L2('Sonra yaparım','다음에 할래요')}</b><small>${L2('Sorun değil!','괜찮아요!')}</small></span></button>`,'');
   talk('Bonus görevi denemek ister misin? <b>Beş heceli</b> uzun bir kelime. Zor ama yapabilirsin!','보너스 도전해 볼래요? <b>다섯 글자</b> 긴 단어예요. 어렵지만 할 수 있어요!','a-wave')}
  function bonus(){st.step=2;st.ans=false;st.tap=new Set();st.t0=performance.now();
@@ -3695,11 +3698,11 @@ const ONB=(()=>{
   talk('3 saniye! Blokları tek tek oku. Takılırsan bloğa dokun.','3초! 블록씩 읽어요. 막히면 블록을 눌러요.');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$o('.onbbar i');if(b)b.style.transform='scaleX(0)'}));at(3000,()=>{const b=$o('.onbbar');if(b&&!st.ans)b.classList.add('late')})}
  function bnAns(b){if(st.ans)return;const dt=(performance.now()-st.t0)/1000;if(b.dataset.o!==BN.a){b.classList.add('no');anim('a-wiggle');try{BGM.sfx('no')}catch(e){}$('onb').querySelectorAll('.onbtb').forEach(x=>{x.classList.add('glow');x.querySelector('span').style.visibility='visible'});talk('Sorun değil! Hece bloklarına bakalım: <b>kı·ri·sı·ma·sı</b>. Yeniden seçmeyi dene.','괜찮아요! 블록을 봐요: <b>kı·ri·sı·ma·sı</b>. 다시 골라 봐요.');return}
-  st.ans=true;st.bonus=1;b.classList.add('ok');try{BGM.sfx('ok')}catch(e){}try{speak(BN.k,true)}catch(e){}$('onb').querySelectorAll('.onbtb span').forEach(x=>x.style.visibility='visible');
+  st.ans=true;st.bonus=1;b.classList.add('ok');try{BGM.sfx('ok')}catch(e){}try{ses(BN.k)}catch(e){}$('onb').querySelectorAll('.onbtb span').forEach(x=>x.style.visibility='visible');
   talk(dt<=3?`İnanılmaz! <b>5 heceyi ${dt.toFixed(1)} saniyede</b> okudun!`:'Süper! <b>5 heceli</b> bir kelimeyi okudun!',dt<=3?`대단해요! <b>다섯 글자를 ${dt.toFixed(1)}초</b>에 읽었어요!`:'최고! <b>다섯 글자</b> 단어를 읽었어요!','a-spin');at(2100,afterRead)}
  function afterRead(){ev('ilk/oku');const g=S.path&&P[S.path.goal];if(g)phrase(g);else fin()}
  function phrase(p){st.step=3;frame(5,LN,`<div class="onbphr" data-onb="say"><b>${p[0]}</b><span>${p[1]}</span><small>${L2(p[2],p[3])}</small><small>${L2('Tekrar dinlemek için dokun','눌러서 다시 듣기')}</small></div>`,`<button class="onbgo" data-onb="next">${L2('Devam ›','다음 ›')}</button>`);st.ph=p;
-  talk('Harika! Şimdi hedefine uygun ilk cümle:','최고예요! 이제 목표에 맞는 첫 문장:','a-wave');at(900,()=>{try{speak(p[0],true)}catch(e){}})}
+  talk('Harika! Şimdi hedefine uygun ilk cümle:','최고예요! 이제 목표에 맞는 첫 문장:','a-wave');at(900,()=>{try{ses(p[0])}catch(e){}})}
  function fin(){st.step=4;ev('ilk/bitti');S.obH=1;save();
   frame(5,LN,`<div class="onbbig">${L2('Kore alfabesini okuyabiliyorsun!','한글을 읽을 수 있어요!')}</div><p class="onbsub">${L2(`12 harf, ${st.bonus?6:5} kelime${st.bonus?', 5 heceli kelime bile':''}!`,`12글자, 단어 ${st.bonus?6:5}개${st.bonus?', 다섯 글자 단어까지':''}!`)}</p><div class="onbab">${AB.map(x=>`<button class="${x[0]==='ㅡ'?'hot':''}" data-onb="t" data-i="${AB.indexOf(x)}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>`,
    `<button class="onbgo alt" data-onb="share">${L2('Paylaş','공유')}</button><button class="onbgo" data-onb="end">${L2('Tamam ›','완료 ›')}</button>`);
@@ -3720,9 +3723,9 @@ const ONB=(()=>{
   if(a==='run'){close(false);setTimeout(()=>run(),250);return}
   if(a==='again')return word();
   if(a==='h')return koy(b);
-  if(a==='t'){const x=AB[+b.dataset.i];b.classList.add('said');try{speak(x[2],true)}catch(e){}return}
+  if(a==='t'){const x=AB[+b.dataset.i];b.classList.add('said');try{ses(x[2])}catch(e){}return}
   if(a==='next'){if(b.disabled)return;if(st.mode==='lesson'){if(st.step===0){if(st.wi<WB.length-1){st.wi++;word()}else{ev('ilk/harf');abc()}}else if(st.step===1){st.ci=0;st.fast=0;read()}else if(st.step===3){fin()}}return}
-  if(a==='hear'){try{speak('스키',true)}catch(e){}return}
+  if(a==='hear'){try{ses('스키')}catch(e){}return}
   if(a==='wclr'){wGuide($('onbCv'));st.ink=0;const d=$o('[data-onb=wdone]');if(d)d.disabled=true;return}
   if(a==='wdone'){if(b.disabled)return;ev('ilk/yaz');return wDone()}
   if(a==='wnext')return decode();
@@ -3732,7 +3735,7 @@ const ONB=(()=>{
   if(a==='bn')return bnAns(b);
   if(a==='bgo'){ev('ilk/bonus');return bonus()}
   if(a==='bskip'){ev('ilk/bonus-gec');return afterRead()}
-  if(a==='say'){try{speak(st.ph[0],true)}catch(e){}return}
+  if(a==='say'){try{ses(st.ph[0])}catch(e){}return}
   if(a==='share')return share();
   if(a==='alt'){ev('yol/odeme/alt');close(false);const u=lastUnit();S.pathRun=S.pathI||0;save();setTimeout(()=>{if(dueIds().length)start('review');else if(!u||!quiz(u))start('normal')},200);return}
   if(a==='idisee'){ev('yol/odeme/bak');const id=st.x.a==='pay:sokdam'?'SOKDAM':st.x.a==='pay:gwan'?'GWAN':'SAJA';close(false);S.lv=id;S.unit='all';save();setTab('words');return}
